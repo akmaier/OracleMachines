@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-11-28 after the user's shift toward pattern discovery and a valid
+Updated 2026-11-29 after the user's shift toward pattern discovery and a valid
 partition of the entire SAT problem. This is the working record for the hourly
 investigation. Start with the [discovery plan](sat-pattern-discovery.md), then
 consult [implementation history](implementation-gaps.md),
@@ -12,7 +12,46 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation: exact separators explain the cyclic cases
+## Current investigation: full Boolean semantics with explicit width limits
+
+[Full-Boolean separators](full-boolean-separators.md) give every valid CNF a
+uniform clause-factor description and exact finite elimination scheme. Every
+clause is assigned to a checked bag; positive interactions retain full Boolean
+semantics. This removes the source-grammar restriction, but ordering and table
+limits still stop bounded runs. Complete representation is not an efficient
+solution of every resulting class.
+
+On the 110-input comparison, the choice route answers **58/110**, Boolean
+separators **76/110**, and their observed union **84/110**: **50 shared**,
+**26 Boolean-only**, **8 choice-only**, **26 jointly unresolved**. The union is a
+comparison, not a measured dispatcher. Boolean tables close all eight previously
+unsupported ternary controls and add six answers on the exposed external panel.
+The five earlier cyclic-choice cases remain choice-only. On sixteen fresh
+constructed controls, coverage is **4 choice / 13 Boolean / 16 union**; three
+trivially satisfiable wide clauses exceed Boolean limits. Old portfolio answers
+and all prior results remain intact; these are not new historical union claims.
+
+The Boolean route costs **13.65116 s discovery + 5.84142 s extra checking**,
+with **6.02679 s cold worker replay** and **1,880,780 gzip bytes**. Its 34 unknown
+attempts consume **11.26805 s** of discovery and **46,362,786 of 50,815,508**
+compact JSON bytes. The stops are **4 total-state, 22 per-bag and 8 ordering**
+limits; none rejects valid clause syntax. Width is representation-dependent,
+not a certificate that a formula is hard.
+
+**Next:** choose compact representations before expanding tables, using the
+observed eight choice-only cases and 26 joint failures. Measure dispatch and
+stopping costs, preserve early refutations, and investigate exact reductions or
+reuse of completed interface messages. Avoid paying repeatedly for large prefixes
+that hit predictable limits. Efficient unrestricted expansion remains open.
+
+All **2,755 full and 16 focused tests pass**. Independent audits reproduce
+**4,008 small CNFs, 19,630 message projections, 26,410 prefixes and 8,016 budget
+checks**. Four cold replays disable constructors. Validation preserves **258
+prior manifests, 86,118 artifact entries, 1,396 scientific sources and 95 earlier
+proof blocks**. Resume `experiments/results/cnf-boolean-separator/checkpoint.json`,
+key `boolean_separator`.
+
+## Previous investigation: exact separators explain the cyclic cases
 
 [Choice separator messages](choice-separator-messages.md) retain cycles inside
 elimination bags and certify their complete interface relations. All **five

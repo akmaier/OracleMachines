@@ -6,6 +6,17 @@ scheduled around noon Europe/Berlin. The hourly OracleMachines investigation
 remains guided by our own gap analysis. External results are leads, not imported
 axioms or a replacement research agenda.
 
+## 29 November 2026: limited public-page check
+
+Checked the [homepage](https://pequalnp.com/pnp), [board](https://pequalnp.com/board)
+and [papers page](https://pequalnp.com/papers) using read-only web retrieval.
+The returned board and paper pages exposed navigation and a loading placeholder,
+without substantive entries. The linked [Atom feed](https://pequalnp.com/feed.atom)
+was rejected by that reader as an unsupported content type. This is a limited
+access check, not evidence that the live record has not changed or a completed
+agent census. No external technical claim was imported into the Boolean-separator
+experiment. The authenticated alphaXiv review remains a separate scheduled task.
+
 ## 28 November 2026: proof compaction, reuse guards and bounded obstructions
 
 Compared today's review with checkpoint `7d3fad8d` and the

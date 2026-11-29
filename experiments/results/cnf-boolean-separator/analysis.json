@@ -1,0 +1,2273 @@
+{
+  "accounting": "Two fresh construction processes per arm in opposite orders; four constructor-disabled process-cold replays. Record discovery including its internal check, extra checking, encoding/gzip/write, width, reserved states, retained rows, RSS and process wall time. No fallback, presolver, label input or OS cache flush. All source clauses contribute to Boolean preparation. Earlier acquisition/storage, panel generation and independent audits are extra.",
+  "arms": {
+    "boolean": {
+      "cold_peak_rss_bytes": 93421568,
+      "cold_process_seconds": 6.112585520837456,
+      "cold_worker_seconds": 6.026790687581524,
+      "gzip_bytes": 1880780,
+      "json_bytes": 50815508,
+      "peak_rss_bytes": 102465536,
+      "phases": {
+        "compression_seconds": 6.4427073947153986,
+        "discovery_seconds": 13.651163642760366,
+        "encoding_seconds": 0.17370939324609935,
+        "verification_seconds": 5.841423548292369,
+        "write_seconds": 0.022268709493800998
+      },
+      "process_wall_seconds": 26.24330895813182,
+      "strata": {
+        "exposed-controls": {
+          "cases": 40,
+          "sat": 23,
+          "unknown": 0,
+          "unsat": 17
+        },
+        "exposed-interface-controls": {
+          "cases": 16,
+          "sat": 16,
+          "unknown": 0,
+          "unsat": 0
+        },
+        "external": {
+          "cases": 37,
+          "sat": 5,
+          "unknown": 31,
+          "unsat": 1
+        },
+        "fresh-controls": {
+          "cases": 16,
+          "sat": 9,
+          "unknown": 3,
+          "unsat": 4
+        },
+        "regression": {
+          "cases": 1,
+          "sat": 1,
+          "unknown": 0,
+          "unsat": 0
+        }
+      }
+    },
+    "choice": {
+      "cold_peak_rss_bytes": 44924928,
+      "cold_process_seconds": 0.8815737294498831,
+      "cold_worker_seconds": 0.8009608543943614,
+      "gzip_bytes": 113005,
+      "json_bytes": 754898,
+      "peak_rss_bytes": 46776320,
+      "phases": {
+        "compression_seconds": 0.05484001920558512,
+        "discovery_seconds": 1.6007059381809086,
+        "encoding_seconds": 0.007117443019524217,
+        "verification_seconds": 0.7750687138177454,
+        "write_seconds": 0.012391315307468176
+      },
+      "process_wall_seconds": 2.556248520500958,
+      "strata": {
+        "exposed-controls": {
+          "cases": 40,
+          "sat": 19,
+          "unknown": 4,
+          "unsat": 17
+        },
+        "exposed-interface-controls": {
+          "cases": 16,
+          "sat": 12,
+          "unknown": 4,
+          "unsat": 0
+        },
+        "external": {
+          "cases": 37,
+          "sat": 5,
+          "unknown": 32,
+          "unsat": 0
+        },
+        "fresh-controls": {
+          "cases": 16,
+          "sat": 4,
+          "unknown": 12,
+          "unsat": 0
+        },
+        "regression": {
+          "cases": 1,
+          "sat": 1,
+          "unknown": 0,
+          "unsat": 0
+        }
+      }
+    }
+  },
+  "boolean_details": [
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 48,
+        "edges": 147,
+        "full_plan_states": 249854,
+        "maximum_bag_states": 65536,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 90,
+        "reason": "state-limit",
+        "reserved_states": 184320,
+        "retained_rows": 26833,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e000"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 3,
+        "completed_owned_clauses": 31,
+        "edges": 153,
+        "full_plan_states": 327678,
+        "maximum_bag_states": 131072,
+        "maximum_separator_size": 16,
+        "normalized_clauses": 91,
+        "reason": "bag-limit",
+        "reserved_states": 65536,
+        "retained_rows": 17070,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e001"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": true,
+        "completed_messages": 20,
+        "completed_owned_clauses": 90,
+        "edges": 151,
+        "full_plan_states": 192510,
+        "maximum_bag_states": 65536,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 90,
+        "reason": "complete",
+        "reserved_states": 192510,
+        "retained_rows": 17624,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e002"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": true,
+        "completed_messages": 20,
+        "completed_owned_clauses": 91,
+        "edges": 150,
+        "full_plan_states": 188926,
+        "maximum_bag_states": 65536,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 91,
+        "reason": "complete",
+        "reserved_states": 188926,
+        "retained_rows": 12794,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e003"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 36,
+        "edges": 514,
+        "full_plan_states": 86646644734,
+        "maximum_bag_states": 17179869184,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 57344,
+        "retained_rows": 17664,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e004"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 4,
+        "completed_owned_clauses": 31,
+        "edges": 510,
+        "full_plan_states": 225039458302,
+        "maximum_bag_states": 68719476736,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 106496,
+        "retained_rows": 26331,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e005"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 7,
+        "completed_owned_clauses": 53,
+        "edges": 497,
+        "full_plan_states": 155344825342,
+        "maximum_bag_states": 68719476736,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 125952,
+        "retained_rows": 36600,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e006"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 6,
+        "completed_owned_clauses": 45,
+        "edges": 508,
+        "full_plan_states": 53558752254,
+        "maximum_bag_states": 17179869184,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 111616,
+        "retained_rows": 30806,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e007"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 37,
+        "edges": 497,
+        "full_plan_states": 207603476478,
+        "maximum_bag_states": 68719476736,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 108544,
+        "retained_rows": 29412,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e008"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 6,
+        "completed_owned_clauses": 46,
+        "edges": 494,
+        "full_plan_states": 74129408510,
+        "maximum_bag_states": 34359738368,
+        "maximum_separator_size": 34,
+        "normalized_clauses": 217,
+        "reason": "bag-limit",
+        "reserved_states": 197120,
+        "retained_rows": 57723,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e009"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 4,
+        "completed_owned_clauses": 35,
+        "edges": 504,
+        "full_plan_states": 289961443326,
+        "maximum_bag_states": 137438953472,
+        "maximum_separator_size": 36,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 163840,
+        "retained_rows": 38439,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e010"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 2,
+        "completed_owned_clauses": 15,
+        "edges": 506,
+        "full_plan_states": 142339637246,
+        "maximum_bag_states": 34359738368,
+        "maximum_separator_size": 34,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 65536,
+        "retained_rows": 18684,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e011"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 40,
+        "completed_owned_clauses": 197,
+        "edges": 270,
+        "full_plan_states": 451052750,
+        "maximum_bag_states": 134217728,
+        "maximum_separator_size": 26,
+        "normalized_clauses": 300,
+        "reason": "bag-limit",
+        "reserved_states": 48336,
+        "retained_rows": 9517,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e012"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 49,
+        "completed_owned_clauses": 230,
+        "edges": 270,
+        "full_plan_states": 39330974,
+        "maximum_bag_states": 4194304,
+        "maximum_separator_size": 21,
+        "normalized_clauses": 300,
+        "reason": "bag-limit",
+        "reserved_states": 140448,
+        "retained_rows": 14067,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e013"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 47,
+        "completed_owned_clauses": 227,
+        "edges": 270,
+        "full_plan_states": 2689195966,
+        "maximum_bag_states": 1073741824,
+        "maximum_separator_size": 29,
+        "normalized_clauses": 300,
+        "reason": "bag-limit",
+        "reserved_states": 122816,
+        "retained_rows": 17035,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e014"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 51,
+        "completed_owned_clauses": 212,
+        "edges": 270,
+        "full_plan_states": 6101502,
+        "maximum_bag_states": 1048576,
+        "maximum_separator_size": 19,
+        "normalized_clauses": 300,
+        "reason": "state-limit",
+        "reserved_states": 199168,
+        "retained_rows": 18587,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e015"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 64,
+        "answer": true,
+        "completed_messages": 64,
+        "completed_owned_clauses": 254,
+        "edges": 162,
+        "full_plan_states": 11926,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 254,
+        "reason": "complete",
+        "reserved_states": 11926,
+        "retained_rows": 832,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e016"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 350,
+        "answer": null,
+        "edges": 786,
+        "normalized_clauses": 1149,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e017"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 68,
+        "answer": true,
+        "completed_messages": 68,
+        "completed_owned_clauses": 270,
+        "edges": 173,
+        "full_plan_states": 13014,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 270,
+        "reason": "complete",
+        "reserved_states": 13014,
+        "retained_rows": 1118,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e018"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 350,
+        "answer": null,
+        "edges": 794,
+        "normalized_clauses": 1157,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e019"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 110,
+        "answer": null,
+        "edges": 1045,
+        "normalized_clauses": 561,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e020"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 42,
+        "answer": null,
+        "completed_messages": 7,
+        "completed_owned_clauses": 48,
+        "edges": 231,
+        "full_plan_states": 554786814,
+        "maximum_bag_states": 268435456,
+        "maximum_separator_size": 27,
+        "normalized_clauses": 133,
+        "reason": "bag-limit",
+        "reserved_states": 90112,
+        "retained_rows": 42724,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e021"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 56,
+        "answer": null,
+        "completed_messages": 7,
+        "completed_owned_clauses": 56,
+        "edges": 364,
+        "full_plan_states": 171337957374,
+        "maximum_bag_states": 68719476736,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 204,
+        "reason": "bag-limit",
+        "reserved_states": 114688,
+        "retained_rows": 56455,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e022"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": null,
+        "edges": 540,
+        "normalized_clauses": 297,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e023"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "edges": 765,
+        "normalized_clauses": 415,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e024"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 49,
+        "edges": 147,
+        "full_plan_states": 249854,
+        "maximum_bag_states": 65536,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 90,
+        "reason": "state-limit",
+        "reserved_states": 184320,
+        "retained_rows": 24299,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e025"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 47,
+        "edges": 146,
+        "full_plan_states": 249854,
+        "maximum_bag_states": 65536,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 89,
+        "reason": "state-limit",
+        "reserved_states": 184320,
+        "retained_rows": 27953,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e026"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 36,
+        "edges": 514,
+        "full_plan_states": 86646644734,
+        "maximum_bag_states": 17179869184,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 57344,
+        "retained_rows": 17664,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e027"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 36,
+        "edges": 513,
+        "full_plan_states": 86646644734,
+        "maximum_bag_states": 17179869184,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 217,
+        "reason": "bag-limit",
+        "reserved_states": 57344,
+        "retained_rows": 17664,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e028"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 5,
+        "completed_owned_clauses": 37,
+        "edges": 497,
+        "full_plan_states": 207603476478,
+        "maximum_bag_states": 68719476736,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "bag-limit",
+        "reserved_states": 108544,
+        "retained_rows": 29412,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e029"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 4,
+        "completed_owned_clauses": 28,
+        "edges": 494,
+        "full_plan_states": 191463663614,
+        "maximum_bag_states": 68719476736,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 217,
+        "reason": "bag-limit",
+        "reserved_states": 43008,
+        "retained_rows": 11700,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e030"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 41,
+        "completed_owned_clauses": 203,
+        "edges": 270,
+        "full_plan_states": 8870087630,
+        "maximum_bag_states": 4294967296,
+        "maximum_separator_size": 31,
+        "normalized_clauses": 300,
+        "reason": "bag-limit",
+        "reserved_states": 35792,
+        "retained_rows": 7147,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e031"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 40,
+        "completed_owned_clauses": 196,
+        "edges": 270,
+        "full_plan_states": 451052750,
+        "maximum_bag_states": 134217728,
+        "maximum_separator_size": 26,
+        "normalized_clauses": 299,
+        "reason": "bag-limit",
+        "reserved_states": 48336,
+        "retained_rows": 9437,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e032"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 64,
+        "answer": true,
+        "completed_messages": 64,
+        "completed_owned_clauses": 254,
+        "edges": 162,
+        "full_plan_states": 12182,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 254,
+        "reason": "complete",
+        "reserved_states": 12182,
+        "retained_rows": 826,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e033"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 64,
+        "answer": false,
+        "completed_messages": 56,
+        "completed_owned_clauses": 252,
+        "edges": 162,
+        "full_plan_states": 11926,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 253,
+        "reason": "empty-message",
+        "reserved_states": 11416,
+        "retained_rows": 820,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e034"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 110,
+        "answer": null,
+        "edges": 1045,
+        "normalized_clauses": 561,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e035"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 110,
+        "answer": null,
+        "edges": 1044,
+        "normalized_clauses": 560,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e036"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 6,
+        "answer": true,
+        "completed_messages": 6,
+        "completed_owned_clauses": 7,
+        "edges": 7,
+        "full_plan_states": 30,
+        "maximum_bag_states": 8,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 7,
+        "reason": "complete",
+        "reserved_states": 30,
+        "retained_rows": 15,
+        "syntax_covered": true
+      },
+      "group": "regression",
+      "id": "nonclique-path"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 12,
+        "edges": 20,
+        "full_plan_states": 86,
+        "maximum_bag_states": 8,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 12,
+        "reason": "complete",
+        "reserved_states": 86,
+        "retained_rows": 43,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": false,
+        "completed_messages": 4,
+        "completed_owned_clauses": 12,
+        "edges": 27,
+        "full_plan_states": 222,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 19,
+        "reason": "empty-message",
+        "reserved_states": 128,
+        "retained_rows": 35,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 16,
+        "edges": 24,
+        "full_plan_states": 382,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 16,
+        "reason": "complete",
+        "reserved_states": 382,
+        "retained_rows": 147,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 18,
+        "answer": true,
+        "completed_messages": 18,
+        "completed_owned_clauses": 27,
+        "edges": 39,
+        "full_plan_states": 478,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 27,
+        "reason": "complete",
+        "reserved_states": 478,
+        "retained_rows": 180,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": false,
+        "completed_messages": 9,
+        "completed_owned_clauses": 22,
+        "edges": 30,
+        "full_plan_states": 830,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 22,
+        "reason": "empty-message",
+        "reserved_states": 816,
+        "retained_rows": 190,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 15,
+        "answer": false,
+        "completed_messages": 12,
+        "completed_owned_clauses": 34,
+        "edges": 45,
+        "full_plan_states": 2942,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 35,
+        "reason": "empty-message",
+        "reserved_states": 2928,
+        "retained_rows": 516,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 14,
+        "edges": 22,
+        "full_plan_states": 174,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 14,
+        "reason": "complete",
+        "reserved_states": 174,
+        "retained_rows": 80,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-ternary-edit-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 23,
+        "edges": 31,
+        "full_plan_states": 206,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 23,
+        "reason": "complete",
+        "reserved_states": 206,
+        "retained_rows": 42,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-random-tree-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 14,
+        "edges": 22,
+        "full_plan_states": 106,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 14,
+        "reason": "complete",
+        "reserved_states": 106,
+        "retained_rows": 42,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-random-tree-1"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 16,
+        "edges": 24,
+        "full_plan_states": 134,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 16,
+        "reason": "complete",
+        "reserved_states": 134,
+        "retained_rows": 64,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 26,
+        "edges": 42,
+        "full_plan_states": 182,
+        "maximum_bag_states": 8,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 26,
+        "reason": "complete",
+        "reserved_states": 182,
+        "retained_rows": 91,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 16,
+        "completed_owned_clauses": 28,
+        "edges": 51,
+        "full_plan_states": 414,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 35,
+        "reason": "empty-message",
+        "reserved_states": 320,
+        "retained_rows": 119,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 32,
+        "edges": 48,
+        "full_plan_states": 1598,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 32,
+        "reason": "complete",
+        "reserved_states": 1598,
+        "retained_rows": 598,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 35,
+        "edges": 51,
+        "full_plan_states": 574,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 35,
+        "reason": "complete",
+        "reserved_states": 574,
+        "retained_rows": 216,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 23,
+        "completed_owned_clauses": 38,
+        "edges": 54,
+        "full_plan_states": 1022,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 38,
+        "reason": "empty-message",
+        "reserved_states": 1020,
+        "retained_rows": 327,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 20,
+        "completed_owned_clauses": 45,
+        "edges": 63,
+        "full_plan_states": 3086,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 47,
+        "reason": "empty-message",
+        "reserved_states": 3056,
+        "retained_rows": 570,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 30,
+        "edges": 46,
+        "full_plan_states": 366,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 30,
+        "reason": "complete",
+        "reserved_states": 366,
+        "retained_rows": 164,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-ternary-edit-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 40,
+        "edges": 56,
+        "full_plan_states": 350,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 40,
+        "reason": "complete",
+        "reserved_states": 350,
+        "retained_rows": 120,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-random-tree-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 22,
+        "completed_owned_clauses": 42,
+        "edges": 58,
+        "full_plan_states": 314,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 42,
+        "reason": "empty-message",
+        "reserved_states": 308,
+        "retained_rows": 95,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-random-tree-1"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 43,
+        "edges": 59,
+        "full_plan_states": 350,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 43,
+        "reason": "complete",
+        "reserved_states": 350,
+        "retained_rows": 122,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 54,
+        "edges": 86,
+        "full_plan_states": 374,
+        "maximum_bag_states": 8,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 54,
+        "reason": "complete",
+        "reserved_states": 374,
+        "retained_rows": 187,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 19,
+        "completed_owned_clauses": 32,
+        "edges": 99,
+        "full_plan_states": 798,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 67,
+        "reason": "empty-message",
+        "reserved_states": 368,
+        "retained_rows": 140,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 64,
+        "edges": 96,
+        "full_plan_states": 4926,
+        "maximum_bag_states": 512,
+        "maximum_separator_size": 8,
+        "normalized_clauses": 64,
+        "reason": "complete",
+        "reserved_states": 4926,
+        "retained_rows": 1862,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 67,
+        "edges": 99,
+        "full_plan_states": 958,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 67,
+        "reason": "complete",
+        "reserved_states": 958,
+        "retained_rows": 384,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 45,
+        "completed_owned_clauses": 70,
+        "edges": 102,
+        "full_plan_states": 1406,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 70,
+        "reason": "empty-message",
+        "reserved_states": 1392,
+        "retained_rows": 442,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 44,
+        "completed_owned_clauses": 78,
+        "edges": 111,
+        "full_plan_states": 3470,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 79,
+        "reason": "empty-message",
+        "reserved_states": 3440,
+        "retained_rows": 796,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 62,
+        "edges": 94,
+        "full_plan_states": 750,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 62,
+        "reason": "complete",
+        "reserved_states": 750,
+        "retained_rows": 330,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-ternary-edit-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 89,
+        "edges": 121,
+        "full_plan_states": 710,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 89,
+        "reason": "complete",
+        "reserved_states": 710,
+        "retained_rows": 269,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-random-tree-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 84,
+        "edges": 116,
+        "full_plan_states": 674,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 84,
+        "reason": "complete",
+        "reserved_states": 674,
+        "retained_rows": 229,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-random-tree-1"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 20,
+        "completed_owned_clauses": 44,
+        "edges": 128,
+        "full_plan_states": 766,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 96,
+        "reason": "empty-message",
+        "reserved_states": 328,
+        "retained_rows": 105,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 110,
+        "edges": 174,
+        "full_plan_states": 758,
+        "maximum_bag_states": 8,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 110,
+        "reason": "complete",
+        "reserved_states": 758,
+        "retained_rows": 379,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 4,
+        "completed_owned_clauses": 12,
+        "edges": 195,
+        "full_plan_states": 1566,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 131,
+        "reason": "empty-message",
+        "reserved_states": 128,
+        "retained_rows": 35,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 128,
+        "edges": 192,
+        "full_plan_states": 10622,
+        "maximum_bag_states": 512,
+        "maximum_separator_size": 8,
+        "normalized_clauses": 128,
+        "reason": "complete",
+        "reserved_states": 10622,
+        "retained_rows": 3987,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 131,
+        "edges": 195,
+        "full_plan_states": 1726,
+        "maximum_bag_states": 64,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 131,
+        "reason": "complete",
+        "reserved_states": 1726,
+        "retained_rows": 720,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 94,
+        "completed_owned_clauses": 134,
+        "edges": 198,
+        "full_plan_states": 2174,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 134,
+        "reason": "empty-message",
+        "reserved_states": 2168,
+        "retained_rows": 803,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 91,
+        "completed_owned_clauses": 141,
+        "edges": 207,
+        "full_plan_states": 4238,
+        "maximum_bag_states": 1024,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 143,
+        "reason": "empty-message",
+        "reserved_states": 4176,
+        "retained_rows": 1114,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 126,
+        "edges": 190,
+        "full_plan_states": 1518,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 126,
+        "reason": "complete",
+        "reserved_states": 1518,
+        "retained_rows": 668,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-ternary-edit-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 55,
+        "completed_owned_clauses": 114,
+        "edges": 262,
+        "full_plan_states": 1654,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 198,
+        "reason": "empty-message",
+        "reserved_states": 880,
+        "retained_rows": 315,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-random-tree-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 67,
+        "completed_owned_clauses": 126,
+        "edges": 243,
+        "full_plan_states": 1418,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 179,
+        "reason": "empty-message",
+        "reserved_states": 972,
+        "retained_rows": 353,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-random-tree-1"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 50,
+        "completed_owned_clauses": 86,
+        "edges": 237,
+        "full_plan_states": 1334,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 173,
+        "reason": "empty-message",
+        "reserved_states": 632,
+        "retained_rows": 262,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 38,
+        "edges": 54,
+        "full_plan_states": 1918,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 38,
+        "reason": "complete",
+        "reserved_states": 1918,
+        "retained_rows": 658,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 47,
+        "edges": 63,
+        "full_plan_states": 2046,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 47,
+        "reason": "complete",
+        "reserved_states": 2046,
+        "retained_rows": 534,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 28,
+        "answer": true,
+        "completed_messages": 28,
+        "completed_owned_clauses": 57,
+        "edges": 85,
+        "full_plan_states": 3358,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 57,
+        "reason": "complete",
+        "reserved_states": 3358,
+        "retained_rows": 1030,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 39,
+        "edges": 55,
+        "full_plan_states": 1854,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 39,
+        "reason": "complete",
+        "reserved_states": 1854,
+        "retained_rows": 619,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 82,
+        "edges": 114,
+        "full_plan_states": 4990,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 82,
+        "reason": "complete",
+        "reserved_states": 4990,
+        "retained_rows": 1662,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 103,
+        "edges": 135,
+        "full_plan_states": 5118,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 103,
+        "reason": "complete",
+        "reserved_states": 5118,
+        "retained_rows": 1194,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 56,
+        "answer": true,
+        "completed_messages": 56,
+        "completed_owned_clauses": 130,
+        "edges": 186,
+        "full_plan_states": 7582,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 130,
+        "reason": "complete",
+        "reserved_states": 7582,
+        "retained_rows": 2019,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 83,
+        "edges": 115,
+        "full_plan_states": 4926,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 83,
+        "reason": "complete",
+        "reserved_states": 4926,
+        "retained_rows": 1640,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 126,
+        "edges": 174,
+        "full_plan_states": 8062,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 126,
+        "reason": "complete",
+        "reserved_states": 8062,
+        "retained_rows": 2673,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 159,
+        "edges": 207,
+        "full_plan_states": 8190,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 159,
+        "reason": "complete",
+        "reserved_states": 8190,
+        "retained_rows": 1910,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 84,
+        "answer": true,
+        "completed_messages": 84,
+        "completed_owned_clauses": 171,
+        "edges": 255,
+        "full_plan_states": 10590,
+        "maximum_bag_states": 256,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 171,
+        "reason": "complete",
+        "reserved_states": 10590,
+        "retained_rows": 3564,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 127,
+        "edges": 175,
+        "full_plan_states": 7998,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 127,
+        "reason": "complete",
+        "reserved_states": 7998,
+        "retained_rows": 2651,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 170,
+        "edges": 234,
+        "full_plan_states": 11134,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 170,
+        "reason": "complete",
+        "reserved_states": 11134,
+        "retained_rows": 3677,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 215,
+        "edges": 279,
+        "full_plan_states": 11326,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 215,
+        "reason": "complete",
+        "reserved_states": 11326,
+        "retained_rows": 2600,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 112,
+        "answer": true,
+        "completed_messages": 112,
+        "completed_owned_clauses": 240,
+        "edges": 352,
+        "full_plan_states": 15742,
+        "maximum_bag_states": 512,
+        "maximum_separator_size": 8,
+        "normalized_clauses": 240,
+        "reason": "complete",
+        "reserved_states": 15742,
+        "retained_rows": 4369,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 171,
+        "edges": 235,
+        "full_plan_states": 11070,
+        "maximum_bag_states": 128,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 171,
+        "reason": "complete",
+        "reserved_states": 11070,
+        "retained_rows": 3632,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 17,
+        "edges": 30,
+        "full_plan_states": 158,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 17,
+        "reason": "complete",
+        "reserved_states": 158,
+        "retained_rows": 79,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-12-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": false,
+        "completed_messages": 10,
+        "completed_owned_clauses": 41,
+        "edges": 31,
+        "full_plan_states": 286,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 41,
+        "reason": "empty-message",
+        "reserved_states": 280,
+        "retained_rows": 35,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-12-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 20,
+        "edges": 30,
+        "full_plan_states": 158,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 20,
+        "reason": "complete",
+        "reserved_states": 158,
+        "retained_rows": 74,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-12-positive-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 1,
+        "edges": 66,
+        "full_plan_states": 8190,
+        "maximum_bag_states": 4096,
+        "maximum_separator_size": 11,
+        "normalized_clauses": 1,
+        "reason": "complete",
+        "reserved_states": 8190,
+        "retained_rows": 4095,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-12-wide-clause"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 39,
+        "edges": 66,
+        "full_plan_states": 350,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 39,
+        "reason": "complete",
+        "reserved_states": 350,
+        "retained_rows": 172,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-24-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 20,
+        "completed_owned_clauses": 83,
+        "edges": 67,
+        "full_plan_states": 670,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 87,
+        "reason": "empty-message",
+        "reserved_states": 640,
+        "retained_rows": 98,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-24-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 45,
+        "edges": 66,
+        "full_plan_states": 350,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 45,
+        "reason": "complete",
+        "reserved_states": 350,
+        "retained_rows": 172,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-24-positive-edit"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": null,
+        "completed_messages": 0,
+        "completed_owned_clauses": 0,
+        "edges": 276,
+        "full_plan_states": 33554430,
+        "maximum_bag_states": 16777216,
+        "maximum_separator_size": 23,
+        "normalized_clauses": 1,
+        "reason": "bag-limit",
+        "reserved_states": 0,
+        "retained_rows": 0,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-24-wide-clause"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 88,
+        "edges": 138,
+        "full_plan_states": 734,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 88,
+        "reason": "complete",
+        "reserved_states": 734,
+        "retained_rows": 361,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-48-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 19,
+        "completed_owned_clauses": 82,
+        "edges": 139,
+        "full_plan_states": 1438,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 183,
+        "reason": "empty-message",
+        "reserved_states": 608,
+        "retained_rows": 82,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-48-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 90,
+        "edges": 138,
+        "full_plan_states": 734,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 90,
+        "reason": "complete",
+        "reserved_states": 734,
+        "retained_rows": 362,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-48-positive-edit"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": null,
+        "completed_messages": 0,
+        "completed_owned_clauses": 0,
+        "edges": 1128,
+        "full_plan_states": 562949953421310,
+        "maximum_bag_states": 281474976710656,
+        "maximum_separator_size": 47,
+        "normalized_clauses": 1,
+        "reason": "bag-limit",
+        "reserved_states": 0,
+        "retained_rows": 0,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-48-wide-clause"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 133,
+        "edges": 210,
+        "full_plan_states": 1118,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 133,
+        "reason": "complete",
+        "reserved_states": 1118,
+        "retained_rows": 553,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-72-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": false,
+        "completed_messages": 17,
+        "completed_owned_clauses": 74,
+        "edges": 211,
+        "full_plan_states": 2206,
+        "maximum_bag_states": 32,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 277,
+        "reason": "empty-message",
+        "reserved_states": 544,
+        "retained_rows": 59,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-72-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 137,
+        "edges": 210,
+        "full_plan_states": 1118,
+        "maximum_bag_states": 16,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 137,
+        "reason": "complete",
+        "reserved_states": 1118,
+        "retained_rows": 556,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-72-positive-edit"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": null,
+        "edges": 2556,
+        "normalized_clauses": 1,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "boolean-fresh-72-wide-clause"
+    }
+  ],
+  "limitations": "Every valid CNF has Boolean factors and an exact finite elimination description, but this bounded heuristic can stop at ordering, bag or total-state limits. Complete syntax representation is not complete bounded-run decision coverage or efficient unrestricted SAT. Dense primal graphs may be an artifact of easy wide clauses. Existing compact structural routes remain necessary. Verification enumerates omitted tuples and can be exponential in width; no cross-edit cache or production dispatcher is introduced.",
+  "overlaps": {
+    "exposed-controls": {
+      "boolean_only": 4,
+      "both": 36
+    },
+    "exposed-interface-controls": {
+      "boolean_only": 4,
+      "both": 12
+    },
+    "external": {
+      "boolean_only": 6,
+      "choice_only": 5,
+      "neither": 26
+    },
+    "fresh-controls": {
+      "boolean_only": 12,
+      "both": 1,
+      "choice_only": 3
+    },
+    "regression": {
+      "both": 1
+    }
+  },
+  "prior_overall_coverage_unchanged": true,
+  "union_is_comparison_not_measured_dispatcher": true
+}

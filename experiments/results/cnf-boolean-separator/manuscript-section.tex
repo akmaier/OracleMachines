@@ -1,0 +1,153 @@
+\subsection{A source-bound Boolean decomposition for every valid CNF}
+\label{sec:boolean-separator}
+
+Signed-choice compression needs a normalization proof. For example,
+$(a\vee b)\wedge a\wedge b$ is satisfiable but has no model with exactly one of
+$a,b$ true. Arbitrary positive interactions therefore cannot be handled by
+silently extending the earlier representative grammar. We introduce a second,
+full-Boolean route. Every active variable has domain $\{0,1\}$ and every
+normalized clause is a factor. The source graph makes each clause's variable
+scope a clique. The same elimination-order planner can then be reused without
+assuming a special clause grammar. Tautologies and duplicates are normalized;
+raw variable support and every original clause remain obligations for a SAT model.
+
+\begin{samepage}
+\begin{proposition}[Uniform Boolean decomposition, with width charged]
+Every finite valid CNF admits an exact Boolean separator decomposition for any
+order of its active variables. Assign each nonempty normalized clause to its
+earliest-eliminated variable, and replace each bucket's conjunction of source
+clauses and incoming messages by its existential projection over that variable.
+A checked empty message certifies UNSAT; complete nonempty messages reconstruct
+a satisfying assignment. A proper nonempty prefix alone supplies no verdict.
+This representation result imposes no polynomial bound on unrestricted width.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+An empty source clause certifies false immediately; a canonical formula with no
+clauses is true. Otherwise every clause scope is a clique in the source graph.
+When its earliest variable is eliminated, all its other variables remain in that
+variable's filled-neighbor bag. Thus every source factor is covered exactly once
+by a bucket. Fill edges also ensure that every incoming separator scope is
+contained in its receiving bag, with running intersection along the induced
+elimination forest. These properties are rebuilt and checked from the source,
+not accepted as labels on a supplied decomposition.
+
+Maintain the invariant that the active factor conjunction is the existential
+projection of the original formula over the variables already eliminated.
+Every factor containing the next variable is in its bucket. Enumerating both
+Boolean values and projecting their conjunction establishes precisely the next
+separator relation, while independent factors remain unchanged. The invariant
+follows by induction for every prefix, without changing the Boolean model
+semantics to single representatives. An empty active factor implies that no
+source model exists. With all variables eliminated, nonempty root relations
+contain their sole empty tuple. Reverse selection of extending Boolean values
+then reconstructs a source model. Variables appearing only in removed tautologies
+can be assigned arbitrarily; the implementation assigns them false and checks the
+complete raw source. A nonempty proper prefix leaves other factors undecided,
+so no decision is asserted. All products and orders are finite, but separators
+may contain almost every remaining variable.
+\end{proof}
+
+For separator size $s_i$, the bag has $2^{s_i+1}$ candidate assignments. If $L_i$
+is the total literal count of original clauses assigned to bucket $i$, an
+upper bound on its enumeration and lookup work is proportional to
+\[
+ 2^{s_i+1}\left(1+L_i+
+       \sum_{c\in\operatorname{children}(i)}|S_c|\right).
+\]
+Source normalization, graph creation, ordering, persistence and model checking
+are additional. Constructing clause cliques already visits quadratically many
+pairs in each clause's width. Verification enumerates omitted tuples as well
+as retained rows, so a short relation need not be cheap to check. This is the
+standard Boolean elimination principle with checked source binding and explicit
+resource accounting, not a new tractability theorem or an efficient solver for
+all unrestricted SAT inputs.
+
+The experiment retains exactly the preceding limits: 200,000 total reserved bag
+assignments, 65,536 per bag, and 1,000,000 ordering pair tests. A completed message
+reserves its whole bag before construction; interrupted messages never enter a
+certificate. An ordering stop returns unknown, and a table stop retains only an
+exact prefix. Every valid source has the Boolean representation even when these
+bounded runs fail to complete it. A single wide clause is an important adverse
+control: it is trivially satisfiable, yet its primal clique can exceed this
+route's limits. Specialized compact representations must remain available.
+
+All 94 preceding inputs remain exposed. Sixteen fresh signed sparse controls are
+generated only after freezing the scientific sources and protocol, at 12, 24,
+48 and 72 variables: overlapping mixed-sign four-variable windows, inconsistent
+parity rings mixed with those windows, positive edits, and single wide clauses.
+Neither route receives labels, and every outcome is retained. The old external
+panel still consists of 25 originals and twelve derived controls. These designed
+and exposed cases do not constitute a representative fresh external SAT sample.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Stratum & Choice & Boolean & Observed union & Inputs \\
+\midrule
+Exposed external panel & 5 & 6 & 11 & 37 \\
+Retained nonclique path & 1 & 1 & 1 & 1 \\
+Earlier constructed controls & 36 & 40 & 40 & 40 \\
+Previous interface controls & 12 & 16 & 16 & 16 \\
+Fresh Boolean controls & 4 & 13 & 16 & 16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are 50 shared answers, 26 Boolean-only answers, eight choice-only answers
+and 26 jointly unresolved inputs. Thus the two routes check 58/110 and 76/110,
+with 84/110 in their observed union. The union is not a measured dispatcher.
+The Boolean route adds five SAT and one UNSAT result on the exposed external
+panel, while all five earlier cyclic-choice sources remain choice-only.
+All eight previously unclassified ternary controls now have Boolean SAT models.
+These are improvements of this structural comparison, not new historical
+portfolio answers or a loss of any earlier certificate.
+
+On the sixteen fresh controls, Boolean elimination checks nine SAT and four
+UNSAT results. The 24-, 48- and 72-variable single clauses are choice-only;
+the twelve-variable clause is shared. All sixteen are covered by the observed
+union, while the Boolean route alone still misses three easy formulas. Its 34
+unknowns over the complete panel divide into four total-state, 22 per-bag and
+eight ordering stops. None rejects valid source-clause syntax. These failures
+do not prove that a smaller order or a better representation is unavailable.
+The remaining 26 joint failures all belong to the exposed external panel.
+
+Two opposite-order construction trials and four constructor-disabled cold
+replays reproduce the evidence. On all 110 inputs, mean discovery is
+1.60071 seconds for choice separators and 13.65116 for Boolean separators;
+further checking is 0.77507 versus 5.84142 seconds. Encoding, gzip and writing
+cost 0.07435 versus 6.63869 seconds; process wall time is 2.55625 versus
+26.24331 seconds. Equal assignment/order caps are not equal CPU budgets,
+since preparation and predicate work differ. Compact JSON occupies 754,898
+versus 50,815,508 bytes; gzip occupies 113,005 versus 1,880,780 bytes.
+Unknown markers and complete partial messages remain included in storage, but
+not in decision coverage. This is a coverage/cost tradeoff, not a speedup claim.
+
+Cold worker replay costs 0.80096 versus 6.02679 seconds; process wall time
+is 0.88157 versus 6.11259 seconds. Construction peak RSS is 46,776,320
+versus 102,465,536 bytes, and replay peaks at 44,924,928 versus
+93,421,568 bytes. OS caches are not flushed. Earlier acquisition, all retained
+history, panel preparation and independent audits remain additional.
+
+A posthoc census, without changing any policy, finds that the 34 Boolean unknowns
+consume 11.26805 seconds of discovery, 4.76368 of additional checking and
+5.98604 of gzip compression. Their partial data occupies 46,362,786 compact
+JSON bytes and 1,703,029 gzip bytes. Completed SAT and UNSAT cases together
+consume only the remainder. These prefixes are exact relations, but their future
+reuse benefit has not been measured. Simply refusing every plan with an oversized
+later bag would also lose early empty-message refutations, as a retained test
+shows. The next step is therefore input-driven representation choice and charged
+admission or reuse of completed interfaces, with early refutations preserved,
+rather than an unqualified increase of limits. Preprocessing, cumulative storage
+and efficient unrestricted expansion remain open.
+
+All 2,755 full and sixteen focused tests pass. Independent audits reproduce
+4,008 small CNFs, 19,630 exact message projections, 26,410 message prefixes and
+8,016 budget-limited checks. They include every two-variable clause set,
+three-variable sets of at most three clauses, signed sparse mixtures and mixed
+clauses on four to six variables. Complete results agree with exhaustive Boolean
+truth, and each message agrees with independent projection of its raw-clause
+subtree under two reversed orders. Validation preserves 258 earlier manifests,
+86,118 artifact entries, 1,396 scientific sources, all 95 earlier proof blocks
+and three publication snapshots. Four scientific files and the proposition above
+extend the record.

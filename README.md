@@ -28,6 +28,14 @@ classes.
 
 ## Paper
 
+[Full-Boolean separator coverage](research/full-boolean-separators.md): every valid
+CNF has an exact clause-factor representation, with width and budgets explicit.
+Choice and Boolean routes answer **58/110 and 76/110**, with **84/110 in their
+observed union**. All eight previously unsupported ternary controls close, but
+eight cases still favor the compact choice route. Unresolved Boolean prefixes
+dominate cost; complete syntax support does not make unrestricted SAT efficient.
+All **2,755 tests pass**.
+
 [Explain cyclic choices with exact separator tables](research/choice-separator-messages.md):
 the five retained nonclique cases now have checked structural explanations.
 Fresh generated control coverage grows **3/16 → 12/16**; the old control panel

@@ -19437,6 +19437,158 @@ all 96 proof blocks and three publication snapshots. Four frozen source files
 and these new observations extend the record; no additional theorem or Lean
 refinement of the Python implementation is asserted.
 
+\subsection{Mixed exact interfaces in one separator decomposition}
+\label{sec:mixed-separator}
+
+The preceding clause/table comparison left complementary representation failures.
+We now let one source-bound Boolean plan compose both kinds of separator messages,
+and compare it with actually running the whole-source clause route followed by
+the table route after an unknown result. This reuses the exact projection
+identities above; it is an implementation and measured composition result, not
+a new tractability theorem. Normalization, the primal graph, clause ownership,
+elimination order and all child scopes remain checked against the source.
+
+A table parent evaluates owned clauses and incoming CNF messages directly, and
+looks up incoming tables, for both values of its eliminated variable. Thus a CNF
+child need not first become a separately stored truth table. A clause parent
+converts incoming nonconstant tables to CNF: for every missing tuple, add the
+clause falsified by exactly that tuple. The conjunction excludes precisely the
+missing assignments. A full live table becomes the empty CNF, and an empty live
+table becomes a single empty clause. The checker validates every incoming table
+before rebuilding its conversion and all opposing resolution pairs. Both
+interfaces preserve the complete relation, including assignments not represented
+by a selected SAT witness.
+
+Induction on the checked elimination plan gives the same exact subtree projection
+for each message tag. A false checked message proves UNSAT even on a proper
+prefix. A nonfalse incomplete prefix stays unknown. Complete non-refuting
+messages reconstruct a raw-source model in reverse order. A small nonconstant
+table may therefore pass an exact unit constraint into a much wider clause region;
+refusing that interface would lose an otherwise compact decomposition.
+
+The fixed selection rule compares the clause input/output bound with the number
+of table bag assignments. If both representations are admitted, it selects clauses
+only when their bound is smaller; otherwise it selects tables. If one is admitted
+it uses that one, and if neither is admitted it retains an unknown prefix. These
+scores have different units and are not equal-CPU estimates. Labels and known
+answers never enter selection. The inherited caps are 200,000 total table
+assignments, 65,536 per table bag, 2,000,000 clause work units, 65,536 opposing
+pairs per clause message, 200,000 retained clause/literal units and 1,000,000
+ordering pair tests. An additional 200,000-unit conversion allowance reserves
+\[
+  2^{|S|}+\bigl(2^{|S|}-|R|\bigr)(1+|S|)
+\]
+for a nonconstant table $R$ on separator $S$, before enumerating its blocking
+clauses. Copied live-table cells, source scans, selection, predicate work and
+checking are separately counted, not bounded by this reservation. Conversions
+built for ultimately unchosen clause proposals still consume discovery's allowance.
+
+If an entire table plan fits both assignment caps, the mixed route always has its
+table option available: its table charges are a subset of that full plan. This
+conditional observation does not prove dominance over early-refuting table
+prefixes or over arbitrary clause plans. Earlier choices can make later
+conversions expensive. Conversion, clause growth and truth-table growth can all
+be exponential. Cross-edit reuse, cumulative preprocessing and efficient
+unrestricted SAT remain separate obligations.
+
+All 126 preceding inputs remain exposed. Sixteen fresh mixtures are generated
+only after freezing the four scientific files and protocol. Each combines a
+freshly sampled sixteen-variable random 3-CNF core, at four clauses per variable,
+with a wide clause on 24, 32, 40 or 48 new variables. Shapes are disjoint,
+one binary bridge, four shared binary interfaces, and a bridged core with an
+inconsistent parity cycle. Signed sparse renaming and shuffled clause/literal
+orders are applied without outcome filtering. These are designed mixtures,
+not a representative external sample. Both methods retain their attempted
+certificates and unknown prefixes. Two opposite-order construction trials and
+four constructor-disabled cold replays charge the complete measured pipeline;
+OS caches are not flushed and earlier acquisition/storage, preparation and
+independent audits remain additional.
+
+The sequential baseline answers 91/142 cases and the mixed method 112/142:
+91 shared, 21 mixed-only, zero sequential-only and thirty jointly unresolved.
+Observed containment on this panel is not a general dominance claim. All six
+external table answers and all eleven earlier clause-only controls are retained.
+Mixed also closes the previously unresolved 24-variable random 3-CNF control.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Stratum & Sequential answers & Mixed answers & Inputs \\
+\midrule
+Exposed external panel & 6 & 10 & 37 \\
+Retained nonclique path & 1 & 1 & 1 \\
+Earlier constructed controls & 40 & 40 & 40 \\
+Previous interface controls & 16 & 16 & 16 \\
+Previous Boolean controls & 15 & 15 & 16 \\
+Previous clause controls & 13 & 14 & 16 \\
+Fresh mixtures & 0 & 16 & 16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All sixteen fresh mixtures close: ten SAT and six UNSAT, including connected
+interfaces and disconnected controls. Four exposed external cases gain complete
+mixed explanations: e000, e001, e025 and e026. The first two are SATLIB
+\texttt{uf20-01.cnf} and \texttt{uf20-010.cnf}; the latter two are respectively
+a signed permutation and an edit of e000. These are two originals plus two related
+controls, not four independent observations. Earlier retained runs already had
+checked SAT models for all four. The gain is a structural explanation within
+this recent route comparison, not a first historical SAT verdict. Their mixed
+certificates use respectively 7/13, 5/15, 8/12 and 7/13 clause/table messages,
+with 16,382, 65,534, 32,760 and 16,382 table assignments. The pure-table route
+had stopped at the total-state cap for three and the bag cap for e001.
+
+On the old 110-input comparison, retaining the compact choice route alongside
+mixed messages raises that recent structural union from 84/110 to 88/110. Its
+unresolved external set falls from 26 to 22. The broader historical record and
+its already checked witnesses are preserved, not relabelled. On the full current
+panel, the mixed route has 22 representation-limit and eight ordering-limit stops.
+No valid source syntax is rejected. These failures do not establish that a cheaper
+order or representation is impossible.
+
+Across all 142 cases, mean discovery is 19.84706 seconds for sequential attempts
+versus 14.13801 for mixed messages; extra checking is 7.81694 versus 5.61156 seconds.
+Encoding, gzip and writing cost 7.51564 versus 0.71778 seconds, with process wall
+times 35.30338 versus 20.63860 seconds. Compact JSON occupies 60,511,897 versus
+7,834,623 bytes; gzip occupies 2,705,024 versus 649,150 bytes. Cold worker replay
+costs 8.23310 versus 5.78553 seconds, and cold process wall time 8.36092 versus
+5.90039 seconds. Construction peak RSS is 99,270,656 versus 53,428,224 bytes;
+replay peaks are 90,832,896 versus 50,380,800 bytes. Different answer sets,
+retained traces and the additional conversion allowance limit timing inferences.
+
+There is no uniform per-case speedup. A posthoc slice of the 91 shared answers,
+without changing policy, gives discovery 2.71700 versus 2.83007 seconds (slower),
+extra checking 1.12541 versus 1.09916 seconds, JSON 3,302,879 versus 1,506,173 bytes,
+and gzip 214,434 versus 91,829 bytes. Fresh mixtures cost 1.54356 versus 1.60319
+seconds of discovery and 0.23354 versus 0.48331 seconds of extra checking, buying
+sixteen complete answers. Unknown mixed prefixes still consume 4.91163 discovery
+seconds and 5,741,704 JSON bytes; their future reuse value is unmeasured.
+
+The cost census identifies a concrete next gap. Discovery reserves 2,391,213
+units for table-to-CNF conversions, but checking the accepted certificates
+reconstructs only 3,118 units. Most converted proposals were never selected as
+clause messages. These are structural work counts, not an inferred runtime saving.
+Next, separate admission and representation selection from actual blocking-clause
+construction, while preserving the unary-table/wide-clause interface and every
+retained regression. Measure saved conversion work against added selection costs,
+then return to the 22 unresolved external interactions and the ordering stops.
+Repeated optimization of solved controls does not close unrestricted coverage.
+
+All 2,791 full and twenty focused tests pass. Independent audits reproduce 4,008
+small CNFs, 39,260 raw-clause subtree projections, 52,820 message prefixes and
+8,016 capped outcomes. Two reversed orders with both alternating representation
+phases test 11,973 interfaces in each cross-format direction. Every complete small
+result agrees with exhaustive Boolean truth. Conversion and local-predicate
+helpers are shared by producer and checker; the independent raw-clause audit
+tests their semantics. Four cold replays disable discovery,
+selection and construction. Both measured arms use identical orders; every old
+126-input sequential decision, attempted certificate, diagnostic and discovery
+counter reproduces the preserved clause/table runs. Validation preserves 260
+manifests, 87,108 artifact entries, all 1,404 prior scientific sources, all 96
+proof blocks and three publication snapshots. Four frozen source files extend
+the ledger; no new tractability theorem or Lean/Python refinement is claimed.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

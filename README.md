@@ -28,6 +28,13 @@ classes.
 
 ## Paper
 
+[Mixed exact separator messages](research/mixed-separator-messages.md) combine
+clauses and tables in one checked plan. Coverage improves **91/142 → 112/142**
+against sequential whole-source attempts, including **16/16 fresh mixtures**.
+Four retained external cases gain structural explanations (two originals and
+two derived controls); earlier SAT witnesses remain valid. All **2,791 tests pass**.
+Unused conversion proposals are the next measured cost gap.
+
 [Exact clause separator messages](research/clause-separator-messages.md) reuse
 Boolean elimination with compact CNF interfaces. Fresh control coverage improves
 **4/16 → 13/16**, but six exposed external cases remain table-only in this comparison. The two

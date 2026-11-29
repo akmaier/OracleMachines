@@ -12,7 +12,49 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation: exact clause messages expose representation tradeoffs
+## Current investigation: mixed messages expand exact structural coverage
+
+[Mixed separator messages](mixed-separator-messages.md) compose exact clauses
+and truth tables in one checked plan, with bounded table-to-CNF conversion.
+The comparison now measures an actual clause-first/table-fallback baseline,
+including attempted unknown prefixes, against per-bucket representation selection.
+
+Coverage is **91/142 → 112/142**: **21 mixed-only answers, no lost answer on this
+panel, 30 unresolved**. All sixteen fresh mixtures close (**10 SAT, 6 UNSAT**),
+versus none from sequential whole-source attempts. All six external table
+regressions and eleven earlier clause-only controls remain answered. A previously
+unresolved 24-variable random 3-CNF control also closes.
+
+Four retained external cases gain exact mixed explanations: **e000, e001, e025,
+e026**, comprising **two SATLIB originals and two derived controls**. Earlier
+runs already had checked SAT witnesses for these; these are structural gains in
+this comparison, not first historical verdicts. Keeping choices alongside mixed
+messages raises the recent old-panel union **84/110 → 88/110**, reducing its
+unresolved external set **26 → 22**. Broader historical results remain preserved.
+
+Mixed discovery/checking costs **14.13801/5.61156 s**, versus
+**19.84706/7.81694 s** sequentially; gzip bytes fall **2,705,024 → 649,150**.
+The caps and answer sets differ. On the 91 shared answers, discovery is slightly
+slower (**2.71700 → 2.83007 s**). Most proposed conversions are unused: construction
+reserves **2,391,213 units**, but accepted-certificate replay uses only **3,118**.
+This is a work-count diagnosis, not a promised timing improvement.
+
+**Next:** delay blocking-clause construction until a clause proposal is selected,
+while preserving exact cross-format interfaces and all new/old regression cases.
+Charge selection and conversion overhead, then address the **22 unresolved external
+interactions** and **eight ordering stops**. A smaller conversion bill alone does
+not cover those cases. Cross-edit reuse, accumulated preprocessing/storage and
+efficient unrestricted SAT remain open.
+
+All **2,791 full and 20 focused tests pass**. Independent audits reproduce **4,008
+CNFs, 39,260 projections, 52,820 prefixes and 8,016 budget checks**, including
+11,973 interfaces in each cross-format direction. Four cold replays disable
+constructors and selection. Validation preserves **260 manifests, 87,108 artifact
+entries, 1,404 prior scientific sources, 96 proof blocks and three publication
+snapshots**. Resume `experiments/results/cnf-mixed-separator/checkpoint.json`,
+key `mixed_separator`.
+
+## Previous investigation: exact clause messages expose representation tradeoffs
 
 [Clause separator messages](clause-separator-messages.md) reuse the earlier exact
 existential-resolution identity inside the full-Boolean separator plan. Both

@@ -1,0 +1,202 @@
+{
+  "conversion": {
+    "accepted_certificate_replay_units": 3118,
+    "checked_input_cells": 6592,
+    "discovery_input_cells_including_internal_check": 332563,
+    "discovery_reserved_units": 2391213
+  },
+  "external_provenance": {
+    "e000": {
+      "description": {
+        "archive_bytes": 323695,
+        "archive_sha256": "be2835295e8500bb28f0314eba70bd0deaff1250b187260f7b6d0772bdf111a5",
+        "bytes": 1169,
+        "group": "uf20",
+        "header": {
+          "clauses": 91,
+          "variables": 20
+        },
+        "kind": "original",
+        "member": "uf20-01.cnf",
+        "path": "/Users/maier/Documents/code/OracleMachines/experiments/results/cnf-external-cutsets/raw/uf20-uf20-01.cnf",
+        "publisher_answer": true,
+        "sha256": "bbb43578ee4f0634de44a7632b6df4ee6b9204f1c82e77660616b0891b00eb24",
+        "url": "https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/uf20-91.tar.gz"
+      },
+      "historical_sat_witness_exists": true
+    },
+    "e001": {
+      "description": {
+        "archive_bytes": 323695,
+        "archive_sha256": "be2835295e8500bb28f0314eba70bd0deaff1250b187260f7b6d0772bdf111a5",
+        "bytes": 1138,
+        "group": "uf20",
+        "header": {
+          "clauses": 91,
+          "variables": 20
+        },
+        "kind": "original",
+        "member": "uf20-010.cnf",
+        "path": "/Users/maier/Documents/code/OracleMachines/experiments/results/cnf-external-cutsets/raw/uf20-uf20-010.cnf",
+        "publisher_answer": true,
+        "sha256": "63eaf772326a657b653d9c80e8df3715a298d621392cff0dfff281cc5486e35a",
+        "url": "https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/uf20-91.tar.gz"
+      },
+      "historical_sat_witness_exists": true
+    },
+    "e025": {
+      "description": {
+        "group": "uf20",
+        "kind": "signed-permutation",
+        "original": "e000",
+        "publisher_answer": true,
+        "scope": "Label transported under signed permutation only; edited truth unknown. Derived control, not independent external sample."
+      },
+      "historical_sat_witness_exists": true
+    },
+    "e026": {
+      "description": {
+        "group": "uf20",
+        "kind": "edit",
+        "original": "e000",
+        "publisher_answer": null,
+        "scope": "Label transported under signed permutation only; edited truth unknown. Derived control, not independent external sample."
+      },
+      "historical_sat_witness_exists": true
+    }
+  },
+  "historical_witness_report": {
+    "path": "experiments/results/cnf-choice-witness/baseline-0/report.json",
+    "sha256": "1400e8b13e8af5aeeaff94844ab11d60d507f5deb03e2a11f2af775de1d50185"
+  },
+  "method": "Posthoc per-case phase sums, means over two repeats; no policy changes. Shared means both arms decide. Constructor conversion reservations include rejected/unchosen proposals; checker conversion units refer only to clause messages in the retained certificate. Recent110 is the recent structural-route comparison, not all historical SAT verdicts.",
+  "mixed": {
+    "decided": {
+      "cases": 112,
+      "gzip_bytes": 143658,
+      "json_bytes": 2092919,
+      "phases": {
+        "compression_seconds": 0.08625183440744877,
+        "discovery_seconds": 9.226376000791788,
+        "encoding_seconds": 0.012671794276684523,
+        "verification_seconds": 3.915331184864044,
+        "write_seconds": 0.013770200544968247
+      }
+    },
+    "fresh": {
+      "cases": 16,
+      "gzip_bytes": 26788,
+      "json_bytes": 275851,
+      "phases": {
+        "compression_seconds": 0.005491460207849741,
+        "discovery_seconds": 1.6031897498760372,
+        "encoding_seconds": 0.00175768812187016,
+        "verification_seconds": 0.4833142072893679,
+        "write_seconds": 0.0030387486331164837
+      }
+    },
+    "shared": {
+      "cases": 91,
+      "gzip_bytes": 91829,
+      "json_bytes": 1506173,
+      "phases": {
+        "compression_seconds": 0.06382618751376867,
+        "discovery_seconds": 2.830068855546415,
+        "encoding_seconds": 0.008973752614110708,
+        "verification_seconds": 1.09916070709005,
+        "write_seconds": 0.009470909601077437
+      }
+    },
+    "unknown": {
+      "cases": 30,
+      "gzip_bytes": 505492,
+      "json_bytes": 5741704,
+      "phases": {
+        "compression_seconds": 0.5632147323340178,
+        "discovery_seconds": 4.911631104070693,
+        "encoding_seconds": 0.03405435523018241,
+        "verification_seconds": 1.6962316879071295,
+        "write_seconds": 0.007820562925189734
+      }
+    }
+  },
+  "recent110_union": {
+    "choice_reused_from_parent": true,
+    "decided": 88,
+    "inputs": 110,
+    "remaining": [
+      "e004",
+      "e005",
+      "e006",
+      "e007",
+      "e008",
+      "e009",
+      "e010",
+      "e011",
+      "e017",
+      "e019",
+      "e020",
+      "e021",
+      "e022",
+      "e023",
+      "e024",
+      "e027",
+      "e028",
+      "e029",
+      "e030",
+      "e032",
+      "e035",
+      "e036"
+    ]
+  },
+  "sequential": {
+    "decided": {
+      "cases": 91,
+      "gzip_bytes": 214434,
+      "json_bytes": 3302879,
+      "phases": {
+        "compression_seconds": 0.36351808719336987,
+        "discovery_seconds": 2.716996834380552,
+        "encoding_seconds": 0.014750120230019093,
+        "verification_seconds": 1.125406684819609,
+        "write_seconds": 0.009482399094849825
+      }
+    },
+    "fresh": {
+      "cases": 16,
+      "gzip_bytes": 79229,
+      "json_bytes": 1143145,
+      "phases": {
+        "compression_seconds": 0.040042809676378965,
+        "discovery_seconds": 1.5435633521992713,
+        "encoding_seconds": 0.005369729595258832,
+        "verification_seconds": 0.23353679408319294,
+        "write_seconds": 0.003172627417370677
+      }
+    },
+    "shared": {
+      "cases": 91,
+      "gzip_bytes": 214434,
+      "json_bytes": 3302879,
+      "phases": {
+        "compression_seconds": 0.36351808719336987,
+        "discovery_seconds": 2.716996834380552,
+        "encoding_seconds": 0.014750120230019093,
+        "verification_seconds": 1.125406684819609,
+        "write_seconds": 0.009482399094849825
+      }
+    },
+    "unknown": {
+      "cases": 51,
+      "gzip_bytes": 2490590,
+      "json_bytes": 57209018,
+      "phases": {
+        "compression_seconds": 6.900102914078161,
+        "discovery_seconds": 17.130058166803792,
+        "encoding_seconds": 0.208103560609743,
+        "verification_seconds": 6.691533625358716,
+        "write_seconds": 0.019683605525642633
+      }
+    }
+  }
+}

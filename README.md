@@ -28,6 +28,13 @@ classes.
 
 ## Paper
 
+[Exact clause separator messages](research/clause-separator-messages.md) reuse
+Boolean elimination with compact CNF interfaces. Fresh control coverage improves
+**4/16 → 13/16**, but six exposed external cases remain table-only in this comparison. The two
+routes cover **91/126** in their observed union; the old three-route union remains
+**84/110**. Shared cases use less discovery/checking time and storage. All
+**2,771 tests pass**. Next: test mixed representations with conversion costs paid.
+
 [Full-Boolean separator coverage](research/full-boolean-separators.md): every valid
 CNF has an exact clause-factor representation, with width and budgets explicit.
 Choice and Boolean routes answer **58/110 and 76/110**, with **84/110 in their

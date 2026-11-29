@@ -19295,6 +19295,148 @@ subtree under two reversed orders. Validation preserves 258 earlier manifests,
 and three publication snapshots. Four scientific files and the proposition above
 extend the record.
 
+\subsection{Exact clause messages inside the Boolean separator plan}
+\label{sec:clause-separator}
+
+Explicit Boolean relations are not the only exact separator representation.
+We now reuse the existential-resolution identity from the earlier checked
+elimination experiment inside the source-bound plan of
+Section~\ref{sec:boolean-separator}. This is established variable elimination
+\citep{eenbiere2005}, not a new tractability theorem. The source graph, checked
+clause ownership, minimum-fill proposal and ordering cap remain identical to
+the table route. Only the message representation and its resource accounting
+change; earlier elimination, subsumption and Boolean-table results remain intact.
+
+For a pivot $x$, combine its owned clauses with all incoming messages. Write
+the resulting conjunction as neutral clauses $N$, positive clauses
+$x\lor P_i$, and negative clauses $\neg x\lor Q_j$, with all tails omitting
+$x$. Its exact existential projection is
+\[
+  N\;\land\;\bigwedge_{i,j}(P_i\lor Q_j).
+\]
+Tautological resolvents and exact duplicates may be removed. An empty clause
+makes this message false, while an empty clause list makes it true. For any
+separator assignment satisfying the projection, choose $x=\mathrm{false}$ if
+all positive tails hold. Otherwise a failed positive tail forces every negative
+tail to hold through the resolvents, so $x=\mathrm{true}$ works. The converse
+follows from the parent clauses. Applying this identity at every checked bucket
+preserves the exact subtree projection and full Boolean semantics, including
+positive interactions that cannot use one representative per demand.
+
+The checker scans the actual bucket clauses, enumerates every opposing pair,
+retains every neutral clause and compares the complete canonical message. It
+never calls the constructor's partition or projection routines. A checked empty
+clause in any prefix proves UNSAT; a nonempty incomplete prefix remains unknown.
+Complete non-refuting messages reconstruct a model in reverse order, followed
+by a raw-source check. No unclassified clause, omitted pair or unchecked model
+is treated as a solved interaction.
+
+The new limits reserve 2,000,000 input/output work units, at most 65,536 opposing
+pairs per message, and 200,000 retained clause/literal units. A clause contributes
+one plus its literal count. Before construction, the output bound includes every
+candidate resolvent, even those later discarded as tautologies or duplicates.
+This conservative reservation can reject a compact final relation. The inherited
+ordering cap is 1,000,000 pair tests. These units differ from the table route's
+assignment limits and do not define equal CPU budgets. Parsing, graph creation,
+ordering, independent checking, copying, persistence and cumulative storage are
+additional. Clause growth can be exponential; a smaller representation for one
+family does not supply efficient unrestricted SAT.
+
+All 110 preceding inputs are retained as exposed. Sixteen fresh controls are
+generated after the scientific-source and protocol freeze at 12, 24, 36 and
+48 variables: paired wide clauses, their unit-refuted versions, mixed-sign
+window clauses with a positive wide edit, and unconditioned random 3-CNF at
+four clauses per variable. Signed sparse renaming and shuffled clause/literal
+orders hide the generator labels from both routes. No outcome is filtered.
+These designed controls and the old external panel (25 originals plus twelve
+derived cases) are not a representative independent SAT sample. Two opposite-order
+construction trials and four constructor-disabled cold replays charge discovery,
+extra checking, serialization, compression, writes, RSS and process startup.
+OS caches are not flushed; earlier acquisition/storage, panel preparation and
+independent audits remain additional.
+
+
+The table route answers 80/126 cases and clause messages answer 85/126. Their
+observed union is 91/126: 74 shared answers, eleven clause-only answers, six
+table-only answers and 35 jointly unresolved cases. The union is a comparison,
+not a measured dispatcher. All six table-only cases are on the exposed external
+panel: five SAT inputs and one UNSAT input. Their maximum separator sizes are
+9--15, but four reach the opposing-pair limit and two reach conservative message
+reservation. This is a retained counterexample to replacing tables everywhere.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Stratum & Table & Clause & Observed union & Inputs \\
+\midrule
+Exposed external panel & 6 & 0 & 6 & 37 \\
+Retained nonclique path & 1 & 1 & 1 & 1 \\
+Earlier constructed controls & 40 & 40 & 40 & 40 \\
+Previous interface controls & 16 & 16 & 16 & 16 \\
+Previous Boolean controls & 13 & 15 & 15 & 16 \\
+Fresh clause controls & 4 & 13 & 13 & 16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the sixteen fresh controls, clause messages add nine answers: paired wide
+clauses, their unit refutations and window clauses with a wide edit at 24, 36 and
+48 variables. These include three UNSAT results; the gain is not only a
+pure-literal SAT shortcut. Successful symbolic plans reach separator size 47.
+The 24-, 36- and 48-variable random 3-CNFs remain unresolved; the twelve-variable
+random case is shared. Among the old Boolean controls, the 24- and 48-variable
+single clauses now close. The trivially satisfiable 72-variable single clause
+still hits the inherited ordering cap. The clause route's 41 unknowns split
+into eighteen pair-limit, fifteen message-limit and eight ordering stops.
+
+The historical distinction matters. On the old 110 inputs, the earlier choice
+route plus both Boolean representations still cover exactly 84/110, using the
+preserved choice results from the parent checkpoint. The two additional old
+Boolean answers were already handled by choices. All 26 earlier joint failures
+remain unresolved. This checkpoint improves compact structural descriptions and
+the fresh-control comparison; it does not add historical portfolio coverage or
+new external benchmark decisions. A new three-way dispatcher is not measured.
+
+Across all 126 inputs, mean discovery is 14.91948 seconds for tables versus
+4.08163 for clause messages; extra checking is 6.35921 versus 1.14481 seconds.
+Encoding, gzip and writing cost 7.16612 versus 0.43420 seconds, with process wall
+times 28.54912 versus 5.77313 seconds. Compact JSON occupies 57,116,554 versus
+4,945,560 bytes; gzip occupies 2,121,083 versus 585,129 bytes. Unknown markers and
+incomplete exact prefixes are counted in storage, not decision coverage.
+Different caps and answer sets prevent a universal speedup inference.
+
+Cold worker replay costs 6.78467 versus 1.27133 seconds, and cold process wall
+time 6.88969 versus 1.37108 seconds. Construction peak RSS is 113,770,496 versus
+51,462,144 bytes; replay peaks are 95,289,344 versus 50,561,024 bytes. A posthoc
+slice of the 74 shared answers, with no policy changes, gives discovery
+0.68299 versus 0.40970 seconds, extra checking 0.25600 versus 0.13044 seconds,
+JSON 2,697,205 versus 479,526 bytes, and gzip 115,723 versus 67,615 bytes. This
+supports a local saving on shared cases. It does not establish an efficient
+portfolio policy. Unknown clause prefixes still use 3.28087 of 4.08163 discovery
+seconds and 4,386,278 of 4,945,560 JSON bytes.
+
+The next experiment should mix exact message representations under a charged
+conversion policy: use clauses while their output remains compact, and tables
+when a small separator makes clause growth wasteful. The six table-only external
+cases and wide clause-only controls are mandatory regressions. Recognition,
+conversion, verification and storage must be paid. Conservative reservation may
+also reject heavily redundant output; earlier subsumption lemmas remain available,
+together with their retained negative cost results. Ordering failures, cross-edit
+reuse, wider distributions, preprocessing and efficient unrestricted expansion
+remain open. Complete syntax coverage does not settle those obligations.
+
+All 2,771 full and sixteen focused tests pass. Independent audits reproduce 4,008
+small CNFs, 19,630 exact subtree projections, 26,410 message prefixes and 8,016
+capped outcomes, using exhaustive Boolean truth and two reversed orders. The
+checker independently validates every opposing pair; cold replay disables message
+construction and ordering discovery. Both routes use identical checked orders,
+and all 110 preceding table results, counters and diagnostics reproduce. Validation
+preserves 259 manifests, 86,581 artifact entries, all 1,400 scientific sources,
+all 96 proof blocks and three publication snapshots. Four frozen source files
+and these new observations extend the record; no additional theorem or Lean
+refinement of the Python implementation is asserted.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

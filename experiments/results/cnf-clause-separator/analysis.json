@@ -1,0 +1,2608 @@
+{
+  "accounting": "Two opposite-order fresh construction processes per arm and four constructor-disabled fresh replay processes. Discovery includes internal checking. Extra checking, encoding/gzip/write, ordering, width, reserved resolution work, retained clauses/literals, RSS and process startup charged separately. No presolver, fallback or labels. No OS cache flush. Earlier acquisition/storage, panel generation and independent audits are additional. Symbolic and table caps are different work units, not matched CPU budgets.",
+  "arms": {
+    "clause": {
+      "cold_peak_rss_bytes": 50561024,
+      "cold_process_seconds": 1.3710822712164372,
+      "cold_worker_seconds": 1.271331520518288,
+      "gzip_bytes": 585129,
+      "json_bytes": 4945560,
+      "peak_rss_bytes": 51462144,
+      "phases": {
+        "compression_seconds": 0.385520693147555,
+        "discovery_seconds": 4.0816250771749765,
+        "encoding_seconds": 0.034936190815642476,
+        "verification_seconds": 1.1448066888842732,
+        "write_seconds": 0.013741317205131054
+      },
+      "process_wall_seconds": 5.773131541907787,
+      "strata": {
+        "exposed-boolean-controls": {
+          "cases": 16,
+          "sat": 11,
+          "unknown": 1,
+          "unsat": 4
+        },
+        "exposed-controls": {
+          "cases": 40,
+          "sat": 23,
+          "unknown": 0,
+          "unsat": 17
+        },
+        "exposed-interface-controls": {
+          "cases": 16,
+          "sat": 16,
+          "unknown": 0,
+          "unsat": 0
+        },
+        "external": {
+          "cases": 37,
+          "sat": 0,
+          "unknown": 37,
+          "unsat": 0
+        },
+        "fresh-controls": {
+          "cases": 16,
+          "sat": 9,
+          "unknown": 3,
+          "unsat": 4
+        },
+        "regression": {
+          "cases": 1,
+          "sat": 1,
+          "unknown": 0,
+          "unsat": 0
+        }
+      }
+    },
+    "table": {
+      "cold_peak_rss_bytes": 95289344,
+      "cold_process_seconds": 6.889690709300339,
+      "cold_worker_seconds": 6.784673895686865,
+      "gzip_bytes": 2121083,
+      "json_bytes": 57116554,
+      "peak_rss_bytes": 113770496,
+      "phases": {
+        "compression_seconds": 6.959875083062798,
+        "discovery_seconds": 14.91948304278776,
+        "encoding_seconds": 0.18545572832226753,
+        "verification_seconds": 6.359209601767361,
+        "write_seconds": 0.020787295186892152
+      },
+      "process_wall_seconds": 28.549116000067443,
+      "strata": {
+        "exposed-boolean-controls": {
+          "cases": 16,
+          "sat": 9,
+          "unknown": 3,
+          "unsat": 4
+        },
+        "exposed-controls": {
+          "cases": 40,
+          "sat": 23,
+          "unknown": 0,
+          "unsat": 17
+        },
+        "exposed-interface-controls": {
+          "cases": 16,
+          "sat": 16,
+          "unknown": 0,
+          "unsat": 0
+        },
+        "external": {
+          "cases": 37,
+          "sat": 5,
+          "unknown": 31,
+          "unsat": 1
+        },
+        "fresh-controls": {
+          "cases": 16,
+          "sat": 3,
+          "unknown": 12,
+          "unsat": 1
+        },
+        "regression": {
+          "cases": 1,
+          "sat": 1,
+          "unknown": 0,
+          "unsat": 0
+        }
+      }
+    }
+  },
+  "clause_details": [
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 8,
+        "completed_owned_clauses": 69,
+        "edges": 147,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 90,
+        "reason": "pair-limit",
+        "reserved_work": 33154,
+        "retained_clause_units": 15141,
+        "retained_clauses": 2201,
+        "retained_literals": 12940,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e000"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 6,
+        "completed_owned_clauses": 60,
+        "edges": 153,
+        "maximum_separator_size": 16,
+        "normalized_clauses": 91,
+        "reason": "message-limit",
+        "reserved_work": 55656,
+        "retained_clause_units": 17512,
+        "retained_clauses": 2538,
+        "retained_literals": 14974,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e001"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 6,
+        "completed_owned_clauses": 53,
+        "edges": 151,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 90,
+        "reason": "pair-limit",
+        "reserved_work": 150749,
+        "retained_clause_units": 21593,
+        "retained_clauses": 2908,
+        "retained_literals": 18685,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e002"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 7,
+        "completed_owned_clauses": 63,
+        "edges": 150,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 91,
+        "reason": "message-limit",
+        "reserved_work": 92962,
+        "retained_clause_units": 20908,
+        "retained_clauses": 2963,
+        "retained_literals": 17945,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e003"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 17,
+        "completed_owned_clauses": 142,
+        "edges": 514,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 218,
+        "reason": "pair-limit",
+        "reserved_work": 200067,
+        "retained_clause_units": 97721,
+        "retained_clauses": 11116,
+        "retained_literals": 86605,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e004"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 14,
+        "completed_owned_clauses": 132,
+        "edges": 510,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "pair-limit",
+        "reserved_work": 216904,
+        "retained_clause_units": 95072,
+        "retained_clauses": 10525,
+        "retained_literals": 84547,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e005"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 18,
+        "completed_owned_clauses": 149,
+        "edges": 497,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "message-limit",
+        "reserved_work": 191765,
+        "retained_clause_units": 103490,
+        "retained_clauses": 11193,
+        "retained_literals": 92297,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e006"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 17,
+        "completed_owned_clauses": 149,
+        "edges": 508,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 218,
+        "reason": "message-limit",
+        "reserved_work": 28160,
+        "retained_clause_units": 17987,
+        "retained_clauses": 2664,
+        "retained_literals": 15323,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e007"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 13,
+        "completed_owned_clauses": 124,
+        "edges": 497,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "message-limit",
+        "reserved_work": 21570,
+        "retained_clause_units": 13908,
+        "retained_clauses": 2155,
+        "retained_literals": 11753,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e008"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 17,
+        "completed_owned_clauses": 147,
+        "edges": 494,
+        "maximum_separator_size": 34,
+        "normalized_clauses": 217,
+        "reason": "message-limit",
+        "reserved_work": 74740,
+        "retained_clause_units": 46880,
+        "retained_clauses": 5912,
+        "retained_literals": 40968,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e009"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 15,
+        "completed_owned_clauses": 137,
+        "edges": 504,
+        "maximum_separator_size": 36,
+        "normalized_clauses": 218,
+        "reason": "pair-limit",
+        "reserved_work": 111463,
+        "retained_clause_units": 58314,
+        "retained_clauses": 6954,
+        "retained_literals": 51360,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e010"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 15,
+        "completed_owned_clauses": 146,
+        "edges": 506,
+        "maximum_separator_size": 34,
+        "normalized_clauses": 218,
+        "reason": "message-limit",
+        "reserved_work": 107148,
+        "retained_clause_units": 55543,
+        "retained_clauses": 6996,
+        "retained_literals": 48547,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e011"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 51,
+        "completed_owned_clauses": 235,
+        "edges": 270,
+        "maximum_separator_size": 26,
+        "normalized_clauses": 300,
+        "reason": "pair-limit",
+        "reserved_work": 144217,
+        "retained_clause_units": 22686,
+        "retained_clauses": 3759,
+        "retained_literals": 18927,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e012"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 52,
+        "completed_owned_clauses": 235,
+        "edges": 270,
+        "maximum_separator_size": 21,
+        "normalized_clauses": 300,
+        "reason": "pair-limit",
+        "reserved_work": 139834,
+        "retained_clause_units": 41051,
+        "retained_clauses": 5780,
+        "retained_literals": 35271,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e013"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 58,
+        "completed_owned_clauses": 260,
+        "edges": 270,
+        "maximum_separator_size": 29,
+        "normalized_clauses": 300,
+        "reason": "pair-limit",
+        "reserved_work": 119217,
+        "retained_clause_units": 41929,
+        "retained_clauses": 6191,
+        "retained_literals": 35738,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e014"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 44,
+        "completed_owned_clauses": 189,
+        "edges": 270,
+        "maximum_separator_size": 19,
+        "normalized_clauses": 300,
+        "reason": "message-limit",
+        "reserved_work": 71859,
+        "retained_clause_units": 7974,
+        "retained_clauses": 1410,
+        "retained_literals": 6564,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e015"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 64,
+        "answer": null,
+        "completed_messages": 42,
+        "completed_owned_clauses": 251,
+        "edges": 162,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 254,
+        "reason": "pair-limit",
+        "reserved_work": 114920,
+        "retained_clause_units": 13845,
+        "retained_clauses": 1990,
+        "retained_literals": 11855,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e016"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 350,
+        "answer": null,
+        "edges": 786,
+        "normalized_clauses": 1149,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e017"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 68,
+        "answer": null,
+        "completed_messages": 46,
+        "completed_owned_clauses": 266,
+        "edges": 173,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 270,
+        "reason": "message-limit",
+        "reserved_work": 157465,
+        "retained_clause_units": 12021,
+        "retained_clauses": 1665,
+        "retained_literals": 10356,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e018"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 350,
+        "answer": null,
+        "edges": 794,
+        "normalized_clauses": 1157,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e019"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 110,
+        "answer": null,
+        "edges": 1045,
+        "normalized_clauses": 561,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e020"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 42,
+        "answer": null,
+        "completed_messages": 15,
+        "completed_owned_clauses": 85,
+        "edges": 231,
+        "maximum_separator_size": 27,
+        "normalized_clauses": 133,
+        "reason": "message-limit",
+        "reserved_work": 69507,
+        "retained_clause_units": 21960,
+        "retained_clauses": 1830,
+        "retained_literals": 20130,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e021"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 56,
+        "answer": null,
+        "completed_messages": 16,
+        "completed_owned_clauses": 109,
+        "edges": 364,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 204,
+        "reason": "message-limit",
+        "reserved_work": 98378,
+        "retained_clause_units": 25792,
+        "retained_clauses": 2111,
+        "retained_literals": 23681,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e022"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": null,
+        "edges": 540,
+        "normalized_clauses": 297,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e023"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "edges": 765,
+        "normalized_clauses": 415,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e024"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 7,
+        "completed_owned_clauses": 67,
+        "edges": 147,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 90,
+        "reason": "pair-limit",
+        "reserved_work": 110760,
+        "retained_clause_units": 26217,
+        "retained_clauses": 3562,
+        "retained_literals": 22655,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e025"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 20,
+        "answer": null,
+        "completed_messages": 8,
+        "completed_owned_clauses": 68,
+        "edges": 146,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 89,
+        "reason": "pair-limit",
+        "reserved_work": 47631,
+        "retained_clause_units": 17699,
+        "retained_clauses": 2504,
+        "retained_literals": 15195,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e026"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 16,
+        "completed_owned_clauses": 135,
+        "edges": 514,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 218,
+        "reason": "pair-limit",
+        "reserved_work": 190005,
+        "retained_clause_units": 91946,
+        "retained_clauses": 10319,
+        "retained_literals": 81627,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e027"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 17,
+        "completed_owned_clauses": 142,
+        "edges": 513,
+        "maximum_separator_size": 33,
+        "normalized_clauses": 217,
+        "reason": "pair-limit",
+        "reserved_work": 200067,
+        "retained_clause_units": 97721,
+        "retained_clauses": 11116,
+        "retained_literals": 86605,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e028"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 13,
+        "completed_owned_clauses": 124,
+        "edges": 497,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 218,
+        "reason": "message-limit",
+        "reserved_work": 21570,
+        "retained_clause_units": 13908,
+        "retained_clauses": 2155,
+        "retained_literals": 11753,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e029"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 50,
+        "answer": null,
+        "completed_messages": 13,
+        "completed_owned_clauses": 123,
+        "edges": 494,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 217,
+        "reason": "message-limit",
+        "reserved_work": 20332,
+        "retained_clause_units": 13257,
+        "retained_clauses": 2035,
+        "retained_literals": 11222,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e030"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 44,
+        "completed_owned_clauses": 208,
+        "edges": 270,
+        "maximum_separator_size": 31,
+        "normalized_clauses": 300,
+        "reason": "pair-limit",
+        "reserved_work": 91436,
+        "retained_clause_units": 21083,
+        "retained_clauses": 3171,
+        "retained_literals": 17912,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e031"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 90,
+        "answer": null,
+        "completed_messages": 51,
+        "completed_owned_clauses": 234,
+        "edges": 270,
+        "maximum_separator_size": 26,
+        "normalized_clauses": 299,
+        "reason": "pair-limit",
+        "reserved_work": 133517,
+        "retained_clause_units": 20392,
+        "retained_clauses": 3461,
+        "retained_literals": 16931,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e032"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 64,
+        "answer": null,
+        "completed_messages": 40,
+        "completed_owned_clauses": 244,
+        "edges": 162,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 254,
+        "reason": "pair-limit",
+        "reserved_work": 108820,
+        "retained_clause_units": 13165,
+        "retained_clauses": 1893,
+        "retained_literals": 11272,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e033"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 64,
+        "answer": null,
+        "completed_messages": 42,
+        "completed_owned_clauses": 250,
+        "edges": 162,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 253,
+        "reason": "pair-limit",
+        "reserved_work": 114909,
+        "retained_clause_units": 13845,
+        "retained_clauses": 1990,
+        "retained_literals": 11855,
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e034"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 110,
+        "answer": null,
+        "edges": 1045,
+        "normalized_clauses": 561,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e035"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 110,
+        "answer": null,
+        "edges": 1044,
+        "normalized_clauses": 560,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "external",
+      "id": "e036"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 6,
+        "answer": true,
+        "completed_messages": 6,
+        "completed_owned_clauses": 7,
+        "edges": 7,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 7,
+        "reason": "complete",
+        "reserved_work": 31,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "regression",
+      "id": "nonclique-path"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 12,
+        "edges": 20,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 12,
+        "reason": "complete",
+        "reserved_work": 40,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": false,
+        "completed_messages": 6,
+        "completed_owned_clauses": 14,
+        "edges": 27,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 19,
+        "reason": "empty-message",
+        "reserved_work": 303,
+        "retained_clause_units": 81,
+        "retained_clauses": 27,
+        "retained_literals": 54,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 16,
+        "edges": 24,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 16,
+        "reason": "complete",
+        "reserved_work": 301,
+        "retained_clause_units": 95,
+        "retained_clauses": 23,
+        "retained_literals": 72,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 18,
+        "answer": true,
+        "completed_messages": 18,
+        "completed_owned_clauses": 27,
+        "edges": 39,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 27,
+        "reason": "complete",
+        "reserved_work": 538,
+        "retained_clause_units": 167,
+        "retained_clauses": 41,
+        "retained_literals": 126,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": false,
+        "completed_messages": 12,
+        "completed_owned_clauses": 22,
+        "edges": 30,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 22,
+        "reason": "empty-message",
+        "reserved_work": 1304,
+        "retained_clause_units": 354,
+        "retained_clauses": 87,
+        "retained_literals": 267,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 15,
+        "answer": false,
+        "completed_messages": 14,
+        "completed_owned_clauses": 35,
+        "edges": 45,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 35,
+        "reason": "empty-message",
+        "reserved_work": 11690,
+        "retained_clause_units": 1409,
+        "retained_clauses": 312,
+        "retained_literals": 1097,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 14,
+        "edges": 22,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 14,
+        "reason": "complete",
+        "reserved_work": 118,
+        "retained_clause_units": 28,
+        "retained_clauses": 7,
+        "retained_literals": 21,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-ternary-edit-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 23,
+        "edges": 31,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 23,
+        "reason": "complete",
+        "reserved_work": 411,
+        "retained_clause_units": 123,
+        "retained_clauses": 40,
+        "retained_literals": 83,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-random-tree-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 14,
+        "edges": 22,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 14,
+        "reason": "complete",
+        "reserved_work": 107,
+        "retained_clause_units": 27,
+        "retained_clauses": 9,
+        "retained_literals": 18,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-random-tree-1"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 16,
+        "edges": 24,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 16,
+        "reason": "complete",
+        "reserved_work": 81,
+        "retained_clause_units": 12,
+        "retained_clauses": 3,
+        "retained_literals": 9,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "4-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 26,
+        "edges": 42,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 26,
+        "reason": "complete",
+        "reserved_work": 86,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 18,
+        "completed_owned_clauses": 30,
+        "edges": 51,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 35,
+        "reason": "empty-message",
+        "reserved_work": 462,
+        "retained_clause_units": 129,
+        "retained_clauses": 39,
+        "retained_literals": 90,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 32,
+        "edges": 48,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 32,
+        "reason": "complete",
+        "reserved_work": 716,
+        "retained_clause_units": 233,
+        "retained_clauses": 55,
+        "retained_literals": 178,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 35,
+        "edges": 51,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 35,
+        "reason": "complete",
+        "reserved_work": 637,
+        "retained_clause_units": 200,
+        "retained_clauses": 50,
+        "retained_literals": 150,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 24,
+        "completed_owned_clauses": 38,
+        "edges": 54,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 38,
+        "reason": "empty-message",
+        "reserved_work": 1527,
+        "retained_clause_units": 391,
+        "retained_clauses": 91,
+        "retained_literals": 300,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 23,
+        "completed_owned_clauses": 47,
+        "edges": 63,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 47,
+        "reason": "empty-message",
+        "reserved_work": 11592,
+        "retained_clause_units": 1475,
+        "retained_clauses": 326,
+        "retained_literals": 1149,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 30,
+        "edges": 46,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 30,
+        "reason": "complete",
+        "reserved_work": 286,
+        "retained_clause_units": 76,
+        "retained_clauses": 19,
+        "retained_literals": 57,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-ternary-edit-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 40,
+        "edges": 56,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 40,
+        "reason": "complete",
+        "reserved_work": 540,
+        "retained_clause_units": 144,
+        "retained_clauses": 45,
+        "retained_literals": 99,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-random-tree-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 24,
+        "completed_owned_clauses": 42,
+        "edges": 58,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 42,
+        "reason": "empty-message",
+        "reserved_work": 564,
+        "retained_clause_units": 168,
+        "retained_clauses": 56,
+        "retained_literals": 112,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-random-tree-1"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 43,
+        "edges": 59,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 43,
+        "reason": "complete",
+        "reserved_work": 528,
+        "retained_clause_units": 152,
+        "retained_clauses": 45,
+        "retained_literals": 107,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "8-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 54,
+        "edges": 86,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 54,
+        "reason": "complete",
+        "reserved_work": 178,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 21,
+        "completed_owned_clauses": 34,
+        "edges": 99,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 67,
+        "reason": "empty-message",
+        "reserved_work": 504,
+        "retained_clause_units": 141,
+        "retained_clauses": 42,
+        "retained_literals": 99,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 64,
+        "edges": 96,
+        "maximum_separator_size": 8,
+        "normalized_clauses": 64,
+        "reason": "complete",
+        "reserved_work": 1428,
+        "retained_clause_units": 480,
+        "retained_clauses": 116,
+        "retained_literals": 364,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 67,
+        "edges": 99,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 67,
+        "reason": "complete",
+        "reserved_work": 973,
+        "retained_clause_units": 296,
+        "retained_clauses": 74,
+        "retained_literals": 222,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 48,
+        "completed_owned_clauses": 70,
+        "edges": 102,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 70,
+        "reason": "empty-message",
+        "reserved_work": 1800,
+        "retained_clause_units": 501,
+        "retained_clauses": 122,
+        "retained_literals": 379,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 47,
+        "completed_owned_clauses": 79,
+        "edges": 111,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 79,
+        "reason": "empty-message",
+        "reserved_work": 11955,
+        "retained_clause_units": 1555,
+        "retained_clauses": 352,
+        "retained_literals": 1203,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 62,
+        "edges": 94,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 62,
+        "reason": "complete",
+        "reserved_work": 646,
+        "retained_clause_units": 181,
+        "retained_clauses": 45,
+        "retained_literals": 136,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-ternary-edit-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 89,
+        "edges": 121,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 89,
+        "reason": "complete",
+        "reserved_work": 945,
+        "retained_clause_units": 246,
+        "retained_clauses": 75,
+        "retained_literals": 171,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-random-tree-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 84,
+        "edges": 116,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 84,
+        "reason": "complete",
+        "reserved_work": 983,
+        "retained_clause_units": 253,
+        "retained_clauses": 79,
+        "retained_literals": 174,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-random-tree-1"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 22,
+        "completed_owned_clauses": 49,
+        "edges": 128,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 96,
+        "reason": "empty-message",
+        "reserved_work": 602,
+        "retained_clause_units": 165,
+        "retained_clauses": 54,
+        "retained_literals": 111,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "16-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 110,
+        "edges": 174,
+        "maximum_separator_size": 2,
+        "normalized_clauses": 110,
+        "reason": "complete",
+        "reserved_work": 362,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-private-path-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 6,
+        "completed_owned_clauses": 14,
+        "edges": 195,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 131,
+        "reason": "empty-message",
+        "reserved_work": 303,
+        "retained_clause_units": 81,
+        "retained_clauses": 27,
+        "retained_literals": 54,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-blocked-path-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 128,
+        "edges": 192,
+        "maximum_separator_size": 8,
+        "normalized_clauses": 128,
+        "reason": "complete",
+        "reserved_work": 2776,
+        "retained_clause_units": 964,
+        "retained_clauses": 236,
+        "retained_literals": 728,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-cycle-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 131,
+        "edges": 195,
+        "maximum_separator_size": 5,
+        "normalized_clauses": 131,
+        "reason": "complete",
+        "reserved_work": 1645,
+        "retained_clause_units": 488,
+        "retained_clauses": 122,
+        "retained_literals": 366,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-two-triangles-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 96,
+        "completed_owned_clauses": 134,
+        "edges": 198,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 134,
+        "reason": "empty-message",
+        "reserved_work": 2519,
+        "retained_clause_units": 680,
+        "retained_clauses": 167,
+        "retained_literals": 513,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-k4-tail-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 95,
+        "completed_owned_clauses": 143,
+        "edges": 207,
+        "maximum_separator_size": 9,
+        "normalized_clauses": 143,
+        "reason": "empty-message",
+        "reserved_work": 13857,
+        "retained_clause_units": 1856,
+        "retained_clauses": 418,
+        "retained_literals": 1438,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-k5-tail-0"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 126,
+        "edges": 190,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 126,
+        "reason": "complete",
+        "reserved_work": 1294,
+        "retained_clause_units": 364,
+        "retained_clauses": 91,
+        "retained_literals": 273,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-ternary-edit-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 86,
+        "completed_owned_clauses": 182,
+        "edges": 262,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 198,
+        "reason": "empty-message",
+        "reserved_work": 2629,
+        "retained_clause_units": 766,
+        "retained_clauses": 239,
+        "retained_literals": 527,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-random-tree-0"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 87,
+        "completed_owned_clauses": 166,
+        "edges": 243,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 179,
+        "reason": "empty-message",
+        "reserved_work": 1880,
+        "retained_clause_units": 529,
+        "retained_clauses": 166,
+        "retained_literals": 363,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-random-tree-1"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": false,
+        "completed_messages": 52,
+        "completed_owned_clauses": 89,
+        "edges": 237,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 173,
+        "reason": "empty-message",
+        "reserved_work": 713,
+        "retained_clause_units": 176,
+        "retained_clauses": 56,
+        "retained_literals": 120,
+        "syntax_covered": true
+      },
+      "group": "exposed-controls",
+      "id": "32-random-tree-2"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 38,
+        "edges": 54,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 38,
+        "reason": "complete",
+        "reserved_work": 1441,
+        "retained_clause_units": 500,
+        "retained_clauses": 111,
+        "retained_literals": 389,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 47,
+        "edges": 63,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 47,
+        "reason": "complete",
+        "reserved_work": 2788,
+        "retained_clause_units": 866,
+        "retained_clauses": 206,
+        "retained_literals": 660,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 28,
+        "answer": true,
+        "completed_messages": 28,
+        "completed_owned_clauses": 57,
+        "edges": 85,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 57,
+        "reason": "complete",
+        "reserved_work": 3813,
+        "retained_clause_units": 1043,
+        "retained_clauses": 229,
+        "retained_literals": 814,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 39,
+        "edges": 55,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 39,
+        "reason": "complete",
+        "reserved_work": 1539,
+        "retained_clause_units": 494,
+        "retained_clauses": 111,
+        "retained_literals": 383,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-8-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 82,
+        "edges": 114,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 82,
+        "reason": "complete",
+        "reserved_work": 3874,
+        "retained_clause_units": 1337,
+        "retained_clauses": 296,
+        "retained_literals": 1041,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 103,
+        "edges": 135,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 103,
+        "reason": "complete",
+        "reserved_work": 7419,
+        "retained_clause_units": 2364,
+        "retained_clauses": 570,
+        "retained_literals": 1794,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 56,
+        "answer": true,
+        "completed_messages": 56,
+        "completed_owned_clauses": 130,
+        "edges": 186,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 130,
+        "reason": "complete",
+        "reserved_work": 13703,
+        "retained_clause_units": 3455,
+        "retained_clauses": 768,
+        "retained_literals": 2687,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 83,
+        "edges": 115,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 83,
+        "reason": "complete",
+        "reserved_work": 3211,
+        "retained_clause_units": 1113,
+        "retained_clauses": 251,
+        "retained_literals": 862,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-16-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 126,
+        "edges": 174,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 126,
+        "reason": "complete",
+        "reserved_work": 5112,
+        "retained_clause_units": 1805,
+        "retained_clauses": 409,
+        "retained_literals": 1396,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 159,
+        "edges": 207,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 159,
+        "reason": "complete",
+        "reserved_work": 12180,
+        "retained_clause_units": 3858,
+        "retained_clauses": 926,
+        "retained_literals": 2932,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 84,
+        "answer": true,
+        "completed_messages": 84,
+        "completed_owned_clauses": 171,
+        "edges": 255,
+        "maximum_separator_size": 7,
+        "normalized_clauses": 171,
+        "reason": "complete",
+        "reserved_work": 10872,
+        "retained_clause_units": 3200,
+        "retained_clauses": 696,
+        "retained_literals": 2504,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 127,
+        "edges": 175,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 127,
+        "reason": "complete",
+        "reserved_work": 5474,
+        "retained_clause_units": 1918,
+        "retained_clauses": 429,
+        "retained_literals": 1489,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-24-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 170,
+        "edges": 234,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 170,
+        "reason": "complete",
+        "reserved_work": 7660,
+        "retained_clause_units": 2680,
+        "retained_clauses": 600,
+        "retained_literals": 2080,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-ladder"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 215,
+        "edges": 279,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 215,
+        "reason": "complete",
+        "reserved_work": 17382,
+        "retained_clause_units": 5483,
+        "retained_clauses": 1320,
+        "retained_literals": 4163,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-triangles"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 112,
+        "answer": true,
+        "completed_messages": 112,
+        "completed_owned_clauses": 240,
+        "edges": 352,
+        "maximum_separator_size": 8,
+        "normalized_clauses": 240,
+        "reason": "complete",
+        "reserved_work": 20776,
+        "retained_clause_units": 5799,
+        "retained_clauses": 1295,
+        "retained_literals": 4504,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-mixed-domains"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 96,
+        "answer": true,
+        "completed_messages": 96,
+        "completed_owned_clauses": 171,
+        "edges": 235,
+        "maximum_separator_size": 6,
+        "normalized_clauses": 171,
+        "reason": "complete",
+        "reserved_work": 7975,
+        "retained_clause_units": 2771,
+        "retained_clauses": 620,
+        "retained_literals": 2151,
+        "syntax_covered": true
+      },
+      "group": "exposed-interface-controls",
+      "id": "fresh-32-ternary-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 17,
+        "edges": 30,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 17,
+        "reason": "complete",
+        "reserved_work": 106,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-12-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": false,
+        "completed_messages": 12,
+        "completed_owned_clauses": 41,
+        "edges": 31,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 41,
+        "reason": "empty-message",
+        "reserved_work": 2163,
+        "retained_clause_units": 377,
+        "retained_clauses": 103,
+        "retained_literals": 274,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-12-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 20,
+        "edges": 30,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 20,
+        "reason": "complete",
+        "reserved_work": 195,
+        "retained_clause_units": 15,
+        "retained_clauses": 4,
+        "retained_literals": 11,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-12-positive-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 1,
+        "edges": 66,
+        "maximum_separator_size": 11,
+        "normalized_clauses": 1,
+        "reason": "complete",
+        "reserved_work": 13,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-12-wide-clause"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 39,
+        "edges": 66,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 39,
+        "reason": "complete",
+        "reserved_work": 280,
+        "retained_clause_units": 12,
+        "retained_clauses": 3,
+        "retained_literals": 9,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-24-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 22,
+        "completed_owned_clauses": 85,
+        "edges": 67,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 87,
+        "reason": "empty-message",
+        "reserved_work": 4615,
+        "retained_clause_units": 779,
+        "retained_clauses": 214,
+        "retained_literals": 565,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-24-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 45,
+        "edges": 66,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 45,
+        "reason": "complete",
+        "reserved_work": 292,
+        "retained_clause_units": 12,
+        "retained_clauses": 3,
+        "retained_literals": 9,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-24-positive-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 1,
+        "edges": 276,
+        "maximum_separator_size": 23,
+        "normalized_clauses": 1,
+        "reason": "complete",
+        "reserved_work": 25,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-24-wide-clause"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 88,
+        "edges": 138,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 88,
+        "reason": "complete",
+        "reserved_work": 677,
+        "retained_clause_units": 24,
+        "retained_clauses": 6,
+        "retained_literals": 18,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-48-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 21,
+        "completed_owned_clauses": 90,
+        "edges": 139,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 183,
+        "reason": "empty-message",
+        "reserved_work": 5322,
+        "retained_clause_units": 819,
+        "retained_clauses": 220,
+        "retained_literals": 599,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-48-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 90,
+        "edges": 138,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 90,
+        "reason": "complete",
+        "reserved_work": 659,
+        "retained_clause_units": 20,
+        "retained_clauses": 5,
+        "retained_literals": 15,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-48-positive-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 1,
+        "edges": 1128,
+        "maximum_separator_size": 47,
+        "normalized_clauses": 1,
+        "reason": "complete",
+        "reserved_work": 49,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-48-wide-clause"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 133,
+        "edges": 210,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 133,
+        "reason": "complete",
+        "reserved_work": 976,
+        "retained_clause_units": 24,
+        "retained_clauses": 6,
+        "retained_literals": 18,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-72-window"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": false,
+        "completed_messages": 18,
+        "completed_owned_clauses": 78,
+        "edges": 211,
+        "maximum_separator_size": 4,
+        "normalized_clauses": 277,
+        "reason": "empty-message",
+        "reserved_work": 4806,
+        "retained_clause_units": 720,
+        "retained_clauses": 196,
+        "retained_literals": 524,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-72-parity-conflict"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": true,
+        "completed_messages": 72,
+        "completed_owned_clauses": 137,
+        "edges": 210,
+        "maximum_separator_size": 3,
+        "normalized_clauses": 137,
+        "reason": "complete",
+        "reserved_work": 957,
+        "retained_clause_units": 12,
+        "retained_clauses": 3,
+        "retained_literals": 9,
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-72-positive-edit"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 72,
+        "answer": null,
+        "edges": 2556,
+        "normalized_clauses": 1,
+        "reason": "order-limit",
+        "syntax_covered": true
+      },
+      "group": "exposed-boolean-controls",
+      "id": "boolean-fresh-72-wide-clause"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 2,
+        "edges": 66,
+        "maximum_separator_size": 11,
+        "normalized_clauses": 2,
+        "reason": "complete",
+        "reserved_work": 26,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-12-wide-pair"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": false,
+        "completed_messages": 12,
+        "completed_owned_clauses": 13,
+        "edges": 66,
+        "maximum_separator_size": 11,
+        "normalized_clauses": 13,
+        "reason": "empty-message",
+        "reserved_work": 258,
+        "retained_clause_units": 101,
+        "retained_clauses": 14,
+        "retained_literals": 87,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-12-wide-refutation"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 21,
+        "edges": 66,
+        "maximum_separator_size": 11,
+        "normalized_clauses": 21,
+        "reason": "complete",
+        "reserved_work": 1752,
+        "retained_clause_units": 296,
+        "retained_clauses": 44,
+        "retained_literals": 252,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-12-window-edit"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 12,
+        "answer": true,
+        "completed_messages": 12,
+        "completed_owned_clauses": 47,
+        "edges": 60,
+        "maximum_separator_size": 10,
+        "normalized_clauses": 47,
+        "reason": "complete",
+        "reserved_work": 332371,
+        "retained_clause_units": 8197,
+        "retained_clauses": 1449,
+        "retained_literals": 6748,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-12-random-3cnf"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 2,
+        "edges": 276,
+        "maximum_separator_size": 23,
+        "normalized_clauses": 2,
+        "reason": "complete",
+        "reserved_work": 50,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-24-wide-pair"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": false,
+        "completed_messages": 24,
+        "completed_owned_clauses": 25,
+        "edges": 276,
+        "maximum_separator_size": 23,
+        "normalized_clauses": 25,
+        "reason": "empty-message",
+        "reserved_work": 1285,
+        "retained_clause_units": 594,
+        "retained_clauses": 45,
+        "retained_literals": 549,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-24-wide-refutation"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": true,
+        "completed_messages": 24,
+        "completed_owned_clauses": 45,
+        "edges": 276,
+        "maximum_separator_size": 23,
+        "normalized_clauses": 45,
+        "reason": "complete",
+        "reserved_work": 2006,
+        "retained_clause_units": 476,
+        "retained_clauses": 70,
+        "retained_literals": 406,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-24-window-edit"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 24,
+        "answer": null,
+        "completed_messages": 9,
+        "completed_owned_clauses": 64,
+        "edges": 175,
+        "maximum_separator_size": 15,
+        "normalized_clauses": 95,
+        "reason": "message-limit",
+        "reserved_work": 41736,
+        "retained_clause_units": 16217,
+        "retained_clauses": 2211,
+        "retained_literals": 14006,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-24-random-3cnf"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 36,
+        "answer": true,
+        "completed_messages": 36,
+        "completed_owned_clauses": 2,
+        "edges": 630,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 2,
+        "reason": "complete",
+        "reserved_work": 74,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-36-wide-pair"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 36,
+        "answer": false,
+        "completed_messages": 36,
+        "completed_owned_clauses": 37,
+        "edges": 630,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 37,
+        "reason": "empty-message",
+        "reserved_work": 1965,
+        "retained_clause_units": 897,
+        "retained_clauses": 43,
+        "retained_literals": 854,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-36-wide-refutation"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 36,
+        "answer": true,
+        "completed_messages": 36,
+        "completed_owned_clauses": 68,
+        "edges": 630,
+        "maximum_separator_size": 35,
+        "normalized_clauses": 68,
+        "reason": "complete",
+        "reserved_work": 10505,
+        "retained_clause_units": 3137,
+        "retained_clauses": 503,
+        "retained_literals": 2634,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-36-window-edit"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 36,
+        "answer": null,
+        "completed_messages": 13,
+        "completed_owned_clauses": 104,
+        "edges": 310,
+        "maximum_separator_size": 25,
+        "normalized_clauses": 144,
+        "reason": "message-limit",
+        "reserved_work": 55861,
+        "retained_clause_units": 29738,
+        "retained_clauses": 4075,
+        "retained_literals": 25663,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-36-random-3cnf"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 2,
+        "edges": 1128,
+        "maximum_separator_size": 47,
+        "normalized_clauses": 2,
+        "reason": "complete",
+        "reserved_work": 98,
+        "retained_clause_units": 0,
+        "retained_clauses": 0,
+        "retained_literals": 0,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-48-wide-pair"
+    },
+    {
+      "answer": false,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": false,
+        "completed_messages": 48,
+        "completed_owned_clauses": 49,
+        "edges": 1128,
+        "maximum_separator_size": 47,
+        "normalized_clauses": 49,
+        "reason": "empty-message",
+        "reserved_work": 2958,
+        "retained_clause_units": 1362,
+        "retained_clauses": 52,
+        "retained_literals": 1310,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-48-wide-refutation"
+    },
+    {
+      "answer": true,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": true,
+        "completed_messages": 48,
+        "completed_owned_clauses": 89,
+        "edges": 1128,
+        "maximum_separator_size": 47,
+        "normalized_clauses": 89,
+        "reason": "complete",
+        "reserved_work": 8436,
+        "retained_clause_units": 3332,
+        "retained_clauses": 564,
+        "retained_literals": 2768,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-48-window-edit"
+    },
+    {
+      "answer": null,
+      "diagnostic": {
+        "active_variables": 48,
+        "answer": null,
+        "completed_messages": 17,
+        "completed_owned_clauses": 130,
+        "edges": 464,
+        "maximum_separator_size": 31,
+        "normalized_clauses": 192,
+        "reason": "pair-limit",
+        "reserved_work": 145086,
+        "retained_clause_units": 71271,
+        "retained_clauses": 7577,
+        "retained_literals": 63694,
+        "syntax_covered": true
+      },
+      "group": "fresh-controls",
+      "id": "clause-fresh-48-random-3cnf"
+    }
+  ],
+  "identical_elimination_orders_checked": true,
+  "limitations": "Standard exact existential resolution changes only message representation, not full Boolean semantics. Clause growth can be exponential. Graph construction and min-fill are inherited and can stop even on trivial wide clauses. Clause budgets conservatively reserve all cross-pair output including tautologies/duplicates before construction. Verification checks all pairs independently. No general speedup, cross-edit cache, production dispatcher or polynomial unrestricted-SAT claim.",
+  "overlaps": {
+    "exposed-boolean-controls": {
+      "both": 13,
+      "clause_only": 2,
+      "neither": 1
+    },
+    "exposed-controls": {
+      "both": 40
+    },
+    "exposed-interface-controls": {
+      "both": 16
+    },
+    "external": {
+      "neither": 31,
+      "table_only": 6
+    },
+    "fresh-controls": {
+      "both": 4,
+      "clause_only": 9,
+      "neither": 3
+    },
+    "regression": {
+      "both": 1
+    }
+  },
+  "prior_overall_coverage_unchanged": true,
+  "union_is_comparison_not_measured_dispatcher": true
+}

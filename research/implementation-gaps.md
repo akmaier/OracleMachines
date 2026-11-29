@@ -4,7 +4,47 @@ This record tracks the work requested on 7 November 2026. A completed
 implementation is distinguished from a stronger theorem that it does not prove.
 Earlier experiments and persisted results must remain intact.
 
-## Latest evidence: full Boolean semantics with explicit width limits
+## Latest evidence: exact clause messages expose representation tradeoffs
+
+[Clause separator messages](clause-separator-messages.md) reuse the earlier exact
+existential-resolution identity inside the full-Boolean separator plan. Both
+routes use the same checked source graph and elimination orders. CNF messages
+avoid enumerating large truth tables when the projected clause set stays compact;
+all opposing pairs and neutral clauses are independently checked.
+
+On **126 inputs**, tables answer **80**, clauses **85**, with **91 in their
+observed union**: **74 shared, 11 clause-only, 6 table-only, 35 unresolved**.
+Fresh designed controls improve **4/16 → 13/16**, including three additional
+wide-clause refutations and successful separators of size 47. All six table-only
+cases are on the exposed external panel, with separator sizes only 9–15. Small
+separators do not prevent clause growth; wide ones can have compact messages.
+On the old 110 inputs,
+retaining choices and both Boolean routes still gives **84/110**; the earlier
+26 joint failures remain unresolved. No new external or historical portfolio
+coverage is claimed.
+
+Clause discovery/checking cost **4.08163/1.14481 s**, versus
+**14.91948/6.35921 s** for tables; gzip bytes fall from **2,121,083 to 585,129**.
+Budgets and answer sets differ. On the 74 shared answers, discovery falls from
+**0.68299 to 0.40970 s** and checking from **0.25600 to 0.13044 s**. Unknown
+prefixes still dominate clause work and storage. Its 41 stops are **18 pair,
+15 message-reservation and 8 ordering** limits.
+
+**Next:** mix exact clause/table messages under a charged conversion policy,
+retaining all six external table answers and the wide clause-only controls.
+Investigate redundancy only with its recognition and checking cost included;
+earlier subsumption experiments did not establish a general gain. Ordering,
+cross-edit reuse, cumulative preprocessing and efficient unrestricted SAT remain
+open. Increasing every limit is not the next step.
+
+All **2,771 full and 16 focused tests pass**. The **4,008-CNF** audit reproduces
+**19,630 projections, 26,410 prefixes and 8,016 budget checks**; four cold replays
+disable constructors. Validation preserves **259 prior manifests, 86,581 artifact
+entries, 1,400 scientific sources, all 96 proof blocks and three publication
+snapshots**. Resume `experiments/results/cnf-clause-separator/checkpoint.json`,
+key `clause_separator`. No new theorem or unrestricted complexity bound is claimed.
+
+## Previous evidence: full Boolean semantics with explicit width limits
 
 [Full-Boolean separators](full-boolean-separators.md) give every valid CNF a
 uniform clause-factor description and exact finite elimination scheme. Every

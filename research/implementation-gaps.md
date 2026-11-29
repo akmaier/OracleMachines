@@ -4,7 +4,34 @@ This record tracks the work requested on 7 November 2026. A completed
 implementation is distinguished from a stronger theorem that it does not prove.
 Earlier experiments and persisted results must remain intact.
 
-## Latest evidence: mixed messages expand exact structural coverage
+## Latest evidence: exact lazy proposals and the remaining storage gap
+
+[Lazy separator proposals](lazy-separator-proposals.md) count exact clause
+proposal sizes from live-row intersections before constructing forbidden tuples.
+All **158 certificates, old diagnostics, results/models and checking counts stay
+identical** under the same caps and virtual conversion debits. Coverage remains
+**128/158**; the recent choice-plus-mixed union remains **88/110**.
+
+Materialized constructor conversion units fall **2,562,725 → 3,118 (99.878%)**,
+but discovery improves only **14.67922 → 14.40642 s (1.86%)** in two paired trials.
+Unresolved prefixes are slightly slower (**4.81767 → 4.88013 s**). Storage and
+verification work are unchanged; no substantial general speedup or new coverage
+is claimed. All **2,808 full / 17 focused tests pass**. Independent audits retain
+4,008 CNFs and add 16,384 synthetic exact-summary cases / 49,152 budget checks;
+four cold replays and all 261 prior manifests remain verified.
+
+**Next:** of the **22 unresolved external cases**, seven stop in ordering and
+fifteen hit clause-storage reservations plus oversized tables. None is blocked
+by conversion at its current stop. Nine have no additional clause pair/work
+failure: **e006, e007, e008, e009, e011, e021, e022, e029, e030**. Test bounded
+exact projection with actual retained-clause accounting on these exposed cases,
+charging redundancy checks and all failed attempts. Then address ordering and
+pair/work failures. Overall there are eight mixed ordering stops, including one
+control. Cross-edit reuse, accumulated preprocessing/storage and unrestricted
+SAT remain open. Resume `experiments/results/cnf-lazy-separator/checkpoint.json`,
+key `lazy_separator`; see `remaining-admissions.json` for the first-stop audit.
+
+## Previous evidence: mixed messages expand exact structural coverage
 
 [Mixed separator messages](mixed-separator-messages.md) compose exact clauses
 and truth tables in one checked plan, with bounded table-to-CNF conversion.

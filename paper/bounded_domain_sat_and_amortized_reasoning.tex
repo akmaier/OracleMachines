@@ -19589,6 +19589,125 @@ manifests, 87,108 artifact entries, all 1,404 prior scientific sources, all 96
 proof blocks and three publication snapshots. Four frozen source files extend
 the ledger; no new tractability theorem or Lean/Python refinement is claimed.
 
+\subsection{Exact proposal summaries before table conversion}
+\label{sec:lazy-separator}
+
+The preceding conversion census motivates a narrower constructor change: decide
+whether a clause proposal will be selected before materializing its forbidden
+tuples. We preserve the original mixed selector, virtual conversion debits, caps,
+certificate format and checker. Thus this experiment isolates proposal work from
+changes in admission or structural coverage.
+
+For nonconstant tables on the same separator $S$, align their coordinates and
+intersect their live relations, obtaining $L$. The union of their full-scope
+blocking clauses is exactly the complement of $L$: a tuple is forbidden by at
+least one table precisely when it is absent from their intersection. Different
+scopes cannot produce identical full-scope clauses. Constant true/false tables
+retain the old treatment, respectively no clauses and one empty clause.
+For $k=|S|$, the group has $2^k-|L|$ clauses of length $k$. If the pivot belongs
+to $S$, the positive-pivot count is $2^{k-1}$ minus the number of live
+pivot-false tuples; the negative-pivot count subtracts live pivot-true tuples.
+Each tail has length $k-1$. If the pivot is absent, all these clauses are neutral.
+An explicit owned or incoming clause duplicates a group clause exactly when its
+scope matches and its unique falsifying tuple lies outside $L$.
+
+Let $p,n$ be the positive/negative counts, $P,N$ their summed tail lengths,
+$Q$ the neutral clause/literal units and $I$ all input clause/literal units.
+The old pair, output and work reservations are recovered exactly as
+\[
+ p n,\qquad Q+p n+nP+pN,\qquad I+Q+p n+nP+pN.
+\]
+These are conservative projection bounds, not the actual deduplicated output.
+In particular, an empty intersection must still count all full-scope blocking
+clauses; replacing them by one empty clause would alter the old selection policy.
+Canonical internal clauses and unique, valid table rows are assumed here; this
+summary is not a replacement for source validation or certificate checking.
+
+The summary scans live rows and explicit clauses without enumerating the forbidden
+complement. After clause selection, the old conversion is materialized, its
+statistics are asserted equal, and exact projection proceeds. After table selection,
+no blocking proposal is constructed. Induction over the elimination order preserves
+all earlier messages and spent budgets, hence admission, proposal scores, selection,
+next messages and next budgets. It therefore preserves stopping points and the
+entire payload, not just satisfiability. The unchanged checker reconstructs the
+same model or refutation. The unused allowance remains debited virtually; reclaiming
+it would be a different experiment with potentially different later choices.
+
+After freezing four scientific files, the 142 exposed inputs are supplemented
+with sixteen fresh designed mixtures. Random 3-CNF cores of 10, 12, 14 or 16
+variables, at four clauses per variable, join a 32-variable wide clause in
+disjoint, bridged, four-interface or inconsistent-parity shapes. Signed sparse
+renaming and shuffling are applied without outcome filtering. These are designed
+controls, not an external representative sample. Two construction trials run in
+opposite order; four process-cold replays disable both constructors, summary,
+selection, projection and ordering. OS caches are not flushed. Discovery includes
+internal checking and summary work; preparation, earlier acquisition/storage and
+independent validation remain additional costs.
+
+Both methods answer 128/158 inputs: 91 SAT, 37 UNSAT and thirty unknown.
+All sixteen fresh controls close, with eleven SAT and five UNSAT. Every certificate
+is byte-identical; results/models, old diagnostics and extra-checking counters match.
+All 142 exposed eager runs reproduce the preceding mixed run. The recent
+choice-plus-mixed union remains 88/110, with 22 unresolved external inputs.
+There is no new structural coverage or first historical verdict.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Whole 158-input panel & Eager & Lazy \\
+\midrule
+Materialized constructor conversion units & 2,562,725 & 3,118 \\
+Virtual conversion debit & 2,562,725 & 2,562,725 \\
+Mean discovery seconds & 14.67922 & 14.40642 \\
+Extra checking seconds & 5.71652 & 5.68619 \\
+Encoding/gzip/write seconds & 0.72642 & 0.73156 \\
+Construction process wall seconds & 21.26174 & 20.98145 \\
+Compact JSON bytes & 8,037,163 & 8,037,163 \\
+Gzip bytes & 669,590 & 669,590 \\
+Cold worker seconds & 5.91118 & 5.88515 \\
+Cold process seconds & 6.02465 & 6.02184 \\
+Construction peak RSS bytes & 53,280,768 & 51,462,144 \\
+Cold peak RSS bytes & 55,721,984 & 52,183,040 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Materialized proposal units fall 99.878\%, while mean discovery falls only 1.86\%
+in these two paired trials. The eager discovery samples are 14.60426/14.75418
+seconds and the lazy samples 14.44194/14.37090 seconds. This small observation
+is not a robust general speedup estimate. Discovery counters, including internal
+checking, reduce blocking-output literals from 2,108,080 to 1,680, while summaries
+add 340,732 live-cell visits, 920,886 charged explicit literals and 28 intersection
+lookups. These counts are not interchangeable runtime units. The thirty unresolved
+prefixes are slightly slower, 4.81767 versus 4.88013 discovery seconds, and retain
+5,741,704 JSON bytes. Identical payloads and checking counters imply no algorithmic
+storage or verification saving; replay and RSS differences are observations.
+
+The first-stop audit redirects the next experiment. Of the 22 unresolved external
+inputs in the recent union, seven stop during ordering. Fifteen fail clause-storage
+reservation and both table bag/total-state admission; six also exceed the pair cap
+and five the work cap, with overlap. None is conversion-blocked at its current
+stop. The two conversion-blocked mixed cases are already covered by the compact
+choice route. Nine external inputs---e006, e007, e008, e009, e011, e021, e022, e029
+and e030---still fit the clause pair/work admissions. Bounded exact projection
+with actual retained-clause accounting is therefore the next exposed target;
+duplicates, tautologies, failed attempts and checking must remain charged.
+An admission failure is not a lower bound, nor does removing one rejection imply
+completion. There are eight mixed ordering stops overall, including one control.
+
+All 2,808 full and seventeen focused tests pass. Two identical independent audits
+cover 4,008 CNFs, 39,260 raw-clause subtree projections, 52,820 prefixes and 8,016
+capped results, checking eager/lazy payload and diagnostic equivalence. Each
+projected message also checks the summary against explicit conversion. Another
+16,384 synthetic summaries exhaust pairs of two-variable relations and sixteen
+explicit-clause subsets across shared, reordered, distinct and neutral-pivot
+scopes; 49,152 synthetic budget checks compare selection/admission. Validation
+preserves 261 manifests, 87,701 artifact entries, 1,408 prior scientific sources,
+all 96 proof blocks and three publication snapshots. Four new sources extend the
+ledger to 1,412. Cross-edit reuse, accumulated preprocessing/storage and efficient
+unrestricted SAT remain open; no new tractability theorem is claimed.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

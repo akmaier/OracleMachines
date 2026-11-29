@@ -28,6 +28,13 @@ classes.
 
 ## Paper
 
+[Exact lazy separator proposals](research/lazy-separator-proposals.md) preserve
+all 158 certificates while avoiding **99.878%** of proposed conversion units.
+Discovery improves only **1.86%**; coverage and storage are unchanged. All
+**2,808 tests pass**. The remaining 22 external gaps are seven ordering stops
+and fifteen clause-storage failures; nine currently fit the pair/work caps,
+making bounded actual-storage projection the next target.
+
 [Mixed exact separator messages](research/mixed-separator-messages.md) combine
 clauses and tables in one checked plan. Coverage improves **91/142 → 112/142**
 against sequential whole-source attempts, including **16/16 fresh mixtures**.

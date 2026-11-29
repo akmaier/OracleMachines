@@ -19708,6 +19708,67 @@ all 96 proof blocks and three publication snapshots. Four new sources extend the
 ledger to 1,412. Cross-edit reuse, accumulated preprocessing/storage and efficient
 unrestricted SAT remain open; no new tractability theorem is claimed.
 
+\subsection{Testing the actual storage of a separator projection}
+\label{sec:actual-separator-storage}
+
+At nine of the preceding external stops, the resolution pairs and work fit the
+budget, but the expected output exceeded the remaining storage allowance.
+This reservation counts both tails for every opposing pair. Tautological
+resolvents disappear, duplicates appear only once, and shared literals within a
+resolvent occupy a single position. We tested whether counting the actual
+canonical output at these stops could extend the decomposition.
+
+When neither representation meets the mixed selector's original admission
+rule, we attempt clause projection if the conversion, pair and cumulative work
+bounds permit it. We debit the full work reservation even if the attempt fails.
+An empty neutral clause or two complementary pivot units yield the checker's
+canonical one-unit contradiction. In every other case the set of distinct
+non-tautological output clauses grows monotonically. We can therefore reject
+before retaining the first distinct clause that would exceed the remaining
+space. Finishing the enumeration gives exactly the canonical projection that the
+source checker reconstructs. An interrupted enumeration contributes no message.
+The logical limit counts units in the retained certificate. Input materialization,
+pair scratch space, set overhead, checking and serialization have additional
+costs.
+
+Seven of the nine exposed external targets gain one or two checked messages,
+ten messages in total. All nine still have unresolved nonrefuting prefixes.
+For e022 the first storage reservation of 1,292,718 units represents an actual
+output of 97,273, which fits in the remaining 174,208 units. Its next pivot has
+2,073,258 opposing pairs against a cap of 65,536. Five other advancing targets
+also exceed the pair and cumulative work caps at their next stop. The seventh,
+e029, encounters an actual storage overflow two messages later. The full exact
+first outputs for e007 and e009 need 276,693 and 155,244 units against available
+space of 182,013 and 153,120 respectively. The first projection therefore isolates an actual storage
+excess on two cases and exposes a later expensive interaction on seven.
+
+The original 158 inputs retain their 128 checked decisions. One signed renaming
+per designated target supplies nine paired controls. Five renamed controls gain
+messages and all nine remain unresolved. The extended prefixes preserve the
+original order and every preceding message. Separately, exhaustive comparison
+on all 512 clause sets over two variables, with the table route disabled and
+five storage limits, gives 334 additional checked decisions across 2,560
+formula--budget comparisons. Exhaustive Boolean evaluation checks each decision.
+Repeated budget settings and related renamings require separate interpretation
+from external coverage. The recent choice-plus-mixed union remains 88/110.
+Across the 167 inputs, mean discovery in two opposite-order trials rises from
+16.016 to 18.813 seconds and extra checking from 6.186 to 7.851 seconds. The
+aggregate gzip payload grows from 864,788 to 1,407,093 bytes. Cold replay checks
+all extended results in 8.940 seconds.
+
+For e009 a subsequent offline audit used 345,120 subset lookups to identify
+246 clauses, each containing a strict subclause retained in the output.
+Direct inclusion checks certify that removing all 246 preserves the entire
+separator relation. The resulting output occupies 153,117 units, saving 2,127
+and fitting the remaining allowance by three units. Continuing beyond this first
+fit with retained subclauses of length at most three took 2,980,627 lookups in
+total. The 1,585 verified deletions save 19,942 units, leaving 135,302 occupied
+and 17,818 available before witness costs. The audit materializes the
+oversized original and the existing checker expects the full canonical output.
+The next experiment must charge working space and the storage or recomputation
+of inclusion witnesses before using the smaller message in a checked plan.
+Ordering, preprocessing and general SAT complexity retain their earlier obligations.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

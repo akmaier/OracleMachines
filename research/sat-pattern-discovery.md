@@ -5,7 +5,30 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence: exact lazy proposals and the remaining storage gap
+## Latest evidence: counting the clauses a separator actually retains
+
+Seven of the nine external targets pass their first storage check when the
+solver counts the distinct clauses it retains. They gain ten checked separator
+messages in total. Six then exceed the pair and cumulative work limits, and e029
+hits actual storage two messages later. The first exact output already exceeds
+the allowance for e007 by 94,680 units and for e009 by 2,124. The recent
+choice-plus-mixed comparison still covers 88/110 inputs, leaving
+22 unresolved external cases. All 128 prior decisions on the 158-input panel
+reproduce. Five of nine additional signed renamings also gain messages.
+
+For e009 the first 246 deletion witnesses clear the storage limit. A full
+scan using retained subclauses of length at most three identifies 1,585
+redundant clauses. The equivalent message then fits by 17,818 units, before
+witness costs. The current verifier expects the full projection and the audit
+materializes it.
+**Next experiment.** Construct and check that smaller relation with bounded
+working space, charge witness storage or recomputation, and continue e009.
+The longer prefixes raised mean discovery time from 16.02 to 18.81 seconds on
+167 inputs. The six later pair/work stops and seven external ordering stops
+remain targets. Resume `experiments/results/cnf-storage-subsumption/checkpoint.json`.
+[Experiment and case measurements](actual-separator-storage.md).
+
+## Previous evidence: exact lazy proposals and the remaining storage gap
 
 [Lazy separator proposals](lazy-separator-proposals.md) count exact clause
 proposal sizes from live-row intersections before constructing forbidden tuples.

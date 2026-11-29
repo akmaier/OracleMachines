@@ -28,6 +28,12 @@ classes.
 
 ## Paper
 
+Counting actual clause storage advances **seven of nine** targeted external
+separator prefixes by ten checked messages. The structural route still returns unknown on all nine.
+On e009, an offline check removes **1,585 redundant clauses**, leaving the exact
+message **17,818 units below budget**. Bounded construction and verification remain open.
+[Measurements and next experiment](research/actual-separator-storage.md).
+
 [Exact lazy separator proposals](research/lazy-separator-proposals.md) preserve
 all 158 certificates while avoiding **99.878%** of proposed conversion units.
 Discovery improves only **1.86%**; coverage and storage are unchanged. All

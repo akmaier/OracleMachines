@@ -1,0 +1,651 @@
+{
+  "arms": {
+    "lazy": {
+      "bytes": 864788,
+      "coverage": {
+        "False": 37,
+        "None": 39,
+        "True": 91
+      },
+      "rss": 55214080,
+      "seconds": {
+        "checking": 6.185507715679705,
+        "discovery": 16.016302751377225,
+        "persistence": 0.8555969961453229
+      },
+      "worker_process_seconds": [
+        22.91707883309573,
+        23.489874499849975
+      ]
+    },
+    "storage": {
+      "bytes": 1407093,
+      "coverage": {
+        "False": 37,
+        "None": 39,
+        "True": 91
+      },
+      "rss": 53526528,
+      "seconds": {
+        "checking": 7.850858227116987,
+        "discovery": 18.81257429299876,
+        "persistence": 1.2810493111610413
+      },
+      "worker_process_seconds": [
+        28.087227291893214,
+        28.119885459076613
+      ]
+    }
+  },
+  "exhaustive": {
+    "accepted": 400,
+    "comparisons": 2560,
+    "new_decisions": 334,
+    "overflow": 445
+  },
+  "first_target_outputs": [
+    {
+      "accepted": true,
+      "actual": 88035,
+      "available": 96510,
+      "bound": 130189,
+      "clauses": 8084,
+      "full_pairs": 7088,
+      "id": "e006",
+      "pivot": 6,
+      "visited_pairs": 7088
+    },
+    {
+      "accepted": false,
+      "actual": 276693,
+      "available": 182013,
+      "bound": 587808,
+      "clauses": 25752,
+      "full_pairs": 47232,
+      "id": "e007",
+      "pivot": 2,
+      "visited_pairs": 30888
+    },
+    {
+      "accepted": true,
+      "actual": 135222,
+      "available": 186092,
+      "bound": 215463,
+      "clauses": 13983,
+      "full_pairs": 19434,
+      "id": "e008",
+      "pivot": 33,
+      "visited_pairs": 19434
+    },
+    {
+      "accepted": false,
+      "actual": 155244,
+      "available": 153120,
+      "bound": 806175,
+      "clauses": 13724,
+      "full_pairs": 51614,
+      "id": "e009",
+      "pivot": 4,
+      "visited_pairs": 51168
+    },
+    {
+      "accepted": true,
+      "actual": 96493,
+      "available": 144457,
+      "bound": 185789,
+      "clauses": 10217,
+      "full_pairs": 12250,
+      "id": "e011",
+      "pivot": 1,
+      "visited_pairs": 12250
+    },
+    {
+      "accepted": true,
+      "actual": 65495,
+      "available": 178040,
+      "bound": 405265,
+      "clauses": 4749,
+      "full_pairs": 20937,
+      "id": "e021",
+      "pivot": 3,
+      "visited_pairs": 20937
+    },
+    {
+      "accepted": true,
+      "actual": 97273,
+      "available": 174208,
+      "bound": 1292718,
+      "clauses": 6282,
+      "full_pairs": 56072,
+      "id": "e022",
+      "pivot": 8,
+      "visited_pairs": 56072
+    },
+    {
+      "accepted": true,
+      "actual": 135222,
+      "available": 186092,
+      "bound": 215463,
+      "clauses": 13983,
+      "full_pairs": 19434,
+      "id": "e029",
+      "pivot": 34,
+      "visited_pairs": 19434
+    },
+    {
+      "accepted": true,
+      "actual": 135741,
+      "available": 186743,
+      "bound": 215339,
+      "clauses": 14030,
+      "full_pairs": 19434,
+      "id": "e030",
+      "pivot": 33,
+      "visited_pairs": 19434
+    }
+  ],
+  "progress": [
+    {
+      "after": 19,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 96510,
+          "bound": 130189,
+          "duplicates": 75,
+          "held_units": 88035,
+          "index": 18,
+          "overflow_units": 0,
+          "pairs": 7088,
+          "pairs_visited": 7088,
+          "tautologies": 2816,
+          "work": 174135
+        }
+      ],
+      "before": 18,
+      "id": "e006",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 19,
+        "required_conversion": 0,
+        "states": 2147483648,
+        "stats": [
+          1737036,
+          35158458,
+          35246513
+        ]
+      }
+    },
+    {
+      "after": 17,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": false,
+          "available": 182013,
+          "bound": 587808,
+          "duplicates": 2758,
+          "held_units": 182012,
+          "index": 17,
+          "overflow_units": 182023,
+          "pairs": 47232,
+          "pairs_visited": 30888,
+          "tautologies": 12868,
+          "work": 599880
+        }
+      ],
+      "before": 17,
+      "id": "e007",
+      "reason": "actual-storage-limit",
+      "stop": {
+        "index": 17,
+        "states": 8589934592,
+        "stats": [
+          47232,
+          587808,
+          599880
+        ]
+      }
+    },
+    {
+      "after": 15,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 186092,
+          "bound": 215463,
+          "duplicates": 1523,
+          "held_units": 135222,
+          "index": 13,
+          "overflow_units": 0,
+          "pairs": 19434,
+          "pairs_visited": 19434,
+          "tautologies": 4774,
+          "work": 225018
+        }
+      ],
+      "before": 13,
+      "id": "e008",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 15,
+        "required_conversion": 0,
+        "states": 34359738368,
+        "stats": [
+          3730572,
+          62919295,
+          63054731
+        ]
+      }
+    },
+    {
+      "after": 17,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": false,
+          "available": 153120,
+          "bound": 806175,
+          "duplicates": 3808,
+          "held_units": 153110,
+          "index": 17,
+          "overflow_units": 153125,
+          "pairs": 51614,
+          "pairs_visited": 51168,
+          "tautologies": 36848,
+          "work": 835884
+        }
+      ],
+      "before": 17,
+      "id": "e009",
+      "reason": "actual-storage-limit",
+      "stop": {
+        "index": 17,
+        "states": 8589934592,
+        "stats": [
+          51614,
+          806175,
+          835884
+        ]
+      }
+    },
+    {
+      "after": 16,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 144457,
+          "bound": 185789,
+          "duplicates": 1015,
+          "held_units": 96493,
+          "index": 15,
+          "overflow_units": 0,
+          "pairs": 12250,
+          "pairs_visited": 12250,
+          "tautologies": 5712,
+          "work": 227797
+        }
+      ],
+      "before": 15,
+      "id": "e011",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 16,
+        "required_conversion": 0,
+        "states": 17179869184,
+        "stats": [
+          93790,
+          1604391,
+          1700916
+        ]
+      }
+    },
+    {
+      "after": 16,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 178040,
+          "bound": 405265,
+          "duplicates": 6298,
+          "held_units": 65495,
+          "index": 15,
+          "overflow_units": 0,
+          "pairs": 20937,
+          "pairs_visited": 20937,
+          "tautologies": 10026,
+          "work": 421005
+        }
+      ],
+      "before": 15,
+      "id": "e021",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 16,
+        "required_conversion": 0,
+        "states": 67108864,
+        "stats": [
+          110712,
+          2093441,
+          2159893
+        ]
+      }
+    },
+    {
+      "after": 17,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 174208,
+          "bound": 1292718,
+          "duplicates": 44633,
+          "held_units": 97273,
+          "index": 16,
+          "overflow_units": 0,
+          "pairs": 56072,
+          "pairs_visited": 56072,
+          "tautologies": 5584,
+          "work": 1308449
+        }
+      ],
+      "before": 16,
+      "id": "e022",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 17,
+        "required_conversion": 0,
+        "states": 2147483648,
+        "stats": [
+          2073258,
+          57496601,
+          57593886
+        ]
+      }
+    },
+    {
+      "after": 15,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 186092,
+          "bound": 215463,
+          "duplicates": 1523,
+          "held_units": 135222,
+          "index": 13,
+          "overflow_units": 0,
+          "pairs": 19434,
+          "pairs_visited": 19434,
+          "tautologies": 4774,
+          "work": 225018
+        },
+        {
+          "accepted": false,
+          "available": 50539,
+          "bound": 596953,
+          "duplicates": 0,
+          "held_units": 50539,
+          "index": 15,
+          "overflow_units": 50548,
+          "pairs": 48342,
+          "pairs_visited": 0,
+          "tautologies": 0,
+          "work": 732538
+        }
+      ],
+      "before": 13,
+      "id": "e029",
+      "reason": "actual-storage-limit",
+      "stop": {
+        "index": 15,
+        "states": 34359738368,
+        "stats": [
+          48342,
+          596953,
+          732538
+        ]
+      }
+    },
+    {
+      "after": 15,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 186743,
+          "bound": 215339,
+          "duplicates": 1526,
+          "held_units": 135741,
+          "index": 13,
+          "overflow_units": 0,
+          "pairs": 19434,
+          "pairs_visited": 19434,
+          "tautologies": 4703,
+          "work": 224770
+        }
+      ],
+      "before": 13,
+      "id": "e030",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 15,
+        "required_conversion": 0,
+        "states": 34359738368,
+        "stats": [
+          3736800,
+          63017009,
+          63152964
+        ]
+      }
+    },
+    {
+      "after": 14,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 170262,
+          "bound": 360633,
+          "duplicates": 5837,
+          "held_units": 116633,
+          "index": 13,
+          "overflow_units": 0,
+          "pairs": 29882,
+          "pairs_visited": 29882,
+          "tautologies": 13491,
+          "work": 376575
+        }
+      ],
+      "before": 13,
+      "id": "clause-fresh-36-random-3cnf",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 14,
+        "required_conversion": 0,
+        "states": 4194304,
+        "stats": [
+          16726360,
+          277123935,
+          277240584
+        ]
+      }
+    },
+    {
+      "after": 15,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 186092,
+          "bound": 215463,
+          "duplicates": 1523,
+          "held_units": 135222,
+          "index": 13,
+          "overflow_units": 0,
+          "pairs": 19434,
+          "pairs_visited": 19434,
+          "tautologies": 4774,
+          "work": 225018
+        }
+      ],
+      "before": 13,
+      "id": "renamed-e008",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 15,
+        "required_conversion": 0,
+        "states": 34359738368,
+        "stats": [
+          1234675,
+          18573018,
+          18708785
+        ]
+      }
+    },
+    {
+      "after": 16,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 181806,
+          "bound": 621401,
+          "duplicates": 15202,
+          "held_units": 62367,
+          "index": 15,
+          "overflow_units": 0,
+          "pairs": 30968,
+          "pairs_visited": 30968,
+          "tautologies": 11567,
+          "work": 633372
+        }
+      ],
+      "before": 15,
+      "id": "renamed-e021",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 16,
+        "required_conversion": 0,
+        "states": 67108864,
+        "stats": [
+          197353,
+          4161206,
+          4225627
+        ]
+      }
+    },
+    {
+      "after": 17,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 174208,
+          "bound": 1292718,
+          "duplicates": 44633,
+          "held_units": 97273,
+          "index": 16,
+          "overflow_units": 0,
+          "pairs": 56072,
+          "pairs_visited": 56072,
+          "tautologies": 5584,
+          "work": 1308449
+        }
+      ],
+      "before": 16,
+      "id": "renamed-e022",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 17,
+        "required_conversion": 0,
+        "states": 2147483648,
+        "stats": [
+          1221248,
+          39177990,
+          39275275
+        ]
+      }
+    },
+    {
+      "after": 15,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 186092,
+          "bound": 215463,
+          "duplicates": 1523,
+          "held_units": 135222,
+          "index": 13,
+          "overflow_units": 0,
+          "pairs": 19434,
+          "pairs_visited": 19434,
+          "tautologies": 4774,
+          "work": 225018
+        },
+        {
+          "accepted": false,
+          "available": 50539,
+          "bound": 623618,
+          "duplicates": 0,
+          "held_units": 50536,
+          "index": 15,
+          "overflow_units": 50547,
+          "pairs": 43860,
+          "pairs_visited": 0,
+          "tautologies": 0,
+          "work": 759389
+        }
+      ],
+      "before": 13,
+      "id": "renamed-e029",
+      "reason": "actual-storage-limit",
+      "stop": {
+        "index": 15,
+        "states": 34359738368,
+        "stats": [
+          43860,
+          623618,
+          759389
+        ]
+      }
+    },
+    {
+      "after": 15,
+      "answer": null,
+      "attempts": [
+        {
+          "accepted": true,
+          "available": 186743,
+          "bound": 215339,
+          "duplicates": 1526,
+          "held_units": 135741,
+          "index": 13,
+          "overflow_units": 0,
+          "pairs": 19434,
+          "pairs_visited": 19434,
+          "tautologies": 4703,
+          "work": 224770
+        }
+      ],
+      "before": 13,
+      "id": "renamed-e030",
+      "reason": "representation-limit",
+      "stop": {
+        "index": 15,
+        "required_conversion": 0,
+        "states": 34359738368,
+        "stats": [
+          1188694,
+          18009644,
+          18145930
+        ]
+      }
+    }
+  ]
+}

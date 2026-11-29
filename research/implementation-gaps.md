@@ -4,7 +4,28 @@ This record tracks the work requested on 7 November 2026. A completed
 implementation is distinguished from a stronger theorem that it does not prove.
 Earlier experiments and persisted results must remain intact.
 
-## Latest evidence: counting the clauses a separator actually retains
+## Latest evidence: streaming a reduced separator within its budget
+
+On e009 the solver now builds and verifies the reduced separator directly.
+Eleven short neutral clauses justify discarding redundant resolvents during
+generation. The exact message occupies 135,302 units. Prior payloads, the
+message, and charged workspace together peak at **198,135 of 200,000 units**
+during construction and replay. One more bucket is certified. Across 171
+inputs the routes each decide 128 and leave 43 unresolved.
+
+At the next pivot, 49,538 of 80,352 pairs are tautological. The 30,814 surviving
+pairs fit the pair cap. Even with free sharing of all neutral clauses, 1,468
+distinct new resolvents already need 17,826 units against 17,818 available.
+This lower bound concerns the current order and short-witness rule.
+
+**Next experiment.** Test a different local order before the 135,302-unit
+message and recheck all affected scopes, ownership and projections. The
+alternative for the fixed order needs a more compact description of the novel
+resolvents. Compare both acquisition and replay costs. Resume
+`experiments/results/cnf-stream-interaction/checkpoint.json`.
+[Measurements and exact recomposition](streamed-separator-subsumption.md).
+
+## Previous evidence: counting the clauses a separator actually retains
 
 Seven of the nine external targets pass their first storage check when the
 solver counts the distinct clauses it retains. They gain ten checked separator

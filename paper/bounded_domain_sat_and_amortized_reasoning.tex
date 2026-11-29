@@ -19769,6 +19769,55 @@ The next experiment must charge working space and the storage or recomputation
 of inclusion witnesses before using the smaller message in a checked plan.
 Ordering, preprocessing and general SAT complexity retain their earlier obligations.
 
+\subsection{Streaming a reduced separator through e009}
+\label{sec:stream-separator-subsumption}
+
+The short clauses used in the preceding e009 audit have a convenient origin.
+All eleven are neutral inputs to the bucket eliminating variable 4. They
+survive elimination. During generation we keep every short clause and omit a
+longer clause when it contains a selected neutral clause. In general the
+experimental extension selects at most 32 neutral clauses of width at most
+three in input order. Each omitted clause is implied by one that survives, and
+the retained rows are a subset of the full projection. Both implications hold
+for every separator assignment.
+
+The checker regenerates the neutral clauses and opposing resolvents, requires a
+retained witness for each missing non-tautological clause, and rejects any
+submitted clause it never encounters. A mark per row
+and binary search suffice during replay. The certificate stores the clause
+payload and refers back to the checked prefix. A complete plan can reconstruct
+a raw-source model, a checked contradiction proves UNSAT, and an incomplete
+nonrefuting plan returns unknown. Table children currently end this extension.
+
+On e009, charging 46,880 units for prior clause payloads, 135,302 for the new
+message, 12,139 for sort references or verification marks and 3,814 for input
+references, witness references and scratch gives a peak of 198,135 units
+against 200,000. This is logical suffix workspace including retained clauses.
+The original source and plan, base checking, allocator overhead and whole-process
+memory have separate costs. The constructor visits 51,614 pairs and omits 2,333
+covered occurrences. It charges 598,456 witness-test units. Cold checking
+charges 64,824, since present output rows can be looked up immediately.
+Witness tests have their own explicit 2,000,000-unit cap.
+
+The result extends e009 by one checked message. Both constructors decide
+128/171 inputs, with 43 unresolved, in two opposite-order trials on the prior
+167 inputs and four related signed renamings. Discovery takes 18.304 versus
+18.575 seconds and extra checking 7.694 versus 7.849 seconds. The incremental
+suffix occupies 45,490 gzip bytes. A fresh process rechecks all 171 results in
+8.160 seconds. Exhaustive Boolean evaluation on 1,024 small buckets checks
+9,216 assignments to the remaining variables.
+
+At the next pivot, variable 5, 93 positive and 864 negative parents yield
+80,352 possible pairs. An offline literal-incidence index and a direct
+cross-check on every pair identify 49,538 tautological partners. The surviving
+30,814 pairs fit the 65,536-pair limit. Nevertheless, the current short-witness
+rule retains 113,872 units of distinct neutral clauses. Even granting all
+neutral clauses free sharing, 1,468 distinct new resolvents already occupy
+17,826 units against 17,818 available. This is a lower bound for the current
+representation and retained history. The next experiment should change the
+order before the large projection and charge reconstruction of the affected
+interfaces, or test a more compact exact representation of the new resolvents.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

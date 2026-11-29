@@ -28,6 +28,10 @@ classes.
 
 ## Paper
 
+The solver now constructs and checks e009’s reduced separator within **198,135
+of 200,000 logical units**. The next pivot still exceeds storage even if neutral
+clauses are shared for free. [Results and next ordering experiment](research/streamed-separator-subsumption.md).
+
 Counting actual clause storage advances **seven of nine** targeted external
 separator prefixes by ten checked messages. The structural route still returns unknown on all nine.
 On e009, an offline check removes **1,585 redundant clauses**, leaving the exact

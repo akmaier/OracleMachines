@@ -1,0 +1,46 @@
+{
+  "archive_panel": {
+    "path": "experiments/results/cnf-external-cutsets/panel.json",
+    "sha256": "33efe7435b9a872aab0bc778bceb0bf49f8ea2b7a6457632074b3eef2597e7c3"
+  },
+  "archived_proofs": {
+    "path": "experiments/results/cnf-choice-witness/coverage-union.json",
+    "sha256": "a655b2819182b4b88bd9dac3871701aff156a2ae41fcd5fcf8920a000d8b56aa"
+  },
+  "archived_report": {
+    "path": "experiments/results/cnf-choice-witness/choice-0/report.json",
+    "sha256": "c7c2e3d582a6f686d697de91c1db562fc20f6f029dff53c3311a6de00932fb86"
+  },
+  "depth": 16,
+  "design": "Retrieve checked assignments and capacity proofs by raw input or complete signed rectangle. Check all 171 for overlaps. Compare direct rectangle construction and fresh depth-16 binary search on all 13 prior misses. Test the fixed rectangle-then-search policy from scratch on all 171 with one shared budget. On e013/e015 characterize every live cell using representatives versus individual searches. These targets and the overlapping external archive were exposed during design. Generate paired signed rectangles and single-exclusion deletions at widths 3, 6 and 11 with heights width-1, width+1 and width+2. Validate the edited decisions using explicit independent models or a capacity core that omits one endpoint demand. Screen remaining controls with the older capacity and choice gates under their original allowances. These are constructed stress controls.",
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "parent": {
+    "path": "experiments/results/cnf-cell-continuation/checkpoint.json",
+    "sha256": "3ae8afc2f7c36f7b649c94dbd7ba9b5fbf14820f61edfa99751a27a14820ea82"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-cell-continuation/manifest.json",
+    "sha256": "cb4c6144a0507cccc6c8c75108337504859af1c95166b5eca8f0feebd0d447ad"
+  },
+  "parent_protocol": {
+    "path": "experiments/results/cnf-cell-continuation/protocol.json",
+    "sha256": "257ed7d517b05e796c052429365414103c71a56c6ab655cdbe392a6020dff27f"
+  },
+  "prior_discovery": {
+    "path": "experiments/results/cnf-cell-continuation/fresh-cut.json",
+    "sha256": "765afad3750afee858d4fbb12cf0b5f2d6e51ddab249f218a6be0255e9141690"
+  },
+  "prior_results": {
+    "path": "experiments/results/cnf-cell-continuation/controls.json",
+    "sha256": "654ce820180fc23ab0ad3b89f67141355342f23b43fea9f4a6f323efff4e6b50"
+  },
+  "sources": {
+    "experiments/cnf_signed_proof_transfer.py": "f653a4a10629fe6ef69e457ae8d3b4ab858fed54cbd76af3cff2830771dc8e73",
+    "experiments/measure_cnf_signed_proof_transfer.py": "ca110c3792bf543087de19fd136e3133a79f48c5631348ee35a5444007cca1e5",
+    "solver/test_cnf_signed_proof_transfer.py": "7bcf0028240287281902654190ff2a8970e2960e493ee9073d8c28bc960c689d"
+  }
+}

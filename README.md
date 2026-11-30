@@ -28,13 +28,14 @@ classes.
 
 ## Paper
 
-The latest whole-input checkpoint decides **158 of 171** fixed inputs.
-Searching the components left by cuts of up to six variables adds six models and nine
-refutations. Reusing saved cell proofs nearly halves the additional discovery
-work on the 14 eligible historical cuts. Among the 13 still-open inputs,
-verified variable permutations reduce twelve open assignments on e013 and
-e015 to three representative cases.
-[Results, costs and remaining cases](research/four-branch-separator-projection.md#resuming-verified-cells-and-factoring-the-remaining-clauses).
+The combined portfolio has verified decisions for **all 171 fixed inputs**,
+with **112 SAT and 59 UNSAT**. Eleven of the final 13 matched archived inputs,
+and two accepted capacity proofs transported through signed variable renaming.
+A single procedure starting from the clauses decides **162 of 171**. All
+twelve previously open cell assignments on e013 and e015 have checked models.
+A new satisfiable 12-by-11 instance with one missing exclusion remains a
+recognition gap for the tested procedures.
+[Evidence, costs and the next gap](research/signed-proof-transfer.md).
 
 Two selectors let e009 eliminate its five original target variables within
 budget. For the sixth, removing clauses implied within each branch gives an

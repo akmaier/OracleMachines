@@ -12,9 +12,39 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after resuming the open cells
+## Current priority after reconciling the fixed corpus
 
-The portfolio now decides **158 of 171 inputs** (107 SAT and 51 UNSAT).
+**All 171 fixed inputs have a whole-source decision** in the combined
+portfolio, with 112 SAT and 59 UNSAT. Eleven of the last 13 matched older
+external-panel inputs exactly. Two signed renamings accepted transported
+capacity proofs. A fixed procedure that sees only the current clauses also
+decides all 13 and **162 of 171** overall. The older portfolio certifies the
+other nine. E013 and e015 now have checked models in every formerly open cell.
+
+**Next, recognize a missing exclusion without being told which clause was
+removed.** In a new signed 12-demand, 11-resource control, deleting one
+binary exclusion allows two demands to share one resource. An independently
+checked model establishes SAT. The complete-rectangle rule rejects the edit,
+bounded source search exhausts its budget, and both older demand/capacity
+gates miss it. Test extracting the exceptional pair from the signed conflict
+graph, contracting it and matching the remaining demands. Verify candidates
+against all source clauses. The analogous 13-by-11 edit still has a checked
+UNSAT core, so the presence of an exceptional pair alone gives no verdict.
+
+For dispatch, use the nine work stops of the new fixed procedure as controls.
+Measure a low-cost rule for selecting the existing separator or choice
+procedures on these inputs, and evaluate it on new mixtures. The fixed
+171-input corpus now measures regressions and cost. Fresh inputs are needed
+to test further coverage. The original-order projection target remains
+27 of 29.
+
+[Signed proof transfer, costs and controls](signed-proof-transfer.md) ·
+[Generated edits](../experiments/results/cnf-signed-proof-transfer/controls.json) ·
+[Whole-source replay](../experiments/results/cnf-signed-proof-transfer/replay.json).
+
+## Earlier priority after resuming the open cells
+
+At that checkpoint the portfolio decided **158 of 171 inputs** (107 SAT and 51 UNSAT).
 Thirteen remain open. Resuming the checked cut closed edit-e029's last cell
 and both remaining cells on renamed-e009. Across the 14 eligible inputs,
 skipping previously refuted cells cut additional discovery work from

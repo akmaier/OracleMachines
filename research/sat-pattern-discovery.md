@@ -5,7 +5,32 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Whole-input coverage after resuming checked cells
+## Complete decisions on the fixed corpus and the next structural gap
+
+The combined portfolio has checked decisions for **112 SAT and 59 UNSAT
+inputs out of 171**. Eleven of the 13 earlier misses already had supporting
+evidence on the external panel. Two further inputs admit signed renamings
+of archived capacity cores. Across the full corpus the catalog returns 29
+exact hits and two transfers. Every returned model or core passes full
+source verification on the query.
+
+The newly recognized rectangular subclass has a direct decision rule.
+Variable-disjoint signed demands form rows. Exact binary exclusions partition
+their literals into resource cliques, one choice per row in every clique.
+A diagonal assignment suffices when there are at least as many resources
+as demands. One excess demand yields a capacity refutation. A fixed policy
+that tries this rule before depth-limited binary search independently
+decides **162 of 171**, including all 13 previous misses. No source labels
+or archived proofs enter that policy.
+
+The source search also classified all twelve remaining cut cells on e013 and
+e015 as SAT using three representative models. A paired synthetic control
+now isolates the next recognition gap. Removing one exclusion from a signed
+12-by-11 rectangle makes it satisfiable. The known constructive witness
+checks, but the source-only procedures still miss it.
+[Recognition, overlaps, representative costs and edited controls](signed-proof-transfer.md).
+
+## Earlier whole-input coverage after resuming checked cells
 
 Six new models and nine new refutations bring the fixed corpus to **158 of
 171 decided**, with **13 open**. A fresh cut of up to six variables followed by unit

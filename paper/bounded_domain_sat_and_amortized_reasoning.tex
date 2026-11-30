@@ -20202,6 +20202,68 @@ checking any transferred refutations remain open. The experiment supplies
 a finite reduction in repeated search with explicit recognition and
 verification costs.
 
+\subsection{Signed proof transfer and the fixed-corpus coverage boundary}
+\label{sec:signed-proof-transfer}
+
+The 13 open inputs in the preceding portfolio overlap a previously studied
+external panel. Eleven have identical ordered input clauses. Their five
+complete assignments and six capacity cores pass independent checks on the
+current sources. Two further inputs admit signed renamings of the e021 and
+e022 capacity proofs. Together with the earlier decisions, the combined
+portfolio certifies all 171 fixed inputs, with 112 SAT and 59 UNSAT.
+
+The last two transfers use a recognizable subclass. Let $M$ be a
+$d\times r$ array of signed literals, with $r\geq 3$ and each variable
+occurring in exactly one position. Each row supplies its disjunction as
+a demand clause. For every pair of positions with literals $a,b$ in the
+same column, include the exclusion $(\neg a\lor\neg b)$. These are all
+the normalized clauses. To recover the array, take clauses of width at
+least three as rows, checking disjoint variables, equal width and complete
+alphabet coverage. On their signed literals, the binary exclusions must
+give disjoint complete graphs, each meeting every row once. The test
+recovers the coordinates directly from the signed clauses.
+
+This formula is satisfiable exactly when $d\leq r$. Each demand needs a
+true literal and each resource column permits at most one. If $d>r$,
+$r+1$ rows and their column cliques certify a strict capacity deficit.
+If $d\leq r$, a diagonal of distinct columns gives an explicit signed
+assignment. Corresponding coordinates in equal-sized rectangles define
+a signed variable bijection. The checker validates the transported core
+or complete assignment against the current input. Directly constructing a
+capacity proof from the recovered matrix also succeeds on both renamings
+and costs fewer logical operations.
+
+A single procedure starting from the clauses tries this rectangular rule
+and then a depth-16 binary search on the simplified residual. Each input
+shares one budget between recognition, search and internal checking. The
+procedure decides all 13 previous misses and 162 of the 171 inputs overall.
+The other nine reach its work limit and have evidence from earlier
+procedures. This distinguishes coverage of the observed union from the
+cost of selecting a successful procedure on an unseen formula.
+
+All twelve previously open cut cells on e013 and e015 admit source models.
+Two representatives on e013 and one on e015 suffice under the verified
+column permutations. Each transported assignment satisfies its target
+cell and every raw clause. Thus precisely nine of the 64 cells on e013
+are satisfiable, as are three of 64 on e015. Across the two sources,
+using representatives saves 276,629 discovery units and reduces the
+additional proof payload from 35,674 to 9,367 bytes. Reconstructing and
+checking the actions costs 228,696 more units per cold replay. One cold
+pass retains a net saving of 47,933 units. Two cold passes favor the
+individually stored cell proofs on this measurement.
+
+A separate constructed panel pairs nine signed rectangles with edits that
+delete one exclusion. The fixed procedure decides 14 of these 18 inputs.
+Earlier capacity and choice procedures decide three further misses. In
+the remaining 12-demand, 11-resource example the two demands incident to
+the missing exclusion can share that resource. The ten remaining demands
+can take the ten others. The resulting model passes source checking, while
+the evaluated recognition and search procedures fail to recover it.
+With 13 demands and 11 resources, the same type of deletion leaves a
+refuting submatrix. These neighboring cases give a concrete target for
+recognition beyond full rectangles. The cost of deciding unrestricted SAT
+remains open.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

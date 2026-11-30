@@ -12,7 +12,28 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation: excluding covered pairs before seventh-pivot resolution
+## Current investigation of the eleven input-storage stops
+
+Short neutral clauses now exclude entire groups of parent pairs before
+resolution. This certifies e009’s original seventh pivot and extends nine
+of 29 fixed panel prefixes by one pivot. Two-word parent keys cover seven
+more cuts than the one-word control, including a clause edit and three
+renamed inputs. Whole-input coverage stands at 128 of 171.
+
+The largest remaining panel gap is storage. Eleven cuts stop while reserving
+a live literal copy. At seven of those cuts, the inherited history, encoded
+input and fixed frame alone fit in 200,000 units. Start with direct packed
+input from source-checked deltas on those seven, charge reconstruction,
+indexes and scratch, and check any extension against ordinary projection.
+The other observed stops are seven surviving-pair limits and two work
+limits. On the original e009 line, both restrictions of variable 11 can
+already be read within budget. The two restrictions share 34,248 parent pairs.
+Compact recomposition of those restrictions is the next depth question.
+
+[Evidence and exact recomposition](four-branch-separator-projection.md#whole-groups-of-parent-pairs-at-the-seventh-pivot) ·
+[Resume checkpoint](../experiments/results/cnf-parent-blocks/checkpoint.json).
+
+## Previous investigation of covered pairs before seventh-pivot resolution
 
 E009's original sixth projection now fits the three acquisition limits.
 Construction peaks at 186,313 logical units and cold checking at 189,220.

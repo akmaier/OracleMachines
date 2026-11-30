@@ -19935,9 +19935,48 @@ diagnosis examines 1,114,724 combinations of a positive parent and a neutral
 witness. Independent unrestricted calculations give 8,184 minimal rows at
 pivot 10. A full snapshot would raise retained history to 219,373 units.
 Inheriting neutral clauses and recording the new membership of 5,126 changed
-rows reconstructs the same relation in 191,670 units. Finding the parent
-exclusions and constructing and verifying these edits within the remaining
-budget are the open seventh-pivot costs.
+rows reconstructs the same relation in 191,670 units. Finding all of those parent exclusions and certifying the minimal edit
+stream within budget remain open for this representation.
+
+\subsection{Excluding groups of resolution parents}
+\label{sec:neutral-parent-blocks}
+
+Let $A$ and $B$ be the signed tails of opposing pivot clauses in a fixed
+selector world. A clause $D$ in the same world that omits the pivot implies
+their resolvent whenever $D\subseteq A\cup B$. For each split
+$D=S\mathbin{\dot\cup}T$, index the right parents containing $T$ under the
+left trigger $S$. Any left parent containing $S$ can omit all these pairs
+in the worlds covered by $D$. Conversely, taking $S=D\cap A$ witnesses
+every such omission. Signed-literal postings also exclude pairs with a
+complementary literal. The remaining right-parent IDs, stored as a bitmap
+for each left parent and active world, represent the required clauses
+alongside the inherited neutral clauses. A verifier independently computes
+$D\setminus A$ for each short neutral witness and checks each bitmap. The
+result therefore agrees with ordinary existential projection on every
+assignment to the remaining variables.
+
+On e009, width-two neutral witnesses leave 79,788 of the 154,407 compatible
+pairs at pivot 10. Width-three witnesses bring the count to 57,183, below
+the limit of 65,536 surviving pairs per pivot. Acquisition and independent
+checking each start from the cold-checked sixth relation. Their cumulative
+work charges are 1,729,409 and 1,898,659 units. The common peak, including
+the prefix, is 189,220 logical storage units. The certificate occupies
+61,062 bytes. An unrestricted four-CNF control agrees on all 8,184 minimal
+rows. Reading both restrictions at the next variable, 11, raises the charges
+to 1,806,254 and 1,975,504. They share 34,248 pairs whose tails omit 11.
+Direct resolution at 11 from the explicit minimal relation would have
+435,542 compatible pairs. Bounded recomposition of these two restrictions
+into a reusable eighth relation remains open.
+
+Across the 29 recorded four-branch stops, the same construction and cold
+checker extend nine prefixes by one pivot. Packing parents in one word
+extends two. Allowing two words extends seven more, including three renamed
+inputs and one clause edit. Eleven cuts exceed storage on input admission,
+seven exceed the surviving-pair limit, and two exceed the work limit.
+At seven of the eleven storage stops, the inherited history and packed
+input alone would fit. Constructing that input directly with bounded
+workspace remains to be tested. The full 171-input portfolio still has 91 satisfiable decisions,
+37 unsatisfiable decisions and 43 unresolved inputs.
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

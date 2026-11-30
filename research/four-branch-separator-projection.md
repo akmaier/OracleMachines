@@ -6,8 +6,9 @@ consume the resulting relation. The original sixth pivot, 8, exposes a
 representation gap. All 360 orders using canonical four-branch clause updates
 exceed cumulative storage. Removing clauses implied by shorter clauses within
 the same branch gives an independently checked six-variable projection whose
-entire retained history occupies **137,263 of 200,000 units**. The offline
-constructor exceeds the budget before it obtains this compact result.
+entire retained history occupies **137,263 of 200,000 units**. The packed constructor and checker below subsequently met the budget. A
+parent-pair representation then certified the original seventh pivot and
+extended nine of 29 fixed panel prefixes by one pivot.
 
 ## Four branches on the same boundary
 
@@ -277,3 +278,124 @@ and `python3 -m unittest solver.test_cnf_packed_branch_projection`.
 [Cold replay](../experiments/results/cnf-packed-branch-projection/replay.json) ·
 [Downstream controls](../experiments/results/cnf-packed-branch-projection/controls.json) ·
 [Resume checkpoint](../experiments/results/cnf-packed-branch-projection/checkpoint.json).
+
+## Whole groups of parent pairs at the seventh pivot
+
+The seventh projection can inherit the neutral clauses and refer to the two
+pivot-parent tails by their IDs. For each positive parent tail A and selector
+world, a bitmap identifies the negative tails B for which the clause A ∪ B
+is still required. Parent IDs are assigned in sorted order. A world with no
+membership in A needs no bitmap. The certificate stores these bitmaps and
+a header identifying the pivot, witness width and format. Its parent
+snapshot supplies the tails and neutral clauses.
+
+For a neutral clause D of width at most three, consider each split of D into
+S and its complement T. Whenever S ⊆ A and T ⊆ B, D implies the resolvent
+A ∪ B in every branch where D occurs. Conversely, if D ⊆ A ∪ B, the split
+S = D ∩ A satisfies both tests. Discovery unions the postings for T by S
+and world. It then excludes matching groups in one operation per bitmap
+word. Separate signed-literal postings remove pairs whose tails contain
+opposite literals. Longer neutral clauses remain in the inherited CNF.
+
+The checker independently computes D ∖ A for each actual left parent and
+short witness. It checks every surviving right ID and branch bit against
+the file. Thus all omitted memberships have either a signed conflict or a
+neutral witness in that branch. Alongside the inherited neutral clauses, the
+survivors give ordinary existential projection for every boundary assignment.
+To recover the eliminated pivot for a satisfying boundary, set it true if
+any positive tail is false, and false otherwise. The resolvents ensure this
+choice also satisfies all negative parents. The four selector worlds use
+their previously checked recomposition.
+
+### Acquisition and use on e009
+
+At pivot 10, signed conflicts remove 68,900 of 154,407 compatible pairs.
+The 21 neutral witnesses of width at most two leave 79,788 pairs. Adding the
+137 width-three witnesses removes a further 22,605. The resulting **57,183**
+pairs fit the 65,536 gate. The earlier ordinary planner charged every
+compatible pair. This representation charges the distinct pairs still
+represented and the word operations that exclude groups before expansion.
+
+| E009, including checked sixth prefix | Construction | Cold verification |
+| --- | ---: | ---: |
+| Work through pivot 10 | 1,729,409 | 1,898,659 |
+| Work after reading both restrictions at variable 11 | 1,806,254 | 1,975,504 |
+| Peak logical storage | 189,220 | 189,220 |
+| Resident units with the seventh relation | 146,639 | 146,639 |
+
+Both processes rechecked the two sixth-stage snapshots from the raw source
+and its historical prefix. The logical work ledger covers the inherited
+charge, parent scans, sorting, witness splits, posting construction, bitmap
+word visits and file transfer. Storage includes the history, parent IDs,
+lookup tables, active and temporary bitmaps, and a fixed frame allowance.
+The limits are 2,000,000 work units and 200,000 storage units. File hashing,
+historical prefix reconstruction and independent offline controls have
+separate time and process-memory measurements. The 7,632 bitmap words and
+six-byte header occupy 61,062 bytes. Construction and persistence of the
+new relation took 0.014 s together. Cold verification of that relation
+took 0.029 s. Including prefix replay and both restrictions, the two
+processes took about 0.30 s each with peak RSS of about 46 MB.
+
+Ordinary expansion of the bitmap relation gives 53,609 distinct rows.
+Branchwise minimization agrees on all 8,184 rows with unrestricted
+four-CNF resolution. Under variable 11, the false and true cofactors have
+43,865 and 47,566 distinct surviving parent pairs. Both inherit the same
+34,248 pairs that omit variable 11. A cofactor drops satisfied rows and
+deletes the falsified literal from the remaining rows when they are read.
+The resulting minimal banks agree with ordinary conditioning in all four
+worlds, with 5,060 and 5,358 rows respectively. Direct resolution of 11
+from the explicit minimal seventh bank would consider 435,542 compatible
+pairs. The bounded experiment reads both cofactors. Bounded recomposition
+into a compact, reusable eighth relation is still open. Producing the
+5,126 previously measured minimal mask replacements within budget also
+remains open.
+
+### Transfer to the fixed panel
+
+The same filter and checker attempted the next original pivot at every one
+of the 29 recorded four-branch stops. Each attempt includes its historical
+acquisition charge and a live input copy. A one-word parent stores at most
+30 variables plus its four-bit mask. Two words allow up to 62 variables.
+The implementation charges the wider parent keys and operations separately
+from the right-parent bitmap limbs.
+
+| Outcome on 29 cuts | One-word parents | Up to two words |
+| --- | ---: | ---: |
+| One further pivot, cold-verified | 2 | 9 |
+| Alphabet limit | 14 | 0 |
+| Storage limit | 11 | 11 |
+| Surviving-pair limit | 2 | 7 |
+| Work limit | 0 | 2 |
+
+The seven additional prefixes are e004, e006, e028, renamed-e009,
+renamed-e011, renamed-e029 and edit-e009. Both arms also extend e021 and
+the fresh 36-variable random 3-CNF. The dedicated e009 seventh result uses
+its previously minimized sixth snapshot. The fixed panel uses each cut
+as recorded. All nine successful pair counts were independently reproduced
+from ordinary signed clauses. The broader portfolio still decides **128
+of 171** whole inputs, with 43 unresolved.
+
+Two fresh runs produced 12 byte-identical certificates, one for the target,
+two for the one-word panel control and nine for the two-word panel. The
+small-instance checks enumerate all 512 normalized two-variable CNFs in
+each selector world and compare existential truth and both cofactors.
+Other tests cover conflicts and partial coverage in high-order bits,
+right-parent IDs on both sides of a 64-bit boundary, changed source
+memberships, corrupt or truncated files, and budget exhaustion.
+
+All eleven storage stops occur while reserving the literal input alongside
+the inherited history. If a source-checked reader could produce packed
+parents directly, the history, encoded input and fixed frame alone would
+fit at seven of the eleven cuts. The remaining four exceed the cap even
+at that stage. The next breadth experiment is to stream those seven inputs
+and charge actual scratch, pair filtering and cold replay. The conditional
+size estimate gives the number worth trying.
+
+[Construction](../experiments/results/cnf-parent-blocks/target.json) ·
+[Independent cold check](../experiments/results/cnf-parent-blocks/target-replay.json) ·
+[Ordinary projection and cofactor controls](../experiments/results/cnf-parent-blocks/controls.json) ·
+[Panel controls and input sizes](../experiments/results/cnf-parent-blocks/panel-controls.json) ·
+[Resume checkpoint](../experiments/results/cnf-parent-blocks/checkpoint.json).
+
+Reproduce with `python3 -m unittest solver.test_cnf_parent_blocks` and
+`python3 -m experiments.measure_cnf_parent_blocks /tmp/new-parent-blocks`.

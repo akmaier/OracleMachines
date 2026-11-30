@@ -1,0 +1,37 @@
+{
+  "design": "Use all neutral clauses of width at most three, all four worlds and canonical parent IDs. Charge each full bitmap operation in 64-bit words. Cap distinct retained pairs per pivot. Cold-check by residual literal lookup. Compare with unrestricted ordinary resolution, both next-variable restrictions, width two, and one- versus two-word parents on all 29 panel cuts.",
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "panel_cases": {
+    "path": "experiments/results/cnf-four-branch-projection/two.json",
+    "sha256": "41f26ee586e71003feabf1e90ab299f4074a9f53d708a720ed9fdf05a5bd2da0"
+  },
+  "panel_protocol": {
+    "path": "experiments/results/cnf-four-branch-projection/protocol.json",
+    "sha256": "cc33aceff45ab933acbf39ea51eaf2607d43eedae55b0a181a52499512d09675"
+  },
+  "parent": {
+    "path": "experiments/results/cnf-packed-branch-projection/checkpoint.json",
+    "sha256": "39d789ac31e5286d1599aa445949b2f87f9e938fd7536aa9a6d38cdc4615d8a2"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-packed-branch-projection/manifest.json",
+    "sha256": "2eb701e3ca9234fd22657d6a6cb7d51165bf9a5ad2906b93d5c2c16c5e946762"
+  },
+  "parent_protocol": {
+    "path": "experiments/results/cnf-packed-branch-projection/protocol.json",
+    "sha256": "cf8230409c03d8950ce5d94c7540e73380d0f9a681503a288bb611cbc0ef8349"
+  },
+  "sixth_replay": {
+    "path": "experiments/results/cnf-packed-branch-projection/replay.json",
+    "sha256": "b8166415a3c701faeaf43e2dee735b91439101deeda57636f21ac4c14e097fd6"
+  },
+  "sources": {
+    "experiments/cnf_parent_blocks.py": "e89253b605f663c595e6e73754a3be1d6b15f065d8ab2bb747ca2869b44976b7",
+    "experiments/measure_cnf_parent_blocks.py": "37b7a0f4c3b9ef75bb03b5d6e0c01aa082b98900adb4cfe6f9d3aec75fe6f7c9",
+    "solver/test_cnf_parent_blocks.py": "4be8b24c55027d5b52902da074889937e0aa6781cd30357ae3753d462c9db19a"
+  }
+}

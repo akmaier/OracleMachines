@@ -5,7 +5,21 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence: bounded construction of the sixth e009 projection
+## Latest evidence on excluding groups of resolution parents
+
+Neutral clauses of width at most three exclude whole groups of resolvents
+in the branches where they apply. On e009, an exact relation for the seventh
+original pivot keeps 57,183 of 154,407 compatible parent pairs. It supports
+both restrictions at the next original variable. Independent ordinary
+resolution and minimization agree on all 8,184 seventh-stage rows.
+Across the 29 historical four-branch stops, the same method extends nine
+prefixes with up to two words per parent, compared with two using one word.
+Eleven other cuts exhaust storage on input admission. Seven of these have
+a packed input small enough to justify testing a streaming reader.
+The portfolio still decides 128 of 171 whole inputs.
+[Proof, costs and unresolved cases](four-branch-separator-projection.md#whole-groups-of-parent-pairs-at-the-seventh-pivot).
+
+## Previous evidence on bounded construction of the sixth e009 projection
 
 The constructor and cold checker reproduce both compact four-branch snapshots
 within 200,000 logical storage units and two million work units. The next

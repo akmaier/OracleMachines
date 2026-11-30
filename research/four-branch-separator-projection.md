@@ -179,3 +179,101 @@ python3 -m experiments.audit_cnf_branch_subsumption /tmp/new-branch-subsumption
 [Snapshot costs](../experiments/results/cnf-branch-subsumption/measure.json) ·
 [Cold snapshot verification](../experiments/results/cnf-branch-subsumption/replay.json) ·
 [Resume checkpoint](../experiments/results/cnf-branch-subsumption/checkpoint.json).
+
+## Bounded sixth projection and the seventh pivot
+
+The e009 frontier has 30 live variables across its four branches. Assign two
+signed bits to each variable in order of increasing clause frequency, breaking
+ties by variable name. A clause and its four membership bits then fit in one
+64-bit word. This encoding accepts sparse original names. A frontier with
+more than 30 live variables needs a different encoding. The existing
+classification can keep such a frontier unresolved.
+
+During construction, stage each neutral row or non-tautological resolvent in
+a block of 64 words indexed by clause width. Drain narrower widths first.
+Index each retained clause by its first three signed bits, or by all its bits
+if shorter. A query follows every matching anchor path and tests the full
+signed subset at each posting. If a retained witness is contained in the
+query, remove precisely its branch memberships. Merge the remaining bits
+with previously retained occurrences of the same clause. Every possible
+strict witness is shorter, so an arrival late in the resolution stream still
+participates before any wider clause is finalized. The empty clause is a
+root posting. Resolution within a branch existentially quantifies its pivot,
+and subsumption preserves its boundary relation for every assignment.
+
+The verifier reads one submitted snapshot at a time. It checks that no
+submitted clause has a strict submitted subclause in a common branch. It
+streams the parent candidates, marks exact support for every claimed bit,
+and requires a submitted signed subset in every omitted branch. These tests
+give both implications and branchwise minimality. Cold replay starts with
+the raw source and the previously checked five-variable prefix. It shares
+the packed pair generator with construction. A separate comparison matches
+every membership against the earlier two snapshots verified using four
+ordinary CNFs.
+
+| Through original pivot 8 | Construction | Cold replay |
+| --- | ---: | ---: |
+| Compatible pairs at pivot 8 | 27,184 | 27,184 |
+| Cumulative work units | 1,342,757 | 1,407,448 |
+| Peak logical storage units | 186,313 | 189,220 |
+| Retained history, including both snapshots | 137,263 | 137,263 |
+
+The storage ledger charges the inherited 76,739 units, the live literal input
+while it is needed, full literal payload for each retained snapshot, branch
+groups, width blocks including their unused slots, trie nodes and edges,
+posting slots, and the verifier's support map. It reserves 512 words for the
+bounded alphabet, sorting and scalar frames. The work ledger carries 176,442
+units for the prefix, the original literal-based resolution charge, and
+counts suffix scans, posting and node visits, block initialization and
+snapshot I/O. These are abstract record and word costs. Prefix reconstruction,
+file hashing and the offline controls are outside the suffix bound. Measured
+whole-process peaks were 45.5 MB for construction and 46.0 MB for cold replay.
+The two streamable snapshots occupy 52,496 bytes. The measured sixth-stage
+construction and checking times were 0.130 s and 0.136 s respectively.
+
+**Remaining interaction.** The next original pivot, 10, has 154,407
+compatible pairs against the 65,536 limit. Only pivot 14 among the next eight
+positions passes that gate, with 28,588 pairs. A separate attempt from the
+sixth snapshot at 14 stops when the next allocation would require 200,003
+storage units. An offline audit counts what a stronger planner could skip.
+
+| Pair class | Pivot 10 | Pivot 14 |
+| --- | ---: | ---: |
+| Tautological after removing the pivot | 68,900 | 12,374 |
+| Fully covered by existing neutral clauses | 63,650 | 10,518 |
+| Covered in some shared branches | 1,702 | 461 |
+| Uncovered in every shared branch | 20,155 | 5,235 |
+| **Pairs with any outstanding membership** | **21,857** | **5,696** |
+
+For left tail A, right tail B and neutral witness D, the exact test is
+D ⊆ A ∪ B if and only if D ∖ A ⊆ B. Intersecting right-parent postings
+for the literals of D ∖ A counts a whole block at once. The audit unions
+coverage separately in each of the four worlds, then counts distinct pairs.
+It inspects 1,114,724 left-parent/neutral-row combinations at pivot 10.
+Unrestricted packed projection and an independent four-CNF calculation agreed
+on every membership of both seventh relations. Pivot 10 leaves 8,184 minimal
+rows. Storing a third full literal snapshot would take the history to 219,373
+units, so pruning pairs alone cannot bring this representation under budget.
+Instead, inherit the previous neutral rows and record each changed row with
+its new mask, using zero for deletion. Replaying all 5,126 replacements gives
+the identical projection with 191,670 retained units. At pivot 14 the full
+history costs 192,924 units and 1,939 replacements give 157,921. Both edit
+counts and their recomposition were computed offline. The next experiment
+must bound discovery of the exclusion blocks and construction and checking
+of the replacement stream. E009 remains unresolved and the portfolio still
+decides 128 of 171 whole inputs.
+
+The regression checks cover all 512 normalized CNFs over two variables
+in each world, every remaining truth assignment, a late shorter witness,
+sparse names, duplicate and tautological input rows, corrupted snapshots
+and rejected branches. An additional e009 frontier check permuted sparse
+variable names and row order with seed 173, flipped the even variables,
+reversed the literals and reversed the branch bits. The constructor reproduced
+both transported snapshots under the same limits. To reproduce the checkpoint, run
+`python3 -m experiments.measure_cnf_packed_branch_projection /tmp/new-packed-branch`
+and `python3 -m unittest solver.test_cnf_packed_branch_projection`.
+
+[Acquisition](../experiments/results/cnf-packed-branch-projection/measure.json) ·
+[Cold replay](../experiments/results/cnf-packed-branch-projection/replay.json) ·
+[Downstream controls](../experiments/results/cnf-packed-branch-projection/controls.json) ·
+[Resume checkpoint](../experiments/results/cnf-packed-branch-projection/checkpoint.json).

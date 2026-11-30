@@ -5,13 +5,26 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence: branch-specific clause implication
+## Latest evidence: bounded construction of the sixth e009 projection
+
+The constructor and cold checker reproduce both compact four-branch snapshots
+within 200,000 logical storage units and two million work units. The next
+original pivot (10) has 154,407 branch-compatible pairs. Of these, 68,900
+are tautological and existing neutral clauses cover all branch memberships
+of a further 63,650. Only 21,857 pairs have any membership left to resolve.
+A full seventh snapshot would take the history to 219,373 units. Inheriting
+neutral rows and replacing 5,126 masks reconstructs the same relation in
+191,670 units offline. Discovering the surviving pairs and those edits within
+budget is the next gap. The experiment extends the bounded prefix on one instance. Whole-input coverage is still 128 of 171.
+[Construction, independent controls and remaining interaction](four-branch-separator-projection.md#bounded-sixth-projection-and-the-seventh-pivot).
+
+## Previous evidence: branch-specific clause implication
 
 Two selectors extend the fixed-variable prefix on 13 of 29 eligible panel
 inputs. The whole-input portfolio still decides 128 of 171. On e009, one
 clause can imply another in some selector branches only. Removing exactly
 the covered memberships yields a checked compact projection through the
-original sixth variable. The current construction exceeds the space budget.
+original sixth variable. That offline construction exceeds the space budget.
 [Measured coverage and exact recomposition](four-branch-separator-projection.md).
 
 ## Previous evidence: shared conditioned clause projections

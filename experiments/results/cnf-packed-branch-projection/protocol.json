@@ -1,0 +1,29 @@
+{
+  "design": "Width-ordered one-word arrivals, three signed anchors, cumulative legacy projection and suffix work, logical storage including indexes and staging. Cold-check both snapshots and consume the second at the next original pivot. Independent uncapped controls compare against ordinary CNFs, audit the next eight group counts, and measure minimal seventh snapshots and edits at pivots 10 and 14.",
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "offline_measure": {
+    "path": "experiments/results/cnf-branch-subsumption/measure.json",
+    "sha256": "c590dd768f85bdec6d34dcbec67c1bb7d264982fc3e05064f959bb112212b51f"
+  },
+  "parent": {
+    "path": "experiments/results/cnf-branch-subsumption/checkpoint.json",
+    "sha256": "4d98c2b632a73b0709089937776b36e51f9acf3ad2f810064d4a85e9ce2f9b05"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-branch-subsumption/manifest.json",
+    "sha256": "631c38f5d9c64542747268777ef2e60d2efde24811ef905fcfb9f938340933cc"
+  },
+  "previous_protocol": {
+    "path": "experiments/results/cnf-branch-subsumption/protocol.json",
+    "sha256": "584551daa05b16b833e3798e1b90b0a38c1f208c02cc18b0e858bc86949b29a6"
+  },
+  "sources": {
+    "experiments/cnf_packed_branch_projection.py": "98887e61d669adfdf0f021fa9ff1dec564b67e0f93a5a662f0d02cecaf2d03af",
+    "experiments/measure_cnf_packed_branch_projection.py": "ea233c25fe972dddef5a9f4294c9a880c0284ca6bca839c82d4b84b7d2d2980f",
+    "solver/test_cnf_packed_branch_projection.py": "52c39d45587282a3f3b6a4bf6e077de6e02e4b39c0b355d875d98298e920d8a0"
+  }
+}

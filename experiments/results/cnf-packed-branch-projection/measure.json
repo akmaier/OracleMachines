@@ -1,0 +1,77 @@
+{
+  "alternative": {
+    "branch_pairs": 41065,
+    "legacy_projection_work": 450812,
+    "pairs": 28588,
+    "peak": 199995,
+    "pivot": 14,
+    "required": 200003,
+    "stop": "storage",
+    "work": 1913197
+  },
+  "counters": {
+    "alphabet_order": 180,
+    "alphabet_scan": 57299,
+    "anchor_insert": 19636,
+    "bin_initialize": 28544,
+    "bin_read": 27550,
+    "bin_write": 27550,
+    "group_emit": 72,
+    "group_plan": 72,
+    "index_node": 284242,
+    "input_size": 6394,
+    "neutral_scan": 2205,
+    "pack_input": 57299,
+    "posting_insert": 6560,
+    "prefix": 176442,
+    "projection_scan": 19730,
+    "resolution_bound": 345241,
+    "subset_word": 277179,
+    "write_snapshot": 6562
+  },
+  "live_variables": 30,
+  "next_original": {
+    "branch_pairs": 219682,
+    "legacy_projection_work": 2306988,
+    "pairs": 154407,
+    "peak": 186313,
+    "pivot": 10,
+    "required": 154407,
+    "stop": "pairs",
+    "work": 1383639
+  },
+  "peak": 186313,
+  "prefix_seconds": 0.05170395830646157,
+  "retained": 137263,
+  "rss": 45547520,
+  "seconds": 0.26060066698119044,
+  "sixth": {
+    "branch_pairs": 44334,
+    "legacy_projection_work": 365043,
+    "pairs": 27184
+  },
+  "snapshot_bytes": 52496,
+  "snapshots": {
+    "path": "experiments/results/cnf-packed-branch-projection/snapshots.bin",
+    "sha256": "50fc7148a8697f913e10105fee524a27c70d6f9ce0a7fcf2f0571597de266b6f"
+  },
+  "stages": [
+    {
+      "cumulative_work": 433614,
+      "live": 167069,
+      "peak": 186313,
+      "rows": 2205,
+      "seconds": 0.040989375207573175,
+      "stage": "minimize-input"
+    },
+    {
+      "cumulative_work": 1342757,
+      "live": 137775,
+      "peak": 186313,
+      "rows": 4355,
+      "seconds": 0.13016633410006762,
+      "stage": "project-sixth"
+    }
+  ],
+  "work": 1342757
+}

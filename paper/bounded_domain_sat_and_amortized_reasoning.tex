@@ -19912,8 +19912,32 @@ history, the two reduced snapshots and their headers requires 137,263 units.
 Independent replay checks that each supplied membership came from its branch
 and that a supplied subclause implies every omission. Offline construction
 materializes an intermediate delta that raises retained storage to 300,390
-units, above the 200,000-unit budget. Bounded acquisition and consumption of
-the compact sixth relation remain open.
+units, above the 200,000-unit budget.
+
+At this frontier, 30 live variables and four branch bits allow each signed
+clause and its membership to fit in one 64-bit word. Staging candidates in
+order of clause width lets every shorter witness participate before a larger
+clause is finalized. An index on up to three signed literals locates candidate
+witnesses and a full signed-subset check identifies the covered branches.
+A cold verifier checks support, implication and branchwise minimality from the
+prefix. Both compact snapshots match the independent ordinary-CNF certificates.
+Charging the inherited history, live input, buffers, witness index and
+snapshots gives peak logical storage of 186,313 units during acquisition and
+189,220 during verification. The corresponding work charges, including the
+prefix acquisition charge, are 1,342,757 and 1,407,448. Python memory usage
+and reconstruction of the historical prefix are measured separately.
+
+The next original pivot, 10, requires 154,407 compatible pairs against the
+65,536 limit. Of those pairs, 68,900 produce tautologies. Existing clauses
+that omit the pivot cover every relevant branch for another 63,650 pairs.
+Only 21,857 pairs retain an outstanding branch membership. The offline
+diagnosis examines 1,114,724 combinations of a positive parent and a neutral
+witness. Independent unrestricted calculations give 8,184 minimal rows at
+pivot 10. A full snapshot would raise retained history to 219,373 units.
+Inheriting neutral clauses and recording the new membership of 5,126 changed
+rows reconstructs the same relation in 191,670 units. Finding the parent
+exclusions and constructing and verifying these edits within the remaining
+budget are the open seventh-pivot costs.
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

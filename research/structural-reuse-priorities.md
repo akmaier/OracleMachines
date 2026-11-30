@@ -12,7 +12,27 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation: bounded construction of the sixth projection
+## Current investigation: excluding covered pairs before seventh-pivot resolution
+
+E009's original sixth projection now fits the three acquisition limits.
+Construction peaks at 186,313 logical units and cold checking at 189,220.
+The next original pivot, 10, has 154,407 compatible pairs. Only 21,857
+survive both signed conflicts and complete coverage by neutral clauses. The
+offline diagnostic examines 1,114,724 neutral records before charging its
+literal and bitset work. Pivot 14 passes the ordinary pair gate but its next
+index allocation would bring the current representation to 200,003 units.
+
+**Next experiment.** Index a small set of neutral witnesses to exclude
+blocks of pivot-10 parents before enumerating surviving pairs. Verify each
+exclusion in every claimed branch, charge the discovery and checker indexes,
+and emit changes relative to the inherited neutral clauses. The exact seventh
+relation costs 219,373 units with a full snapshot, or 191,670 with 5,126
+mask replacements. Compare against the offline survivor and edit counts.
+Resume the
+[packed checkpoint](../experiments/results/cnf-packed-branch-projection/checkpoint.json).
+[Construction and seventh-pivot evidence](four-branch-separator-projection.md#bounded-sixth-projection-and-the-seventh-pivot).
+
+## Previous investigation: bounded construction of the sixth projection
 
 Two selectors finish the five-variable e009 target in 32 of 60 orders.
 Variable 14 can consume the natural result. All 360 orders for the original

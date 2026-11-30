@@ -5,6 +5,18 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Two exceptional resources can share a residual matching proof
+
+When two choices remain in each demand after peeling ordinary columns,
+orient exclusion components into two resources and join their compatible
+demand sets. Shared demands count once. The uncovered demands determine
+how many ordinary double uses are necessary. This closes the five earlier
+misses, bringing the mixed panel to **24/24**. It decides **12/12** further
+two-resource controls, including cases where both exceptional resources and
+an ordinary pair need the same demand. Independent cold replay verifies
+all 255 decisions across 270 inputs. Five of six new three-resource controls
+remain open. [Recognition, recomposition and measured costs](joint-resource-occupancies.md).
+
 ## One arbitrary resource closes the five prior misses and contains CLIQUE
 
 After peeling the regular resource components, the remaining choice in

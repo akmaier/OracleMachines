@@ -20358,6 +20358,52 @@ verifier. A sixth cycle exceeds the initial storage reservation. The
 component structure suggests reusing the local occupancy bound of two
 per cycle when all ordinary columns are complete.
 
+\subsection{Joining compatible occupancies of two resources}
+\label{sec:joint-occupancies}
+
+Suppose peeling ordinary columns leaves two choices per demand. Each
+connected component of the remaining exclusion graph must fit in one
+column and may meet a demand at most once. Two components meeting in
+a demand must get opposite column labels. A bipartite coloring of these
+opposition constraints gives a valid matrix, even when the exclusion
+graph of a column is disconnected.
+
+\begin{proposition}
+Let $r$ denote the number of ordinary columns, each missing at most one
+exclusion. For each of two further columns let $\mathcal I_j$ be its
+family of inclusion-maximal independent sets of demands in its exclusion
+graph. For $A\in\mathcal I_1$ and $B\in\mathcal I_2$, let $R$ be the
+demands outside $A\cup B$ and $G[R]$ the graph of ordinary permitted pairs
+on $R$. The rectangle is satisfiable exactly when some such pair obeys
+$|R|-\nu(G[R])\le r$, where $\nu$ denotes maximum matching size.
+\end{proposition}
+\begin{proof}
+In any model select one true choice per demand. Extend the two exceptional
+occupancies independently to maximal compatible sets $A$ and $B$.
+Demands outside their union still fit on the ordinary columns, which
+implies the inequality by the matching criterion above. Conversely, assign
+$A$ to the first column and $B\setminus A$ to the second. A matching of
+size at least $|R|-r$ supplies enough ordinary double uses to place all
+remaining demands. Overlapping maximal sets are therefore admissible.
+\end{proof}
+
+For a fixed surviving edge set, matching size is independent of the
+number of isolated demands. Discovery can keep only the pair with the
+smallest $|R|$ for that edge set. To certify a deficit, each listed
+occupancy must be compatible, every singleton must occur, and for each
+listed $K$ and absent demand $v$ some listed set must contain
+$(K\setminus N(v))\cup\{v\}$. Induction on the size of an independent
+set then shows that some listed occupancy contains it. The verifier
+checks the matching upper bounds for every pair in the two covers.
+
+This closes all five remaining cases on the preceding mixed panel.
+On 12 further two-resource cases, 1,416 occupancy pairs give 18 distinct
+residual graphs, and all 12 decisions replay. A column with $q$ disjoint
+forbidden pairs can have $2^q$ maximal occupancies. When the union of the
+two exclusion graphs is bipartite, a coloring supplies a model directly.
+Five of six further controls with a third exceptional column still exhaust
+the shared work budget.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

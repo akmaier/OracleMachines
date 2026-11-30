@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after conditioning one exceptional resource
+## Current priority after resolving the two-resource mixtures
+
+All five two-resource misses close. On 12 new controls, 1,416 pairs of
+occupancies yield just 18 distinct ordinary matching problems across the
+panel. On six controls with three exceptional resources, only one has a
+checked answer. All three competing-star refutations and the two larger
+disjoint-pair models remain open under the work limit.
+
+**Start with the three-star cases.** A column can double up only by
+serving its center and one leaf. Every doubling must use distinct demands
+and a distinct resource. Competing stars all require the same center.
+On the disjoint controls a choice of one pair per star supplies all three
+savings. Test whether recovering these allowed pairs and certifying their
+packing closes both sides without constructing a product of three occupancy
+families. The separate six-pentagon input still stops at the initial storage
+reservation. [Evidence and remaining gaps](joint-resource-occupancies.md).
+
+## Earlier priority after conditioning one exceptional resource
 
 The five preceding misses close. On fresh mixtures, all 18 cases with one
 arbitrary resource have checked answers. Of six cases with two exceptional

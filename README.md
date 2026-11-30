@@ -46,8 +46,12 @@ Allowing disjoint alternatives on a resource can encode three-dimensional
 matching even when every resource holds at most two demands.
 Factoring shared demands and resources into independent components resolves
 the six earlier pair-conflict and six triple-occupancy cases. It decides
-all ten fresh independent-block inputs and seven of ten linked chains.
-[Component criterion and remaining gaps](research/resource-components.md) ·
+all ten independent-block inputs. Processing resources in order and forgetting
+demands after their last sharing opportunity closes **all ten linked chains**.
+It also closes **30 of 34** new controls. The largest dense interactions and
+the largest single-resource choice sets still exceed budget.
+[Frontier measurements and remaining gaps](research/resource-frontier.md) ·
+[Component criterion](research/resource-components.md) ·
 [Star criterion](research/star-resources.md).
 
 Two selectors let e009 eliminate its five original target variables within

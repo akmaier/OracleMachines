@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Remembering only demands shared across a resource boundary
+
+After each resource, keep the occupied demands that could share a later
+resource. Prefixes agreeing on them admit the same remaining group choices.
+This closes the five-block SAT chain and both six-block chains. On the ten
+linked chains, build work including checking falls from 3,070,438 to
+1,660,567 logical operations. Four fresh cases distinguish the cost of
+carrying many shared demands from the cost of listing compatible groups
+on a single resource.
+[Recurrence, checked controls and next reduction](resource-frontier.md).
+
 ## Exact savings from independent demand–resource components
 
 A permitted group of k demands sharing one resource saves k − 1 slots.

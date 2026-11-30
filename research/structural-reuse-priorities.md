@@ -12,7 +12,25 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after factoring demand–resource interactions
+## Current priority after projecting occupied demands
+
+All ten linked chains now have checked answers. Across the 34 fresh controls,
+the projected tables close 30, including every ring and ladder. Both outcomes
+at ten densely connected blocks remain open. Both private-choice controls at
+eleven forbidden pairs also reach the storage limit, even with an empty boundary.
+
+**Test a second matching reduction on the dense blocks.** Across their
+resources, two allowed demand pairs are either identical or disjoint.
+Use one vertex for each distinct pair and one for each resource. Join them
+when that resource admits the pair. A matching selects disjoint pairs on
+distinct resources, and unmatched demands can use unused resources singly.
+Verify the condition from signed clauses, retain a matching or an upper
+bound, and test the boundary with pairs that overlap in exactly one demand.
+The private-choice controls have a separate opportunity to factor their
+single-resource exclusion graph.
+[Proof, costs and remaining controls](resource-frontier.md).
+
+## Earlier priority after factoring demand–resource interactions
 
 All twelve preceding pair-conflict and triple-occupancy misses close.
 Factoring solves ten of ten independent-block inputs and seven of ten

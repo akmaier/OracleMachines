@@ -20501,6 +20501,41 @@ chain inputs. The three remaining constructions exceeded the shared storage
 budget. The unrestricted packing within one large component retains the
 three-dimensional matching obstruction above.
 
+\subsection{Forgetting demands after their last sharing opportunity}
+\label{sec:resource-frontier}
+
+Fix an order on the resources of a sharing component. After resource $i$,
+let $B_i$ consist of the demands incident to a permitted pair both in the
+processed prefix and in the remaining suffix. Set $B_0=B_m=\varnothing$
+for a component with $m$ resources. A prefix with occupied demand set $U$
+can retain just $M=U\cap B_i$. Indeed, each demand that a later group
+could share and the prefix has occupied belongs to $B_i$. Thus two
+prefixes with the same $M$ admit the same suffix group choices, and the
+larger accumulated gain dominates. Singleton assignments can be deferred
+by the preceding proposition.
+
+For each allowed clique $S$ on resource $i$, and also for the empty
+choice, test $M\cap S=\varnothing$ in the preceding layer. Update state
+$(M\cup S)\cap B_i$ with the prior gain plus $\max(0,|S|-1)$.
+A winning predecessor and its full $S$ recover the chosen groups, including
+forgotten demands. Each layer has at most $2^{|B_i|}$ states. For a deficit,
+the verifier derives last uses from the submitted resource order and pair
+lists and checks an upper-bound inequality for every legal move. Direct
+source checks establish the demands and every exclusion outside those
+lists. Hence a bound certified on the permitted relaxation remains valid
+when the source imposes additional exclusions.
+
+Projection decides all ten inherited chains under the original limits.
+The largest layer in the selected orders has six reachable states.
+On 34 new signed controls, the full-mask construction decides 12 and the
+projected construction decides 30. The two ten-block dense controls exceed
+the work or storage limit. Two further controls have $B_i=\varnothing$ at
+every cut. On one resource they admit at most one demand from each of
+eleven disjoint forbidden pairs. Listing the compatible subsets exhausts
+storage before the one-state calculation can finish. Boundary width alone
+therefore bounds the layer size while the cost of generating transitions
+depends also on the local compatibility graph.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

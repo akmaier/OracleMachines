@@ -1,0 +1,37 @@
+{
+  "anchors": {
+    "path": "experiments/results/cnf-streamed-parent-history/anchors.json",
+    "sha256": "5ad269dca2047560e60624deed7f54c8ce11dbc1f5c3ccdcc1e8b5762b87411a"
+  },
+  "design": "Compare two deleted tail literals with unrestricted same-sign parent containment. An exploratory budget policy uses one deletion when at least half the work limit was spent at the historical cut. Each policy starts once from the identical frozen source-bound cut. Cold-check covered parent worlds by intersecting literal columns over strictly larger parents. Rebuild all four literal CNFs and compare both parent filters to ordinary subset controls.",
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "old_controls": {
+    "path": "experiments/results/cnf-streamed-parent-history/controls.json",
+    "sha256": "e05b9c8691bc897e5829b36aa961a930123fdf221cd0729243a70c9870dfb103"
+  },
+  "panel_cases": {
+    "path": "experiments/results/cnf-four-branch-projection/two.json",
+    "sha256": "41f26ee586e71003feabf1e90ab299f4074a9f53d708a720ed9fdf05a5bd2da0"
+  },
+  "panel_protocol": {
+    "path": "experiments/results/cnf-four-branch-projection/protocol.json",
+    "sha256": "cc33aceff45ab933acbf39ea51eaf2607d43eedae55b0a181a52499512d09675"
+  },
+  "parent": {
+    "path": "experiments/results/cnf-streamed-parent-history/checkpoint.json",
+    "sha256": "f92136b7b97f225463dc77159e26beee7558cc11a3263715be52a3afca29232c"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-streamed-parent-history/manifest.json",
+    "sha256": "a91c3672be05bdc24ace68a9ff5f8846a7354862de93737dd1286be29ecbe04c"
+  },
+  "sources": {
+    "experiments/cnf_parent_containment.py": "64c281cac875699077bad2a85236ef895707265b58ecb6c6d4763e2b977a84bc",
+    "experiments/measure_cnf_parent_containment.py": "6850532484ddcaf3ebd174dc3780e428ab7e8759798051f6960c1d4583c0d7a9",
+    "solver/test_cnf_parent_containment.py": "806fd063516c86ffba628391ca8fe51b471303a3af45f19c549323b3512cd343"
+  }
+}

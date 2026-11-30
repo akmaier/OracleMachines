@@ -12,7 +12,33 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation of shorter resolution parents
+## Current investigation of the three remaining fixed cuts
+
+A work-budget rule now extends **26 of 29** fixed four-branch prefixes,
+up from 18. It uses same-sign parent minimization when the inherited prefix
+has spent less than half the work budget and the cheaper one-literal rule
+otherwise. All 26 extensions pass independent cold replay.
+The 171-input portfolio still has 43 undecided whole inputs.
+
+**Next experiment.** Start with renamed-e007. Its history reader alone
+peaks at 201,898 logical units against a limit of 200,000. With relaxed
+storage, construction and replay both fit the work cap, and the finished
+layout and wire take 196,727 units including history. Try a smaller cache
+of packed clause and membership records for the history merge. Charge its
+construction, parent buffers and cold replay, including any extra scans.
+
+For e005 and e027, allowing neutral witnesses up to width four leaves
+57,450 and 49,420 pairs respectively in an offline audit. The cap is
+65,536. E005 still needs cheaper discovery and checking. On e027 the old
+history, fixed frame and dense bitmap file alone take 200,459 units.
+A sparse or mixed bitmap representation is a separate obligation there.
+The dedicated e009 depth experiment still needs compact recomposition at
+variable 11.
+
+[Comparison and residual costs](four-branch-separator-projection.md#same-sign-parent-containment-at-the-fixed-cuts) ·
+[Resume checkpoint](../experiments/results/cnf-parent-containment/checkpoint.json).
+
+## Previous investigation of shorter resolution parents
 
 Reading retained clause histories directly and discarding a parent in each
 branch where a one-literal-shorter parent implies it extends **18 of the 29**

@@ -5,7 +5,24 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence on reusing shorter clauses in each selector branch
+## Latest evidence on same-sign parent containment
+
+Eight more of the 29 historical residuals admit one exact elimination step.
+Allowing a witness two tail literals shorter recovers all four predicted
+pair stops. Allowing a same-sign parent of any shorter width recovers e008,
+e011, e030 and edit-e007 as well. A policy that keeps the one-deletion rule
+when the inherited prefix has already spent half its work allowance
+retains every earlier success. It constructs and cold-checks **26 of 29**
+under the original limits. The policy was developed on this panel.
+
+Three cuts remain. For e005 and e027, including neutral witnesses of
+width four brings an offline pair count below the gate. E027 also needs a
+smaller certificate representation. On renamed-e007, reading the input
+history alone exceeds storage before the proposed parent filter can help.
+Whole-input coverage remains 128 of 171.
+[Evidence, controls and costs](four-branch-separator-projection.md#same-sign-parent-containment-at-the-fixed-cuts).
+
+## Previous evidence on reusing shorter clauses in each selector branch
 
 At the next original pivot on 29 fixed residuals, reading previously
 certified clause additions directly extends 12 prefixes with a streaming

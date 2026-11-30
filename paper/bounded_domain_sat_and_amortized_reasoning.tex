@@ -20013,6 +20013,42 @@ gate. Even unrestricted same-sign parent minimization leaves 79,823 pairs
 on e005 and 81,880 on e027. The gain extends certified residual prefixes.
 Whole-input coverage remains 128 of 171.
 
+\subsection{Bounded discovery of same-sign parent containment}
+\label{sec:parent-containment}
+
+In each selector world, a pivot clause subsumes every same-sign parent
+whose tail contains its own. Process the tails in increasing width. Index
+each nonempty retained witness under one of its literals and check actual
+containment when querying the postings for a longer tail. Every contained
+witness appears in a posting for a query literal. An empty tail covers its
+whole side in its active worlds. If a shorter witness has itself lost a
+membership, descent in width reaches a retained witness in that world.
+The independent checker intersects literal postings over the ordinals of
+strictly larger original parents. These two computations recover the same
+branch memberships. Together with the preceding neutral-clause and
+resolution checks, they certify the projected CNF on every boundary
+assignment.
+
+On the fixed panel, permitting two deleted tail literals recovers all four
+predicted pair stops. Unrestricted same-sign containment recovers four
+more residuals. Applied on all 29 cuts, it builds 25 certificates and
+cold-checks 24 within budget. A selector developed on this panel uses the
+one-deletion rule when the historical prefix has spent at least half its
+work allowance, and unrestricted containment otherwise. It extends 26
+prefixes, including all 18 from the earlier checkpoint, and cold-checks all
+26. Three earlier storage stops and five pair stops account for the eight
+gains. The 26 certificates total 530,140 bytes. These cuts include
+renamings and edits of shared sources.
+
+The three residuals left by this rule have different costs. On renamed-e007,
+reading the history alone peaks at 201,898 storage units, although the
+finished parent layout and certificate would fit in 196,727. On e005 and
+e027, allowing width-four neutral witnesses in an offline check lowers the
+surviving pair counts to 57,450 and 49,420. For e027 the historical
+charge, frame and dense bitmap payload already total 200,459 storage units.
+Bounded construction with longer neutral witnesses and a compact encoding
+therefore remain separate obligations. Whole-input coverage is 128 of 171.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

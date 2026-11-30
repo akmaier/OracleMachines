@@ -521,3 +521,111 @@ refutations, and bounding unrestricted discovery remain open.
 
 Reproduce with `python3 -m unittest solver.test_cnf_streamed_parent_history`
 and `python3 -m experiments.measure_cnf_streamed_parent_history /tmp/new-parent-history`.
+
+## Same-sign parent containment at the fixed cuts
+
+In one selector world, two clauses with the same pivot sign have the same
+containment order as their tails. A strictly shorter contained tail
+certifies that the longer clause is redundant in that world. The two-deletion
+constructor indexes all original parents in the preceding two width buckets.
+An original parent can witness a deletion even if it also has a witness.
+The unrestricted constructor visits tails in increasing width and indexes
+each surviving membership under a literal of its tail. A query examines
+the postings for its own literals and tests actual containment. Every
+nonempty witness has an indexed literal in the query. A pivot unit has
+an empty tail and covers all longer parents of its sign in its worlds.
+Strict descent terminates at a retained parent in each covered world. Thus
+discarding covered memberships preserves the CNF under every assignment.
+
+Cold verification uses a different index. It groups original parents by
+sign and width, gives each an ordinal, and builds a bitmap of ordinals
+for each literal. For a shorter witness it intersects the postings for all
+its tail literals with the ordinal interval of admissible larger widths.
+Exactly those larger parents contain the witness. The checker unions the
+covered ordinals separately in each of its active worlds. The remaining
+memberships, unchanged neutral clauses and the independently verified
+opposing-parent bitmaps give the original existential projection. Source
+normalization and the previously certified four-world recomposition are
+inherited from the recorded cut.
+
+### What extended under the original limits
+
+| Method on the same 29 cuts | Persisted | Cold-verified | Gains / losses against one deletion |
+| --- | ---: | ---: | ---: |
+| One deletion, previous checkpoint | 18 | 18 | — |
+| Up to two deletions | 20 | 20 | 4 / 2 |
+| Any shorter same-sign parent | 25 | 24 | 8 / 2 |
+| Choose by inherited work | 26 | **26** | 8 / 0 |
+
+Two deletions recover e007, the fresh random 48-variable 3-CNF, renamed-e006
+and renamed-e008 with 63,917, 60,836, 29,743 and 44,467 surviving pairs.
+Allowing greater width differences also recovers e008, e011, e030 and
+edit-e007 with 26,833, 36,864, 26,120 and 28,375 pairs. These eight
+additions cover all five earlier pair stops and three of the six earlier
+storage stops. The unrestricted constructor writes e022, but its independent
+checker exhausts work. On renamed-e021 even construction exhausts work.
+
+The final policy reads the inherited work counter before attempting the
+pivot. At or above half the total work limit it uses the established
+one-deletion constructor and checker. Below half it uses unrestricted
+same-sign containment. The rule selects one deletion on e022 and
+renamed-e021 and unrestricted containment on the other 27. The choice
+costs one integer comparison and requires no failed trial or case label.
+The choice of threshold was informed by this fixed panel, which contains
+related renamings and edits. Its transfer to fresh residuals is open.
+
+| Chosen policy | Construction | Cold replay |
+| --- | ---: | ---: |
+| Cuts attempted | 29 | 26 |
+| Peak cumulative work on a completion | 1,851,785 | 1,834,275 |
+| Peak logical storage on a completion | 189,605 | 182,380 |
+| Wall time (s) | 1.64 | 1.68 |
+| Peak process RSS (decimal MB) | 61.9 | 66.1 |
+
+The 26 certificates occupy 530,140 bytes and represent 432,736 surviving
+pairs across their distinct cuts. The historical work and storage charges
+carry forward. Width buckets, indexes, postings, bitmap scratch, retained
+file words and transfer are charged to the suffix. Raw-source validation,
+hashing and historical reconstruction are separately accounted preprocessing.
+An independent control reconstructed all 29 cuts from their source CNFs,
+checked both parent maps in each world with literal-set methods and
+checked pair totals. This control, including relaxed-limit diagnostics,
+took 10.41 s with 72.1 MB peak RSS. Two fresh runs reproduced all 47 distinct
+certificate files across the three policies. Small exhaustive tests check
+truth on every boundary assignment, and additional fixtures cover suppressed
+intermediate witnesses, sparse high variable IDs, multiple bitmap words,
+changed membership masks, truncated files and budget stops.
+
+### The last three cuts on this panel
+
+* **Renamed-e007.** A full ordinary subsumption control leaves 4,069 pairs.
+  Streaming the history alone peaks at 201,898 units. With the storage
+  limit relaxed, the finished layout and wire cost 196,727 units including
+  history. Construction peaks at 204,185 units and takes 1,422,615 work.
+  Replay peaks at 203,736 and takes 1,846,288 work. Reducing merge and
+  parent scratch would directly address the measured failure.
+* **E005.** Even after full same-sign containment, width-three neutral
+  witnesses leave 79,823 pairs. Using all 576 neutral clauses up to width
+  four leaves 57,450. The offline audit visits 142,848 combinations of a
+  left parent and a neutral witness. Discovery and cold verification with
+  the new witness width still need bounded implementations.
+* **E027.** The corresponding count falls from 81,880 to 49,420 using 286
+  neutral clauses up to width four and 230,802 offline visits. The current
+  parent layout needs 16,380 bitmap words regardless of how many of those
+  bits are zero. History, frame and wire alone cost 200,459 units before
+  including the layout or scratch. Reducing the pair count alone cannot
+  make this representation fit the 200,000-unit limit.
+
+These extensions advance one original pivot at each cut. The full portfolio
+continues to decide 91 SAT and 37 UNSAT inputs, leaving 43 unresolved.
+The fixed-panel certificates supply neither a bound on unrestricted SAT
+nor a complete decision for the remaining residuals.
+
+[Protocol and source bindings](../experiments/results/cnf-parent-containment/protocol.json) ·
+[Budgeted construction](../experiments/results/cnf-parent-containment/budgeted.json) ·
+[Cold replay](../experiments/results/cnf-parent-containment/budgeted-replay.json) ·
+[Ordinary controls and relaxed costs](../experiments/results/cnf-parent-containment/controls.json) ·
+[Resume checkpoint](../experiments/results/cnf-parent-containment/checkpoint.json).
+
+Reproduce with `python3 -m unittest solver.test_cnf_parent_containment` and
+`python3 -m experiments.measure_cnf_parent_containment /tmp/new-parent-containment`.

@@ -12,7 +12,21 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation: eliminating the same interaction in e009
+## Current investigation: the five-variable interaction on e009
+
+A shared pair of conditioned CNFs eliminates e009's original four target
+variables in 51,834 units. It can then resolve either 12 or 14, but all 120
+single-selector orders for the original five variables including 7 overflow
+the cumulative delta budget. Independent checks confirm this even when the
+pair and work limits are lifted.
+
+**Next experiment.** Test two selectors on the same five variables and charge
+all four branches. Require a subsequent resolution pivot to consume the new
+relation. Compare the same eliminated set, payload, construction and replay
+costs. Resume `experiments/results/cnf-conditioned-frontier/checkpoint.json`.
+[Method and measurements](conditioned-separator-projection.md).
+
+## Previous evidence: eliminating the same interaction in e009
 
 All 24 orders of e009's next four pivots after the shared 15-message prefix
 exceed a canonical-resolution limit. Five exhaust cumulative clause storage

@@ -4,7 +4,17 @@ This record tracks the work requested on 7 November 2026. A completed
 implementation is distinguished from a stronger theorem that it does not prove.
 Earlier experiments and persisted results must remain intact.
 
-## Latest evidence: reusing a clause prefix across local orders
+## Latest evidence: condition once and share projected clauses
+
+Exact branch-tagged clause deltas retain neutral rows by reference and
+support downstream resolution without expanding a disjunction into CNF. Cold
+replay independently rechecked 114 attempted plans. The e009 four-variable
+block now fits. For the original next variable 7, all 120 single-selector
+orders exceed the cumulative storage allowance. Six table-bearing prefixes and
+eight inputs without a complete order still lie outside the retry.
+[Certificate and verification](conditioned-separator-projection.md).
+
+## Previous evidence: reusing a clause prefix across local orders
 
 The retry rebuilds ownership from factor scopes, caches signed incidence
 statistics on active factors and stores only the new suffix and its order.

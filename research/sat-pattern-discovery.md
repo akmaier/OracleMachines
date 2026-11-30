@@ -5,7 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence: changing which variables a prefix eliminates
+## Latest evidence: shared conditioned clause projections
+
+A clause can apply to either selector branch or to both. Intersecting the
+parents' branch masks resolves a shared pair once and excludes incompatible
+parents. The checker reconstructs each branch separately. On the fixed-order
+panel, conditioning certifies a strict superset of the control's eliminated
+variables on 21 of 29 eligible inputs. Eleven reach the four-variable target.
+Whole-input coverage stays at 91 SAT, 37 UNSAT and 43 unknown.
+[Experiment and five-variable boundary](conditioned-separator-projection.md).
+
+## Previous evidence: changing which variables a prefix eliminates
 
 Looking ahead eight variables gives a deeper checked clause prefix in 21 of
 29 eligible unresolved cases. None of the 21 contains every variable already

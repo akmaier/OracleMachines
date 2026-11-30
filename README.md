@@ -28,6 +28,11 @@ classes.
 
 ## Paper
 
+Conditioning one variable lets e009 eliminate its four target variables in
+**51,834 of 200,000 units** in the original order. On 21 of 29 eligible
+unresolved inputs it certifies a strictly larger prefix than the unsplit
+control. The panel still has 43 unknowns. [Branch sharing and the fifth-variable gap](research/conditioned-separator-projection.md).
+
 Local reordering eliminates more variables on **21 of 29** eligible unresolved
 inputs, but all 21 defer a variable the fixed order eliminated. On e009, all
 24 orders of the same four pivots need at least **289,371 units** for the final

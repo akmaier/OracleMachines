@@ -1,0 +1,2300 @@
+{
+  "attempts": [
+    {
+      "acquire": 0.041426416020840406,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 9009,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 6375,
+          "indexed_clause_units": 15706,
+          "input_literals": 654,
+          "materialized_input_units": 7576,
+          "profile_entries_built": 1074,
+          "separator_plan_pair_visits": 10042
+        },
+        "prefix_units": 14834,
+        "prefix_work": 25616,
+        "residual_rows": 9009,
+        "residual_units": 83191,
+        "setup_common": 1200,
+        "setup_scan": 16260,
+        "setup_units": 8131,
+        "stop": "pair-or-work",
+        "stored": 99871,
+        "trace": [
+          {
+            "additional_units": 75132,
+            "pairs": 14706,
+            "pivot": 30,
+            "scan": 8130,
+            "shared_pairs": 0,
+            "spent": 166878,
+            "visited": 14706,
+            "work_bound": 166878
+          },
+          {
+            "additional_units": 1774,
+            "pairs": 272,
+            "pivot": 1,
+            "scan": 81582,
+            "shared_pairs": 0,
+            "spent": 83476,
+            "visited": 272,
+            "work_bound": 83476
+          },
+          {
+            "additional_units": 0,
+            "pairs": 445710,
+            "pivot": 3,
+            "scan": 83191,
+            "shared_pairs": 0,
+            "spent": 83191,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 6770582
+          }
+        ],
+        "work": 375421
+      },
+      "group": "panel",
+      "id": "e004",
+      "persist": 0.031065499875694513,
+      "plan": [
+        30,
+        1,
+        3,
+        5,
+        6
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "c8c153d7d9c1dc1c6d3d2832badbadfee8e52e2dd5ca6cfeacad664f2e2d49bb",
+          "686a7b12a6ff72934427a1377575e967473c462493730fa742115e3fc8b346be"
+        ]
+      }
+    },
+    {
+      "acquire": 0.029409291688352823,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 7646,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 1658,
+          "indexed_clause_units": 6876,
+          "input_literals": 654,
+          "materialized_input_units": 2071,
+          "profile_entries_built": 951,
+          "separator_plan_pair_visits": 10546
+        },
+        "prefix_units": 6004,
+        "prefix_work": 9615,
+        "residual_rows": 7646,
+        "residual_units": 73741,
+        "setup_common": 784,
+        "setup_scan": 9610,
+        "setup_units": 4806,
+        "stop": "pair-or-work",
+        "stored": 82442,
+        "trace": [
+          {
+            "additional_units": 12265,
+            "pairs": 2028,
+            "pivot": 11,
+            "scan": 4805,
+            "shared_pairs": 0,
+            "spent": 22940,
+            "visited": 2028,
+            "work_bound": 22940
+          },
+          {
+            "additional_units": 59367,
+            "pairs": 12412,
+            "pivot": 13,
+            "scan": 16517,
+            "shared_pairs": 0,
+            "spent": 168101,
+            "visited": 12412,
+            "work_bound": 168101
+          },
+          {
+            "additional_units": 0,
+            "pairs": 519840,
+            "pivot": 25,
+            "scan": 73741,
+            "shared_pairs": 0,
+            "spent": 73741,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 8654756
+          }
+        ],
+        "work": 284007
+      },
+      "group": "panel",
+      "id": "e005",
+      "persist": 0.02722504222765565,
+      "plan": [
+        11,
+        13,
+        25,
+        18,
+        2
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "725721144b8ea2a99a15602f6cbde2df9e238c8bf5ec1274c197a9d3c2d9e6ab",
+          "50bf0cd272785f9dbf12d6817e9d0b66d6bc454088282f531f48138a34953029"
+        ]
+      }
+    },
+    {
+      "acquire": 0.055160167161375284,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 8155,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 25234,
+          "indexed_clause_units": 60440,
+          "input_literals": 654,
+          "materialized_input_units": 29013,
+          "profile_entries_built": 1177,
+          "separator_plan_pair_visits": 9711
+        },
+        "prefix_units": 59568,
+        "prefix_work": 108966,
+        "residual_rows": 8155,
+        "residual_units": 88327,
+        "setup_common": 3292,
+        "setup_scan": 62854,
+        "setup_units": 31428,
+        "stop": "pair-or-work",
+        "stored": 154395,
+        "trace": [
+          {
+            "additional_units": 14590,
+            "pairs": 1859,
+            "pivot": 5,
+            "scan": 31427,
+            "shared_pairs": 0,
+            "spent": 53782,
+            "visited": 1859,
+            "work_bound": 53782
+          },
+          {
+            "additional_units": 48809,
+            "pairs": 7088,
+            "pivot": 6,
+            "scan": 44238,
+            "shared_pairs": 0,
+            "spent": 135200,
+            "visited": 7088,
+            "work_bound": 135200
+          },
+          {
+            "additional_units": 0,
+            "pairs": 1737036,
+            "pivot": 8,
+            "scan": 88327,
+            "shared_pairs": 0,
+            "spent": 88327,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 35192337
+          }
+        ],
+        "work": 449129
+      },
+      "group": "panel",
+      "id": "e006",
+      "persist": 0.020381166599690914,
+      "plan": [
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "31b11ac4cc4344042bfed524d47ff31a34de8b42eee22c301940b94c4eab376d",
+          "6393e6a1c5fe2886ddd597e1c220cc4bec4c5546a160a6a55a6a552cb08be4fc"
+        ]
+      }
+    },
+    {
+      "acquire": 0.04019683413207531,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 1691,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 1935,
+          "indexed_clause_units": 5778,
+          "input_literals": 654,
+          "materialized_input_units": 2439,
+          "profile_entries_built": 1045,
+          "separator_plan_pair_visits": 9369
+        },
+        "prefix_units": 4906,
+        "prefix_work": 7708,
+        "residual_rows": 1691,
+        "residual_units": 12312,
+        "setup_common": 598,
+        "setup_scan": 6678,
+        "setup_units": 3340,
+        "stop": "storage",
+        "stored": 17782,
+        "trace": [
+          {
+            "additional_units": 731,
+            "pairs": 108,
+            "pivot": 42,
+            "scan": 3339,
+            "shared_pairs": 0,
+            "spent": 4122,
+            "visited": 108,
+            "work_bound": 4122
+          },
+          {
+            "additional_units": 8805,
+            "pairs": 1421,
+            "pivot": 1,
+            "scan": 3961,
+            "shared_pairs": 0,
+            "spent": 15975,
+            "visited": 1421,
+            "work_bound": 15975
+          },
+          {
+            "additional_units": 0,
+            "first_overflow": 182227,
+            "pairs": 47232,
+            "pivot": 2,
+            "scan": 12312,
+            "shared_pairs": 0,
+            "spent": 591516,
+            "stop": "storage",
+            "visited": 28127,
+            "work_bound": 591516
+          }
+        ],
+        "work": 625999
+      },
+      "group": "panel",
+      "id": "e007",
+      "persist": 0.002745416946709156,
+      "plan": [
+        42,
+        1,
+        2,
+        3,
+        5
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "d52f8ba68411a2a65235dc2c2915e3afe44299bbd6153b6b59bcc7f2d269d6d0",
+          "375510c284f79e264f2b4501dc70fee40e2757ae567bdc7cfc54a6f035238927"
+        ]
+      }
+    },
+    {
+      "acquire": 0.045864667277783155,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14163,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 3724,
+          "indexed_clause_units": 14780,
+          "input_literals": 654,
+          "materialized_input_units": 4591,
+          "profile_entries_built": 1015,
+          "separator_plan_pair_visits": 10423
+        },
+        "prefix_units": 13908,
+        "prefix_work": 21570,
+        "residual_rows": 14163,
+        "residual_units": 136063,
+        "setup_common": 1506,
+        "setup_scan": 20378,
+        "setup_units": 10190,
+        "stop": "pair-or-work",
+        "stored": 153942,
+        "trace": [
+          {
+            "additional_units": 129567,
+            "pairs": 19434,
+            "pivot": 33,
+            "scan": 10189,
+            "shared_pairs": 0,
+            "spent": 219996,
+            "visited": 19434,
+            "work_bound": 219996
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 41,
+            "scan": 135856,
+            "shared_pairs": 0,
+            "spent": 136156,
+            "visited": 55,
+            "work_bound": 136156
+          },
+          {
+            "additional_units": 0,
+            "pairs": 3730572,
+            "pivot": 1,
+            "scan": 136063,
+            "shared_pairs": 0,
+            "spent": 136063,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 62966233
+          }
+        ],
+        "work": 534163
+      },
+      "group": "panel",
+      "id": "e008",
+      "persist": 0.04509916715323925,
+      "plan": [
+        33,
+        41,
+        1,
+        2,
+        3
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "d2a96c033ace589679e99168d0ec377c6ae3e0b1a8870f5c64f379595b8a7198",
+          "933302d3bd1af233c574a96a2983586e50d2d5c48bc00536841f8a754283807c"
+        ]
+      }
+    },
+    {
+      "acquire": 0.06405233312398195,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 13822,
+        "completed": 3,
+        "counts": {
+          "boolean_bucket_clause_visits": 217,
+          "boolean_graph_pair_visits": 651,
+          "clause_partition_literal_charge": 1171,
+          "indexed_clause_units": 4980,
+          "input_literals": 654,
+          "materialized_input_units": 1493,
+          "profile_entries_built": 987,
+          "separator_plan_pair_visits": 9420
+        },
+        "prefix_units": 4112,
+        "prefix_work": 5969,
+        "residual_rows": 13822,
+        "residual_units": 155668,
+        "setup_common": 616,
+        "setup_scan": 6974,
+        "setup_units": 3488,
+        "stop": "pair-or-work",
+        "stored": 165284,
+        "trace": [
+          {
+            "additional_units": 10813,
+            "pairs": 1820,
+            "pivot": 1,
+            "scan": 3487,
+            "shared_pairs": 0,
+            "spent": 19657,
+            "visited": 1820,
+            "work_bound": 19657
+          },
+          {
+            "additional_units": 17122,
+            "pairs": 2190,
+            "pivot": 3,
+            "scan": 13726,
+            "shared_pairs": 0,
+            "spent": 35370,
+            "visited": 2190,
+            "work_bound": 35370
+          },
+          {
+            "additional_units": 129749,
+            "pairs": 51614,
+            "pivot": 4,
+            "scan": 30133,
+            "shared_pairs": 0,
+            "spent": 810812,
+            "visited": 51614,
+            "work_bound": 810812
+          },
+          {
+            "additional_units": 0,
+            "pairs": 89280,
+            "pivot": 5,
+            "scan": 155668,
+            "shared_pairs": 0,
+            "spent": 155668,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 1895638
+          }
+        ],
+        "work": 1034450
+      },
+      "group": "panel",
+      "id": "e009",
+      "persist": 0.04347708309069276,
+      "plan": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "2824ee371c4a209fbe23e619598f821d41996df88ef28be87d91bc84bbf32e65",
+          "23f13617a9525d307ce193deca15adbc54a5b90a82aa41ef1b03a430fa7f4c49",
+          "cc29888aa9404811be9fa38ff37869773f1c0366f77f58146f41c887b0549cc8"
+        ]
+      }
+    },
+    {
+      "acquire": 0.017078416422009468,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 4413,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 1325,
+          "indexed_clause_units": 4945,
+          "input_literals": 654,
+          "materialized_input_units": 1674,
+          "profile_entries_built": 975,
+          "separator_plan_pair_visits": 10683
+        },
+        "prefix_units": 4073,
+        "prefix_work": 6034,
+        "residual_rows": 4413,
+        "residual_units": 39988,
+        "setup_common": 612,
+        "setup_scan": 6542,
+        "setup_units": 3272,
+        "stop": "pair-or-work",
+        "stored": 45624,
+        "trace": [
+          {
+            "additional_units": 13004,
+            "pairs": 2088,
+            "pivot": 1,
+            "scan": 3271,
+            "shared_pairs": 0,
+            "spent": 21183,
+            "visited": 2088,
+            "work_bound": 21183
+          },
+          {
+            "additional_units": 25275,
+            "pairs": 4560,
+            "pivot": 2,
+            "scan": 15732,
+            "shared_pairs": 0,
+            "spent": 69761,
+            "visited": 4560,
+            "work_bound": 69761
+          },
+          {
+            "additional_units": 0,
+            "pairs": 243904,
+            "pivot": 3,
+            "scan": 39988,
+            "shared_pairs": 0,
+            "spent": 39988,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 3987812
+          }
+        ],
+        "work": 143508
+      },
+      "group": "panel",
+      "id": "e010",
+      "persist": 0.012470792047679424,
+      "plan": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "0840caafc5a055d80b8336d04f838eab2719b6fad9d2d7f52ca4887bb6193308",
+          "778f5de1388f19f0014f70b7ea066ca0a5e5cfdbfffb6c78967904a89763a91c"
+        ]
+      }
+    },
+    {
+      "acquire": 0.070806167088449,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 10285,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 11727,
+          "indexed_clause_units": 55439,
+          "input_literals": 654,
+          "materialized_input_units": 13880,
+          "profile_entries_built": 1062,
+          "separator_plan_pair_visits": 10482
+        },
+        "prefix_units": 54567,
+        "prefix_work": 105846,
+        "residual_rows": 10285,
+        "residual_units": 96765,
+        "setup_common": 4889,
+        "setup_scan": 83118,
+        "setup_units": 41560,
+        "stop": "pair-or-work",
+        "stored": 153160,
+        "trace": [
+          {
+            "additional_units": 833,
+            "pairs": 154,
+            "pivot": 19,
+            "scan": 41559,
+            "shared_pairs": 0,
+            "spent": 42462,
+            "visited": 154,
+            "work_bound": 42462
+          },
+          {
+            "additional_units": 56200,
+            "pairs": 12250,
+            "pivot": 1,
+            "scan": 42280,
+            "shared_pairs": 0,
+            "spent": 187775,
+            "visited": 12250,
+            "work_bound": 187775
+          },
+          {
+            "additional_units": 0,
+            "pairs": 93790,
+            "pivot": 2,
+            "scan": 96765,
+            "shared_pairs": 0,
+            "spent": 96765,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 1610568
+          }
+        ],
+        "work": 515966
+      },
+      "group": "panel",
+      "id": "e011",
+      "persist": 0.02173025021329522,
+      "plan": [
+        19,
+        1,
+        2,
+        3,
+        4
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "7446cd1aadd0cd39b05ad5339b8a288be61fa3e7175b87b20c612a2a0dc0faaf",
+          "6f04d3a12fe92716fe53b8a0180e5f2a5876b18ec2c86befa08c06cf85992011"
+        ]
+      }
+    },
+    {
+      "acquire": 0.03661791700869799,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 4898,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 133,
+          "boolean_graph_pair_visits": 231,
+          "clause_partition_literal_charge": 2210,
+          "indexed_clause_units": 6659,
+          "input_literals": 294,
+          "materialized_input_units": 2568,
+          "profile_entries_built": 517,
+          "separator_plan_pair_visits": 4990
+        },
+        "prefix_units": 6232,
+        "prefix_work": 15860,
+        "residual_rows": 4898,
+        "residual_units": 66572,
+        "setup_common": 455,
+        "setup_scan": 8182,
+        "setup_units": 4092,
+        "stop": "pair-or-work",
+        "stored": 88947,
+        "trace": [
+          {
+            "additional_units": 14351,
+            "pairs": 3000,
+            "pivot": 2,
+            "scan": 4091,
+            "shared_pairs": 0,
+            "spent": 53358,
+            "visited": 3000,
+            "work_bound": 53358
+          },
+          {
+            "additional_units": 64272,
+            "pairs": 20937,
+            "pivot": 3,
+            "scan": 16817,
+            "shared_pairs": 0,
+            "spent": 420858,
+            "visited": 20937,
+            "work_bound": 420858
+          },
+          {
+            "additional_units": 0,
+            "pairs": 110712,
+            "pivot": 4,
+            "scan": 66572,
+            "shared_pairs": 0,
+            "spent": 66572,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 2158023
+          }
+        ],
+        "work": 564830
+      },
+      "group": "panel",
+      "id": "e021",
+      "persist": 0.01658304175361991,
+      "plan": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "574ac56225b526cd6a654f193ba61b6e3fdeaf2fcd661bd5a4e43403d12a0d04",
+          "71a8a9f3474d338771968c38a33a6c78fd7e84afece4ce7c94765a12dc75143f"
+        ]
+      }
+    },
+    {
+      "acquire": 0.10129575012251735,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 6672,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 204,
+          "boolean_graph_pair_visits": 364,
+          "clause_partition_literal_charge": 3339,
+          "indexed_clause_units": 10728,
+          "input_literals": 448,
+          "materialized_input_units": 3817,
+          "profile_entries_built": 733,
+          "separator_plan_pair_visits": 11999
+        },
+        "prefix_units": 10076,
+        "prefix_work": 16620,
+        "residual_rows": 6672,
+        "residual_units": 100699,
+        "setup_common": 677,
+        "setup_scan": 13822,
+        "setup_units": 6912,
+        "stop": "pair-or-work",
+        "stored": 123918,
+        "trace": [
+          {
+            "additional_units": 14564,
+            "pairs": 3770,
+            "pivot": 3,
+            "scan": 6911,
+            "shared_pairs": 0,
+            "spent": 84046,
+            "visited": 3770,
+            "work_bound": 84046
+          },
+          {
+            "additional_units": 92366,
+            "pairs": 56072,
+            "pivot": 8,
+            "scan": 19157,
+            "shared_pairs": 0,
+            "spent": 1306967,
+            "visited": 56072,
+            "work_bound": 1306967
+          },
+          {
+            "additional_units": 0,
+            "pairs": 2073258,
+            "pivot": 15,
+            "scan": 100699,
+            "shared_pairs": 0,
+            "spent": 100699,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 57563927
+          }
+        ],
+        "work": 1522154
+      },
+      "group": "panel",
+      "id": "e022",
+      "persist": 0.01960041606798768,
+      "plan": [
+        3,
+        8,
+        15,
+        51,
+        52
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "dd430b58f9f89b089aa692b10212b9ca5a2e73ad0f31b76f938f64b9fff447bf",
+          "f3637d7e4caa1056e6a33158a5faa803f21b78ce8c1daefa8cfbb5dce69573ee"
+        ]
+      }
+    },
+    {
+      "acquire": 0.03009258396923542,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 8784,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 1820,
+          "indexed_clause_units": 5018,
+          "input_literals": 654,
+          "materialized_input_units": 2274,
+          "profile_entries_built": 1016,
+          "separator_plan_pair_visits": 10042
+        },
+        "prefix_units": 4146,
+        "prefix_work": 6737,
+        "residual_rows": 8784,
+        "residual_units": 81582,
+        "setup_common": 505,
+        "setup_scan": 5488,
+        "setup_units": 2745,
+        "stop": "pair-or-work",
+        "stored": 87791,
+        "trace": [
+          {
+            "additional_units": 5768,
+            "pairs": 1056,
+            "pivot": 37,
+            "scan": 2744,
+            "shared_pairs": 0,
+            "spent": 11400,
+            "visited": 1056,
+            "work_bound": 11400
+          },
+          {
+            "additional_units": 75132,
+            "pairs": 14706,
+            "pivot": 13,
+            "scan": 8130,
+            "shared_pairs": 0,
+            "spent": 166878,
+            "visited": 14706,
+            "work_bound": 166878
+          },
+          {
+            "additional_units": 0,
+            "pairs": 422550,
+            "pivot": 12,
+            "scan": 81582,
+            "shared_pairs": 0,
+            "spent": 81582,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 7170354
+          }
+        ],
+        "work": 272085
+      },
+      "group": "panel",
+      "id": "e027",
+      "persist": 0.026649792212992907,
+      "plan": [
+        37,
+        13,
+        12,
+        14,
+        15
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "95f9bf2563da037a195ba9956e68ae5dd09449eb858b83b210ca1938e24a1dbc",
+          "934bdb70186b09bbdb5177c1fa7ea7baa44b2237f26e6074f936077e54bc97d8"
+        ]
+      }
+    },
+    {
+      "acquire": 0.039326165802776814,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 9008,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 217,
+          "boolean_graph_pair_visits": 651,
+          "clause_partition_literal_charge": 6375,
+          "indexed_clause_units": 15702,
+          "input_literals": 651,
+          "materialized_input_units": 7576,
+          "profile_entries_built": 1071,
+          "separator_plan_pair_visits": 10042
+        },
+        "prefix_units": 14834,
+        "prefix_work": 25616,
+        "residual_rows": 9008,
+        "residual_units": 83187,
+        "setup_common": 1199,
+        "setup_scan": 16252,
+        "setup_units": 8127,
+        "stop": "pair-or-work",
+        "stored": 99867,
+        "trace": [
+          {
+            "additional_units": 75132,
+            "pairs": 14706,
+            "pivot": 30,
+            "scan": 8126,
+            "shared_pairs": 0,
+            "spent": 166874,
+            "visited": 14706,
+            "work_bound": 166874
+          },
+          {
+            "additional_units": 1774,
+            "pairs": 272,
+            "pivot": 1,
+            "scan": 81578,
+            "shared_pairs": 0,
+            "spent": 83472,
+            "visited": 272,
+            "work_bound": 83472
+          },
+          {
+            "additional_units": 0,
+            "pairs": 443220,
+            "pivot": 3,
+            "scan": 83187,
+            "shared_pairs": 0,
+            "spent": 83187,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 6743999
+          }
+        ],
+        "work": 375401
+      },
+      "group": "panel",
+      "id": "e028",
+      "persist": 0.029616791754961014,
+      "plan": [
+        30,
+        1,
+        3,
+        5,
+        6
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "c8c153d7d9c1dc1c6d3d2832badbadfee8e52e2dd5ca6cfeacad664f2e2d49bb",
+          "686a7b12a6ff72934427a1377575e967473c462493730fa742115e3fc8b346be"
+        ]
+      }
+    },
+    {
+      "acquire": 0.05670020915567875,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14163,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 3724,
+          "indexed_clause_units": 14780,
+          "input_literals": 654,
+          "materialized_input_units": 4591,
+          "profile_entries_built": 1015,
+          "separator_plan_pair_visits": 10423
+        },
+        "prefix_units": 13908,
+        "prefix_work": 21570,
+        "residual_rows": 14163,
+        "residual_units": 136063,
+        "setup_common": 1506,
+        "setup_scan": 20378,
+        "setup_units": 10190,
+        "stop": "storage",
+        "stored": 153942,
+        "trace": [
+          {
+            "additional_units": 129567,
+            "pairs": 19434,
+            "pivot": 34,
+            "scan": 10189,
+            "shared_pairs": 0,
+            "spent": 219996,
+            "visited": 19434,
+            "work_bound": 219996
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 40,
+            "scan": 135856,
+            "shared_pairs": 0,
+            "spent": 136156,
+            "visited": 55,
+            "work_bound": 136156
+          },
+          {
+            "additional_units": 0,
+            "first_overflow": 46067,
+            "pairs": 48342,
+            "pivot": 11,
+            "scan": 136063,
+            "shared_pairs": 0,
+            "spent": 680065,
+            "stop": "storage",
+            "visited": 5545,
+            "work_bound": 680065
+          }
+        ],
+        "work": 1078165
+      },
+      "group": "panel",
+      "id": "e029",
+      "persist": 0.047586374916136265,
+      "plan": [
+        34,
+        40,
+        11,
+        12,
+        13
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "2819ad67c8fc96913dcf828a426558ab09890c79719106e986fda58c0d7ac0d0",
+          "50586940164c4ddf377ef4973cc92dde939b76139c14cd2949cfd697baf8a4ec"
+        ]
+      }
+    },
+    {
+      "acquire": 0.04565525008365512,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14210,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 217,
+          "boolean_graph_pair_visits": 651,
+          "clause_partition_literal_charge": 3293,
+          "indexed_clause_units": 14125,
+          "input_literals": 651,
+          "materialized_input_units": 4060,
+          "profile_entries_built": 996,
+          "separator_plan_pair_visits": 10246
+        },
+        "prefix_units": 13257,
+        "prefix_work": 20332,
+        "residual_rows": 14210,
+        "residual_units": 136582,
+        "setup_common": 1485,
+        "setup_scan": 20130,
+        "setup_units": 10066,
+        "stop": "pair-or-work",
+        "stored": 153810,
+        "trace": [
+          {
+            "additional_units": 130210,
+            "pairs": 19434,
+            "pivot": 33,
+            "scan": 10065,
+            "shared_pairs": 0,
+            "spent": 219872,
+            "visited": 19434,
+            "work_bound": 219872
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 41,
+            "scan": 136375,
+            "shared_pairs": 0,
+            "spent": 136675,
+            "visited": 55,
+            "work_bound": 136675
+          },
+          {
+            "additional_units": 0,
+            "pairs": 3736800,
+            "pivot": 1,
+            "scan": 136582,
+            "shared_pairs": 0,
+            "spent": 136582,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 63064000
+          }
+        ],
+        "work": 533591
+      },
+      "group": "panel",
+      "id": "e030",
+      "persist": 0.044866417068988085,
+      "plan": [
+        33,
+        41,
+        1,
+        2,
+        3
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "91bc1b7dcad54e054ec1e090d9d29f5cdbd3d5a89b2939230d6c624bd056c2dc",
+          "933302d3bd1af233c574a96a2983586e50d2d5c48bc00536841f8a754283807c"
+        ]
+      }
+    },
+    {
+      "acquire": 0.061198916751891375,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 12167,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 144,
+          "boolean_graph_pair_visits": 432,
+          "clause_partition_literal_charge": 2720,
+          "indexed_clause_units": 14392,
+          "input_literals": 432,
+          "materialized_input_units": 3354,
+          "profile_entries_built": 744,
+          "separator_plan_pair_visits": 4058
+        },
+        "prefix_units": 13816,
+        "prefix_work": 20568,
+        "residual_rows": 12167,
+        "residual_units": 116773,
+        "setup_common": 1499,
+        "setup_scan": 22076,
+        "setup_units": 11039,
+        "stop": "pair-or-work",
+        "stored": 135149,
+        "trace": [
+          {
+            "additional_units": 5588,
+            "pairs": 1475,
+            "pivot": 1558549,
+            "scan": 11038,
+            "shared_pairs": 0,
+            "spent": 25118,
+            "visited": 1475,
+            "work_bound": 25118
+          },
+          {
+            "additional_units": 104706,
+            "pairs": 29882,
+            "pivot": 1564233,
+            "scan": 16082,
+            "shared_pairs": 0,
+            "spent": 364787,
+            "visited": 29882,
+            "work_bound": 364787
+          },
+          {
+            "additional_units": 0,
+            "pairs": 16726360,
+            "pivot": 1656116,
+            "scan": 116773,
+            "shared_pairs": 0,
+            "spent": 116773,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 277213314
+          }
+        ],
+        "work": 549322
+      },
+      "group": "panel",
+      "id": "clause-fresh-36-random-3cnf",
+      "persist": 0.022753875236958265,
+      "plan": [
+        1558549,
+        1564233,
+        1656116,
+        2421976,
+        2710866
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "6bb9de3dc2bc1d1683504cf59277d3f760ea5b44d376294fed96d575e3f99876",
+          "e89710ec7a45329d0dd40d7d9f66a9a92057d61e9315224911710cd9e840021f"
+        ]
+      }
+    },
+    {
+      "acquire": 0.026659625116735697,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 5533,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 192,
+          "boolean_graph_pair_visits": 576,
+          "clause_partition_literal_charge": 5754,
+          "indexed_clause_units": 15716,
+          "input_literals": 576,
+          "materialized_input_units": 6907,
+          "profile_entries_built": 1019,
+          "separator_plan_pair_visits": 8672
+        },
+        "prefix_units": 14948,
+        "prefix_work": 25770,
+        "residual_rows": 5533,
+        "residual_units": 56596,
+        "setup_common": 1150,
+        "setup_scan": 17618,
+        "setup_units": 8810,
+        "stop": "pair-or-work",
+        "stored": 73422,
+        "trace": [
+          {
+            "additional_units": 236,
+            "pairs": 45,
+            "pivot": 1951430,
+            "scan": 8809,
+            "shared_pairs": 0,
+            "spent": 9044,
+            "visited": 45,
+            "work_bound": 9044
+          },
+          {
+            "additional_units": 49428,
+            "pairs": 8096,
+            "pivot": 631072,
+            "scan": 8986,
+            "shared_pairs": 0,
+            "spent": 112870,
+            "visited": 8096,
+            "work_bound": 112870
+          },
+          {
+            "additional_units": 0,
+            "pairs": 223614,
+            "pivot": 735533,
+            "scan": 56596,
+            "shared_pairs": 0,
+            "spent": 56596,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 3995842
+          }
+        ],
+        "work": 221898
+      },
+      "group": "panel",
+      "id": "clause-fresh-48-random-3cnf",
+      "persist": 0.009896458126604557,
+      "plan": [
+        1951430,
+        631072,
+        735533,
+        802305,
+        1366145
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "72550a1d40d693ecc480750bcf76ace43fc6a8d7630145f67b693469b2d6e356",
+          "c22ea2f933f566f6f7638af6b61efc6ec7d7c5d80bd9478514ca3057cc7013d7"
+        ]
+      }
+    },
+    {
+      "acquire": 0.022933540865778923,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 6468,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 1028,
+          "indexed_clause_units": 4794,
+          "input_literals": 654,
+          "materialized_input_units": 1311,
+          "profile_entries_built": 973,
+          "separator_plan_pair_visits": 9711
+        },
+        "prefix_units": 3922,
+        "prefix_work": 5680,
+        "residual_rows": 6468,
+        "residual_units": 57719,
+        "setup_common": 625,
+        "setup_scan": 6966,
+        "setup_units": 3484,
+        "stop": "pair-or-work",
+        "stored": 63117,
+        "trace": [
+          {
+            "additional_units": 2791,
+            "pairs": 451,
+            "pivot": 12126,
+            "scan": 3483,
+            "shared_pairs": 0,
+            "spent": 6822,
+            "visited": 451,
+            "work_bound": 6822
+          },
+          {
+            "additional_units": 52920,
+            "pairs": 8330,
+            "pivot": 12277,
+            "scan": 5991,
+            "shared_pairs": 0,
+            "spent": 89776,
+            "visited": 8330,
+            "work_bound": 89776
+          },
+          {
+            "additional_units": 0,
+            "pairs": 83950,
+            "pivot": 14582,
+            "scan": 57719,
+            "shared_pairs": 0,
+            "spent": 57719,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 1244479
+          }
+        ],
+        "work": 166963
+      },
+      "group": "panel",
+      "id": "renamed-e006",
+      "persist": 0.014182707760483027,
+      "plan": [
+        12126,
+        12277,
+        14582,
+        14749,
+        16388
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "3ea8fa125953dbe3dcd29491134fc3c32d619f82f845a9c2bb80ae152e3208e6",
+          "6b5ab503edf0f1e1a1975e83522694be6981c84bb7fd171d5dcbcacb5f89a949"
+        ]
+      }
+    },
+    {
+      "acquire": 0.02565958397462964,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 6955,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 2282,
+          "indexed_clause_units": 6823,
+          "input_literals": 654,
+          "materialized_input_units": 2862,
+          "profile_entries_built": 1087,
+          "separator_plan_pair_visits": 9369
+        },
+        "prefix_units": 5951,
+        "prefix_work": 9229,
+        "residual_rows": 6955,
+        "residual_units": 73046,
+        "setup_common": 680,
+        "setup_scan": 7922,
+        "setup_units": 3962,
+        "stop": "pair-or-work",
+        "stored": 81039,
+        "trace": [
+          {
+            "additional_units": 11186,
+            "pairs": 1833,
+            "pivot": 12392,
+            "scan": 3961,
+            "shared_pairs": 0,
+            "spent": 21159,
+            "visited": 1833,
+            "work_bound": 21159
+          },
+          {
+            "additional_units": 59940,
+            "pairs": 8800,
+            "pivot": 16430,
+            "scan": 14611,
+            "shared_pairs": 0,
+            "spent": 127881,
+            "visited": 8800,
+            "work_bound": 127881
+          },
+          {
+            "additional_units": 0,
+            "pairs": 1905282,
+            "pivot": 16666,
+            "scan": 73046,
+            "shared_pairs": 0,
+            "spent": 73046,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 34590302
+          }
+        ],
+        "work": 239237
+      },
+      "group": "panel",
+      "id": "renamed-e007",
+      "persist": 0.014222583267837763,
+      "plan": [
+        12392,
+        16430,
+        16666,
+        18709,
+        20907
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "36f1be12c9f0de6794a224b5e25699addbf6020a1778bfa32eaf1114980cb4ba",
+          "bee760a387ac1172c277f5862cb66e2bb6ac22eeb454e2a10787722f6dd02efc"
+        ]
+      }
+    },
+    {
+      "acquire": 0.04868154088035226,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14163,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 3724,
+          "indexed_clause_units": 14780,
+          "input_literals": 654,
+          "materialized_input_units": 4591,
+          "profile_entries_built": 1015,
+          "separator_plan_pair_visits": 10423
+        },
+        "prefix_units": 13908,
+        "prefix_work": 21570,
+        "residual_rows": 14163,
+        "residual_units": 136063,
+        "setup_common": 1506,
+        "setup_scan": 20378,
+        "setup_units": 10190,
+        "stop": "pair-or-work",
+        "stored": 153942,
+        "trace": [
+          {
+            "additional_units": 129567,
+            "pairs": 19434,
+            "pivot": 60021,
+            "scan": 10189,
+            "shared_pairs": 0,
+            "spent": 219996,
+            "visited": 19434,
+            "work_bound": 219996
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 65882,
+            "scan": 135856,
+            "shared_pairs": 0,
+            "spent": 136156,
+            "visited": 55,
+            "work_bound": 136156
+          },
+          {
+            "additional_units": 0,
+            "pairs": 1234675,
+            "pivot": 11706,
+            "scan": 136063,
+            "shared_pairs": 0,
+            "spent": 136063,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 18595464
+          }
+        ],
+        "work": 534163
+      },
+      "group": "panel",
+      "id": "renamed-e008",
+      "persist": 0.029281125403940678,
+      "plan": [
+        60021,
+        65882,
+        11706,
+        12286,
+        15687
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "eb6eda191412a347ae608d48c90480aa468906dea0baa59dea8338d024a152ce",
+          "2b635a66b75ba05c535c09132308ced8fe151b21eeba9ff232d916b9102ea694"
+        ]
+      }
+    },
+    {
+      "acquire": 0.02162916725501418,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 7704,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 217,
+          "boolean_graph_pair_visits": 651,
+          "clause_partition_literal_charge": 941,
+          "indexed_clause_units": 4108,
+          "input_literals": 654,
+          "materialized_input_units": 1203,
+          "profile_entries_built": 951,
+          "separator_plan_pair_visits": 9420
+        },
+        "prefix_units": 3240,
+        "prefix_work": 4760,
+        "residual_rows": 7704,
+        "residual_units": 68494,
+        "setup_common": 525,
+        "setup_scan": 5810,
+        "setup_units": 2906,
+        "stop": "pair-or-work",
+        "stored": 73054,
+        "trace": [
+          {
+            "additional_units": 684,
+            "pairs": 117,
+            "pivot": 76613,
+            "scan": 2905,
+            "shared_pairs": 0,
+            "spent": 3635,
+            "visited": 117,
+            "work_bound": 3635
+          },
+          {
+            "additional_units": 66224,
+            "pairs": 9408,
+            "pivot": 12695,
+            "scan": 3487,
+            "shared_pairs": 0,
+            "spent": 93183,
+            "visited": 9408,
+            "work_bound": 93183
+          },
+          {
+            "additional_units": 0,
+            "pairs": 649740,
+            "pivot": 13031,
+            "scan": 68494,
+            "shared_pairs": 0,
+            "spent": 68494,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 9855950
+          }
+        ],
+        "work": 175882
+      },
+      "group": "panel",
+      "id": "renamed-e009",
+      "persist": 0.014513832982629538,
+      "plan": [
+        76613,
+        12695,
+        13031,
+        14937,
+        15309
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "5f5ea765882ef324f94010285e2f083a15836708bf3221b390b1ff4a5e7e5de8",
+          "fae26e5d9498108a0ff3181ceb4e3c42732eca691fbe364ce620e033399bd4d5"
+        ]
+      }
+    },
+    {
+      "acquire": 0.025106000248342752,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 5007,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 4312,
+          "indexed_clause_units": 14994,
+          "input_literals": 654,
+          "materialized_input_units": 5241,
+          "profile_entries_built": 998,
+          "separator_plan_pair_visits": 10482
+        },
+        "prefix_units": 14122,
+        "prefix_work": 23361,
+        "residual_rows": 5007,
+        "residual_units": 42280,
+        "setup_common": 1455,
+        "setup_scan": 19506,
+        "setup_units": 9754,
+        "stop": "pair-or-work",
+        "stored": 57725,
+        "trace": [
+          {
+            "additional_units": 33016,
+            "pairs": 6272,
+            "pivot": 16695,
+            "scan": 9753,
+            "shared_pairs": 0,
+            "spent": 76169,
+            "visited": 6272,
+            "work_bound": 76169
+          },
+          {
+            "additional_units": 833,
+            "pairs": 154,
+            "pivot": 64963,
+            "scan": 41559,
+            "shared_pairs": 0,
+            "spent": 42462,
+            "visited": 154,
+            "work_bound": 42462
+          },
+          {
+            "additional_units": 0,
+            "pairs": 973028,
+            "pivot": 14940,
+            "scan": 42280,
+            "shared_pairs": 0,
+            "spent": 42280,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 14384777
+          }
+        ],
+        "work": 203778
+      },
+      "group": "panel",
+      "id": "renamed-e011",
+      "persist": 0.0077660828828811646,
+      "plan": [
+        16695,
+        64963,
+        14940,
+        16118,
+        17395
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "d5b243138db6b298f70cf58ccc4f10cf76090b44953d3777227349388271320b",
+          "a2d7b83d5ab233f37e1676edc4af20dd29ecb12378367166f2aa39e7ac8e41e4"
+        ]
+      }
+    },
+    {
+      "acquire": 0.05319949984550476,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 4778,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 133,
+          "boolean_graph_pair_visits": 231,
+          "clause_partition_literal_charge": 2210,
+          "indexed_clause_units": 6659,
+          "input_literals": 294,
+          "materialized_input_units": 2568,
+          "profile_entries_built": 517,
+          "separator_plan_pair_visits": 4990
+        },
+        "prefix_units": 6232,
+        "prefix_work": 15860,
+        "residual_rows": 4778,
+        "residual_units": 64547,
+        "setup_common": 455,
+        "setup_scan": 8182,
+        "setup_units": 4092,
+        "stop": "pair-or-work",
+        "stored": 80112,
+        "trace": [
+          {
+            "additional_units": 11022,
+            "pairs": 1920,
+            "pivot": 20260,
+            "scan": 4091,
+            "shared_pairs": 0,
+            "spent": 32091,
+            "visited": 1920,
+            "work_bound": 32091
+          },
+          {
+            "additional_units": 58766,
+            "pairs": 30968,
+            "pivot": 23302,
+            "scan": 14151,
+            "shared_pairs": 0,
+            "spent": 631950,
+            "visited": 30968,
+            "work_bound": 631950
+          },
+          {
+            "additional_units": 0,
+            "pairs": 197353,
+            "pivot": 24592,
+            "scan": 64547,
+            "shared_pairs": 0,
+            "spent": 64547,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 4220570
+          }
+        ],
+        "work": 752630
+      },
+      "group": "panel",
+      "id": "renamed-e021",
+      "persist": 0.00968129187822342,
+      "plan": [
+        20260,
+        23302,
+        24592,
+        29083,
+        31889
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "a7179ebd855e424385fb3f6b1c4665620a60dc3e48787c36abbdead8a708fac7",
+          "70d0323ce9d221504e43907902d05351ccc0968e0531383c814c593daedb6bb4"
+        ]
+      }
+    },
+    {
+      "acquire": 0.11953000025823712,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 6672,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 204,
+          "boolean_graph_pair_visits": 364,
+          "clause_partition_literal_charge": 3339,
+          "indexed_clause_units": 10728,
+          "input_literals": 448,
+          "materialized_input_units": 3817,
+          "profile_entries_built": 733,
+          "separator_plan_pair_visits": 11999
+        },
+        "prefix_units": 10076,
+        "prefix_work": 16620,
+        "residual_rows": 6672,
+        "residual_units": 100699,
+        "setup_common": 677,
+        "setup_scan": 13822,
+        "setup_units": 6912,
+        "stop": "pair-or-work",
+        "stored": 123918,
+        "trace": [
+          {
+            "additional_units": 14564,
+            "pairs": 3770,
+            "pivot": 23869,
+            "scan": 6911,
+            "shared_pairs": 0,
+            "spent": 84046,
+            "visited": 3770,
+            "work_bound": 84046
+          },
+          {
+            "additional_units": 92366,
+            "pairs": 56072,
+            "pivot": 60139,
+            "scan": 19157,
+            "shared_pairs": 0,
+            "spent": 1306967,
+            "visited": 56072,
+            "work_bound": 1306967
+          },
+          {
+            "additional_units": 0,
+            "pairs": 1221248,
+            "pivot": 69236,
+            "scan": 100699,
+            "shared_pairs": 0,
+            "spent": 100699,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 39221099
+          }
+        ],
+        "work": 1522154
+      },
+      "group": "panel",
+      "id": "renamed-e022",
+      "persist": 0.012547541875392199,
+      "plan": [
+        23869,
+        60139,
+        69236,
+        79419,
+        80842
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "86cb6caa3831a6145f9b8cb41e110237b432aff1efd5fb15c56407572b767dec",
+          "f6b1da8864d00d23cdbbe216628a52053f91e7c23e6f82d30a426d1206a7ab29"
+        ]
+      }
+    },
+    {
+      "acquire": 0.05566000007092953,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14163,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 3724,
+          "indexed_clause_units": 14780,
+          "input_literals": 654,
+          "materialized_input_units": 4591,
+          "profile_entries_built": 1015,
+          "separator_plan_pair_visits": 10423
+        },
+        "prefix_units": 13908,
+        "prefix_work": 21570,
+        "residual_rows": 14163,
+        "residual_units": 136063,
+        "setup_common": 1506,
+        "setup_scan": 20378,
+        "setup_units": 10190,
+        "stop": "storage",
+        "stored": 153942,
+        "trace": [
+          {
+            "additional_units": 129567,
+            "pairs": 19434,
+            "pivot": 42367,
+            "scan": 10189,
+            "shared_pairs": 0,
+            "spent": 219996,
+            "visited": 19434,
+            "work_bound": 219996
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 34782,
+            "scan": 135856,
+            "shared_pairs": 0,
+            "spent": 136156,
+            "visited": 55,
+            "work_bound": 136156
+          },
+          {
+            "additional_units": 0,
+            "first_overflow": 46064,
+            "pairs": 43860,
+            "pivot": 10711,
+            "scan": 136063,
+            "shared_pairs": 0,
+            "spent": 653402,
+            "stop": "storage",
+            "visited": 5847,
+            "work_bound": 653402
+          }
+        ],
+        "work": 1051502
+      },
+      "group": "panel",
+      "id": "renamed-e029",
+      "persist": 0.026428249664604664,
+      "plan": [
+        42367,
+        34782,
+        10711,
+        12987,
+        15136
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "42c0e5c5d7a34ef29acaeafcef1f2e9ec67366b19d514d49c66bb3ffe2d465fe",
+          "17fe25219d64bed60afe8f671bffd194a96324b6dbb6445ea41d6cf492f7a7e3"
+        ]
+      }
+    },
+    {
+      "acquire": 0.04768583318218589,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14210,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 217,
+          "boolean_graph_pair_visits": 651,
+          "clause_partition_literal_charge": 3293,
+          "indexed_clause_units": 14125,
+          "input_literals": 651,
+          "materialized_input_units": 4060,
+          "profile_entries_built": 996,
+          "separator_plan_pair_visits": 10246
+        },
+        "prefix_units": 13257,
+        "prefix_work": 20332,
+        "residual_rows": 14210,
+        "residual_units": 136582,
+        "setup_common": 1485,
+        "setup_scan": 20130,
+        "setup_units": 10066,
+        "stop": "pair-or-work",
+        "stored": 153810,
+        "trace": [
+          {
+            "additional_units": 130210,
+            "pairs": 19434,
+            "pivot": 29449,
+            "scan": 10065,
+            "shared_pairs": 0,
+            "spent": 219872,
+            "visited": 19434,
+            "work_bound": 219872
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 73803,
+            "scan": 136375,
+            "shared_pairs": 0,
+            "spent": 136675,
+            "visited": 55,
+            "work_bound": 136675
+          },
+          {
+            "additional_units": 0,
+            "pairs": 1188694,
+            "pivot": 10525,
+            "scan": 136582,
+            "shared_pairs": 0,
+            "spent": 136582,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 18031930
+          }
+        ],
+        "work": 533591
+      },
+      "group": "panel",
+      "id": "renamed-e030",
+      "persist": 0.029004083015024662,
+      "plan": [
+        29449,
+        73803,
+        10525,
+        10578,
+        11795
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "2a5b0e8f0cff171531ee90bb9f87a543b6e299766f004584f2ed8f142c869946",
+          "242f7b133c4bf32806f9c04b2a3f13920945e77cb9921e00e67134695a3f8a97"
+        ]
+      }
+    },
+    {
+      "acquire": 0.013656292110681534,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 2887,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 2282,
+          "indexed_clause_units": 6823,
+          "input_literals": 654,
+          "materialized_input_units": 2862,
+          "profile_entries_built": 1087,
+          "separator_plan_pair_visits": 9369
+        },
+        "prefix_units": 5951,
+        "prefix_work": 9229,
+        "residual_rows": 2887,
+        "residual_units": 24572,
+        "setup_common": 680,
+        "setup_scan": 7922,
+        "setup_units": 3962,
+        "stop": "pair-or-work",
+        "stored": 32245,
+        "trace": [
+          {
+            "additional_units": 6516,
+            "pairs": 920,
+            "pivot": 136209,
+            "scan": 3961,
+            "shared_pairs": 0,
+            "spent": 12486,
+            "visited": 920,
+            "work_bound": 12486
+          },
+          {
+            "additional_units": 15816,
+            "pairs": 2869,
+            "pivot": 176532,
+            "scan": 10094,
+            "shared_pairs": 0,
+            "spent": 39826,
+            "visited": 2869,
+            "work_bound": 39826
+          },
+          {
+            "additional_units": 0,
+            "pairs": 136128,
+            "pivot": 200577,
+            "scan": 24572,
+            "shared_pairs": 0,
+            "spent": 24572,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 2218072
+          }
+        ],
+        "work": 94035
+      },
+      "group": "panel",
+      "id": "edit-e007",
+      "persist": 0.0047597079537808895,
+      "plan": [
+        136209,
+        176532,
+        200577,
+        241952,
+        277322
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "6d8a21917e86697d98517414f497b2f7827f304b2111dcae67ff0b9bcc752624",
+          "99360aae4d7552e77c096359a6bd53a5380cdf6c518b1d05b286beee5a2542c5"
+        ]
+      }
+    },
+    {
+      "acquire": 0.048749708104878664,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 2810,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 217,
+          "boolean_graph_pair_visits": 651,
+          "clause_partition_literal_charge": 3649,
+          "indexed_clause_units": 12640,
+          "input_literals": 654,
+          "materialized_input_units": 4468,
+          "profile_entries_built": 1052,
+          "separator_plan_pair_visits": 9420
+        },
+        "prefix_units": 11772,
+        "prefix_work": 17558,
+        "residual_rows": 2810,
+        "residual_units": 22596,
+        "setup_common": 1201,
+        "setup_scan": 16344,
+        "setup_units": 8173,
+        "stop": "storage",
+        "stored": 36027,
+        "trace": [
+          {
+            "additional_units": 10974,
+            "pairs": 1947,
+            "pivot": 130380,
+            "scan": 8172,
+            "shared_pairs": 0,
+            "spent": 25695,
+            "visited": 1947,
+            "work_bound": 25695
+          },
+          {
+            "additional_units": 5108,
+            "pairs": 782,
+            "pivot": 167881,
+            "scan": 17851,
+            "shared_pairs": 0,
+            "spent": 25789,
+            "visited": 782,
+            "work_bound": 25789
+          },
+          {
+            "additional_units": 0,
+            "first_overflow": 163979,
+            "pairs": 43610,
+            "pivot": 172342,
+            "scan": 22596,
+            "shared_pairs": 0,
+            "spent": 596892,
+            "stop": "storage",
+            "visited": 33857,
+            "work_bound": 596892
+          }
+        ],
+        "work": 682278
+      },
+      "group": "panel",
+      "id": "edit-e009",
+      "persist": 0.003451334312558174,
+      "plan": [
+        130380,
+        167881,
+        172342,
+        172819,
+        233458
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "69646f7b754f56366f607c6dd08c1661bca6d008193e0a652d4385a994841e6a",
+          "8ed181a1f22a0926da1833d40daba572ec6cbb54951ce2b0efafe9491b446522"
+        ]
+      }
+    },
+    {
+      "acquire": 0.055969666223973036,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14163,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 3724,
+          "indexed_clause_units": 14780,
+          "input_literals": 654,
+          "materialized_input_units": 4591,
+          "profile_entries_built": 1015,
+          "separator_plan_pair_visits": 10423
+        },
+        "prefix_units": 13908,
+        "prefix_work": 21570,
+        "residual_rows": 14163,
+        "residual_units": 136063,
+        "setup_common": 1506,
+        "setup_scan": 20378,
+        "setup_units": 10190,
+        "stop": "storage",
+        "stored": 153942,
+        "trace": [
+          {
+            "additional_units": 129567,
+            "pairs": 19434,
+            "pivot": 745269,
+            "scan": 10189,
+            "shared_pairs": 0,
+            "spent": 219996,
+            "visited": 19434,
+            "work_bound": 219996
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 105226,
+            "scan": 135856,
+            "shared_pairs": 0,
+            "spent": 136156,
+            "visited": 55,
+            "work_bound": 136156
+          },
+          {
+            "additional_units": 0,
+            "first_overflow": 46063,
+            "pairs": 48342,
+            "pivot": 108148,
+            "scan": 136063,
+            "shared_pairs": 0,
+            "spent": 680065,
+            "stop": "storage",
+            "visited": 4310,
+            "work_bound": 680065
+          }
+        ],
+        "work": 1078165
+      },
+      "group": "panel",
+      "id": "edit-e029",
+      "persist": 0.028815416153520346,
+      "plan": [
+        745269,
+        105226,
+        108148,
+        134459,
+        147387
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "b487a920a8ec61c4a114e3f771dd34a1c8b53249de3ffa4833cbe80c28023088",
+          "13ee9499e7b5b17f09d56590332b9c4c90abe92bfe1483b53325f622c6f35bc5"
+        ]
+      }
+    },
+    {
+      "acquire": 0.04756570793688297,
+      "arm": "plain",
+      "diag": {
+        "common_rows": 14163,
+        "completed": 2,
+        "counts": {
+          "boolean_bucket_clause_visits": 218,
+          "boolean_graph_pair_visits": 654,
+          "clause_partition_literal_charge": 3724,
+          "indexed_clause_units": 14780,
+          "input_literals": 654,
+          "materialized_input_units": 4591,
+          "profile_entries_built": 1015,
+          "separator_plan_pair_visits": 10423
+        },
+        "prefix_units": 13908,
+        "prefix_work": 21570,
+        "residual_rows": 14163,
+        "residual_units": 136063,
+        "setup_common": 1506,
+        "setup_scan": 20378,
+        "setup_units": 10190,
+        "stop": "pair-or-work",
+        "stored": 153942,
+        "trace": [
+          {
+            "additional_units": 129567,
+            "pairs": 19434,
+            "pivot": 369118,
+            "scan": 10189,
+            "shared_pairs": 0,
+            "spent": 219996,
+            "visited": 19434,
+            "work_bound": 219996
+          },
+          {
+            "additional_units": 277,
+            "pairs": 55,
+            "pivot": 928537,
+            "scan": 135856,
+            "shared_pairs": 0,
+            "spent": 136156,
+            "visited": 55,
+            "work_bound": 136156
+          },
+          {
+            "additional_units": 0,
+            "pairs": 357192,
+            "pivot": 123459,
+            "scan": 136063,
+            "shared_pairs": 0,
+            "spent": 136063,
+            "stop": "pair-or-work",
+            "visited": 0,
+            "work_bound": 6075436
+          }
+        ],
+        "work": 534163
+      },
+      "group": "panel",
+      "id": "edit-renamed-e029",
+      "persist": 0.028424874879419804,
+      "plan": [
+        369118,
+        928537,
+        123459,
+        140505,
+        146432
+      ],
+      "proof": {
+        "selector": null,
+        "steps": [
+          "a59db64e1fc5b07f2e209d06e4a6b81b77baefed4cd7e84eac24c0e70478bca2",
+          "4b858e99522642eece9d1aef52bb2f073e45c2a23706bdf3d0b983c02a93d8c0"
+        ]
+      }
+    }
+  ],
+  "excluded": {
+    "boolean-fresh-72-wide-clause": "no-order",
+    "e012": "retained-table",
+    "e013": "retained-table",
+    "e014": "retained-table",
+    "e015": "retained-table",
+    "e017": "no-order",
+    "e019": "no-order",
+    "e020": "no-order",
+    "e023": "no-order",
+    "e024": "no-order",
+    "e031": "retained-table",
+    "e032": "retained-table",
+    "e035": "no-order",
+    "e036": "no-order"
+  },
+  "rss": 57999360,
+  "seconds": 2.171849583275616
+}

@@ -19853,6 +19853,37 @@ payload of 367,720 units. A second process regenerates all 96 projections.
 The minimum concerns canonical clauses after the specified prefix. Earlier
 order changes and alternative exact representations remain open.
 
+\subsection{Sharing conditioned clause projections}
+\label{sec:conditioned-separator-projection}
+
+At a checked clause prefix, condition the active CNF on one remaining
+variable. Record each distinct clause once with a mask indicating the
+branches in which it holds as a constraint. A neutral clause carries
+forward. Two opposing parents resolve in the intersection of their masks.
+Equal resolvents take the union of their masks, and only memberships missing
+from the neutral rows need new storage. For each fixed selector value this is
+existential resolution. Taking the disjunction of the two branch relations on
+the same boundary assignment eliminates the selector. Further existential
+projections distribute over this disjunction. Verification rebuilds each
+branch separately from source-owned buckets and retained messages.
+
+On e009, conditioning variable 1 before resolving 3, 4 and 5 uses 51,834 of
+200,000 retained units, including the fifteen-message prefix, the restricted
+input bank, branch tags and updates. The projected branches have 3,611 clauses
+in common among 4,240 distinct clauses. The same four-variable block fits in
+21 of 24 orders with a selector and zero of 24 with unsplit literal-based
+resolution. In the 29 eligible unresolved panel inputs, 21 split trials
+eliminate a strict superset of the matched control's variables in the same
+order. Whole-input coverage remains 128 of 171.
+
+The natural e009 branch relation can then resolve variable 12 or 14 within
+budget. Variable 7, the original next pivot, requires 163,072 compatible
+pairs and a 639,876-unit delta in the uncapped natural order. Testing all 120
+single-selector orders of these same five variables finds a storage overflow
+in every case even with the work and pair gates lifted. This bound concerns
+canonical per-branch clause deltas and their retained history. Further
+selectors require additional branch states and verification work.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

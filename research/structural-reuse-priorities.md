@@ -12,7 +12,28 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after projecting occupied demands
+## Current priority after matching disjoint pairs to resources
+
+The two ten-block dense inputs now have verified answers. When unequal
+permitted demand pairs are disjoint, bipartite matching gives the exact
+savings, including when several resources admit the same pair. A matching
+shortage compiles to an existing capacity certificate. The four largest
+new in-family controls reach the work limit at 32 pair types.
+
+**Test one competing pair explicitly.** On eight new controls the only
+obstruction to the reduction is one pair that shares an endpoint with
+other pair types. Both truth values exceed the frontier storage budget.
+For the triangle-free controls, compare two restrictions. One removes this
+pair everywhere. The other keeps it on every supporting resource and
+removes its competing pairs. Each restriction has disjoint pair types.
+A model using the pair satisfies the second restriction, and a model
+omitting it satisfies the first, after choosing one literal per demand.
+Test whether both restrictions can reuse the same matching and certificate
+machinery, including an independently checkable proof that they cover the source. The two
+private-choice misses and the nine fixed source-only misses have separate causes.
+[Criterion, measurements and controls](pair-resource-matching.md).
+
+## Earlier priority after projecting occupied demands
 
 All ten linked chains now have checked answers. Across the 34 fresh controls,
 the projected tables close 30, including every ring and ladder. Both outcomes

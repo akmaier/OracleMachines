@@ -48,9 +48,11 @@ Factoring shared demands and resources into independent components resolves
 the six earlier pair-conflict and six triple-occupancy cases. It decides
 all ten independent-block inputs. Processing resources in order and forgetting
 demands after their last sharing opportunity closes **all ten linked chains**.
-It also closes **30 of 34** new controls. The largest dense interactions and
-the largest single-resource choice sets still exceed budget.
-[Frontier measurements and remaining gaps](research/resource-frontier.md) ·
+It also closes **30 of 34** new controls. Matching disjoint demand pairs to
+resources closes both remaining dense cases, bringing this panel to **32 of 34**.
+The two inputs with large choice sets on a private resource remain open.
+[Pair-to-resource matching and its limits](research/pair-resource-matching.md) ·
+[Frontier measurements](research/resource-frontier.md) ·
 [Component criterion](research/resource-components.md) ·
 [Star criterion](research/star-resources.md).
 

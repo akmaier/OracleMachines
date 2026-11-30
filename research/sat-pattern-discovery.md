@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Matching disjoint demand pairs to resources
+
+When each demand has at most one possible sharing partner across all
+resources, the largest savings equal a bipartite matching size. Both
+previously open dense cases close. On twenty fresh cases with a shortage
+of shared resources or just enough capacity, source-only decisions rise
+from four to sixteen. Allowing one demand to have two partners gives a
+counterexample to using the reduction unconditionally.
+[Proof and measured boundary](pair-resource-matching.md).
+
 ## Remembering only demands shared across a resource boundary
 
 After each resource, keep the occupied demands that could share a later

@@ -20536,6 +20536,45 @@ storage before the one-state calculation can finish. Boundary width alone
 therefore bounds the layer size while the cost of generating transitions
 depends also on the local compatibility graph.
 
+\subsection{Matching demand pairs to supporting resources}
+\label{sec:pair-resource-matching}
+
+In the rectangle of Section~\ref{sec:resource-components}, suppose each
+demand has at most one sharing partner in the union of the graphs $G_j$.
+Form a bipartite graph $B$ with the distinct permitted pairs on the left,
+the resources on the right, and an edge $(p,j)$ whenever $j$ admits $p$.
+Write $\nu(B)$ for its maximum matching size.
+\begin{proposition}
+Under the stated hypothesis the rectangle is satisfiable exactly when
+$r+\nu(B)\ge d$.
+\end{proposition}
+\begin{proof}
+Every joint use is a pair. Choosing one true literal per demand in a model
+selects distinct pairs on distinct resources, saving one slot per match.
+Conversely, the pairs in a matching are disjoint because different pair
+types have disjoint endpoints. Place those pairs on their matched resources
+and assign the remaining demands singly to unused resources. This fits
+precisely when the matching saves at least $d-r$ slots.
+\end{proof}
+
+A vertex cover with pair part $L$ and resource part $R$ gives an ordinary
+capacity refutation whenever $d>r+|L|+|R|$. Omit one demand from each pair
+in $L$. Each resource outside $R$ now excludes every remaining pair of
+demands. For every resource in $R$, put opposite ends of each surviving
+permitted pair into two different groups, assigning singleton demands
+arbitrarily. Each group consists of mutually excluding choices. There are
+$d-|L|$ surviving demands and at most $r+|R|$ groups. The corresponding
+source clauses suffice to check the deficit without rerunning the matching.
+
+The construction decides both ten-block dense inputs left open by
+Section~\ref{sec:resource-frontier}. On twenty fresh controls with known
+matching sizes and varying spare capacity, it decides sixteen within
+budget, up from four. All four cases with 32 pair types reach the work
+limit. A separate control assigns two unequal pair types a common demand.
+Both types can match distinct resources in $B$ even though choosing both
+would use that demand twice. The exact criterion therefore requires its
+partner condition.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

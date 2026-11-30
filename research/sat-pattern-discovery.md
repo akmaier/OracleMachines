@@ -5,7 +5,23 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence on same-sign parent containment
+## Latest evidence on streaming neutral memberships
+
+One more original variable can now be eliminated on **27 of 29** fixed
+four-branch residuals. Renamed-e007 was the additional case. Streaming
+neutral memberships and compiling the bitmap exclusions separately in each
+selector world keep construction and verification under 200,000 logical
+storage units. All 26 earlier certificates recur byte for byte. The
+checkpoint adds one 6,502-byte certificate.
+
+On all 27 successes the cold checker also counts the parent pairs and
+neutral memberships that survive each restriction of the next original
+variable. Ordinary signed-clause calculations agree. Two fixed cuts remain
+blocked, e005 on work and e027 on storage. The 171-input portfolio has
+91 SAT decisions, 37 UNSAT decisions and 43 unresolved inputs.
+[Exact reconstruction, controls and remaining interaction](four-branch-separator-projection.md#joining-only-pivot-parents).
+
+## Previous evidence on same-sign parent containment
 
 Eight more of the 29 historical residuals admit one exact elimination step.
 Allowing a witness two tail literals shorter recovers all four predicted

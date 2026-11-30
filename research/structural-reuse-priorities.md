@@ -12,7 +12,35 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation of the three remaining fixed cuts
+## Current investigation of e005 and e027
+
+Renamed-e007 now completes one more original pivot under all three limits.
+Only pivot parents need a keyed history merge. The surviving neutral
+occurrences have disjoint selector memberships, so a single scan also
+counts their contributions to both restrictions at the following variable.
+Building exclusion masks one selector world at a time keeps the new
+certificate within storage. This extends **27 of 29** historical prefixes.
+All 27 cold replays also consume both following restriction counts.
+Whole-input coverage remains 128 of 171.
+
+**Next experiment.** Start with e005. It reaches the work limit during
+same-sign parent minimization. Anchored subset probes alone consume
+1,046,070 units before the stop. Test a cheaper subset index, and verify
+that adding width-four neutral witnesses can reach the offline target of
+57,450 pairs within both construction and checking budgets.
+
+E027 exhausts storage while collecting parents. At width four the offline
+target is 49,420 pairs. Storing only changed bitmap words between adjacent
+selector worlds would take 195,147 units for history, frame and wire,
+compared with 200,459 for the dense layout. The remaining 4,853 units
+would have to accommodate indexes and scratch. The compact encoding and
+its bounded constructor and checker remain open. The separate e009 depth
+question is compact recomposition at variable 11.
+
+[Verification and residual costs](four-branch-separator-projection.md#joining-only-pivot-parents) ·
+[Resume checkpoint](../experiments/results/cnf-parent-history-projection/checkpoint.json).
+
+## Previous investigation of the three remaining fixed cuts
 
 A work-budget rule now extends **26 of 29** fixed four-branch prefixes,
 up from 18. It uses same-sign parent minimization when the inherited prefix

@@ -629,3 +629,118 @@ nor a complete decision for the remaining residuals.
 
 Reproduce with `python3 -m unittest solver.test_cnf_parent_containment` and
 `python3 -m experiments.measure_cnf_parent_containment /tmp/new-parent-containment`.
+
+## Joining only pivot parents
+
+The checked additive format gives a stronger property than union of clause
+masks. In a selector world, each delta adds exactly the resolvents missing
+from the inherited neutral clauses. A row that survives to the current cut
+mentions no eliminated pivot and has remained neutral since it first
+appeared. A later delta therefore cannot add it again in the same world.
+Different occurrences of that row carry disjoint masks. Across this panel
+there were 13 more neutral records than distinct neutral clauses. A small
+resolution fixture also exercises a parent and a long neutral that acquire
+new memberships in a later delta.
+
+The reader merges occurrences only for pivot parents, which require unique
+IDs across worlds. It streams the short neutral witnesses and leaves every
+neutral clause, including the long ones, accessible from the source-bound
+history. As it reads neutrals it counts records by four-bit membership and
+by the presence, sign or absence of the next variable. Disjointness makes
+these counts additive in each world. After the scan, eight integers give
+the surviving neutral memberships under both restrictions. Generic clause
+expansion still reads all inherited neutrals from the original history.
+
+The constructor compiles exclusions for one selector world at a time.
+For each short witness, the same left-trigger and right-posting splits
+identify exactly the covered pairs in that world. The constructor writes
+each result to its canonical slot in the existing file format and releases
+the exclusion table before proceeding to the next world. A per-left-parent
+union charges each represented pair once across all worlds. Storage
+includes the entire wire payload during construction. The independent
+checker computes the literals missing from each left parent, checks every
+bitmap, and binds the relation to its full neutral history. Every boundary
+assignment thus has the same existential extension as under ordinary
+resolution in its selector world.
+
+### Measured extension and reuse
+
+| Construction on the same 29 cuts | Constructed and cold-verified | Previously verified files reused |
+| --- | ---: | ---: |
+| Previous parent-containment policy | 26 | — |
+| Selective reader with the previous bitmap writer | 26 | 26 |
+| Selective reader with one world compiled at a time | **27** | 26 |
+
+Renamed-e007 eliminates variable 20,907. The reader alone peaks at 196,426
+units, down from 201,898. With the previous all-world writer the first
+refused allocation would bring storage to 200,003. The one-world writer
+and cold checker complete the step with 4,069 surviving parent pairs.
+The file contains a six-byte header and 812 bitmap words. An unrestricted
+run of the previous constructor produces the same 6,502 bytes.
+
+| Renamed-e007, cumulative | Work units | Peak storage units |
+| --- | ---: | ---: |
+| Construction | 1,288,788 | 199,469 |
+| Cold verification | 1,679,125 | 199,609 |
+| Cold verification and both restriction counts | 1,686,423 | 199,609 |
+
+The false and true restrictions at variable 21,354 retain 3,567 and 3,820
+distinct parent pairs. Their intersection contains 3,318 pairs. These
+counts precede deduplication of the resulting clauses. Independently
+expanding all four CNFs gives 10,225, 10,467, 12,491 and 11,889 distinct
+clauses. Both restricted clause sets also agree in each world.
+
+All 27 cold replays complete both following restriction counts under the
+same limits. The maximum cumulative work after those counts is 1,763,356.
+Independent literal-set calculations agree on the pair and neutral counts
+for each branch and each restriction. Across the 27 cuts there are
+436,805 represented pairs and 536,642 certificate bytes. The checkpoint
+references 530,140 already verified bytes by digest and stores the single
+new file. Each writer still constructs and hashes its candidate bytes.
+Two fresh runs matched all certificate digests and logical
+measurements.
+
+The one-world construction process took 1.92 s on all 29 cuts with
+61.8 MB peak RSS. Cold replay and the following counts took 1.77 s on
+the 27 completed cuts with 62.4 MB peak RSS. The independent controls
+took 6.95 s with 84.0 MB peak RSS. Each suffix inherits the former
+history and work charges. Historical validation, root reconstruction,
+hashing and independent unrestricted controls have costs outside the
+logical suffix ledger. The cases are the fixed research panel and include
+related clause edits and renamings.
+
+### Remaining interaction and storage
+
+E005 exhausts work during parent containment, and e027 exhausts storage
+while collecting parents. Width-four neutral witnesses would leave
+57,450 and 49,420 pairs respectively after full same-sign minimization.
+An offline count in canonical parent order compares two ways to omit zero
+bitmap words. Both reserve one occupancy bit per 64-bit payload word and
+round the occupancy map up to a whole word per active left-parent world.
+The second encodes the XOR against the preceding active world for that
+left parent, starting with zero. The decoder restores successive worlds
+by applying the same XOR operation.
+
+| Width-four offline layout | e005 | e027 |
+| --- | ---: | ---: |
+| Dense bitmap words | 13,560 | 16,380 |
+| Nonzero words | 9,001 | 10,532 |
+| Nonzero words after XOR | 9,398 | 8,728 |
+| Occupancy words in either encoding | 678 | 2,340 |
+| History, fixed frame, header and nonzero-word encoding | 151,471 | 196,951 |
+| History, fixed frame, header and XOR encoding | 151,868 | 195,147 |
+
+The better encoding differs between the cases. On e027 the smaller wire
+estimate clears the dense layout's minimum storage barrier and leaves
+4,853 units for everything else. Finding and checking the reduced parents,
+width-four exclusions and encoded records within budget remains open.
+Both residual formulas still require further elimination or another
+decision procedure. The whole-input portfolio remains at 128 of 171.
+
+[Construction](../experiments/results/cnf-parent-history-projection/worlds.json) ·
+[Cold verification and restriction counts](../experiments/results/cnf-parent-history-projection/worlds-replay.json) ·
+[Ordinary signed-clause controls](../experiments/results/cnf-parent-history-projection/controls.json) ·
+[Resume checkpoint](../experiments/results/cnf-parent-history-projection/checkpoint.json).
+
+Reproduce with `python3 -m unittest solver.test_cnf_parent_history_projection`
+and `python3 -m experiments.measure_cnf_parent_history_projection /tmp/new-parent-history-projection`.

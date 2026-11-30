@@ -20049,6 +20049,41 @@ charge, frame and dense bitmap payload already total 200,459 storage units.
 Bounded construction with longer neutral witnesses and a compact encoding
 therefore remain separate obligations. Whole-input coverage is 128 of 171.
 
+\subsection{Streaming disjoint neutral memberships}
+\label{sec:parent-history-projection}
+
+In a checked additive history, a surviving clause can appear at most once
+per selector world. Each resolution delta adds the resolvents missing
+from that world's inherited neutral clauses, and no eliminated variable
+can recur. The reader therefore joins the masks of repeated pivot parents
+to assign their shared IDs, while streaming neutral memberships directly.
+It counts each neutral row by its membership mask and by the sign or
+absence of the next variable. These counts determine how many neutral
+clauses survive either restriction in each world. Long neutrals remain
+available from the history when a consumer requests the ordinary CNF.
+
+Compiling one world's exclusion masks at a time further reduces peak
+storage. Each bitmap is written into its canonical file slot, and a union
+per left parent counts pairs shared by several worlds once. The independent
+checker recovers the same masks from missing literals. On renamed-e007
+the reader alone now peaks at 196,426 units. Construction and cold replay
+of the next original pivot peak at 199,469 and 199,609, both within
+200,000. Of its 4,069 surviving pairs, the false and true restrictions at
+the following variable retain 3,567 and 3,820 and share 3,318.
+Cold verification and both counts together take 1,686,423 work units.
+Ordinary signed-clause expansion agrees in all four selector worlds and
+under both restrictions.
+
+This extends 27 of the 29 fixed prefixes. All 27 cold checks also finish
+both restriction counts within the original limits. The 26 earlier files
+are reused byte for byte, and the additional certificate occupies 6,502
+bytes. The remaining cuts are e005 and e027. On e027, an offline
+width-four audit finds 8,728 nonzero word differences between successive
+active selector worlds, including differences from zero for the first
+world at each left parent. With 2,340 occupancy words, history, frame and
+wire would occupy 195,147 units. Bounded construction and verification
+of that encoding remain open. Whole-input coverage is 128 of 171.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

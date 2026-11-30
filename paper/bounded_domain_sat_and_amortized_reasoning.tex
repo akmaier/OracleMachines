@@ -19974,9 +19974,44 @@ extends two. Allowing two words extends seven more, including three renamed
 inputs and one clause edit. Eleven cuts exceed storage on input admission,
 seven exceed the surviving-pair limit, and two exceed the work limit.
 At seven of the eleven storage stops, the inherited history and packed
-input alone would fit. Constructing that input directly with bounded
-workspace remains to be tested. The full 171-input portfolio still has 91 satisfiable decisions,
+input alone would fit. The full 171-input portfolio still has 91 satisfiable decisions,
 37 unsatisfiable decisions and 43 unresolved inputs.
+
+\subsection{Streaming checked deltas and suppressing implied parents}
+\label{sec:streamed-parent-history}
+
+At a recorded cut, a clause survives if it occurs in the root or an
+additive delta and contains no eliminated variable. Indeed, an eliminated
+variable cannot recur in later resolvents. The union of the matching
+four-bit masks therefore recovers precisely its surviving selector worlds.
+We index surviving rows from the smaller runs and stream the largest run,
+discarding each matching index entry when its clause is emitted.
+
+Within a selector world, a shorter pivot clause implies every same-sign
+parent containing it. We delete one nonpivot literal at a time and look up
+the shorter clause in the original parent map. A parent loses just the
+memberships covered by those witnesses. If a witness itself loses a
+membership, strict descent in length reaches a retained witness in that
+world. The checker enumerates single-literal additions from shorter parents
+and independently verifies the surviving pair bitmaps. This preserves all
+assignments before projection and hence every boundary assignment after
+eliminating the pivot.
+
+On the same 29 stopped prefixes, direct history reads and incremental
+bitmap writing extend 12 by one original pivot. Suppressing the implied
+parent memberships raises this to 18, including all nine previous
+extensions. Four of the gains recover storage stops, three recover pair
+stops and two recover work stops. On the 18 completions, the maximum
+cumulative charges are 1,851,784 work units for construction and
+1,802,337 for cold verification. Their respective peak logical storage
+charges are 179,722 and 166,148 units. Validating the predecessor histories
+from source is separate preprocessing. All 18 certificates pass cold
+verification, occupying 830,716 bytes together. Six remaining cuts
+exhaust storage and five exceed the pair gate. An offline control using
+witnesses up to two literals shorter brings four of those five below the
+gate. Even unrestricted same-sign parent minimization leaves 79,823 pairs
+on e005 and 81,880 on e027. The gain extends certified residual prefixes.
+Whole-input coverage remains 128 of 171.
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

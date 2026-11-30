@@ -5,7 +5,25 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence on excluding groups of resolution parents
+## Latest evidence on reusing shorter clauses in each selector branch
+
+At the next original pivot on 29 fixed residuals, reading previously
+certified clause additions directly extends 12 prefixes with a streaming
+bitmap writer. Removing branch memberships implied by a same-sign parent
+one literal shorter raises this to **18**, including every one of the nine
+extensions of the previous method. Both constructors use the same limits.
+Independent source reconstruction agrees with the streamed clause and
+branch memberships on all 29 inputs. Every completed certificate passes
+cold replay. The gain concerns one more exact elimination step. Whole-input
+coverage remains 128 of 171.
+
+Of the eleven residuals still blocked, six exhaust storage and five exceed
+65,536 pairs. An offline test of witnesses up to two literals shorter gets
+four of the five pair stops below the threshold. With arbitrary shorter
+same-sign witnesses, e005 and e027 still exceed it.
+[Measurements, counterexamples and proof](four-branch-separator-projection.md#streaming-the-history-and-suppressing-shorter-parent-implications).
+
+## Previous evidence on excluding groups of resolution parents
 
 Neutral clauses of width at most three exclude whole groups of resolvents
 in the branches where they apply. On e009, an exact relation for the seventh

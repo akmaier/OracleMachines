@@ -399,3 +399,125 @@ size estimate gives the number worth trying.
 
 Reproduce with `python3 -m unittest solver.test_cnf_parent_blocks` and
 `python3 -m experiments.measure_cnf_parent_blocks /tmp/new-parent-blocks`.
+
+## Streaming the history and suppressing shorter parent implications
+
+The input at each recorded cut consists of a source-checked root and a
+sequence of additive resolution deltas in four selector worlds. A row
+survives precisely when it mentions none of the pivots eliminated so far.
+Resolution removes both signs of its pivot and can never reintroduce an
+earlier pivot. For a surviving row the bitwise union of its root and delta
+memberships therefore recovers its exact worlds. Each run has unique
+clause keys. The reader indexes surviving records from all but the largest
+run, scans that run once, and releases a matching entry as soon as its union
+is emitted. It then emits the remaining entries. This identity applies to
+the checked additive format. A replacement or deletion of a neutral
+membership would require different replay semantics.
+
+In any one world, let a pivot clause be contained in another clause with
+the same pivot sign. The smaller clause implies the larger. The new
+constructor finds witnesses by deleting one nonpivot literal from each
+parent and querying the original four-bit membership map. It removes just
+the memberships for which a witness exists. If that witness is itself
+suppressed, strict decrease in clause length reaches a retained witness
+in the same world. All neutral clauses pass through. The checker traverses
+in the other direction, adding each possible literal to the shorter
+parent and marking the worlds it covers. The surviving parents and
+neutrals have the same satisfying assignments as the incoming CNF in
+each world. Ordinary resolution of the pivot, short-neutral exclusions
+and the existing four-world recomposition thus preserve every assignment
+on the remaining variables.
+
+### Measured transfer
+
+All arms start from the same original order and recorded prefix charge.
+Each completion below includes an independent cold check of the written
+certificate. The two reader controls run only on the eleven former
+storage stops. The last two arms run on all 29 cuts. This panel guided the
+choice of filter and includes renamings and edits of shared sources. The
+counts measure extensions of these particular residuals.
+
+| Method | Former storage stops extended (of 11) | All cuts extended (of 29) |
+| --- | ---: | ---: |
+| Earlier two-word input and cached intersections | 0 | 9 |
+| Build a packed dictionary directly from history | 1 | — |
+| Read history directly into the earlier constructor | 2 | — |
+| Read history and write bitmaps as they are produced | 3 | 12 |
+| Also suppress one-literal parent implications | 4 | **18** |
+
+The writer charges the entire certificate as retained space and recomputes
+right-parent posting intersections for each neutral-witness split. For
+example, on e029, the direct reader with cached intersections requests
+200,029 units. Incremental writing and recomputing those intersections
+keep construction at 192,270 and cold checking at 149,789 for the same
+45,362 pairs. Parent suppression then leaves 33,984 pairs.
+
+The final method preserves all nine earlier extensions and adds e009,
+e010, e022, e029, renamed-e021, renamed-e022, renamed-e030, edit-e029 and
+edit-renamed-e029. These prefixes originally stopped four times on
+storage, three on pairs and twice on work. Across the 18 completed cuts,
+parent suppression reduces the sum of surviving pairs from 724,401 to
+479,486. The e009 result here uses the fixed panel prefix. The separate
+seventh-pivot experiment above uses its minimized sixth relation.
+
+| Final method | Construction | Cold replay |
+| --- | ---: | ---: |
+| Inputs attempted in the process | 29 | 18 |
+| Maximum cumulative work on a completion | 1,851,784 | 1,802,337 |
+| Maximum logical storage on a completion | 179,722 | 166,148 |
+| Total elapsed time (s) | 1.50 | 1.46 |
+| Peak process RSS (decimal MB) | 61.9 | 61.8 |
+
+The 18 certificates occupy 830,716 bytes in total. Two fresh runs
+reproduced all 30 distinct files across the four arms byte for byte.
+An independent raw-source replay validated all 29 input histories in
+2.21 s with 70.8 MB peak RSS. Only the source, prefix and proof digest
+plus counts survive in that validation record. Each timed arm reads the
+original artifacts, checks their identity and rebuilds the specialized
+root. Its suffix ledger carries forward the old storage and work and
+charges new history scans, indexes, temporary bitmaps and retained
+output. Historical source validation, decompression and hashing have
+wall-clock and process-memory costs outside that logical suffix ledger.
+Comparing the complete input maps, reduced memberships and pair counts to
+ordinary literal-tuple controls, including the diagnostics below, took
+9.03 s with 72.3 MB peak RSS. The small-instance test also checks all 512
+subsets of a nine-clause template in each selector world against direct
+truth evaluation on every boundary assignment.
+
+### Remaining interaction
+
+Six cuts still exhaust storage and five exceed 65,536 surviving pairs.
+The table counts pairs after width-three neutral exclusions. The final two
+columns are offline diagnostics. Their indexes and discovery costs have
+yet to fit the acquisition and replay limits.
+
+| Cut | First stop | One literal shorter | Up to two shorter | Any shorter parent |
+| --- | --- | ---: | ---: | ---: |
+| e005 | Storage | 200,094 | 120,912 | 79,823 |
+| e007 | Pairs | 86,127 | 63,917 | 51,392 |
+| e008 | Storage | 107,188 | 70,659 | 26,833 |
+| e011 | Pairs | 115,875 | 71,486 | 36,864 |
+| e027 | Storage | 559,018 | 231,048 | 81,880 |
+| e030 | Storage | 107,653 | 70,848 | 26,120 |
+| Fresh 48-variable random 3-CNF | Pairs | 105,114 | 60,836 | 28,852 |
+| renamed-e006 | Pairs | 65,794 | 29,743 | 14,598 |
+| renamed-e007 | Storage | 10,229 | 8,983 | 4,069 |
+| renamed-e008 | Pairs | 84,281 | 44,467 | 24,337 |
+| edit-e007 | Storage | 187,250 | 93,829 | 28,375 |
+
+Allowing a second literal deletion puts four of the five pair stops
+under the gate. Renamed-e007 already has few enough pairs and needs
+less workspace. Full same-sign minimization still leaves e005 and e027
+over the gate, which motivates a different exclusion or decomposition
+on those two cuts. The whole-input portfolio remains at 128 decisions
+on 171 inputs. Finishing the residuals, reconstructing models or
+refutations, and bounding unrestricted discovery remain open.
+
+[Protocol and source bindings](../experiments/results/cnf-streamed-parent-history/protocol.json) ·
+[Construction](../experiments/results/cnf-streamed-parent-history/short-parent.json) ·
+[Cold verification](../experiments/results/cnf-streamed-parent-history/short-parent-replay.json) ·
+[Ordinary controls](../experiments/results/cnf-streamed-parent-history/controls.json) ·
+[Resume checkpoint](../experiments/results/cnf-streamed-parent-history/checkpoint.json).
+
+Reproduce with `python3 -m unittest solver.test_cnf_streamed_parent_history`
+and `python3 -m experiments.measure_cnf_streamed_parent_history /tmp/new-parent-history`.

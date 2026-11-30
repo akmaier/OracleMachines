@@ -12,7 +12,29 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation of the eleven input-storage stops
+## Current investigation of shorter resolution parents
+
+Reading retained clause histories directly and discarding a parent in each
+branch where a one-literal-shorter parent implies it extends **18 of the 29**
+fixed prefixes by one original pivot. All nine earlier extensions recur.
+Four of the nine additions previously exhausted input storage, three
+exceeded the pair limit and two exceeded the work limit. The whole-input
+portfolio still has 91 SAT decisions, 37 UNSAT decisions and 43 open cases.
+
+**Next experiment.** Give priority to e007, fresh random 48-variable 3-CNF,
+renamed-e006 and renamed-e008. A literal-tuple control brings all four below
+65,536 pairs when a witness may omit two tail literals. Measure indexed
+discovery and independent checking under the existing work and storage
+limits. Renamed-e007 already passes the pair gate with the current rule and
+still exhausts storage. Even full same-sign parent minimization leaves e005
+and e027 above the pair gate. Those two need another source of exclusions
+or another decomposition. Compact recomposition at variable 11 on the
+dedicated e009 line remains the separate depth question.
+
+[Panel evidence and exactness](four-branch-separator-projection.md#streaming-the-history-and-suppressing-shorter-parent-implications) ·
+[Resume checkpoint](../experiments/results/cnf-streamed-parent-history/checkpoint.json).
+
+## Previous investigation of the eleven input-storage stops
 
 Short neutral clauses now exclude entire groups of parent pairs before
 resolution. This certifies e009’s original seventh pivot and extends nine

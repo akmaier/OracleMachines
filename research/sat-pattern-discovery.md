@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Exact savings from independent demand–resource components
+
+A permitted group of k demands sharing one resource saves k − 1 slots.
+Group choices interact only when they use the same demand or resource.
+Their maximum savings add across disconnected components, and unused
+resources can serve the remaining demands singly. This closes all six
+resource-conflict and all six triple-occupancy cases left by the star rule.
+All ten independent-block controls close, along with seven of ten linked
+chains. Three chains exceed the storage limit during discovery.
+[Proof, verification and remaining cases](resource-components.md).
+
 ## A matching handles any number of star resources
 
 When all pairs permitted on each resource have a common demand, two

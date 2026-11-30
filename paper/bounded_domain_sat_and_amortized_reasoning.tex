@@ -20457,6 +20457,50 @@ matching after resource labels are discarded. Only three admit a perfect
 matching whose pairs can use distinct supporting resources. All six
 remain open for the measured source procedure under its limits.
 
+\subsection{Exact savings in independent demand--resource components}
+\label{sec:resource-components}
+
+Consider a signed rectangle with $d$ demands and $r$ resources. On resource
+$j$, let $G_j$ have an edge for every demand pair allowed to share it.
+A clique $S$ of size at least two in $G_j$ gives a possible joint use
+with gain $|S|-1$. Include all such cliques. For example, two overlapping
+maximal cliques on different resources may require using a proper subset
+on one of them.
+
+Form a bipartite graph by joining resource $j$ to each demand incident
+to an edge of $G_j$. In each nontrivial component $C$, let $g_C$ be the
+maximum total gain of disjoint cliques chosen on distinct resources in $C$.
+\begin{proposition}
+The rectangle is satisfiable exactly when $r+\sum_C g_C\ge d$.
+\end{proposition}
+\begin{proof}
+Choose one true literal per demand in a model. Each multiply used column
+contributes a clique wholly inside one component. The total gain is the
+number of demands minus the number of used columns, hence at least $d-r$.
+Conversely, component optima have disjoint demands and resources.
+If they use $k$ columns and serve $m$ demands, their gain is $m-k$.
+The stated inequality gives $d-m\le r-k$, so every other demand can be
+assigned singly to a distinct unused column.
+\end{proof}
+
+A component table processes one resource at a time. For each mask of
+occupied demands it retains the greatest gain achieved on that mask.
+Transitions skip a resource or add a compatible group disjoint from the
+mask. The number of masks per layer is at most $2^b$ for a component
+touching $b$ demands. A deficit certificate gives upper bounds for the
+states. Starting with bound zero on the empty mask, the verifier checks that
+every legal transition has a successor whose bound includes the added gain.
+Induction bounds every reachable gain. Tables can be reused across
+components after checking the row and resource maps and the permitted pairs.
+
+This closes all six prior resource-conflict cases and all six prior cases
+with three-way sharing. On ten fresh inputs comprising repeated independent
+blocks, one global table decided six within budget. Factoring decided all
+ten. Adding options that link adjacent blocks gave seven decisions on ten
+chain inputs. The three remaining constructions exceeded the shared storage
+budget. The unrestricted packing within one large component retains the
+three-dimensional matching obstruction above.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

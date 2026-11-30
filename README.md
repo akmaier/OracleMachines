@@ -44,8 +44,11 @@ three-resource controls and all 12 new star cases. It applies to any number
 of resources when all permitted pairs on each resource share a demand.
 Allowing disjoint alternatives on a resource can encode three-dimensional
 matching even when every resource holds at most two demands.
-[Star criterion and measured limits](research/star-resources.md) ·
-[Two-resource results](research/joint-resource-occupancies.md).
+Factoring shared demands and resources into independent components resolves
+the six earlier pair-conflict and six triple-occupancy cases. It decides
+all ten fresh independent-block inputs and seven of ten linked chains.
+[Component criterion and remaining gaps](research/resource-components.md) ·
+[Star criterion](research/star-resources.md).
 
 Two selectors let e009 eliminate its five original target variables within
 budget. For the sixth, removing clauses implied within each branch gives an

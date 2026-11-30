@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after matching arbitrarily many star resources
+## Current priority after factoring demand–resource interactions
+
+All twelve preceding pair-conflict and triple-occupancy misses close.
+Factoring solves ten of ten independent-block inputs and seven of ten
+bridge chains. The five-block satisfiable chain and both six-block chains
+exhaust the 200,000-word discovery budget. They connect otherwise small
+blocks through a few shared demands.
+
+**Keep only occupied demands that can participate in a later shared use.**
+At a resource boundary, two prefix assignments agreeing on those demands
+have the same available suffix choices. Retain the greater savings and
+a witness predecessor. Test both chain verdicts and vary resource order,
+charging ordering, discovery, certificate storage and cold checking.
+For the remaining nine fixed source-only cases and the six-pentagon
+control, retain their separate obligations.
+[Measured costs and frontier-state test](resource-components.md).
+
+## Earlier priority after matching arbitrarily many star resources
 
 All five preceding three-resource misses close. If every permitted pair in
 a column contains its center, disjoint pairs automatically have distinct

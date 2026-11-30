@@ -1,0 +1,1108 @@
+{
+  "construction_seconds": 2.50926270801574,
+  "id": "e009",
+  "independent": {
+    "nodes": 59,
+    "outcomes": {
+      "actual-storage-limit": 5,
+      "pair-or-work-limit": 19
+    },
+    "pairs_recomputed": 540177
+  },
+  "independent_seconds": 0.96612533275038,
+  "leaf_paths": [],
+  "report": {
+    "block": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "counts": {
+      "boolean_bucket_clause_visits": 217,
+      "boolean_graph_pair_visits": 651,
+      "clause_partition_literal_charge": 1516711,
+      "indexed_clause_units": 1364381,
+      "input_literals": 654,
+      "materialized_input_units": 1701741,
+      "profile_entries_built": 3222,
+      "separator_plan_pair_visits": 9420,
+      "storage_empty_scan_bound": 77053,
+      "storage_membership_literal_units": 2792653,
+      "storage_pair_literal_units": 5904679
+    },
+    "cut": 15,
+    "nodes": [
+      {
+        "answer": null,
+        "pairs": 1820,
+        "path": [
+          1
+        ],
+        "projection": {
+          "available": 195888,
+          "duplicates": 62,
+          "held_units": 13079,
+          "overflow_units": 0,
+          "pairs_visited": 1820,
+          "tautologies": 422
+        },
+        "stored_after": 17191,
+        "stored_before": 4112,
+        "work_before": 5969,
+        "work_bound": 21277
+      },
+      {
+        "answer": null,
+        "pairs": 2190,
+        "path": [
+          1,
+          3
+        ],
+        "projection": {
+          "available": 182809,
+          "duplicates": 49,
+          "held_units": 29689,
+          "overflow_units": 0,
+          "pairs_visited": 2190,
+          "tautologies": 310
+        },
+        "stored_after": 46880,
+        "stored_before": 17191,
+        "work_before": 27246,
+        "work_bound": 47494
+      },
+      {
+        "pairs": 51614,
+        "path": [
+          1,
+          3,
+          4
+        ],
+        "projection": {
+          "available": 153120,
+          "duplicates": 3808,
+          "held_units": 153110,
+          "overflow_units": 153125,
+          "pairs_visited": 51168,
+          "tautologies": 36848
+        },
+        "stop": "actual-storage-limit",
+        "stored_before": 46880,
+        "work_before": 74740,
+        "work_bound": 835884
+      },
+      {
+        "answer": null,
+        "pairs": 7136,
+        "path": [
+          1,
+          3,
+          5
+        ],
+        "projection": {
+          "available": 153120,
+          "duplicates": 1241,
+          "held_units": 68565,
+          "overflow_units": 0,
+          "pairs_visited": 7136,
+          "tautologies": 2396
+        },
+        "stored_after": 115445,
+        "stored_before": 46880,
+        "work_before": 74740,
+        "work_bound": 151714
+      },
+      {
+        "pairs": 180414,
+        "path": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 115445,
+        "work_before": 226454,
+        "work_bound": 3298458
+      },
+      {
+        "answer": null,
+        "pairs": 9776,
+        "path": [
+          1,
+          4
+        ],
+        "projection": {
+          "available": 182809,
+          "duplicates": 316,
+          "held_units": 34586,
+          "overflow_units": 0,
+          "pairs_visited": 9776,
+          "tautologies": 7211
+        },
+        "stored_after": 51777,
+        "stored_before": 17191,
+        "work_before": 27246,
+        "work_bound": 146946
+      },
+      {
+        "pairs": 39976,
+        "path": [
+          1,
+          4,
+          3
+        ],
+        "projection": {
+          "available": 148223,
+          "duplicates": 6030,
+          "held_units": 148223,
+          "overflow_units": 148232,
+          "pairs_visited": 32100,
+          "tautologies": 16552
+        },
+        "stop": "actual-storage-limit",
+        "stored_before": 51777,
+        "work_before": 174192,
+        "work_bound": 698100
+      },
+      {
+        "answer": null,
+        "pairs": 8904,
+        "path": [
+          1,
+          4,
+          5
+        ],
+        "projection": {
+          "available": 148223,
+          "duplicates": 659,
+          "held_units": 58345,
+          "overflow_units": 0,
+          "pairs_visited": 8904,
+          "tautologies": 5950
+        },
+        "stored_after": 110122,
+        "stored_before": 51777,
+        "work_before": 174192,
+        "work_bound": 200508
+      },
+      {
+        "pairs": 99803,
+        "path": [
+          1,
+          4,
+          5,
+          3
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 110122,
+        "work_before": 374700,
+        "work_bound": 1873391
+      },
+      {
+        "answer": null,
+        "pairs": 3232,
+        "path": [
+          1,
+          5
+        ],
+        "projection": {
+          "available": 182809,
+          "duplicates": 434,
+          "held_units": 29895,
+          "overflow_units": 0,
+          "pairs_visited": 3232,
+          "tautologies": 1154
+        },
+        "stored_after": 47086,
+        "stored_before": 17191,
+        "work_before": 27246,
+        "work_bound": 64674
+      },
+      {
+        "answer": null,
+        "pairs": 6649,
+        "path": [
+          1,
+          5,
+          3
+        ],
+        "projection": {
+          "available": 152914,
+          "duplicates": 1382,
+          "held_units": 70038,
+          "overflow_units": 0,
+          "pairs_visited": 6649,
+          "tautologies": 1532
+        },
+        "stored_after": 117124,
+        "stored_before": 47086,
+        "work_before": 91920,
+        "work_bound": 146801
+      },
+      {
+        "pairs": 184269,
+        "path": [
+          1,
+          5,
+          3,
+          4
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 117124,
+        "work_before": 238721,
+        "work_bound": 3382373
+      },
+      {
+        "answer": null,
+        "pairs": 22220,
+        "path": [
+          1,
+          5,
+          4
+        ],
+        "projection": {
+          "available": 152914,
+          "duplicates": 388,
+          "held_units": 58237,
+          "overflow_units": 0,
+          "pairs_visited": 22220,
+          "tautologies": 18841
+        },
+        "stored_after": 105323,
+        "stored_before": 47086,
+        "work_before": 91920,
+        "work_bound": 372679
+      },
+      {
+        "pairs": 98115,
+        "path": [
+          1,
+          5,
+          4,
+          3
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 105323,
+        "work_before": 464599,
+        "work_bound": 1838691
+      },
+      {
+        "answer": null,
+        "pairs": 1140,
+        "path": [
+          3
+        ],
+        "projection": {
+          "available": 195888,
+          "duplicates": 32,
+          "held_units": 8985,
+          "overflow_units": 0,
+          "pairs_visited": 1140,
+          "tautologies": 149
+        },
+        "stored_after": 13097,
+        "stored_before": 4112,
+        "work_before": 5969,
+        "work_bound": 12986
+      },
+      {
+        "answer": null,
+        "pairs": 3276,
+        "path": [
+          3,
+          1
+        ],
+        "projection": {
+          "available": 186903,
+          "duplicates": 105,
+          "held_units": 29689,
+          "overflow_units": 0,
+          "pairs_visited": 3276,
+          "tautologies": 942
+        },
+        "stored_after": 42786,
+        "stored_before": 13097,
+        "work_before": 18955,
+        "work_bound": 53299
+      },
+      {
+        "answer": null,
+        "pairs": 51614,
+        "path": [
+          3,
+          1,
+          4
+        ],
+        "projection": {
+          "available": 157214,
+          "duplicates": 3825,
+          "held_units": 155244,
+          "overflow_units": 0,
+          "pairs_visited": 51614,
+          "tautologies": 37092
+        },
+        "stored_after": 198030,
+        "stored_before": 42786,
+        "work_before": 72254,
+        "work_bound": 835884
+      },
+      {
+        "pairs": 89280,
+        "path": [
+          3,
+          1,
+          4,
+          5
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 198030,
+        "work_before": 908138,
+        "work_bound": 2038840
+      },
+      {
+        "answer": null,
+        "pairs": 7136,
+        "path": [
+          3,
+          1,
+          5
+        ],
+        "projection": {
+          "available": 157214,
+          "duplicates": 1241,
+          "held_units": 68565,
+          "overflow_units": 0,
+          "pairs_visited": 7136,
+          "tautologies": 2396
+        },
+        "stored_after": 111351,
+        "stored_before": 42786,
+        "work_before": 72254,
+        "work_bound": 151714
+      },
+      {
+        "pairs": 180414,
+        "path": [
+          3,
+          1,
+          5,
+          4
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 111351,
+        "work_before": 223968,
+        "work_bound": 3298458
+      },
+      {
+        "answer": null,
+        "pairs": 2783,
+        "path": [
+          3,
+          4
+        ],
+        "projection": {
+          "available": 186903,
+          "duplicates": 7,
+          "held_units": 20483,
+          "overflow_units": 0,
+          "pairs_visited": 2783,
+          "tautologies": 1532
+        },
+        "stored_after": 33580,
+        "stored_before": 13097,
+        "work_before": 18955,
+        "work_bound": 47481
+      },
+      {
+        "pairs": 50064,
+        "path": [
+          3,
+          4,
+          1
+        ],
+        "projection": {
+          "available": 166420,
+          "duplicates": 7149,
+          "held_units": 166414,
+          "overflow_units": 166422,
+          "pairs_visited": 39342,
+          "tautologies": 20504
+        },
+        "stop": "actual-storage-limit",
+        "stored_before": 33580,
+        "work_before": 66436,
+        "work_bound": 805052
+      },
+      {
+        "answer": null,
+        "pairs": 2460,
+        "path": [
+          3,
+          4,
+          5
+        ],
+        "projection": {
+          "available": 166420,
+          "duplicates": 34,
+          "held_units": 42263,
+          "overflow_units": 0,
+          "pairs_visited": 2460,
+          "tautologies": 581
+        },
+        "stored_after": 75843,
+        "stored_before": 33580,
+        "work_before": 66436,
+        "work_bound": 73563
+      },
+      {
+        "pairs": 113120,
+        "path": [
+          3,
+          4,
+          5,
+          1
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 75843,
+        "work_before": 139999,
+        "work_bound": 2073475
+      },
+      {
+        "answer": null,
+        "pairs": 496,
+        "path": [
+          3,
+          5
+        ],
+        "projection": {
+          "available": 186903,
+          "duplicates": 2,
+          "held_units": 13216,
+          "overflow_units": 0,
+          "pairs_visited": 496,
+          "tautologies": 78
+        },
+        "stored_after": 26313,
+        "stored_before": 13097,
+        "work_before": 18955,
+        "work_bound": 23994
+      },
+      {
+        "answer": null,
+        "pairs": 6112,
+        "path": [
+          3,
+          5,
+          1
+        ],
+        "projection": {
+          "available": 173687,
+          "duplicates": 415,
+          "held_units": 53627,
+          "overflow_units": 0,
+          "pairs_visited": 6112,
+          "tautologies": 1610
+        },
+        "stored_after": 79940,
+        "stored_before": 26313,
+        "work_before": 42949,
+        "work_bound": 97257
+      },
+      {
+        "pairs": 140054,
+        "path": [
+          3,
+          5,
+          1,
+          4
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 79940,
+        "work_before": 140206,
+        "work_bound": 2449106
+      },
+      {
+        "answer": null,
+        "pairs": 9652,
+        "path": [
+          3,
+          5,
+          4
+        ],
+        "projection": {
+          "available": 173687,
+          "duplicates": 39,
+          "held_units": 41042,
+          "overflow_units": 0,
+          "pairs_visited": 9652,
+          "tautologies": 7008
+        },
+        "stored_after": 67355,
+        "stored_before": 26313,
+        "work_before": 42949,
+        "work_bound": 151832
+      },
+      {
+        "pairs": 98800,
+        "path": [
+          3,
+          5,
+          4,
+          1
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 67355,
+        "work_before": 194781,
+        "work_bound": 1771983
+      },
+      {
+        "answer": null,
+        "pairs": 667,
+        "path": [
+          4
+        ],
+        "projection": {
+          "available": 195888,
+          "duplicates": 1,
+          "held_units": 4841,
+          "overflow_units": 0,
+          "pairs_visited": 667,
+          "tautologies": 366
+        },
+        "stored_after": 8953,
+        "stored_before": 4112,
+        "work_before": 5969,
+        "work_bound": 11375
+      },
+      {
+        "answer": null,
+        "pairs": 5781,
+        "path": [
+          4,
+          1
+        ],
+        "projection": {
+          "available": 191047,
+          "duplicates": 377,
+          "held_units": 30895,
+          "overflow_units": 0,
+          "pairs_visited": 5781,
+          "tautologies": 2517
+        },
+        "stored_after": 39848,
+        "stored_before": 8953,
+        "work_before": 17344,
+        "work_bound": 73097
+      },
+      {
+        "pairs": 52650,
+        "path": [
+          4,
+          1,
+          3
+        ],
+        "projection": {
+          "available": 160152,
+          "duplicates": 7792,
+          "held_units": 160152,
+          "overflow_units": 160158,
+          "pairs_visited": 39949,
+          "tautologies": 21600
+        },
+        "stop": "actual-storage-limit",
+        "stored_before": 39848,
+        "work_before": 90441,
+        "work_bound": 919235
+      },
+      {
+        "answer": null,
+        "pairs": 6048,
+        "path": [
+          4,
+          1,
+          5
+        ],
+        "projection": {
+          "available": 160152,
+          "duplicates": 652,
+          "held_units": 53811,
+          "overflow_units": 0,
+          "pairs_visited": 6048,
+          "tautologies": 3232
+        },
+        "stored_after": 93659,
+        "stored_before": 39848,
+        "work_before": 90441,
+        "work_bound": 143276
+      },
+      {
+        "pairs": 121412,
+        "path": [
+          4,
+          1,
+          5,
+          3
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 93659,
+        "work_before": 233717,
+        "work_bound": 2282503
+      },
+      {
+        "answer": null,
+        "pairs": 2714,
+        "path": [
+          4,
+          3
+        ],
+        "projection": {
+          "available": 191047,
+          "duplicates": 128,
+          "held_units": 21225,
+          "overflow_units": 0,
+          "pairs_visited": 2714,
+          "tautologies": 668
+        },
+        "stored_after": 30178,
+        "stored_before": 8953,
+        "work_before": 17344,
+        "work_bound": 35575
+      },
+      {
+        "pairs": 56406,
+        "path": [
+          4,
+          3,
+          1
+        ],
+        "projection": {
+          "available": 169822,
+          "duplicates": 8316,
+          "held_units": 169816,
+          "overflow_units": 169830,
+          "pairs_visited": 40681,
+          "tautologies": 20804
+        },
+        "stop": "actual-storage-limit",
+        "stored_before": 30178,
+        "work_before": 52919,
+        "work_bound": 915509
+      },
+      {
+        "answer": null,
+        "pairs": 2460,
+        "path": [
+          4,
+          3,
+          5
+        ],
+        "projection": {
+          "available": 169822,
+          "duplicates": 34,
+          "held_units": 43005,
+          "overflow_units": 0,
+          "pairs_visited": 2460,
+          "tautologies": 581
+        },
+        "stored_after": 73183,
+        "stored_before": 30178,
+        "work_before": 52919,
+        "work_bound": 75047
+      },
+      {
+        "pairs": 122558,
+        "path": [
+          4,
+          3,
+          5,
+          1
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 73183,
+        "work_before": 127966,
+        "work_bound": 2247758
+      },
+      {
+        "answer": null,
+        "pairs": 312,
+        "path": [
+          4,
+          5
+        ],
+        "projection": {
+          "available": 191047,
+          "duplicates": 0,
+          "held_units": 7022,
+          "overflow_units": 0,
+          "pairs_visited": 312,
+          "tautologies": 60
+        },
+        "stored_after": 15975,
+        "stored_before": 8953,
+        "work_before": 17344,
+        "work_bound": 12668
+      },
+      {
+        "answer": null,
+        "pairs": 7975,
+        "path": [
+          4,
+          5,
+          1
+        ],
+        "projection": {
+          "available": 184025,
+          "duplicates": 546,
+          "held_units": 44320,
+          "overflow_units": 0,
+          "pairs_visited": 7975,
+          "tautologies": 3504
+        },
+        "stored_after": 60295,
+        "stored_before": 15975,
+        "work_before": 30012,
+        "work_bound": 106287
+      },
+      {
+        "pairs": 97216,
+        "path": [
+          4,
+          5,
+          1,
+          3
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 60295,
+        "work_before": 136299,
+        "work_bound": 1766835
+      },
+      {
+        "answer": null,
+        "pairs": 4368,
+        "path": [
+          4,
+          5,
+          3
+        ],
+        "projection": {
+          "available": 184025,
+          "duplicates": 149,
+          "held_units": 34622,
+          "overflow_units": 0,
+          "pairs_visited": 4368,
+          "tautologies": 1348
+        },
+        "stored_after": 50597,
+        "stored_before": 15975,
+        "work_before": 30012,
+        "work_bound": 62058
+      },
+      {
+        "pairs": 97580,
+        "path": [
+          4,
+          5,
+          3,
+          1
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 50597,
+        "work_before": 92070,
+        "work_bound": 1691987
+      },
+      {
+        "answer": null,
+        "pairs": 208,
+        "path": [
+          5
+        ],
+        "projection": {
+          "available": 195888,
+          "duplicates": 0,
+          "held_units": 3074,
+          "overflow_units": 0,
+          "pairs_visited": 208,
+          "tautologies": 30
+        },
+        "stored_after": 7186,
+        "stored_before": 4112,
+        "work_before": 5969,
+        "work_bound": 5211
+      },
+      {
+        "answer": null,
+        "pairs": 2944,
+        "path": [
+          5,
+          1
+        ],
+        "projection": {
+          "available": 192814,
+          "duplicates": 175,
+          "held_units": 22329,
+          "overflow_units": 0,
+          "pairs_visited": 2944,
+          "tautologies": 657
+        },
+        "stored_after": 29515,
+        "stored_before": 7186,
+        "work_before": 11180,
+        "work_bound": 37114
+      },
+      {
+        "answer": null,
+        "pairs": 5644,
+        "path": [
+          5,
+          1,
+          3
+        ],
+        "projection": {
+          "available": 170485,
+          "duplicates": 1067,
+          "held_units": 56026,
+          "overflow_units": 0,
+          "pairs_visited": 5644,
+          "tautologies": 1289
+        },
+        "stored_after": 85541,
+        "stored_before": 29515,
+        "work_before": 48294,
+        "work_bound": 114625
+      },
+      {
+        "pairs": 146985,
+        "path": [
+          5,
+          1,
+          3,
+          4
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 85541,
+        "work_before": 162919,
+        "work_bound": 2597425
+      },
+      {
+        "answer": null,
+        "pairs": 17600,
+        "path": [
+          5,
+          1,
+          4
+        ],
+        "projection": {
+          "available": 170485,
+          "duplicates": 382,
+          "held_units": 48834,
+          "overflow_units": 0,
+          "pairs_visited": 17600,
+          "tautologies": 14442
+        },
+        "stored_after": 78349,
+        "stored_before": 29515,
+        "work_before": 48294,
+        "work_bound": 281803
+      },
+      {
+        "pairs": 78515,
+        "path": [
+          5,
+          1,
+          4,
+          3
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 78349,
+        "work_before": 330097,
+        "work_bound": 1422957
+      },
+      {
+        "answer": null,
+        "pairs": 1406,
+        "path": [
+          5,
+          3
+        ],
+        "projection": {
+          "available": 192814,
+          "duplicates": 34,
+          "held_units": 13216,
+          "overflow_units": 0,
+          "pairs_visited": 1406,
+          "tautologies": 204
+        },
+        "stored_after": 20402,
+        "stored_before": 7186,
+        "work_before": 11180,
+        "work_bound": 19969
+      },
+      {
+        "answer": null,
+        "pairs": 6112,
+        "path": [
+          5,
+          3,
+          1
+        ],
+        "projection": {
+          "available": 179598,
+          "duplicates": 415,
+          "held_units": 53627,
+          "overflow_units": 0,
+          "pairs_visited": 6112,
+          "tautologies": 1610
+        },
+        "stored_after": 74029,
+        "stored_before": 20402,
+        "work_before": 31149,
+        "work_bound": 97257
+      },
+      {
+        "pairs": 140054,
+        "path": [
+          5,
+          3,
+          1,
+          4
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 74029,
+        "work_before": 128406,
+        "work_bound": 2449106
+      },
+      {
+        "answer": null,
+        "pairs": 9652,
+        "path": [
+          5,
+          3,
+          4
+        ],
+        "projection": {
+          "available": 179598,
+          "duplicates": 39,
+          "held_units": 41042,
+          "overflow_units": 0,
+          "pairs_visited": 9652,
+          "tautologies": 7008
+        },
+        "stored_after": 61444,
+        "stored_before": 20402,
+        "work_before": 31149,
+        "work_bound": 151832
+      },
+      {
+        "pairs": 98800,
+        "path": [
+          5,
+          3,
+          4,
+          1
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 61444,
+        "work_before": 182981,
+        "work_bound": 1771983
+      },
+      {
+        "answer": null,
+        "pairs": 1276,
+        "path": [
+          5,
+          4
+        ],
+        "projection": {
+          "available": 192814,
+          "duplicates": 1,
+          "held_units": 7022,
+          "overflow_units": 0,
+          "pairs_visited": 1276,
+          "tautologies": 884
+        },
+        "stored_after": 14208,
+        "stored_before": 7186,
+        "work_before": 11180,
+        "work_bound": 21219
+      },
+      {
+        "answer": null,
+        "pairs": 7975,
+        "path": [
+          5,
+          4,
+          1
+        ],
+        "projection": {
+          "available": 185792,
+          "duplicates": 546,
+          "held_units": 44320,
+          "overflow_units": 0,
+          "pairs_visited": 7975,
+          "tautologies": 3504
+        },
+        "stored_after": 58528,
+        "stored_before": 14208,
+        "work_before": 32399,
+        "work_bound": 106287
+      },
+      {
+        "pairs": 97216,
+        "path": [
+          5,
+          4,
+          1,
+          3
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 58528,
+        "work_before": 138686,
+        "work_bound": 1766835
+      },
+      {
+        "answer": null,
+        "pairs": 4368,
+        "path": [
+          5,
+          4,
+          3
+        ],
+        "projection": {
+          "available": 185792,
+          "duplicates": 149,
+          "held_units": 34622,
+          "overflow_units": 0,
+          "pairs_visited": 4368,
+          "tautologies": 1348
+        },
+        "stored_after": 48830,
+        "stored_before": 14208,
+        "work_before": 32399,
+        "work_bound": 62058
+      },
+      {
+        "pairs": 97580,
+        "path": [
+          5,
+          4,
+          3,
+          1
+        ],
+        "stop": "pair-or-work-limit",
+        "stored_before": 48830,
+        "work_before": 94457,
+        "work_bound": 1691987
+      }
+    ],
+    "orders": 24,
+    "totals": {
+      "actual-storage-limit": 5,
+      "pair-or-work-limit": 19,
+      "total_attempt_work_debits": 8190641,
+      "total_pairs_visited": 437346
+    }
+  },
+  "rss": 59965440
+}

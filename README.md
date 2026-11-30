@@ -28,6 +28,11 @@ classes.
 
 ## Paper
 
+Local reordering eliminates more variables on **21 of 29** eligible unresolved
+inputs, but all 21 defer a variable the fixed order eliminated. On e009, all
+24 orders of the same four pivots need at least **289,371 units** for the final
+clause message alone, above the 200,000-unit budget. Coverage stays at **128/171**. [Local order measurements](research/local-separator-orders.md).
+
 The solver now constructs and checks e009’s reduced separator within **198,135
 of 200,000 logical units**. The next pivot still exceeds storage even if neutral
 clauses are shared for free. [Results and next ordering experiment](research/streamed-separator-subsumption.md).

@@ -1,0 +1,35 @@
+{
+  "design": "All unresolved inputs in the frozen stream panel. Two counterbalanced clause-only retries from the same checked prefix. Audit all permutations of the first four original remaining variables on e009.",
+  "manifests": [
+    {
+      "path": "experiments/results/cnf-stream-interaction/manifest.json",
+      "sha256": "b2d76c16593132ec6e62ae393db1761af7957ee269342c287f22dc3c47bd4090"
+    },
+    {
+      "path": "experiments/results/cnf-stream-subsumption/manifest.json",
+      "sha256": "0252b2be22b65511d63349749bb13cb409c92330d8022bcd39420a8dfb582660"
+    }
+  ],
+  "pair_limit": 65536,
+  "panel": {
+    "path": "experiments/results/cnf-stream-subsumption/stream-0.json",
+    "sha256": "d1a9a6cb1b9ac46d36d2e35ba0a8300c0628ac51f57b723887820b3dd8c6aab7"
+  },
+  "parent": {
+    "path": "experiments/results/cnf-stream-interaction/checkpoint.json",
+    "sha256": "ff217144466f6b5f683759c5f83cd11e591b5f9db2b7431236d8045e9ad60cc4"
+  },
+  "rewind": 2,
+  "selection_limit": 2000000,
+  "sources": {
+    "experiments/cnf_local_order.py": "31a6968c871b0f4d76a4073a74660dcad7af29bc77c9e919422017d20eb5237c",
+    "experiments/measure_cnf_local_order.py": "a287265e666a66e29479f0d8d7990749de0ef4f09e8e4f6c2d7d26217bbb327f",
+    "solver/test_cnf_local_order.py": "a716ecaee5a73e98f3d14ecc4bd68320992981e416abab81bc23206d14fa5342"
+  },
+  "storage_limit": 200000,
+  "windows": {
+    "fixed": 1,
+    "local": 8
+  },
+  "work_limit": 2000000
+}

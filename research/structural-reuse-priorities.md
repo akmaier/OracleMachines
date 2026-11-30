@@ -12,7 +12,25 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation: streaming a reduced separator within its budget
+## Current investigation: eliminating the same interaction in e009
+
+All 24 orders of e009's next four pivots after the shared 15-message prefix
+exceed a canonical-resolution limit. Five exhaust cumulative clause storage
+and 19 exceed the pair allowance. With all caps lifted, the smallest final
+message still occupies **289,371 units** against 200,000 available, even if
+earlier messages are free. Looking ahead eight pivots on the
+43 unresolved inputs eliminates more variables in 21 of 29 eligible cases.
+All 21 defer a previously eliminated variable, and coverage stays at 128/171.
+
+**Next experiment.** Keep e009's four-variable target fixed. Condition on one
+pivot and project the remaining three on each branch, reusing branch-independent
+factors. Check the disjunction against the source, charge both branches and
+their recomposition, and measure what the next bucket consumes. Compare with
+the 24 measured canonical orders. Resume
+`experiments/results/cnf-local-order-storage/checkpoint.json`.
+[Method, scope and measurements](local-separator-orders.md).
+
+## Previous evidence: streaming a reduced separator within its budget
 
 On e009 the solver now builds and verifies the reduced separator directly.
 Eleven short neutral clauses justify discarding redundant resolvents during

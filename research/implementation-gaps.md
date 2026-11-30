@@ -4,7 +4,18 @@ This record tracks the work requested on 7 November 2026. A completed
 implementation is distinguished from a stronger theorem that it does not prove.
 Earlier experiments and persisted results must remain intact.
 
-## Latest evidence: streaming a reduced separator within its budget
+## Latest evidence: reusing a clause prefix across local orders
+
+The retry rebuilds ownership from factor scopes, caches signed incidence
+statistics on active factors and stores only the new suffix and its order.
+The original source checker replays all 58 eligible retry prefixes. Six
+unresolved inputs have a retained table whose coordinates need transport
+before reordering, and another eight lack a completed order. The e009
+four-pivot audit gives a 289,371-unit minimum for the last canonical message
+and isolates a target for a conditional representation.
+[Measurements and remaining limits](local-separator-orders.md).
+
+## Previous evidence: streaming a reduced separator within its budget
 
 On e009 the solver now builds and verifies the reduced separator directly.
 Eleven short neutral clauses justify discarding redundant resolvents during

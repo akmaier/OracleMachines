@@ -5,7 +5,20 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence: streaming a reduced separator within its budget
+## Latest evidence: changing which variables a prefix eliminates
+
+Looking ahead eight variables gives a deeper checked clause prefix in 21 of
+29 eligible unresolved cases. None of the 21 contains every variable already
+eliminated by its fixed-order control. Eleven of the 21 also have a smaller
+active clause payload. Raw-source replay preserves 91 SAT and 37 UNSAT
+decisions on 171 inputs. All 43 previously unresolved inputs remain open.
+On e009, fixing the four pivots rules out all 24 local permutations under
+the tested clause budgets. The smallest canonical fourth output across those
+orders occupies 289,371 units. The next comparison should hold the eliminated set
+fixed and test conditioning with shared branch-independent factors.
+[Exact recomposition and experiment](local-separator-orders.md).
+
+## Previous evidence: streaming a reduced separator within its budget
 
 On e009 the solver now builds and verifies the reduced separator directly.
 Eleven short neutral clauses justify discarding redundant resolvents during

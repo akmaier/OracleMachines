@@ -28,6 +28,12 @@ classes.
 
 ## Paper
 
+The latest whole-input checkpoint decides **143 of 171** fixed inputs, including
+e005 and e027. Four-variable cuts from checked elimination histories and
+bounded searches on the original clauses together add ten checked models and
+five refutations. On edit-e029, certificates exclude 63 of the 64 cut assignments.
+[Results, comparisons and remaining cases](research/four-branch-separator-projection.md#reusing-neutral-clauses-on-the-original-input).
+
 Two selectors let e009 eliminate its five original target variables within
 budget. For the sixth, removing clauses implied within each branch gives an
 exact projection with **137,263 retained units**. The offline constructor
@@ -37,12 +43,12 @@ temporarily needs **300,390** against a 200,000-unit budget.
 Conditioning one variable lets e009 eliminate its four target variables in
 **51,834 of 200,000 units** in the original order. On 21 of 29 eligible
 unresolved inputs it certifies a strictly larger prefix than the unsplit
-control. The panel still has 43 unknowns. [Branch sharing and the fifth-variable gap](research/conditioned-separator-projection.md).
+control. That experiment left 43 inputs open. [Branch sharing and the fifth-variable gap](research/conditioned-separator-projection.md).
 
 Local reordering eliminates more variables on **21 of 29** eligible unresolved
 inputs, but all 21 defer a variable the fixed order eliminated. On e009, all
 24 orders of the same four pivots need at least **289,371 units** for the final
-clause message alone, above the 200,000-unit budget. Coverage stays at **128/171**. [Local order measurements](research/local-separator-orders.md).
+clause message alone, above the 200,000-unit budget. That experiment decided **128/171**. [Local order measurements](research/local-separator-orders.md).
 
 The solver now constructs and checks e009’s reduced separator within **198,135
 of 200,000 logical units**. The next pivot still exceeds storage even if neutral

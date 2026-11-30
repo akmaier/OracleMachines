@@ -20084,6 +20084,71 @@ world at each left parent. With 2,340 occupancy words, history, frame and
 wire would occupy 195,147 units. Bounded construction and verification
 of that encoding remain open. Whole-input coverage is 128 of 171.
 
+\subsection{Returning projected consequences to the source}
+\label{sec:neutral-cut-source}
+
+The e005 and e027 projection stops raised a different question. Can a
+short consequence of a large projection help decide the original input
+before constructing another parent-pair relation? Both inputs admit
+source models by this route.
+
+Fix a selector world $w$, write $F_w$ for the original cofactor, and
+write $H_w$ for the checked result of eliminating variables $E$. Every
+model of $F_w$ restricts to a model of $H_w\equiv\exists E\,F_w$.
+Consequently, clauses of $H_w$ can be used under $w$ when reasoning
+about the full source. We gather pivot-neutral clauses of width at most
+four, keeping their selector memberships. We choose four boundary
+variables by the product of their two signed occurrence scores. Each
+clause contributes its number of active worlds weighted by
+$2^{4-k}$ for width $k$. These four choices and the two selectors give
+64 disjoint cells. One machine word can propagate a literal across all
+64 cells. Under each cell assignment, a unit conflict excludes the cell
+and every propagated literal holds in all of its source models.
+
+The disjunction of the surviving, guarded source restrictions preserves
+the source model set. Within each such restriction, three more binary
+choices per path and ordinary unit propagation can produce either a
+source model or a split tree with conflicts at all leaves. A complete
+assignment is checked directly against the raw CNF. The tree checker
+covers both signs at every split and derives each conflict from original
+clauses under the certified cell and path assumptions. A saved partial
+cover identifies precisely which cells still require evidence.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Search procedure on 29 prior misses & SAT & UNSAT & Open \\
+\midrule
+Historical cut with neutral propagation & 7 & 1 & 21 \\
+Same cut without the propagation table & 7 & 1 & 21 \\
+Six variables ranked on the source, then depth three & 7 & 4 & 18 \\
+Unconditioned source, depth three & 0 & 0 & 29 \\
+Unconditioned source, depth nine & 8 & 0 & 21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The neutral propagation tables exclude 1,083 of 1,856 cells. On the same cuts, using the
+table and visiting cells with more forced variables first reduces the
+number of source cells tried from 1,581 to 641. Total discovery work
+across the panel falls from 30,298,958 to 26,221,233 units, including
+inherited work. On e005, the table closes 51 of 64 cells and the model
+search tries seven. On e027, it closes 42 and the search tries five.
+Fresh source-ranked cuts also find both models and cost less when
+historical preprocessing is charged. Independent scalar replay agrees
+on every cell. Cold checking of the saved source refutations also
+agrees with literal-level propagation at each leaf.
+
+The procedures together add ten distinct SAT decisions and five UNSAT
+decisions. Whole-input coverage rises from 128 to 143 of 171, with 101
+SAT, 42 UNSAT and 28 open. Fresh source-only controls account for 14 of
+the 15 additions. The history-selected cut also refutes renamed-e029.
+On the still-open edit-e029, checked exclusions leave one cell out of
+64. On renamed-e009, two remain. The earlier fixed-order experiment
+certifies one more pivot on 27 of 29 historical cuts. Source search,
+selection among procedures, historical preprocessing and
+unresolved cells all remain part of the cost of unrestricted solving.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -1,0 +1,34 @@
+{
+  "anchors": {
+    "path": "experiments/results/cnf-streamed-parent-history/anchors.json",
+    "sha256": "5ad269dca2047560e60624deed7f54c8ce11dbc1f5c3ccdcc1e8b5762b87411a"
+  },
+  "depth": 3,
+  "design": "Use up to four boundary variables ranked on width-four pivot-neutral clauses. Compare three additional source decisions per search path with and without the neutral table on matched cuts, on six independently ranked source variables, and from the unconditioned source at depths three and nine. Width and depth were piloted on e005 and e027. Evaluate all 29 frozen cuts. Check models on the raw input and verify a complete conflict tree for every surviving cell before accepting UNSAT.",
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "panel_cases": {
+    "path": "experiments/results/cnf-four-branch-projection/two.json",
+    "sha256": "41f26ee586e71003feabf1e90ab299f4074a9f53d708a720ed9fdf05a5bd2da0"
+  },
+  "panel_protocol": {
+    "path": "experiments/results/cnf-four-branch-projection/protocol.json",
+    "sha256": "cc33aceff45ab933acbf39ea51eaf2607d43eedae55b0a181a52499512d09675"
+  },
+  "parent": {
+    "path": "experiments/results/cnf-parent-history-projection/checkpoint.json",
+    "sha256": "fd8faac5c5c03d6898cd47635db4c2678fc89889e070de3a1fb7c65ef47f3cd6"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-parent-history-projection/manifest.json",
+    "sha256": "a9aecf393d34ea80f485260bbe6f302a79514518c77ff8a498191ecfa2f94a8b"
+  },
+  "sources": {
+    "experiments/cnf_neutral_cut.py": "522acfea2141110f17997e7078648c7b0ca24dbe848ff40840834dbb04017ce2",
+    "experiments/measure_cnf_neutral_cut.py": "ef85e687d834a4a87f1abd1f234b39c0154a2bdc2b105999dfda2570b6965abe",
+    "solver/test_cnf_neutral_cut.py": "f314830b9f00b628cd4c4eedfeae4ec32e9592aacd2fa95ea31f24057bbe07bd"
+  }
+}

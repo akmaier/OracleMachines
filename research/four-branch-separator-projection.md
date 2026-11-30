@@ -744,3 +744,124 @@ decision procedure. The whole-input portfolio remains at 128 of 171.
 
 Reproduce with `python3 -m unittest solver.test_cnf_parent_history_projection`
 and `python3 -m experiments.measure_cnf_parent_history_projection /tmp/new-parent-history-projection`.
+
+## Reusing neutral clauses on the original input
+
+E005 and e027 both admit models of their original CNFs. These models close
+the two whole-input questions that motivated the search for cheaper
+parent-pair projections. On the 29 frozen cuts, the experiment and its
+comparison procedures add **ten SAT decisions and five UNSAT decisions**.
+Together with the 128 earlier decisions this gives **143 of 171**. The
+original-pivot projection experiment still has 27 certificates on 29 cuts.
+
+### Why a later clause applies to an earlier input
+
+Fix a selector world. The checked elimination history represents the
+existential projection of its original cofactor. Any model of the source
+in this world restricts to a model of that projection. A surviving clause
+therefore holds in every such source model, including models assigning
+variables that have already been eliminated. Its membership mask specifies
+exactly which selector worlds authorize this inference.
+
+The reader scans the historical root and additions, discards rows mentioning
+an eliminated variable, and joins the memberships of neutral clauses of width
+at most four. It excludes both signs of the pending pivot. For each signed
+literal in each such clause of length $k$, its score receives the number of
+active worlds times $2^{4-k}$. The method ranks variables by the product of
+their positive and negative scores, breaking ties by identifier. The four
+highest-ranked variables and two original selectors give 64 disjoint cells
+on every panel input. One 64-bit word per literal carries its assignments
+across all cells. Unit propagation yields conflicts and forced values. The
+cold checker independently computes each clause's unit implications from
+prefix and suffix intersections. An ordinary signed-literal implementation
+also checks all cells against the fully reconstructed historical cofactors.
+
+For each surviving cell, the constructor applies the proved literals to the
+original CNF and tries up to three further binary choices per path, running
+unit propagation at each node. It visits cells with the most assigned
+boundary variables first. A complete model is checked against **every raw
+source clause**. A refuted cell stores a binary decision tree. At replay,
+each leaf must yield a contradiction by unit propagation on the source under
+the cell facts and path choices. A partial tree with a depth-exhausted leaf
+cannot certify a refutation.
+
+These rules give exact recomposition. Every source model belongs to one
+cell and satisfies all its forced literals. A conflict removes that cell.
+A split covers both values of its variable. The disjunction of surviving
+source restrictions, including their cell assignments, has the original
+model set. One checked model suffices for SAT. Closing every cell suffices
+for UNSAT. Open cells stay in the checkpoint.
+
+### Coverage and cost on the fixed panel
+
+| Search on 29 previous misses | SAT | UNSAT | Open or budget stop | Cells tried |
+| --- | ---: | ---: | ---: | ---: |
+| Historical cut with neutral propagation | 7 | 1 | 21 | 641 |
+| Same cut with no propagation table | 7 | 1 | 21 | 1,581 |
+| Six variables ranked on source clauses, then depth three | 7 | 4 | 18 | 1,647 |
+| Unconditioned source, depth three | 0 | 0 | 29 | 29 |
+| Unconditioned source, depth nine | 8 | 0 | 21 | 29 |
+
+The first two searches decide the same eight cases. Neutral propagation
+closes **1,083 of 1,856** cells before source search. Together with visiting
+the most constrained cells first, it reduces cumulative discovery work
+summed over the panel from 30,298,958 to 26,221,233 logical units. The
+source-only searches together decide 14 distinct cases. The additional
+historical-cut decision is the refutation of renamed-e029. The 15 decisions
+are the union of independently checked routes. Choosing the cheapest
+successful route on an unseen input remains open.
+
+| Historical cut | Neutral clauses | Cells refuted by neutrals | Source cells tried with / without table | Discovery work with / without table | Cold table and model work |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| e005 | 576 | 51 of 64 | 7 / 59 | 734,276 / 1,012,480 | 760,669 |
+| e027 | 286 | 42 of 64 | 5 / 7 | 1,119,556 / 1,136,629 | 1,115,821 |
+
+The historical route peaks at 148,610 and 187,794 logical storage units
+on these two discoveries. Fresh source-ranked cuts also find both models,
+at 169,041 and 214,168 work units respectively. An offline count on the
+neutral-surviving cells removes strict same-sign supersets after applying
+the proved literals. Summing the products of the remaining side sizes gives
+32,196 on e005 and 144,080 on e027. These are cell-local upper bounds before
+tautology and neutral exclusions. They measure remaining interaction in the pending projection.
+
+The historical run on all 29 cuts took 1.34 s and 61.8 MB peak process RSS.
+It persisted 89,599 bytes of certificates. Cold replay of all five routes'
+saved evidence in one new process took 0.98 s and 62.1 MB. The independent
+historical reconstruction, literal checks and parent census took 3.76 s and
+75.0 MB. The 56 certificate files across the five routes total 131,160 bytes. A
+second run in fresh processes reproduced every certificate byte, logical
+count, open-cell ID and decision.
+The history-based ledgers include each cut's former discovery work and stored
+history. The fixed limits remain two million work units and 200,000 storage
+units per case and route. This procedure generates no resolution-parent
+pairs. Reading and validating the historical checkpoint, JSON I/O, hashing
+and the unrestricted audit have separate costs. Python memory and timings
+are process measurements. The raw-source bitset search accepts up to 64
+variables. The historical reader retains its existing 62-live-variable limit.
+
+### Which cells remain
+
+The cold checker verified the neutral tables on all 29 inputs and selective
+source refutations on 20 inputs. Those partial certificates close **359**
+additional cells and identify 199 remaining cells across the 20. Several of
+these inputs are independently decided by another route. Among still-open
+inputs, edit-e029 has **one** remaining cell, number 33. Its neutral table
+excludes 47 cells and source-tree replay closes 16 more. Renamed-e009 has
+**two**, numbers 35 and 44, after 56 neutral exclusions and six source
+refutations. E022 reaches the discovery work limit with all 64 cells
+initially surviving. A work or depth stop supplies no verdict for that cell.
+
+Fourteen of the 28 open portfolio inputs lie outside this historical panel.
+The sampled cuts include related edits and renamings. Width four and depth
+three were explored on e005 and e027 before the panel run. Wider kernels,
+more decisions, preprocessing and producing complete UNSAT trees can all
+be expensive. The finite results establish no uniform bound for arbitrary CNF.
+
+[Protocol](../experiments/results/cnf-neutral-cut/protocol.json) ·
+[Discovery](../experiments/results/cnf-neutral-cut/neutral.json) ·
+[Cold replay and remaining cell IDs](../experiments/results/cnf-neutral-cut/replay.json) ·
+[Independent controls and portfolio decisions](../experiments/results/cnf-neutral-cut/controls.json) ·
+[Checkpoint](../experiments/results/cnf-neutral-cut/checkpoint.json).
+
+Reproduce with `python3 -m unittest solver.test_cnf_neutral_cut` and
+`python3 -m experiments.measure_cnf_neutral_cut /tmp/new-neutral-cut`.

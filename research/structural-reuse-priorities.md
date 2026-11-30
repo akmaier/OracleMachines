@@ -12,7 +12,30 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation of e005 and e027
+## Current priority after the neutral-cut experiment
+
+The whole-input portfolio has **28 open inputs out of 171**, down from 43.
+Of these, 14 belong to the 29-case four-branch panel. The other 14 lacked
+an eligible historical cut in this experiment. The history-based procedure
+and fresh source controls supplied 15 additional decisions between them,
+including checked models for e005 and e027. Their original-order projection
+certificates remain a separate gap.
+
+**Start with edit-e029, then renamed-e009.** The cold checker identifies
+exactly one surviving cell on edit-e029 (33), and two on renamed-e009
+(35 and 44), using zero-based cell IDs from the respective certificates.
+Consume those cells with their proved literals and charge the earlier
+discovery, certificate storage and new work. A source model in one cell
+suffices for SAT. For UNSAT, combine refutations of every remaining cell
+with the checked exclusions. Compare this continuation with spending the
+same resources from the source. E022 still reaches the work cap during
+source search. Its neutral table excludes none of its 64 cells.
+
+[Coverage, costs and residual obligations](four-branch-separator-projection.md#reusing-neutral-clauses-on-the-original-input) ·
+[Cold-checked open cell IDs](../experiments/results/cnf-neutral-cut/replay.json) ·
+[Resume checkpoint](../experiments/results/cnf-neutral-cut/checkpoint.json).
+
+## Earlier investigation of e005 and e027
 
 Renamed-e007 now completes one more original pivot under all three limits.
 Only pivot parents need a keyed history merge. The surviving neutral
@@ -23,7 +46,7 @@ certificate within storage. This extends **27 of 29** historical prefixes.
 All 27 cold replays also consume both following restriction counts.
 Whole-input coverage remains 128 of 171.
 
-**Next experiment.** Start with e005. It reaches the work limit during
+At this earlier checkpoint, e005 reached the work limit during
 same-sign parent minimization. Anchored subset probes alone consume
 1,046,070 units before the stop. Test a cheaper subset index, and verify
 that adding width-four neutral witnesses can reach the offline target of

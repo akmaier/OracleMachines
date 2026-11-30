@@ -5,7 +5,24 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence on streaming neutral memberships
+## Whole-input decisions from neutral cuts and original-clause search
+
+The fixed portfolio now has **101 SAT, 42 UNSAT and 28 open inputs**. Ten
+new original-source models and five complete refutations establish 143 of
+171 decisions. They come from running complementary bounded procedures on
+29 of the 43 former misses. E005 and e027 both have checked models.
+
+Short clauses from the four-branch elimination history can be reused on the
+original input under their selector assignments. Across the 29 cuts, unit
+propagation on these clauses refutes 1,083 of 1,856 cells. The history-based
+search decides eight inputs. The same eight are decidable on the same cuts
+without the propagation table, at a higher total discovery cost. Fresh
+source-only controls decide 14 across their union. One additional
+refutation, renamed-e029, uses the history-selected cut. The cost comparison
+and independently replayable partial refutations are in the
+[neutral-cut experiment](four-branch-separator-projection.md#reusing-neutral-clauses-on-the-original-input).
+
+## Earlier evidence on streaming neutral memberships
 
 One more original variable can now be eliminated on **27 of 29** fixed
 four-branch residuals. Renamed-e007 was the additional case. Streaming

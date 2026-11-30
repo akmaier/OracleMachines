@@ -20309,6 +20309,55 @@ resource allow a single double use, whereas three mutually compatible
 demands allow a triple use. Conditioning on the occupied subset of that
 resource is a candidate extension. The source-only total on the original corpus remains 162 of 171.
 
+\subsection{One arbitrary resource and the CLIQUE boundary}
+\label{sec:exceptional-resource}
+
+Allow one resource column to have an arbitrary pattern of exclusions.
+All other columns are complete exclusion cliques or lack a single edge.
+For at least three demands, the regular columns can be peeled as spanning
+components of the exclusion graph, each containing one choice per demand.
+If one choice remains in every demand, these choices recover the exceptional
+column even when its exclusion graph has several components.
+
+Let $B$ be the demands still eligible to use the exceptional column.
+Relax its internal exclusions temporarily and test the demands outside
+$B$ by the preceding matching rule on the ordinary columns. A deficit
+rules out every occupancy contained in $B$. If those outside demands
+fit and $B$ contains no forbidden pair, assign all of $B$ to the
+exceptional column and lift the ordinary assignment. Otherwise choose
+$v\in B$ with a forbidden neighbor. Every compatible occupancy is
+contained in $B\setminus\{v\}$ or in $B\setminus N(v)$, where $N(v)$
+is the set of its forbidden neighbors. Both sets are strictly smaller.
+Thus covering both children is exact. A refutation records its pivots
+and residual matching barriers, which a verifier checks against the source.
+
+\begin{proposition}
+SAT on this family is NP-complete, even with all ordinary resource
+columns complete and all demand literals positive.
+\end{proposition}
+\begin{proof}
+Reduce from CLIQUE \citep{karp1972reducibility}. Given an $n$-vertex
+graph and $2\le k\le n$, add two isolated vertices and put $d=n+2$.
+Construct $d$ demands, $d-k$ ordinary columns and one exceptional column.
+Use a fresh variable at each position. The exceptional column permits two
+demands to share exactly when their vertices are adjacent in the padded
+graph. A model must place at least $k$ demands in this column, yielding
+a clique. Conversely, place a $k$-clique there and assign the remaining
+$d-k$ demands to distinct ordinary columns. The padding preserves the
+answer and ensures row width at least three. The construction takes
+polynomial time, and evaluating a proposed assignment proves membership
+in NP.
+\end{proof}
+
+Conditioning closes all five unresolved cases on the earlier 24 signed
+edits. A separate 24-input panel improves from six to 19 decisions. Its
+five residual cases have two exceptional resources. On five disjoint
+five-cycles in the exceptional exclusion graph, caching cuts 6,249
+residual matching calls to 16. The cover still has 6,249 nodes for the
+verifier. A sixth cycle exceeds the initial storage reservation. The
+component structure suggests reusing the local occupancy bound of two
+per cycle when all ordinary columns are complete.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -20644,6 +20693,12 @@ Kahneman, D., and Klein, G. (2009).
 Conditions for intuitive expertise: A failure to disagree.
 \emph{American Psychologist}, 64(6), 515--526.
 \href{https://doi.org/10.1037/a0016755}{doi:10.1037/a0016755}.
+
+\bibitem[Karp(1972)]{karp1972reducibility}
+Karp, R.~M. (1972).
+Reducibility among combinatorial problems.
+In \emph{Complexity of Computer Computations}, pp.~85--103.
+\href{https://doi.org/10.1007/978-1-4684-2001-2_9}{doi:10.1007/978-1-4684-2001-2\_9}.
 
 \bibitem[Karp and Lipton(1980)]{karp1980}
 Karp, R.~M., and Lipton, R.~J. (1980).

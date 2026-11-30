@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after certifying matching on edited rectangles
+## Current priority after conditioning one exceptional resource
+
+The five preceding misses close. On fresh mixtures, all 18 cases with one
+arbitrary resource have checked answers. Of six cases with two exceptional
+resources, five are open. At widths nine and eleven, even two stars centered
+on the same demand or two resources with compatible disjoint pairs exhaust
+the fallback budget.
+
+**Condition on the shared demands of two exceptional resources.** Test the
+competing-star UNSAT and disjoint-pair SAT cases first. Reuse the existing
+one-resource rule on each residual and require evidence that both resources
+use disjoint demands. Measure branch count and cold checking as well as
+coverage. For the remaining six-pentagon control, try streamed recognition
+and sum the exact occupancies of disconnected exclusion components when the
+ordinary columns are intact. Arbitrary interactions within even one resource
+already encode CLIQUE. [Evidence and exact complexity boundary](exceptional-resource.md).
+
+## Earlier priority after certifying matching on edited rectangles
 
 The source-only matching procedure closes the 12-by-11 SAT gap, proves the
 13-by-11 neighbor UNSAT, and decides **18/18** paired controls. Coverage on

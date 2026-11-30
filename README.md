@@ -33,11 +33,13 @@ with **112 SAT and 59 UNSAT**. Eleven of the final 13 matched archived inputs,
 and two accepted capacity proofs transported through signed variable renaming.
 A single procedure starting from the clauses decides **162 of 171**. All
 twelve previously open cell assignments on e013 and e015 have checked models.
-The source-only procedure now recognizes a missing exclusion in each of
-several resources. Matching decides the signed 12-by-11 SAT example and its
-13-by-11 UNSAT neighbor. On 24 fresh edits, verified decisions rise from
-4 to 19. The five remaining cases concentrate several missing exclusions
-in one resource. [Coverage, costs and the next gap](research/rectangle-matching.md).
+Matching decides signed rectangles with at most one missing exclusion per
+resource, including the 12-by-11 SAT and 13-by-11 UNSAT controls. Allowing
+one resource to have arbitrary exclusions brings the earlier signed-edit
+panel from **19/24 to 24/24**. On 24 new mixtures the procedure improves
+from **6 to 19** verified decisions. The five remaining mixtures have two
+exceptional resources. Even one arbitrary resource can encode CLIQUE.
+[Exact scope, certificates and costs](research/exceptional-resource.md).
 
 Two selectors let e009 eliminate its five original target variables within
 budget. For the sixth, removing clauses implied within each branch gives an

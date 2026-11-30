@@ -5,6 +5,18 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## One arbitrary resource closes the five prior misses and contains CLIQUE
+
+After peeling the regular resource components, the remaining choice in
+each demand identifies one exceptional resource even when its exclusion
+graph is disconnected. Conditioning on compatible occupants reduces every
+branch to ordinary matching. Models and complete covers of refuted branches
+can be checked on the source. The earlier signed panel reaches **24/24**,
+and a new interaction panel reaches **19/24** from **6/24**. The five open
+mixtures all have two exceptional resources. A polynomial reduction from
+CLIQUE proves NP-completeness on rectangles with even one arbitrary resource
+and all others intact. [Proof, costs and counterexamples](exceptional-resource.md).
+
 ## Signed resources with one missing exclusion each
 
 A current-source procedure recovers compatible demand pairs directly from

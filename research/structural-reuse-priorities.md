@@ -12,7 +12,22 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current investigation: the five-variable interaction on e009
+## Current investigation: bounded construction of the sixth projection
+
+Two selectors finish the five-variable e009 target in 32 of 60 orders.
+Variable 14 can consume the natural result. All 360 orders for the original
+six variables exceed canonical delta storage. At pivot 8, branch-specific
+subsumption reduces 365,272 compatible pairs to 27,184 and gives a verified
+six-variable history of 137,263 units. Offline construction reaches 300,390.
+
+**Next experiment.** Stream those pairs and handle shorter witnesses that
+arrive late. Account for witness indexes, temporary rows, construction and
+cold checking under explicit caps, reproduce the two snapshots, and measure
+the next original pivot. Resume
+`experiments/results/cnf-branch-subsumption/checkpoint.json`.
+[Four-branch evidence and replay](four-branch-separator-projection.md).
+
+## Previous evidence: the five-variable interaction on e009
 
 A shared pair of conditioned CNFs eliminates e009's original four target
 variables in 51,834 units. It can then resolve either 12 or 14, but all 120

@@ -28,6 +28,12 @@ classes.
 
 ## Paper
 
+Two selectors let e009 eliminate its five original target variables within
+budget. For the sixth, removing clauses implied within each branch gives an
+exact projection with **137,263 retained units**. The offline constructor
+temporarily needs **300,390** against a 200,000-unit budget.
+[Four-branch measurements and remaining gap](research/four-branch-separator-projection.md).
+
 Conditioning one variable lets e009 eliminate its four target variables in
 **51,834 of 200,000 units** in the original order. On 21 of 29 eligible
 unresolved inputs it certifies a strictly larger prefix than the unsplit

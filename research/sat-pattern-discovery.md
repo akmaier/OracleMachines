@@ -5,7 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Latest evidence: shared conditioned clause projections
+## Latest evidence: branch-specific clause implication
+
+Two selectors extend the fixed-variable prefix on 13 of 29 eligible panel
+inputs. The whole-input portfolio still decides 128 of 171. On e009, one
+clause can imply another in some selector branches only. Removing exactly
+the covered memberships yields a checked compact projection through the
+original sixth variable. The current construction exceeds the space budget.
+[Measured coverage and exact recomposition](four-branch-separator-projection.md).
+
+## Previous evidence: shared conditioned clause projections
 
 A clause can apply to either selector branch or to both. Intersecting the
 parents' branch masks resolves a shared pair once and excludes incompatible

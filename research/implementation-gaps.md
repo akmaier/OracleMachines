@@ -4,7 +4,16 @@ This record tracks the work requested on 7 November 2026. A completed
 implementation is distinguished from a stronger theorem that it does not prove.
 Earlier experiments and persisted results must remain intact.
 
-## Latest evidence: condition once and share projected clauses
+## Latest evidence: four-branch projection and compact snapshots
+
+The checker reconstructs four source-bound cofactors and verifies each
+clause membership independently. A shared-prefix search certifies the
+canonical six-variable storage obstruction. Two separately replayed snapshots
+fit with the earlier history, but materializing the intermediate delta costs
+300,390 units. Bounded discovery and checking of the compact form remain open.
+[Implementation and costs](four-branch-separator-projection.md).
+
+## Previous evidence: condition once and share projected clauses
 
 Exact branch-tagged clause deltas retain neutral rows by reference and
 support downstream resolution without expanding a disjunction into CNF. Cold

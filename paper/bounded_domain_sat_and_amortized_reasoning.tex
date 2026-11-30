@@ -19884,6 +19884,37 @@ in every case even with the work and pair gates lifted. This bound concerns
 canonical per-branch clause deltas and their retained history. Further
 selectors require additional branch states and verification work.
 
+\subsection{Four conditioned branches and a compact sixth projection}
+\label{sec:four-branch-projection}
+
+With two selector variables, a four-bit mask identifies the ordinary CNFs
+requiring a residual clause. Opposing parents resolve in their mask
+intersection. The union of masks collects equal resolvents. Each branch
+therefore computes its ordinary existential projection, and their disjunction
+is exact on a common boundary assignment. The ledger charges two mask units
+per row, four branch descriptors and both selectors. In fixed-order trials
+on 29 previously unresolved inputs with eligible cuts, two selectors extend
+the one-selector prefix in 13 cases and tie in 16. The portfolio still
+decides 128 of 171 whole inputs.
+
+On e009, selecting 1 and 3 before resolving 4, 5 and 7 retains 76,739 units.
+Resolving variable 14 next fits. The original sixth variable is 8. All 360
+choices of two selectors and resolution order on that six-variable set
+overflow cumulative canonical delta storage even when the pair and work
+gates are lifted. An independent checker reproduces the stops using four
+ordinary CNFs. This obstruction depends on the representation.
+
+A strict subclause in a given branch implies a larger clause in that branch.
+Removing only the covered memberships cuts the next compatible pair count
+from 365,272 to 27,184. Resolution and a second such reduction produce the
+exact sixth projection in 4,355 distinct rows. Retaining the full earlier
+history, the two reduced snapshots and their headers requires 137,263 units.
+Independent replay checks that each supplied membership came from its branch
+and that a supplied subclause implies every omission. Offline construction
+materializes an intermediate delta that raises retained storage to 300,390
+units, above the 200,000-unit budget. Bounded acquisition and consumption of
+the compact sixth relation remain open.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

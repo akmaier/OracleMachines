@@ -31,6 +31,14 @@ graph, contracting it and matching the remaining demands. Verify candidates
 against all source clauses. The analogous 13-by-11 edit still has a checked
 UNSAT core, so the presence of an exceptional pair alone gives no verdict.
 
+The 30 November research watch gives an exact extension when each resource
+is missing at most one exclusion. Its allowable pairs form a graph on demands.
+The maximum number of disjoint pairs is exactly the extra capacity available.
+All 1,331 signed 5-by-3 edit patterns agreed with direct truth tables. The
+next implementation can now target a checked matching certificate, with the
+12-by-11 and 13-by-11 controls as its first SAT and UNSAT tests.
+[Recognition, proof and adversarial edits](pequalnp-watch.md#30-november-2026--missing-exclusions-reduce-to-demand-matching).
+
 For dispatch, use the nine work stops of the new fixed procedure as controls.
 Measure a low-cost rule for selecting the existing separator or choice
 procedures on these inputs, and evaluate it on new mixtures. The fixed

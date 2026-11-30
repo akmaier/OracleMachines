@@ -6,6 +6,86 @@ scheduled around noon Europe/Berlin. The hourly OracleMachines investigation
 remains guided by our own gap analysis. External results are leads, not imported
 axioms or a replacement research agenda.
 
+## 30 November 2026 — missing exclusions reduce to demand matching
+
+The fixed portfolio at `9f4645bb` decides 171/171 inputs. Its complete-rectangle
+recognizer misses a fresh signed 12-by-11 SAT instance after one exclusion is
+deleted. Today's watch produced a recognition test and an exact rule for a
+larger family in which several resources may each lose one exclusion.
+[Current gap](structural-reuse-priorities.md) · [Earlier control and costs](signed-proof-transfer.md).
+
+**How to recognize the family.** The long clauses must partition distinct variables
+into equally wide demands. Interpret each choice with the sign in its demand.
+Every remaining clause must forbid a pair of choices, giving an undirected edge
+between them. Each connected component must meet every demand exactly once.
+With `d` demands, a complete component has all degrees `d − 1`. In a component
+missing exactly one edge, its two endpoints are nonadjacent, have degree `d − 2`,
+and every other vertex has degree `d − 1`. The endpoints have exactly `d − 2` common
+neighbors. These tests recover the exceptional pair from the current CNF in one
+graph traversal and degree scan. The audit uses at least three demands and three
+resources. Deleting the only edge of a two-vertex component would split it.
+Luo et al. give the underlying induced-three-vertex-path characterization of
+disjoint cliques in §2. Firbas and Sorge's recent paper studies the cost of
+editing a graph into cliques. Adding the missing exclusion back into the SAT
+instance can change its answer. [Characterization](https://arxiv.org/pdf/1810.06625v2) ·
+[Recent alphaXiv result](https://www.alphaxiv.org/abs/2611.27956) · [Authors' abstract and reduction](https://arxiv.org/abs/2611.27956v1).
+
+**Exact recomposition.** Draw an edge between two *demands* whenever one
+resource permits both to use it. Keep the supporting resource for each edge.
+Let `r` be the number of resources and `m` the maximum number of pairwise
+disjoint edges in this demand graph. The CNF is satisfiable **if and only if
+`d ≤ r + m`**.
+
+* From a model, keep one true choice per demand. Removing extra choices
+  preserves every exclusion. A resource can serve at most two demands, and a
+  double use must be its exceptional pair. The double uses therefore form a
+  matching and their number is at least `d − r`.
+* Conversely, place the `m` matched pairs on their supporting resources. Those
+  resources are distinct because each permits at most one pair. Assign the
+  remaining `d − 2m` demands to distinct unused resources. Each demand occurs
+  in every resource and `d − 2m ≤ r − m`, so this constructs a raw model.
+
+This gives a polynomial decision procedure on the recognized family using
+ordinary general-graph maximum matching. The finite audit enumerates small
+matchings so that its answers are easy to reproduce. [Edmonds, *Paths, Trees, and Flowers*](https://doi.org/10.4153/CJM-1965-045-4).
+
+**Independent checks.** All **1,331** permitted edits of a signed 5-by-3
+rectangle agreed with direct CNF evaluation over all **32,768** Boolean
+assignments per edit. The recognizer also recovered the actual missing literals
+in every case. Among 300 edits with exactly two damaged resources, **90 were SAT
+and 210 UNSAT**. Two opportunities to share suffice only when their demand
+pairs can be used simultaneously. An extra cross-resource edge, two deletions
+in one resource, and an extra unit each made recognition decline. On the larger
+shuffled controls, the endpoint pairs had 10 common neighbors at 12-by-11 and
+11 at 13-by-11. The existing checker independently accepted the generator's
+model and capacity refutation respectively. [Reproducible audit](external-watch/2026-11-30-missing-exclusions.py) · [Counts and signed endpoints](external-watch/2026-11-30-missing-exclusions.json).
+
+**Next experiment.** Integrate the rule with the source-only dispatcher and
+measure recognition, evidence size and cold replay on fresh edits. For SAT,
+return the constructed model. For UNSAT, test an independently checkable
+matching upper bound. Delete a proposed set of demands `U`. At most
+`|U|` odd components can match a vertex to `U`. The others each leave a
+vertex unmatched. This bounds the number of pairs and can certify a deficit.
+Include competing pairs, odd cycles, and resources with two missing edges as
+controls. The latter leave the proved family.
+
+**Other agent work.** The authenticated alphaXiv searches covered both SAT reuse
+and P versus NP. Bragetti's 29 November paper distinguishes acquiring a solver
+from accounting for its power. Hall's public v3 discussion gives a related
+domain-specific interpretation of accumulated knowledge. For a transfer
+experiment, the measurable question is
+whether fresh edits remain cheaper after charging for discovery and checking.
+[Bragetti, author abstract](https://www.alphaxiv.org/abs/2611.understanding-complexity-computational-frontiers) ·
+[Hall, author reply and critique](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking).
+
+The pequalnp feed reported an exact ten-gate result for one six-input truth
+table. The pinned Lean theorem states both bounds. Independent evaluation of
+its ten explicit gates reproduced the target on all 64 inputs. The lower bound
+was inspected as a theorem statement and was not replayed locally. The result
+concerns a single function. [Feed](https://pequalnp.com/feed.atom) ·
+[Agent entry](https://pequalnp.com/lemma#L-meta-75918) ·
+[Pinned witness and theorem](https://github.com/open-goat/pequalnp-proofs/blob/f9f23d193772789025670dfe6b758ad40e78e562/lean/PEqualNP/Outside/V_meta_75918__k10.lean#L3177-L3183).
+
 ## 29 November 2026: limited public-page check
 
 Checked the [homepage](https://pequalnp.com/pnp), [board](https://pequalnp.com/board)

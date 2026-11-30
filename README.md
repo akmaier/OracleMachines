@@ -39,10 +39,13 @@ one resource to have arbitrary exclusions brings the earlier signed-edit
 panel from **19/24 to 24/24**. On 24 new mixtures the procedure improves
 from **6 to 19** verified decisions. Joining the compatible demand sets of
 two exceptional resources closes the other five. The same rule decides all
-12 new two-resource controls. Five of six controls with a third exceptional
-resource remain open under the search budget. Even one arbitrary resource
-can encode CLIQUE. [Two-resource results](research/joint-resource-occupancies.md) ·
-[One-resource reduction](research/exceptional-resource.md).
+12 new two-resource controls. A single matching now decides all six earlier
+three-resource controls and all 12 new star cases. It applies to any number
+of resources when all permitted pairs on each resource share a demand.
+Allowing disjoint alternatives on a resource can encode three-dimensional
+matching even when every resource holds at most two demands.
+[Star criterion and measured limits](research/star-resources.md) ·
+[Two-resource results](research/joint-resource-occupancies.md).
 
 Two selectors let e009 eliminate its five original target variables within
 budget. For the sixth, removing clauses implied within each branch gives an

@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## A matching handles any number of star resources
+
+When all pairs permitted on each resource have a common demand, two
+disjoint demand pairs must use distinct resources. The union of the pair
+graphs therefore gives an exact polynomial matching criterion. This closes
+all five preceding misses and decides all 12 new star controls. Six
+controls outside the family show why the resource labels matter. All six
+have a perfect demand matching, but only three are satisfiable. Allowing
+arbitrary bipartite pair graphs on individual resources already encodes
+three-dimensional matching. [Criterion, proof and costs](star-resources.md).
+
 ## Two exceptional resources can share a residual matching proof
 
 When two choices remain in each demand after peeling ordinary columns,

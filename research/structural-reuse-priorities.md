@@ -12,7 +12,25 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after resolving the two-resource mixtures
+## Current priority after matching arbitrarily many star resources
+
+All five preceding three-resource misses close. If every permitted pair in
+a column contains its center, disjoint pairs automatically have distinct
+supporting resources. One ordinary matching suffices across any number of
+such columns. All 12 new star controls have checked answers.
+
+**Keep the resource identity when two disjoint pairs can only use the same
+column.** The six new controls with this interaction all admit a perfect
+unlabelled demand matching. Three are SAT and three are UNSAT. Their local
+four-demand blocks make an exact next experiment possible. Represent a
+double use by its two demands and its resource, connect candidates that share
+any of the three, and sum maximum compatible counts over disconnected
+components. Compare this with global enumeration, including an edit that
+connects two blocks. Six controls allowing triples, nine fixed source-only
+misses and the six-pentagon storage stop also remain.
+[Measurements and reduction from three-dimensional matching](star-resources.md).
+
+## Earlier priority after resolving the two-resource mixtures
 
 All five two-resource misses close. On 12 new controls, 1,416 pairs of
 occupancies yield just 18 distinct ordinary matching problems across the

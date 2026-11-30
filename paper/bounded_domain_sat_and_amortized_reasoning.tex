@@ -20404,6 +20404,59 @@ two exclusion graphs is bipartite, a coloring supplies a model directly.
 Five of six further controls with a third exceptional column still exhaust
 the shared work budget.
 
+\subsection{Arbitrarily many resources with a common demand in each set of permitted pairs}
+\label{sec:star-resources}
+
+For a signed rectangle with $d$ demands and $r$ resources, let $E_j$
+be the pairs of demands allowed to share resource $j$. Suppose that each
+nonempty $E_j$ is a star, meaning that some demand belongs to all of
+its pairs. Centers may coincide across resources.
+
+\begin{proposition}
+Let $G$ be the demand graph with edges $\bigcup_j E_j$. A rectangle
+satisfying the star condition has a model exactly when
+$d-\nu(G)\le r$. The columns, a matching or a matching deficit, and the
+resulting certificate can all be obtained in polynomial time.
+\end{proposition}
+\begin{proof}
+Choose one true literal per demand in a model. A resource cannot host
+three demands, since their three pairs have no common endpoint. Thus the
+doubly used resources supply a matching of size at least $d-r$.
+Conversely, choose any supporting resource for each edge of a matching.
+Two disjoint edges cannot have the same supporting resource, since all
+permitted pairs on a resource contain its center. Put the matched demands
+on these resources and the remaining demands singly on unused resources.
+
+In the exclusion graph each column is connected or consists of a clique
+on $d-1$ demands and an isolated center. For $d\ge3$, pair each partial
+component with an isolated choice from its missing row. Such choices
+have no incident exclusions and are interchangeable within that row.
+For every reconstructed column, check that the maximum number of missing
+neighbors at a vertex equals the total number of missing edges. This is
+equivalent to the star condition. The preceding polynomial matching and
+odd-component certificate constructions now apply to $G$.
+\end{proof}
+
+The condition on the supports matters even when each resource can host
+at most two demands. Given a three-dimensional matching instance
+$T\subseteq X\times Y\times Z$ with three parts of size $q\ge3$
+\citep{karp1972reducibility}, create one demand per element of $X\cup Y$
+and one resource per element of $Z$. On resource $z$ allow exactly the
+pairs $\{x,y\}$ with $(x,y,z)\in T$. Each compatibility graph is
+bipartite. To serve $2q$ demands every resource must serve two of them.
+A model therefore gives $q$ triples disjoint in every coordinate, and
+any such matching gives a model. The construction uses $O(q^3)$ clauses.
+Consequently SAT on this broader family is NP-complete, even when the
+matrix is supplied. Instances with $q<3$ can be padded with fresh
+forced triples.
+
+All six preceding three-resource controls now have source-checked answers.
+On twelve further inputs with six, nine or eleven star resources, coverage
+rises from three to twelve. Six further pair-support controls have a perfect
+matching after resource labels are discarded. Only three admit a perfect
+matching whose pairs can use distinct supporting resources. All six
+remain open for the measured source procedure under its limits.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -5,9 +5,31 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Whole-input decisions from neutral cuts and original-clause search
+## Whole-input coverage after resuming checked cells
 
-The fixed portfolio now has **101 SAT, 42 UNSAT and 28 open inputs**. Ten
+Six new models and nine new refutations bring the fixed corpus to **158 of
+171 decided**, with **13 open**. A fresh cut of up to six variables followed by unit
+propagation, pure-literal elimination and independent component search
+recovers all 15. Applying the same cut and search depth directly to the
+unsimplified source recovers ten. The five additional models cover four
+90-variable inputs and a single 72-literal clause.
+
+Previously certified cells can also reduce the work needed for a decision.
+On 14 saved cuts, resuming the missing cells takes 101 cell probes and
+3,104,068 additional work units. Searching all cells that survived neutral propagation again
+takes 285 probes and 6,150,026 additional units. Both routes
+establish the same nine decisions. Cold verification rebuilds the saved
+table and checks the combined cover against the source.
+
+E015's three remaining fresh-cut cells and e013's nine fall into one and two
+equivalence classes respectively. The audit checked the action of every
+candidate variable permutation on every signed source clause. Solving a
+representative and checking a transported proof are the next obligations.
+[Experiment and controls](four-branch-separator-projection.md#resuming-verified-cells-and-factoring-the-remaining-clauses).
+
+## Earlier whole-input decisions from neutral cuts and original-clause search
+
+At that checkpoint the portfolio had **101 SAT, 42 UNSAT and 28 open inputs**. Ten
 new original-source models and five complete refutations establish 143 of
 171 decisions. They come from running complementary bounded procedures on
 29 of the 43 former misses. E005 and e027 both have checked models.

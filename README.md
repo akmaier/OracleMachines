@@ -28,11 +28,13 @@ classes.
 
 ## Paper
 
-The latest whole-input checkpoint decides **143 of 171** fixed inputs, including
-e005 and e027. Four-variable cuts from checked elimination histories and
-bounded searches on the original clauses together add ten checked models and
-five refutations. On edit-e029, certificates exclude 63 of the 64 cut assignments.
-[Results, comparisons and remaining cases](research/four-branch-separator-projection.md#reusing-neutral-clauses-on-the-original-input).
+The latest whole-input checkpoint decides **158 of 171** fixed inputs.
+Searching the components left by cuts of up to six variables adds six models and nine
+refutations. Reusing saved cell proofs nearly halves the additional discovery
+work on the 14 eligible historical cuts. Among the 13 still-open inputs,
+verified variable permutations reduce twelve open assignments on e013 and
+e015 to three representative cases.
+[Results, costs and remaining cases](research/four-branch-separator-projection.md#resuming-verified-cells-and-factoring-the-remaining-clauses).
 
 Two selectors let e009 eliminate its five original target variables within
 budget. For the sixth, removing clauses implied within each branch gives an

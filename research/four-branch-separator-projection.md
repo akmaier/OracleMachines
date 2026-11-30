@@ -865,3 +865,127 @@ be expensive. The finite results establish no uniform bound for arbitrary CNF.
 
 Reproduce with `python3 -m unittest solver.test_cnf_neutral_cut` and
 `python3 -m experiments.measure_cnf_neutral_cut /tmp/new-neutral-cut`.
+
+## Resuming verified cells and factoring the remaining clauses
+
+The preceding experiment left 28 whole inputs open. Fourteen have saved
+historical cuts. A new experiment decides **15 of the 28**, bringing the
+portfolio to **107 SAT, 51 UNSAT and 13 open**. Both priority inputs,
+edit-e029 and renamed-e009, have complete source refutations.
+
+### How a continuation obtains a verdict
+
+A continuation uses the signed original clauses, a source-bound cut, its
+verified neutral implications and the previously stored trees. It removes
+archived lanes from the search queue. For each remaining lane it substitutes
+the known values, propagates units and sets literals that occur in only one
+polarity to that satisfying value. It partitions the resulting clauses by
+shared variables. A component with at most 64 variables can use the existing
+one-word solver for up to nine binary choices per path. A wider or
+depth-limited component stays open. A conflict in any independent component
+still suffices to refute the cell.
+
+Every residual component has disjoint variables from the others. Their models
+can therefore be joined and extended with the assigned values. Pure-literal
+elimination preserves existence of a model and supplies one such extension.
+All original clauses and cell assumptions are checked on the resulting full
+assignment. For a refutation the certificate stores only a binary split tree
+from the conflicting component. At any leaf, a pure assignment deleted whole
+satisfied clauses. Each surviving clause shortened only under assumptions or
+unit consequences. Those units, and hence the leaf conflict, can be derived
+on the original clauses under the same cell and path. The independent checker
+actually derives every conflict there. To certify the entire input as UNSAT it
+rebuilds the neutral implications, joins the archived and new trees by distinct
+cell IDs, and verifies coverage of every live cell. Completed trees from a
+budget stop can seed a later continuation.
+
+### Acquisition, reuse and cold replay
+
+| Procedure | Inputs | SAT | UNSAT | Open or stop | Cells tried | Discovery work including any inherited work |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Resume missing cells, simplify and split | 14 | 1 | 8 | 5 | 101 | 18,679,987 |
+| Rescan all neutral-surviving cells, simplify and split | 14 | 1 | 8 | 5 | 285 | 21,725,945 |
+| Resume missing cells on the raw source | 14 | 1 | 8 | 5 | 83 | 18,531,218 |
+| Fresh source-ranked cut, simplify and split | 28 | 6 | 9 | 13 | 968 | 28,572,827 |
+| Same fresh cut and depth on the raw source | 28 | 1 | 9 | 18 | 698 | 12,354,690 |
+| Fresh source with simplification and no cut | 28 | 1 | 0 | 27 | 28 | 11,920,993 |
+
+The three historical procedures reach the same nine decisions. The first two
+carry 15,575,919 work units from earlier discovery across the 14 inputs.
+Skipping archived proofs reduces new search work from 6,150,026 to 3,104,068
+units and emits 96 new trees. Resuming the raw search emits 78. None of the
+completed cells in the historical component run split into multiple groups.
+E022 had one work unit left and could not start the continuation.
+
+| Input | Missing cells | New work with reuse | Cumulative discovery | Full cold replay work | New certificate bytes | Fresh cut work, compiled / raw |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| edit-e029 | 33 | 46,782 | 640,439 | 383,953 | 520 | 749,818 / 424,405 |
+| renamed-e009 | 35, 44 | 85,236 | 350,446 | 224,672 | 829 | 540,011 / 293,031 |
+
+On both these inputs, a fresh raw search costs less than acquiring the
+historical cut and then continuing it. Once the cut exists, its remaining
+discovery cost is lower. The new certificate sizes are increments and depend
+on the stored parent. Peak cumulative discovery storage is 65,298 and 33,128
+logical units respectively. The corresponding cold peaks are 65,242 and
+32,389.
+
+Fresh source rankings use up to six variables occurring in clauses of width
+four or less. The fresh component search recovers all 15 additions. The ten decisions it
+shares with the matched fresh raw control include all nine refutations.
+Of the five additional models, e012, e014, e031 and e032 each have 90 source
+variables. The remaining model satisfies the unlabelled 72-literal wide
+clause. That case also succeeds without a cut. The raw solver stops on all
+14 inputs wider than its one-word representation. Compiling per component
+moves the size restriction to the remaining interaction in each cell.
+
+The discovery and cold ledgers each use the established limits of 2,000,000
+work units and 200,000 logical storage units per case and procedure. The
+continuation retains the inherited high-water mark and charges both a serialized
+and a parsed parent receipt alongside the stored history. Pair generation is
+zero for the new search. Process timings include input loading, hashing and
+JSON I/O. Historical validation and diagnostic instrumentation also have real
+costs. The 14-case continuation took 0.33 s at 61.5 MB peak RSS, and the
+28-case fresh component cut took 1.92 s at 44.7 MB. Together the six procedures
+persisted 75 certificates totaling 179,787 bytes. Cold replay took 1.79 s at
+63.5 MB and the independent signed-clause and symmetry audit took 1.69 s at
+101.5 MB. A second execution reproduced every certificate byte, logical
+count, set of open cells and verified orbit. Process caches and timings
+depend on the host.
+
+### What remains on e015 and e013
+
+Both inputs contain 30 disjoint positive triples. Sorting the identifiers
+within each triple proposes three columns. Applying a common permutation of
+these columns defines a candidate variable bijection. The audit checks it
+against the complete multiset of signed original clauses and requires it to
+preserve the boundary and the set of pending assignments. All six candidates
+pass on both inputs. Under such a bijection every satisfying assignment maps
+to a satisfying assignment of the image cell and the inverse recovers it.
+A refutation can likewise be transported by renaming split literals and
+checking the resulting tree under the image assumptions.
+
+| Source | Verified cell refutations on its fresh cut | Equivalent open cells (zero-based IDs) | Largest component | Residual clauses per cell |
+| --- | ---: | --- | ---: | ---: |
+| e015 | 61 of 64 | 9, 18, 36 | 75 | 213 |
+| e013 | 55 of 64 | 9, 18, 36 | 72 | 212 |
+| e013 | same cut | 10, 12, 17, 20, 33, 34 | 66 | 193 |
+
+The twelve open assignments therefore have three representative restrictions.
+Their satisfiability remains unresolved. These symmetries were investigated
+after observing the open cuts. E013 and e015 are the next candidates for
+representative search with bounded further conditioning or a wider component
+representation. The six remaining fresh-cut cells on renamed-e021 reach
+the depth cap with all components within one word.
+The other ten open inputs are e017, e019, e020, e021, e022, e023, e024, e035,
+e036 and renamed-e022. The fixed corpus contains related renamings and edits.
+Uniform selection costs, wide components and unrestricted search remain open.
+
+[Protocol](../experiments/results/cnf-cell-continuation/protocol.json) ·
+[Continued cuts](../experiments/results/cnf-cell-continuation/resume.json) ·
+[Fresh cuts and residual components](../experiments/results/cnf-cell-continuation/fresh-cut.json) ·
+[Cold replay](../experiments/results/cnf-cell-continuation/replay.json) ·
+[Coverage and verified variable permutations](../experiments/results/cnf-cell-continuation/controls.json) ·
+[Checkpoint](../experiments/results/cnf-cell-continuation/checkpoint.json).
+
+Reproduce with `python3 -m unittest solver.test_cnf_cell_continuation` and
+`python3 -m experiments.measure_cnf_cell_continuation /tmp/new-cell-continuation`.

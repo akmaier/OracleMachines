@@ -12,9 +12,37 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after the neutral-cut experiment
+## Current priority after resuming the open cells
 
-The whole-input portfolio has **28 open inputs out of 171**, down from 43.
+The portfolio now decides **158 of 171 inputs** (107 SAT and 51 UNSAT).
+Thirteen remain open. Resuming the checked cut closed edit-e029's last cell
+and both remaining cells on renamed-e009. Across the 14 eligible inputs,
+skipping previously refuted cells cut additional discovery work from
+6.15 million to 3.10 million units for the same nine decisions. Fresh
+source-ranked cuts with component search found all 15 new decisions.
+
+**Start with e015 and e013.** Every one of six global permutations of the three
+choices preserves the full signed clause multiset on both sources. E015's
+three open cell assignments are equivalent. One representative has a
+75-variable component and 213 residual clauses. E013's nine open cells reduce
+to two representatives. Their largest components have 66 and 72 variables.
+Test one further conditioning step or a component representation wider than
+64 variables on these representatives. Verify any transferred refutation
+against the other cells and charge the choice of permutations, discovery,
+transport and cold checking. A source witness in one representative suffices
+for SAT. Both inputs still need a verdict.
+
+Renamed-e021 has a different obstacle. All six of its remaining fresh-cut
+cells fit the component representation and reach the depth limit. It provides
+a control for distinguishing a representation limit from a search limit.
+The separate original-order projection target stands at 27 of 29.
+
+[Coverage, costs and orbit evidence](four-branch-separator-projection.md#resuming-verified-cells-and-factoring-the-remaining-clauses) ·
+[All 13 open inputs](../experiments/results/cnf-cell-continuation/controls.json).
+
+## Earlier priority after the neutral-cut experiment
+
+At the preceding checkpoint the portfolio had **28 open inputs out of 171**, down from 43.
 Of these, 14 belong to the 29-case four-branch panel. The other 14 lacked
 an eligible historical cut in this experiment. The history-based procedure
 and fresh source controls supplied 15 additional decisions between them,

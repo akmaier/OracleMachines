@@ -1,0 +1,42 @@
+{
+  "anchors": {
+    "path": "experiments/results/cnf-streamed-parent-history/anchors.json",
+    "sha256": "5ad269dca2047560e60624deed7f54c8ce11dbc1f5c3ccdcc1e8b5762b87411a"
+  },
+  "controls": {
+    "path": "experiments/results/cnf-neutral-cut/controls.json",
+    "sha256": "ba6c900f4673ba7759b1a28cb163de7379df9a1ed31509e16e33828b74a51791"
+  },
+  "depth": 9,
+  "design": "Resume missing live cells at depth nine, peeling and splitting by residual variable incidence. Compare replaying all live cells, continuing with the raw searcher and fresh source starts with and without a six-variable cut. The raw fresh-cut control has the same axes and branch depth. Carry old discovery and high water forward. Retain checked disjoint refutations even on budget stops. Pilot cases were edit-e029 and renamed-e009. Discovery and replay have separate work budgets. A post hoc audit tests global column permutations of disjoint positive triples on unresolved fresh cuts with verified partial covers. This diagnostic contributes no verdicts.",
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "neutral": {
+    "path": "experiments/results/cnf-neutral-cut/neutral.json",
+    "sha256": "8a58c0c7414cd6038ba4b86dd22355b379d4d34548f4b84571ac072429b0ec4e"
+  },
+  "panel_cases": {
+    "path": "experiments/results/cnf-four-branch-projection/two.json",
+    "sha256": "41f26ee586e71003feabf1e90ab299f4074a9f53d708a720ed9fdf05a5bd2da0"
+  },
+  "panel_protocol": {
+    "path": "experiments/results/cnf-four-branch-projection/protocol.json",
+    "sha256": "cc33aceff45ab933acbf39ea51eaf2607d43eedae55b0a181a52499512d09675"
+  },
+  "parent": {
+    "path": "experiments/results/cnf-neutral-cut/checkpoint.json",
+    "sha256": "20219ebca20c9d05a23c42f40acaec93bad6be40e3edc043f352a92e06d01af1"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-neutral-cut/manifest.json",
+    "sha256": "1df0fd024edaf65167159a7b8ce1488292676a334003fe626955f75e79d6a451"
+  },
+  "sources": {
+    "experiments/cnf_cell_continuation.py": "4ead9ca6a7f344c89382d628b4e5566251758c6b34a67720062339b4918b1b72",
+    "experiments/measure_cnf_cell_continuation.py": "ecc2983a7e2d7f44476ee461234433f826dd1d72d30de7d4534fb6a5991b7083",
+    "solver/test_cnf_cell_continuation.py": "02c92a1d928f4704af9c3e617975e8a3a768b31aedadcbb3be551c2cc0de990e"
+  }
+}

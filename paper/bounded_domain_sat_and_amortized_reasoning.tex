@@ -20149,6 +20149,59 @@ certifies one more pivot on 27 of 29 historical cuts. Source search,
 selection among procedures, historical preprocessing and
 unresolved cells all remain part of the cost of unrestricted solving.
 
+\subsection{Resuming a partial cover and solving independent components}
+\label{sec:cell-continuation}
+
+A checked partial cover lets a subsequent search start with the exact cells
+still lacking a proof. On edit-e029 one cell remains under the preceding
+cut, and on renamed-e009 two remain. Searching them at depth nine and
+replaying the combined cover now proves both source formulas unsatisfiable.
+
+Within a cell, substitute the certified literals and repeatedly propagate
+units and satisfy pure literals. Write $C_1,\ldots,C_k$ for the components
+of the remaining clauses under shared variables. The cell is satisfiable
+exactly when every $C_i$ is satisfiable, provided the simplification has
+yielded no conflict. A unit is forced, and a pure variable can be set to
+its satisfying polarity in a model. The components have disjoint supports,
+so their assignments join and lift to a source model. One refuted component
+suffices to close the cell. A pure assignment only deletes clauses.
+Every shortening of a surviving clause comes from a cell assumption or
+unit consequence. Thus a split tree closed by unit conflicts in a component
+can be checked on the raw source under the same assumptions and splits.
+The checker derives every leaf conflict there and checks every raw clause
+of a proposed model. The search uses up to nine splits per component path
+and 64 variables per component. A resource stop leaves its open cell in
+the cover.
+
+Fourteen of the 28 earlier misses have historical cuts. Continuing only
+missing cells tries 101 cells and adds 3,104,068 work units to earlier
+acquisition. Rediscovering proofs on all neutral-surviving cells tries 285
+and adds 6,150,026 units for the same one SAT and eight UNSAT decisions.
+On edit-e029 and renamed-e009 the new proofs occupy 520 and 829 bytes
+respectively and require the archived parent. Fresh raw searches on both
+inputs cost less than their cumulative historical acquisition. The saved
+proofs reduce the marginal cost of continuing an existing cut.
+
+Across all 28 misses, fresh source-ranked cuts of up to six variables
+followed by component search yield six models and nine refutations. The raw search on
+the same cuts and at the same depth yields one model and the same nine
+refutations. Four of the additional models satisfy 90-variable sources,
+and one satisfies a single clause on 72 variables. Combined coverage now
+stands at 158 of the 171 fixed inputs, with 107 SAT, 51 UNSAT and 13 open.
+
+Two remaining sources admit a smaller exact experiment. Each consists of
+30 disjoint positive triples and binary negative clauses. All six global
+permutations of the three columns in the sorted triples preserve the full
+signed clause multiset, the selected boundary, and the set of open cells.
+Each permutation and its inverse therefore transport models between the
+corresponding cells. The three remaining cells on e015 lie in one orbit.
+The nine on e013 lie in two orbits of sizes three and six. The largest
+connected components of the three representative restrictions contain
+75, 72 and 66 variables respectively. Deciding those representatives and
+checking any transferred refutations remain open. The experiment supplies
+a finite reduction in repeated search with explicit recognition and
+verification costs.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -12,7 +12,27 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after splitting one competing demand pair
+## Current priority after composing component optima
+
+All ten inherited cases with two independent overlaps now have checked
+answers. All 18 new controls that separate, couple or repair the two
+small components close. Moving one extra sharing option onto the dense
+component joins all three. Eight larger inputs then exhaust storage.
+
+**Use saturation to remove impossible pairs before decomposing.** Every
+column in the eight bridge cases is triangle-free, and there are exactly
+twice as many demands as resources. Each demand must therefore share with
+one partner. A demand with a single possible partner forces that pair type,
+while leaving its resource choice open. In all eight cases these forced
+pairs cover every demand and exclude the two middle pairs, including the
+bridge. Test whether their supporting resources admit a matching. Bind
+the occupancy bound and forced partners to raw clauses, and include a
+control with one spare slot or a permitted triangle, where the inference
+can fail. The four large disjoint-pair work stops and the two private-resource
+storage stops remain separate.
+[Component composition, costs and bridge controls](component-matching.md).
+
+## Earlier priority after splitting one competing demand pair
 
 All eight previously open single-overlap cases now have checked answers.
 On 36 single-overlap inputs, keeping the matching of unaffected pairs reduced

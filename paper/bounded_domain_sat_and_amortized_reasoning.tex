@@ -20613,6 +20613,42 @@ checks as two ordinary capacity cores on explicitly restricted clauses.
 Four new inputs with two independent overlaps exhaust storage when the
 whole rectangle reverts to frontier tables.
 
+\subsection{Combining different methods for independent sharing components}
+\label{sec:component-matching}
+
+The component identity in Section~\ref{sec:resource-components} only
+requires a maximum saving $g_C$ for each component $C$. Its computation
+can depend on $C$. We use ordinary pair--resource matching for disjoint
+pair types, the two matchings of Section~\ref{sec:pair-resource-split}
+when deleting one type restores disjointness, and a projected occupancy
+table otherwise. For local matching we compute the maximum even when one
+component alone cannot settle the rectangle.
+
+Each certificate template describes the local permitted pairs on each
+resource. It includes a disjoint packing attaining the claimed gain and
+a matching cover, a cover for each of two branches, or checked table layers
+bounding that gain. The verifier checks the packing and requires equality
+with the upper bound. A repeated template is evaluated once per local
+dimension and is mapped separately for each occurrence. Distinct blocks
+must have disjoint demands and resources. The verifier checks the source
+demand clauses and the binary exclusions outside all mapped permissions,
+including pairs crossing between blocks. Thus the sum of the certified
+gains bounds the source savings. When sufficient savings are attained in
+construction, the remaining demands use free resources singly and the
+full assignment is verified against the source.
+
+On ten inherited inputs containing two independent pair conflicts, the
+number decided within budget rises from six to ten. Eight additional
+inputs combine a dense matching, repeated four-demand paths and a resource
+holding a three-demand clique. All eight close. When the two paths compete
+for one resource, their joint table can remain small while the dense
+component is solved by matching. In a separate panel, one further pair
+option connects a path to the dense component. Eight of the twelve such
+inputs reach the storage limit. In those eight, all resources hold at most
+two demands and $d=2r$. Every demand must double. A demand with only one
+possible partner then forces its pair type, suggesting a reduction before
+the component search.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

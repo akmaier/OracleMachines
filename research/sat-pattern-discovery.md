@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Choose a solver within each independent sharing component
+
+The global savings are the sum of the local optima, even when different
+components require different methods. A matching, a two-branch matching
+and a frontier table can be used in the same rectangle. Each retained
+local optimum has both a packing and a checked upper bound. This closes
+all four inherited two-overlap misses and all eight new controls mixing
+the three methods. Eight cases remain open after a single sharing option
+connects the small components to a dense one.
+[Criterion, validation and remaining cases](component-matching.md).
+
 ## One competing demand pair gives two matching problems
 
 If removing one pair type leaves all remaining types disjoint, every feasible

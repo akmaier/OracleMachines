@@ -51,6 +51,9 @@ demands after their last sharing opportunity closes **all ten linked chains**.
 It also closes **30 of 34** new controls. Matching disjoint demand pairs to
 resources closes both remaining dense cases, bringing this panel to **32 of 34**.
 The two inputs with large choice sets on a private resource remain open.
+Splitting on one competing demand pair brings a separate overlap panel from
+**4 to 12 of 12**. Four new cases with two independent overlaps exceed storage.
+[Two-branch matching and next gap](research/pair-resource-split.md) ·
 [Pair-to-resource matching and its limits](research/pair-resource-matching.md) ·
 [Frontier measurements](research/resource-frontier.md) ·
 [Component criterion](research/resource-components.md) ·

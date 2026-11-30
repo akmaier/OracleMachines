@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## One competing demand pair gives two matching problems
+
+If removing one pair type leaves all remaining types disjoint, every feasible
+packing either omits that pair or omits all its rivals. Both alternatives
+reduce to bipartite matching and share the matching of unaffected pairs.
+All twelve inherited overlap cases close, up from four. The checker verifies
+both shortage bounds against the same signed source. Four new inputs with
+two independent overlaps still exhaust the frontier-table storage budget.
+[Proof, independent branch replay and remaining controls](pair-resource-split.md).
+
 ## Matching disjoint demand pairs to resources
 
 When each demand has at most one possible sharing partner across all

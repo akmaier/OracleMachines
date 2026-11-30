@@ -20575,6 +20575,44 @@ Both types can match distinct resources in $B$ even though choosing both
 would use that demand twice. The exact criterion therefore requires its
 partner condition.
 
+\subsection{Two matchings for one competing pair}
+\label{sec:pair-resource-split}
+
+Suppose the union of permitted demand pairs becomes a matching after
+deleting one type $e$. Let $B_0$ be the pair--resource graph with $e$
+omitted. Let $B_1$ retain $e$ and all types disjoint from $e$. Each
+retained type keeps every resource on which its pair is permitted.
+\begin{proposition}
+The maximum savings equal $\max\{\nu(B_0),\nu(B_1)\}$.
+\end{proposition}
+\begin{proof}
+A matching plus one extra edge contains no triangle, so every shared
+resource holds precisely two demands. After choosing one true literal per
+demand in a model, its doubles form a packing. A packing omitting $e$
+belongs to $B_0$. A packing using $e$ cannot use another type incident to
+either endpoint and belongs to $B_1$. Conversely, each branch has disjoint
+pair types, so every branch matching gives a valid packing, as in
+Section~\ref{sec:pair-resource-matching}. The branches may both contain a
+packing that uses neither $e$ nor any rival.
+\end{proof}
+
+A maximum matching on the pair types common to both branches can seed
+both searches. Each added pair vertex can raise the optimum by at most
+one. An augmenting path from that vertex can reassign earlier matches.
+For UNSAT the certificate gives the signed matrix, permitted pair types
+with $e$ distinguished, and a vertex cover of size less than $d-r$ for
+each branch. If a type is eligible in both branches, every column allowing
+it must satisfy both covers. The verifier checks the demand clauses and
+every binary exclusion required by these conditions on the source.
+
+On twelve inherited single-overlap inputs, coverage rises from four to
+twelve within the shared budget. Across 36 single-overlap inputs, reusing
+the common matching reduces augmenting-path searches from 894 to 570 and
+total charged work by 0.48\%. All 18 split refutations also pass separate
+checks as two ordinary capacity cores on explicitly restricted clauses.
+Four new inputs with two independent overlaps exhaust storage when the
+whole rectangle reverts to frontier tables.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

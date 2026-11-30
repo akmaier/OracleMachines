@@ -12,7 +12,25 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after matching disjoint pairs to resources
+## Current priority after splitting one competing demand pair
+
+All eight previously open single-overlap cases now have checked answers.
+On 36 single-overlap inputs, keeping the matching of unaffected pairs reduced
+augmenting-path searches from 894 to 570. Including recognition, construction
+and verification, work fell by 0.48% against rebuilding the two matchings.
+
+**Choose a method separately for each sharing component.** Four new controls
+exceed storage when the source has two independent overlaps and a dense
+component of disjoint pairs. The current policy switches the entire input
+to frontier tables. Compute the exact savings within each component using
+plain matching, a two-branch matching, or the existing table as appropriate.
+Combine local witnesses or upper bounds with the existing component identity.
+Compare the four misses with an edit that couples the components. Other open
+groups include the 32-pair work limit, the two private-resource storage stops
+and the nine fixed source-only inputs.
+[Split criterion, branch checks and measurements](pair-resource-split.md).
+
+## Earlier priority after matching disjoint pairs to resources
 
 The two ten-block dense inputs now have verified answers. When unequal
 permitted demand pairs are disjoint, bipartite matching gives the exact

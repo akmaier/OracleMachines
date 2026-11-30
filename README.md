@@ -33,9 +33,11 @@ with **112 SAT and 59 UNSAT**. Eleven of the final 13 matched archived inputs,
 and two accepted capacity proofs transported through signed variable renaming.
 A single procedure starting from the clauses decides **162 of 171**. All
 twelve previously open cell assignments on e013 and e015 have checked models.
-A new satisfiable 12-by-11 instance with one missing exclusion remains a
-recognition gap for the tested procedures.
-[Evidence, costs and the next gap](research/signed-proof-transfer.md).
+The source-only procedure now recognizes a missing exclusion in each of
+several resources. Matching decides the signed 12-by-11 SAT example and its
+13-by-11 UNSAT neighbor. On 24 fresh edits, verified decisions rise from
+4 to 19. The five remaining cases concentrate several missing exclusions
+in one resource. [Coverage, costs and the next gap](research/rectangle-matching.md).
 
 Two selectors let e009 eliminate its five original target variables within
 budget. For the sixth, removing clauses implied within each branch gives an

@@ -5,7 +5,18 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
-## Complete decisions on the fixed corpus and the next structural gap
+## Signed resources with one missing exclusion each
+
+A current-source procedure recovers compatible demand pairs directly from
+the binary exclusions. It constructs a model from disjoint pairs or supplies
+a checkable upper bound on how many pairs can share resources. This closes
+the 12-by-11 SAT and 13-by-11 UNSAT controls and yields **19/24** verified
+decisions on new edits, up from **4/24**. Five cases remain open where several
+allowed pairs occur in one resource. All 199 decisions from the
+fixed, paired and fresh panels replayed with matching and discovery disabled.
+[Recognition, proof, costs and unresolved cases](rectangle-matching.md).
+
+## Complete decisions on the fixed corpus and the preceding structural gap
 
 The combined portfolio has checked decisions for **112 SAT and 59 UNSAT
 inputs out of 171**. Eleven of the 13 earlier misses already had supporting

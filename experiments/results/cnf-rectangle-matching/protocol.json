@@ -1,0 +1,223 @@
+{
+  "control_baseline": {
+    "path": "experiments/results/cnf-signed-proof-transfer/controls.json",
+    "sha256": "5a02ebafc2b05bdeea6bf12f378d7200416d96c60239cd667a58edad1557d8af"
+  },
+  "depth": 16,
+  "design": "Baseline from the preceding checkpoint on 171 fixed and 18 paired cases; rerun it on all 24 new signed controls. Compare checked source proposals under the same limits. Two controls per width leave the proved family. Generator labels are used only for evaluation.",
+  "fixed_baseline": {
+    "path": "experiments/results/cnf-signed-proof-transfer/source-policy.json",
+    "sha256": "26a0d94e4692cfba38d74d31d2cbc7c43f56845dfb961b780acc44bb051607d5"
+  },
+  "fixed_protocol": {
+    "path": "experiments/results/cnf-signed-proof-transfer/protocol.json",
+    "sha256": "72c6077cc6356baa4634cb6da43150190c424660e1f9a709510e64e372db2e34"
+  },
+  "fixed_replay": {
+    "path": "experiments/results/cnf-signed-proof-transfer/replay.json",
+    "sha256": "22c7bc69847da03982a7edabbe5ee0a4febf67386d6d1fe722e401822f714840"
+  },
+  "fresh_shapes": {
+    "disjoint": [
+      2,
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "sat"
+    ],
+    "odd": [
+      3,
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          3,
+          4
+        ]
+      ],
+      "unsat"
+    ],
+    "parallel": [
+      2,
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "unsat"
+    ],
+    "path": [
+      2,
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          3
+        ]
+      ],
+      "sat"
+    ],
+    "star": [
+      2,
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          3
+        ]
+      ],
+      "unsat"
+    ],
+    "three-way-sharing": [
+      2,
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "sat"
+    ],
+    "triangle-with-leaves": [
+      3,
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          5,
+          2,
+          5
+        ]
+      ],
+      "sat"
+    ],
+    "two-in-one-column": [
+      2,
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "unsat"
+    ]
+  },
+  "fresh_widths": [
+    6,
+    9,
+    11
+  ],
+  "generated_sources": {
+    "path": "experiments/results/cnf-rectangle-matching/controls.json.gz",
+    "sha256": "a467d84ffd618e63c3288de0ce2ca93598def451c66932a132f02330d000004b"
+  },
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "parent": {
+    "path": "experiments/results/cnf-signed-proof-transfer/checkpoint.json",
+    "sha256": "b9563950803196c9236f9b5e08d916dda277fc11f1f838ad74895267a97bcd61"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-signed-proof-transfer/manifest.json",
+    "sha256": "63b43b07ecafc57e1f1e01a4c90d278cd113819df9b550ef375b3b274e390d02"
+  },
+  "seed": 2026113011,
+  "sources": {
+    "experiments/cnf_rectangle_matching.py": "46e6822c28385fff046476487da43181645d5adebb4e9839c09ebbb1c3640d76",
+    "experiments/measure_cnf_rectangle_matching.py": "6a9691d4813a58d59160a53d7bb039de1d53f0f54193808e63def1d00d59d1ee",
+    "solver/test_cnf_rectangle_matching.py": "5a208b04f87026e9b3ab720d77aa1fbb24cef32ac86d7195d5aac055c11f081c"
+  }
+}

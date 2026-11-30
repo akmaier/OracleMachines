@@ -12,7 +12,23 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after reconciling the fixed corpus
+## Current priority after certifying matching on edited rectangles
+
+The source-only matching procedure closes the 12-by-11 SAT gap, proves the
+13-by-11 neighbor UNSAT, and decides **18/18** paired controls. Coverage on
+24 fresh signed edits increases from **4 to 19**. All 18 cases with at most
+one missing exclusion per resource have checked models or refutations. The
+fixed corpus retains 162/171 source-only decisions and 171/171 in the portfolio.
+
+**Next, condition on the one resource with multiple missing exclusions.**
+Five fresh inputs exhaust the work budget after recognition declines. Two
+disjoint permitted pairs in one column can serve only one extra demand.
+A triple of compatible choices can serve two. Test both boundaries with
+every admissible use of that column accounted for, then reuse ordinary
+matching on the residual. Measure acquisition, verification and cold replay
+against the depth-16 fallback. [Evidence and exact scope](rectangle-matching.md).
+
+## Earlier priority after reconciling the fixed corpus
 
 **All 171 fixed inputs have a whole-source decision** in the combined
 portfolio, with 112 SAT and 59 UNSAT. Eleven of the last 13 matched older

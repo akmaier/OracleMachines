@@ -20264,6 +20264,51 @@ refuting submatrix. These neighboring cases give a concrete target for
 recognition beyond full rectangles. The cost of deciding unrestricted SAT
 remains open.
 
+\subsection{Missing exclusions and demand matching}
+\label{sec:rectangle-matching}
+
+Suppose that each resource in the preceding rectangle may lack one
+exclusion. With at least three demands, deleting one edge from a
+resource clique keeps it connected. Its two nonadjacent endpoints have
+degree $d-2$ and all other vertices have degree $d-1$. Verifying these
+degrees, one signed choice per demand in each component, and every
+normalized clause recovers the permitted pairs from the input.
+
+\begin{proposition}
+Let $G$ have one vertex per demand and an edge whenever some resource
+permits its two endpoints to share. A recognized formula with $d$ demands
+and $r$ resources is satisfiable exactly when $d\le r+\nu(G)$, where
+$\nu(G)$ denotes maximum matching cardinality.
+\end{proposition}
+\begin{proof}
+Trim any model to one true choice per demand. This preserves all demands
+and exclusions. At most two demands occupy a resource, and each double
+use contributes a disjoint edge of $G$. Hence $d\le r+\nu(G)$.
+Conversely, assign each pair in a maximum matching to one supporting
+resource. These resources are distinct because each allows at most one
+pair. The $d-2\nu(G)$ remaining demands fit injectively into the
+$r-\nu(G)$ unused resources. Set all other signed choices false.
+\end{proof}
+
+An augmenting-path search with odd-cycle contraction constructs enough
+pairs for a model or obtains a maximum matching \citep{edmonds1965paths}.
+An UNSAT certificate supplies the signed matrix and a set $U$ of
+demands. The checker looks up each demand and each pairwise exclusion in
+the current source to reconstruct $G$. If $G-U$ has $o$ odd components,
+at least $\max(0,o-|U|)$ vertices remain unmatched, since at most $|U|$
+different odd components can have a matching edge into $U$. This upper
+bound on matching size can certify a strict deficit without rerunning
+the matching search. Additional clauses preserve the certified deficit.
+
+Under the preceding work and storage budgets, the procedure decides all
+18 paired controls and raises coverage from 4 to 19 of 24 fresh signed
+edits. All 18 fresh inputs within the family receive a checked answer.
+Among the six others, five exhaust the fallback search budget. They each
+have several permitted pairs in one resource. Two disjoint pairs in that
+resource allow a single double use, whereas three mutually compatible
+demands allow a triple use. Conditioning on the occupied subset of that
+resource is a candidate extension. The source-only total on the original corpus remains 162 of 171.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -20465,6 +20510,11 @@ Driscoll, J.~R., Sarnak, N., Sleator, D.~D., and Tarjan, R.~E. (1989).
 Making data structures persistent.
 \emph{Journal of Computer and System Sciences}, 38(1), 86--124.
 \href{https://doi.org/10.1016/0022-0000(89)90034-2}{doi:10.1016/0022-0000(89)90034-2}.
+
+\bibitem[Edmonds(1965)]{edmonds1965paths}
+Edmonds, J. (1965).
+Paths, trees, and flowers. \emph{Canadian Journal of Mathematics}, 17, 449--467.
+\href{https://doi.org/10.4153/CJM-1965-045-4}{doi:10.4153/CJM-1965-045-4}.
 
 \bibitem[E\'en and Biere(2005)]{eenbiere2005}
 E\'en, N. and Biere, A. (2005).

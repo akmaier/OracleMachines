@@ -12,7 +12,27 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after branching on demand partners
+## Current priority after checking a shortage across partner choices
+
+The solver now discovers ten incompatible demands on nine resources from
+the signed clauses. This replaces 1,024 leaves with one checked shortage.
+All 20 fresh unequal-domain and crossing controls close, including the
+repairs. Five of twelve signed relabelings of the same crossing initially
+exceeded budget. Two-coloring the sharing graph recovered the missing
+witness on all five.
+
+**Allow one singleton while reusing the matching of forced pairs.** The
+three larger one-slack paths still exhaust storage. With triangle-free
+columns and one fewer demand than twice the number of columns, exactly
+one selected demand occupies a column alone. Its partner-graph component
+must have odd size and every other component even size. Try candidate
+singletons there, retain forced matches where possible and check the
+resulting models against the clauses. For UNSAT, bind every eligible
+singleton choice and its failure to the source. Compare with an odd-path
+repair, an excess of odd components and a case with a permitted triple.
+[Demand-resource shortages and remaining cases](demand-resource-hall.md).
+
+## Earlier priority after branching on demand partners
 
 All 24 inherited chord and coupled-cycle cases now have verified answers,
 up from eight. The partner search takes a demand with few remaining

@@ -61,6 +61,11 @@ cycle closes **all 10** inherited cycle controls, up from four. Branching
 on each possible partner closes all 16 remaining chord and coupled-cycle
 cases. On a new ten-cycle shortage the tree repeats the same resource
 conflict across 1,024 leaves and exceeds the verification budget.
+A single Hall certificate now identifies ten incompatible demands competing
+for nine resources directly from the clauses. It brings that case within
+budget and also works when different demands have different resource sets.
+All 20 new unequal-pool and crossing controls close, up from 16.
+[Demand shortages across partner choices](research/demand-resource-hall.md) ·
 [Partner branching, rollback and the shared-resource shortage](research/partner-search.md) ·
 [Alternating pairings and matching reuse](research/alternating-cycle.md) ·
 [Forced partners at double occupancy](research/forced-partners.md) ·

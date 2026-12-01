@@ -20747,6 +20747,41 @@ from the same nine-element set, and no two of those demands can share.
 This gives a single shortage valid across all partner choices. Finding
 and checking such a set from the unlabelled source is the next experiment.
 
+\subsection{One Hall shortage across partner choices}
+\label{sec:demand-resource-hall}
+
+Choose one true literal per demand in a rectangle with $2w$ demands,
+$w$ resources and no permitted triple on any resource. Every resource
+then holds exactly two chosen demands. For a demand $i$, let $D_i$ be
+the resources permitting it to share with any partner. For any set $S$
+of pairwise incompatible demands, every model induces an injection of
+$S$ into $\bigcup_{i\in S} D_i$. A strict deficit in this union therefore
+refutes the source independently of all pairing choices.
+
+The solver first looks for incompatible demands with identical resource
+domains. It then uses greedy coloring of the sharing graph and bipartite
+matching within a color class to find Hall-deficient subsets with unequal
+domains. The certificate gives the signed rectangle and the selected rows.
+Cold verification reconstructs exclusions from the source, bounds each
+column's occupancy, checks independence, and counts the resource union.
+A successful injection is only a necessary condition. The partner search
+can continue if the heuristic finds no shortage.
+
+On the ten-cycle common pool, one certificate replaces 1,024 leaves.
+Construction and checking together use 825,015 logical operations,
+including 275,821 for verification. The previous proof required 2,639,649
+combined. The rules decide all 20 new unequal-domain and crossing controls,
+up from 16. One added permission between two selected rows invalidates
+their certificate. In the ten-cycle crossing control a different set of
+19 rows on 18 resources proves the edited formula unsatisfiable, and a
+second crossing restores satisfiability. On twelve further signed relabelings
+of the ten-cycle crossing, greedy coloring found seven shortages. The other
+five required a further step in this procedure. Propagating the two colors
+along sharing edges recovered independent sets that first-fit coloring
+had split. All twelve encodings then closed within budget. Across 603
+measured inputs, 314 checked models and 267 checked refutations fit the
+combined budget.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

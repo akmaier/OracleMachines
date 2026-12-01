@@ -5,6 +5,19 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Find a shortage shared by every partner choice
+
+Under forced double occupancy, each demand must use a resource on which
+it has a possible partner. Mutually incompatible demands need different
+resources. A strict shortage in the union of their domains closes all
+partner choices at once. This replaces the 1,024-leaf proof on the
+ten-cycle pool and decides all 20 unequal-domain and crossing controls
+within budget. A two-coloring recovers independent sets that greedy coloring
+split on five signed relabelings. In the remaining one-slack paths, exactly
+one demand must occupy its resource alone. Choosing that singleton is the
+next test.
+[Proof, repairs and measured limits](demand-resource-hall.md).
+
 ## Branch on every remaining partner of a saturated demand
 
 For any triangle-free, doubly occupied rectangle, a chosen demand must

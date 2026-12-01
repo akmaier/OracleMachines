@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Split on three or more rows sharing a column
+
+Fix each large sharing group, then reuse the pair-to-column matching for
+the remaining rows. The residual slack covers both singletons and empty
+columns. This closes all eight inherited triangle cases that exceeded the
+prior budget. Private columns with 11 independent forbidden pairs still
+exceed storage when the solver lists their compatible groups.
+[Occupancy split, checked bounds and controls](triple-occupancy.md).
+
 ## Match one singleton in a general sharing graph
 
 A virtual partner identifies the unmatched row. Real pairs retain their

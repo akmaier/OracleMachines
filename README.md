@@ -76,6 +76,10 @@ one-chord cases. Both branches reuse column assignments and shortage proofs.
 Branching on partners in the presence of one singleton closes the four
 open two-chord cases. A resource shortage on twelve linked four-cycles
 has one proof for all 4,096 alternating-pairing choices.
+Splitting on which rows actually share a column in groups of three or more
+closes eight further cases. Six require a triple and two admit pair-only
+models. Sixteen inputs remain open on the expanded 753-input panel.
+[Higher column occupancy and matching reuse](research/triple-occupancy.md) ·
 [Joint chords and odd-component certificates](research/singleton-partner-tree.md) ·
 [Chord branches and their two-chord boundary](research/singleton-chord.md) ·
 [Odd-cycle rotation and shared resource bounds](research/singleton-cycle.md) ·

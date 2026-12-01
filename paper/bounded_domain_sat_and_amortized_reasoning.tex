@@ -20922,6 +20922,47 @@ now close. In 34 comparisons, retaining matchings reduces augmentations
 from 3,397 to 618 for the same 712 partner choices. The full panel
 contains 384 checked models, 315 checked refutations and 24 open inputs.
 
+\subsection{Splitting on higher column occupancy}
+\label{sec:higher-occupancy}
+
+For a signed rectangle with $2w$ or $2w-1$ demand rows, suppose that a
+column permits three rows to share. Every placement choosing one cell
+per demand identifies the exact set of rows sharing each column.
+Enumerate its permitted cliques of size at least three, including
+nonmaximal cliques. A branch fixes at most one such clique per column,
+and cliques chosen on different columns must be disjoint. The remaining
+columns may each host at most two rows on this branch. This covers
+placements that use only a pair in a column permitting a larger group.
+
+Let $n'$ rows and $w'$ columns remain and put $d=2w'-n'$. If the
+residual has $s$ singleton rows and $e$ empty columns, then $s+2e=d$.
+Branching on partners while allowing at most $d$ singletons is exact
+when the selected pairs can match distinct supporting columns. Indeed
+$(n'-s)/2+s\le w'$ leaves room for every singleton. Assignments from
+one branch can seed the next one after checking that the column is still
+free and permitted. The odd-component bound from
+Section~\ref{sec:singleton-partner-tree} also extends. Take $U$ among
+the remaining columns, $G$ on the remaining rows with edges supported
+outside $U$, and $S$ among the remaining rows. Then
+\[
+  o(G-S)-|S| > 2|U|+d
+\]
+rules out this branch. At most $2|U|$ rows can be paired inside $U$,
+and at most $d$ can sit alone. A verifier can reuse the same proposed
+pool after intersecting it with the free columns and reconstructing
+the outside graph for each occupancy choice.
+
+The rule closes eight previously open signed rectangles. Six require a
+triple and two have pair-only models. All 30 new controls were already
+decidable by the previous portfolio and remain decidable. They include
+a required four-row placement and two disjoint triples that must occupy
+different columns. Across 53 comparisons, transferring assignments cuts
+matching augmentations from 854 to 686 and saves 3,925 logical operations.
+Transferring pool bounds saves 11 augmentations but costs 2,108 operations
+overall. The expanded panel has 410 checked models, 327 checked
+refutations and 16 open inputs. Enumerating possible cliques in a column
+can still require exponential work.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -12,7 +12,23 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after matching one singleton across interacting chords
+## Current priority after splitting on higher column occupancy
+
+All eight open triangle cases now have checked models. Two of the
+remaining 16 inputs isolate one private column with 11 independent
+forbidden pairs. Listing its 177,147 compatible subsets exhausts storage.
+
+**Certify the maximum sharing on a private column from its exclusions.**
+For disjoint forbidden pairs, one chosen row per pair achieves the upper
+bound of one per pair. Include isolated rows, bind the witness and bound
+to signed source clauses, then compose this local optimum with the other
+column components. Test the perfect placement and its one-column deficit
+at 11 pairs or larger. Add a control in which two exclusions share a row
+to establish when the disjoint-pair calculation applies.
+[Higher occupancy and remaining cases](triple-occupancy.md) ·
+[Private-column construction](resource-frontier.md).
+
+## Earlier priority after matching one singleton across interacting chords
 
 The four open two-chord inputs now close, including both SAT repairs. On
 twelve linked four-cycles a single 11-column pool and a 12-row separator

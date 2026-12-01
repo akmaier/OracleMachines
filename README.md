@@ -53,9 +53,12 @@ resources closes both remaining dense cases, bringing this panel to **32 of 34**
 The two inputs with large choice sets on a private resource remain open.
 Splitting on one competing demand pair brings a separate overlap panel from
 **4 to 12 of 12**. Choosing the method separately in each sharing component
-closes **all 10** cases with two independent overlaps. Adding one option
-that joins them to a dense component leaves eight larger bridge cases open.
-[Component optima and remaining gaps](research/component-matching.md) ·
+closes **all 10** cases with two independent overlaps. When one extra sharing
+option joins them to a dense component, double occupancy forces the partners.
+Matching those pairs to resources brings coverage from **4 to 12 of 12**
+bridge cases. Six larger controls with an even cycle remain open.
+[Forced partners and the cycle controls](research/forced-partners.md) ·
+[Component optima](research/component-matching.md) ·
 [Two-branch matching](research/pair-resource-split.md) ·
 [Pair-to-resource matching and its limits](research/pair-resource-matching.md) ·
 [Frontier measurements](research/resource-frontier.md) ·

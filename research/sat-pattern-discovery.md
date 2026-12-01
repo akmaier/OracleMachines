@@ -5,6 +5,18 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Force partners before assigning saturated resources
+
+When each resource can hold at most two demands and there are exactly two
+demands per resource, every model induces a perfect pairing of demands.
+A demand with a unique available partner fixes one pair while preserving
+every resource on which that pair can occur. Repeating the rule and
+matching the forced pairs to resources closes the eight open bridge cases.
+The signed source checker also detects a stranded demand or a set of forced
+pairs with too few supporting resources. An even cycle can leave two
+alternative pairings after the other demands have been paired.
+[Proof, control edits and measurements](forced-partners.md).
+
 ## Choose a solver within each independent sharing component
 
 The global savings are the sum of the local optima, even when different

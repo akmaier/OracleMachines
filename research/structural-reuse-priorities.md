@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-11-30 after the user's shift toward pattern discovery and a valid
+Updated 2026-12-01 after the user's shift toward pattern discovery and a valid
 partition of the entire SAT problem. This is the working record for the hourly
 investigation. Start with the [discovery plan](sat-pattern-discovery.md), then
 consult [implementation history](implementation-gaps.md),
@@ -12,7 +12,26 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after composing component optima
+## Current priority after forcing partners at double occupancy
+
+All 12 inherited dense bridge cases now close. At double occupancy, repeatedly
+removing a demand with only one available partner can reduce the whole input
+to a matching from forced pairs to resources. This also settles all ten new
+even-path controls and all five cases where an odd path leaves a demand
+stranded. Six larger cycle cases, three spare-capacity cases and three
+triple-occupancy cases still exhaust storage.
+
+**Test the two alternating pairings of one residual even cycle.** After
+peeling, a simple even cycle has exactly two perfect pairings. In each branch
+keep every forced pair and all resource choices for its selected cycle pairs.
+Try extending the same initial matching of forced pairs. Replay each shortage
+against its own branch and verify that the two branches cover the residual
+partner graph. Compare the six open cycle cases against controls with a chord
+or a second cycle. The spare-capacity and triple cases require a different
+occupancy argument.
+[Proof, costs and guard controls](forced-partners.md).
+
+## Earlier priority after composing component optima
 
 All ten inherited cases with two independent overlaps now have checked
 answers. All 18 new controls that separate, couple or repair the two

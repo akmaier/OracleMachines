@@ -20649,6 +20649,39 @@ two demands and $d=2r$. Every demand must double. A demand with only one
 possible partner then forces its pair type, suggesting a reduction before
 the component search.
 
+\subsection{Forcing demand partners at double occupancy}
+\label{sec:forced-partners}
+
+Suppose there are $d=2r$ demands and the graph of permitted pairs on
+each resource is triangle-free. Choose one true literal from each demand
+in a model. Each resource can receive at most two chosen demands, so
+each must receive exactly two. The union of the permitted pair graphs
+must therefore admit a perfect matching of demands. Its pairs must in
+turn admit an injective assignment to their supporting resources.
+
+Consider the demands left after removing pairs that every model must
+use. If a remaining demand has a unique remaining neighbor, its partner
+is forced. Removing the two endpoints leaves all resource choices for
+that pair available for the eventual joint assignment. A stranded demand
+refutes the formula. A set of forced pairs with fewer supporting resources
+than pairs also refutes it, even if other demands still have choices.
+If all partners are forced, one bipartite matching settles the resource
+assignment. The UNSAT evidence records the ordered forced pairs and either
+a stranded demand or a deficient subset of pairs. Its verifier recovers
+the signed demand rows and the pair permissions from source clauses,
+checks triangle-freeness resource by resource and validates each removal.
+A SAT answer retains a complete source assignment.
+
+This closes all eight previously open bridge cases in
+Section~\ref{sec:component-matching}. Across the twelve bridge inputs,
+logical work including verification falls from 9,875,178 to 6,610,258
+and peak storage from 199,999 to 52,850 words. Among 35 new controls,
+verified answers rise from 14 to 23. Joining the ends of the demand path
+leaves an even cycle with two alternating pairings. The six larger cycle
+controls still exhaust storage. Other controls restore satisfiability
+either by allowing a triple or by removing one demand, leaving a slot
+free. Both edits invalidate the double-occupancy inference.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

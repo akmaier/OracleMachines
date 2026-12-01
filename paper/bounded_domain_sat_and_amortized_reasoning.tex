@@ -21492,6 +21492,56 @@ disjoint pairing or leave it feasible. Direct enumeration distinguishes
 these four cases, which remain open for the bounded portfolio. The expanded
 panel yields 1,400 checked answers on 1,421 inputs.
 
+\subsection{Cross-column exclusions and reductions to local choices}
+\label{sec:linked-columns}
+
+In the signed rectangles of Section~\ref{sec:shared-row-boundary}, allow a
+binary clause to forbid a particular pair of cells in different columns.
+Selecting one true cell per demand still suffices since removing further
+true cells preserves all exclusions. Given cell bans, compute the maximum
+sharing gain separately on each component of the within-column sharing
+relation. Match restricted singleton rows to unused columns. A violated
+cross-column clause gives two exhaustive branches, one banning each
+endpoint. If a maximum packing prevents singleton completion, branch on
+omitting each selected shared cell. Keeping all those cells and introducing
+any further sharing would exceed the computed maximum. A component table
+can be reused when the bans on its own sharing cells are unchanged.
+On a 32-row control this reuse reduced 61 component solves to five.
+All four previously open cross-column formulas have checked answers.
+
+Tight occupancy permits a second reduction. When two columns admit
+the same two disjoint pairs and both savings are required, one Boolean
+variable records which pair takes the first column. Binary exclusions
+on the forced cells project to 2-CNF. When one private row pair can
+share in any of several columns and its saving is mandatory, its column
+is a finite-domain variable. The checker uses the existing separator
+tables on the projected conflicts. A refutation on forced cells is sufficient.
+A satisfying reduced assignment requires a compatible full placement.
+On 64-row examples these reductions checked a 16-variable implication
+cycle and a 16-vertex wheel with three column choices per vertex.
+The wheel's 96,874 source clauses projected to 16 demands and 90 exclusions.
+Discovery and verification took 1,996,439 operations for the contradiction
+and 1,925,668 after deleting one exclusion. Without the reduction, cold
+checking alone exhausted the two-million-operation limit in both cases.
+
+Arbitrary graph 3-colorability embeds in this three-choice family.
+For a graph with $n$ vertices, give each vertex one row pair and three
+private columns in a rectangle of $4n$ rows and $3n$ columns. In a private
+column allow only its owner's pair to share. The remaining $2n$ singleton
+rows force all $n$ available savings. For each graph edge, three binary
+clauses forbid equal color choices by its endpoints. Any placement gives a
+proper coloring, and any proper coloring leaves exactly $2n$ free columns
+for the singleton rows. The construction uses $O(n^3+|E|)$ clauses.
+Thus fast conversion to a compact choice instance can coexist with the
+full difficulty of coloring its interaction graph.
+
+The expanded panel yields 1,487 checked answers on 1,505 inputs, including
+83 of 84 fresh controls. The new open case assigns one spare place to two
+odd wheels. Each needs at least one pair to forgo sharing. Independent
+enumeration confirms the contradiction. Its single-exclusion repair verifies
+in 1,392,108 operations. This suggests computing a minimum sharing deficit
+per independent group before verifying any remaining singleton assignments.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

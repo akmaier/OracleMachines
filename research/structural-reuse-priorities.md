@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-01 after the user's shift toward pattern discovery and a valid
+Updated 2026-12-02 after the user's shift toward pattern discovery and a valid
 partition of the entire SAT problem. This is the working record for the hourly
 investigation. Start with the [discovery plan](sat-pattern-discovery.md), then
 consult [implementation history](implementation-gaps.md),
@@ -12,7 +12,18 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after distinguishing crossed row pairings
+## Current priority after checking cross-column exclusions
+
+All four archived linked formulas and 83 of 84 fresh controls now verify.
+Tight groups reduce to Boolean orientations or finite-domain column choices.
+The 16-choice wheel and its one-clause repair both fit the original budget.
+On the 56-row input with two odd wheels and one spare place, the repair verifies
+but the contradiction exceeds the work limit. Measure the minimum number of
+unshared pairs each wheel requires and combine those costs across disconnected
+groups. The portfolio verifies 1,487 of 1,505 inputs.
+[Signed reductions, ablations and remaining gap](linked-columns.md).
+
+## Earlier priority after distinguishing crossed row pairings
 
 Exact packing across shared rows decides the 56-row crossed shortage and its
 single-exclusion repair. The expanded portfolio verifies 1,400 of 1,421 inputs.

@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Count the spare places required by linked groups
+
+Checked reductions to 2-SAT and finite-domain choices resolve tight linked
+packings with as many as 16 groups. All four archived cross-column cases and
+83 of 84 new controls verify. In the remaining new case each of two odd wheels
+needs at least one unshared pair, while the formula allows only one in total.
+Test whether adding independent minimum costs certifies the contradiction and
+still yields a checked model after deleting one exclusion.
+[Reduction results and one-spare-place controls](linked-columns.md).
+
 ## Preserve one exclusion between otherwise separable columns
 
 The shared-row solver distinguishes both 56-row crossed matching formulas

@@ -127,6 +127,11 @@ Checking which rows can share each column resolves both 56-row crossed
 matching cases. The portfolio now verifies 1,400 of 1,421 inputs, including
 62 of 74 fresh controls. A single exclusion between columns exposes the
 next structural gap.
+Carrying cross-column exclusions through the packing closes all four archived
+linked cases. Tight groups reduce to 2-SAT or to finite-domain column choices.
+The portfolio checks 83 of 84 fresh controls and 1,487 of 1,505 inputs overall.
+The fresh open case gives two odd wheels one spare place between them.
+[Cross-column reductions and the cost of one spare place](research/linked-columns.md) ·
 [Exact shared-row packing and cross-column controls](research/shared-row-boundary.md) ·
 [Source positions, smaller capacity proofs and equal-degree matching controls](research/incident-positions.md) ·
 [Reusable separator tables and five remaining dense deficits](research/metered-separators.md) ·

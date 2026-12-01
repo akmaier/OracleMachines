@@ -117,6 +117,10 @@ rows per block. The portfolio checks all 90 fresh controls, up from 19, and
 Indexing each exclusion once and reusing identical column graphs closes the
 two fifteen-cycle cases and four 32-pair Hall cases. The portfolio now checks
 1,249 of 1,263 inputs, including 31 of 36 fresh controls.
+Narrow choice and Boolean separators close all nine archived sparse cases.
+The portfolio checks all 54 new signed controls and 1,312 of 1,317 inputs
+overall. Five dense shortages exceed the common work limit during checking.
+[Reusable separator tables and five remaining dense deficits](research/metered-separators.md) ·
 [Repeated columns, nested pair domains and the sparse separator gap](research/triangular-exclusions.md) ·
 [Conditional occupancy across exclusion bridges](research/bridge-messages.md) ·
 [Contact neighborhoods and the remaining linked exclusions](research/contact-neighborhoods.md) ·

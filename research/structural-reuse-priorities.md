@@ -12,7 +12,21 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after closing the dense four-cycle and Hall cases
+## Current priority after closing the nine sparse gaps
+
+Six choice-variable and three Boolean separator decisions close all nine
+historical sparse gaps. The same portfolio checks 54 of 54 signed controls,
+including an additional 18 held-out relabelings and one-clause edits. It
+decides 1,312 of 1,317 inputs. Five dense refutations stop during checking.
+
+**Reduce the signed-source cost of the 34-pair Hall deficits.** Both proofs
+need 39,869 clauses on sources with over 86,000. Measure discovery, selection
+and checking together under the same two million operations. Include
+one-exclusion repairs so an omitted required clause cannot certify a false
+shortage. Compare with the four-cycle deficits, where almost all source
+clauses occur in the certificate. [Results and measurements](metered-separators.md).
+
+## Earlier priority after closing the dense four-cycle and Hall cases
 
 Both fifteen-cycle cases and all four 32-pair Hall cases now fit the original
 two-million-operation limit. The current portfolio checks 1,249 of 1,263

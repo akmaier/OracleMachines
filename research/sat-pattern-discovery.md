@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Select the signed clauses needed by a dense shortage certificate
+
+The narrow-separator experiment closes all nine archived sparse cases and
+checks 54 new signed controls, bringing coverage to 1,312 of 1,317. All five
+open inputs are dense shortages. The two nearest to the work limit use fewer
+than half the source clauses in their certificates. Test whether demand and
+exclusion membership can be checked more cheaply, charging the index and
+verifying each required clause against the raw source. [Sparse decisions
+and remaining dense gaps](metered-separators.md).
+
 ## Select narrow separator tables for the remaining sparse inputs
 
 A triangular index closes the six historical dense cases, including both

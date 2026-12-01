@@ -21380,8 +21380,44 @@ two-million-operation budget. The portfolio checks 31 of 36 fresh
 controls, up from seven. Cold replay checks 714 models and 535 refutations
 on 1,263 inputs. Five larger shortages still exceed the work cap.
 The nine remaining historical inputs admit small separator tables under
-the earlier methods' state limits. Bringing their construction and
-checking under the common work and storage limits remains open.
+the earlier methods' state limits. This observation motivated testing their
+construction and checking under the common work and storage limits.
+
+\subsection{Budgeted separator tables on signed input}
+\label{sec:metered-separators}
+
+The nine sparse cases in Section~\ref{sec:triangular-exclusions} fit the
+common budgets once the portfolio selects between signed choices and Boolean
+variables. Disjoint wide demands linked only by negative pair exclusions admit
+one representative per demand. In demand-literal coordinates, retaining one
+true literal from a model of each demand preserves all exclusions. A Boolean
+bag can instead evaluate each original clause at its first eliminated variable.
+For this experiment a bag has at most 256 joint assignments.
+
+For a fixed assignment to its separator, a local table records a feasible
+value of the eliminated variable if one satisfies its clauses and every
+incoming child relation. Feasibility thus projects by existential
+quantification. In local coordinates, equal domain sizes, forbidden tuples
+and child relations with equal scope positions define the same transition.
+The witness for a live tuple is a local digit, which can be mapped to the
+signed variable of any matching bag. Among the nine previously open cases,
+261 constructed tables supply another 141 occurrences. Reuse saves 20,634
+logical operations over recomputing the tables. The combined cost of
+discovery and checking across the nine inputs is 615,529 operations.
+
+Six inputs use choice variables and three use Boolean variables. A certificate
+of infeasibility supplies the order and the index of the first empty table.
+A separate scalar evaluator reconstructs the feasible tuples from the
+source. A model must satisfy the signed clauses. This last requirement also
+allows a solver to try a subset of recognized constraints. Refuting that
+subset suffices, while a model must extend to the full input.
+
+The portfolio checks all 54 additional signed controls. These include two
+sets of relabelings and edits of the nine sparse inputs, plus coloring and
+implication conflicts with repairing and irrelevant clause deletions.
+Independent Z3 runs agree on the 54 controls and nine newly decided inputs.
+The expanded panel yields 750 models and 562 refutations on 1,317 inputs.
+The five remaining dense deficits stop at the work limit during checking.
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

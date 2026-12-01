@@ -12,7 +12,21 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after splitting on higher column occupancy
+## Current priority after certifying private-column occupancy
+
+Both 11-pair storage stops now close. Six new cases with one forbidden
+five-cycle and otherwise disjoint pairs still exhaust storage.
+
+**Factor the forbidden graph within a private column.** Preserve the
+matching and packing on its bipartite components. For an isolated odd
+cycle, certify its cyclic exclusions and the rounded-down half-length
+occupancy bound. Compose the local upper bounds and construct a signed
+model when they suffice. Compare a five-cycle deficit with the repair
+obtained by removing one of its edges. The older six-pentagon case also
+tests whether the layout recognizer can recover a disconnected column.
+[Private-column proof and measured boundary](private-column-packing.md).
+
+## Earlier priority after splitting on higher column occupancy
 
 All eight open triangle cases now have checked models. Two of the
 remaining 16 inputs isolate one private column with 11 independent

@@ -79,6 +79,10 @@ has one proof for all 4,096 alternating-pairing choices.
 Splitting on which rows actually share a column in groups of three or more
 closes eight further cases. Six require a triple and two admit pair-only
 models. Sixteen inputs remain open on the expanded 753-input panel.
+For private columns, a matching of forbidden pairs bounds how many rows
+can share. This closes both 11-pair cases within 13,168 storage words and
+raises coverage from 12 to 28 of 36 new controls.
+[Private-column optima and source-checked deficits](research/private-column-packing.md) ·
 [Higher column occupancy and matching reuse](research/triple-occupancy.md) ·
 [Joint chords and odd-component certificates](research/singleton-partner-tree.md) ·
 [Chord branches and their two-chord boundary](research/singleton-chord.md) ·

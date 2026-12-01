@@ -20963,6 +20963,55 @@ overall. The expanded panel has 410 checked models, 327 checked
 refutations and 16 open inputs. Enumerating possible cliques in a column
 can still require exponential work.
 
+\subsection{Private-column optima from forbidden pairs}
+\label{sec:private-column-packing}
+
+In a signed rectangle, let $V_j$ consist of the rows that column $j$
+permits to share with at least one other row. Suppose these supports
+are pairwise disjoint. On each nonempty $V_j$, form the graph $H_j$ of
+pairs forbidden by the column.
+
+\begin{proposition}
+If every $H_j$ is bipartite, a rectangle with $d$ rows and $w$ columns
+is satisfiable exactly when
+\[
+  w + \sum_{j:V_j\ne\varnothing} \bigl(|V_j|-\nu(H_j)-1\bigr) \ge d .
+\]
+Here $\nu$ denotes maximum matching cardinality. A placement or a
+capacity certificate can be constructed in polynomial time given the
+signed rectangle and its permissions.
+\end{proposition}
+\begin{proof}
+A matching of size $m$ in $H_j$ partitions its $n$ vertices into $m$
+forbidden pairs and $n-2m$ unmatched singletons. These $n-m$ classes
+bound the number of rows that can share the column. For a maximum
+matching, the bipartite matching--cover equality gives a vertex cover
+of size $m$. Its complement attains the upper bound. When the forbidden
+edges are disjoint, taking one endpoint of every edge and all isolated
+rows realizes the same optimum directly.
+
+Disjoint supports allow every selected occupancy to be realized at
+once. Each saves one fewer column than the number of rows it contains.
+The inequality says that the remaining rows fit singly on unused
+columns. Conversely, an empty support contributes at most one occupied
+row. For each nonempty support add its outside rows to the first of its
+exclusion classes. Each added row conflicts with every other row on the
+column. The total number of classes over all columns equals the left
+side of the inequality. A strict deficit certifies unsatisfiability, and
+the capacity verifier checks the necessary exclusions in the raw clauses.
+\end{proof}
+
+With eleven disjoint forbidden pairs, the private column admits
+$3^{11}=177{,}147$ subsets. The former enumeration reaches its
+200,000-word limit on the satisfying instance and its one-column
+deficit. The matching construction uses 13,168 and 10,123 words,
+respectively. The latter proof bounds 28 demands by 27 classes.
+Coverage rises from 12 to 28 on 36 fresh controls. The expanded
+789-input panel has 427 checked models, 340 checked refutations and
+22 open inputs. Six new storage stops contain a single forbidden
+five-cycle along with disjoint pairs. On the cycle a matching gives
+three classes even though at most two rows can be occupied.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

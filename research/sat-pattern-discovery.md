@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Bound the occupancy of a private column
+
+When rows can share in only one column and its forbidden-pair graph is
+bipartite, matching gives both a maximum occupancy and a checkable upper
+bound. Disjoint supports let those optima add. This closes both open
+11-pair cases. A single five-cycle still forces the solver to enumerate
+compatible groups across the entire column.
+[Matching bound, one-clause repairs and the odd-cycle gap](private-column-packing.md).
+
 ## Split on three or more rows sharing a column
 
 Fix each large sharing group, then reuse the pair-to-column matching for

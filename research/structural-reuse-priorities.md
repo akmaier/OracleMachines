@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after recovering two-contact cycles
+## Current priority after conditioning on three contact rows
+
+All nine three-contact stops now have source-checked answers. Eighteen
+of 930 inputs remain open. Three new cases contain two 15-cycles with
+four contacts on each side. Even after one cross edge is removed, their
+cross exclusions alone require at least four deletions to leave degree
+at most two.
+
+**Recover complete cross exclusions between two contact sets.** An intact
+crossing permits at most one side to occupy contacts. Calculate the two
+capacities after omitting either side's contacts. If exactly one cross
+edge is missing, also permit both endpoints together and exclude the
+other contacts. Test the threshold, one-column deficit and single-clause
+repair. Measure recognition, proof checking and model construction as
+the contact sets grow, and retain the other 15 open inputs.
+[Source discovery and measured boundary](contact-cutsets.md).
+
+## Earlier priority after recovering two-contact cycles
 
 All three two-13-cycle cases now close. Nine new budget stops connect
 two odd cycles through three contact vertices on each side. The

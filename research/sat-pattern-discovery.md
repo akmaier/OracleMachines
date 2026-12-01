@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Condition a private column on three contacts
+
+Removing up to three rows can expose paths and cycles throughout a column.
+Trying their possible occupancies gives an exact maximum and closes all
+nine three-contact stops. The largest consecutive-contact pair seats
+13 rows, and removing one exclusion raises that to 14. Complete cross
+exclusions between larger sets of contacts suggest an alternative with
+only two cases. [Capacity proof, repairs and limits](contact-cutsets.md).
+
 ## Recover an odd cycle through two contact vertices
 
 Two chains of opposite length parity between the same branch vertices

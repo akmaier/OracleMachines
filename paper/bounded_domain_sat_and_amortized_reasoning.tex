@@ -21103,6 +21103,40 @@ the maximum from seven to six. Omitting positions 0, 2 and 4 still
 permits seven. These shapes require different bounds despite having
 the same number of contacts.
 
+\subsection{Conditioning a private column on three contacts}
+\label{sec:contact-cutsets}
+
+Let $G$ be the exclusion graph on one private sharing support. Seek a set
+$D$ of at most three rows such that $G-D$ has maximum degree at most two.
+If a vertex has three distinct neighbors, any admissible deletion must
+hit the vertex or one of those neighbors. Branching on these four rows
+gives at most $1+4+16+64$ search nodes. For each independent subset
+$S\subseteq D$ of occupied contacts, let $H_S$ be $G-D$ with the
+neighbors of $S$ removed. Its components are paths and cycles, including
+isolated vertices as paths. Consequently
+\[
+\alpha(G)=\max_{S}\left(|S|+
+  \sum_{P\text{ path in }H_S}\lceil |P|/2\rceil+
+  \sum_{C\text{ cycle in }H_S}\lfloor |C|/2\rfloor\right).
+\]
+Alternating placements realize every component bound. The private
+supports are disjoint, so their placements compose across columns.
+For a deficit the checker independently verifies the signed demands,
+the exclusions used by each block, and the component counts for each
+admissible $S$. Local bit masks record the exclusions still required
+during replay of the raw clauses.
+
+This closes all nine inherited three-contact stops. The consecutive
+15-cycle pair seats 13 rows on the special column. Removing one cross
+exclusion restores the fourteenth place. The intact shortage bounds
+36 demands by 35 places in 435,631 logical operations and 18,780 peak
+words including discovery and verification. Coverage on 27 new mixed
+and larger contact controls increases from 18 to 24. Across the 930
+inputs, cold replay verifies 522 models and 390 refutations. Three
+fresh stops join two 15-cycles through four contacts on either side.
+Their cross exclusions require at least four deletions to leave maximum
+degree two, even on the single-edge repair.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

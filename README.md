@@ -91,6 +91,11 @@ inputs now have checked answers.
 Allowing two attachment vertices closes the three remaining 13-cycle
 cases. This raises coverage from 18 to 36 on 45 fresh signed controls,
 and independent replay verifies 879 answers on the 903-input panel.
+Conditioning on up to three rows per private column closes the nine
+open three-contact cases. On the expanded panel, 912 of 930 signed
+inputs have checked answers. The three new open cases have four
+contacts on both sides of two 15-cycles.
+[Contact cuts and exact occupancy](research/contact-cutsets.md) ·
 [Two-contact cycles and the three-contact boundary](research/two-contact-cycles.md) ·
 [Cycle attachments and model repair](research/cycle-attachments.md) ·
 [Odd-cycle bounds and the remaining bridge cases](research/private-cycle-bounds.md) ·

@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Distinguish crossed matching permissions at the same row degrees
+
+The source-position experiment verifies all five archived dense deficits and
+19 of 30 fresh controls. Nine of the eleven fresh stops pass source
+verification at a larger budget. In the remaining two, equal degrees
+hide whether two exceptional columns support disjoint pairs of rows. Test a
+four-row boundary relation against the crossed shortage and its one-exclusion
+repair, charging discovery and source verification. [Benchmark and gap
+analysis](incident-positions.md).
+
 ## Select the signed clauses needed by a dense shortage certificate
 
 The narrow-separator experiment closes all nine archived sparse cases and

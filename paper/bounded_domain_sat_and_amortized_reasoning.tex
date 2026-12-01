@@ -21419,6 +21419,45 @@ Independent Z3 runs agree on the 54 controls and nine newly decided inputs.
 The expanded panel yields 750 models and 562 refutations on 1,317 inputs.
 The five remaining dense deficits stop at the work limit during checking.
 
+\subsection{Source positions and reduced capacity proofs}
+\label{sec:incident-positions}
+
+For a dense signed rectangle, index each binary exclusion at both of its
+demand literals, recording its position in the raw input. A literal with
+one excluded neighbor in every other demand proposes the members of a
+column. In demand order the exclusion degrees of those members give a
+cheap signature. The constructor reads a representative graph for each
+new signature. Equal signatures may conceal different permitted partners,
+so the constructor submits the resulting assignment or capacity proof
+to the independent signed-source checker. A failed candidate consumes
+work and yields no decision.
+
+If the proof has more disjoint demands than capacity groups, a singleton
+group can be removed with its demand. Delete that demand's remaining
+literals from all other groups. At least one group disappears, preserving
+the strict deficit. For the sixteen-cycle examples, the constructor
+omits five such demands and obtains 66 demands in 65 groups. The number
+of required signed clauses falls from 81,857 to 70,888. Discovery and
+verification together cost 1,971,694 operations on the shortage and
+1,971,656 after one exclusion is deleted. Equal degree signatures also
+let three representative graphs supply 36 columns on each 34-pair Hall
+instance. The nested and incomparable shortages take 1,909,763 and
+1,908,623 operations.
+
+Direct verification from one stored position per required clause was
+more expensive in the experiment. On the nested Hall input, extracting
+the 39,869 positions from the already constructed index costs 1,228,315
+operations. Verifying their contents and the input syntax costs 766,360.
+The ordinary streaming check costs 655,310. The checked portfolio uses
+the index for discovery and retains the earlier certificate formats.
+
+All 1,317 previous inputs and 19 of 30 fresh signed controls have checked
+answers under the common work and storage limits. The extended panel
+includes two 56-row formulas with four exceptional rows. Two columns can
+have identical degrees but admit different pairings on these four rows.
+Crossing the pairings prevents two disjoint placements. Deleting one
+exclusion permits them. Both cases remain open for the bounded portfolio.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

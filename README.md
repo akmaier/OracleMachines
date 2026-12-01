@@ -120,6 +120,10 @@ two fifteen-cycle cases and four 32-pair Hall cases. The portfolio now checks
 Narrow choice and Boolean separators close all nine archived sparse cases.
 The portfolio checks all 54 new signed controls and 1,312 of 1,317 inputs
 overall. Five dense shortages exceed the common work limit during checking.
+A signed occurrence index and smaller refutations close those five deficits.
+All 1,317 earlier inputs and 19 of 30 larger or edited controls now have
+checked answers, for 1,336 of 1,347 overall.
+[Source positions, smaller capacity proofs and equal-degree matching controls](research/incident-positions.md) ·
 [Reusable separator tables and five remaining dense deficits](research/metered-separators.md) ·
 [Repeated columns, nested pair domains and the sparse separator gap](research/triangular-exclusions.md) ·
 [Conditional occupancy across exclusion bridges](research/bridge-messages.md) ·

@@ -12,7 +12,22 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after closing the nine sparse gaps
+## Current priority after closing the five archived dense deficits
+
+A signed occurrence index and smaller capacity certificates close the five
+deficits. Every one of the 1,317 preceding inputs now has a checked answer.
+The extended benchmark decides 19 of 30 fresh controls, reaching 1,336 of
+1,347. Nine larger shortages, thresholds and edits have checked evidence at
+relaxed limits.
+
+**Distinguish equal-degree columns that permit different pairs.** At 56 rows
+the crossed-matching shortage and its one-clause repair both remain open at
+the relaxed limits. Just four exceptional rows determine the difference.
+Use occurrence positions to recover the actual partner relations, then test
+pair disjointness and certify the ordinary columns within the shared budget.
+[Source-position measurements and remaining cases](incident-positions.md).
+
+## Earlier priority after closing the nine sparse gaps
 
 Six choice-variable and three Boolean separator decisions close all nine
 historical sparse gaps. The same portfolio checks 54 of 54 signed controls,

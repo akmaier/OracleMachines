@@ -21208,6 +21208,49 @@ multiple partners at every contact of the intended partition. With those
 sides supplied, the checker bounds 40 demands by 39 places in both
 17-cycle shortages, within 17,525 peak words.
 
+\subsection{Discovering contact sides with a reduced SAT instance}
+\label{sec:contact-side-sat}
+
+Let $H$ be the vertices of exclusion degree greater than two in the
+private column of Section~\ref{sec:matching-crossings}. A Boolean
+variable for each contact assigns that contact to $L$ or $R$. For
+$v\in H$ write $d_v=|N(v)\setminus H|$. If $d_v>2$ the side partition
+is infeasible. Otherwise, for each $(3-d_v)$-subset $T$ of $N(v)\cap H$,
+put one all-positive clause and one all-negative clause on
+$\{v\}\cup T$. A monochromatic set witnesses three surviving excluded
+neighbors on the same side as $v$. Conversely, any residual degree
+violation yields such a set because vertices outside $H$ have degree
+at most two. The reduced formula therefore decides exactly whether both
+$G-L$ and $G-R$ can have maximum degree two. Construction takes
+polynomial time. Search on the side variables and expansion into
+bicliques still have exponential worst-case bounds. Infeasibility of
+the side formula leads to fallback on the source.
+
+The ten previously open multi-partner cases each use 12 Boolean
+variables and three to eight search nodes. All ten yield source-checked
+answers. Moving contacts between valid sides can reduce the number of
+mixed alternatives. On the 17-cycle shortage with six generating
+contacts per side and all opposite contacts permitted except their
+counterparts, the generating split has 62 maximal bicliques. The first
+discovered split has 22. Moving contacts yields a four-by-eight split
+with ten. All three bound 40 demands by 39 places. Across the 43
+benchmark inputs using Boolean partition discovery, tightening reduces
+the number of mixed alternatives from 1,554 to 1,082.
+
+There is also a multiway decomposition when the permission graph on
+$H$ is disconnected. Occupied contacts form a clique of permissions
+and lie within one connected component. If adjoining the noncontacts
+to each component gives exclusion degree at most two, the maximum
+over these path and cycle packings is exact. Three components suffice
+to certify a 45-demand, 44-place shortage on three 13-cycles for which
+the two-side formula is infeasible.
+
+Cold replay checks 612 models and 435 refutations on 1,065 signed
+inputs under the same budgets. An independent capacity calculation
+checks the labels on all 45 fresh controls. Three fresh cases with
+three permitted pairs linking the three groups exhaust the discovery
+budget. The other 15 open inputs predate these controls.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

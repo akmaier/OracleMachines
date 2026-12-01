@@ -101,6 +101,12 @@ Cold replay verifies 949 of 966 inputs, including 34 of 36 new controls.
 Recovering several permitted pairs closes both archived repairs. Six
 disjoint pairs require only five distinct residual packings on the
 17-cycle shortage. The expanded portfolio verifies 995 of 1,020 inputs.
+A Boolean side-assignment problem on 12 contacts closes all ten archived
+cases with several permitted partners. Factoring three separate contact
+groups also closes a 45-demand shortage. On the expanded panel, 1,047
+of 1,065 inputs have source-checked answers. The three new stops have
+three permitted pairs linking the groups.
+[Boolean contact partitions and three-group capacities](research/contact-side-sat.md) ·
 [Matching permissions, shared contacts and permitted squares](research/matching-crossings.md) ·
 [Whole-side omission and the two-pair boundary](research/crossing-contacts.md) ·
 [Contact cuts and exact occupancy](research/contact-cutsets.md) ·

@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Discover a small cover when three contact groups are linked
+
+Solving a smaller Boolean problem recovers both sides on all ten archived
+multi-partner stops. Disconnected contact permissions also admit one
+residual per component. Three permitted pairs can connect three groups
+without allowing any mixed placement of more than two contacts. Find
+and verify the few residuals covering these mixed and pure placements.
+[Side reduction, controls and remaining gaps](contact-side-sat.md).
+
 ## Recover several permitted pairs across the same column
 
 A pivot recovers both archived two-pair repairs. Isolated pairs can reuse

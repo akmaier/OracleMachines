@@ -12,7 +12,23 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after recovering several permitted pairs
+## Current priority after solving for contact sides
+
+On the frozen 1,020-input panel the new route closes all ten open
+multi-partner cases. On 45 additional inputs the portfolio checks 42.
+Choosing among valid side partitions reduces the mixed packings from
+1,554 to 1,082 on the 43 cases that use the Boolean reduction. Three
+disconnected groups also admit one packing each.
+
+**Recover the pure and mixed alternatives when sparse permissions join
+three groups.** Three linked 13-cycle controls remain open. With the
+generating groups known, three pure groups and three permitted pairs
+cover every placement. Recover candidate groups or clique covers from
+the clauses, verify completeness and compare end-to-end costs with the
+conditional six-alternative calculation. Retain the 15 earlier open
+inputs in the panel. [Proof, measurements and signed controls](contact-side-sat.md).
+
+## Earlier priority after recovering several permitted pairs
 
 Both archived two-pair repairs now close. The exact column bound also
 handles shared endpoints and permitted squares. Of 1,020 inputs, 25

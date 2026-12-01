@@ -114,6 +114,10 @@ Discovering the edges between exclusion blocks closes all nine archived chains.
 Conditioning on a connector row also handles rings with two distinct connector
 rows per block. The portfolio checks all 90 fresh controls, up from 19, and
 1,212 of 1,227 signed inputs overall.
+Indexing each exclusion once and reusing identical column graphs closes the
+two fifteen-cycle cases and four 32-pair Hall cases. The portfolio now checks
+1,249 of 1,263 inputs, including 31 of 36 fresh controls.
+[Repeated columns, nested pair domains and the sparse separator gap](research/triangular-exclusions.md) ·
 [Conditional occupancy across exclusion bridges](research/bridge-messages.md) ·
 [Contact neighborhoods and the remaining linked exclusions](research/contact-neighborhoods.md) ·
 [Boolean contact partitions and three-group capacities](research/contact-side-sat.md) ·

@@ -1,0 +1,50 @@
+{
+  "design": "Retain 1,227 signed inputs. Test 36 signed thresholds, shortages and single deletions on repeated cycles and pair domains. Compare column reuse and nested matching separately.",
+  "generated_sources": {
+    "path": "experiments/results/cnf-triangular-exclusions/controls.json.gz",
+    "sha256": "dd1b111eb2c96c3113cdfb8272fad3cc99b8ed612f76d1094b5a85ae7bcee622"
+  },
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "parent": {
+    "path": "experiments/results/cnf-bridge-messages/checkpoint.json",
+    "sha256": "a63fc59e3eeffdc242d7874b4e706dfe06a21e17183144332c3d8bb5f5b26065"
+  },
+  "parent_build": {
+    "path": "experiments/results/cnf-bridge-messages/build.json",
+    "sha256": "e5363880055495bb165714a534643044746382dcc5e26f3808801646f4299d79"
+  },
+  "parent_manifest": {
+    "path": "experiments/results/cnf-bridge-messages/manifest.json",
+    "sha256": "e177f7ec3aa48b48999029fbd3282f1de391f00e051d83a0b1afec3f45e8bf1b"
+  },
+  "parent_proofs": {
+    "path": "experiments/results/cnf-bridge-messages/proofs.json",
+    "sha256": "f01edc654c5751cc7b5c407c2a83b70ebc950405747ce0fe5e4589b66fd56ccb"
+  },
+  "parent_protocol": {
+    "path": "experiments/results/cnf-bridge-messages/protocol.json",
+    "sha256": "8b25ab753cfd3950be1234c69ece76802b7960b1d89edafa0726ee5fa9a37404"
+  },
+  "seed": 2026120120,
+  "separator_parents": [
+    {
+      "path": "experiments/results/cnf-choice-separator/checkpoint.json",
+      "sha256": "e1076a032e9ce6c0af92e1b472400a318e60e909c0d6182b6503e1ae94458b41"
+    },
+    {
+      "path": "experiments/results/cnf-boolean-separator/checkpoint.json",
+      "sha256": "985d64a2a2f0670b6e7c1278006209ea9db60876084ccff768fd7081b26a706a"
+    }
+  ],
+  "sources": {
+    "experiments/cnf_boolean_separator.py": "87a3e68937ea1ee0c86bcc6bdf2958c2b5d7ca54d98bf6ca8854c2074d403c65",
+    "experiments/cnf_choice_separator.py": "868b86f7f888e15fd228a16662b358a4d7065284f79a270251566c6767423bb4",
+    "experiments/cnf_triangular_exclusions.py": "611194cb05838b826680a1d341304225ec4aeaea977eb2cdbe4e107005365207",
+    "experiments/measure_cnf_triangular_exclusions.py": "c36ecd591301c8c87cd1fcd7694b26f555bda36ee7347f893e6de609d1df1989",
+    "solver/test_cnf_triangular_exclusions.py": "0c66d98e8ff41effc9108a4ccf90f2d6e9a4b235db12e3c221c89cc7defc4a6d"
+  }
+}

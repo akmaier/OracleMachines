@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Select narrow separator tables for the remaining sparse inputs
+
+A triangular index closes the six historical dense cases, including both
+fifteen-cycle inputs. Nine historical sparse cases still stop. In a separate
+source-only test the existing choice separator procedure checks six. The
+Boolean procedure checks all nine, including the three choice misses with
+separators of width at most four. The next coverage step is to meter these
+reductions under the active portfolio limits and independently check the
+resulting assignments or empty tables. Five further open shortages appear
+on larger dense controls. [Costs, controls and diagnostic](triangular-exclusions.md).
+
 ## Bind repeated exclusions more cheaply on large signed formulas
 
 Exclusion bridges and two-edge cuts reveal enough structure to close all

@@ -21344,6 +21344,45 @@ With a relaxed work cap their checked model and shortage require
 2,851,195 and 2,479,939 operations, respectively, including over
 1.1 million operations apiece to index exclusions.
 
+\subsection{Triangular exclusions and repeated resource domains}
+\label{sec:triangular-exclusions}
+
+Number the demands and store each binary exclusion as one bit at its
+later cell, indexed by the earlier row. Merge the smaller exclusion
+component into the larger one to maintain a directly accessible component
+identifier per cell. Once each recovered column has one cell in every
+row, a triangular mask sequence specifies its entire exclusion graph.
+Columns with equal sequences reuse a reconstruction in the same row
+coordinates while retaining their separate signed literals and capacity.
+Across 168 indexed inputs this reduces 5,280 reconstructions to 1,206.
+On the 163 completed indexed inputs it saves 1,634,447 logical operations
+including discovery and source verification.
+
+When admissible sharing pairs are disjoint, write $D$ for a pair's set of
+eligible columns. Suppose the distinct domains form an inclusion chain,
+and $p_D$ is the number of pairs with domains contained in $D$. Among
+$P$ pairs the maximum matching size is
+\[
+ P-\max\bigl(\{0\}\cup\{p_D-|D|:D \text{ in the chain}\}\bigr).
+\]
+Match greedily in nondecreasing domain size. A new class has access to
+all resources unused by the preceding prefix. Its unmatched count is
+therefore the greater of the old shortage and the new prefix shortage.
+The columns in a maximally short prefix together with the pairs outside
+it cover every edge. Incomparable domains retain the ordinary matching
+route. A SAT witness can specify a consistent set of signed literals
+hitting every non-tautological source clause.
+
+The two archived fifteen-cycle cases of Section~\ref{sec:bridge-messages}
+now take 1,557,519 operations for the model and 1,919,887 for the
+refutation. All four archived 32-pair Hall cases also fit the
+two-million-operation budget. The portfolio checks 31 of 36 fresh
+controls, up from seven. Cold replay checks 714 models and 535 refutations
+on 1,263 inputs. Five larger shortages still exceed the work cap.
+The nine remaining historical inputs admit small separator tables under
+the earlier methods' state limits. Bringing their construction and
+checking under the common work and storage limits remains open.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

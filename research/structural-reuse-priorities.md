@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after discovering the connecting exclusions
+## Current priority after closing the dense four-cycle and Hall cases
+
+Both fifteen-cycle cases and all four 32-pair Hall cases now fit the original
+two-million-operation limit. The current portfolio checks 1,249 of 1,263
+inputs. Reusing exact column graphs saves 1,634,447 operations on the 163
+completed cases that use the triangular index.
+
+**Bring narrow separator tables into the shared-budget portfolio.** Nine
+historical sparse inputs still exhaust its search budget. Under their own
+state limits, the archived choice-variable separator solver checks six and the
+Boolean separator solver checks all nine. On the three choice misses the
+Boolean separators have widths four, three and three. Select a representation
+from the clauses, enforce the current construction and verification budgets,
+and test signed relabelings and edits. The other five stops are new dense
+shortages whose proofs already verify at a relaxed cap. [Results, limits and
+separator diagnostic](triangular-exclusions.md).
+
+## Earlier priority after discovering the connecting exclusions
 
 Two local occupancy values per bridge close all nine archived chain cases.
 Conditioning on one row extends the rule to rings, including rings with no

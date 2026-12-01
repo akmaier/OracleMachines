@@ -12,7 +12,22 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after rotating the singleton on an odd cycle
+## Current priority after splitting on one chord
+
+The six previously open one-chord encodings now close. At the two larger
+control sizes, a second chord and a resource permitting three demands each
+leave open cases. The two-chord cases preserve the one-singleton invariant
+and offer a direct test of reuse beyond a single binary split.
+
+**Handle two interacting chords.** Split on use of one eligible pair,
+retain assignments for surviving pairs, and recover the cycle or paths
+in the remaining graph. Include a SAT control that requires both chords,
+a one-permission edit that restores a shortage, and intersecting chords
+that cannot both be used. Check the branch coverage against the raw clauses
+and measure how many Hall witnesses eliminate choices in multiple branches.
+[Single-chord results and remaining controls](singleton-chord.md).
+
+## Earlier priority after rotating the singleton on an odd cycle
 
 The three open inherited cycles now have checked models. On five fresh
 pool shortages, a bound shared across singleton choices replaces 65

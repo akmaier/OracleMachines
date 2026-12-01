@@ -20841,6 +20841,44 @@ candidate positions from 203 to 117 with matching reuse enabled. A single
 chord introduces alternative pairings, and the three larger satisfiable
 and three larger unsatisfiable chord controls still exhaust storage.
 
+\subsection{Splitting an odd cycle on one chord}
+\label{sec:singleton-chord}
+
+Suppose the odd component in Section~\ref{sec:singleton-cycle} is a
+cycle of length $2m+1$ with a single chord. Its two degree-three vertices
+identify the chord. The selected pairing either omits or uses this edge.
+Omission leaves the odd cycle. Use fixes the two endpoints as one pair
+and leaves two paths of opposite parity. Only the odd path can contain
+the singleton. In both branches the forced pairs on the even components
+continue to compete for the same columns.
+
+We index an assignment by the identities of the two demands. When the
+pairing changes, any surviving pair can keep its column. A deficient
+set of pairs also remains deficient wherever all its members are selected.
+The verifier reads the signed clauses once, bounds occupancy separately on
+each column, and checks column unions for the submitted witnesses. It
+checks coverage by deleting the singleton and, in the branch using the chord,
+its endpoints. Each residual run must have even length and pair from its end.
+
+The common pool bound now includes the chord's columns. Let $U$ be the
+column union of all cycle edges and the chord, and let $f$ be the number of
+forced pairs outside the cycle. If $t$ of those pairs already occupy distinct
+columns outside $U$, any subset $S$ of the fixed pairs has at least
+$|S|-(f-t)$ such columns available. When $|U|+t\geq m+f$, no such subset
+can witness a pool shortage. This permits an early exit from the pool test
+using the current partial matching.
+
+All six previously open one-chord encodings close. On 18 new one-chord
+controls, coverage rises from six to 18. Across 28 one-chord comparisons
+with the pool test disabled, carrying matches forward reduces augmentations
+from 2,909 to 821. With that reuse enabled, caching deficient sets reduces
+attempted matchings from 398 to 163. Witnesses from the chord-omitting
+branch also exclude 32 candidates using the chord. Checking previously
+assigned columns before rebuilding the outside matching saves 86,273
+logical operations across the 28 comparisons. The larger
+two-chord and triple-occupancy controls still exhaust storage. The full
+panel contains 368 checked models, 299 checked refutations and 28 open inputs.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

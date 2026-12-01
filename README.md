@@ -71,6 +71,9 @@ paths. On the largest new conflict, two shortages cover nine positions.
 Moving the singleton around an odd cycle closes the three remaining cycle
 cases. On a 17-vertex cycle, one bound on the resources needed by the cycle
 and its competing pairs replaces 17 separate shortage witnesses.
+Splitting on whether the pairing uses a chord closes the six remaining
+one-chord cases. Both branches reuse column assignments and shortage proofs.
+[Chord branches and their two-chord boundary](research/singleton-chord.md) ·
 [Odd-cycle rotation and shared resource bounds](research/singleton-cycle.md) ·
 [Singleton positions, matching reuse and the odd-cycle boundary](research/singleton-paths.md) ·
 [Demand shortages across partner choices](research/demand-resource-hall.md) ·

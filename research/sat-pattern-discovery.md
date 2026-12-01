@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Split on whether a chord is used
+
+When the odd cycle has one chord, omitting it leaves the cycle rule.
+Taking it fixes two demands on one column and leaves two paths of opposite
+parity. The singleton lies on the odd path. A Hall witness applies to both
+branches wherever its pairs remain selected. The six open one-chord
+encodings now have checked answers. The next coverage test is two chords
+whose choices affect each other.
+[Partition, independent replay and controls](singleton-chord.md).
+
 ## Rotate a singleton around an odd cycle
 
 Removing any vertex of an odd cycle leaves a unique pairing. Moving the

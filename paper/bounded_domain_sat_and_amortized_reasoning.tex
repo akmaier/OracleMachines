@@ -21012,6 +21012,38 @@ Coverage rises from 12 to 28 on 36 fresh controls. The expanded
 five-cycle along with disjoint pairs. On the cycle a matching gives
 three classes even though at most two rows can be occupied.
 
+\subsection{Odd exclusion cycles in a private column}
+\label{sec:private-cycle-bounds}
+
+Suppose the exclusion graph within a private sharing support is a
+disjoint union of bipartite components and simple odd cycles. The
+optimum adds across components. On a cycle of length $2k+1$, summing
+$x_i+x_{i+1}\leq1$ around the cycle gives $2\sum_i x_i\leq2k+1$.
+Alternating vertices attain the integer upper bound $k$. The matching
+construction of Section~\ref{sec:private-column-packing} handles each
+bipartite component. Disjoint sharing supports let the corresponding
+packings coexist, and the source clauses check the resulting model.
+
+A refutation partitions the literals of disjoint source demands into
+exclusive groups and odd cycles of bags. The checker verifies every
+exclusion within each bag and between consecutive bags, including
+the last and first. Each occupied bag thus contributes one true
+literal, and a cycle of $2k+1$ bags contributes at most $k$. Rows
+outside a private support conflict with all rows on the column and
+can join the first bag or an ordinary exclusive group. If the total
+bound is smaller than the number of demands, at least one demand
+must be false.
+
+For six disjoint pentagons the 17 ordinary columns span all 30
+demands. The remaining literal of each demand identifies the last
+column despite its disconnected exclusions. Its six cycles allow
+12 occupants. The resulting bound of 29 for 30 demands took
+260,420 logical operations and 14,786 peak words to discover and
+check. This case and all six open mixed five-cycle inputs close.
+All 767 earlier answers survive. The expanded panel has 450 checked
+models, 354 checked refutations and 18 open inputs. Three fresh
+storage stops join two 11-cycles with a single exclusion.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

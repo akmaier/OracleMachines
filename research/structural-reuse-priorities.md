@@ -12,7 +12,22 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after certifying private-column occupancy
+## Current priority after factoring private exclusion cycles
+
+The six mixed five-cycle cases and the six-pentagon deficit now close.
+Three fresh stops share one obstruction. A single binary exclusion joins
+two 11-cycles in a private column, sending discovery back to enumeration.
+
+**Split the exclusion graph at that bridge.** Dropping the bridge gives
+a sound sum of the two cycle bounds. For a model, rotate the selected
+vertices on one cycle so the two bridge endpoints are never selected
+together. Repeat after deleting one cycle edge, when the path on that
+side may force an endpoint. Check the threshold, the deficit and the
+one-edge repair directly on the signed sources and retain the other
+15 open cases in the comparison.
+[Odd-cycle results and the three bridge controls](private-cycle-bounds.md).
+
+## Earlier priority after certifying private-column occupancy
 
 Both 11-pair storage stops now close. Six new cases with one forbidden
 five-cycle and otherwise disjoint pairs still exhaust storage.

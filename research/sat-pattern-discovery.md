@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Factor odd cycles within a private column
+
+A simple odd cycle bounds how many rows a column can seat. Checking its
+edges lets the verifier use that bound alongside ordinary exclusive groups
+in the same proof. This closes the six mixed five-cycle inputs and the
+six-pentagon deficit. Joining two 11-cycles by one exclusion still sends
+discovery beyond the storage limit.
+[Proof, repairs and inherited results](private-cycle-bounds.md).
+
 ## Bound the occupancy of a private column
 
 When rows can share in only one column and its forbidden-pair graph is

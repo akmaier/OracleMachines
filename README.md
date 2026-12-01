@@ -82,6 +82,10 @@ models. Sixteen inputs remain open on the expanded 753-input panel.
 For private columns, a matching of forbidden pairs bounds how many rows
 can share. This closes both 11-pair cases within 13,168 storage words and
 raises coverage from 12 to 28 of 36 new controls.
+Factoring the exclusions within a private column closes all six open
+mixed five-cycle cases and the six-pentagon deficit. On the expanded
+panel, 804 of 822 inputs now have source-checked answers.
+[Odd-cycle bounds and the remaining bridge cases](research/private-cycle-bounds.md) ·
 [Private-column optima and source-checked deficits](research/private-column-packing.md) ·
 [Higher column occupancy and matching reuse](research/triple-occupancy.md) ·
 [Joint chords and odd-component certificates](research/singleton-partner-tree.md) ·

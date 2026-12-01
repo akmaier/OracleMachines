@@ -21073,6 +21073,36 @@ matching calculation. Three inputs with two distinct contact vertices
 on each of two 13-cycles still exceed storage. The full panel has 474
 checked models, 366 checked refutations and 18 open inputs.
 
+\subsection{Two contact vertices on an odd exclusion cycle}
+\label{sec:two-contact-cycles}
+
+Restrict the exclusion graph to the sharing support of a private column.
+Suppose an induced cycle of length $2k+1$ in this graph has edges to
+the remainder at just two cycle vertices. Removing both leaves paths
+of orders $a$ and $b$, allowing an empty path when the contacts are
+adjacent. As $a+b=2k-1$, their maximum independent sets occupy
+$\lceil a/2\rceil+\lceil b/2\rceil=k$ vertices. This attains the
+original cycle bound while avoiding all external exclusions.
+The recognizer follows degree-two chains from branch vertices. Two
+internally disjoint chains of opposite length parity with the same
+endpoints reveal such a cycle when it has no chord. Its capacity
+bound composes with the residual bound. To construct a model, swap
+signed row assignments into the alternating placements on the paths.
+Privateness ensures that the other columns retain their single
+occupancies. The original source checks the assembled placement.
+
+All three open two-13-cycle inputs now have verified answers. The
+shortage bounds 32 demands by 31 places. Discovery and checking took
+265,108 logical operations and 14,832 peak words for this refutation.
+Across 45 fresh controls coverage rises from 18 to 36. The panel now
+has 500 checked models, 379 checked refutations and 24 open inputs.
+Nine fresh stops have three contact vertices per cycle. When every
+pair of opposite contacts is excluded, one entire triple must be
+omitted. On a 15-cycle, omitting three consecutive vertices reduces
+the maximum from seven to six. Omitting positions 0, 2 and 4 still
+permits seven. These shapes require different bounds despite having
+the same number of contacts.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

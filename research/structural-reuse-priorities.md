@@ -12,7 +12,23 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after finding cycle attachments
+## Current priority after recovering two-contact cycles
+
+All three two-13-cycle cases now close. Nine new budget stops connect
+two odd cycles through three contact vertices on each side. The
+complete set of nine cross exclusions forces at least one side to avoid
+its triple. The resulting paths determine whether this loses one place.
+
+**Certify the alternatives for three contact vertices.** Detect the two
+rings and verify their actual cross exclusions. For complete contact
+sets, compute each side's occupancy when it omits all contacts and
+combine the two alternatives. For a single missing cross edge, include
+the possibility that both of its endpoints are occupied. Test separated
+contacts and consecutive contacts, the latter losing one place on the
+intact 15-cycle pair. Preserve the 15 earlier open cases in the comparison.
+[Proof, measurements and signed controls](two-contact-cycles.md).
+
+## Earlier priority after finding cycle attachments
 
 All three two-11-cycle bridge cases now close from the signed CNF. Three
 new stops connect two 13-cycles by exclusions at two distinct vertices

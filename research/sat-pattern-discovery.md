@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Recover an odd cycle through two contact vertices
+
+Two chains of opposite length parity between the same branch vertices
+can reveal an odd cycle. Removing the two contacts leaves enough room
+to attain its original capacity. All three two-13-cycle cases now have
+checked answers. With three contact vertices the price of avoiding them
+depends on their positions around the cycle.
+[Source discovery, capacity bounds and matched repairs](two-contact-cycles.md).
+
 ## Discover where an odd cycle meets the remaining exclusions
 
 An odd cycle can attain its maximum occupancy while avoiding any one

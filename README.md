@@ -57,8 +57,11 @@ closes **all 10** cases with two independent overlaps. When one extra sharing
 option joins them to a dense component, double occupancy forces the partners.
 Matching those pairs to resources brings coverage from **4 to 12 of 12**
 bridge cases. Trying the two alternating pairings of a single remaining
-cycle closes **all 10** inherited cycle controls, up from four. Adding a
-chord or a second cycle leaves 16 larger controls open.
+cycle closes **all 10** inherited cycle controls, up from four. Branching
+on each possible partner closes all 16 remaining chord and coupled-cycle
+cases. On a new ten-cycle shortage the tree repeats the same resource
+conflict across 1,024 leaves and exceeds the verification budget.
+[Partner branching, rollback and the shared-resource shortage](research/partner-search.md) ·
 [Alternating pairings and matching reuse](research/alternating-cycle.md) ·
 [Forced partners at double occupancy](research/forced-partners.md) ·
 [Component optima](research/component-matching.md) ·

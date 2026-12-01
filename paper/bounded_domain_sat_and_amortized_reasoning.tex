@@ -20713,6 +20713,40 @@ on the new controls. Two disjoint demand cycles sharing a resource give
 four pairing combinations. In each family the eight larger controls
 reach the fallback's storage limit.
 
+\subsection{Branching on partners with a reversible resource matching}
+\label{sec:partner-search}
+
+The same double-occupancy condition allows branching on a demand in an
+arbitrary residual partner graph. Choose a remaining demand of minimum
+degree and try each of its neighbors. Degree zero supplies a refutation,
+and degree one forces the next pair. Each selected pair must occupy a
+distinct resource. We maintain an injection of selected pairs into
+their supporting resources and search for an augmenting path on every
+addition. When the path exists, we record the prior owners of the
+resources that change. Restoring those entries after a failed branch
+recovers its parent's matching. When the search fails, the reached pairs
+form a Hall-deficient subset. All their resources have owners among the
+reached pairs, and the new pair has no resource.
+
+A refutation records the pivot, its list of partners, and a subtree for
+each choice. A leaf has either no available partner or a strict Hall
+shortage among pairs selected along that path. The verifier derives the
+permitted pairs from signed source clauses, checks the occupancy bound,
+and checks the coverage and shortages without running the matching search.
+On finding a complete matching the solver emits a model for the source.
+
+The chord and coupled-cycle panels each improve from four to twelve
+verified decisions. On the 45 tree comparisons completed in both modes,
+retaining resource assignments reduced augmentation attempts from 20,645
+to 2,681 and total logical work from 22,625,937 to 22,275,431.
+A new family exposes the remaining cost of branching. With ten cycles
+competing for a common pool, the shortage tree has 1,024 leaves. Its
+verification exceeds the combined two-million-operation limit. The raw
+permissions show that one demand from each cycle must use a resource
+from the same nine-element set, and no two of those demands can share.
+This gives a single shortage valid across all partner choices. Finding
+and checking such a set from the unlabelled source is the next experiment.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -5,6 +5,18 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Branch on every remaining partner of a saturated demand
+
+For any triangle-free, doubly occupied rectangle, a chosen demand must
+take one of its live partners. Extend the resource matching after each
+choice. A stranded demand or a set of selected pairs with too few
+resources closes that branch. Recording every choice and leaf gives a
+refutation that can be checked directly against the signed source.
+This closes all 16 inherited chord and coupled-cycle misses. A pool of
+ten cycles creates 1,024 repetitions of a shortage involving the same
+ten demands, making a single resource bound the next target.
+[Branch coverage, matching updates and measurements](partner-search.md).
+
 ## Match the two pairings of a residual even cycle
 
 After forced partners have been removed at double occupancy, a single simple

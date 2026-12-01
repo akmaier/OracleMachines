@@ -12,7 +12,29 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after matching one residual even cycle
+## Current priority after branching on demand partners
+
+All 24 inherited chord and coupled-cycle cases now have verified answers,
+up from eight. The partner search takes a demand with few remaining
+neighbors, checks every choice and rolls back resource assignments between
+siblings. All 14 new ring controls close. In the ten-cycle common-pool
+shortage it constructs 1,024 Hall leaves and runs out of work checking
+them. The source permissions reveal that ten mutually incompatible
+demands must draw their partners from just nine resources.
+
+**Find a resource shortage that holds across partner choices.** Under
+double occupancy, each demand must use a resource on which it can share.
+If several demands can never share with one another, they must occupy
+distinct resources. Compute the union of their possible sharing resources
+and test for a Hall shortage. Start with repeated resource sets, then
+test overlapping sets with different members. Bind the occupancy bound,
+the mutual exclusions and the union to raw source clauses. Compare the
+ten-cycle input with its one-permission repair and with a control where
+two selected demands can share. Include recognition and cold checking in
+the same budget. Slack and triple occupancy still require separate rules.
+[Partner search, projection evidence and measured limits](partner-search.md).
+
+## Earlier priority after matching one residual even cycle
 
 The two alternating pairings close all ten inherited simple-cycle controls
 and all 18 fresh ones. On those 28 inputs, sharing the initial forced-pair

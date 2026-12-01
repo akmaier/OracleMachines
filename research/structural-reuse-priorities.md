@@ -12,7 +12,26 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after checking a shortage across partner choices
+## Current priority after locating a singleton on a path
+
+The three open inherited slack paths now have checked models. On the 25
+new path controls the solver verifies all 15 SAT cases and all ten
+UNSAT cases. A Hall shortage among unchanged pairs can cover several
+singleton positions. The larger tests with an odd cycle or a permitted
+triple still exceed the storage limit.
+
+**Rotate the singleton around an odd cycle while reusing the matching.**
+Closing the path with one endpoint edge restores SAT on the five new
+cycle controls. The three larger models remain out of reach. Removing
+a candidate singleton leaves an even path with forced partners. Moving
+the singleton two vertices around an odd cycle changes one pair and
+eventually visits every vertex. Keep the assignments of surviving pairs,
+check the wraparound in an UNSAT certificate, and compare with full
+rebuilding. Include a resource-deficient cycle, its repair, and a
+control where a chord offers additional pairings.
+[Path proofs, ablations and remaining cases](singleton-paths.md).
+
+## Earlier priority after checking a shortage across partner choices
 
 The solver now discovers ten incompatible demands on nine resources from
 the signed clauses. This replaces 1,024 leaves with one checked shortage.

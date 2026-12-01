@@ -65,6 +65,10 @@ A single Hall certificate now identifies ten incompatible demands competing
 for nine resources directly from the clauses. It brings that case within
 budget and also works when different demands have different resource sets.
 All 20 new unequal-pool and crossing controls close, up from 16.
+When one demand must sit alone, parity determines which positions in a path
+can be the singleton. Matching the other pairs closes all three open slack
+paths. On the largest new conflict, two shortages cover nine positions.
+[Singleton positions, matching reuse and the odd-cycle boundary](research/singleton-paths.md) ·
 [Demand shortages across partner choices](research/demand-resource-hall.md) ·
 [Partner branching, rollback and the shared-resource shortage](research/partner-search.md) ·
 [Alternating pairings and matching reuse](research/alternating-cycle.md) ·

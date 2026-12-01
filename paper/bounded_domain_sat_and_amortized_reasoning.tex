@@ -20782,6 +20782,36 @@ had split. All twelve encodings then closed within budget. Across 603
 measured inputs, 314 checked models and 267 checked refutations fit the
 combined budget.
 
+\subsection{One singleton on a path of demand partners}
+\label{sec:singleton-paths}
+
+Consider a signed rectangle with $2w-1$ demands and $w$ resources.
+Form the union of the per-resource graphs of permitted sharing pairs.
+When this union is a disjoint collection of paths, choosing one true cell
+per demand forces exactly one singleton and $w-1$ pairs. Each odd path
+needs a singleton. On a unique odd path, removing the singleton must
+leave two even subpaths. For each eligible position all pairs are forced,
+and bipartite matching tests whether they can use distinct resources.
+A successful matching leaves a free column for the singleton.
+
+Moving to the next eligible position exchanges one pair. We keep the
+assignments for surviving pairs and augment from unmatched ones. If an
+augmentation fails, its Hall subset rules out all successive positions
+through the last position at which all pairs in that subset are unchanged.
+The verifier binds the path partition to raw clauses, checks the resource
+union of each Hall subset, and ensures that the covered intervals exhaust
+the possible singleton positions. Three or more odd paths give a direct
+parity refutation.
+
+The three previously open one-slack paths yield checked models. On the
+25 fresh path controls coverage increases from ten to 25. On 30 completed
+path comparisons, carrying assignments forward reduces augmentations from
+641 to 485. Reusing the interval of validity of each shortage reduces
+attempted positions from 83 to 37 with retained matching enabled. The
+largest path conflict needs two Hall witnesses for nine possible singleton
+positions. Adding a closing edge gives a satisfiable odd cycle in each of
+five controls. The three larger cycles still reach the storage limit.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

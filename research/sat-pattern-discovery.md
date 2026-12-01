@@ -5,6 +5,18 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Locate one singleton in a forest of paths
+
+One demand below double occupancy, paths of possible partners admit an
+exact split. Every odd path needs a singleton and only one singleton is
+available. Its removal must leave two even subpaths. Each eligible choice
+therefore forces the pairs that must occupy distinct resources. The solver
+preserves assignments for unchanged pairs and can use one Hall shortage to
+rule out several positions. All three larger inherited slack paths close.
+An added edge turns the odd path into a cycle, where every vertex becomes
+a possible singleton.
+[Singleton rule and boundary controls](singleton-paths.md).
+
 ## Find a shortage shared by every partner choice
 
 Under forced double occupancy, each demand must use a resource on which

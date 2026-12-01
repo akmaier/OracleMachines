@@ -21170,6 +21170,44 @@ models and 403 refutations on 966 inputs. The two new stops are repairs
 with two distinct permitted cross pairs. Both pairs can connect the same
 two sides, removing the bridge used in discovery.
 
+\subsection{Mixed placements across several permitted pairs}
+\label{sec:matching-crossings}
+
+In the setting of Section~\ref{sec:crossing-contacts}, suppose a contact
+has at most one permitted partner on the opposite side. Its own side
+can be recovered from its permitted contact neighbors by omitting at
+most one and adding at most two excluded contacts. An excluded neighbor
+outside the contacts reduces the allowance for additions by one. Test
+these candidate partitions by checking both residual degree bounds.
+For cross permissions forming a matching, every contact is an eligible
+pivot.
+
+For any submitted partition, a mixed independent set occupies a
+complete bipartite subgraph of the permission graph across $L,R$. When
+the permissions form a matching, try one forced pair per edge and reuse
+the maximum path packing whenever two pairs leave identical residual
+vertices. Without a permitted four-cycle, every mixed placement meets
+one side in a singleton and can be evaluated by fixing the center of a
+star. For general permissions, consider the two omissions and every
+maximal biclique $(A,B)$. Retain the noncontacts and $A\cup B$. Each
+retained contact has no cross exclusion in this induced graph, and its
+remaining degree is bounded by the appropriate whole-side omission.
+Noncontacts have degree at most two in the original support. Every mixed
+placement lies inside a maximal biclique and each residual optimum is
+attainable. Distinct nonempty intersections of permission neighborhoods
+give the candidate sides of these bicliques. Their number can reach
+$2^k-2$ when the only forbidden cross pairs on $k+k$ contacts form a
+perfect matching.
+
+Both archived two-pair repairs now have verified models, in 18,173 and
+27,385 peak words for cycles of lengths 13 and 17. On a six-pair
+17-cycle shortage, eight alternatives used five distinct path packings.
+Fresh signed coverage increases from 20 to 44 of 54. Cold replay verifies
+578 models and 417 refutations on 1,020 inputs. Ten fresh stops have
+multiple partners at every contact of the intended partition. With those
+sides supplied, the checker bounds 40 demands by 39 places in both
+17-cycle shortages, within 17,525 peak words.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

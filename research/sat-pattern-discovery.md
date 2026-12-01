@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Recover several permitted pairs across the same column
+
+A pivot recovers both archived two-pair repairs. Isolated pairs can reuse
+a path packing, and shared endpoints admit several opposite contacts in
+one placement. Complete bipartite subgraphs of the permission graph
+extend this calculation to permitted squares. Ten fresh stops isolate
+the cost of recovering the sides when each contact has multiple opposite
+partners. [Coverage, costs and the smaller side-assignment problem](matching-crossings.md).
+
 ## Recover two contact sets from their permitted pairs
 
 An intact crossing forces one side to omit all its contacts. A single

@@ -12,7 +12,27 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after recognizing complete contact crossings
+## Current priority after recovering several permitted pairs
+
+Both archived two-pair repairs now close. The exact column bound also
+handles shared endpoints and permitted squares. Of 1,020 inputs, 25
+remain open. Ten fresh stops have six contacts on each side and at least
+two opposite partners per contact. Their signed shortages can be checked
+when the generating sides are supplied.
+
+**Find the sides with a Boolean constraint per local degree violation.**
+Use a bit per contact. Reject a contact with more than two excluded
+neighbors outside the contact set. Given $d$ such neighbors,
+at most $2-d$ excluded neighbors may share that bit. Forbid each
+monochromatic set consisting of the contact and $3-d$ excluded contact
+neighbors. Break the symmetry between a partition and its complement.
+Compare discovery with the supplied-side checks on the two-partner cycles
+and complete permissions minus a matching. Measure both the reduced
+search and the number of distinct residuals; the six-by-six complement
+of a matching has 62 maximal bicliques. Retain the other 15 open inputs.
+[Discovery, verified costs and limits](matching-crossings.md).
+
+## Earlier priority after recognizing complete contact crossings
 
 All three four-contact stops now close. Recovery checks two possible
 omissions for a complete crossing and a third placement for a single

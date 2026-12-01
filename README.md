@@ -98,6 +98,10 @@ contacts on both sides of two 15-cycles.
 Recognizing complete cross exclusions closes all three four-contact
 cases. Two alternatives also suffice for four contacts opposite seven.
 Cold replay verifies 949 of 966 inputs, including 34 of 36 new controls.
+Recovering several permitted pairs closes both archived repairs. Six
+disjoint pairs require only five distinct residual packings on the
+17-cycle shortage. The expanded portfolio verifies 995 of 1,020 inputs.
+[Matching permissions, shared contacts and permitted squares](research/matching-crossings.md) ·
 [Whole-side omission and the two-pair boundary](research/crossing-contacts.md) ·
 [Contact cuts and exact occupancy](research/contact-cutsets.md) ·
 [Two-contact cycles and the three-contact boundary](research/two-contact-cycles.md) ·

@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Rotate a singleton around an odd cycle
+
+Removing any vertex of an odd cycle leaves a unique pairing. Moving the
+singleton two vertices at a time changes one pair and visits every vertex.
+The solver keeps the remaining resource matches and checks which singleton
+positions each Hall shortage covers. A second bound counts the resources
+available to the whole cycle and selected forced pairs. These rules close
+the three open odd cycles and all 20 new chord-free controls. One chord
+can introduce another pairing after the singleton is removed.
+[Rotation, source checking and controls](singleton-cycle.md).
+
 ## Locate one singleton in a forest of paths
 
 One demand below double occupancy, paths of possible partners admit an

@@ -20812,6 +20812,35 @@ largest path conflict needs two Hall witnesses for nine possible singleton
 positions. Adding a closing edge gives a satisfiable odd cycle in each of
 five controls. The three larger cycles still reach the storage limit.
 
+\subsection{Rotating a singleton around an odd cycle}
+\label{sec:singleton-cycle}
+
+Suppose the sharing graph consists of even paths and one cycle of length
+$2m+1$, with $2w-1$ demands and $w$ resources. If each column permits at
+most two demands, exactly one selected demand must sit alone, on the odd
+cycle. Every choice leaves a unique pairing. Advancing the singleton by
+two vertices exchanges one pair and visits every vertex of the cycle.
+Assignments for surviving pairs can be retained. A Hall shortage among
+selected pairs holds over the intersection of their cyclic intervals of
+activity. The verifier independently checks which deleted vertices force
+the submitted pairs and requires coverage of the entire cycle.
+
+Let $U$ contain the columns permitting at least one cycle edge. For any
+set $S$ of forced pairs on the even paths, the cycle and these pairs require
+$m+|S|$ distinct columns in $U\cup N(S)$. Matching forced pairs to
+columns outside $U$ can identify a deficient subset. The verifier checks
+the actual union against raw clauses. On a 17-vertex cycle, eight cycle
+pairs and nineteen forced pairs require 27 columns in a union of size 26.
+One witness replaces seventeen rotation-specific shortages.
+
+The three open inherited odd-cycle inputs now have verified models. On 20
+fresh chord-free cases coverage increases from eight to 20. On 25 cycle
+comparisons with the shared bound disabled, retaining assignments reduced
+augmentations from 2,108 to 636. Skipping covered positions reduced
+candidate positions from 203 to 117 with matching reuse enabled. A single
+chord introduces alternative pairings, and the three larger satisfiable
+and three larger unsatisfiable chord controls still exhaust storage.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

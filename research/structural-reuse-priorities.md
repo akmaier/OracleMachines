@@ -12,7 +12,23 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after locating a singleton on a path
+## Current priority after rotating the singleton on an odd cycle
+
+The three open inherited cycles now have checked models. On five fresh
+pool shortages, a bound shared across singleton choices replaces 65
+individual Hall witnesses with five proofs. Adding a chord leaves six
+larger cases open, including three SAT repairs and three UNSAT controls.
+
+**Split on whether the chord is used in the pairing.** With one singleton
+and a verified bound of two demands per column, a branch omitting the
+chord has the existing odd-cycle structure. A branch taking the chord
+fixes its endpoints as a pair and leaves two paths, exactly one odd.
+Reuse the forced path matches and the source scan across branches. Test
+both kinds of chord, bind coverage of both choices to the raw permissions,
+and compare with two chords and with a per-column triangle.
+[Odd-cycle certificates and measured boundary](singleton-cycle.md).
+
+## Earlier priority after locating a singleton on a path
 
 The three open inherited slack paths now have checked models. On the 25
 new path controls the solver verifies all 15 SAT cases and all ten

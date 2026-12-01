@@ -68,6 +68,10 @@ All 20 new unequal-pool and crossing controls close, up from 16.
 When one demand must sit alone, parity determines which positions in a path
 can be the singleton. Matching the other pairs closes all three open slack
 paths. On the largest new conflict, two shortages cover nine positions.
+Moving the singleton around an odd cycle closes the three remaining cycle
+cases. On a 17-vertex cycle, one bound on the resources needed by the cycle
+and its competing pairs replaces 17 separate shortage witnesses.
+[Odd-cycle rotation and shared resource bounds](research/singleton-cycle.md) ·
 [Singleton positions, matching reuse and the odd-cycle boundary](research/singleton-paths.md) ·
 [Demand shortages across partner choices](research/demand-resource-hall.md) ·
 [Partner branching, rollback and the shared-resource shortage](research/partner-search.md) ·

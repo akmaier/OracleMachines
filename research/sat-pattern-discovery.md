@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Match one singleton in a general sharing graph
+
+A virtual partner identifies the unmatched row. Real pairs retain their
+column assignments across branch choices. A learned shortage can refute
+all pairings if too many rows must remain unmatched outside its column
+pool. This closes the four open two-chord cases and all 28 new controls.
+The next gap is a true three-row sharing permission in one column.
+[Joint repairs, resource pools and odd components](singleton-partner-tree.md).
+
 ## Split on whether a chord is used
 
 When the odd cycle has one chord, omitting it leaves the cycle rule.

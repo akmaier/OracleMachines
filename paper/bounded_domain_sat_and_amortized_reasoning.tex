@@ -20879,6 +20879,49 @@ logical operations across the 28 comparisons. The larger
 two-chord and triple-occupancy controls still exhaust storage. The full
 panel contains 368 checked models, 299 checked refutations and 28 open inputs.
 
+\subsection{One singleton, interacting chords, and an odd-component certificate}
+\label{sec:singleton-partner-tree}
+
+Consider the same $2w-1$ demands and $w$ columns with a verified capacity
+of two per column. A near-perfect pairing must have its singleton in the
+unique odd component of the sharing graph. Adding a virtual partner
+adjacent to every vertex in that component gives an exact partition by
+partner choices. The pair incident to the virtual vertex identifies the
+singleton. A real pair requires a distinct supporting column, and a
+complete resource matching leaves one column free. A partial matching
+can be retained and restored at each branch. The number of branches can
+grow exponentially.
+
+A failed augmentation produces a group of selected pairs whose column
+union $U$ is too small. On another branch, any $|U|+1$ pairs whose
+domains lie in $U$ suffice for a refutation. There is also a test across
+all branches. Let $G$ have the real edges supported by at least one
+column outside $U$, and write $o(G-S)$ for the number of odd components
+after removing a set of rows $S$. The lower-bound direction of the
+Tutte--Berge formula \citep{berge1958couplage} implies that every
+matching in $G$ leaves at least $o(G-S)-|S|$ vertices unmatched.
+Indeed each odd component needs one vertex unmatched internally, and
+at most $|S|$ components can pair such a vertex with a removed row.
+A placement can pair at most $2|U|$ rows inside the pool and has one
+singleton. The strict inequality
+\[
+  o(G-S)-|S| > 2|U|+1
+\]
+therefore certifies unsatisfiability. We try the empty separator and
+the vertices adjacent to at least two leaves of $G$. The verifier
+reconstructs $G$ from the signed clauses and checks the submitted sets.
+
+On twelve linked four-cycles the pool contains 11 columns. Removing
+12 rows leaves 37 isolated vertices, giving a lower bound of 25 where
+only 23 rows can be accommodated. One added permission restores SAT.
+The certificate covers all 4,096 alternating-pairing choices and
+requires 898,424 operations for discovery and verification together.
+The run with only the empty separator exhausts its two-million-operation
+budget. The four previously open two-chord inputs and all 28 new controls
+now close. In 34 comparisons, retaining matchings reduces augmentations
+from 3,397 to 618 for the same 712 partner choices. The full panel
+contains 384 checked models, 315 checked refutations and 24 open inputs.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -21002,6 +21045,12 @@ Bergamaschi Ganapini, M., Campbell, M., Fabiano, F., Horesh, L., Lenchner, J., L
 Fast, slow, and metacognitive thinking in AI.
 \emph{npj Artificial Intelligence}, 1, 27.
 \href{https://doi.org/10.1038/s44387-025-00027-5}{doi:10.1038/s44387-025-00027-5}.
+
+\bibitem[Berge(1958)]{berge1958couplage}
+C.~Berge.
+\newblock Sur le couplage maximum d'un graphe.
+\newblock \emph{Comptes rendus hebdomadaires des s\'eances de l'Acad\'emie des sciences},
+247:258--259, 1958.
 
 \bibitem[Biere et~al.(2024)Biere, Faller, Fazekas, Fleury, Froleyks, and Pollitt]{biere2024cadical}
 Biere, A., Faller, T., Fazekas, K., Fleury, M., Froleyks, N., and Pollitt, F. (2024).

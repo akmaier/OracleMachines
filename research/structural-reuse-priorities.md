@@ -12,7 +12,23 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after splitting on one chord
+## Current priority after matching one singleton across interacting chords
+
+The four open two-chord inputs now close, including both SAT repairs. On
+twelve linked four-cycles a single 11-column pool and a 12-row separator
+rule out every pairing. Five of the remaining 24 open inputs have one
+demand below double occupancy and a column permitting a triple.
+
+**Split on use of a permitted triple.** Start with one such triple in
+one column and capacity two elsewhere. Cover pair-only choices in that
+column as well as the branch using the triple. After using it, the other
+columns have two slots of slack. Compare two singletons with one empty
+column, and carry assignments and shortage proofs for unaffected pairs.
+Test a model requiring the triple, an unsatisfiable near neighbor and a
+case with more than one permitted triple.
+[Singleton partner search and measured limits](singleton-partner-tree.md).
+
+## Earlier priority after splitting on one chord
 
 The six previously open one-chord encodings now close. At the two larger
 control sizes, a second chord and a resource permitting three demands each

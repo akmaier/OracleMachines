@@ -110,6 +110,11 @@ Covering placements through permitted contact pairs closes all three
 linked 13-cycle cases. Merging overlapping cases cuts the path packings
 from 2,508 to 965 on 155 inputs. The expanded portfolio verifies 1,113
 of 1,137 signed inputs.
+Discovering the edges between exclusion blocks closes all nine archived chains.
+Conditioning on a connector row also handles rings with two distinct connector
+rows per block. The portfolio checks all 90 fresh controls, up from 19, and
+1,212 of 1,227 signed inputs overall.
+[Conditional occupancy across exclusion bridges](research/bridge-messages.md) ·
 [Contact neighborhoods and the remaining linked exclusions](research/contact-neighborhoods.md) ·
 [Boolean contact partitions and three-group capacities](research/contact-side-sat.md) ·
 [Matching permissions, shared contacts and permitted squares](research/matching-crossings.md) ·

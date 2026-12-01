@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after covering linked contact groups
+## Current priority after discovering the connecting exclusions
+
+Two local occupancy values per bridge close all nine archived chain cases.
+Conditioning on one row extends the rule to rings, including rings with no
+articulation row. Independent replay checks 1,212 of 1,227 inputs. All 90
+new controls are decided, up from 19 with the previous rules. Across the
+99 bridge cases, 875 local queries use 392 distinct templates. End-to-end
+transfer saves 17,768 logical operations.
+
+**Reduce the cost of binding repeated exclusions to the signed source.** Of
+the 15 historical gaps, two have fifteen identical four-cycles and already
+admit short occupancy arguments. At a relaxed cap their model and shortage
+cost 2,851,195 and 2,479,939 operations. Exclusion indexing consumes over
+1.1 million in each. Test cheaper indexing and model construction, then
+replay both answers independently under the original two-million limit.
+[Bridge proofs, costs and remaining inputs](bridge-messages.md).
+
+## Earlier priority after covering linked contact groups
 
 The three archived 13-cycle stops now have source-checked answers.
 On 72 additional inputs the new portfolio checks 63, up from 24

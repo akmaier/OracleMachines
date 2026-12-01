@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Bind repeated exclusions more cheaply on large signed formulas
+
+Exclusion bridges and two-edge cuts reveal enough structure to close all
+nine archived chains and all 90 fresh tree and cycle controls. Fifteen older
+inputs remain open. Two contain fifteen disjoint four-cycles. Their optimal
+packing is known, but constructing and verifying the answers takes 2.85
+million and 2.48 million logical operations. Test whether the repeated
+exclusion structure can be indexed and checked within the existing
+two-million limit. [Results and profiles](bridge-messages.md).
+
 ## Compose conditional capacities across a small interface
 
 A cover discovered from signed clauses closes all three linked-group

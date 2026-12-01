@@ -21301,6 +21301,49 @@ raises the first connector-absent capacity to three and restores the
 missing place. Discovering and certifying the interfaces under the same
 resource limits remains open.
 
+\subsection{Conditional occupancy across exclusion bridges}
+\label{sec:bridge-messages}
+
+In a private column the largest independent set of its exclusion graph
+gives the largest joint placement. Removing bridges splits the graph
+into blocks joined in a forest. Root each tree. A child reports its
+unrestricted subtree capacity $F$ and the capacity $Z$ after forbidding
+its row at the parent bridge. Removing that row from a maximum placement
+shows $F-Z\in\{0,1\}$. Start the parent with the sum of all child values
+$F$. Selecting a parent row $v$ contributes one place and loses $F-Z$
+for each child attached there. If any attached child loses a place,
+omitting $v$ is at least as good. Delete all such rows and compute two
+local independent-set optima, unrestricted and with the parent-facing
+row forbidden. Trace the maximizing choices down the forest for a model.
+
+If there is no bridge, try conditioning on an articulation vertex.
+A ring with distinct connector rows can have no such vertex. Fix a
+fundamental cycle basis and label each edge by the cycles containing
+it. Two distinct edges with the same nonzero label form a cut, since
+every cycle meets the pair evenly and either edge lies on a cycle.
+Selecting an endpoint $v$ of a suitable cut gives the exhaustive cases
+$G-v$ and $G-N[v]$, adding one to the latter capacity. Each branch can
+expose a forest whose blocks admit the same local proofs.
+
+The checker reconstructs cross-block edges from signed clauses. It
+requires at most one edge from each block to later blocks and checks
+both occupancy alternatives where required. A local template contains
+a placement and an upper bound of equal size. Reuse requires equality
+of the complete induced adjacency under the supplied row ordering.
+
+This closes all nine linked chains of Section~\ref{sec:contact-neighborhoods}
+and all 90 new tree and cycle controls, of which the preceding portfolio
+decided 19. Removing two-edge cut discovery leaves the nine distinct-port
+rings unresolved. Across the 99 inputs using the new route, 875 local
+queries need 392 distinct templates. With numbering, transfer and
+verification charged, the net saving against rebuilding each proof is
+17,768 of 116,018,064 logical operations. Cold replay checks 690 models
+and 522 refutations across 1,227 inputs. Fifteen historical cases exceed
+the current portfolio limits. Two contain fifteen disjoint four-cycles.
+With a relaxed work cap their checked model and shortage require
+2,851,195 and 2,479,939 operations, respectively, including over
+1.1 million operations apiece to index exclusions.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

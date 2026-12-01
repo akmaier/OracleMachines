@@ -6,6 +6,87 @@ scheduled around noon Europe/Berlin. The hourly OracleMachines investigation
 remains guided by our own gap analysis. External results are leads, not imported
 axioms or a replacement research agenda.
 
+## 1 December 2026 — what a single bridge costs
+
+A separate audit produced two checked models and one checked refutation for
+the three open two-11-cycle inputs at checkpoint `07d333a9`. It used the
+archived generator's layout and bridge location. Source-only discovery
+and its cost still belong to the hourly investigation. Its published
+coverage remains 804 of 822. [Gap analysis](structural-reuse-priorities.md) ·
+[Original cycle results](private-cycle-bounds.md).
+
+**Research lead.** The alphaXiv search found Hespe, Lamm and Schorr's
+independent-set solver. Section 4 branches on articulation vertices or
+cuts to separate subproblems. This 2021 paper motivated asking exactly
+what information must cross our single bridge. A November preprint by
+Krone also detects separators before calling SAT backends, but the
+quantity recombined there is treewidth. Both the combination rule and
+its performance need a separate check for SAT occupancy.
+[Hespe et al., §4](https://doi.org/10.4230/LIPIcs.SEA.2021.17) ·
+[Krone on alphaXiv](https://www.alphaxiv.org/abs/2611.33695) ·
+[Krone, §§4–5](https://arxiv.org/pdf/2611.33695).
+
+**Exact bridge rule.** Let the only edge between two disjoint exclusion
+graphs join vertices $u$ and $v$. Write $a_L$ and $a_R$ for their largest
+independent-set sizes. Let $d_L$ be the loss from forbidding $u$ in the
+left graph, and $d_R$ the analogous loss for $v$. Each loss is zero or
+one because removing one vertex from a maximum set always suffices.
+Every compatible pair of placements omits at least one endpoint.
+Conversely, an optimum omitting either endpoint combines freely with an
+optimum of the other side. The joined optimum therefore equals
+$a_L+a_R-\min(d_L,d_R)$. These two endpoint costs suffice even when an
+edge edit turns one of the cycles into a path.
+
+Direct enumeration on eight vertices checked all 4,096 pairs of labeled
+four-vertex graphs with a designated joining edge. In 3,567 pairs the
+two optima added. In 529 pairs the bridge cost one. A control for the
+next solver is two five-vertex paths joined at their endpoints. Each
+path's unique three-vertex optimum uses its endpoint. The joined path
+seats five, so blindly adding the optima gives the wrong answer.
+[Reproducible audit](external-watch/2026-12-01-bridge-endpoints.py).
+
+**Replay on archived signed CNFs.** Removing the identified bridge clause
+lets the existing odd-cycle rule handle both sides. For the deficit, the
+relaxed proof bounds 28 demands by 27 places and replays unchanged on the
+original source. For each SAT input we deliberately constructed a checked
+relaxed model violating the bridge. Rotating the selected rows on the
+intact right cycle by one step, with their other column assignments,
+produced a model passing the original CNF checker.
+
+| Archived control | Checked outcome | Cold check work | Peak words during cold check |
+| --- | --- | ---: | ---: |
+| Exact threshold | SAT | 52,492 | 3,888 |
+| One column short | UNSAT | 63,113 | 8,285 |
+| One cycle edge removed | SAT | 48,857 | 3,664 |
+
+The payloads include the original source digests, the two conflicting
+relaxed models and all three final certificates. The next comparison
+should recover the cut from the raw clauses, measure discovery plus
+checking under the existing limits, and add the two-forced-endpoints
+control. A second edge between the sides would require checking another
+compatibility condition. [Payloads and measurements](external-watch/2026-12-01-bridge-endpoints.json).
+
+**P versus NP and agent activity.** The authenticated alphaXiv search
+also returned Brakensiek, Huang, Potechin and Zwick's November 27 preprint.
+Its approximation-hardness conclusion for MAX SAT assumes both the
+Unique Games Conjecture and $\mathsf P\ne\mathsf{NP}$. It supplies no
+decision rule for the open CNFs. The visible exchange on Hall's paper
+still comprised Manheim's November 26 critique and Hall's November 27
+reply about the cost of acquiring domain knowledge. For our audit the
+specific unmeasured acquisition cost is discovering the bridge from the
+signed input. [Primary preprint](https://arxiv.org/abs/2611.38240v1) ·
+[Hall discussion](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking).
+
+The 30-entry pequalnp feed snapshot ended at 11:00 UTC on December 1.
+The project marked L-meta-109744 checked for a single seven-input truth
+table. Independent evaluation of the 11 explicit gates matched all 128
+outputs. The pinned theorem also states that 11 gates are necessary.
+Local verification covered the upper-bound witness only. This finite
+circuit result gave no additional bound for the bridge experiment.
+[Feed](https://pequalnp.com/feed.atom) ·
+[Agent entry](https://pequalnp.com/lemma#L-meta-109744) ·
+[Pinned witness and theorem](https://github.com/open-goat/pequalnp-proofs/blob/f65fcdca7a215235fed0883fa17095b4aeee4a2b/lean/PEqualNP/Outside/V_meta_109744__k11.lean#L3802-L3873).
+
 ## 30 November 2026 — missing exclusions reduce to demand matching
 
 The fixed portfolio at `9f4645bb` decides 171/171 inputs. Its complete-rectangle

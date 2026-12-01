@@ -25,6 +25,10 @@ together. Repeat after deleting one cycle edge, when the path on that
 side may force an endpoint. Check the threshold, the deficit and the
 one-edge repair directly on the signed sources and retain the other
 15 open cases in the comparison.
+The daily watch used the known bridge to obtain source-checked evidence
+for all three cases. Its two-path control shows when joining the sides
+costs one seat. Measure the cost of finding the bridge without generator
+metadata. [Endpoint rule and saved evidence](pequalnp-watch.md#1-december-2026--what-a-single-bridge-costs).
 [Odd-cycle results and the three bridge controls](private-cycle-bounds.md).
 
 ## Earlier priority after certifying private-column occupancy

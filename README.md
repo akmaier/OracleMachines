@@ -106,6 +106,11 @@ cases with several permitted partners. Factoring three separate contact
 groups also closes a 45-demand shortage. On the expanded panel, 1,047
 of 1,065 inputs have source-checked answers. The three new stops have
 three permitted pairs linking the groups.
+Covering placements through permitted contact pairs closes all three
+linked 13-cycle cases. Merging overlapping cases cuts the path packings
+from 2,508 to 965 on 155 inputs. The expanded portfolio verifies 1,113
+of 1,137 signed inputs.
+[Contact neighborhoods and the remaining linked exclusions](research/contact-neighborhoods.md) ·
 [Boolean contact partitions and three-group capacities](research/contact-side-sat.md) ·
 [Matching permissions, shared contacts and permitted squares](research/matching-crossings.md) ·
 [Whole-side omission and the two-pair boundary](research/crossing-contacts.md) ·

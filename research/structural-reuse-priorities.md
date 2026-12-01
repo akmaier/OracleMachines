@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after solving for contact sides
+## Current priority after covering linked contact groups
+
+The three archived 13-cycle stops now have source-checked answers.
+On 72 additional inputs the new portfolio checks 63, up from 24
+with the preceding rules. On the 155 cases using the neighborhood
+cover, it reduces 2,508 path packings to 965 by merging domains.
+
+**Detect the interfaces between nearly independent exclusion components.**
+Nine new stops connect four components by three exclusions. Given the
+four connector rows, the largest shortage has the same two local
+capacities in every component and only two of the four connectors
+can be occupied. This bounds 50 demands by 49 seats. Find the bridges
+in the signed exclusion graph, compute the local optima for both
+connector occupancies, and verify their composition and witnesses.
+Retain the 15 earlier open inputs. [Proof, measured costs and supplied
+connector states](contact-neighborhoods.md).
+
+## Earlier priority after solving for contact sides
 
 On the frozen 1,020-input panel the new route closes all ten open
 multi-partner cases. On 45 additional inputs the portfolio checks 42.

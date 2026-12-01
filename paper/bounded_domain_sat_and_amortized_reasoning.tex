@@ -21251,6 +21251,56 @@ checks the labels on all 45 fresh controls. Three fresh cases with
 three permitted pairs linking the three groups exhaust the discovery
 budget. The other 15 open inputs predate these controls.
 
+\subsection{Covering contact placements by permitted pairs}
+\label{sec:contact-neighborhoods}
+
+In a connected component of a private column's exclusion graph, let
+$D$ contain the vertices of degree at most two and let $P$ be the
+permission graph on the other vertices, the contacts. Occupied contacts
+form a clique of $P$. Every clique containing a permitted pair $a,b$
+is contained in $\{a,b\}\cup (N_P(a)\cap N_P(b))$. Its other vertices
+also lie in a single connected component of the graph induced on these
+common neighbors, if there are any. Either observation supplies contact
+domains. If a domain together with $D$ induces exclusion degree at most
+two, its exact capacity and a maximizing placement follow from the
+existing path-and-cycle packing rule.
+
+Remove a permission edge once all remaining cliques containing it are
+covered. Inductively every uncovered clique uses only unremoved edges,
+so recomputing common neighbors in the smaller graph can yield further
+domains. Include singleton contacts with no permitted partner. Two domains
+can share one packing whenever their union with $D$ still has exclusion
+degree at most two. With $h$ contacts and $m$ permission edges, each
+edge settles once and contributes at most $\max(1,h-2)$ domains. With
+the singletons this gives at most $h+m\max(1,h-2)$ domains before
+merging. The maximum over the domains bounds every placement and is
+attained. Optima add across disconnected exclusion components.
+
+The checker verifies the component partition against the signed source.
+Within a component it verifies the capacity of every submitted domain and
+removes edges for which the full common neighborhood or each separate
+common-partner component is covered. Merely checking that every edge is
+in some domain would fail even on a triangle covered by its three
+individual edges.
+
+Six discovered domains suffice for each of the three linked 13-cycle
+cases left open in Section~\ref{sec:contact-side-sat}. One shortage
+requires 45 places and has capacity 44. Across 155 inputs using the
+cover, merging reduces path-and-cycle packings from 2,508 to 965.
+Fresh coverage increases from 24 to 63 of 72 controls, and cold replay
+checks 641 models and 472 refutations on 1,137 inputs.
+
+The nine new stops connect four exclusion components by three edges.
+A diagnostic given the generating components and their connectors
+recovers a two-state capacity for each component. On four 11-vertex
+components these capacities are two with the connector absent and three
+with it present. The connectors form a path, so at most two can be
+present. This reduces the independent sum of 12 to ten places in the
+column and gives 49 places for 50 demands. A single exclusion deletion
+raises the first connector-absent capacity to three and restores the
+missing place. Discovering and certifying the interfaces under the same
+resource limits remains open.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Compose conditional capacities across a small interface
+
+A cover discovered from signed clauses closes all three linked-group
+cases on three 13-cycles and scales to four groups. Joining four
+independent exclusion components by three new exclusions exposes the
+next gap. With the connector rows supplied, two local states recover
+the exact 49-place bound for 50 demands. Discover these interfaces and
+reuse conditional packings across them. [Proof and controls](contact-neighborhoods.md).
+
 ## Discover a small cover when three contact groups are linked
 
 Solving a smaller Boolean problem recovers both sides on all ten archived

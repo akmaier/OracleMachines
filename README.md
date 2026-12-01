@@ -56,8 +56,11 @@ Splitting on one competing demand pair brings a separate overlap panel from
 closes **all 10** cases with two independent overlaps. When one extra sharing
 option joins them to a dense component, double occupancy forces the partners.
 Matching those pairs to resources brings coverage from **4 to 12 of 12**
-bridge cases. Six larger controls with an even cycle remain open.
-[Forced partners and the cycle controls](research/forced-partners.md) ·
+bridge cases. Trying the two alternating pairings of a single remaining
+cycle closes **all 10** inherited cycle controls, up from four. Adding a
+chord or a second cycle leaves 16 larger controls open.
+[Alternating pairings and matching reuse](research/alternating-cycle.md) ·
+[Forced partners at double occupancy](research/forced-partners.md) ·
 [Component optima](research/component-matching.md) ·
 [Two-branch matching](research/pair-resource-split.md) ·
 [Pair-to-resource matching and its limits](research/pair-resource-matching.md) ·

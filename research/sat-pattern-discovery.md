@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Match the two pairings of a residual even cycle
+
+After forced partners have been removed at double occupancy, a single simple
+even cycle has exactly two perfect pairings. Each gives a bipartite matching
+problem with the same forced pairs. Both branches can start from one matching
+of those pairs and move them between resources during augmentation. All six
+open inherited cycle controls close. A chord introduces a third pairing in
+the new controls, and a second cycle introduces four combinations. The larger
+examples of each still reach the storage limit.
+[Proof, reuse comparison and controls](alternating-cycle.md).
+
 ## Force partners before assigning saturated resources
 
 When each resource can hold at most two demands and there are exactly two

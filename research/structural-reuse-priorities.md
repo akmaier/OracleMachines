@@ -12,7 +12,27 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after forcing partners at double occupancy
+## Current priority after matching one residual even cycle
+
+The two alternating pairings close all ten inherited simple-cycle controls
+and all 18 fresh ones. On those 28 inputs, sharing the initial forced-pair
+matching avoids 220 augmenting searches. Eight larger chord controls and
+eight larger coupled-cycle controls exhaust storage in the frontier fallback.
+Their demand graphs admit respectively three and four perfect pairings
+before assigning resources.
+
+**Branch on a residual demand's partner, then resume leaf removal.** Select
+a live demand with few choices, cover every remaining neighbor, and extend
+the common resource matching separately in each branch. The two cycles in
+the controls share a resource, so their pairing choices must be tested
+jointly. A proof must bind each neighbor set to the source and justify
+every failed branch. Compare the 16 open controls with two disjoint cycles
+on independent resources and a case with several cycles. Measure branch
+growth and the cost of copying or restoring the shared matching. The
+spare-capacity and triple-occupancy cases remain separate gaps.
+[Cycle proof and measured boundary](alternating-cycle.md).
+
+## Earlier priority after forcing partners at double occupancy
 
 All 12 inherited dense bridge cases now close. At double occupancy, repeatedly
 removing a demand with only one available partner can reduce the whole input

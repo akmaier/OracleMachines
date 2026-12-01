@@ -20682,6 +20682,37 @@ controls still exhaust storage. Other controls restore satisfiability
 either by allowing a triple or by removing one demand, leaving a slot
 free. Both edits invalidate the double-occupancy inference.
 
+\subsection{Two resource matchings for a residual even cycle}
+\label{sec:alternating-cycle}
+
+Under the double-occupancy conditions of Section~\ref{sec:forced-partners},
+suppose the remaining demand graph is one simple even cycle. Its first
+vertex can pair with either neighbor. In either case all subsequent
+cycle pairs are forced in alternation. Together with the previously
+forced pairs, each choice gives a fixed pairing of all demands.
+Assigning its pairs to distinct supporting resources is a bipartite
+matching problem. The two branches can start with copies of the same
+matching of forced pairs. An augmenting path may move a previously
+matched pair to a different resource.
+
+For UNSAT the evidence stores a cyclic order and a Hall-deficient subset
+for each of the two pairings. The checker binds the signed source rows,
+rules out triple occupancy, checks the preceding forced partners, and
+requires every residual permission to be a cycle edge. Thus every
+possible complete pairing belongs to one of the two branches. In each
+branch the union of resources supporting its submitted subset must be
+strictly smaller than that subset. SAT still requires a full assignment
+checked against the source clauses.
+
+All ten inherited cycle cases close, up from four, as do all eighteen
+new simple-cycle controls. On those 28 cases reusing the forced matching
+reduces augmenting searches from 751 to 531. Total measured work falls
+from 14,653,149 to 14,595,049 operations relative to rebuilding the common
+matching in each branch. Adding one chord gives three demand pairings
+on the new controls. Two disjoint demand cycles sharing a resource give
+four pairing combinations. In each family the eight larger controls
+reach the fallback's storage limit.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Preserve one exclusion between otherwise separable columns
+
+The shared-row solver distinguishes both 56-row crossed matching formulas
+and verifies 62 of 74 fresh controls. Four of the new controls differ from
+a checked SAT formula by one intercolumn exclusion. Direct enumeration shows
+that two additions block the only compatible pairing and two permit it.
+Test whether retaining the two named cell choices suffices to decide all
+four within the shared budget. [Signed controls and gap analysis](shared-row-boundary.md).
+
 ## Distinguish crossed matching permissions at the same row degrees
 
 The source-position experiment verifies all five archived dense deficits and

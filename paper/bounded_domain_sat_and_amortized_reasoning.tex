@@ -21458,6 +21458,40 @@ have identical degrees but admit different pairings on these four rows.
 Crossing the pairings prevents two disjoint placements. Deleting one
 exclusion permits them. Both cases remain open for the bounded portfolio.
 
+\subsection{Exact packing on shared rows}
+\label{sec:shared-row-boundary}
+
+Suppose the signed input consists of disjoint demand rows of width $w$
+and pair exclusions within columns of a proposed matrix. Choose one true
+cell per demand. In column $j$, the rows assigned there form a clique of
+the graph whose edges are pairs permitted to share that column. Selecting
+a clique $S_j$ of at least two rows saves $|S_j|-1$ places. Let $g$ be
+the maximum total saving over choices of at most one clique per column,
+with the chosen cliques disjoint across columns. With $h$ demands the
+input is satisfiable exactly when $h\leq w+g$. Any assignment yields the
+upper bound by counting its occupied columns. Conversely, place the
+selected cliques and assign the remaining rows to unused columns.
+
+The constructor proposes coordinates from a sampled forest of exclusions.
+The checker reads every signed clause, binds the demands to the proposed
+rows, and reconstructs the permitted pairs by clearing the exclusions
+from triangular bit masks. It enumerates cliques, then retains the maximum
+saving for each reachable set of used rows. Components of columns with
+disjoint sharing supports can be solved independently. Equal local graphs
+reuse the same clique table. The number of reachable row sets can grow
+exponentially.
+
+This procedure distinguishes the two 56-row cases of
+Section~\ref{sec:incident-positions}. The shortage takes 423,378 operations
+to discover and 1,184,447 to check. Deleting one exclusion gives a model
+in 1,606,361 combined operations. Both peak at 61,930 storage words.
+All sixty controls from the five packing families at 32, 56, and 60 rows are decided.
+The eight further 64-row controls exceed the common work cap. At both 32
+and 56 rows, adding a single exclusion between columns can block the only
+disjoint pairing or leave it feasible. Direct enumeration distinguishes
+these four cases, which remain open for the bounded portfolio. The expanded
+panel yields 1,400 checked answers on 1,421 inputs.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -123,6 +123,11 @@ overall. Five dense shortages exceed the common work limit during checking.
 A signed occurrence index and smaller refutations close those five deficits.
 All 1,317 earlier inputs and 19 of 30 larger or edited controls now have
 checked answers, for 1,336 of 1,347 overall.
+Checking which rows can share each column resolves both 56-row crossed
+matching cases. The portfolio now verifies 1,400 of 1,421 inputs, including
+62 of 74 fresh controls. A single exclusion between columns exposes the
+next structural gap.
+[Exact shared-row packing and cross-column controls](research/shared-row-boundary.md) ·
 [Source positions, smaller capacity proofs and equal-degree matching controls](research/incident-positions.md) ·
 [Reusable separator tables and five remaining dense deficits](research/metered-separators.md) ·
 [Repeated columns, nested pair domains and the sparse separator gap](research/triangular-exclusions.md) ·

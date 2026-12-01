@@ -12,7 +12,21 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after closing the five archived dense deficits
+## Current priority after distinguishing crossed row pairings
+
+Exact packing across shared rows decides the 56-row crossed shortage and its
+single-exclusion repair. The expanded portfolio verifies 1,400 of 1,421 inputs.
+Seventeen of the remaining cases have checked answers at larger budgets.
+
+**Carry one cross-column exclusion through the packing table.** At both 32
+and 56 rows, a single additional clause can block the only viable pair of
+placements or leave it intact. Record the choices of its two named cells
+while combining row sets, then bind the clause and the placement to the raw
+source. These four open cases test whether the rectangular decomposition
+survives a constraint between two of its columns.
+[Results, controls and signed examples](shared-row-boundary.md).
+
+## Earlier priority after closing the five archived dense deficits
 
 A signed occurrence index and smaller capacity certificates close the five
 deficits. Every one of the 1,317 preceding inputs now has a checked answer.

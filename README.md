@@ -85,6 +85,10 @@ raises coverage from 12 to 28 of 36 new controls.
 Factoring the exclusions within a private column closes all six open
 mixed five-cycle cases and the six-pentagon deficit. On the expanded
 panel, 804 of 822 inputs now have source-checked answers.
+Finding an attachment vertex directly in the exclusions closes both
+two-11-cycle models and their deficit. On the expanded panel, 840 of 858
+inputs now have checked answers.
+[Cycle attachments and model repair](research/cycle-attachments.md) ·
 [Odd-cycle bounds and the remaining bridge cases](research/private-cycle-bounds.md) ·
 [Private-column optima and source-checked deficits](research/private-column-packing.md) ·
 [Higher column occupancy and matching reuse](research/triple-occupancy.md) ·

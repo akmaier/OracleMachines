@@ -12,7 +12,22 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after factoring private exclusion cycles
+## Current priority after finding cycle attachments
+
+All three two-11-cycle bridge cases now close from the signed CNF. Three
+new stops connect two 13-cycles by exclusions at two distinct vertices
+on each side.
+
+**Recover an odd cycle with two attachment vertices.** Verify its cyclic
+edges and that all external contacts touch those two vertices. Removing
+both leaves paths whose alternating placements attain the original cycle
+bound. Use that placement to construct a source-checked model, and keep
+both cycle bounds for a deficit. Compare the exact threshold, deficit
+and one-edge repair. Include three contact vertices as a limit on the
+argument and preserve the other 15 open inputs.
+[Attachment proof, measurements and controls](cycle-attachments.md).
+
+## Earlier priority after factoring private exclusion cycles
 
 The six mixed five-cycle cases and the six-pentagon deficit now close.
 Three fresh stops share one obstruction. A single binary exclusion joins

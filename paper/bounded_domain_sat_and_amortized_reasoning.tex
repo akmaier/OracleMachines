@@ -21044,6 +21044,35 @@ All 767 earlier answers survive. The expanded panel has 450 checked
 models, 354 checked refutations and 18 open inputs. Three fresh
 storage stops join two 11-cycles with a single exclusion.
 
+\subsection{Discovering an odd cycle attached at one vertex}
+\label{sec:cycle-attachments}
+
+Let an induced cycle on $2k+1$ vertices in a private exclusion graph
+have all edges to the rest of the graph incident to one cycle vertex
+$u$. The cycle bound is $k$, and the path obtained by removing $u$
+attains $k$. Every independent set of the remaining graph can therefore
+be joined to a maximum cycle packing that avoids $u$. The optimum is
+additive across this cut. The solver detects it by following degree-two
+chains from a branch vertex until one returns to that vertex with odd
+length. Removing the detected cycle can expose another such cut.
+
+A deficit on the relaxed graph has a valid certificate on the original
+source. For a model, rotate the assignments on each detached cycle that
+occupies its attachment vertex. Its predecessor is unoccupied on this
+column. Moving entire row assignments preserves all other column
+capacities because the sharing supports are private. The original signed
+clauses check the final witness.
+
+This source-only rule closes all three open inputs with two 11-cycles
+joined by a bridge. The exact threshold, deficit and one-clause repair
+use 15,719, 11,558 and 14,758 peak words respectively, including
+verification. The deficit bounds 28 demands by 27 places. On 36 new
+controls, coverage rises from 24 to 33 at the fixed budgets. Two odd
+paths joined at forced endpoints retain the bridge in the bipartite
+matching calculation. Three inputs with two distinct contact vertices
+on each of two 13-cycles still exceed storage. The full panel has 474
+checked models, 366 checked refutations and 18 open inputs.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

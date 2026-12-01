@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Discover where an odd cycle meets the remaining exclusions
+
+An odd cycle can attain its maximum occupancy while avoiding any one
+specified vertex. When every edge leaving the cycle touches that vertex,
+the solver can reuse the independent cycle bound and rotate a model to
+respect the original clauses. This brings all three 11-cycle bridge
+cases within budget and extends to chains and multiple exclusions at one
+vertex. Two distinct attachment vertices on each of two 13-cycles still
+exceed storage. [Discovery rule and comparisons](cycle-attachments.md).
+
 ## Factor odd cycles within a private column
 
 A simple odd cycle bounds how many rows a column can seat. Checking its

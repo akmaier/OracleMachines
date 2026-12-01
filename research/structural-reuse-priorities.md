@@ -12,7 +12,23 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after conditioning on three contact rows
+## Current priority after recognizing complete contact crossings
+
+All three four-contact stops now close. Recovery checks two possible
+omissions for a complete crossing and a third placement for a single
+permitted cross pair. Fresh coverage rises from 12 to 34 of 36. Of the
+17 remaining stops, two are repaired four-by-four crossings with two
+permitted pairs at distinct endpoints.
+
+**Recover crossings whose permitted pairs form a matching.** Each placement
+using contacts on both sides must use exactly one matched pair. Check
+the two omissions and one residual per matched pair. Find the sides even
+when neither permitted cross edge is a bridge, and charge for that search.
+Compare the two open repairs, intact shortages, and controls with two
+permissions sharing an endpoint. Preserve the other 15 open inputs.
+[Discovery, proof and measured limits](crossing-contacts.md).
+
+## Earlier priority after conditioning on three contact rows
 
 All nine three-contact stops now have source-checked answers. Eighteen
 of 930 inputs remain open. Three new cases contain two 15-cycles with

@@ -95,6 +95,10 @@ Conditioning on up to three rows per private column closes the nine
 open three-contact cases. On the expanded panel, 912 of 930 signed
 inputs have checked answers. The three new open cases have four
 contacts on both sides of two 15-cycles.
+Recognizing complete cross exclusions closes all three four-contact
+cases. Two alternatives also suffice for four contacts opposite seven.
+Cold replay verifies 949 of 966 inputs, including 34 of 36 new controls.
+[Whole-side omission and the two-pair boundary](research/crossing-contacts.md) ·
 [Contact cuts and exact occupancy](research/contact-cutsets.md) ·
 [Two-contact cycles and the three-contact boundary](research/two-contact-cycles.md) ·
 [Cycle attachments and model repair](research/cycle-attachments.md) ·

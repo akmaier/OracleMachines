@@ -21137,6 +21137,39 @@ fresh stops join two 15-cycles through four contacts on either side.
 Their cross exclusions require at least four deletions to leave maximum
 degree two, even on the single-edge repair.
 
+\subsection{Omitting one side of a contact crossing}
+\label{sec:crossing-contacts}
+
+Let $L,R$ be disjoint sets of contacts in a private column's exclusion
+graph $G$. Suppose $G-L$ and $G-R$ both have maximum degree at most two.
+If every pair in $L\times R$ is excluded, an independent set must omit
+one whole side. Hence $\alpha(G)=\max\{\alpha(G-L),\alpha(G-R)\}$.
+If precisely one pair $(a,b)\in L\times R$ may share, every independent
+set meeting both sides contains $a,b$ and no other contact. A third
+candidate for the maximum is
+\[
+  2+\alpha\bigl(G-(L\cup R\cup N(a)\cup N(b))\bigr).
+\]
+Each term reduces to paths and cycles. The number of alternatives is
+independent of the sizes of $L,R$.
+
+Discovery examines the graph of permitted pairs among rows of exclusion
+degree greater than two. When each side is connected within this
+permission graph, either the sides are distinct components or their
+single permitted pair is a bridge. A spanning tree yields candidate
+splits. The recognizer verifies cross permissions and residual degrees.
+For a deficit the checker reads the signed demand matrix and both
+contact sets, reconstructs the exclusions from source clauses and counts
+each residual component independently.
+
+All three four-contact stops on two 15-cycles close. The shortage
+bounds 36 demands by 35 places in 443,439 logical operations and 16,750
+peak words. Allowing one interior pair restores the lost place. On 36
+new controls coverage increases from 12 to 34. Cold replay checks 546
+models and 403 refutations on 966 inputs. The two new stops are repairs
+with two distinct permitted cross pairs. Both pairs can connect the same
+two sides, removing the bridge used in discovery.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

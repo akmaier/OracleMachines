@@ -5,6 +5,13 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Recover two contact sets from their permitted pairs
+
+An intact crossing forces one side to omit all its contacts. A single
+permitted cross pair adds one placement to check. This closes the three
+four-contact cases on two 15-cycles and extends the same rule to wider
+and unequal contact sets. [Proof and signed controls](crossing-contacts.md).
+
 ## Condition a private column on three contacts
 
 Removing up to three rows can expose paths and cycles throughout a column.

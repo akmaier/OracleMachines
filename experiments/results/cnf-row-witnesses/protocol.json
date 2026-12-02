@@ -1,0 +1,21 @@
+{
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "parent": {
+    "path": "experiments/results/cnf-anonymous-rows/checkpoint.json",
+    "sha256": "ae7d7b8475bf245ead490026b1c2f4970c8a841b2185d71e3010f961f983825a"
+  },
+  "policy": "Signed binary exclusion presence, sorted by training literals; at most eight clause pairs. A tie keeps the proposed row order. Fresh panels insert one cross-column exclusion on one of two independently chosen rows.",
+  "sources": {
+    "experiments/cnf_row_witnesses.py": "1c1704c005cf830b0fab7aa43470e796443dd7f5575e090b2f244365a72cda5c",
+    "experiments/measure_cnf_row_witnesses.py": "c171c0dd2425ddeb9d0a4183f2af1177630256004666d9fb8ac8fbadfad28e38",
+    "solver/test_cnf_row_witnesses.py": "3b7f5f4312a9292aeddbeabd90cb526c7c8ca7b0e54871a3814bb3726df0b4fc"
+  },
+  "watch": {
+    "path": "research/external-watch/2026-12-02-training-row-witnesses.json",
+    "sha256": "016b07f9ced7e983e354f4d3c223a6aa9a08a4984d492c238ba20baf7ac4dc0a"
+  }
+}

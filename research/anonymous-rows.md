@@ -34,3 +34,5 @@ The twelve-template bank occupies 64,220 words. With it available, the 36 archiv
 Storing the recovered signed coordinates as a patch costs 132 or 134 words for one row and 258 or 262 words for two, depending on row width. Storing the full matrix costs 4,626 or 4,696 words. [Encoding](../experiments/cnf_anonymous_rows.py) · [Patches](../experiments/results/cnf-anonymous-rows/patches.json).
 
 Reproduce all four panels and the independent replay with `python3 -m experiments.measure_cnf_anonymous_rows /tmp/anonymous-rows-run`, using a new destination directory. Two complete runs produced byte-identical result files. [Checkpoint](../experiments/results/cnf-anonymous-rows/checkpoint.json).
+
+The follow-up asks whether a clause from training can identify a row during a bounded query even when the solver has never seen the pre-renaming target. [Training witnesses and held-out edits](training-row-witnesses.md).

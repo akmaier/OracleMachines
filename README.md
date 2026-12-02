@@ -167,7 +167,11 @@ Renaming an entire row also gives 36/36 in-budget decisions and all 2,280
 signed coordinates. With two wholly renamed rows, 36 targets each admit two
 different signed renamings that reproduce every clause. On a further 36,
 one clause from the exact pre-renaming source distinguishes the two row orders in replay.
+The bank now recovers those 36 row orders using up to eight pairs of training
+clauses within the query budget. On 36 controls where a new exclusion breaks a
+previous row symmetry, the training evidence gives a tie in every case.
 The bank misses all 72 fully fresh labelings.
+[Training witnesses on renamed rows and held-out edits](research/training-row-witnesses.md) ·
 [Whole-row recovery and indistinguishable signed maps](research/anonymous-rows.md) ·
 [Quarter-row recovery and query costs](research/quarter-renamed-cells.md) ·
 [Four-cell matching and misleading exclusions](research/four-renamed-cells.md) ·

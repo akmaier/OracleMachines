@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after recovering whole-row replacements
+## Current priority after testing training clauses on renamed rows
+
+The bounded solver now recovers the historical order on all 36 archived distinguishable pairs using training clauses. Adding the orientation check costs 0.19% in aggregate on the 72 archived two-row queries, plus a one-time scan of twelve donor formulas. A new exclusion can make two rows distinguishable in the target even when the training evidence gives them equal scores. Keep the tie explicit and score the SAT certificate independently. [Held-out edits, control cases and measured costs](training-row-witnesses.md).
+
+Next address the 72 fully fresh labelings, where the bank fails to nominate any donor. Test a label-independent first pass on the shuffled cases. Use demand widths and the distribution of binary-exclusion degrees within demands to shortlist templates. Record how often the correct family survives, how many candidates collide, and how much budget remains for column recovery and full verification. Include distinct SAT and UNSAT inputs with equal dimensions. A shortlist is progress on retrieval. Count a solved input only after raw-source replay and judge correspondences up to verified symmetries.
+
+## Earlier priority after recovering whole-row replacements
 
 The other 69 demands identify the donor when one row loses every name. On the archived shuffled panel this brings in-budget coverage from 0/36 to 36/36 and recovers all 2,280 signed coordinates. With two wholly renamed rows, the verifier decides all 72 queries across two panels. On 36 genuinely symmetric pairs, two different signed maps reproduce the entire target. On the other 36, one binary clause from the exact pre-renaming source distinguishes the row orders, while the bank-only matcher recovers the historical order in 16. [Whole-row results, costs and independent replay](anonymous-rows.md).
 

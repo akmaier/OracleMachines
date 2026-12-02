@@ -21919,6 +21919,37 @@ all 36, recovering all 4,560 signed cells. Each selected map reproduced every
 target clause with its multiplicity. This orientation check requires the
 held-out source and its cost is additional to the reported query work.
 
+A second experiment uses only training formulas to rank the two candidate
+orders during the query. For each of twelve donor matrices we retain the
+exceptions to complete within-column exclusion and absent cross-column
+exclusion between different rows. The 1,476 exceptions take one packed word
+apiece. The tables increase the resident bank from 64,220 to 65,796 words
+and require 20,541,084 additional one-time operations. A donor clause
+present in one row order and absent in the other supplies a pair to inspect
+in the target. For up to eight such pairs, in the order of the present
+signed clauses in training, the verifier compares the two presences in its
+already reconstructed target relations. Repeated clauses have the same
+weight as a single occurrence.
+
+On the 36 archived asymmetric pairs this ranking selected the historical
+order in every case, recovering 4,560 signed cells. On the 36 symmetric
+pairs every ranking tied. Together these 72 queries used 260,668 more
+operations than the earlier matcher (0.19\%).
+The orientation can be misleading under edits. If the sole distinguishing
+exclusion is deleted, the scores tie. Replacing it by its row-exchanged copy
+makes the opposite order agree with training. The SAT decision continues to
+depend on checking the complete target under the proposed coordinates.
+
+We also generated 72 fresh recodings with a single new cross-column
+exclusion touching one renamed row. Among 36 independently chosen pairs
+already distinguishable before this edit, training favored the correct
+order in 33 cases and tied in three. Among 36 pairs interchangeable before
+this edit, training tied on every case, although the edit distinguishes
+the rows in the target. Using every training witness in offline replay
+resolved none of these ties. All 144 queries across the four panels produced
+checked decisions, using at most 1,968,550 operations and 189,084 live
+words. These bounds include the resident bank.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

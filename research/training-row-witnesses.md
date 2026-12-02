@@ -1,0 +1,34 @@
+# Identifying two renamed SAT rows from a training formula
+
+On the 36 archived shuffled formulas with distinguishable rows, up to eight pairs of binary clauses from training identify all 4,560 renamed signed coordinates within the original query limits. The earlier matcher recovered the historical order in 16 of these cases. The new queries receive the template bank and the raw target. The original held-out formula and the generating map enter only during independent replay. [Earlier matcher](anonymous-rows.md) · [Offline comparison that motivated the test](pequalnp-watch.md#2-december-2026--which-training-clauses-still-identify-a-renamed-row).
+
+## Storing and checking a training witness
+
+For each learned matrix the bank stores the exceptions to two defaults. Choices in one column and different rows ordinarily exclude each other. Choices in different rows and different columns ordinarily do not. A missing same-column exclusion or an extra cross-column exclusion takes one packed word. Reacquiring these relations from all twelve raw training formulas costs 20,541,084 operations in addition to the 22,411,513 for the original templates. The 1,476 exceptions and their tables add 1,576 resident words, bringing the bank to 65,796 words. Each query starts with that same bank. [Acquisition and per-query ledger](../experiments/results/cnf-row-witnesses/build.json).
+
+The surviving names identify 68 of the 70 rows. The earlier column matcher and its full-source checker place the two anonymous rows provisionally and repair their columns where possible. Exchanging the two candidate rows takes each training exclusion to a partner. Only pairs with one exclusion present and its partner absent can vote. The matcher sorts those pairs by their present signed clause in donor coordinates and takes up to eight. The existing verification pass has already reconstructed the target's same-column permissions and cross-column exclusions. Two lookups tell whether the training distinction survives, reverses or disappears. The signed sum determines the preferred order. On a tie the solver records the tie and keeps its deterministic order. It exchanges the stored rows and SAT placements together when the opposite order wins. [Matcher](../experiments/cnf_row_witnesses.py).
+
+The vote uses the presence of distinct inter-row exclusions. Repeating an exclusion does not give it extra weight. A duplicate-sensitive comparison can distinguish some additional historical labelings. Tests include a case distinguished solely by multiplicity, and cases where an exclusion survives, vanishes or moves to the other row. In the last case the preferred historical order is wrong even though the SAT decision and model still check. [Regression controls](../solver/test_cnf_row_witnesses.py).
+
+## Held-out edits and cost
+
+Each panel contains 36 queries over the same base formulas. The two archived panels reproduce the prior raw CNFs. For each fresh panel we independently chose a different pair of rows, added a cross-column exclusion from one row to an anchored third row, generated fresh signed names and shuffled the clauses and literals. The partner exclusion was absent before the edit. The edit therefore distinguishes the rows even when their exchange previously preserved the complete clause multiset. The historical correspondence and the two possible orders can be scored independently of the SAT decision. [Generator and independent replay](../experiments/measure_cnf_row_witnesses.py).
+
+| Two-row panel | Checked SAT/UNSAT | Correct training preferences | Ties | Maximum query operations | Peak live words |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Archived distinguishable pair | 36/36 | 36 | 0 | 1,968,550 | 189,076 |
+| Archived interchangeable pair | 36/36 | 0 | 36 | 1,959,782 | 189,076 |
+| Fresh distinguishable pair, then edited | 36/36 | 33 | 3 | 1,949,850 | 189,084 |
+| Fresh interchangeable pair, first distinguished by the edit | 36/36 | 0 | 36 | 1,946,061 | 189,084 |
+
+Every nonzero preference in these panels agreed with the generating order. The deterministic order chosen on a tie also happened to match one of the three fresh distinguishable cases and 17 of the 36 cases first distinguished by the edit. Those coincidences supply no evidence of historical identity. In all 144 queries, every signed column was correct up to the single choice between the two row orders. The 72 new insertions all preserved the previous SAT or UNSAT verdict on these inputs.
+
+All four panels give 24 independently checked UNSAT decisions and 12 SAT models apiece. The full verifier rechecks the decoded patch using every raw clause. It also checks both SAT placements in the target and original labeling. A separate raw-clause calculation reconstructs the witness votes without calling the matcher or reading its index. [Saved correspondence patches](../experiments/results/cnf-row-witnesses/patches.json) · [Independent replay](../experiments/results/cnf-row-witnesses/replay.json).
+
+On the 72 archived queries the added orientation work totals 260,668 operations (0.19% above the earlier matcher). Both acquisition passes together cost 42,952,597 operations. The two million operations and 200,000 live words are per-query bounds, with the whole bank resident. The acquisition cost is paid separately. [Build ledger](../experiments/results/cnf-row-witnesses/build.json).
+
+On the fresh distinguishable panel, the first one, two, four and eight clause pairs identify 29, 32, 32 and 33 historical orders. Using every training pair in offline replay leaves the same three ties. Two of their donors supply no distinguishing pair. In the third case the available pairs give no net preference. On the panel first distinguished by the edit, 35 donors supply no distinguishing pair and the remaining donor also gives a tie. Sampling additional pairs from these same training sources cannot resolve the ties under this scoring rule.
+
+The new exclusion identifies its endpoint in the target. Locating that endpoint cannot in itself determine which member of a formerly interchangeable pair was edited. Exchanging the source rows and exchanging the edit with them yields the same target under the opposite renaming. A known edit location or a surviving training distinction can supply evidence about that history. The query certificate continues to check in either order. The next coverage question is whether the bank can retrieve plausible templates when every name is fresh. [Current gap analysis](structural-reuse-priorities.md).
+
+Reproduce the acquisition, all bounded queries, and the independent replay in a new directory with `python3 -m experiments.measure_cnf_row_witnesses /tmp/row-witness-run`. Two complete runs produced byte-identical result files. [Protocol and source hashes](../experiments/results/cnf-row-witnesses/protocol.json) · [Evidence checkpoint](../experiments/results/cnf-row-witnesses/checkpoint.json).

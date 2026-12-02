@@ -21870,6 +21870,55 @@ Including acquisition raises the total to 93,233,183, compared with 81,736,441
 for successful independent solves. These measurements require surviving names
 in each demand and reuse the same underlying formulas.
 
+\subsection{Whole-row correspondence and signed symmetries}
+\label{sec:whole-row-correspondence}
+
+If exactly one target demand has no surviving variable names and each of the
+other demands binds to a distinct complete donor row, elimination identifies
+the last donor. Binary exclusions against the anchored rows propose its
+columns. The verifier checks every original clause and applies any checked
+column corrections to the certificate. On the 36 archived shuffled formulas
+at 70 rows, the general matcher exhausted the work budget in every case.
+The new matcher checks all 24 refutations and 12 models, using at most
+1,973,253 operations and 187,500 live words per query. Separate replay
+confirms all 2,280 renamed signed cells. Changing which row is renamed and
+independently shuffling both clauses and literals gives 36 further successful
+queries on the same formulas. Total archived query work is 69,041,985 with
+the bank available and 91,453,498 including its acquisition.
+
+Several anonymous rows introduce a distinct question about identification.
+Treat a CNF as a multiset of clauses with unordered literals, and let every
+signed bijection commute with literal negation.
+
+\begin{proposition}
+Let $F$ and $G$ be CNFs, and suppose $\rho(F)=G$ for a signed bijection
+$\rho$ on their active variables. Fix a set $A$ of named source variables.
+The signed bijections taking $F$ to $G$ and agreeing with $\rho$ on $A$
+are exactly
+\[
+  \{\rho\circ\tau : \tau(F)=F,\ \tau\text{ is a signed bijection fixing }A
+    \text{ pointwise}\}.
+\]
+\end{proposition}
+\begin{proof}
+For any other such bijection $\sigma$, the composition
+$\rho^{-1}\circ\sigma$ fixes $A$ and sends $F$ to itself with every clause
+multiplicity preserved. Conversely, composing $\rho$ with an automorphism
+of $F$ fixing $A$ preserves the target and the named assignments.
+\end{proof}
+
+We tested two further panels of 36 recodings of the same original formulas,
+with two entire rows renamed in each case. All 72 decisions fit the original
+query budget. For 36 pairs with a checked signed row-exchange symmetry, the
+stored patch agreed with the first generating map in 18 cases and with the
+alternate map in 18. All 4,560 renamed signed cells were recovered up to
+that exchange. For the other 36 pairs, the bank-only assignment recovered the
+historical order in 16 cases. In a separate replay, one distinguishing binary
+clause from each exact pre-renaming source identified the correct order in
+all 36, recovering all 4,560 signed cells. Each selected map reproduced every
+target clause with its multiplicity. This orientation check requires the
+held-out source and its cost is additional to the reported query work.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

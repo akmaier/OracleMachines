@@ -163,7 +163,12 @@ now recovers all 140 signed cells on each of the 36 shuffled inputs, up from
 replacements on each of the 36 shuffled inputs, up from three in-budget decisions.
 With 15 or 16 replacements per row, all 36 shuffled queries now finish within
 budget, up from zero. Independent replay confirms all 38,640 signed replacements.
+Renaming an entire row also gives 36/36 in-budget decisions and all 2,280
+signed coordinates. With two wholly renamed rows, 36 targets each admit two
+different signed renamings that reproduce every clause. On a further 36,
+one clause from the exact pre-renaming source distinguishes the two row orders in replay.
 The bank misses all 72 fully fresh labelings.
+[Whole-row recovery and indistinguishable signed maps](research/anonymous-rows.md) ·
 [Quarter-row recovery and query costs](research/quarter-renamed-cells.md) ·
 [Four-cell matching and misleading exclusions](research/four-renamed-cells.md) ·
 [Shuffled two-replacement results](research/paired-renaming.md) ·

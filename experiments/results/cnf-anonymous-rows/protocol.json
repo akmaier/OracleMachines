@@ -1,0 +1,34 @@
+{
+  "build": {
+    "path": "experiments/results/cnf-renamed-coordinates/build.json",
+    "sha256": "a4f20ee6b453475b83622ec778aa1d877f2c1bc669882f5fb7b66cc75c224a8f"
+  },
+  "checkpoint": {
+    "path": "experiments/results/cnf-renamed-coordinates/checkpoint.json",
+    "sha256": "e13ee6749fcd2773cca15be655b0a3cbf94664c4798fff029223e8fffc60a35c"
+  },
+  "comparison": {
+    "path": "experiments/results/cnf-renamed-coordinates/comparison.json",
+    "sha256": "c5ee03584c7c7a62fcbd47f8d268510ca85a6e234c808951f2c7424cc25136c6"
+  },
+  "design": "All archived shuffled whole-row inputs. Independently rename a different row per case and reorder clauses/literals. Rename two rows with a checked signed transposition and audit two generating maps on one identical input. Contrast pairs with a distinguishing old-source clause multiplicity; only replay sees this source.",
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "per_panel": 36,
+  "protocol": {
+    "path": "experiments/results/cnf-renamed-coordinates/protocol.json",
+    "sha256": "73943ab70d750551f1bbfc3812317df9ba5d957322c62f60feb20bacc2d7cbe8"
+  },
+  "quarter_row": {
+    "path": "experiments/results/cnf-variable-vacancies/checkpoint.json",
+    "sha256": "1240f642b94f145cfec7e9c29dc8cfb73b3fa8b3465d374df658eaadc270f3c1"
+  },
+  "sources": {
+    "experiments/cnf_anonymous_rows.py": "a9ff46d0a0c4327e2cde6fd00cbb2d10e35216f1434da7379164b429f8145da5",
+    "experiments/measure_cnf_anonymous_rows.py": "cc7b59a81dcea0f94d38218a527c9b876ab7fc963022eaaad9327ec16383a9c4",
+    "solver/test_cnf_anonymous_rows.py": "1e050e1d6cd11a15175ec4355713110f90f556503b1ec630421e8fa73a25d0b2"
+  }
+}

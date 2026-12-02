@@ -40,7 +40,17 @@ def partition(lower, meter):
     return parts, columns, pair_count, active.bit_count() - len(parts)
 
 
-def tight_placement(lower, links, parts, columns, meter, stats, *, binary=False):
+def row_owners(height, rows, meter, *, scratch=0):
+    meter.reserve(2*height + scratch)
+    meter.visit('index_component_units', 2*height + 3*len(rows))
+    owner = [-1]*height
+    for i, members in enumerate(rows):
+        for r in members:
+            owner[r] = i
+    return owner
+
+
+def tight_placement(lower, links, parts, columns, meter, stats, *, binary=False, conditioned=False, early=True):
     """Every component must fit a distinct column. Links still need a witness."""
     h, w = len(lower[0]), len(lower)
     words = (h + 63) // 64
@@ -71,18 +81,27 @@ def tight_placement(lower, links, parts, columns, meter, stats, *, binary=False)
             return 'unsat', None
         domains.append(domain)
 
+    component = None
+    if early and conditioned and len(links) >= w:
+        # A dense set of links can rule out every spare column for a row.
+        # Try the exact conditioned projection before speculative placements.
+        component = row_owners(h,rows,meter)
+        with workspace(meter):
+            result = choices.condition_column(h,w,rows,domains,component,links,meter,stats)
+        if result is not None:
+            stats['early_conditioning'] = True
+            return result
     result = match_components(h, w, rows, domains, links, (), meter, stats)
     if result is not None:
         return result
 
     # Only a one-column domain supplies a forced assignment. Never turn
     # a tentative matching edge into an exclusion on another component.
-    component = [-1]*h
-    meter.reserve(2*h + 18*len(links) + 4*len(parts) + 8)
-    meter.visit('index_component_units', 2*h + 3*len(parts))
-    for i, members in enumerate(rows):
-        for r in members:
-            component[r] = i
+    scratch = 18*len(links) + 4*len(parts) + 8
+    if component is None:
+        component = row_owners(h,rows,meter,scratch=scratch)
+    else:
+        meter.reserve(scratch)
     forbidden, singleton_bans = set(), set()
     for x, y in links:
         for (j,a),(k,b) in ((x,y),(y,x)):
@@ -108,8 +127,9 @@ def tight_placement(lower, links, parts, columns, meter, stats, *, binary=False)
         result = match_components(h, w, rows, domains, links, singleton_bans, meter, stats)
         if result is not None:
             return result
-    if binary:
-        return choices.binary_placement(h, w, rows, domains, component, links, meter, stats)
+    if binary or conditioned:
+        return choices.binary_placement(h, w, rows, domains, component, links, meter, stats,
+                                        conditioned=conditioned)
     return None
 
 
@@ -164,7 +184,7 @@ def exact_packing(lower, links, columns, meter, stats):
     return result
 
 
-def packing(lower, links, meter, stats, *, binary=False):
+def packing(lower, links, meter, stats, *, binary=False, conditioned=False):
     h,w = len(lower[0]),len(lower)
     with workspace(meter):
         parts, columns, pair_count, rank = partition(lower, meter)
@@ -175,7 +195,7 @@ def packing(lower, links, meter, stats, *, binary=False):
         result = None
         if rank == h-w:
             with workspace(meter):
-                result = tight_placement(lower,links,parts,columns,meter,stats,binary=binary)
+                result = tight_placement(lower,links,parts,columns,meter,stats,binary=binary,conditioned=conditioned)
             if result is not None and result[1] is not None:
                 meter.reserve(h + 3)
         if result is None:
@@ -189,13 +209,15 @@ def packing(lower, links, meter, stats, *, binary=False):
 
 
 def classify(source, proof, meter, stats=None):
-    if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] not in (FORMAT,choices.FORMAT):
+    formats = (FORMAT, choices.FORMAT, choices.CONDITIONED_FORMAT)
+    if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] not in formats:
         raise ValueError('Invalid component certificate')
     lower,links = options.slots.relations(source,proof['matrix'],meter)
-    return packing(lower,links,meter,{} if stats is None else stats,binary=proof['format']==choices.FORMAT)
+    return packing(lower,links,meter,{} if stats is None else stats,binary=proof['format']==choices.FORMAT,
+                   conditioned=proof['format']==choices.CONDITIONED_FORMAT)
 
 
-def probe(catalog, source, limits, *, binary=False):
+def probe(catalog, source, limits, *, binary=False, conditioned=False):
     try:
         meter = packed.Meter(history=catalog.words, limits=limits)
     except packed.LimitReached as stop:
@@ -208,7 +230,7 @@ def probe(catalog, source, limits, *, binary=False):
         matrix, lower, links = prior.bind(catalog, source, meter)
         links, moves = options.prior.repair(lower,links,meter)
         stats['bound_input_work'] = meter.work
-        verdict, placement = packing(lower,links,meter,stats,binary=binary)
+        verdict, placement = packing(lower,links,meter,stats,binary=binary,conditioned=conditioned)
         if verdict != 'open':
             for r,cycle in moves:
                 with workspace(meter):
@@ -218,7 +240,8 @@ def probe(catalog, source, limits, *, binary=False):
                     for i,j in enumerate(cycle):
                         matrix[r][j] = cells[i-1]
             stats.update(verdict=verdict,repairs=moves)
-            cert = dict(format=choices.FORMAT if binary else FORMAT,matrix=matrix),placement
+            format_id = choices.FORMAT if binary else FORMAT
+            cert = dict(format=choices.CONDITIONED_FORMAT if conditioned else format_id,matrix=matrix),placement
     except packed.LimitReached as stop:
         stats.update(stop=stop.resource,required_resource=stop.required)
     except ValueError:

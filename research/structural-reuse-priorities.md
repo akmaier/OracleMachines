@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after testing binary column choices
+## Current priority after fixing one exceptional column choice
+
+The preceding eighteen tight-capacity stops now verify within the original limits. Fixing a column leaves the same binary clauses across branches, and a checked contradiction can transfer to other columns that impose identical units. [Coverage, comparison with uncached solves and replay](conditioned-component-columns.md).
+
+Next test two exceptional groups or isolated rows. Group each exception's candidate columns by the binary choices they forbid. For a pair of groups of columns, first check whether at least one pair of distinct physical columns survives every signed exclusion between the two exceptions. If so, solve the shared binary clauses with the union of the two sets of units. Retain the physical pair to lift any model. Include one-clause edits that eliminate the last legal pair and price the grouping against enumerating all column pairs. The twelve older slack cases still need a separate bound because a component may occupy multiple columns.
+
+## Earlier priority after testing binary column choices
 
 The binary projection closes the twelve tight-capacity stops and decides all twelve new shared-column chains. The 300 older controls retain identical query work. Of the 32 fresh cases, ten three-column cases and eight cases with links to one isolated row remain open. [Evidence, exact hypotheses and replay](component-column-choices.md).
 

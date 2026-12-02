@@ -9,6 +9,10 @@ partition or a new tractability theorem.
 
 Partial variable correspondence lets a checked matrix transfer beyond its original labels. One changed marker in every row leaves a forced column for each replacement. Several missing columns require evidence from incident binary exclusions, and clause order then affects the search cost. When every name is fresh, the widths and clause counts identify the correct family on all 72 archived presentations. Within-demand degree profiles also separate two families when their raw counts are matched. A single index of signed binary partners now supports both column discovery and verification on all 36 shuffled formulas within the two-million-operation limit. The same source index now supports competing pair and triple occupancies. [Renaming baseline](renamed-coordinates.md) · [Family retrieval](fully-renamed-retrieval.md) · [Shuffled certificates](exclusion-stars.md).
 
+## Fix one column and reuse its effect on the remaining groups
+
+When exactly one group has a wider domain, or one isolated row carries cross-column restrictions, fixing its column leaves binary choices for the other constrained groups. Different columns can forbid exactly the same choices. Exhaustion of these residual problems closes all eighteen previous tight-capacity stops under the original limits. [Exact conditions, controls and resource costs](conditioned-component-columns.md).
+
 ## Project signed exclusions onto two eligible columns
 
 At tight capacity, a nontrivial component with two eligible columns contributes one Boolean choice. Signed exclusions and physical-column collisions give clauses of width at most two. This yields twelve more decisions on the 96 shuffled component cases and decides all twelve new shared-column chains. A three-column exception and a single isolated row with signed links give independently checked cases for the next reduction. [Coverage, hypotheses and replay](component-column-choices.md).

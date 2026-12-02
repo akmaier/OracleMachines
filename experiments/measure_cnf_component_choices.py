@@ -42,6 +42,11 @@ def variants(motif, h, w, seed, small=False):
     stop = 4 if small else 47
     groups += [(j,(0,r)) for j in range(4,stop) for r in (1,2,3)]
     groups += [(stop+k,(10+2*k,11+2*k)) for k in range(h-w-required)]
+    yield from shuffled_edits(h,w,seed,groups,links,edits)
+
+
+def shuffled_edits(h,w,seed,groups,links,edits):
+    """Build fresh signed rows and insert each edit into the same shuffled base."""
     allowed = {(j,a,b) for j,members in groups for a,b in combinations(members,2)}
     rng = Random(seed)
     names = [v if rng.getrandbits(1) else -v for v in rng.sample(range(3_000_000,30_000_000),h*w)]
@@ -71,7 +76,7 @@ def fresh_panel(spec, small=False):
                     yield f'{motif}/{h}x{w}/{s}/{edit}',raw,matrix
 
 
-def reference(raw,matrix):
+def reference(raw,matrix,*,profile_two_exceptions=False):
     """Enumerate intact group placements and the isolated rows touched by raw links."""
     h,w = len(matrix),len(matrix[0])
     address = {v:(r,j) for r,row in enumerate(matrix) for j,v in enumerate(row)}
@@ -112,7 +117,25 @@ def reference(raw,matrix):
             witness = [placement[r] if r in placement else next(spare) for r in range(h)]
             stars.old.parent.verify_model(raw,matrix,witness)
         valid += 1
-    return dict(expected='sat' if valid else 'unsat', assignments=tried, valid=valid)
+    audit = dict(expected='sat' if valid else 'unsat', assignments=tried, valid=valid)
+    if profile_two_exceptions:
+        # Post-hoc only. Equal effects on other groups can still differ in
+        # occupancy or signed exclusions between the two exceptional groups.
+        exceptional = [i for i,domain in enumerate(domains) if len(domain)>2]
+        if len(exceptional) != 2:
+            raise ValueError('Two exceptional domains required for the profile')
+        conflicts = {frozenset(link) for link in links}
+        counts = []
+        for i in exceptional:
+            signatures = set()
+            for j in domains[i]:
+                denied = {(t,k) for t,domain in enumerate(domains) if t not in exceptional for k in domain
+                          if j==k or any(frozenset(((a,j),(b,k))) in conflicts for a in parts[i] for b in parts[t])}
+                signatures.add(frozenset(denied))
+            counts.append(len(signatures))
+        left,right = exceptional
+        audit.update(column_pairs=len(domains[left])*len(domains[right]), signatures_per_exception=counts)
+    return audit
 
 
 def sources(spec):
@@ -152,21 +175,31 @@ def build(dest,spec):
             raise ValueError(f'Lost archived decision on {key}')
         run.update(baseline=before['verdict'],baseline_work=before['work'],source=stars.old.rectangles.digest(raw))
         if cert is not None:
-            proof,placement = cert
-            if placement is not None:
-                stars.old.parent.verify_model(raw,proof['matrix'],placement)
-            payload = stars.encode(raw,proof['matrix'])
-            token = sha256(payload.encode()).hexdigest()
-            if token not in saved:
-                proofs[token] = payload
-            run.update(payload=token,placement=placement)
+            retain(raw,cert,run,saved,proofs)
         cases[key] = run
-    controls = {}
     archived = io.bound(spec['build'])['controls']
+    controls = triangle_controls(catalog,limits,weighted,archived)
+    io.write(dest/'build.json',dict(bank_words=catalog.words,cases=cases,controls=controls))
+    io.write(dest/'proofs.json',proofs)
+
+
+def retain(raw,cert,run,saved,proofs):
+    proof,placement = cert
+    if placement is not None:
+        stars.old.parent.verify_model(raw,proof['matrix'],placement)
+    payload = stars.encode(raw,proof['matrix'])
+    token = sha256(payload.encode()).hexdigest()
+    if token not in saved:
+        proofs[token] = payload
+    run.update(payload=token,placement=placement)
+
+
+def triangle_controls(catalog,limits,weighted,archived,*,conditioned=False):
+    controls = {}
     original = io.bound(weighted['controls'])['cases']
     matrices = io.bound(weighted['control_proofs'])
     for key,_,raw,expected,_ in stars.panels(io.bound(weighted['recipe'])):
-        run,cert = rule.probe(catalog,raw,limits,binary=True)
+        run,cert = rule.probe(catalog,raw,limits,binary=True,conditioned=conditioned)
         if (cert is None or run['verdict'] != archived[key]['verdict'] or run['verdict'] != expected
                 or stars.old.rectangles.digest(raw) != original[key]['source']):
             raise ValueError(f'Lost control {key}')
@@ -178,8 +211,27 @@ def build(dest,spec):
         controls[key] = dict(verdict=expected,work=run['work'],peak=run['peak'],delta=run['work']-archived[key]['work'])
     if controls.keys() != archived.keys():
         raise ValueError('Missing control')
-    io.write(dest/'build.json',dict(bank_words=catalog.words,cases=cases,controls=controls))
-    io.write(dest/'proofs.json',proofs)
+    return controls
+
+
+def cold_check(raw,matrix,rec,expected,saved,bank_words,spec,format_id):
+    token = rec['payload']
+    payload = saved[token]
+    if token != sha256(payload.encode()).hexdigest():
+        raise ValueError('Damaged matrix')
+    restored = stars.decode(raw,payload)['matrix']
+    if ({frozenset(r) for r in restored} != {frozenset(r) for r in matrix} or
+            {frozenset(c) for c in zip(*restored)} != {frozenset(c) for c in zip(*matrix)}):
+        raise ValueError('Different signed partition')
+    meter = rule.packed.Meter(history=bank_words,limits=rule.packed.Limits(**spec['limits']))
+    meter.reserve(6+sum(3+len(r) for r in restored))
+    verdict,placement = rule.classify(raw,dict(format=format_id,matrix=restored),meter)
+    if verdict != expected or verdict != rec['verdict']:
+        raise ValueError('Cold decision differs from reference')
+    if verdict == 'sat':
+        for witness in (placement,rec['placement']):
+            stars.old.parent.verify_model(raw,restored,witness)
+    return dict(verified=verdict,check_work=meter.work,check_peak=meter.peak)
 
 
 def replay(dest,spec):
@@ -199,24 +251,8 @@ def replay(dest,spec):
             expected = audit['expected']
         audit['expected'] = expected
         if rec['verdict'] != 'open':
-            token = rec['payload']
-            payload = saved[token]
-            if token != sha256(payload.encode()).hexdigest():
-                raise ValueError('Damaged matrix')
-            used.add(token)
-            restored = stars.decode(raw,payload)['matrix']
-            if ({frozenset(r) for r in restored} != {frozenset(r) for r in matrix} or
-                    {frozenset(c) for c in zip(*restored)} != {frozenset(c) for c in zip(*matrix)}):
-                raise ValueError('Different signed partition')
-            meter = rule.packed.Meter(history=ledger['bank_words'],limits=rule.packed.Limits(**spec['limits']))
-            meter.reserve(6+sum(3+len(r) for r in restored))
-            verdict,placement = rule.classify(raw,dict(format=rule.choices.FORMAT,matrix=restored),meter)
-            if verdict != expected or verdict != rec['verdict']:
-                raise ValueError(f'Cold decision differs on {key}')
-            if verdict == 'sat':
-                for witness in (placement,rec['placement']):
-                    stars.old.parent.verify_model(raw,restored,witness)
-            audit.update(verified=verdict,check_work=meter.work,check_peak=meter.peak)
+            audit.update(cold_check(raw,matrix,rec,expected,saved,ledger['bank_words'],spec,rule.choices.FORMAT))
+            used.add(rec['payload'])
         cases[key] = audit
     if cases.keys() != ledger['cases'].keys() or not new.keys() <= used:
         raise ValueError('Unreplayed record')

@@ -22118,6 +22118,35 @@ row, two yield models and eighteen remain open. Direct enumeration checks
 the reference outcomes of all 32 fresh inputs. All 300 older weighted,
 anchored and triangle-free controls retain their query work and verdicts.
 
+\paragraph{One exceptional column choice.}
+At tight capacity, suppose one nontrivial component has a wider domain
+and no isolated row participates in a cross-column exclusion, or that
+all nontrivial domains are binary or fixed and exactly one isolated row
+participates. Fix an eligible column for the exception. Its occupancy
+and the signed exclusions incident to its selected cells forbid individual
+choices for the remaining groups. Add these units to the shared binary
+clauses. A model lifts by assigning the free isolated rows bijectively
+to the spare columns. Every valid placement occurs on one such branch,
+so checked contradictions for all candidate columns prove UNSAT. A
+contradiction for a given set of forbidden choices applies to every
+column producing that set within the same query. There are at most
+$w$ conditioned binary problems for a verified rectangle of width $w$.
+
+This closes the eighteen preceding open cases within the same budgets,
+with ten checked models and eight contradictions. The full 32-case panel
+therefore has twenty SAT and twelve UNSAT decisions. With two exceptional
+rows, choices that impose the same units on other groups can still collide
+in a physical column or violate a signed exclusion between those rows.
+
+On 24 fresh one-exception inputs the solver checks sixteen SAT and eight
+UNSAT results. Across 626 tested columns, direct unit conflicts reject
+48, previously checked contradictions reject 538, and the remaining 40
+invoke the binary solver. Disabling reuse leaves five inputs open under
+the same budget. All 24 fresh two-exception controls remain open. On the
+two-isolated-row controls the 3,969 or 4,096 physical pairs induce at
+most 49 pairs of restriction sets on the other groups. A decision using
+these sets also requires checking compatibility between the exceptional rows.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

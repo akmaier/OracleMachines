@@ -186,6 +186,9 @@ new shuffled formulas the component method checks 36 SAT and 36 UNSAT.
 Encoding two eligible columns per intact group as one Boolean choice raises
 this to 42 SAT and 42 UNSAT. The same projection decides all 12 new
 shared-column chains within the original work and storage limits.
+Fixing one exceptional group or linked isolated row adds ten verified SAT
+placements and eight UNSAT proofs, completing the subsequent 32-case panel.
+[Conditioning one column and reusing failed binary projections](research/conditioned-component-columns.md) ·
 [Binary column choices and signed exclusions](research/component-column-choices.md) ·
 [Counting row components and verifying column assignments](research/sharing-rank.md) ·
 [Four-row and larger sharing groups](research/anchored-sharing.md) ·

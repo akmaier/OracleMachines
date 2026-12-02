@@ -12,7 +12,18 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after counting unshared pairs
+## Current priority after sampling dense signed columns
+
+Sampling brings 15 of 17 archived stops under budget, including every open
+pair-domain and private-column example. Coverage reaches 1,604 of 1,621.
+On a fresh 64-row crossed contradiction, grouping the same signed clauses by
+column saves 293,474 discovery operations and brings the result within budget.
+The nearest fresh miss needs 1,529 fewer operations. Test direct signed row
+membership during cold verification, preserving duplicate and malformed-clause
+checks. For new structure, test two misaligned edges in one connected choice
+component. [Measurements and remaining cases](sampled-permissions.md).
+
+## Earlier priority after counting unshared pairs
 
 The two-wheel contradiction and all 80 fresh controls now verify. Minimum
 costs add across disconnected groups. Under a local permutation mismatch,

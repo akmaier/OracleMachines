@@ -135,6 +135,10 @@ Counting each wheel's minimum need proves that the spare place cannot cover
 both. Recovering exclusive resources also lets the solver reuse ordinary
 matching after a local color choice is fixed. The portfolio verifies all
 80 new controls and 1,568 of 1,585 total inputs.
+Sampling signed exclusions to recover candidate columns brings 15 of the 17
+remaining inputs within the original limits. The checker still reads every
+raw clause. Coverage reaches 1,604 of 1,621, including 21 of 36 fresh controls.
+[Sampled column discovery and order-controlled comparisons](research/sampled-permissions.md) ·
 [Minimum sharing deficits and resource matching](research/pair-deficits.md) ·
 [Cross-column reductions and the cost of one spare place](research/linked-columns.md) ·
 [Exact shared-row packing and cross-column controls](research/shared-row-boundary.md) ·

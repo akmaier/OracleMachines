@@ -21584,6 +21584,38 @@ in cold checking alone on both inputs. All 80 new controls verify, compared
 with 33 under the preceding portfolio. The combined panel has 1,568
 decisions on 1,585 inputs. The 17 remaining cases pass at double the limits.
 
+\subsection{Sampled coordinates with full signed verification}
+\label{sec:sampled-column-coordinates}
+
+In a dense rectangular encoding, a binary exclusion suggests that two
+signed cells share a column. Sample such exclusions, merging cells only
+while a proposed column has distinct demand rows. Once each proposed
+column has a majority of the rows and each row lacks at most one column
+membership, place the remaining cells by elimination. In a source grouped
+by column, consecutive exclusions can reveal all rows in a column directly.
+These operations produce candidate coordinates. A separate checker reads
+every source clause, binds all demand rows, reconstructs the permitted
+pairs within columns and retains the actual exclusions between columns.
+
+The resulting triangular index can support three computations on the same
+representation. Disjoint pairs that compete for columns give a bipartite
+matching problem. Disjoint supports of exceptional columns permit addition
+of their individual optimal sharing gains when their exclusion graphs admit
+the private-column reduction. Overlapping supports use the exact shared-row
+packer. Cross-column constraints require the linked solver of
+Section~\ref{sec:linked-columns}.
+
+On the archived satisfiable instance with incomparable pair domains,
+discovery falls from 1,477,894 to 291,618 logical operations. Cold
+verification rises from 533,646 to 1,441,966. Total work falls from
+2,011,540 to 1,733,584 and peak storage from 198,055 to 60,460 words.
+Fifteen of the seventeen archived budget stops now verify. On a fresh
+64-row crossed instance, grouping the identical signed clauses changes
+discovery work from 396,089 to 102,615 while cold checking costs
+1,635,515 in either order. The combined portfolio verifies 1,604 of
+1,621 constructed inputs, including 21 of 36 fresh controls. All
+seventeen remaining cases verify at twice the limits.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

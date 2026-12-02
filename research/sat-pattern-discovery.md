@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Recover candidate columns from sampled exclusions
+
+A sampled matrix can expose pair matching, independent private optima and
+overlapping row supports to the same full-source verifier. The combined
+portfolio checks 15 more archived cases and 21 of 36 fresh controls. Two
+orders of the same 66-row repaired formula differ by 308,834 operations,
+enough to put one inside the limit. Reduce the cost of checking demand rows
+and probe the distinct structural boundary with two misaligned edges in one
+connected component. [Sampled permissions and clause-order controls](sampled-permissions.md).
+
 ## Reuse resource matching after a local choice is fixed
 
 Counting unshared pairs resolves the two-wheel obstruction. Fixing one owner

@@ -1,18 +1,20 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-02 after the user's shift toward pattern discovery and a valid
-partition of the entire SAT problem. This is the working record for the hourly
-investigation. Start with the [discovery plan](sat-pattern-discovery.md), then
+Updated 2026-12-02. The hourly investigation now studies finite, reusable
+solution schemes on growing SAT families. Start with the
+[scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
 [resource bounds](resource-bounds.md) and the measurements below.
 
-**Primary objective:** discover useful SAT categories and exact decompositions
-from arbitrary CNF input, retaining explicit coverage of unresolved cases.
-Recognized-family optimization continues as supporting work. A complete
-classification and efficient solution of every resulting cell are separate
-obligations; retain overlaps, checked recognition and composition costs.
+**Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after matching disjoint rows at slack capacity
+## Current priority after testing one scheme across increasing sizes
+
+The mandatory-pair projection closes the eight targeted column and signed conflicts. In a parameterized rectangle, two choices per mandatory pair suffice to represent any graph bipartiteness instance, with one polynomial solution scheme for all sizes given verified coordinates. Three choices per pair encode arbitrary graph 3-colorability. The number of schemes used on a finite panel cannot establish an all-size efficiency bound. [Construction and proof](finite-sat-schemes.md) · [Measured partition](../experiments/results/cnf-mandatory-pairs/partition.json).
+
+A connected comb of twelve spine vertices and twelve leaves already gives 6,144 distinguishable labeled residuals with the spine-first order and at most three states per layer with an interleaved order. Next recover the interaction graph and choose an ordering *from shuffled source clauses*. Test the same recurrence on increasing fixed-width strips and on a one-edge edit that changes the verdict. Compare with supplied orders and unmerged branching, charging recognition, ordering, state transitions and lifting. Measure whether the cheap ordering transfers beyond the comb, including to fresh three-choice controls.
+
+## Earlier priority after matching disjoint rows at slack capacity
 
 Matching disjoint rows resolves the twelve archived slack cases and 32 of 48 fresh cases. Four new critical edits leave two pairs competing for one column, and four add a signed exclusion that prevents their placement. Independent enumeration proves all eight UNSAT. Test whether a failed extension contains *mandatory* row pairs. Removing a pair and verifying a row-matching upper bound below the required saving proves that every solution must use that pair. Try reusing one odd-component barrier across these deletions. Project the mandatory pairs onto their supporting columns and check for a shortage of distinct columns or contradictory signed choices. Price the deletion checks and include satisfiable cases with an alternative matching. Eight open cases containing a triangle and twelve with three wide groups remain separate targets. [Results, hypotheses and replay](slack-row-matching.md).
 

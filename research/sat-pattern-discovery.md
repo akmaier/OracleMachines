@@ -5,6 +5,10 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Finite schemes on growing inputs
+
+The current research question concerns the power and cost of a finite collection of uniform schemes that can compose or invoke themselves. The signed-rectangle census partitions inputs by capacity and records the solver that provided each decision. A two- versus three-color construction tests the same structural representation across unbounded sizes. [Partition, proof and next experiment](finite-sat-schemes.md).
+
 ## Recover coordinates when the signed demands change
 
 Partial variable correspondence lets a checked matrix transfer beyond its original labels. One changed marker in every row leaves a forced column for each replacement. Several missing columns require evidence from incident binary exclusions, and clause order then affects the search cost. When every name is fresh, the widths and clause counts identify the correct family on all 72 archived presentations. Within-demand degree profiles also separate two families when their raw counts are matched. A single index of signed binary partners now supports both column discovery and verification on all 36 shuffled formulas within the two-million-operation limit. The same source index now supports competing pair and triple occupancies. [Renaming baseline](renamed-coordinates.md) · [Family retrieval](fully-renamed-retrieval.md) · [Shuffled certificates](exclusion-stars.md).

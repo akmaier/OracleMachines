@@ -1,6 +1,7 @@
 """Bound the total sharing by row components, matching whole components at equality."""
 from . import cnf_anchored_sharing as prior
 from . import cnf_component_choices as choices
+from . import cnf_mandatory_pairs as mandatory_pairs
 from . import cnf_partner_search as partners
 from . import cnf_rectangle_matching as matching
 from .cnf_singleton_partner_tree import component_masks
@@ -8,6 +9,7 @@ from .cnf_singleton_partner_tree import component_masks
 packed, options, workspace = prior.packed, prior.options, prior.workspace
 FORMAT = 'cnf-sharing-rank-v1'
 SLACK_FORMAT = 'cnf-slack-row-matching-v1'
+MANDATORY_FORMAT = 'cnf-mandatory-pair-columns-v1'
 
 
 def partition(lower, meter):
@@ -135,13 +137,20 @@ def tight_placement(lower, links, parts, columns, meter, stats, *, binary=False,
     return None
 
 
-def match_components(h, w, rows, domains, links, banned, meter, stats):
+def assign_columns(w, domains, meter):
     owner, changes = [-1]*w, []
-    meter.reserve(2*w + 4*len(rows) + 8)
-    for i in range(len(rows)):
-        if partners.augment(range(len(rows)), i, domains, owner, changes, meter) is not None:
-            stats['method'] = 'column-shortage'
-            return 'unsat', None
+    meter.reserve(2*w + 4*len(domains) + 8)
+    for i in range(len(domains)):
+        if partners.augment(range(len(domains)), i, domains, owner, changes, meter) is not None:
+            return None
+    return owner
+
+
+def match_components(h, w, rows, domains, links, banned, meter, stats):
+    owner = assign_columns(w, domains, meter)
+    if owner is None:
+        stats['method'] = 'column-shortage'
+        return 'unsat', None
     meter.visit('collect_matched_components', 3*w)
     groups = [(j, rows[i]) for j,i in enumerate(owner) if i >= 0]
     placement = options.slots.linked.completion(h, w, groups, banned, meter)
@@ -186,7 +195,40 @@ def exact_packing(lower, links, columns, meter, stats):
     return result
 
 
-def slack_placement(lower, links, columns, meter, stats):
+def mandatory_placement(h, w, graph, selected, supports, links, meter, stats):
+    forced = mandatory_pairs.certified_pairs(graph, selected, meter, stats)
+    if not forced:
+        return 'open', None
+    meter.visit('index_mandatory_domains', 5*len(forced))
+    if assign_columns(w, [supports[pair] for pair in forced], meter) is None:
+        stats.update(method='mandatory-column-shortage')
+        return 'unsat', None
+    # Each one- or two-column mandatory pair is a necessary Boolean choice.
+    # Wider pairs and other rows can be dropped for a negative projection.
+    narrow = [pair for pair in forced if len(supports[pair]) <= 2]
+    if not narrow:
+        return 'open', None
+    domains = [supports[pair] for pair in narrow]
+    owner = row_owners(h,narrow,meter)
+    clauses, _, _ = choices.binary_projection(w,domains,owner,links,meter,stats)
+    model = choices.linked.solve_switches(len(narrow),clauses,meter)
+    if model is None:
+        stats['method'] = 'mandatory-binary-conflict'
+        return 'unsat', None
+    # A model is only a proposal. Lift it with all selected pairs and links.
+    meter.reserve(10*len(selected) + 8)
+    meter.visit('lift_mandatory_domains', 7*len(narrow) + 3*len(selected))
+    fixed = {pair:[domain[0] if model.get(i+1,True) else domain[1]]
+             for i,(pair,domain) in enumerate(zip(narrow,domains))}
+    result = match_components(h,w,selected,[fixed.get(p,supports[p]) for p in selected],links,(),meter,stats)
+    if result is not None and result[0]=='sat':
+        stats['method'] = 'mandatory-column-placement'
+        return result
+    stats.pop('method',None)
+    return 'open', None
+
+
+def slack_placement(lower, links, columns, meter, stats, *, mandatory=False):
     """Bound disjoint row pairs, then try assigning one matching to physical columns."""
     h, w = len(lower[0]), len(lower)
     words = (h + 63) // 64
@@ -229,10 +271,15 @@ def slack_placement(lower, links, columns, meter, stats):
     # Failure to lift this selection leaves other row or column matchings possible.
     stats['boundary'] = 'selected-pair-columns' if result is not None else 'selected-pair-links'
     stats.pop('method', None)
+    if mandatory:
+        result = mandatory_placement(h,w,graph,selected,supports,links,meter,stats)
+        if result[0] != 'open':
+            stats['initial_boundary'] = stats.pop('boundary')
+        return result
     return 'open', None
 
 
-def packing(lower, links, meter, stats, *, binary=False, conditioned=False, slack=False):
+def packing(lower, links, meter, stats, *, binary=False, conditioned=False, slack=False, mandatory=False):
     h,w = len(lower[0]),len(lower)
     with workspace(meter):
         parts, columns, pair_count, rank = partition(lower, meter)
@@ -249,8 +296,8 @@ def packing(lower, links, meter, stats, *, binary=False, conditioned=False, slac
         if result is None:
             if pair_count <= options.MAX_OPTIONS:
                 result = exact_packing(lower,links,columns,meter,stats)
-            elif slack and rank > h-w:
-                result = slack_placement(lower,links,columns,meter,stats)
+            elif (slack or mandatory) and rank > h-w:
+                result = slack_placement(lower,links,columns,meter,stats,mandatory=mandatory)
             else:
                 stats['boundary'] = 'vertex-limit'
                 return 'open', None
@@ -260,16 +307,17 @@ def packing(lower, links, meter, stats, *, binary=False, conditioned=False, slac
 
 
 def classify(source, proof, meter, stats=None):
-    formats = (FORMAT, choices.FORMAT, choices.CONDITIONED_FORMAT, choices.PAIRED_FORMAT, SLACK_FORMAT)
+    formats = (FORMAT, choices.FORMAT, choices.CONDITIONED_FORMAT, choices.PAIRED_FORMAT, SLACK_FORMAT, MANDATORY_FORMAT)
     if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] not in formats:
         raise ValueError('Invalid component certificate')
     lower,links = options.slots.relations(source,proof['matrix'],meter)
-    return packing(lower,links,meter,{} if stats is None else stats,binary=proof['format']==choices.FORMAT,
-                   conditioned=2 if proof['format'] in (choices.PAIRED_FORMAT, SLACK_FORMAT) else proof['format']==choices.CONDITIONED_FORMAT,
-                   slack=proof['format']==SLACK_FORMAT)
+    fmt = proof['format']
+    depth = 2 if fmt in (choices.PAIRED_FORMAT, SLACK_FORMAT, MANDATORY_FORMAT) else fmt==choices.CONDITIONED_FORMAT
+    return packing(lower,links,meter,{} if stats is None else stats,binary=fmt==choices.FORMAT,
+                   conditioned=depth,slack=fmt==SLACK_FORMAT,mandatory=fmt==MANDATORY_FORMAT)
 
 
-def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=False, slack=False):
+def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=False, slack=False, mandatory=False):
     try:
         meter = packed.Meter(history=catalog.words, limits=limits)
     except packed.LimitReached as stop:
@@ -283,7 +331,8 @@ def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=Fa
         links, moves = options.prior.repair(lower,links,meter)
         stats['bound_input_work'] = meter.work
         verdict, placement = packing(lower,links,meter,stats,binary=binary,
-                                    conditioned=2 if paired or slack else conditioned,slack=slack)
+                                    conditioned=2 if paired or slack or mandatory else conditioned,
+                                    slack=slack,mandatory=mandatory)
         if verdict != 'open':
             for r,cycle in moves:
                 with workspace(meter):
@@ -298,6 +347,8 @@ def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=Fa
                 format_id = choices.CONDITIONED_FORMAT
             if paired or slack:
                 format_id = SLACK_FORMAT if slack else choices.PAIRED_FORMAT
+            if mandatory:
+                format_id = MANDATORY_FORMAT
             cert = dict(format=format_id,matrix=matrix),placement
     except packed.LimitReached as stop:
         stats.update(stop=stop.resource,required_resource=stop.required)

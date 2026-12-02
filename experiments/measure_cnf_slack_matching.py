@@ -72,10 +72,15 @@ def saved_matrices(spec):
     return paired.saved_matrices(io.bound(spec['recipe'])) | io.bound(spec['proofs'])
 
 
-def build(dest, spec):
+def training_recipe(spec):
     old = io.bound(spec['recipe'])
     binary_recipe = io.bound(io.bound(old['recipe'])['recipe'])
     _, weighted_recipe = binary.ancestors(binary_recipe)
+    return weighted_recipe
+
+
+def build(dest, spec):
+    weighted_recipe = training_recipe(spec)
     catalog, _ = stars.catalog(io.bound(weighted_recipe['recipe']))
     limits = rule.packed.Limits(**spec['limits'])
     saved = saved_matrices(spec)

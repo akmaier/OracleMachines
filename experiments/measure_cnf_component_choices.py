@@ -194,12 +194,13 @@ def retain(raw,cert,run,saved,proofs):
     run.update(payload=token,placement=placement)
 
 
-def triangle_controls(catalog,limits,weighted,archived,*,conditioned=False,paired=False,slack=False):
+def triangle_controls(catalog,limits,weighted,archived,*,conditioned=False,paired=False,slack=False,mandatory=False):
     controls = {}
     original = io.bound(weighted['controls'])['cases']
     matrices = io.bound(weighted['control_proofs'])
     for key,_,raw,expected,_ in stars.panels(io.bound(weighted['recipe'])):
-        run,cert = rule.probe(catalog,raw,limits,binary=True,conditioned=conditioned,paired=paired,slack=slack)
+        run,cert = rule.probe(catalog,raw,limits,binary=True,conditioned=conditioned,paired=paired,
+                             slack=slack,mandatory=mandatory)
         if (cert is None or run['verdict'] != archived[key]['verdict'] or run['verdict'] != expected
                 or stars.old.rectangles.digest(raw) != original[key]['source']):
             raise ValueError(f'Lost control {key}')

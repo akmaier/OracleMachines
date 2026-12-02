@@ -22197,6 +22197,45 @@ procedure decides 24 SAT and eight UNSAT. Of the 16 open cases, eight
 admit a triangle in one column, four require two selected pairs in the
 same column, and four have a signed exclusion blocking the placement.
 
+\paragraph{Finite schemes, growing parameters.}
+A finite recursive program decides arbitrary SAT by branching on one variable
+at a time. A uniform polynomial-time router for a finite collection of correct
+polynomial-time schemes covering every CNF would decide SAT in polynomial time.
+The number of schemes, their number of applications and the size of their
+intermediate state are therefore distinct quantities.
+
+Consider a simple graph with $k$ vertices. Give each vertex one designated
+pair of rows and $d$ private columns. Only its designated pair can share any
+of these columns. In a separate column allow the three pairs of a four-row
+star. Give all other columns no sharing permissions. Use $w=dk+3$ columns
+and $h=w+k+1$ rows, filling the remaining rows with isolated demands.
+For each graph edge, exclude its two representatives choosing their respective
+private columns for the same color. No column admits a triple. To save $k+1$
+columns a placement must use every designated pair and one star pair.
+Their columns yield a proper coloring. Conversely, every proper coloring
+extends by placing one star pair and assigning the remaining rows distinct
+spare columns. The CNF has polynomial size at fixed $d$.
+
+For $d=2$, one Boolean choice per pair yields a polynomial scheme for any
+$k$ with supplied and checked coordinates. For $d=3$, a solver covering
+this family would decide graph 3-colorability at the cost of the reduction
+and the solver. Even known coordinates leave an NP-hard problem. Across all
+64 labeled graphs on four vertices, independent enumeration of colorings and
+packing in the source rectangles agreed for both palette sizes. The binary
+projection also decided all eight two-color cycle controls tested from three
+to sixteen vertices. The all-size statements follow from the construction.
+
+Even a single finite recurrence can have two very different growth rates.
+Give every vertex of a $k$-vertex path one private leaf and use three named
+colors. After processing the entire path, its $3\cdot 2^{k-1}$ colorings
+induce distinct residual relations on the labeled leaves because a difference
+at one path vertex changes which color its leaf may take. A layered solver
+that enumerates distinct exact residuals in this order thus has exponential
+width. Processing each path vertex immediately followed by its leaf leaves
+at most one active vertex and three states per layer. At $k=12$ the measured
+widths were 6,144 and three. The bound is specific to the stated ordering
+and representation of the residual.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

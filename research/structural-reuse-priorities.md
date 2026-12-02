@@ -18,6 +18,8 @@ The other 69 demands identify the donor when one row loses every name. On the ar
 
 Next test whether a distinguishing clause taken from a training formula can identify the two rows after a held-out edit within the same query limits. Charge witness selection, lookup and verification. Record witnesses that disappear, those that favor the wrong order, and cases where an exchange preserves the entire formula. Compare the bank's prediction with the withheld-source result in replay. When all names are fresh, the bank still needs a way to nominate a donor from the demand widths and exclusion structure alone.
 
+The daily watch tested this offline. Up to eight training clause pairs recovered all 36 distinguishable orders and tied on all 36 symmetric controls. An edit that moves a sole distinguishing exclusion to the other row reverses the prediction. The in-budget experiment can now test a specific witness count against this failure case. [Audit and next experiment](pequalnp-watch.md#2-december-2026--which-training-clauses-still-identify-a-renamed-row).
+
 ## Earlier priority after recovering quarter-row replacements
 
 All 36 archived shuffled inputs now finish within the original work and storage budgets with 15 or 16 fresh variables per demand. All 38,640 recovered signed cells agree with the hidden maps. Trying the last pair provisionally and checking every source clause closes the last two work stops. On a fresh renaming and shuffle both policies finish all 36, and continued sampling uses less total work. [Quarter-row evidence and costs](quarter-renamed-cells.md).

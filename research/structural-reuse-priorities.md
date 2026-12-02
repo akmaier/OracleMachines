@@ -12,7 +12,20 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after recovering columns across signed links
+## Current priority after checking unequal palettes
+
+The 66-row ring now verifies in shuffled, links-first, and grouped order.
+For owners with unequal palettes, the checker enumerates groups of available
+choices and proves the sharing deficit against the full source. A remaining
+64-row repair has two misplaced cells in one row. Its proposed partition
+yields 235 cross-column links, compared with 109 under the construction
+coordinates. Test a row-local swap using the relations already read, and
+compare every changed permission and link with a fresh reconstruction.
+For broader coverage, connect unequal-palette owners that also compete for
+a shared column, so the capacity calculation must account for both constraints.
+[Measurements and remaining gaps](exclusion-slots.md).
+
+## Earlier priority after recovering columns across signed links
 
 All eight archived 64-row stops from the connected-mismatch experiment now
 verify. A second sample corrects provisional column labels while the checker

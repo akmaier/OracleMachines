@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Compare unequal private palettes through their actual choices
+
+A connected group can contain owners with different sets of available colors.
+A group for one color contains only owners that have that choice, and its
+exclusion mask records the actual signed conflicts. Packing these groups gives
+an exact sharing limit. On the 66-row staggered ring, deleting one exclusion
+preserves the contradiction while deleting another yields a checked model.
+The two inputs have identical dimensions and clause counts. Reusing the same
+row-pair address table across columns makes checking both inputs affordable.
+[Measurements, signed controls and remaining cases](exclusion-slots.md).
+
 ## Recover a column partition despite misleading exclusions
 
 Two disjoint samples suffice on all eight archived 64-row linked formulas.

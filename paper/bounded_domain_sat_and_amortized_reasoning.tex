@@ -21680,6 +21680,40 @@ the two-million-operation budget. The expanded constructed panel verifies
 On the identical panel the preceding portfolio verifies 1,750. The 33
 remaining inputs verify when both limits are doubled.
 
+\subsection{Shared row-pair addresses and unequal palettes}
+\label{sec:exclusion-slots}
+
+Once a signed rectangle has been proposed, every column has the same
+address space for unordered pairs of rows. Precompute a symmetric lookup
+table from the two row indices to one position. Give each column a byte
+at each position, initially one. A source exclusion within that column
+sets the corresponding byte to zero. Reversals and duplicates are
+idempotent. Inspect the remaining nonzero bytes eight at a time per
+64-bit word to reconstruct every permission. Cross-column links and
+signed demands are checked against the source. On the 66-row links-first
+ring of Section~\ref{sec:column-ballots}, this binding phase uses
+1,434,047 logical operations and 110,654 peak words, compared with
+1,787,970 operations and 66,276 words for the triangular masks. Both
+return the same 30 permissions and 135 links. Including discovery and
+the capacity proof, the new result costs 1,979,373 operations.
+
+For unequal private palettes, assign distinct color names to the local
+values of each owner. For each color enumerate compatible groups using
+only owners that have that value. Select one group per color, enforcing
+all original conflicts and at most one choice per owner. Every feasible
+partial assignment decomposes into such a collection, and each valid
+collection yields a partial assignment of the same cardinality. The
+maximum cardinality therefore determines the minimum number of owners
+who forgo sharing. On a shuffled 66-row staggered-palette ring, four
+omissions are necessary when only three fit. One single-clause deletion
+leaves this minimum at four. A different deletion lowers it to three,
+and a full signed model verifies in 1,939,234 operations. All 1,841
+archived inputs now verify at the original limits. Among 144 new
+mixed-palette controls, 125 verify, for a total of 1,966 of 1,985
+constructed inputs. The 18 shuffled 70-row cases verify at twice the
+limits. One additional shuffled 64-row repair still exceeds that budget
+after its proposed coordinates misplace two cells in the same row.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

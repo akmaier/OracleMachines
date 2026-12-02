@@ -146,6 +146,11 @@ Sampling signed exclusions a second time corrects misplaced column labels.
 All eight archived 64-row stops in the linked families now verify, as do
 all 16 held-out 64-row cases across four clause orders. The portfolio verifies
 1,808 of 1,841 inputs within the original limits.
+Sharing row-pair addresses brings the shuffled and links-first 66-row ring
+under budget. Packing the available choices of unequal palettes distinguishes
+a neutral deletion from a one-clause SAT repair. All 1,841 archived inputs
+and 125 of 144 fresh controls now verify within the original limits.
+[Signed exclusion checks and unequal palettes](research/exclusion-slots.md) ·
 [Signed column recovery and the 66-row cost gap](research/column-ballots.md) ·
 [Matching and color reuse across multiple mismatches](research/resource-backdoors.md) ·
 [Sampled column discovery and order-controlled comparisons](research/sampled-permissions.md) ·

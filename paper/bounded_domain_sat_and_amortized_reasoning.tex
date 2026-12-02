@@ -22014,6 +22014,29 @@ a row permutation found during checking. The returned matrices retain those
 repairs. On this archived panel, two partners per pivot choice yield 35
 in-budget decisions and eight partners yield 27.
 
+\paragraph{Competing pairs and triples.}
+A pair occupying one column saves one column relative to separate placement,
+and a triple saves two. For a recovered matrix whose columns admit at most
+three simultaneous rows, we enumerate all permitted pairs and triples.
+Choices conflict on a shared row, a shared column, or a signed binary
+exclusion. Replacing a triple by two adjacent vertices with the same
+external neighbors lets the preceding maximum-clique search compute the
+largest total saving. A maximum clique includes both copies of every
+selected triple. A saving below $h-w$ certifies UNSAT. A successful
+extension to the remaining singleton rows supplies a SAT placement.
+
+On 54 fully shuffled 70-row inputs with fresh signed names, the verifier
+decides 24 SAT and 24 UNSAT within the previous work and storage limits.
+The pair verifier decided six of these inputs. Across all 168 earlier
+triangle-free controls the new verifier preserves every decision and adds
+at most 462 operations per query. In a seven-row, four-column control with
+overlapping triples, all four satisfying placements use a triple and a
+proper pair from the other triangle. Restoring one exclusion rules out
+all four placements. A column-by-column enumeration independently checks
+the optima on the 48 decided large inputs. The six open inputs each have
+a source-checked witness using a group of four. The implementation stops
+at this occupancy and caps the expanded compatibility graph at 128 vertices.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

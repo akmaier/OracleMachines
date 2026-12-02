@@ -176,6 +176,10 @@ counts, degree profiles retrieve the correct family on 24 and clause counts on 1
 Grouping binary exclusions by their first signed endpoint brings all 36 shuffled
 inputs within the original limits, yielding 12 SAT models and 24 UNSAT decisions.
 All 36 grouped inputs and all 24 shuffled, equal-clause-count controls also verify.
+Allowing triples to save two columns raises coverage from 6/54 to 48/54 on
+new shuffled 70-row formulas. All 168 triangle-free controls still verify.
+The six open cases each admit four rows in one column.
+[Triple sharing and one-clause edits](research/weighted-sharing.md) ·
 [Shuffled recovery and independent replay](research/exclusion-stars.md) ·
 [Retrieval, costs and a SAT/UNSAT degree collision](research/fully-renamed-retrieval.md) ·
 [Training witnesses on renamed rows and held-out edits](research/training-row-witnesses.md) ·

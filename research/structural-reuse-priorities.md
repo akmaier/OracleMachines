@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after verifying fully shuffled sources
+## Current priority after verifying competing triples
+
+Under the existing query limits the weighted sharing bound decides 48/54 shuffled 70-row inputs, up from 6/54, and preserves all 168 triangle-free controls. All six remaining inputs admit four rows in one column. Each has a raw-checked satisfying assignment that uses that group. [Measured coverage, one-clause switches and replay](weighted-sharing.md).
+
+Next test whether the same search can admit four-row groups at a saving of three columns. Start with the six open inputs and their single-clause UNSAT edits. Include cases where competing four-row groups require selecting a proper triple or pair, and cross-column restrictions that change the verdict. Charge the cost of indexing all subgroups against the 128-vertex ceiling. Compare to exhaustive placements on small formulas and report cases where the expansion or singleton completion stops.
+
+## Earlier priority after verifying fully shuffled sources
 
 All 36 archived shuffles with wholly new names now verify within two million operations and 200,000 words. The solver groups exclusions by their first signed literal, samples neighbors to propose columns, and reuses the groups to check every exclusion. The same limits cover the 36 grouped counterparts, the 24 matched-count duplicates, and two independent tests of ordering and orientation on the fresh labels. [Results, costs and correspondence replay](exclusion-stars.md).
 

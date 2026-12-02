@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Factor signed disagreements within a common palette
+
+A local permutation can invalidate an ordinary matching while leaving a small
+set of owners to condition. Four separated swaps reuse one color-subset table
+on the 48-row contradiction. A ring of ten swaps instead exposes small groups
+of owners that can use each color. The portfolio verifies both the 56-row
+ring contradiction and its single-clause repair. The eight fresh 64-row
+inputs exceed the raw-input budget. Test cheaper coordinate proposals that
+tolerate cross-column links, then measure what transfers to unequal palettes.
+[Signed controls, ablations and remaining work](resource-backdoors.md).
+
 ## Recover candidate columns from sampled exclusions
 
 A sampled matrix can expose pair matching, independent private optima and

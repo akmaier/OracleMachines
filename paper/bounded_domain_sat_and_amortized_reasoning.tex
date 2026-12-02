@@ -21616,6 +21616,41 @@ discovery work from 396,089 to 102,615 while cold checking costs
 1,621 constructed inputs, including 21 of 36 fresh controls. All
 seventeen remaining cases verify at twice the limits.
 
+\subsection{Resource matchings and color groups under multiple local permutations}
+\label{sec:resource-backdoors}
+
+Consider the private-pair minimum of Section~\ref{sec:pair-deficits}. A
+bijection of forbidden choices to an anchor owner proposes common color
+names. If removing a small vertex cover of the off-color conflicts leaves
+checked exclusive resources, fix the cover's values, including omission,
+and match the residual owners. Each assignment to the cover filters the
+same residual layout. All cover assignments are considered or bounded, so
+the least number of omissions is exact for the projected choices. The
+singleton placement and the signed links still have to be checked for a
+model. On a 56-row instance with two mismatched edges in one nine-owner
+clique, four omissions are required with room for three. The refutation
+takes 1,500,518 logical operations. Removing one exclusion lowers the
+minimum to three and gives a checked model in 1,498,600 operations.
+
+A second decomposition is available when the owners have a common palette.
+Join two owners precisely when their signed conflict relation differs from
+equality of colors. Between different components, an assignment is compatible
+exactly when the components use disjoint color sets. For each component
+and exact set of colors used, record the maximum number of owners assigned
+and a witness. Maximize the sum of these entries over disjoint color sets.
+Components with identical ordered conflict masks can reuse an entry table.
+On a 48-row instance with four disjoint swaps, one table serves four blocks.
+
+For a connected exception graph the checker can enumerate compatible owner
+groups separately for each color. It maximizes the number assigned by choosing
+disjoint groups that respect the remaining signed conflicts. A 56-row ring
+of ten owners has 53 candidate groups over three colors. Five owners must
+forgo sharing when only four can. The contradiction and its single-exclusion
+repair verify in 1,558,017 and 1,522,905 operations, respectively.
+Group enumeration may require exponential work. The bounded experiment
+verifies 124 of 132 new signed controls, compared with 49 under the preceding
+portfolio, reaching 1,728 verified decisions on 1,753 constructed inputs.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

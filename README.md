@@ -138,6 +138,11 @@ matching after a local color choice is fixed. The portfolio verifies all
 Sampling signed exclusions to recover candidate columns brings 15 of the 17
 remaining inputs within the original limits. The checker still reads every
 raw clause. Coverage reaches 1,604 of 1,621, including 21 of 36 fresh controls.
+Two mismatched color correspondences in one connected group can still leave
+a reusable matching. Four disjoint swaps reuse local color tables,
+and a ten-owner ring can be checked by packing compatible groups by color.
+The portfolio verifies 124 of 132 fresh controls and 1,728 of 1,753 overall.
+[Matching and color reuse across multiple mismatches](research/resource-backdoors.md) ·
 [Sampled column discovery and order-controlled comparisons](research/sampled-permissions.md) ·
 [Minimum sharing deficits and resource matching](research/pair-deficits.md) ·
 [Cross-column reductions and the cost of one spare place](research/linked-columns.md) ·

@@ -12,7 +12,19 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after sampling dense signed columns
+## Current priority after resolving connected color mismatches
+
+Multiple mismatches in one private-pair component can be reduced to matching
+after fixing a small set of owners. Disjoint mismatch blocks can share tables
+indexed by color subsets, and a connected ring can be solved by packing groups
+of owners per color. These methods verify 124 of 132 fresh inputs. The eight
+fresh stops are all 64-row formulas. Start with signed coordinate recovery on
+these formulas, where sampled exclusions can join cells from different columns.
+Compare discovery plus cold checking against the same source with coordinates
+supplied. For new structure, mix unequal palettes in one connected component.
+[Measurements and reductions](resource-backdoors.md).
+
+## Earlier priority after sampling dense signed columns
 
 Sampling brings 15 of 17 archived stops under budget, including every open
 pair-domain and private-column example. Coverage reaches 1,604 of 1,621.

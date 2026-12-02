@@ -55,7 +55,9 @@ This example has one finite strategy, infinitely many input sizes and provably d
 
 ## From a single bad order to a limit on every fixed order
 
-Raw signed clauses now suffice to recover the variables, private choices and a distance-layer order, with at most three active states on combs of arbitrary length. On a square grid of side $s$, every fixed vertex order has at least $2^{\lfloor s/2\rfloor}$ distinct nonempty residuals at some cut. Independent enumeration gives an optimal peak of 18 for both the 3 × 3 and 3 × 4 grids. The grids themselves have a two-color witness, so the exponential cost is specific to explicit ordered residuals. The next comparison targets direct witness construction with locally permuted color names. [Proofs, raw-input measurements and scope](ordered-palette-frontiers.md).
+Raw signed clauses now suffice to recover the variables, private choices and a distance-layer order, with at most three active states on combs of arbitrary length. On a square grid of side $s$, every fixed vertex order has at least $2^{\lfloor s/2\rfloor}$ distinct nonempty residuals at some cut. Independent enumeration gives an optimal peak of 18 for both the 3 × 3 and 3 × 4 grids. The grids themselves have a two-color witness, so the exponential cost is specific to explicit ordered residuals. [Proofs, raw-input measurements and scope](ordered-palette-frontiers.md).
+
+A reversible extension rule now constructs a witness for every finite square-grid subgraph even under arbitrary local edge matchings. It has linear cost on the projected graph. Shuffled raw rectangles also pay for recognizing the graph and checking its witness. Complete bipartite graphs provide the next boundary. With three private choices per vertex, five opposite neighbors always allow a choice for the three-vertex side, while six can block every assignment on that side. [Reproduced threshold and decision schemes](palette-correspondence.md).
 
 ## Earlier research priority
 

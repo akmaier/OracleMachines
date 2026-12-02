@@ -36,6 +36,8 @@ and scaling experiments](research/finite-sat-schemes.md). Starting from shuffled
 clauses, a distance-layer order keeps at most three active states on combs of
 any length. On growing square grids every fixed vertex order has exponentially
 many distinct residuals in the grid side. [Proofs, costs and scope](research/ordered-palette-frontiers.md).
+One reversible extension rule finds a satisfying assignment on every such grid
+even when each edge independently renames its three colors. [Decision scheme and bipartite obstruction](research/palette-correspondence.md).
 
 The combined portfolio has verified decisions for **all 171 fixed inputs**,
 with **112 SAT and 59 UNSAT**. Eleven of the final 13 matched archived inputs,

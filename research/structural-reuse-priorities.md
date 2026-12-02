@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing every fixed order on square grids
+## Current priority after testing recovered color correspondence
+
+One reversible extension rule now constructs a witness on every finite square-grid subgraph with three choices and arbitrary edge matchings. A separate transport rule recognizes consistent local names even when a dense bipartite core survives. On the projected 64 × 64 independently permuted grid, peeling and witness checking took 861,571 operations. All twelve original-budget stops on the 46 raw controls still occurred during coordinate recovery. A clause-checked pair on the same complete bipartite graph also reproduces the six-neighbor threshold for unsatisfiable three-choice correspondence constraints. [Proofs, measurements and controls](palette-correspondence.md).
+
+Next condition on a small vertex cover of the surviving interaction graph. A cover of size three leaves independent neighbors in all $K_{3,t}$ instances, so 27 assignments suffice for every $t$. Test an all-size exact rule with a recognized small shore or a cover found from endpoints of a maximal matching. Charge discovery, both verdicts and model lifting. Compare with the existing ordered frontier on covers and narrow strips of increasing size. Keep budget stops and cases where the cover costs more.
+
+## Earlier priority after testing every fixed order on square grids
 
 The solver now recovers private three-choice domains and a distance-layer order from raw shuffled clauses. The same recurrence has at most three active states on combs and bounded width on each fixed-width strip. For an $s$ by $s$ grid, **every** fixed vertex order has a cut with at least $2^{\lfloor s/2\rfloor}$ different nonempty suffix relations. The grid still has a direct two-color witness. On 34 fresh raw inputs the merged scheme decided 20 at the original caps and all 34 at higher caps. Every original-budget stop occurred during coordinate recovery. [Constructive bound, exact counts and comparisons](ordered-palette-frontiers.md).
 

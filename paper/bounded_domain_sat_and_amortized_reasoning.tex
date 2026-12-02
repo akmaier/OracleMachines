@@ -22273,6 +22273,39 @@ for bounded-degree monotone formulas \citep{amarilli2018width}.
 Here the crossing edges distinguish residuals directly on the three named
 choices of each projected vertex.
 
+We tested two decision schemes on the same rectangles after independently
+renaming the local colors. A perfect forbidden matching on an edge gives
+a bijection between the two private palettes. Propagating these bijections
+down a spanning tree and checking the other edges recovers a checkerboard
+witness on every bipartite component with consistent color names. A cycle
+with inconsistent transport can still admit a satisfying assignment.
+
+There is a second uniform extension rule. At a vertex $v$, sum over the
+remaining neighbors the largest number of its choices that any single
+choice of that neighbor forbids. If the total is below three, remove $v$.
+Every solution of the residual extends by restoring $v$ in reverse removal
+order. On any nonempty finite subgraph of a square grid, minimizing the sum
+of coordinates gives a vertex of degree at most two. Under arbitrary edge
+matchings each neighbor costs at most one choice. The queue therefore
+removes the entire grid and reconstructs a witness in linear work on the
+projected graph. This is the greedy degeneracy argument from correspondence
+coloring \citep{mudrock2018dp}. On the $64\times64$ projected grid with
+independently permuted edge matchings, construction took 776,450 logical
+operations and checking the projected witness took 85,121 more. On 46 shuffled raw rectangles the original budget decided
+34, with all twelve remaining stops in coordinate recovery. Increasing the
+budget decided all 46.
+
+The same encoding reproduces the threshold $\mu(3)=6$ reported by
+\citet{mudrock2018dp} for $K_{3,t}$. Normalize one matching per right
+vertex. Its other two permutations give one of 36 masks on the 27 left
+triples. Every set of five distinct masks leaves at least three triples
+uncovered by exhaustive enumeration. For six right vertices indexed by
+$(i,j)\in\{0,1\}\times\{0,1,2\}$, let their forbidden values for a
+left triple $(a,b,c)$ be $a,b+i,c+j$ modulo three.
+Choose $i$ to make the first two differ, then $j$ to supply the third
+value. Every triple is blocked. Deleting a single signed exclusion from
+the constructed rectangle admits a source-checked witness.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -22736,6 +22769,11 @@ Moskewicz, M.~W., Madigan, C.~F., Zhao, Y., Zhang, L., and Malik, S. (2001).
 Chaff: Engineering an efficient SAT solver.
 \emph{Proceedings of the 38th Design Automation Conference}, 530--535.
 \url{https://www.princeton.edu/~chaff/publication/DAC2001v56.pdf}.
+
+\bibitem[Mudrock(2018)]{mudrock2018dp}
+Mudrock, J.~A. (2018).
+A note on the DP-chromatic number of complete bipartite graphs.
+\emph{arXiv:1803.09141}. \url{https://arxiv.org/abs/1803.09141}.
 
 \bibitem[M{\"u}ller and Drechsler(2024)]{muller2024cutwidth}
 M{\"u}ller, L. and Drechsler, R. (2024).

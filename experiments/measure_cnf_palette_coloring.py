@@ -8,13 +8,19 @@ from . import measure_cnf_slack_matching as previous
 
 
 def instance(vertices, colors, edges, seed):
+    return from_conflicts(vertices, colors,
+                          ((u,c,v,c) for u,v in edges for c in range(colors)), seed)
+
+
+def from_conflicts(vertices, colors, conflicts, seed):
+    """Encode arbitrary forbidden local choices on the same private-pair rectangle."""
     width = colors*vertices+3
     height = width+vertices+1
     hub = 2*vertices
     groups = [(0,(hub,hub+i)) for i in (1,2,3)]
     for v in range(vertices):
         groups.extend((1+colors*v+c,(2*v,2*v+1)) for c in range(colors))
-    links = [((1+colors*u+c,2*u),(1+colors*v+c,2*v)) for u,v in edges for c in range(colors)]
+    links = [((1+colors*u+c,2*u),(1+colors*v+d,2*v)) for u,c,v,d in conflicts]
     _,raw,matrix = next(previous.binary.shuffled_edits(height,width,seed,groups,links,{}))
     return raw,matrix
 

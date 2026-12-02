@@ -2,6 +2,7 @@
 from collections import defaultdict, deque
 
 from . import cnf_linked_columns as linked
+from . import cnf_palette_correspondence as correspondence
 
 packed = linked.packed
 
@@ -215,10 +216,68 @@ def frontier(choices, graph, denied, order, meter, stats, merge=True):
     return model
 
 
-def solve(source, limits, *, order_policy='layers', merge=True):
+def projected_model(choices, graph, denied, meter, info, advance, *, scheme, order_policy, merge):
+    def ordered(domains, neighbors):
+        advance('order')
+        meter.reserve(16*len(domains) + 10)
+        if order_policy == 'layers':
+            order = layer_order(neighbors, meter)
+        else:
+            meter.visit('input_vertex_order', len(domains))
+            order = list(range(len(domains)))
+        advance('frontier')
+        return frontier(domains, neighbors, denied, order, meter, info, merge)
+
+    if scheme == 'frontier':
+        return ordered(choices, graph)
+    if scheme == 'peel-transport':
+        advance('edge_loads')
+        with linked.workspace(meter):
+            load = correspondence.edge_loads(choices, graph, denied, meter)
+            advance('peel')
+            removed, live = correspondence.peel(graph, load, meter)
+            del load
+        meter.reserve(len(graph)+8)
+    else:
+        advance('transport_setup')
+        meter.reserve(len(graph)+4)
+        meter.visit('enumerate_transport_vertices', len(graph))
+        removed, live = [], list(range(len(graph)))
+    info.update(peeled=len(removed), core=len(live))
+    core_model = []
+    info['method'] = 'peel'
+    if live:
+        advance('transport')
+        with linked.workspace(meter):
+            core_model = correspondence.transport(choices, graph, denied, live, meter, info)
+        info['method'] = 'transport'
+        if core_model is None:
+            info['method'] = 'frontier'
+            if removed:
+                advance('induce_core')
+                incidences = sum(len(graph[v]) for v in live)
+                meter.reserve(14*len(live)+5*incidences)
+                meter.visit('induce_palette_core', 7*len(live)+4*incidences)
+                index = {v:i for i,v in enumerate(live)}
+                domains = [choices[v] for v in live]
+                neighbors = [{index[u] for u in graph[v] if u in index} for v in live]
+                core_model = ordered(domains, neighbors)
+            else:
+                core_model = ordered(choices, graph)
+        else:
+            meter.reserve(len(live)+4)
+    if core_model is None or not removed:
+        return core_model
+    advance('restore')
+    return correspondence.restore(choices, graph, denied, live, core_model, removed, meter, info)
+
+
+def solve(source, limits, *, order_policy='layers', merge=True, scheme='frontier'):
     """Return a checked verdict or an explicit recognition/resource boundary."""
     if order_policy not in ('layers', 'input'):
         raise ValueError('unknown order policy')
+    if scheme not in ('frontier', 'transport', 'peel-transport'):
+        raise ValueError('unknown palette scheme')
     info = dict(verdict='open', stages={})
     try:
         meter = packed.Meter(limits=limits)
@@ -237,15 +296,8 @@ def solve(source, limits, *, order_policy='layers', merge=True):
         lower, links = linked.relations(source, matrix, meter)
         advance('projection')
         rows, choices, graph, denied, star = project(lower, links, meter)
-        advance('order')
-        meter.reserve(16*len(rows) + 10)
-        if order_policy == 'layers':
-            order = layer_order(graph, meter)
-        else:
-            meter.visit('input_vertex_order', len(rows))
-            order = list(range(len(rows)))
-        advance('frontier')
-        model = frontier(choices, graph, denied, order, meter, info, merge)
+        model = projected_model(choices, graph, denied, meter, info, advance,
+                                scheme=scheme, order_policy=order_policy, merge=merge)
         if model is None:
             info['verdict'] = 'unsat'
         else:

@@ -1,0 +1,6782 @@
+{
+  "nominal_limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "obstruction_threshold": {
+    "blocking_neighbor_by_lexicographic_triple": [
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      4,
+      3,
+      5,
+      5,
+      4,
+      3,
+      6,
+      8,
+      7,
+      3,
+      5,
+      4,
+      4,
+      3,
+      5,
+      3,
+      5,
+      4,
+      7,
+      6,
+      8
+    ],
+    "five_distinct_masks": 376992,
+    "normalized_masks": 36,
+    "surviving_left_assignments": {
+      "3": 2052,
+      "4": 12312,
+      "5": 32724,
+      "6": 74412,
+      "7": 115020,
+      "8": 96552,
+      "9": 33228,
+      "10": 7128,
+      "11": 2592,
+      "12": 972
+    }
+  },
+  "projected_only": {
+    "aligned/16": {
+      "frontier": {
+        "attempts": 138703,
+        "layers": 31,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 499982,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2646968
+      },
+      "peel-transport": {
+        "construction_work": 46196,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 10384,
+        "peeled": 256,
+        "restore_trials": 411,
+        "verdict": "sat",
+        "witness_check_work": 5153,
+        "work": 51349
+      },
+      "transport": {
+        "construction_work": 27136,
+        "core": 256,
+        "cycle_edges": 225,
+        "method": "transport",
+        "peak_words": 4876,
+        "peeled": 0,
+        "transport": "aligned",
+        "tree_edges": 255,
+        "verdict": "sat",
+        "witness_check_work": 5153,
+        "work": 32289
+      }
+    },
+    "aligned/32": {
+      "frontier": {
+        "attempts": 113202,
+        "layers": 30,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 500000,
+        "states_retained": 38277,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2240511
+      },
+      "peel-transport": {
+        "construction_work": 190375,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 40720,
+        "peeled": 1024,
+        "restore_trials": 1676,
+        "verdict": "sat",
+        "witness_check_work": 21057,
+        "work": 211432
+      },
+      "transport": {
+        "construction_work": 111616,
+        "core": 1024,
+        "cycle_edges": 961,
+        "method": "transport",
+        "peak_words": 17932,
+        "peeled": 0,
+        "transport": "aligned",
+        "tree_edges": 1023,
+        "verdict": "sat",
+        "witness_check_work": 21057,
+        "work": 132673
+      }
+    },
+    "aligned/4": {
+      "frontier": {
+        "attempts": 1785,
+        "construction_work": 28071,
+        "layers": 16,
+        "max_boundary": 5,
+        "peak_states": 108,
+        "peak_words": 5238,
+        "states_retained": 595,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 28352
+      },
+      "peel-transport": {
+        "construction_work": 2399,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 1072,
+        "peeled": 16,
+        "restore_trials": 27,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 2680
+      },
+      "transport": {
+        "construction_work": 1408,
+        "core": 16,
+        "cycle_edges": 9,
+        "method": "transport",
+        "peak_words": 796,
+        "peeled": 0,
+        "transport": "aligned",
+        "tree_edges": 15,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 1689
+      }
+    },
+    "aligned/64": {
+      "frontier": {
+        "attempts": 86422,
+        "layers": 29,
+        "max_boundary": 8,
+        "peak_states": 4374,
+        "peak_words": 499992,
+        "states_retained": 29529,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2096044
+      },
+      "peel-transport": {
+        "construction_work": 772071,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 162832,
+        "peeled": 4096,
+        "restore_trials": 6698,
+        "verdict": "sat",
+        "witness_check_work": 85121,
+        "work": 857192
+      },
+      "transport": {
+        "construction_work": 452608,
+        "core": 4096,
+        "cycle_edges": 3969,
+        "method": "transport",
+        "peak_words": 70156,
+        "peeled": 0,
+        "transport": "aligned",
+        "tree_edges": 4095,
+        "verdict": "sat",
+        "witness_check_work": 85121,
+        "work": 537729
+      }
+    },
+    "aligned/8": {
+      "frontier": {
+        "attempts": 140028,
+        "layers": 31,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 499980,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2650797
+      },
+      "peel-transport": {
+        "construction_work": 10905,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 2896,
+        "peeled": 64,
+        "restore_trials": 105,
+        "verdict": "sat",
+        "witness_check_work": 1233,
+        "work": 12138
+      },
+      "transport": {
+        "construction_work": 6400,
+        "core": 64,
+        "cycle_edges": 49,
+        "method": "transport",
+        "peak_words": 1612,
+        "peeled": 0,
+        "transport": "aligned",
+        "tree_edges": 63,
+        "verdict": "sat",
+        "witness_check_work": 1233,
+        "work": 7633
+      }
+    },
+    "independent/16": {
+      "frontier": {
+        "attempts": 139022,
+        "layers": 31,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 499982,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2649234
+      },
+      "peel-transport": {
+        "construction_work": 46458,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 10384,
+        "peeled": 256,
+        "restore_trials": 443,
+        "verdict": "sat",
+        "witness_check_work": 5153,
+        "work": 51611
+      },
+      "transport": {
+        "attempts": 138980,
+        "core": 256,
+        "cycle_edges": 1,
+        "layers": 31,
+        "max_boundary": 9,
+        "method": "frontier",
+        "peak_states": 8748,
+        "peak_words": 500000,
+        "peeled": 0,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2650477
+      }
+    },
+    "independent/32": {
+      "frontier": {
+        "attempts": 113316,
+        "layers": 30,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 500000,
+        "states_retained": 38277,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2242197
+      },
+      "peel-transport": {
+        "construction_work": 191340,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 40720,
+        "peeled": 1024,
+        "restore_trials": 1797,
+        "verdict": "sat",
+        "witness_check_work": 21057,
+        "work": 212397
+      },
+      "transport": {
+        "attempts": 113185,
+        "core": 1024,
+        "cycle_edges": 1,
+        "layers": 30,
+        "max_boundary": 9,
+        "method": "frontier",
+        "peak_states": 8748,
+        "peak_words": 499994,
+        "peeled": 0,
+        "states_retained": 38277,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2247023
+      }
+    },
+    "independent/4": {
+      "frontier": {
+        "attempts": 1785,
+        "construction_work": 28071,
+        "layers": 16,
+        "max_boundary": 5,
+        "peak_states": 108,
+        "peak_words": 5238,
+        "states_retained": 595,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 28352
+      },
+      "peel-transport": {
+        "construction_work": 2394,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 1072,
+        "peeled": 16,
+        "restore_trials": 26,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 2675
+      },
+      "transport": {
+        "attempts": 1785,
+        "construction_work": 28474,
+        "core": 16,
+        "cycle_edges": 1,
+        "layers": 16,
+        "max_boundary": 5,
+        "method": "frontier",
+        "peak_states": 108,
+        "peak_words": 5258,
+        "peeled": 0,
+        "states_retained": 595,
+        "transport": "inconsistent-cycle",
+        "tree_edges": 5,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 28755
+      }
+    },
+    "independent/64": {
+      "frontier": {
+        "attempts": 86423,
+        "layers": 29,
+        "max_boundary": 8,
+        "peak_states": 4374,
+        "peak_words": 499992,
+        "states_retained": 29529,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2096051
+      },
+      "peel-transport": {
+        "construction_work": 776450,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 162832,
+        "peeled": 4096,
+        "restore_trials": 7248,
+        "verdict": "sat",
+        "witness_check_work": 85121,
+        "work": 861571
+      },
+      "transport": {
+        "attempts": 86144,
+        "core": 4096,
+        "cycle_edges": 1,
+        "layers": 29,
+        "max_boundary": 8,
+        "method": "frontier",
+        "peak_states": 4374,
+        "peak_words": 500000,
+        "peeled": 0,
+        "states_retained": 29529,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2119113
+      }
+    },
+    "independent/8": {
+      "frontier": {
+        "attempts": 139920,
+        "layers": 31,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 499980,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2647953
+      },
+      "peel-transport": {
+        "construction_work": 10903,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 2896,
+        "peeled": 64,
+        "restore_trials": 104,
+        "verdict": "sat",
+        "witness_check_work": 1233,
+        "work": 12136
+      },
+      "transport": {
+        "attempts": 139911,
+        "core": 64,
+        "cycle_edges": 1,
+        "layers": 31,
+        "max_boundary": 9,
+        "method": "frontier",
+        "peak_states": 8748,
+        "peak_words": 499982,
+        "peeled": 0,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2648497
+      }
+    },
+    "twisted/16": {
+      "frontier": {
+        "attempts": 138703,
+        "layers": 31,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 499982,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2646968
+      },
+      "peel-transport": {
+        "construction_work": 46196,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 10384,
+        "peeled": 256,
+        "restore_trials": 411,
+        "verdict": "sat",
+        "witness_check_work": 5153,
+        "work": 51349
+      },
+      "transport": {
+        "attempts": 138626,
+        "core": 256,
+        "cycle_edges": 1,
+        "layers": 31,
+        "max_boundary": 9,
+        "method": "frontier",
+        "peak_states": 8748,
+        "peak_words": 500000,
+        "peeled": 0,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2647672
+      }
+    },
+    "twisted/32": {
+      "frontier": {
+        "attempts": 113202,
+        "layers": 30,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 500000,
+        "states_retained": 38277,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2240511
+      },
+      "peel-transport": {
+        "construction_work": 190375,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 40720,
+        "peeled": 1024,
+        "restore_trials": 1676,
+        "verdict": "sat",
+        "witness_check_work": 21057,
+        "work": 211432
+      },
+      "transport": {
+        "attempts": 113062,
+        "core": 1024,
+        "cycle_edges": 1,
+        "layers": 30,
+        "max_boundary": 9,
+        "method": "frontier",
+        "peak_states": 8748,
+        "peak_words": 499994,
+        "peeled": 0,
+        "states_retained": 38277,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2245247
+      }
+    },
+    "twisted/4": {
+      "frontier": {
+        "attempts": 1785,
+        "construction_work": 28071,
+        "layers": 16,
+        "max_boundary": 5,
+        "peak_states": 108,
+        "peak_words": 5238,
+        "states_retained": 595,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 28352
+      },
+      "peel-transport": {
+        "construction_work": 2391,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 1072,
+        "peeled": 16,
+        "restore_trials": 26,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 2672
+      },
+      "transport": {
+        "attempts": 1785,
+        "construction_work": 28474,
+        "core": 16,
+        "cycle_edges": 1,
+        "layers": 16,
+        "max_boundary": 5,
+        "method": "frontier",
+        "peak_states": 108,
+        "peak_words": 5258,
+        "peeled": 0,
+        "states_retained": 595,
+        "transport": "inconsistent-cycle",
+        "tree_edges": 5,
+        "verdict": "sat",
+        "witness_check_work": 281,
+        "work": 28755
+      }
+    },
+    "twisted/64": {
+      "frontier": {
+        "attempts": 86422,
+        "layers": 29,
+        "max_boundary": 8,
+        "peak_states": 4374,
+        "peak_words": 499992,
+        "states_retained": 29529,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2096044
+      },
+      "peel-transport": {
+        "construction_work": 772079,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 162832,
+        "peeled": 4096,
+        "restore_trials": 6699,
+        "verdict": "sat",
+        "witness_check_work": 85121,
+        "work": 857200
+      },
+      "transport": {
+        "attempts": 86143,
+        "core": 4096,
+        "cycle_edges": 1,
+        "layers": 29,
+        "max_boundary": 8,
+        "method": "frontier",
+        "peak_states": 4374,
+        "peak_words": 500000,
+        "peeled": 0,
+        "states_retained": 29529,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2119106
+      }
+    },
+    "twisted/8": {
+      "frontier": {
+        "attempts": 140028,
+        "layers": 31,
+        "max_boundary": 9,
+        "peak_states": 8748,
+        "peak_words": 499980,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "verdict": "open",
+        "work": 2650797
+      },
+      "peel-transport": {
+        "construction_work": 10913,
+        "core": 0,
+        "max_restored_neighbors": 2,
+        "method": "peel",
+        "peak_words": 2896,
+        "peeled": 64,
+        "restore_trials": 106,
+        "verdict": "sat",
+        "witness_check_work": 1233,
+        "work": 12146
+      },
+      "transport": {
+        "attempts": 140023,
+        "core": 64,
+        "cycle_edges": 1,
+        "layers": 31,
+        "max_boundary": 9,
+        "method": "frontier",
+        "peak_states": 8748,
+        "peak_words": 499982,
+        "peeled": 0,
+        "states_retained": 47025,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 4,
+        "verdict": "open",
+        "work": 2651381
+      }
+    }
+  },
+  "raw": {
+    "aligned-core-tail/0": {
+      "clauses": 17052,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 210,
+          "layers": 8,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 27316,
+          "stages": {
+            "coordinates": 327510,
+            "frontier": 3262,
+            "lift": 74409,
+            "order": 440,
+            "projection": 3746,
+            "relations": 229131
+          },
+          "states_retained": 70,
+          "verdict": "sat",
+          "work": 638498
+        },
+        "peel-transport": {
+          "core": 6,
+          "cycle_edges": 4,
+          "max_restored_neighbors": 1,
+          "method": "transport",
+          "peak_words": 26749,
+          "peeled": 2,
+          "restore_trials": 3,
+          "stages": {
+            "coordinates": 327510,
+            "edge_loads": 681,
+            "lift": 74409,
+            "peel": 123,
+            "projection": 3746,
+            "relations": 229131,
+            "restore": 64,
+            "transport": 537
+          },
+          "transport": "aligned",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 636201
+        },
+        "transport": {
+          "core": 8,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 26717,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327510,
+            "lift": 74409,
+            "projection": 3746,
+            "relations": 229131,
+            "transport": 648,
+            "transport_setup": 8
+          },
+          "transport": "aligned",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 635452
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 210,
+          "layers": 8,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 27316,
+          "stages": {
+            "coordinates": 327510,
+            "frontier": 3262,
+            "lift": 74409,
+            "order": 440,
+            "projection": 3746,
+            "relations": 229131
+          },
+          "states_retained": 70,
+          "verdict": "sat",
+          "work": 638498
+        },
+        "peel-transport": {
+          "core": 6,
+          "cycle_edges": 4,
+          "max_restored_neighbors": 1,
+          "method": "transport",
+          "peak_words": 26749,
+          "peeled": 2,
+          "restore_trials": 3,
+          "stages": {
+            "coordinates": 327510,
+            "edge_loads": 681,
+            "lift": 74409,
+            "peel": 123,
+            "projection": 3746,
+            "relations": 229131,
+            "restore": 64,
+            "transport": 537
+          },
+          "transport": "aligned",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 636201
+        },
+        "transport": {
+          "core": 8,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 26717,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327510,
+            "lift": 74409,
+            "projection": 3746,
+            "relations": 229131,
+            "transport": 648,
+            "transport_setup": 8
+          },
+          "transport": "aligned",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 635452
+        }
+      },
+      "seed": 833108,
+      "source": "cc6dcbda9c0d92f9065113eb94ff073df86d683287cebe3d55905d7b2de612bb",
+      "vertices": 8
+    },
+    "aligned-core-tail/1": {
+      "clauses": 17052,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 210,
+          "layers": 8,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 27316,
+          "stages": {
+            "coordinates": 327366,
+            "frontier": 3262,
+            "lift": 74409,
+            "order": 440,
+            "projection": 3746,
+            "relations": 229131
+          },
+          "states_retained": 70,
+          "verdict": "sat",
+          "work": 638354
+        },
+        "peel-transport": {
+          "core": 6,
+          "cycle_edges": 4,
+          "max_restored_neighbors": 1,
+          "method": "transport",
+          "peak_words": 26749,
+          "peeled": 2,
+          "restore_trials": 3,
+          "stages": {
+            "coordinates": 327366,
+            "edge_loads": 681,
+            "lift": 74409,
+            "peel": 123,
+            "projection": 3746,
+            "relations": 229131,
+            "restore": 64,
+            "transport": 537
+          },
+          "transport": "aligned",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 636057
+        },
+        "transport": {
+          "core": 8,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 26717,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327366,
+            "lift": 74409,
+            "projection": 3746,
+            "relations": 229131,
+            "transport": 648,
+            "transport_setup": 8
+          },
+          "transport": "aligned",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 635308
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 210,
+          "layers": 8,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 27316,
+          "stages": {
+            "coordinates": 327366,
+            "frontier": 3262,
+            "lift": 74409,
+            "order": 440,
+            "projection": 3746,
+            "relations": 229131
+          },
+          "states_retained": 70,
+          "verdict": "sat",
+          "work": 638354
+        },
+        "peel-transport": {
+          "core": 6,
+          "cycle_edges": 4,
+          "max_restored_neighbors": 1,
+          "method": "transport",
+          "peak_words": 26749,
+          "peeled": 2,
+          "restore_trials": 3,
+          "stages": {
+            "coordinates": 327366,
+            "edge_loads": 681,
+            "lift": 74409,
+            "peel": 123,
+            "projection": 3746,
+            "relations": 229131,
+            "restore": 64,
+            "transport": 537
+          },
+          "transport": "aligned",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 636057
+        },
+        "transport": {
+          "core": 8,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 26717,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327366,
+            "lift": 74409,
+            "projection": 3746,
+            "relations": 229131,
+            "transport": 648,
+            "transport_setup": 8
+          },
+          "transport": "aligned",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 635308
+        }
+      },
+      "seed": 833109,
+      "source": "e32dd554e8507357be63d596b7bca402fce18dddb0283a4d85ac71d80f6eae81",
+      "vertices": 8
+    },
+    "clique/0": {
+      "clauses": 2873,
+      "expected": "unsat",
+      "nominal": {
+        "frontier": {
+          "attempts": 48,
+          "layers": 4,
+          "max_boundary": 3,
+          "peak_states": 6,
+          "peak_words": 7026,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468
+          },
+          "states_retained": 15,
+          "verdict": "unsat",
+          "work": 101700
+        },
+        "peel-transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7038,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "edge_loads": 370,
+            "frontier": 738,
+            "order": 212,
+            "peel": 52,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 102342
+        },
+        "transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7034,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220,
+            "transport_setup": 4
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 101924
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 48,
+          "layers": 4,
+          "max_boundary": 3,
+          "peak_states": 6,
+          "peak_words": 7026,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468
+          },
+          "states_retained": 15,
+          "verdict": "unsat",
+          "work": 101700
+        },
+        "peel-transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7038,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "edge_loads": 370,
+            "frontier": 738,
+            "order": 212,
+            "peel": 52,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 102342
+        },
+        "transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7034,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220,
+            "transport_setup": 4
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 101924
+        }
+      },
+      "seed": 833104,
+      "source": "7c6cc2ed7278a39a98258a1bd0f0fd6a09ab8e801fc015727f044d4928f91267",
+      "vertices": 4
+    },
+    "clique/1": {
+      "clauses": 2873,
+      "expected": "unsat",
+      "nominal": {
+        "frontier": {
+          "attempts": 48,
+          "layers": 4,
+          "max_boundary": 3,
+          "peak_states": 6,
+          "peak_words": 7026,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468
+          },
+          "states_retained": 15,
+          "verdict": "unsat",
+          "work": 101700
+        },
+        "peel-transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7038,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "edge_loads": 370,
+            "frontier": 738,
+            "order": 212,
+            "peel": 52,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 102342
+        },
+        "transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7034,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220,
+            "transport_setup": 4
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 101924
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 48,
+          "layers": 4,
+          "max_boundary": 3,
+          "peak_states": 6,
+          "peak_words": 7026,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468
+          },
+          "states_retained": 15,
+          "verdict": "unsat",
+          "work": 101700
+        },
+        "peel-transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7038,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "edge_loads": 370,
+            "frontier": 738,
+            "order": 212,
+            "peel": 52,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 102342
+        },
+        "transport": {
+          "attempts": 48,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 7034,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57944,
+            "frontier": 738,
+            "order": 212,
+            "projection": 1338,
+            "relations": 41468,
+            "transport": 220,
+            "transport_setup": 4
+          },
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 101924
+        }
+      },
+      "seed": 833105,
+      "source": "5478501e3a4af7c0a9c89274a50e2d8ab897fd4ccb6f4cbff9fa11b58176ae6a",
+      "vertices": 4
+    },
+    "five-neighbors/0": {
+      "clauses": 17064,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 651,
+          "layers": 8,
+          "max_boundary": 5,
+          "peak_states": 93,
+          "peak_words": 28192,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455
+          },
+          "states_retained": 217,
+          "verdict": "sat",
+          "work": 648062
+        },
+        "peel-transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 2,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28208,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "edge_loads": 917,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "peel": 116,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 474
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 649569
+        },
+        "transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 2,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28204,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 474,
+            "transport_setup": 8
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 648544
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 651,
+          "layers": 8,
+          "max_boundary": 5,
+          "peak_states": 93,
+          "peak_words": 28192,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455
+          },
+          "states_retained": 217,
+          "verdict": "sat",
+          "work": 648062
+        },
+        "peel-transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 2,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28208,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "edge_loads": 917,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "peel": 116,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 474
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 649569
+        },
+        "transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 2,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28204,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 474,
+            "transport_setup": 8
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 648544
+        }
+      },
+      "seed": 833108,
+      "source": "1f5748d5c344b0da5913876c44c19eec45abc7e526bb614ea884e7e0940b7808",
+      "vertices": 8
+    },
+    "five-neighbors/1": {
+      "clauses": 17064,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 651,
+          "layers": 8,
+          "max_boundary": 5,
+          "peak_states": 93,
+          "peak_words": 28192,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455
+          },
+          "states_retained": 217,
+          "verdict": "sat",
+          "work": 648062
+        },
+        "peel-transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 1,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28208,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "edge_loads": 917,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "peel": 116,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 432
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 649527
+        },
+        "transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 1,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28204,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 432,
+            "transport_setup": 8
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 648502
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 651,
+          "layers": 8,
+          "max_boundary": 5,
+          "peak_states": 93,
+          "peak_words": 28192,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455
+          },
+          "states_retained": 217,
+          "verdict": "sat",
+          "work": 648062
+        },
+        "peel-transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 1,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28208,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "edge_loads": 917,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "peel": 116,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 432
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 649527
+        },
+        "transport": {
+          "attempts": 651,
+          "core": 8,
+          "cycle_edges": 1,
+          "layers": 8,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 93,
+          "peak_words": 28204,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 327654,
+            "frontier": 12102,
+            "lift": 74457,
+            "order": 504,
+            "projection": 3890,
+            "relations": 229455,
+            "transport": 432,
+            "transport_setup": 8
+          },
+          "states_retained": 217,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 648502
+        }
+      },
+      "seed": 833109,
+      "source": "d988d6dac7dac085ce44bf6b035d26683cda9ea16264120224d0ce5f37905325",
+      "vertices": 8
+    },
+    "odd-cycle/0": {
+      "clauses": 1453,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 30,
+          "layers": 3,
+          "max_boundary": 2,
+          "peak_states": 6,
+          "peak_words": 6435,
+          "stages": {
+            "coordinates": 30178,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841
+          },
+          "states_retained": 10,
+          "verdict": "sat",
+          "work": 60548
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 6278,
+          "peeled": 3,
+          "restore_trials": 5,
+          "stages": {
+            "coordinates": 30178,
+            "edge_loads": 189,
+            "lift": 7128,
+            "peel": 75,
+            "projection": 852,
+            "relations": 21841,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 60327
+        },
+        "transport": {
+          "attempts": 30,
+          "core": 3,
+          "cycle_edges": 1,
+          "layers": 3,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 6442,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 30178,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841,
+            "transport": 166,
+            "transport_setup": 3
+          },
+          "states_retained": 10,
+          "transport": "odd-cycle",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "work": 60717
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 30,
+          "layers": 3,
+          "max_boundary": 2,
+          "peak_states": 6,
+          "peak_words": 6435,
+          "stages": {
+            "coordinates": 30178,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841
+          },
+          "states_retained": 10,
+          "verdict": "sat",
+          "work": 60548
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 6278,
+          "peeled": 3,
+          "restore_trials": 5,
+          "stages": {
+            "coordinates": 30178,
+            "edge_loads": 189,
+            "lift": 7128,
+            "peel": 75,
+            "projection": 852,
+            "relations": 21841,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 60327
+        },
+        "transport": {
+          "attempts": 30,
+          "core": 3,
+          "cycle_edges": 1,
+          "layers": 3,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 6442,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 30178,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841,
+            "transport": 166,
+            "transport_setup": 3
+          },
+          "states_retained": 10,
+          "transport": "odd-cycle",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "work": 60717
+        }
+      },
+      "seed": 833103,
+      "source": "345e2fa83238db768c825a5755ca44598494eae71368688660d38418ca5b7369",
+      "vertices": 3
+    },
+    "odd-cycle/1": {
+      "clauses": 1453,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 30,
+          "layers": 3,
+          "max_boundary": 2,
+          "peak_states": 6,
+          "peak_words": 6435,
+          "stages": {
+            "coordinates": 30210,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841
+          },
+          "states_retained": 10,
+          "verdict": "sat",
+          "work": 60580
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 6278,
+          "peeled": 3,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 30210,
+            "edge_loads": 189,
+            "lift": 7128,
+            "peel": 75,
+            "projection": 852,
+            "relations": 21841,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 60351
+        },
+        "transport": {
+          "attempts": 30,
+          "core": 3,
+          "cycle_edges": 1,
+          "layers": 3,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 6442,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 30210,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841,
+            "transport": 166,
+            "transport_setup": 3
+          },
+          "states_retained": 10,
+          "transport": "odd-cycle",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "work": 60749
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 30,
+          "layers": 3,
+          "max_boundary": 2,
+          "peak_states": 6,
+          "peak_words": 6435,
+          "stages": {
+            "coordinates": 30210,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841
+          },
+          "states_retained": 10,
+          "verdict": "sat",
+          "work": 60580
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 6278,
+          "peeled": 3,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 30210,
+            "edge_loads": 189,
+            "lift": 7128,
+            "peel": 75,
+            "projection": 852,
+            "relations": 21841,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 60351
+        },
+        "transport": {
+          "attempts": 30,
+          "core": 3,
+          "cycle_edges": 1,
+          "layers": 3,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 6442,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 30210,
+            "frontier": 426,
+            "lift": 7128,
+            "order": 123,
+            "projection": 852,
+            "relations": 21841,
+            "transport": 166,
+            "transport_setup": 3
+          },
+          "states_retained": 10,
+          "transport": "odd-cycle",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "work": 60749
+        }
+      },
+      "seed": 833104,
+      "source": "6be583e31a522e7c680175d9a2c5a0e6757e44bf3f82e420b95fc95877b29b38",
+      "vertices": 3
+    },
+    "partial-core/0": {
+      "clauses": 7971,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 198,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 23,
+          "peak_words": 17378,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3126,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492
+          },
+          "states_retained": 66,
+          "verdict": "sat",
+          "work": 307875
+        },
+        "peel-transport": {
+          "attempts": 198,
+          "core": 6,
+          "cycle_edges": 2,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 23,
+          "peak_words": 17392,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "edge_loads": 555,
+            "frontier": 3126,
+            "lift": 35699,
+            "order": 318,
+            "peel": 78,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 428
+          },
+          "states_retained": 66,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308936
+        },
+        "transport": {
+          "attempts": 198,
+          "core": 6,
+          "cycle_edges": 2,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 23,
+          "peak_words": 17388,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3126,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 428,
+            "transport_setup": 6
+          },
+          "states_retained": 66,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308309
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 198,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 23,
+          "peak_words": 17378,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3126,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492
+          },
+          "states_retained": 66,
+          "verdict": "sat",
+          "work": 307875
+        },
+        "peel-transport": {
+          "attempts": 198,
+          "core": 6,
+          "cycle_edges": 2,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 23,
+          "peak_words": 17392,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "edge_loads": 555,
+            "frontier": 3126,
+            "lift": 35699,
+            "order": 318,
+            "peel": 78,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 428
+          },
+          "states_retained": 66,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308936
+        },
+        "transport": {
+          "attempts": 198,
+          "core": 6,
+          "cycle_edges": 2,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 23,
+          "peak_words": 17388,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3126,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 428,
+            "transport_setup": 6
+          },
+          "states_retained": 66,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308309
+        }
+      },
+      "seed": 833106,
+      "source": "b0bedfe8a9f0c39296efbe8cbd2a7adf24e98a1028d33b319dfe6da841abaf0e",
+      "vertices": 6
+    },
+    "partial-core/1": {
+      "clauses": 7971,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 192,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 17370,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3018,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492
+          },
+          "states_retained": 64,
+          "verdict": "sat",
+          "work": 307767
+        },
+        "peel-transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17384,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "edge_loads": 555,
+            "frontier": 3018,
+            "lift": 35699,
+            "order": 318,
+            "peel": 78,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 470
+          },
+          "states_retained": 64,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308870
+        },
+        "transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17380,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3018,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 470,
+            "transport_setup": 6
+          },
+          "states_retained": 64,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308243
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 192,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 17370,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3018,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492
+          },
+          "states_retained": 64,
+          "verdict": "sat",
+          "work": 307767
+        },
+        "peel-transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17384,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "edge_loads": 555,
+            "frontier": 3018,
+            "lift": 35699,
+            "order": 318,
+            "peel": 78,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 470
+          },
+          "states_retained": 64,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308870
+        },
+        "transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17380,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155840,
+            "frontier": 3018,
+            "lift": 35699,
+            "order": 318,
+            "projection": 2400,
+            "relations": 110492,
+            "transport": 470,
+            "transport_setup": 6
+          },
+          "states_retained": 64,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308243
+        }
+      },
+      "seed": 833107,
+      "source": "5e4ba32f5cab4c3d807268667b4a843dfea3dae1bcc94a16a03b3339849ddbd4",
+      "vertices": 6
+    },
+    "partial-square/0": {
+      "clauses": 2866,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9380,
+          "stages": {
+            "coordinates": 57858,
+            "frontier": 789,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114825
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9151,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57858,
+            "edge_loads": 252,
+            "lift": 13469,
+            "peel": 100,
+            "projection": 1254,
+            "relations": 41275,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114272
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 0,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9388,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57858,
+            "frontier": 789,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275,
+            "transport": 77,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "sat",
+          "work": 114906
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9380,
+          "stages": {
+            "coordinates": 57858,
+            "frontier": 789,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114825
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9151,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57858,
+            "edge_loads": 252,
+            "lift": 13469,
+            "peel": 100,
+            "projection": 1254,
+            "relations": 41275,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114272
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 0,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9388,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57858,
+            "frontier": 789,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275,
+            "transport": 77,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "sat",
+          "work": 114906
+        }
+      },
+      "seed": 833104,
+      "source": "ad2b316f4050ecb183e05a555efac0e963517604f23499aa5bd49ee364eec658",
+      "vertices": 4
+    },
+    "partial-square/1": {
+      "clauses": 2866,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 60,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9384,
+          "stages": {
+            "coordinates": 57818,
+            "frontier": 825,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275
+          },
+          "states_retained": 20,
+          "verdict": "sat",
+          "work": 114821
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9151,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57818,
+            "edge_loads": 252,
+            "lift": 13469,
+            "peel": 100,
+            "projection": 1254,
+            "relations": 41275,
+            "restore": 74
+          },
+          "verdict": "sat",
+          "work": 114242
+        },
+        "transport": {
+          "attempts": 60,
+          "core": 4,
+          "cycle_edges": 0,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9392,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57818,
+            "frontier": 825,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275,
+            "transport": 172,
+            "transport_setup": 4
+          },
+          "states_retained": 20,
+          "transport": "non-permutation",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "work": 114997
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 60,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9384,
+          "stages": {
+            "coordinates": 57818,
+            "frontier": 825,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275
+          },
+          "states_retained": 20,
+          "verdict": "sat",
+          "work": 114821
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9151,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57818,
+            "edge_loads": 252,
+            "lift": 13469,
+            "peel": 100,
+            "projection": 1254,
+            "relations": 41275,
+            "restore": 74
+          },
+          "verdict": "sat",
+          "work": 114242
+        },
+        "transport": {
+          "attempts": 60,
+          "core": 4,
+          "cycle_edges": 0,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9392,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57818,
+            "frontier": 825,
+            "lift": 13469,
+            "order": 180,
+            "projection": 1254,
+            "relations": 41275,
+            "transport": 172,
+            "transport_setup": 4
+          },
+          "states_retained": 20,
+          "transport": "non-permutation",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "work": 114997
+        }
+      },
+      "seed": 833105,
+      "source": "b00a3973dd0d16bb5f89cea5060bfb8c0c2ba72e5878bc84efc588b67d24f486",
+      "vertices": 4
+    },
+    "six-obstruction-tail/0": {
+      "clauses": 40680,
+      "expected": "unsat",
+      "nominal": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 37693,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332
+          },
+          "states_retained": 414,
+          "verdict": "unsat",
+          "work": 1336451
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37943,
+          "peeled": 2,
+          "stages": {
+            "coordinates": 768696,
+            "edge_loads": 1224,
+            "frontier": 25218,
+            "induce_core": 211,
+            "order": 585,
+            "peel": 180,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 495
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 1338435
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 11,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37708,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 601,
+            "transport_setup": 11
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 10,
+          "verdict": "unsat",
+          "work": 1337063
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 37693,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332
+          },
+          "states_retained": 414,
+          "verdict": "unsat",
+          "work": 1336451
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37943,
+          "peeled": 2,
+          "stages": {
+            "coordinates": 768696,
+            "edge_loads": 1224,
+            "frontier": 25218,
+            "induce_core": 211,
+            "order": 585,
+            "peel": 180,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 495
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 1338435
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 11,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37708,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 601,
+            "transport_setup": 11
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 10,
+          "verdict": "unsat",
+          "work": 1337063
+        }
+      },
+      "seed": 833111,
+      "source": "314ca8d0a2169e28a78bf5df97b3aee6396dae2e9224778ff4ae62f66bc96a5c",
+      "vertices": 11
+    },
+    "six-obstruction-tail/1": {
+      "clauses": 40680,
+      "expected": "unsat",
+      "nominal": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 37693,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332
+          },
+          "states_retained": 414,
+          "verdict": "unsat",
+          "work": 1336451
+        },
+        "peel-transport": {
+          "attempts": 1272,
+          "core": 9,
+          "cycle_edges": 2,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37943,
+          "peeled": 2,
+          "stages": {
+            "coordinates": 768696,
+            "edge_loads": 1224,
+            "frontier": 25992,
+            "induce_core": 211,
+            "order": 585,
+            "peel": 180,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 540
+          },
+          "states_retained": 423,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 1339254
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 11,
+          "cycle_edges": 2,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37708,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 582,
+            "transport_setup": 11
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 9,
+          "verdict": "unsat",
+          "work": 1337044
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 37693,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332
+          },
+          "states_retained": 414,
+          "verdict": "unsat",
+          "work": 1336451
+        },
+        "peel-transport": {
+          "attempts": 1272,
+          "core": 9,
+          "cycle_edges": 2,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37943,
+          "peeled": 2,
+          "stages": {
+            "coordinates": 768696,
+            "edge_loads": 1224,
+            "frontier": 25992,
+            "induce_core": 211,
+            "order": 585,
+            "peel": 180,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 540
+          },
+          "states_retained": 423,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 1339254
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 11,
+          "cycle_edges": 2,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 37708,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768696,
+            "frontier": 25246,
+            "order": 683,
+            "projection": 6494,
+            "relations": 535332,
+            "transport": 582,
+            "transport_setup": 11
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 9,
+          "verdict": "unsat",
+          "work": 1337044
+        }
+      },
+      "seed": 833112,
+      "source": "66b012c2eb6724f4e29925e701f872b2ee45ecb4e21154145f77707fa3f1a849",
+      "vertices": 11
+    },
+    "six-obstruction/0": {
+      "clauses": 23464,
+      "expected": "unsat",
+      "nominal": {
+        "frontier": {
+          "attempts": 228,
+          "layers": 9,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 23822,
+          "stages": {
+            "coordinates": 447772,
+            "frontier": 3681,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058
+          },
+          "states_retained": 75,
+          "verdict": "unsat",
+          "work": 768830
+        },
+        "peel-transport": {
+          "attempts": 228,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 23839,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447772,
+            "edge_loads": 1098,
+            "frontier": 3681,
+            "order": 585,
+            "peel": 135,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 492
+          },
+          "states_retained": 75,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 770555
+        },
+        "transport": {
+          "attempts": 228,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 23835,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447772,
+            "frontier": 3681,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 492,
+            "transport_setup": 9
+          },
+          "states_retained": 75,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 769331
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 228,
+          "layers": 9,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 23822,
+          "stages": {
+            "coordinates": 447772,
+            "frontier": 3681,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058
+          },
+          "states_retained": 75,
+          "verdict": "unsat",
+          "work": 768830
+        },
+        "peel-transport": {
+          "attempts": 228,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 23839,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447772,
+            "edge_loads": 1098,
+            "frontier": 3681,
+            "order": 585,
+            "peel": 135,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 492
+          },
+          "states_retained": 75,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 770555
+        },
+        "transport": {
+          "attempts": 228,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 23835,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447772,
+            "frontier": 3681,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 492,
+            "transport_setup": 9
+          },
+          "states_retained": 75,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 769331
+        }
+      },
+      "seed": 833109,
+      "source": "c8dcc805194508352ca78fdc7248dae9eeca2da36947e3781c9a7a85ec5d8824",
+      "vertices": 9
+    },
+    "six-obstruction/1": {
+      "clauses": 23464,
+      "expected": "unsat",
+      "nominal": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 28649,
+          "stages": {
+            "coordinates": 447612,
+            "frontier": 25218,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058
+          },
+          "states_retained": 414,
+          "verdict": "unsat",
+          "work": 790207
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 28666,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447612,
+            "edge_loads": 1098,
+            "frontier": 25218,
+            "order": 585,
+            "peel": 135,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 483
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 791923
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 28662,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447612,
+            "frontier": 25218,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 483,
+            "transport_setup": 9
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 790699
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 28649,
+          "stages": {
+            "coordinates": 447612,
+            "frontier": 25218,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058
+          },
+          "states_retained": 414,
+          "verdict": "unsat",
+          "work": 790207
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 28666,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447612,
+            "edge_loads": 1098,
+            "frontier": 25218,
+            "order": 585,
+            "peel": 135,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 483
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 791923
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 28662,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447612,
+            "frontier": 25218,
+            "order": 585,
+            "projection": 4734,
+            "relations": 312058,
+            "transport": 483,
+            "transport_setup": 9
+          },
+          "states_retained": 414,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 790699
+        }
+      },
+      "seed": 833110,
+      "source": "aaa800e97ed84bde540939bc04bf93c4ad387d2c14085cd34ecc460146433734",
+      "vertices": 9
+    },
+    "six-repair-tail/0": {
+      "clauses": 40679,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 1254,
+          "layers": 11,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 48283,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305
+          },
+          "states_retained": 418,
+          "verdict": "sat",
+          "work": 1510137
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "max_restored_neighbors": 2,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48560,
+          "peeled": 2,
+          "restore_trials": 3,
+          "stages": {
+            "coordinates": 768678,
+            "edge_loads": 1224,
+            "frontier": 25260,
+            "induce_core": 211,
+            "lift": 173576,
+            "order": 585,
+            "peel": 180,
+            "projection": 6482,
+            "relations": 535305,
+            "restore": 82,
+            "transport": 495
+          },
+          "states_retained": 415,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 1512078
+        },
+        "transport": {
+          "attempts": 1254,
+          "core": 11,
+          "cycle_edges": 0,
+          "layers": 11,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48298,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305,
+            "transport": 355,
+            "transport_setup": 11
+          },
+          "states_retained": 418,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 1510503
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1254,
+          "layers": 11,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 48283,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305
+          },
+          "states_retained": 418,
+          "verdict": "sat",
+          "work": 1510137
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 6,
+          "max_restored_neighbors": 2,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48560,
+          "peeled": 2,
+          "restore_trials": 3,
+          "stages": {
+            "coordinates": 768678,
+            "edge_loads": 1224,
+            "frontier": 25260,
+            "induce_core": 211,
+            "lift": 173576,
+            "order": 585,
+            "peel": 180,
+            "projection": 6482,
+            "relations": 535305,
+            "restore": 82,
+            "transport": 495
+          },
+          "states_retained": 415,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 1512078
+        },
+        "transport": {
+          "attempts": 1254,
+          "core": 11,
+          "cycle_edges": 0,
+          "layers": 11,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48298,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305,
+            "transport": 355,
+            "transport_setup": 11
+          },
+          "states_retained": 418,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 1510503
+        }
+      },
+      "seed": 833111,
+      "source": "3a458be68cd81f4923fdcf1350989f145d3ae41e07175f0f3f789eda234d453e",
+      "vertices": 11
+    },
+    "six-repair-tail/1": {
+      "clauses": 40679,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 1254,
+          "layers": 11,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 48283,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305
+          },
+          "states_retained": 418,
+          "verdict": "sat",
+          "work": 1510137
+        },
+        "peel-transport": {
+          "attempts": 1296,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 6,
+          "max_restored_neighbors": 1,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48628,
+          "peeled": 2,
+          "restore_trials": 2,
+          "stages": {
+            "coordinates": 768678,
+            "edge_loads": 1224,
+            "frontier": 26697,
+            "induce_core": 211,
+            "lift": 173576,
+            "order": 585,
+            "peel": 180,
+            "projection": 6482,
+            "relations": 535305,
+            "restore": 74,
+            "transport": 344
+          },
+          "states_retained": 432,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 1513356
+        },
+        "transport": {
+          "attempts": 1254,
+          "core": 11,
+          "cycle_edges": 0,
+          "layers": 11,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48298,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305,
+            "transport": 386,
+            "transport_setup": 11
+          },
+          "states_retained": 418,
+          "transport": "non-permutation",
+          "tree_edges": 6,
+          "verdict": "sat",
+          "work": 1510534
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1254,
+          "layers": 11,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 48283,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305
+          },
+          "states_retained": 418,
+          "verdict": "sat",
+          "work": 1510137
+        },
+        "peel-transport": {
+          "attempts": 1296,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 6,
+          "max_restored_neighbors": 1,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48628,
+          "peeled": 2,
+          "restore_trials": 2,
+          "stages": {
+            "coordinates": 768678,
+            "edge_loads": 1224,
+            "frontier": 26697,
+            "induce_core": 211,
+            "lift": 173576,
+            "order": 585,
+            "peel": 180,
+            "projection": 6482,
+            "relations": 535305,
+            "restore": 74,
+            "transport": 344
+          },
+          "states_retained": 432,
+          "transport": "non-permutation",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 1513356
+        },
+        "transport": {
+          "attempts": 1254,
+          "core": 11,
+          "cycle_edges": 0,
+          "layers": 11,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 48298,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 768678,
+            "frontier": 25413,
+            "lift": 173576,
+            "order": 683,
+            "projection": 6482,
+            "relations": 535305,
+            "transport": 386,
+            "transport_setup": 11
+          },
+          "states_retained": 418,
+          "transport": "non-permutation",
+          "tree_edges": 6,
+          "verdict": "sat",
+          "work": 1510534
+        }
+      },
+      "seed": 833112,
+      "source": "0a0fad6b5dad00f0cb905b175a59d9edc2d008e30363989d4744ba5e5bbba762",
+      "vertices": 11
+    },
+    "six-repair/0": {
+      "clauses": 23463,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 243,
+          "layers": 9,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 33581,
+          "stages": {
+            "coordinates": 447754,
+            "frontier": 3969,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031
+          },
+          "states_retained": 81,
+          "verdict": "sat",
+          "work": 870523
+        },
+        "peel-transport": {
+          "attempts": 243,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 33598,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447754,
+            "edge_loads": 1098,
+            "frontier": 3969,
+            "lift": 101462,
+            "order": 585,
+            "peel": 135,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 301
+          },
+          "states_retained": 81,
+          "transport": "non-permutation",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 872057
+        },
+        "transport": {
+          "attempts": 243,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 33594,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447754,
+            "frontier": 3969,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 301,
+            "transport_setup": 9
+          },
+          "states_retained": 81,
+          "transport": "non-permutation",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 870833
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 243,
+          "layers": 9,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 33581,
+          "stages": {
+            "coordinates": 447754,
+            "frontier": 3969,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031
+          },
+          "states_retained": 81,
+          "verdict": "sat",
+          "work": 870523
+        },
+        "peel-transport": {
+          "attempts": 243,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 33598,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447754,
+            "edge_loads": 1098,
+            "frontier": 3969,
+            "lift": 101462,
+            "order": 585,
+            "peel": 135,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 301
+          },
+          "states_retained": 81,
+          "transport": "non-permutation",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 872057
+        },
+        "transport": {
+          "attempts": 243,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 33594,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447754,
+            "frontier": 3969,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 301,
+            "transport_setup": 9
+          },
+          "states_retained": 81,
+          "transport": "non-permutation",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 870833
+        }
+      },
+      "seed": 833109,
+      "source": "149427bab7d7e04cd7a8b795244317f4455d09930b647be9efdabb1b92d554ac",
+      "vertices": 9
+    },
+    "six-repair/1": {
+      "clauses": 23463,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 34917,
+          "stages": {
+            "coordinates": 447594,
+            "frontier": 25260,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031
+          },
+          "states_retained": 415,
+          "verdict": "sat",
+          "work": 891654
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 34934,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447594,
+            "edge_loads": 1098,
+            "frontier": 25260,
+            "lift": 101462,
+            "order": 585,
+            "peel": 135,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 427
+          },
+          "states_retained": 415,
+          "transport": "non-permutation",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 893314
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 34930,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447594,
+            "frontier": 25260,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 427,
+            "transport_setup": 9
+          },
+          "states_retained": 415,
+          "transport": "non-permutation",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 892090
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1245,
+          "layers": 9,
+          "max_boundary": 6,
+          "peak_states": 189,
+          "peak_words": 34917,
+          "stages": {
+            "coordinates": 447594,
+            "frontier": 25260,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031
+          },
+          "states_retained": 415,
+          "verdict": "sat",
+          "work": 891654
+        },
+        "peel-transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 34934,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447594,
+            "edge_loads": 1098,
+            "frontier": 25260,
+            "lift": 101462,
+            "order": 585,
+            "peel": 135,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 427
+          },
+          "states_retained": 415,
+          "transport": "non-permutation",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 893314
+        },
+        "transport": {
+          "attempts": 1245,
+          "core": 9,
+          "cycle_edges": 0,
+          "layers": 9,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 189,
+          "peak_words": 34930,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447594,
+            "frontier": 25260,
+            "lift": 101462,
+            "order": 585,
+            "projection": 4722,
+            "relations": 312031,
+            "transport": 427,
+            "transport_setup": 9
+          },
+          "states_retained": 415,
+          "transport": "non-permutation",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 892090
+        }
+      },
+      "seed": 833110,
+      "source": "9237a395719b185856f80131bce8647a803fb50466100fe5cf285ea065ecd15d",
+      "vertices": 9
+    },
+    "square-2/aligned/0": {
+      "clauses": 2867,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114878
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57876,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114331
+        },
+        "transport": {
+          "core": 4,
+          "cycle_edges": 1,
+          "method": "transport",
+          "peak_words": 9161,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57876,
+            "lift": 13473,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 252,
+            "transport_setup": 4
+          },
+          "transport": "aligned",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 114171
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114878
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57876,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114331
+        },
+        "transport": {
+          "core": 4,
+          "cycle_edges": 1,
+          "method": "transport",
+          "peak_words": 9161,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57876,
+            "lift": 13473,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 252,
+            "transport_setup": 4
+          },
+          "transport": "aligned",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 114171
+        }
+      },
+      "seed": 833104,
+      "source": "9d6abe91041a9d856c52e4151d606d9052fdb120d8d5d2ae0985044ad30c22c2",
+      "vertices": 4
+    },
+    "square-2/aligned/1": {
+      "clauses": 2867,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114838
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57836,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 74
+          },
+          "verdict": "sat",
+          "work": 114301
+        },
+        "transport": {
+          "core": 4,
+          "cycle_edges": 1,
+          "method": "transport",
+          "peak_words": 9161,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57836,
+            "lift": 13473,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 252,
+            "transport_setup": 4
+          },
+          "transport": "aligned",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 114131
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114838
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57836,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 74
+          },
+          "verdict": "sat",
+          "work": 114301
+        },
+        "transport": {
+          "core": 4,
+          "cycle_edges": 1,
+          "method": "transport",
+          "peak_words": 9161,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57836,
+            "lift": 13473,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 252,
+            "transport_setup": 4
+          },
+          "transport": "aligned",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 114131
+        }
+      },
+      "seed": 833105,
+      "source": "a86f042fec4aaed74ea1b8805d29e7dd2905e9a357e3b88008855dc66cf7feb5",
+      "vertices": 4
+    },
+    "square-2/independent/0": {
+      "clauses": 2867,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114878
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57876,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 74
+          },
+          "verdict": "sat",
+          "work": 114341
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115107
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114878
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57876,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 74
+          },
+          "verdict": "sat",
+          "work": 114341
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115107
+        }
+      },
+      "seed": 833104,
+      "source": "3d677fb96daf1b5c6f63594aa176bbf38d14cb79983e632503d68b37517dbc35",
+      "vertices": 4
+    },
+    "square-2/independent/1": {
+      "clauses": 2867,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114838
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57836,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114291
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115067
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114838
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57836,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114291
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115067
+        }
+      },
+      "seed": 833105,
+      "source": "1cd4de6b62cc8d49b97ae28f750a65060de67b3d7b5afbe13846d213ecb803bd",
+      "vertices": 4
+    },
+    "square-2/twisted/0": {
+      "clauses": 2867,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114878
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57876,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114331
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115107
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114878
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 4,
+          "stages": {
+            "coordinates": 57876,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 114331
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57876,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115107
+        }
+      },
+      "seed": 833104,
+      "source": "3bb863f37fa067505e3a458abaef7cabedf9af2aeb62caf9eae8455060bd64f3",
+      "vertices": 4
+    },
+    "square-2/twisted/1": {
+      "clauses": 2867,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114838
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57836,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 77
+          },
+          "verdict": "sat",
+          "work": 114304
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115067
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 57,
+          "layers": 4,
+          "max_boundary": 2,
+          "peak_states": 9,
+          "peak_words": 9404,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300
+          },
+          "states_retained": 19,
+          "verdict": "sat",
+          "work": 114838
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9175,
+          "peeled": 4,
+          "restore_trials": 6,
+          "stages": {
+            "coordinates": 57836,
+            "edge_loads": 252,
+            "lift": 13473,
+            "peel": 100,
+            "projection": 1266,
+            "relations": 41300,
+            "restore": 77
+          },
+          "verdict": "sat",
+          "work": 114304
+        },
+        "transport": {
+          "attempts": 57,
+          "core": 4,
+          "cycle_edges": 1,
+          "layers": 4,
+          "max_boundary": 2,
+          "method": "frontier",
+          "peak_states": 9,
+          "peak_words": 9412,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 57836,
+            "frontier": 783,
+            "lift": 13473,
+            "order": 180,
+            "projection": 1266,
+            "relations": 41300,
+            "transport": 225,
+            "transport_setup": 4
+          },
+          "states_retained": 19,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 115067
+        }
+      },
+      "seed": 833105,
+      "source": "b61effd4ec501af934fff9b916f9df9b0f3935138070824acab4b08932bb1b12",
+      "vertices": 4
+    },
+    "square-3/aligned/0": {
+      "clauses": 23446,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870931
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 13,
+          "stages": {
+            "coordinates": 447448,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 197
+          },
+          "verdict": "sat",
+          "work": 866140
+        },
+        "transport": {
+          "core": 9,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 32492,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447448,
+            "lift": 101394,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 711,
+            "transport_setup": 9
+          },
+          "transport": "aligned",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 865652
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870931
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 13,
+          "stages": {
+            "coordinates": 447448,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 197
+          },
+          "verdict": "sat",
+          "work": 866140
+        },
+        "transport": {
+          "core": 9,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 32492,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447448,
+            "lift": 101394,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 711,
+            "transport_setup": 9
+          },
+          "transport": "aligned",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 865652
+        }
+      },
+      "seed": 833109,
+      "source": "b3dd3003b1d45b05dbc748df325800de42bcd6c61ec15a744a6ce27899e68571",
+      "vertices": 9
+    },
+    "square-3/aligned/1": {
+      "clauses": 23446,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870771
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 12,
+          "stages": {
+            "coordinates": 447288,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 189
+          },
+          "verdict": "sat",
+          "work": 865972
+        },
+        "transport": {
+          "core": 9,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 32492,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447288,
+            "lift": 101394,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 711,
+            "transport_setup": 9
+          },
+          "transport": "aligned",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 865492
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870771
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 12,
+          "stages": {
+            "coordinates": 447288,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 189
+          },
+          "verdict": "sat",
+          "work": 865972
+        },
+        "transport": {
+          "core": 9,
+          "cycle_edges": 4,
+          "method": "transport",
+          "peak_words": 32492,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447288,
+            "lift": 101394,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 711,
+            "transport_setup": 9
+          },
+          "transport": "aligned",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 865492
+        }
+      },
+      "seed": 833110,
+      "source": "3512dc3cd651cfdcf15a52fc942a520dd94efa0066d6c2dcad3b813dd2e7606f",
+      "vertices": 9
+    },
+    "square-3/independent/0": {
+      "clauses": 23446,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870931
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 16,
+          "stages": {
+            "coordinates": 447448,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 215
+          },
+          "verdict": "sat",
+          "work": 866158
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 303,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 871243
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870931
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 16,
+          "stages": {
+            "coordinates": 447448,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 215
+          },
+          "verdict": "sat",
+          "work": 866158
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 303,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 871243
+        }
+      },
+      "seed": 833109,
+      "source": "36b807fb7a8e830c721fe5ccdffe83a3a80fcc2526d212ee082d2640e581d420",
+      "vertices": 9
+    },
+    "square-3/independent/1": {
+      "clauses": 23446,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870771
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 13,
+          "stages": {
+            "coordinates": 447288,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 197
+          },
+          "verdict": "sat",
+          "work": 865980
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 303,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 871083
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870771
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 13,
+          "stages": {
+            "coordinates": 447288,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 197
+          },
+          "verdict": "sat",
+          "work": 865980
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 1,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 303,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 4,
+          "verdict": "sat",
+          "work": 871083
+        }
+      },
+      "seed": 833110,
+      "source": "35dcf3d97839043dbe9e300802d29d005ff27eb1f0f04aa7298a1c65b29051e7",
+      "vertices": 9
+    },
+    "square-3/twisted/0": {
+      "clauses": 23446,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870931
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 15,
+          "stages": {
+            "coordinates": 447448,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 213
+          },
+          "verdict": "sat",
+          "work": 866156
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 2,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 499,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 871439
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870931
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 15,
+          "stages": {
+            "coordinates": 447448,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 213
+          },
+          "verdict": "sat",
+          "work": 866156
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 2,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447448,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 499,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 871439
+        }
+      },
+      "seed": 833109,
+      "source": "4797ae568995b51c14df6d5daafa9a359b7aa4d4c3ff5e076715bdd291353eeb",
+      "vertices": 9
+    },
+    "square-3/twisted/1": {
+      "clauses": 23446,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870771
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 12,
+          "stages": {
+            "coordinates": 447288,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 189
+          },
+          "verdict": "sat",
+          "work": 865972
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 3,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 552,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 871332
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 381,
+          "layers": 9,
+          "max_boundary": 4,
+          "peak_states": 36,
+          "peak_words": 33357,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572
+          },
+          "states_retained": 127,
+          "verdict": "sat",
+          "work": 870771
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 32516,
+          "peeled": 9,
+          "restore_trials": 12,
+          "stages": {
+            "coordinates": 447288,
+            "edge_loads": 744,
+            "lift": 101394,
+            "peel": 267,
+            "projection": 4518,
+            "relations": 311572,
+            "restore": 189
+          },
+          "verdict": "sat",
+          "work": 865972
+        },
+        "transport": {
+          "attempts": 381,
+          "core": 9,
+          "cycle_edges": 3,
+          "layers": 9,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 36,
+          "peak_words": 33370,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 447288,
+            "frontier": 5510,
+            "lift": 101394,
+            "order": 489,
+            "projection": 4518,
+            "relations": 311572,
+            "transport": 552,
+            "transport_setup": 9
+          },
+          "states_retained": 127,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 871332
+        }
+      },
+      "seed": 833110,
+      "source": "1d2fdf5fac676b687bc9e1aa5845377bf37b0c7207369e72d05ee07283c5d932",
+      "vertices": 9
+    },
+    "square-4/aligned/0": {
+      "clauses": 116267,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "peel-transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1785,
+          "layers": 16,
+          "max_boundary": 5,
+          "peak_states": 108,
+          "peak_words": 95944,
+          "stages": {
+            "coordinates": 2166892,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183
+          },
+          "states_retained": 595,
+          "verdict": "sat",
+          "work": 4306423
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 92979,
+          "peeled": 16,
+          "restore_trials": 26,
+          "stages": {
+            "coordinates": 2166892,
+            "edge_loads": 1480,
+            "lift": 486573,
+            "peel": 512,
+            "projection": 15704,
+            "relations": 1609183,
+            "restore": 399
+          },
+          "verdict": "sat",
+          "work": 4280743
+        },
+        "transport": {
+          "core": 16,
+          "cycle_edges": 9,
+          "method": "transport",
+          "peak_words": 92941,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 2166892,
+            "lift": 486573,
+            "projection": 15704,
+            "relations": 1609183,
+            "transport": 1392,
+            "transport_setup": 16
+          },
+          "transport": "aligned",
+          "tree_edges": 15,
+          "verdict": "sat",
+          "work": 4279760
+        }
+      },
+      "seed": 833116,
+      "source": "c060e56a40f23e38e35a535e39b5563517ecc8bcfeb68b43d2de08b5be48b68a",
+      "vertices": 16
+    },
+    "square-4/aligned/1": {
+      "clauses": 116267,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "peel-transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1785,
+          "layers": 16,
+          "max_boundary": 5,
+          "peak_states": 108,
+          "peak_words": 95944,
+          "stages": {
+            "coordinates": 2166212,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183
+          },
+          "states_retained": 595,
+          "verdict": "sat",
+          "work": 4305743
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 92979,
+          "peeled": 16,
+          "restore_trials": 25,
+          "stages": {
+            "coordinates": 2166212,
+            "edge_loads": 1480,
+            "lift": 486573,
+            "peel": 512,
+            "projection": 15704,
+            "relations": 1609183,
+            "restore": 397
+          },
+          "verdict": "sat",
+          "work": 4280061
+        },
+        "transport": {
+          "core": 16,
+          "cycle_edges": 9,
+          "method": "transport",
+          "peak_words": 92941,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 2166212,
+            "lift": 486573,
+            "projection": 15704,
+            "relations": 1609183,
+            "transport": 1392,
+            "transport_setup": 16
+          },
+          "transport": "aligned",
+          "tree_edges": 15,
+          "verdict": "sat",
+          "work": 4279080
+        }
+      },
+      "seed": 833117,
+      "source": "90f659f87b74380b9895f1bc638c39e2bdf27d1e9152d8606e3ef1e3ba901813",
+      "vertices": 16
+    },
+    "square-4/independent/0": {
+      "clauses": 116267,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "peel-transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1785,
+          "layers": 16,
+          "max_boundary": 5,
+          "peak_states": 108,
+          "peak_words": 95944,
+          "stages": {
+            "coordinates": 2166892,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183
+          },
+          "states_retained": 595,
+          "verdict": "sat",
+          "work": 4306423
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 92979,
+          "peeled": 16,
+          "restore_trials": 22,
+          "stages": {
+            "coordinates": 2166892,
+            "edge_loads": 1480,
+            "lift": 486573,
+            "peel": 512,
+            "projection": 15704,
+            "relations": 1609183,
+            "restore": 370
+          },
+          "verdict": "sat",
+          "work": 4280714
+        },
+        "transport": {
+          "attempts": 1785,
+          "core": 16,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 108,
+          "peak_words": 95964,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 2166892,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183,
+            "transport": 435,
+            "transport_setup": 16
+          },
+          "states_retained": 595,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 6,
+          "verdict": "sat",
+          "work": 4306874
+        }
+      },
+      "seed": 833116,
+      "source": "5f8c003c842e305d617acafc38cb68a1ad2b652c64ffda424eee7cab11760907",
+      "vertices": 16
+    },
+    "square-4/independent/1": {
+      "clauses": 116267,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "peel-transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1785,
+          "layers": 16,
+          "max_boundary": 5,
+          "peak_states": 108,
+          "peak_words": 95944,
+          "stages": {
+            "coordinates": 2166212,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183
+          },
+          "states_retained": 595,
+          "verdict": "sat",
+          "work": 4305743
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 92979,
+          "peeled": 16,
+          "restore_trials": 24,
+          "stages": {
+            "coordinates": 2166212,
+            "edge_loads": 1480,
+            "lift": 486573,
+            "peel": 512,
+            "projection": 15704,
+            "relations": 1609183,
+            "restore": 392
+          },
+          "verdict": "sat",
+          "work": 4280056
+        },
+        "transport": {
+          "attempts": 1785,
+          "core": 16,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 108,
+          "peak_words": 95964,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 2166212,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183,
+            "transport": 578,
+            "transport_setup": 16
+          },
+          "states_retained": 595,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 9,
+          "verdict": "sat",
+          "work": 4306337
+        }
+      },
+      "seed": 833117,
+      "source": "19edbafb1decd6cac9cb115739954616b743d3e255eab6a40a91e78f99f0d8b3",
+      "vertices": 16
+    },
+    "square-4/twisted/0": {
+      "clauses": 116267,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "peel-transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1785,
+          "layers": 16,
+          "max_boundary": 5,
+          "peak_states": 108,
+          "peak_words": 95944,
+          "stages": {
+            "coordinates": 2166892,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183
+          },
+          "states_retained": 595,
+          "verdict": "sat",
+          "work": 4306423
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 92979,
+          "peeled": 16,
+          "restore_trials": 26,
+          "stages": {
+            "coordinates": 2166892,
+            "edge_loads": 1480,
+            "lift": 486573,
+            "peel": 512,
+            "projection": 15704,
+            "relations": 1609183,
+            "restore": 399
+          },
+          "verdict": "sat",
+          "work": 4280743
+        },
+        "transport": {
+          "attempts": 1785,
+          "core": 16,
+          "cycle_edges": 8,
+          "layers": 16,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 108,
+          "peak_words": 95964,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 2166892,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183,
+            "transport": 1194,
+            "transport_setup": 16
+          },
+          "states_retained": 595,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 14,
+          "verdict": "sat",
+          "work": 4307633
+        }
+      },
+      "seed": 833116,
+      "source": "60900f02b4d4d8c8517418c5fd803c9f39b61ecc331ebcb672ebca677dccd2e7",
+      "vertices": 16
+    },
+    "square-4/twisted/1": {
+      "clauses": 116267,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "peel-transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "transport": {
+          "peak_words": 47772,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 1785,
+          "layers": 16,
+          "max_boundary": 5,
+          "peak_states": 108,
+          "peak_words": 95944,
+          "stages": {
+            "coordinates": 2166212,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183
+          },
+          "states_retained": 595,
+          "verdict": "sat",
+          "work": 4305743
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 92979,
+          "peeled": 16,
+          "restore_trials": 25,
+          "stages": {
+            "coordinates": 2166212,
+            "edge_loads": 1480,
+            "lift": 486573,
+            "peel": 512,
+            "projection": 15704,
+            "relations": 1609183,
+            "restore": 397
+          },
+          "verdict": "sat",
+          "work": 4280061
+        },
+        "transport": {
+          "attempts": 1785,
+          "core": 16,
+          "cycle_edges": 9,
+          "layers": 16,
+          "max_boundary": 5,
+          "method": "frontier",
+          "peak_states": 108,
+          "peak_words": 95964,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 2166212,
+            "frontier": 27095,
+            "lift": 486573,
+            "order": 976,
+            "projection": 15704,
+            "relations": 1609183,
+            "transport": 1317,
+            "transport_setup": 16
+          },
+          "states_retained": 595,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 15,
+          "verdict": "sat",
+          "work": 4307076
+        }
+      },
+      "seed": 833117,
+      "source": "a2aee659126c92bf563bf89994013ab9c04ed29ea12bc2f364b5f0c7875b3e7e",
+      "vertices": 16
+    },
+    "square-5/aligned/0": {
+      "clauses": 417914,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        },
+        "peel-transport": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        },
+        "transport": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 7293,
+          "layers": 25,
+          "max_boundary": 6,
+          "peak_states": 324,
+          "peak_words": 222997,
+          "stages": {
+            "coordinates": 7694832,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330
+          },
+          "states_retained": 2431,
+          "verdict": "sat",
+          "work": 15247110
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 212364,
+          "peeled": 25,
+          "restore_trials": 41,
+          "stages": {
+            "coordinates": 7694832,
+            "edge_loads": 2460,
+            "lift": 1721394,
+            "peel": 835,
+            "projection": 35387,
+            "relations": 5677330,
+            "restore": 657
+          },
+          "verdict": "sat",
+          "work": 15132895
+        },
+        "transport": {
+          "core": 25,
+          "cycle_edges": 16,
+          "method": "transport",
+          "peak_words": 212308,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 7694832,
+            "lift": 1721394,
+            "projection": 35387,
+            "relations": 5677330,
+            "transport": 2295,
+            "transport_setup": 25
+          },
+          "transport": "aligned",
+          "tree_edges": 24,
+          "verdict": "sat",
+          "work": 15131263
+        }
+      },
+      "seed": 833125,
+      "source": "21dcf1358b5fc95f42bd94f6dd9c2b448f1087244d5d9d2cb8be11985bb2dd9e",
+      "vertices": 25
+    },
+    "square-5/aligned/1": {
+      "clauses": 417914,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "peel-transport": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "transport": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 7293,
+          "layers": 25,
+          "max_boundary": 6,
+          "peak_states": 324,
+          "peak_words": 222997,
+          "stages": {
+            "coordinates": 7695248,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330
+          },
+          "states_retained": 2431,
+          "verdict": "sat",
+          "work": 15247526
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 212364,
+          "peeled": 25,
+          "restore_trials": 41,
+          "stages": {
+            "coordinates": 7695248,
+            "edge_loads": 2460,
+            "lift": 1721394,
+            "peel": 835,
+            "projection": 35387,
+            "relations": 5677330,
+            "restore": 654
+          },
+          "verdict": "sat",
+          "work": 15133308
+        },
+        "transport": {
+          "core": 25,
+          "cycle_edges": 16,
+          "method": "transport",
+          "peak_words": 212308,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 7695248,
+            "lift": 1721394,
+            "projection": 35387,
+            "relations": 5677330,
+            "transport": 2295,
+            "transport_setup": 25
+          },
+          "transport": "aligned",
+          "tree_edges": 24,
+          "verdict": "sat",
+          "work": 15131679
+        }
+      },
+      "seed": 833126,
+      "source": "e9ec46e647cc0c94fe845b61671aea3750c2f9d511c14e555f411b2f2083e441",
+      "vertices": 25
+    },
+    "square-5/independent/0": {
+      "clauses": 417914,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        },
+        "peel-transport": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        },
+        "transport": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 7293,
+          "layers": 25,
+          "max_boundary": 6,
+          "peak_states": 324,
+          "peak_words": 222997,
+          "stages": {
+            "coordinates": 7694832,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330
+          },
+          "states_retained": 2431,
+          "verdict": "sat",
+          "work": 15247110
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 212364,
+          "peeled": 25,
+          "restore_trials": 39,
+          "stages": {
+            "coordinates": 7694832,
+            "edge_loads": 2460,
+            "lift": 1721394,
+            "peel": 835,
+            "projection": 35387,
+            "relations": 5677330,
+            "restore": 635
+          },
+          "verdict": "sat",
+          "work": 15132873
+        },
+        "transport": {
+          "attempts": 7293,
+          "core": 25,
+          "cycle_edges": 1,
+          "layers": 25,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 324,
+          "peak_words": 223026,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 7694832,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330,
+            "transport": 534,
+            "transport_setup": 25
+          },
+          "states_retained": 2431,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "work": 15247669
+        }
+      },
+      "seed": 833125,
+      "source": "c9c37376802365e057d8a27b4d68bfdd6f9c1e9e87eaa9a4960f1db850adf5ec",
+      "vertices": 25
+    },
+    "square-5/independent/1": {
+      "clauses": 417914,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "peel-transport": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "transport": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 7293,
+          "layers": 25,
+          "max_boundary": 6,
+          "peak_states": 324,
+          "peak_words": 222997,
+          "stages": {
+            "coordinates": 7695248,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330
+          },
+          "states_retained": 2431,
+          "verdict": "sat",
+          "work": 15247526
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 212364,
+          "peeled": 25,
+          "restore_trials": 39,
+          "stages": {
+            "coordinates": 7695248,
+            "edge_loads": 2460,
+            "lift": 1721394,
+            "peel": 835,
+            "projection": 35387,
+            "relations": 5677330,
+            "restore": 638
+          },
+          "verdict": "sat",
+          "work": 15133292
+        },
+        "transport": {
+          "attempts": 7293,
+          "core": 25,
+          "cycle_edges": 1,
+          "layers": 25,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 324,
+          "peak_words": 223026,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 7695248,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330,
+            "transport": 500,
+            "transport_setup": 25
+          },
+          "states_retained": 2431,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 6,
+          "verdict": "sat",
+          "work": 15248051
+        }
+      },
+      "seed": 833126,
+      "source": "e0e43dafbcb3c199f5b87d577ef25f09bb2a75ee4d86206b90646e38dfd7b055",
+      "vertices": 25
+    },
+    "square-5/twisted/0": {
+      "clauses": 417914,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        },
+        "peel-transport": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        },
+        "transport": {
+          "peak_words": 110232,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999992
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999992
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 7293,
+          "layers": 25,
+          "max_boundary": 6,
+          "peak_states": 324,
+          "peak_words": 222997,
+          "stages": {
+            "coordinates": 7694832,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330
+          },
+          "states_retained": 2431,
+          "verdict": "sat",
+          "work": 15247110
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 212364,
+          "peeled": 25,
+          "restore_trials": 39,
+          "stages": {
+            "coordinates": 7694832,
+            "edge_loads": 2460,
+            "lift": 1721394,
+            "peel": 835,
+            "projection": 35387,
+            "relations": 5677330,
+            "restore": 641
+          },
+          "verdict": "sat",
+          "work": 15132879
+        },
+        "transport": {
+          "attempts": 7293,
+          "core": 25,
+          "cycle_edges": 4,
+          "layers": 25,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 324,
+          "peak_words": 223026,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 7694832,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330,
+            "transport": 817,
+            "transport_setup": 25
+          },
+          "states_retained": 2431,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 10,
+          "verdict": "sat",
+          "work": 15247952
+        }
+      },
+      "seed": 833125,
+      "source": "11005d5c1544daef3a397923db46a92e8d41b923a68b4b34590483cba0516892",
+      "vertices": 25
+    },
+    "square-5/twisted/1": {
+      "clauses": 417914,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "peel-transport": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "transport": {
+          "peak_words": 110232,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 2000000
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 2000000
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 7293,
+          "layers": 25,
+          "max_boundary": 6,
+          "peak_states": 324,
+          "peak_words": 222997,
+          "stages": {
+            "coordinates": 7695248,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330
+          },
+          "states_retained": 2431,
+          "verdict": "sat",
+          "work": 15247526
+        },
+        "peel-transport": {
+          "core": 0,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 212364,
+          "peeled": 25,
+          "restore_trials": 41,
+          "stages": {
+            "coordinates": 7695248,
+            "edge_loads": 2460,
+            "lift": 1721394,
+            "peel": 835,
+            "projection": 35387,
+            "relations": 5677330,
+            "restore": 654
+          },
+          "verdict": "sat",
+          "work": 15133308
+        },
+        "transport": {
+          "attempts": 7293,
+          "core": 25,
+          "cycle_edges": 12,
+          "layers": 25,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 324,
+          "peak_words": 223026,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 7695248,
+            "frontier": 116602,
+            "lift": 1721394,
+            "order": 1565,
+            "projection": 35387,
+            "relations": 5677330,
+            "transport": 1806,
+            "transport_setup": 25
+          },
+          "states_retained": 2431,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 21,
+          "verdict": "sat",
+          "work": 15249357
+        }
+      },
+      "seed": 833126,
+      "source": "997f91a338e6732e46b41d8af97011cdc6b647f054a31d894e9d512cf9af771e",
+      "vertices": 25
+    },
+    "twisted-core/0": {
+      "clauses": 7972,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 174,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 17370,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2706,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518
+          },
+          "states_retained": 58,
+          "verdict": "sat",
+          "work": 307515
+        },
+        "peel-transport": {
+          "attempts": 174,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17384,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "edge_loads": 555,
+            "frontier": 2706,
+            "lift": 35703,
+            "order": 318,
+            "peel": 78,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 428
+          },
+          "states_retained": 58,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308576
+        },
+        "transport": {
+          "attempts": 174,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17380,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2706,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 428,
+            "transport_setup": 6
+          },
+          "states_retained": 58,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 307949
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 174,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 17370,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2706,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518
+          },
+          "states_retained": 58,
+          "verdict": "sat",
+          "work": 307515
+        },
+        "peel-transport": {
+          "attempts": 174,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17384,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "edge_loads": 555,
+            "frontier": 2706,
+            "lift": 35703,
+            "order": 318,
+            "peel": 78,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 428
+          },
+          "states_retained": 58,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308576
+        },
+        "transport": {
+          "attempts": 174,
+          "core": 6,
+          "cycle_edges": 3,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17380,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2706,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 428,
+            "transport_setup": 6
+          },
+          "states_retained": 58,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 307949
+        }
+      },
+      "seed": 833106,
+      "source": "c7ac74af961ca4bf02712cda6b1d5abb4fb0e2ea71735933e0ee7d62920bf4e9",
+      "vertices": 6
+    },
+    "twisted-core/1": {
+      "clauses": 7972,
+      "expected": "sat",
+      "nominal": {
+        "frontier": {
+          "attempts": 192,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 17394,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2994,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518
+          },
+          "states_retained": 64,
+          "verdict": "sat",
+          "work": 307803
+        },
+        "peel-transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 4,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17408,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "edge_loads": 555,
+            "frontier": 2994,
+            "lift": 35703,
+            "order": 318,
+            "peel": 78,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 470
+          },
+          "states_retained": 64,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308906
+        },
+        "transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 4,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17404,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2994,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 470,
+            "transport_setup": 6
+          },
+          "states_retained": 64,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308279
+        }
+      },
+      "scaling": {
+        "frontier": {
+          "attempts": 192,
+          "layers": 6,
+          "max_boundary": 3,
+          "peak_states": 21,
+          "peak_words": 17394,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2994,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518
+          },
+          "states_retained": 64,
+          "verdict": "sat",
+          "work": 307803
+        },
+        "peel-transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 4,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17408,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "edge_loads": 555,
+            "frontier": 2994,
+            "lift": 35703,
+            "order": 318,
+            "peel": 78,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 470
+          },
+          "states_retained": 64,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308906
+        },
+        "transport": {
+          "attempts": 192,
+          "core": 6,
+          "cycle_edges": 4,
+          "layers": 6,
+          "max_boundary": 3,
+          "method": "frontier",
+          "peak_states": 21,
+          "peak_words": 17404,
+          "peeled": 0,
+          "stages": {
+            "coordinates": 155858,
+            "frontier": 2994,
+            "lift": 35703,
+            "order": 318,
+            "projection": 2412,
+            "relations": 110518,
+            "transport": 470,
+            "transport_setup": 6
+          },
+          "states_retained": 64,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "work": 308279
+        }
+      },
+      "seed": 833107,
+      "source": "6d1facd1365c4d37004281c600ff8f36edc1c8eff2bd38ef95df082ce33742d5",
+      "vertices": 6
+    }
+  },
+  "scaling_limits": {
+    "pairs": 65536,
+    "storage": 500000,
+    "work": 24000000
+  }
+}

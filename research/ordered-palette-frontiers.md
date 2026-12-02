@@ -54,6 +54,6 @@ On a 24-vertex comb encoded by 371,344 clauses, both shuffles peaked at three st
 
 Reproduce the two ledgers with `python3 -m experiments.measure_cnf_palette_frontier /tmp/shuffled.json` and `python3 -m experiments.measure_cnf_grid_residuals /tmp/grid-residuals.json`.
 
-## Next test
+## Follow-up
 
-Try a decision scheme that learns consistent color names across the private domains. Each ordinary coloring edge forbids a perfect matching of two three-choice domains. Transport the labels along a spanning tree and verify each remaining edge. If the transports agree and the graph is bipartite, two colors give a global witness to lift and check. Compare growing squares against the same frontier procedure. Include a permuted edge around a cycle, a partial exclusion, and non-bipartite SAT and UNSAT controls. A failed transport should keep the existing relation solver available. Charge recognition separately, since dense CNF input already dominates the smaller frontier experiments.
+Transporting local labels now recovers a checkerboard witness when all edge correspondences agree around cycles. A reversible deletion rule also covers every finite grid under independently permuted edge matchings. The raw comparison includes partial exclusions and satisfiable and unsatisfiable cores with the same topology. [Proofs, costs and controls](palette-correspondence.md).

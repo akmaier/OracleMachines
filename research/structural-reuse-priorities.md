@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after fixing one exceptional column choice
+## Current priority after checking pairs of exceptional columns
+
+All 24 preceding two-exception stops now verify. The same projection decides all 36 fresh two-exception inputs, including mixed group and isolated-row cases where one signed exclusion removes the last compatible physical pair. Twelve fresh inputs with three wide groups remain open. [Evidence, direct-enumeration comparison and scope](paired-component-columns.md).
+
+Next return to the twelve shuffled slack cases where components can split. They have 133–135 permitted pair occurrences and exceed the 128-vertex fallback. Each physical column permits at most two rows together. Test the existing general-graph matching bound on the union of permitted row pairs. Every saved column requires a disjoint row pair, so an upper bound below the required saving proves UNSAT. For SAT, assign the selected pairs to distinct permitted columns, place the remaining rows, and check signed exclusions. Include competing pairs that need the same column, a signed link that invalidates a proposed lift, and a column permitting a triple where the pair bound would be unsound. Keep the three-wide family as a separate tight-capacity frontier. [Slack edits](sharing-rank.md) · [Existing matching and upper-bound checker](../experiments/cnf_rectangle_matching.py).
+
+## Earlier priority after fixing one exceptional column choice
 
 The preceding eighteen tight-capacity stops now verify within the original limits. Fixing a column leaves the same binary clauses across branches, and a checked contradiction can transfer to other columns that impose identical units. [Coverage, comparison with uncached solves and replay](conditioned-component-columns.md).
 

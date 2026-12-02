@@ -188,6 +188,10 @@ this to 42 SAT and 42 UNSAT. The same projection decides all 12 new
 shared-column chains within the original work and storage limits.
 Fixing one exceptional group or linked isolated row adds ten verified SAT
 placements and eight UNSAT proofs, completing the subsequent 32-case panel.
+Grouping two exceptions' columns by their effect on the remaining groups
+closes the next 24 cases. A physical column pair witnesses compatibility
+before the solver reuses a binary residual.
+[Paired columns, one-clause changes and replay](research/paired-component-columns.md) ·
 [Conditioning one column and reusing failed binary projections](research/conditioned-component-columns.md) ·
 [Binary column choices and signed exclusions](research/component-column-choices.md) ·
 [Counting row components and verifying column assignments](research/sharing-rank.md) ·

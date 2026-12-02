@@ -86,15 +86,17 @@ def saved_matrices(spec):
     return io.bound(rank['proofs']) | io.bound(binary['proofs']) | io.bound(spec['proofs'])
 
 
-def compare_query(catalog,raw,limits,verdict,variant):
+def compare_query(catalog,raw,limits,verdict,variant,*,paired=False):
     with variant:
-        repeated,witness = rule.probe(catalog,raw,limits,conditioned=True)
+        repeated,witness = rule.probe(catalog,raw,limits,conditioned=True,paired=paired)
     if repeated['verdict'] not in (verdict,'open') and verdict != 'open':
         raise ValueError('Changing query policy changed the verdict')
     if witness is not None and witness[1] is not None:
         stars.old.parent.verify_model(raw,witness[0]['matrix'],witness[1])
-    return {field:repeated[field] for field in
-            ('verdict','work','peak','residual_solves','unit_conflicts','tested_columns','stop') if field in repeated}
+    fields = ('verdict','work','peak','residual_solves','unit_conflicts','tested_columns','stop')
+    if paired:
+        fields += ('tested_pairs','physical_mask_checks','reused_conflicts')
+    return {field:repeated[field] for field in fields if field in repeated}
 
 
 def build(dest,spec):
@@ -166,15 +168,15 @@ def replay(dest,spec):
     io.write(dest/'replay.json',dict(cases=cases,small=small))
 
 
-def run(dest):
+def run(dest,*,parent=PARENT,files=FILES,seed=128041,module=None):
     dest.mkdir()
-    spec = dict(limits=vars(rule.packed.Limits()),widths=[63,64],seeds=2,seed=128041,
-                sources={f:io.sha(f) for f in FILES})
+    spec = dict(limits=vars(rule.packed.Limits()),widths=[63,64],seeds=2,seed=seed,
+                sources={f:io.sha(f) for f in files})
     for key,name in [('parent','checkpoint'),('recipe','protocol'),('build','build'),('proofs','proofs'),('replay','replay')]:
-        spec[key] = io.binding(PARENT/(name+'.json'))
+        spec[key] = io.binding(parent/(name+'.json'))
     io.write(dest/'protocol.json',spec)
     for phase in ('build','replay'):
-        subprocess.run([sys.executable,'-m',__spec__.name,str(dest),phase],check=True)
+        subprocess.run([sys.executable,'-m',module or __spec__.name,str(dest),phase],check=True)
     io.write(dest/'checkpoint.json',dict(sources=spec['sources'],parent=spec['parent'],
              artifacts={p.name:io.sha(p) for p in sorted(dest.iterdir())}))
 

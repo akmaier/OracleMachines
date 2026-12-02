@@ -87,7 +87,7 @@ def tight_placement(lower, links, parts, columns, meter, stats, *, binary=False,
         # Try the exact conditioned projection before speculative placements.
         component = row_owners(h,rows,meter)
         with workspace(meter):
-            result = choices.condition_column(h,w,rows,domains,component,links,meter,stats)
+            result = choices.condition_column(h,w,rows,domains,component,links,meter,stats,paired=conditioned == 2)
         if result is not None:
             stats['early_conditioning'] = True
             return result
@@ -209,15 +209,15 @@ def packing(lower, links, meter, stats, *, binary=False, conditioned=False):
 
 
 def classify(source, proof, meter, stats=None):
-    formats = (FORMAT, choices.FORMAT, choices.CONDITIONED_FORMAT)
+    formats = (FORMAT, choices.FORMAT, choices.CONDITIONED_FORMAT, choices.PAIRED_FORMAT)
     if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] not in formats:
         raise ValueError('Invalid component certificate')
     lower,links = options.slots.relations(source,proof['matrix'],meter)
     return packing(lower,links,meter,{} if stats is None else stats,binary=proof['format']==choices.FORMAT,
-                   conditioned=proof['format']==choices.CONDITIONED_FORMAT)
+                   conditioned=2 if proof['format']==choices.PAIRED_FORMAT else proof['format']==choices.CONDITIONED_FORMAT)
 
 
-def probe(catalog, source, limits, *, binary=False, conditioned=False):
+def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=False):
     try:
         meter = packed.Meter(history=catalog.words, limits=limits)
     except packed.LimitReached as stop:
@@ -230,7 +230,7 @@ def probe(catalog, source, limits, *, binary=False, conditioned=False):
         matrix, lower, links = prior.bind(catalog, source, meter)
         links, moves = options.prior.repair(lower,links,meter)
         stats['bound_input_work'] = meter.work
-        verdict, placement = packing(lower,links,meter,stats,binary=binary,conditioned=conditioned)
+        verdict, placement = packing(lower,links,meter,stats,binary=binary,conditioned=2 if paired else conditioned)
         if verdict != 'open':
             for r,cycle in moves:
                 with workspace(meter):
@@ -241,7 +241,9 @@ def probe(catalog, source, limits, *, binary=False, conditioned=False):
                         matrix[r][j] = cells[i-1]
             stats.update(verdict=verdict,repairs=moves)
             format_id = choices.FORMAT if binary else FORMAT
-            cert = dict(format=choices.CONDITIONED_FORMAT if conditioned else format_id,matrix=matrix),placement
+            if conditioned:
+                format_id = choices.CONDITIONED_FORMAT
+            cert = dict(format=choices.PAIRED_FORMAT if paired else format_id,matrix=matrix),placement
     except packed.LimitReached as stop:
         stats.update(stop=stop.resource,required_resource=stop.required)
     except ValueError:

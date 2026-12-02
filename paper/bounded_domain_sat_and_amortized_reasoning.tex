@@ -22147,6 +22147,33 @@ two-isolated-row controls the 3,969 or 4,096 physical pairs induce at
 most 49 pairs of restriction sets on the other groups. A decision using
 these sets also requires checking compatibility between the exceptional rows.
 
+\paragraph{Two exceptional column choices.}
+At tight capacity, group each exception's candidate columns by the set of
+binary choices that they forbid for the other components. For each left
+column, keep a mask of the right columns excluded by equality of the
+physical columns or by a signed link between the two exceptions. A pair
+of classes is physically possible precisely when some left member's mask
+leaves a right member available. Retain one such pair. Every legal pair
+in these classes gives the same additional units, namely the union of
+their forbidden binary choices. A binary model therefore extends using
+the retained pair, and unlinked isolated rows fill the spare columns.
+Exhausting class pairs with no representative or with a contradiction
+proves UNSAT. The paired projection calls the binary solver at most
+$w^2$ times on a verified rectangle of width $w$.
+
+This closes all 24 preceding two-exception stops with sixteen models and
+eight contradictions. On 36 fresh shuffled formulas with two exceptions
+the method decides 24 SAT and twelve UNSAT. In a small mixed control,
+three eligible columns for a four-row group and four for an isolated row
+give twelve candidate pairs. Exactly one placement survives the physical
+and signed exclusions. A single added link removes that placement.
+Across the 60 paired queries, direct enumeration with the same pruning and
+residual cache tests 2,724 physical pairs. Grouping tests 120 class pairs.
+Both methods decide every case and each invokes the binary solver 52 times.
+End-to-end metered work falls from 118,049,877 to 117,983,933 operations.
+Twelve further controls with three wide groups remain open under the same
+query limits.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -178,9 +178,16 @@ def switch_quotient(lower,links,blocks,meter):
         if clause not in clauses:
             meter.reserve(6)
             clauses.add(clause)
-    # Charge graph construction, both SCC traversals, and extraction of either
-    # a model or the two directed paths in a contradictory component.
-    n,m = len(options),len(clauses)
+    model = solve_switches(len(options),clauses,meter)
+    if model is None:
+        return 'unsat',None
+    groups = [part for i,orientations in enumerate(options,1) for part in orientations[model.get(i,False)]]
+    return lift_groups(height,width,groups,links,meter)
+
+
+def solve_switches(n,clauses,meter):
+    """Solve the unit/binary projection and check both paths for a contradiction."""
+    m = len(clauses)
     meter.visit('quotient_variables',n)
     meter.visit('quotient_clauses',m)
     meter.visit('solve_switch_2cnf',(48+n.bit_length())*n+(56+m.bit_length())*m)
@@ -197,9 +204,7 @@ def switch_quotient(lower,links,blocks,meter):
                 current = target
             if current!=-start:
                 raise ValueError('Incomplete quotient implication path')
-        return 'unsat',None
-    groups = [part for i,orientations in enumerate(options,1) for part in orientations[model.get(i,False)]]
-    return lift_groups(height,width,groups,links,meter)
+    return model
 
 
 def lift_groups(height,width,groups,links,meter):

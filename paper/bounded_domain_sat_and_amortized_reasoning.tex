@@ -22092,6 +22092,32 @@ but two live choices per conflicting component. The component scan adds
 0.28\% to aggregate logical work on the 168 earlier triangle-free controls, and
 all their decisions and signed partitions are preserved.
 
+\paragraph{Binary column choices at tight capacity.}
+Suppose each nontrivial row component has one or two eligible columns.
+Give it a Boolean variable and fix one-column domains by a unit clause.
+For each physical column forbid any two component choices that would
+occupy it together. For each cross-column exclusion whose endpoints belong
+to nontrivial components forbid the corresponding joint choice, whenever
+both endpoints are eligible. These units and binary clauses are necessary
+for every source placement. If no cross-column exclusions touch isolated
+rows, they are also sufficient. A model assigns all nontrivial components
+to distinct columns and isolated rows fill the spare columns bijectively.
+The existing 2-SAT solver checks this projection in polynomial time.
+With links to isolated rows we test completion of a proposed group model
+and verify the resulting placement against the exclusions.
+
+The projection decides all twelve tight-capacity stops above, six SAT and
+six UNSAT. The resulting 84 decisions on 96 shuffled inputs comprise 42 of
+each verdict. On the recovered inputs, four or five variables and five to
+seven clauses suffice. Recovery costs 976--2,684 logical operations beyond
+the preceding attempts. In twelve further cases two physical-column
+collisions propagate a signed restriction across three groups. The solver
+checks eight SAT placements and four contradictions. Of twenty fresh
+controls involving either a third column or exclusions on an isolated
+row, two yield models and eighteen remain open. Direct enumeration checks
+the reference outcomes of all 32 fresh inputs. All 300 older weighted,
+anchored and triangle-free controls retain their query work and verdicts.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

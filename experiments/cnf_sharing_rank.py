@@ -1,5 +1,6 @@
 """Bound the total sharing by row components, matching whole components at equality."""
 from . import cnf_anchored_sharing as prior
+from . import cnf_component_choices as choices
 from . import cnf_partner_search as partners
 from .cnf_singleton_partner_tree import component_masks
 
@@ -39,7 +40,7 @@ def partition(lower, meter):
     return parts, columns, pair_count, active.bit_count() - len(parts)
 
 
-def tight_placement(lower, links, parts, columns, meter, stats):
+def tight_placement(lower, links, parts, columns, meter, stats, *, binary=False):
     """Every component must fit a distinct column. Links still need a witness."""
     h, w = len(lower[0]), len(lower)
     words = (h + 63) // 64
@@ -103,9 +104,13 @@ def tight_placement(lower, links, parts, columns, meter, stats):
     if any(not domain for domain in domains):
         stats['method'] = 'forced-exclusion'
         return 'unsat', None
-    if not removed and not singleton_bans:
-        return None
-    return match_components(h, w, rows, domains, links, singleton_bans, meter, stats)
+    if removed or singleton_bans:
+        result = match_components(h, w, rows, domains, links, singleton_bans, meter, stats)
+        if result is not None:
+            return result
+    if binary:
+        return choices.binary_placement(h, w, rows, domains, component, links, meter, stats)
+    return None
 
 
 def match_components(h, w, rows, domains, links, banned, meter, stats):
@@ -159,7 +164,7 @@ def exact_packing(lower, links, columns, meter, stats):
     return result
 
 
-def packing(lower, links, meter, stats):
+def packing(lower, links, meter, stats, *, binary=False):
     h,w = len(lower[0]),len(lower)
     with workspace(meter):
         parts, columns, pair_count, rank = partition(lower, meter)
@@ -170,7 +175,7 @@ def packing(lower, links, meter, stats):
         result = None
         if rank == h-w:
             with workspace(meter):
-                result = tight_placement(lower,links,parts,columns,meter,stats)
+                result = tight_placement(lower,links,parts,columns,meter,stats,binary=binary)
             if result is not None and result[1] is not None:
                 meter.reserve(h + 3)
         if result is None:
@@ -184,13 +189,13 @@ def packing(lower, links, meter, stats):
 
 
 def classify(source, proof, meter, stats=None):
-    if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] != FORMAT:
+    if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] not in (FORMAT,choices.FORMAT):
         raise ValueError('Invalid component certificate')
     lower,links = options.slots.relations(source,proof['matrix'],meter)
-    return packing(lower,links,meter,{} if stats is None else stats)
+    return packing(lower,links,meter,{} if stats is None else stats,binary=proof['format']==choices.FORMAT)
 
 
-def probe(catalog, source, limits):
+def probe(catalog, source, limits, *, binary=False):
     try:
         meter = packed.Meter(history=catalog.words, limits=limits)
     except packed.LimitReached as stop:
@@ -203,7 +208,7 @@ def probe(catalog, source, limits):
         matrix, lower, links = prior.bind(catalog, source, meter)
         links, moves = options.prior.repair(lower,links,meter)
         stats['bound_input_work'] = meter.work
-        verdict, placement = packing(lower,links,meter,stats)
+        verdict, placement = packing(lower,links,meter,stats,binary=binary)
         if verdict != 'open':
             for r,cycle in moves:
                 with workspace(meter):
@@ -213,7 +218,7 @@ def probe(catalog, source, limits):
                     for i,j in enumerate(cycle):
                         matrix[r][j] = cells[i-1]
             stats.update(verdict=verdict,repairs=moves)
-            cert = dict(format=FORMAT,matrix=matrix),placement
+            cert = dict(format=choices.FORMAT if binary else FORMAT,matrix=matrix),placement
     except packed.LimitReached as stop:
         stats.update(stop=stop.resource,required_resource=stop.required)
     except ValueError:

@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after counting row components
+## Current priority after testing binary column choices
+
+The binary projection closes the twelve tight-capacity stops and decides all twelve new shared-column chains. The 300 older controls retain identical query work. Of the 32 fresh cases, ten three-column cases and eight cases with links to one isolated row remain open. [Evidence, exact hypotheses and replay](component-column-choices.md).
+
+Next test conditioning one exceptional group or isolated row on each of its eligible columns. Fixing a column adds units to the same binary projection for other groups, both for column occupancy and for signed exclusions. A checked extension on any branch proves SAT. UNSAT requires exhausting the possible columns with a checked contradiction or exact extension failure on every branch. Start with the eighteen open controls and include two exceptional rows where conditioning just one leaves a genuine choice. Track how much work is shared across branches under the existing limits. The twelve older slack cases still motivate a bound on distinct row pairs across repeated columns.
+
+## Earlier priority after counting row components
 
 All twelve archived stops now verify under the same budgets. On 96 new shuffled 70-row formulas, component counting, distinct-column matching and forced signed exclusions raise coverage from 12 to 72. [Evidence, cost and scope](sharing-rank.md).
 

@@ -183,6 +183,10 @@ the remaining six four-row cases and decides 66/78 new shuffled formulas,
 including seven-row sharing. Counting connected components of the permitted row
 pairs and matching them to columns closes the twelve remaining cases. On 96
 new shuffled formulas the component method checks 36 SAT and 36 UNSAT.
+Encoding two eligible columns per intact group as one Boolean choice raises
+this to 42 SAT and 42 UNSAT. The same projection decides all 12 new
+shared-column chains within the original work and storage limits.
+[Binary column choices and signed exclusions](research/component-column-choices.md) ·
 [Counting row components and verifying column assignments](research/sharing-rank.md) ·
 [Four-row and larger sharing groups](research/anchored-sharing.md) ·
 [Triple sharing and one-clause edits](research/weighted-sharing.md) ·

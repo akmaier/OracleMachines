@@ -22174,6 +22174,29 @@ End-to-end metered work falls from 118,049,877 to 117,983,933 operations.
 Twelve further controls with three wide groups remain open under the same
 query limits.
 
+\paragraph{Disjoint row pairs when components can split.}
+Suppose a checked rectangle has $h$ rows and $w$ columns and no column's
+permitted row pairs contain a triangle. Every placement then contains at
+least $h-w$ disjoint pairs, since each occupied column holds one or two
+rows. Form a graph with one edge per distinct pair and retain the columns
+supporting each edge. Removing a set $B$ of rows and counting the odd
+components $q$ of the remaining graph leaves at least $\max(0,q-|B|)$
+rows unmatched in every matching of the original graph. If the resulting
+upper bound on the number of matched pairs is below $h-w$, the formula
+is UNSAT. Given $h-w$
+matched pairs, assigning them to distinct supporting columns and checking
+the remaining rows and signed exclusions can instead certify SAT. Failure
+to extend one matching leaves other row or column assignments possible.
+
+On twelve previously open shuffled formulas, 133--135 pair occurrences
+give only seven to nine distinct row pairs. Removing one edge changes
+each of six satisfiable instances to an unsatisfiable one. All twelve
+decisions fit the original budget, at a maximum of 1,988,671 metered
+operations and 189,560 words. On 48 fresh shuffled controls the same
+procedure decides 24 SAT and eight UNSAT. Of the 16 open cases, eight
+admit a triangle in one column, four require two selected pairs in the
+same column, and four have a signed exclusion blocking the placement.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

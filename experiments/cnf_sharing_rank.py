@@ -2,10 +2,12 @@
 from . import cnf_anchored_sharing as prior
 from . import cnf_component_choices as choices
 from . import cnf_partner_search as partners
+from . import cnf_rectangle_matching as matching
 from .cnf_singleton_partner_tree import component_masks
 
 packed, options, workspace = prior.packed, prior.options, prior.workspace
 FORMAT = 'cnf-sharing-rank-v1'
+SLACK_FORMAT = 'cnf-slack-row-matching-v1'
 
 
 def partition(lower, meter):
@@ -184,7 +186,53 @@ def exact_packing(lower, links, columns, meter, stats):
     return result
 
 
-def packing(lower, links, meter, stats, *, binary=False, conditioned=False):
+def slack_placement(lower, links, columns, meter, stats):
+    """Bound disjoint row pairs, then try assigning one matching to physical columns."""
+    h, w = len(lower[0]), len(lower)
+    words = (h + 63) // 64
+    supports = {}
+    meter.visit('scan_pair_supports', (2*h + 1)*len(columns))
+    for j in columns:
+        column = lower[j]
+        for b, smaller in enumerate(column):
+            for a in partners.indices(smaller):
+                meter.visit('check_pair_support', 10 + 5*words)
+                # With c < a < b, all three edges are in this same column.
+                if column[a] & smaller:
+                    stats['boundary'] = 'column-triangle'
+                    return 'open', None
+                pair = (a,b)
+                if pair not in supports:
+                    meter.reserve(12)
+                    supports[pair] = []
+                meter.reserve(2)
+                supports[pair].append(j)
+
+    stats['distinct_pairs'] = len(supports)
+    meter.reserve(48*h + 8*len(supports) + 32)
+    meter.visit('build_row_matching_graph', 4*h + 8*len(supports))
+    graph = matching.demand_graph(h, supports)
+    selected, barrier = matching.select_pairs(graph, h-w, meter)
+    if barrier is not None:
+        bound = matching.matching_bound(graph, barrier, meter)
+        if bound >= h-w:
+            raise ValueError('Row barrier is insufficient')
+        stats.update(method='row-matching-bound', row_bound=bound, barrier=barrier)
+        return 'unsat', None
+
+    meter.visit('look_up_pair_domains', 5*len(selected))
+    domains = [supports[pair] for pair in selected]
+    result = match_components(h, w, selected, domains, links, (), meter, stats)
+    if result is not None and result[0] == 'sat':
+        stats['method'] = 'row-matching-placement'
+        return result
+    # Failure to lift this selection leaves other row or column matchings possible.
+    stats['boundary'] = 'selected-pair-columns' if result is not None else 'selected-pair-links'
+    stats.pop('method', None)
+    return 'open', None
+
+
+def packing(lower, links, meter, stats, *, binary=False, conditioned=False, slack=False):
     h,w = len(lower[0]),len(lower)
     with workspace(meter):
         parts, columns, pair_count, rank = partition(lower, meter)
@@ -199,25 +247,29 @@ def packing(lower, links, meter, stats, *, binary=False, conditioned=False):
             if result is not None and result[1] is not None:
                 meter.reserve(h + 3)
         if result is None:
-            if pair_count > options.MAX_OPTIONS:
+            if pair_count <= options.MAX_OPTIONS:
+                result = exact_packing(lower,links,columns,meter,stats)
+            elif slack and rank > h-w:
+                result = slack_placement(lower,links,columns,meter,stats)
+            else:
                 stats['boundary'] = 'vertex-limit'
                 return 'open', None
-            result = exact_packing(lower,links,columns,meter,stats)
     if result[1] is not None:
         meter.reserve(h+3)
     return result
 
 
 def classify(source, proof, meter, stats=None):
-    formats = (FORMAT, choices.FORMAT, choices.CONDITIONED_FORMAT, choices.PAIRED_FORMAT)
+    formats = (FORMAT, choices.FORMAT, choices.CONDITIONED_FORMAT, choices.PAIRED_FORMAT, SLACK_FORMAT)
     if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] not in formats:
         raise ValueError('Invalid component certificate')
     lower,links = options.slots.relations(source,proof['matrix'],meter)
     return packing(lower,links,meter,{} if stats is None else stats,binary=proof['format']==choices.FORMAT,
-                   conditioned=2 if proof['format']==choices.PAIRED_FORMAT else proof['format']==choices.CONDITIONED_FORMAT)
+                   conditioned=2 if proof['format'] in (choices.PAIRED_FORMAT, SLACK_FORMAT) else proof['format']==choices.CONDITIONED_FORMAT,
+                   slack=proof['format']==SLACK_FORMAT)
 
 
-def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=False):
+def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=False, slack=False):
     try:
         meter = packed.Meter(history=catalog.words, limits=limits)
     except packed.LimitReached as stop:
@@ -230,7 +282,8 @@ def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=Fa
         matrix, lower, links = prior.bind(catalog, source, meter)
         links, moves = options.prior.repair(lower,links,meter)
         stats['bound_input_work'] = meter.work
-        verdict, placement = packing(lower,links,meter,stats,binary=binary,conditioned=2 if paired else conditioned)
+        verdict, placement = packing(lower,links,meter,stats,binary=binary,
+                                    conditioned=2 if paired or slack else conditioned,slack=slack)
         if verdict != 'open':
             for r,cycle in moves:
                 with workspace(meter):
@@ -243,7 +296,9 @@ def probe(catalog, source, limits, *, binary=False, conditioned=False, paired=Fa
             format_id = choices.FORMAT if binary else FORMAT
             if conditioned:
                 format_id = choices.CONDITIONED_FORMAT
-            cert = dict(format=choices.PAIRED_FORMAT if paired else format_id,matrix=matrix),placement
+            if paired or slack:
+                format_id = SLACK_FORMAT if slack else choices.PAIRED_FORMAT
+            cert = dict(format=format_id,matrix=matrix),placement
     except packed.LimitReached as stop:
         stats.update(stop=stop.resource,required_resource=stop.required)
     except ValueError:

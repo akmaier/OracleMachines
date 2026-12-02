@@ -9,6 +9,10 @@ partition or a new tractability theorem.
 
 Partial variable correspondence lets a checked matrix transfer beyond its original labels. One changed marker in every row leaves a forced column for each replacement. Several missing columns require evidence from incident binary exclusions, and clause order then affects the search cost. When every name is fresh, the widths and clause counts identify the correct family on all 72 archived presentations. Within-demand degree profiles also separate two families when their raw counts are matched. A single index of signed binary partners now supports both column discovery and verification on all 36 shuffled formulas within the two-million-operation limit. The same source index now supports competing pair and triple occupancies. [Renaming baseline](renamed-coordinates.md) · [Family retrieval](fully-renamed-retrieval.md) · [Shuffled certificates](exclusion-stars.md).
 
+## Count disjoint row pairs when a group can split
+
+If each column admits at most two rows, every column saved requires one disjoint pair. Counting a pair once across all its supporting columns gives an upper bound on the possible saving. Assigning the pairs back to distinct physical columns and checking the signed exclusions produces a model. This resolves twelve older shuffled cases on which the connected-component bound was too loose. [One-clause edits, costs and limits](slack-row-matching.md).
+
 ## Check two physical columns before sharing a binary proof
 
 Two exceptional components can offer many columns that forbid the same choices for the remaining groups. A mask records which physical partners each left column can actually use. Combining a surviving pair with a checked binary model resolves all 24 preceding two-exception stops, including cases with 4,096 possible column pairs. [Reduction, comparison and independent replay](paired-component-columns.md).

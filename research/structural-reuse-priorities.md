@@ -12,7 +12,11 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after checking pairs of exceptional columns
+## Current priority after matching disjoint rows at slack capacity
+
+Matching disjoint rows resolves the twelve archived slack cases and 32 of 48 fresh cases. Four new critical edits leave two pairs competing for one column, and four add a signed exclusion that prevents their placement. Independent enumeration proves all eight UNSAT. Test whether a failed extension contains *mandatory* row pairs. Removing a pair and verifying a row-matching upper bound below the required saving proves that every solution must use that pair. Try reusing one odd-component barrier across these deletions. Project the mandatory pairs onto their supporting columns and check for a shortage of distinct columns or contradictory signed choices. Price the deletion checks and include satisfiable cases with an alternative matching. Eight open cases containing a triangle and twelve with three wide groups remain separate targets. [Results, hypotheses and replay](slack-row-matching.md).
+
+## Earlier priority after checking pairs of exceptional columns
 
 All 24 preceding two-exception stops now verify. The same projection decides all 36 fresh two-exception inputs, including mixed group and isolated-row cases where one signed exclusion removes the last compatible physical pair. Twelve fresh inputs with three wide groups remain open. [Evidence, direct-enumeration comparison and scope](paired-component-columns.md).
 

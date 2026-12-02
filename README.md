@@ -191,6 +191,9 @@ placements and eight UNSAT proofs, completing the subsequent 32-case panel.
 Grouping two exceptions' columns by their effect on the remaining groups
 closes the next 24 cases. A physical column pair witnesses compatibility
 before the solver reuses a binary residual.
+When a group can split and each column admits at most two rows, a matching
+of distinct row pairs closes all twelve earlier slack cases.
+[Row matching, column assignment and limits](research/slack-row-matching.md) ·
 [Paired columns, one-clause changes and replay](research/paired-component-columns.md) ·
 [Conditioning one column and reusing failed binary projections](research/conditioned-component-columns.md) ·
 [Binary column choices and signed exclusions](research/component-column-choices.md) ·

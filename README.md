@@ -178,7 +178,10 @@ inputs within the original limits, yielding 12 SAT models and 24 UNSAT decisions
 All 36 grouped inputs and all 24 shuffled, equal-clause-count controls also verify.
 Allowing triples to save two columns raises coverage from 6/54 to 48/54 on
 new shuffled 70-row formulas. All 168 triangle-free controls still verify.
-The six open cases each admit four rows in one column.
+Representing each saved column by a permitted pair with a common anchor closes
+the remaining six four-row cases and decides 66/78 new shuffled formulas,
+including seven-row sharing. The 12 new stops have independent reference answers.
+[Four-row and larger sharing groups](research/anchored-sharing.md) ·
 [Triple sharing and one-clause edits](research/weighted-sharing.md) ·
 [Shuffled recovery and independent replay](research/exclusion-stars.md) ·
 [Retrieval, costs and a SAT/UNSAT degree collision](research/fully-renamed-retrieval.md) ·

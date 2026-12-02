@@ -22037,6 +22037,30 @@ the optima on the 48 decided large inputs. The six open inputs each have
 a source-checked witness using a group of four. The implementation stops
 at this occupancy and caps the expanded compatibility graph at 128 vertices.
 
+\paragraph{One permitted pair per vertex.}
+Represent a group of $s$ rows in a column by the $s-1$ pairs joining its
+least row to the other members. Two vertices in a column can coexist if
+they share the same least row and their other two rows may share. Across
+columns they must be row-disjoint and satisfy all signed cross exclusions.
+Every compatible collection of groups gives a clique with one vertex per
+saved column. Conversely the clique vertices in each represented column
+specify one anchor and pairwise compatible guests. This gives the exact maximum saving
+before placing singletons, with one vertex per permitted row pair per
+column for every group size.
+
+The revised graph recovers the six archived four-row models under the
+original limits, deciding all 54 inputs. It also decides 36 SAT and 30 UNSAT
+among 78 newly shuffled 70-row inputs with fresh signed names. Seven mutually
+compatible rows in one column use 21 pair vertices. Enumerating all groups
+with a copy per unit of saving would require 321 vertices. On the six
+one-row-overlap base inputs, verified placements use a four and a triple.
+With two shared rows and cross restrictions that keep them together,
+the six base placements use a four and a pair. All 168 earlier triangle-free
+controls still verify. Of the twelve new open inputs, six exceed the
+128-vertex ceiling despite a reference maximum saving of three. On the
+other six the singleton matcher fails after sufficient sharing has been
+found, and independent placements satisfy the original clauses.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -9,6 +9,10 @@ partition or a new tractability theorem.
 
 Partial variable correspondence lets a checked matrix transfer beyond its original labels. One changed marker in every row leaves a forced column for each replacement. Several missing columns require evidence from incident binary exclusions, and clause order then affects the search cost. When every name is fresh, the widths and clause counts identify the correct family on all 72 archived presentations. Within-demand degree profiles also separate two families when their raw counts are matched. A single index of signed binary partners now supports both column discovery and verification on all 36 shuffled formulas within the two-million-operation limit. The same source index now supports competing pair and triple occupancies. [Renaming baseline](renamed-coordinates.md) · [Family retrieval](fully-renamed-retrieval.md) · [Shuffled certificates](exclusion-stars.md).
 
+## Share an anchor across larger groups
+
+Each extra row in a column can point to the group's least row. This represents a sharing group using one vertex per permitted pair across the column, including pairs that occur in many groups. The solver recovered all six archived four-row placements and checked seven-row sharing under the same budgets. The new open cases isolate two remaining costs, constructing a graph with repeated permissions on the same few rows and placing singletons after groups are fixed. [Reduction, one-clause edits and replay](anchored-sharing.md).
+
 ## Count the columns saved by pairs and triples
 
 With two columns that admit overlapping triples, a valid placement can require using just a pair from one triangle. Expanding each triple into two compatible copies lets the existing clique search count both saved columns. The checker verifies 48/54 shuffled 70-row inputs and retains all 168 earlier outcomes. The six open inputs have generator witnesses using four rows in one column. [Weighted bounds and source replay](weighted-sharing.md).

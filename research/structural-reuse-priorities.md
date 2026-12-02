@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after verifying competing triples
+## Current priority after representing sharing by anchored pairs
+
+All six archived four-row stops now yield checked models. The same representation decides 66/78 new shuffled 70-row inputs within the original limits, including seven-row groups, and preserves all 168 triangle-free controls. The 12 new stops have independent reference answers. [Sharing reduction and verified boundaries](anchored-sharing.md).
+
+First target the six 129-vertex stops. Only four distinct rows can share across 24 columns, giving a maximum saving of three against a required six or seven. Test a bound that sums the number of rows minus one in each nontrivial connected component of the union of permitted pairs, before materializing the compatibility graph. Include one-clause edits where components merge or split and cases where the bound is too loose. Separately, six satisfiable stops reach the required saving but the singleton matcher forbids every spare column for one row. Test which restrictions survive after fixing the selected sharing groups and keep the raw-source model check.
+
+## Earlier priority after verifying competing triples
 
 Under the existing query limits the weighted sharing bound decides 48/54 shuffled 70-row inputs, up from 6/54, and preserves all 168 triangle-free controls. All six remaining inputs admit four rows in one column. Each has a raw-checked satisfying assignment that uses that group. [Measured coverage, one-clause switches and replay](weighted-sharing.md).
 

@@ -12,7 +12,14 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after checking overlapping pairs
+## Current priority after testing renamed coordinates
+
+Signed correspondence now transfers across one renamed variable in each of 70 rows, even when the change removes the original lookup marker in every row. At two replacements per row the verifier finishes 36/36 grouped queries and 9/36 shuffled queries. At a quarter of each row it finishes 16/36 grouped and 0/36 shuffled. Every work stop with surviving names finishes under the doubled limits. With fresh names everywhere, lookup declines on all 72 queries.
+
+Next, tackle the shuffled two-replacement cases. Their surviving names already identify the owner of almost every cell. Try binding exclusions with known endpoints while reading the source, reserving a second visit for exclusions incident to uncertain cells. Charge the deferred records and test the same checked bounds, raw models and one-clause edits. As a separate discovery control, permute existing names among columns and then remove all shared names to measure which proposals actually depend on the names. The coverage gap for overlapping two- and three-row sharing also remains open.
+[Renaming results and costs](renamed-coordinates.md).
+
+## Earlier priority after checking overlapping pairs
 
 A triangle-free column can host at most one pair. Exact option compatibility
 now accounts for shared rows, shared columns, and the full set of pairs that

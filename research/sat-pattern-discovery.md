@@ -5,6 +5,10 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Recover coordinates when the signed demands change
+
+Partial variable correspondence lets a checked matrix transfer beyond its original labels. One changed marker in every row leaves a forced column for each replacement. Several missing columns require evidence from incident binary exclusions, and clause order then affects the search cost. All 72 fully fresh-label controls miss the bank. Inferring a correspondence from structure alone remains open. [Fixed-budget comparison, misses and replay](renamed-coordinates.md).
+
 ## Check an exclusion against every pair using either endpoint
 
 When each column's permission graph is triangle-free, a sharing option uses

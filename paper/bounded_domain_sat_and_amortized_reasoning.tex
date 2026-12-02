@@ -21787,6 +21787,40 @@ using the relaxed caps for cold stops. The bank retains 64,220 words and
 peak query storage is 189,793 including the bank. A control on fresh
 variable names yields no template hit.
 
+\subsection{Coordinate transfer under signed variable renaming}
+\label{sec:renamed-coordinates}
+
+A signed bijection of variable names preserves satisfiability and transports
+models in either direction. A stored checker can exploit this fact if it can
+recover enough of the correspondence from the target. We freeze the twelve
+previously checked matrices and withhold the generating bijection. A lookup
+marker or sampled surviving names nominate a template. A single missing
+cell in a demand has a forced column. With several vacancies, sampled signed
+exclusions vote for the columns of their known endpoints. The verifier
+reconstructs the constraints on the proposed matrix and checks the target.
+
+The test uses 36 held-out competing-pair clause sets at 70 rows, each in two
+orders and nine labeling conditions. The exact-label bank checks only the
+72 unchanged inputs. Coordinate transport checks 424 of 648 under the
+original work and storage limits, including 156 inputs on which standalone
+discovery stops. Replacing one marker in every row gives 72 checked answers.
+Replacing both gives 36 of 36 grouped answers and nine of 36 shuffled answers.
+Replacing one quarter of every row gives 16 grouped answers and no shuffled
+answer within budget. All 152 work stops finish under doubled limits.
+All 72 fully fresh labelings miss template retrieval.
+
+The 424 accepted proofs use 59 distinct patches against the template bank.
+Their payload is 20,026 logical words compared with 273,984 for full matrices
+at the same deduplication granularity. Independent full-source replay checks
+287 contradictions and 137 models. These are multiple encodings of the
+same underlying controls. Including all twelve acquisitions, the 424 hits
+cost 827,607,505 operations against 848,601,825 for successful standalone
+solves on those inputs. Charging every failed transfer and then a successful
+standalone solve raises the 648-query total to 1,618,756,732 operations
+against 1,333,862,163 for standalone solves throughout. Both sides use
+a relaxed cold solve where required. Finding useful coordinates with disjoint variable
+names and a bounded search remains open.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

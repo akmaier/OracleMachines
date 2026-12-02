@@ -5,6 +5,15 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Reuse the exclusions after a row permutation
+
+On the 64-row two/four-choice case, two cells in one demand occupy each
+other's columns. A swap repairs the coordinates using the exclusions already
+bound. A new family gives different owners access to one common physical
+column. Projecting that competition alongside signed conflicts distinguishes
+a neutral deletion from a one-clause SAT repair.
+[Raw-source comparisons and models](row-repair.md).
+
 ## Compare unequal private palettes through their actual choices
 
 A connected group can contain owners with different sets of available colors.

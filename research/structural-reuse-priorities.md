@@ -12,7 +12,24 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after checking unequal palettes
+## Current priority after repairing row coordinates
+
+One row permutation recovers the shuffled 64-row two/four-choice model.
+When different owners can also claim the same physical column, including
+that capacity constraint in the sharing calculation distinguishes neutral
+and critical single-clause deletions. The shuffled two/four-choice ring at
+64 rows (neutral edit) and 66 rows (unmodified contradiction) still falls
+back to full anchor discovery. Measure whether completing ambiguous rows
+provisionally and repairing their cycles is cheaper than this fallback.
+For the 70-row cases, compare discovery and cold checking separately on
+identical signed clause sets in shuffled and column-major order. For broader
+structure, test two sharing options competing for a row as well as a column.
+Start with triangle-free permissions in each column, where at most two rows
+can share. A signed exclusion can then constrain several options through the
+same cell.
+[Row repair and shared-column evidence](row-repair.md).
+
+## Earlier priority after checking unequal palettes
 
 The 66-row ring now verifies in shuffled, links-first, and grouped order.
 For owners with unequal palettes, the checker enumerates groups of available

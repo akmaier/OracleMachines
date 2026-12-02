@@ -21714,6 +21714,42 @@ constructed inputs. The 18 shuffled 70-row cases verify at twice the
 limits. One additional shuffled 64-row repair still exceeds that budget
 after its proposed coordinates misplace two cells in the same row.
 
+\subsection{Repairing row coordinates and competing for a sharing column}
+\label{sec:row-coordinate-repair}
+
+A permutation of cells within one demand preserves its signed literals.
+For each cell count its inter-row exclusions in a candidate destination
+column and subtract its exclusions in its current column. A directed
+cycle of positive-gain destinations in one row strictly decreases the
+number of cross-column exclusions. The gains add because each inter-row
+exclusion has at most one endpoint in the changed row. Reclassify its
+incident exclusions, retaining all other permission bits. For the
+shuffled 64-row repair of Section~\ref{sec:exclusion-slots}, one swap
+reduces the number of cross-column links from 235 to 109. The remapping
+uses 4,516 operations. An independent full reconstruction uses 1,480,388
+and returns identical permission masks and links. Discovery and checking
+together use 1,762,541 operations. Reversing the row permutation yields
+a model checked on the original signed clauses.
+
+Suppose each row has at most one possible partner across all columns.
+An owner is one such pair. It may have several sharing columns, and the
+same column may be available to several owners. Two options that claim
+the same physical column conflict, since each cross-owner pair is
+excluded there. Add those conflicts to the projected signed exclusions.
+For $N$ owners, $W$ columns, and $H$ demands, a minimum exceeding
+$W+N-H$ omitted owners proves a shortage. At or below the threshold
+the checker attempts to lift the choices to a full placement.
+
+On a 66-row staggered ring with ten owners, relaxing the column conflict
+permits three omissions. Enforcing it requires four, while the formula
+allows only three. Deleting one exclusion that enables a spare column
+restores a three-omission solution and a verified model. The expanded
+panel retains every earlier decision and verifies 2,055 of 2,093
+constructed inputs under the original limits. The preceding portfolio
+verifies 1,968 on the same panel. Of the 38 open inputs, 36 are shuffled
+70-row cases and two require expensive anchor discovery. All 38 verify
+when both limits are doubled.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

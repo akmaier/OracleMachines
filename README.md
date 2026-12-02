@@ -150,6 +150,10 @@ Sharing row-pair addresses brings the shuffled and links-first 66-row ring
 under budget. Packing the available choices of unequal palettes distinguishes
 a neutral deletion from a one-clause SAT repair. All 1,841 archived inputs
 and 125 of 144 fresh controls now verify within the original limits.
+Repairing two misplaced cells in one row brings the shuffled 64-row SAT case
+under budget. When two owners can share in the same column, counting that
+competition gives the correct deficit on the new unequal-palette controls.
+[Row-coordinate repair and competing owners](research/row-repair.md) ·
 [Signed exclusion checks and unequal palettes](research/exclusion-slots.md) ·
 [Signed column recovery and the 66-row cost gap](research/column-ballots.md) ·
 [Matching and color reuse across multiple mismatches](research/resource-backdoors.md) ·

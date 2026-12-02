@@ -5,6 +5,17 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Recover a column partition despite misleading exclusions
+
+Two disjoint samples suffice on all eight archived 64-row linked formulas.
+A row-disjoint forest proposes the columns, and the second sample corrects
+misplaced cells by counting neighboring column labels. Only the signed
+matrix goes to the full-source checker. The 66-row controls expose the next
+cost gap. Grouped exclusions give a cheap way to locate successive columns,
+while other orders leave less work for checking. Compare the same sources
+with supplied coordinates before changing the recognition rule again.
+[Signed controls, costs and remaining gaps](column-ballots.md).
+
 ## Factor signed disagreements within a common palette
 
 A local permutation can invalidate an ordinary matching while leaving a small

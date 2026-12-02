@@ -12,7 +12,20 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after resolving connected color mismatches
+## Current priority after recovering columns across signed links
+
+All eight archived 64-row stops from the connected-mismatch experiment now
+verify. A second sample corrects provisional column labels while the checker
+reconstructs every signed exclusion. Sixteen held-out 64-row cases verify
+across four clause orders. A 66-row ring takes 111,324 operations to discover
+in column order and 1,847,058 to check. Putting its links first consumes
+461,495 operations in discovery alone. Benchmark a cheaper full-source
+exclusion check on the identical 66-row inputs, counting the word operations
+above the 64-row boundary. For a new structural family, test unequal palettes
+within one connected component.
+[Measurements and reproduction](column-ballots.md).
+
+## Earlier priority after resolving connected color mismatches
 
 Multiple mismatches in one private-pair component can be reduced to matching
 after fixing a small set of owners. Disjoint mismatch blocks can share tables

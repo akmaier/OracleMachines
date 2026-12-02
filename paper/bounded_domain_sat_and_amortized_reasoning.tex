@@ -21651,6 +21651,35 @@ Group enumeration may require exponential work. The bounded experiment
 verifies 124 of 132 new signed controls, compared with 49 under the preceding
 portfolio, reaching 1,728 verified decisions on 1,753 constructed inputs.
 
+\subsection{Recovering dense signed columns in the presence of cross-column exclusions}
+\label{sec:column-ballots}
+
+The 64-row controls from Section~\ref{sec:resource-backdoors} have a
+low-cost representation once the columns are known. To recover that
+representation, sample binary exclusions at two disjoint offsets of one
+stride. The first sample joins components whose sets of demand rows are
+disjoint. Each component covering more than half the rows proposes one
+column. A cross-column exclusion can cause an incorrect join. In the
+second sample, a labeled neighbor contributes a vote for its provisional
+column. Resolve competing positions within each row by vote count and
+fill a unique remaining vacancy. Only the resulting signed matrix goes to
+the verifier, which reconstructs the permissions and cross-links from
+every original clause.
+
+On the 64-row ring contradiction, discovery takes 421,049 logical
+operations, down from 733,865. The two samples visit 15,613 positions in
+a 117,097-clause input and correct four provisional cell labels. Checking
+takes 1,556,730 operations, for a total of 1,977,779. All eight previously
+open 64-row controls in this family now verify within the original limits.
+When same-column exclusions are contiguous, their endpoint sets also
+locate successive block boundaries despite missing exclusions. On a
+66-row ring, this order yields a verified contradiction in 1,958,382
+operations. Putting the links first in the same signed formula exhausts
+the two-million-operation budget. The expanded constructed panel verifies
+1,808 of 1,841 inputs under that limit and a 200,000-word storage limit.
+On the identical panel the preceding portfolio verifies 1,750. The 33
+remaining inputs verify when both limits are doubled.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

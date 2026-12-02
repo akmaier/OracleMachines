@@ -142,6 +142,11 @@ Two mismatched color correspondences in one connected group can still leave
 a reusable matching. Four disjoint swaps reuse local color tables,
 and a ten-owner ring can be checked by packing compatible groups by color.
 The portfolio verifies 124 of 132 fresh controls and 1,728 of 1,753 overall.
+Sampling signed exclusions a second time corrects misplaced column labels.
+All eight archived 64-row stops in the linked families now verify, as do
+all 16 held-out 64-row cases across four clause orders. The portfolio verifies
+1,808 of 1,841 inputs within the original limits.
+[Signed column recovery and the 66-row cost gap](research/column-ballots.md) ·
 [Matching and color reuse across multiple mismatches](research/resource-backdoors.md) ·
 [Sampled column discovery and order-controlled comparisons](research/sampled-permissions.md) ·
 [Minimum sharing deficits and resource matching](research/pair-deficits.md) ·

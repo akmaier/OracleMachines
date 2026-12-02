@@ -21750,6 +21750,43 @@ verifies 1,968 on the same panel. Of the 38 open inputs, 36 are shuffled
 70-row cases and two require expensive anchor discovery. All 38 verify
 when both limits are doubled.
 
+\subsection{Overlapping sharing pairs and transfer of signed coordinates}
+\label{sec:pair-options}
+
+If the permission graph in each column is triangle-free, at most two rows
+can share that column. Form one option per permitted row pair and column.
+Options are incompatible if they use the same row or column, or if a signed
+exclusion joins their selected cells. Project each exclusion across the
+Cartesian product of the options containing its two endpoints. The maximum
+clique size in the compatibility graph bounds the number of columns saved.
+If it is below $H-W$, the formula is unsatisfiable. Otherwise a satisfying
+placement requires an extension to singleton rows. A failed extension
+returns to general packing. Greedy coloring bounds the clique search, whose
+worst-case work remains exponential.
+
+In a shuffled 66-row staggered ring, one exclusion joins cells that each
+belong to two sharing options. The projection therefore includes four conflicts.
+The full graph admits six compatible pairs, while the formula requires
+seven. Keeping only the first option of each signed cell gives an upper
+bound of eight. Deleting a neutral exclusion leaves the exact maximum at
+six. Deleting the critical exclusion raises it to seven and gives a checked
+model. On the expanded constructed panel, the independent-input portfolio
+verifies 2,237 of 2,309 cases under the original limits. All 72 remaining
+cases have 70 rows and shuffled clause order.
+
+In a separate repeated-query experiment, twelve private-palette training
+formulas yield twelve checked matrices of signed variables. An index of
+demand widths and pairs of signed literals proposes a matrix for a new
+source, which is fully bound and checked. All 144 held-out queries verify
+under the original limits, including the 72 independent-input stops. The
+queries comprise 72 distinct signed clause sets, each in two orders, and
+share their signed demands with the training inputs. Acquisition and
+indexing use 22,411,513 operations. Query work is 248,053,830, for
+270,465,343 total versus 296,339,016 to answer every query independently
+using the relaxed caps for cold stops. The bank retains 64,220 words and
+peak query storage is 189,793 including the bank. A control on fresh
+variable names yields no template hit.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

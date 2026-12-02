@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Check an exclusion against every pair using either endpoint
+
+When each column's permission graph is triangle-free, a sharing option uses
+two rows and one column. Enforcing row, column, and signed-link conflicts on
+these options bounds how many rows can share. A 66-row example needs seven
+shares. One exclusion rules out four combinations and leaves six. Removing
+it yields a verified seven-share model. Check externally learned coordinates
+on the entire new source to distinguish structural reuse from reuse of a verdict.
+[Exact bounds and source-checked transfer](pair-options.md).
+
 ## Reuse the exclusions after a row permutation
 
 On the 64-row two/four-choice case, two cells in one demand occupy each

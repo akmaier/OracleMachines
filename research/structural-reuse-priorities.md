@@ -12,7 +12,25 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after repairing row coordinates
+## Current priority after checking overlapping pairs
+
+A triangle-free column can host at most one pair. Exact option compatibility
+now accounts for shared rows, shared columns, and the full set of pairs that
+use either endpoint of a signed exclusion. Partial ballots close the two
+archived 64- and 66-row discovery stops. All 72 standalone stops are now
+shuffled 70-row cases. A bank learned from twelve different formulas checks
+all of them within the original limits when the signed demands recur.
+Next, hold out the variable labeling as well as the binary constraints.
+Start by renaming one signed variable throughout a target. The unchanged
+literals of its demand can identify the missing and replacement literal.
+Charge that correspondence search and full verification, then increase the
+number of altered cells and record ambiguous matches.
+For broader coverage, allow a permitted triangle in a column and test
+overlapping two- and three-row sharing options. A triple saves two columns,
+so the capacity calculation must maximize the sum of those savings.
+[Matched cold and transfer measurements](pair-options.md).
+
+## Earlier priority after repairing row coordinates
 
 One row permutation recovers the shuffled 64-row two/four-choice model.
 When different owners can also claim the same physical column, including

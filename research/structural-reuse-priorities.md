@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after checking four-cell correspondences
+## Current priority after recovering quarter-row replacements
+
+All 36 archived shuffled inputs now finish within the original work and storage budgets with 15 or 16 fresh variables per demand. All 38,640 recovered signed cells agree with the hidden maps. Trying the last pair provisionally and checking every source clause closes the last two work stops. On a fresh renaming and shuffle both policies finish all 36, and continued sampling uses less total work. [Quarter-row evidence and costs](quarter-renamed-cells.md).
+
+Next test the archived whole-row renamings. The general matcher reached the work limit on all 36 shuffled cases. The new matcher needs a surviving name in each demand. If every other demand has a distinct checked owner, the one unmatched donor row is forced. Measure whether exclusions against the already placed rows can recover all of its signed columns within the original limits. Keep the hidden-map check and an independently shuffled control. A template with no shared names anywhere still needs a different retrieval method.
+
+## Earlier priority after checking four-cell correspondences
 
 All 36 shuffled four-replacement queries now verify within the original limits, up from three. Their 10,080 signed replacements agree with the hidden maps. On six controls a deliberately misleading exclusion swaps two cells in the initial proposal. Carrying the verifier's row transposition into the archived patch restores both cells.
 

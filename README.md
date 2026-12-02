@@ -161,7 +161,10 @@ after replacing one marker in each of 70 rows. A search specialized to two repla
 now recovers all 140 signed cells on each of the 36 shuffled inputs, up from
 9/36. With four fresh cells per row, the matcher recovers all 280 signed
 replacements on each of the 36 shuffled inputs, up from three in-budget decisions.
+With 15 or 16 replacements per row, all 36 shuffled queries now finish within
+budget, up from zero. Independent replay confirms all 38,640 signed replacements.
 The bank misses all 72 fully fresh labelings.
+[Quarter-row recovery and query costs](research/quarter-renamed-cells.md) ·
 [Four-cell matching and misleading exclusions](research/four-renamed-cells.md) ·
 [Shuffled two-replacement results](research/paired-renaming.md) ·
 [Coordinate transfer after renaming](research/renamed-coordinates.md) ·

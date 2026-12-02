@@ -1,0 +1,34 @@
+{
+  "build": {
+    "path": "experiments/results/cnf-renamed-coordinates/build.json",
+    "sha256": "a4f20ee6b453475b83622ec778aa1d877f2c1bc669882f5fb7b66cc75c224a8f"
+  },
+  "checkpoint": {
+    "path": "experiments/results/cnf-renamed-coordinates/checkpoint.json",
+    "sha256": "e13ee6749fcd2773cca15be655b0a3cbf94664c4798fff029223e8fffc60a35c"
+  },
+  "comparison": {
+    "path": "experiments/results/cnf-renamed-coordinates/comparison.json",
+    "sha256": "c5ee03584c7c7a62fcbd47f8d268510ca85a6e234c808951f2c7424cc25136c6"
+  },
+  "design": "All archived shuffled quarter-per-row inputs and independent renamings/reshuffles. Compare provisional completion of the last pair with continued witness sampling on both panels. Also run the fully sampled archived panel without revisiting deferred exclusions. Cold replay checks raw clauses and all signed coordinates. Doubled-budget retries are recorded separately.",
+  "four_cell": {
+    "path": "experiments/results/cnf-vacancy-matching/checkpoint.json",
+    "sha256": "03ef6af9f6b6a36c6bfba76507d7b4556b374bb5c4e2e57cc6d01521d952d786"
+  },
+  "limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "per_panel": 36,
+  "protocol": {
+    "path": "experiments/results/cnf-renamed-coordinates/protocol.json",
+    "sha256": "73943ab70d750551f1bbfc3812317df9ba5d957322c62f60feb20bacc2d7cbe8"
+  },
+  "sources": {
+    "experiments/cnf_variable_vacancies.py": "1b849341d52e1d905caba9b22a7ebf1c7b8e33e71f4463c91f6dd37bd6d3c181",
+    "experiments/measure_cnf_variable_vacancies.py": "2bf9546f2fbd953d3faaf62d41b57cae86d3e60a6ff7b637e2a4d2b115685741",
+    "solver/test_cnf_variable_vacancies.py": "51c388d99f04bcc5a2a87e41567200547fb54175d890598afbecbcb292dbf533"
+  }
+}

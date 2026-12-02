@@ -173,8 +173,10 @@ previous row symmetry, the training evidence gives a tie in every case.
 With all names fresh, width and clause count retrieve the correct family on all
 72 archived queries. Across 24 shuffled controls with equal dimensions and clause
 counts, degree profiles retrieve the correct family on 24 and clause counts on 12.
-The verifier decides all 36 grouped inputs within budget. The 36 shuffled inputs
-verify at the original storage ceiling with 252,537–322,357 extra operations.
+Grouping binary exclusions by their first signed endpoint brings all 36 shuffled
+inputs within the original limits, yielding 12 SAT models and 24 UNSAT decisions.
+All 36 grouped inputs and all 24 shuffled, equal-clause-count controls also verify.
+[Shuffled recovery and independent replay](research/exclusion-stars.md) ·
 [Retrieval, costs and a SAT/UNSAT degree collision](research/fully-renamed-retrieval.md) ·
 [Training witnesses on renamed rows and held-out edits](research/training-row-witnesses.md) ·
 [Whole-row recovery and indistinguishable signed maps](research/anonymous-rows.md) ·

@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after retrieving families with entirely fresh names
+## Current priority after verifying fully shuffled sources
+
+All 36 archived shuffles with wholly new names now verify within two million operations and 200,000 words. The solver groups exclusions by their first signed literal, samples neighbors to propose columns, and reuses the groups to check every exclusion. The same limits cover the 36 grouped counterparts, the 24 matched-count duplicates, and two independent tests of ordering and orientation on the fresh labels. [Results, costs and correspondence replay](exclusion-stars.md).
+
+Next extend the sharing bound to columns that admit a triple. In a six-demand, four-column control, allow just three rows to share the same column, then restore one exclusion that breaks the triple. Exhaustive enumeration gives six valid placements before this edit and zero afterward. The remaining pairs still compete for one column. Test whether enumerating two- and three-row choices with savings of one and two, and enforcing row, column and cross-exclusion conflicts, distinguishes the two verdicts. Compare with exhaustive one-choice-per-row placements on small formulas, then test shuffled, fully renamed large instances under the same budgets. Keep the existing triangle-free cases as controls.
+
+## Earlier priority after retrieving families with entirely fresh names
 
 Degree profiles retrieve the correct family on all 36 fully shuffled queries and on all 24 equal-clause-count controls. On the original 36, width and size alone do just as well and leave at least 1,975,260 operations. All 36 grouped counterparts verify within the cap. On the archived shuffles the 88-word catalog produces a matrix that checks in all 36 cases when given an additional 252,537–322,357 operations at the same storage ceiling. Six shuffled degree rankings discard the generating donor seed. Preserve ties and treat even a unique match as a proposal. [Methods, measured costs and a degree-preserving SAT/UNSAT switch](fully-renamed-retrieval.md).
 

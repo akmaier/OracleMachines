@@ -21983,6 +21983,37 @@ excess over budget ranges from 252,537 to 322,357. All 24 matched-count shuffles
 also verify under the relaxed work allowance. A new process replays the retained
 matrices against all source clauses and checks the SAT placements.
 
+\paragraph{Using the same exclusions to discover and check columns.}
+On the fully shuffled inputs we index each signed binary exclusion once by
+its first endpoint and store its second endpoint in a packed list. A pivot
+demand supplies provisional column names. For each of its choices we read
+the outgoing list and those of up to four distinct partners. The resulting
+votes propose a column permutation in each demand. Verification reuses the
+lists. All entries under one key share a row and a proposed column. Both
+orientations of an exclusion clear the same byte for an unordered row
+pair. Cross-column restrictions are checked separately. For all twelve
+donors the height is 70, so one compiled pair-address table suffices for
+both widths. The catalog costs 5,284 resident words and 24,912 operations
+to compile from the already acquired templates.
+
+All 36 archived shuffles now verify within the original limits, yielding
+12 SAT models and 24 UNSAT decisions. The largest uses 1,986,251 operations
+and 191,334 words. Compared with the preceding method run through completion,
+the saving is 301,728--375,985 operations per input (14.3\% in aggregate).
+All 24 matched-count controls and all 36 grouped inputs also verify.
+The same four-partner rule verifies 36 fresh signed permutations and their
+36 counterparts with every exclusion incident to the first demand oriented
+toward it. In these latter presentations the solver chooses the second
+demand as pivot. The maximum over all five panels is 1,990,996 operations.
+
+Independent replay checks all source clauses and SAT placements. It also
+compares the signed row and column partitions with the withheld generator,
+allowing row order and global column order to vary. All 159,600 signed
+cells on the archived shuffles agree. Two provisional matrices require
+a row permutation found during checking. The returned matrices retain those
+repairs. On this archived panel, two partners per pivot choice yield 35
+in-budget decisions and eight partners yield 27.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

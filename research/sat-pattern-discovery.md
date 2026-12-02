@@ -7,7 +7,7 @@ partition or a new tractability theorem.
 
 ## Recover coordinates when the signed demands change
 
-Partial variable correspondence lets a checked matrix transfer beyond its original labels. One changed marker in every row leaves a forced column for each replacement. Several missing columns require evidence from incident binary exclusions, and clause order then affects the search cost. When every name is fresh, the widths and clause counts identify the correct family on all 72 archived presentations. Within-demand degree profiles also separate two families when their raw counts are matched. The remaining coverage gap is a checked column assignment on shuffled sources within the two-million-operation limit. [Renaming baseline](renamed-coordinates.md) · [Family retrieval and verification costs](fully-renamed-retrieval.md).
+Partial variable correspondence lets a checked matrix transfer beyond its original labels. One changed marker in every row leaves a forced column for each replacement. Several missing columns require evidence from incident binary exclusions, and clause order then affects the search cost. When every name is fresh, the widths and clause counts identify the correct family on all 72 archived presentations. Within-demand degree profiles also separate two families when their raw counts are matched. A single index of signed binary partners now supports both column discovery and verification on all 36 shuffled formulas within the two-million-operation limit. The current sharing bound covers triangle-free permissions. [Renaming baseline](renamed-coordinates.md) · [Family retrieval](fully-renamed-retrieval.md) · [Shuffled certificates](exclusion-stars.md).
 
 ## Check an exclusion against every pair using either endpoint
 

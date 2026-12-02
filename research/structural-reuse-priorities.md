@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after representing sharing by anchored pairs
+## Current priority after counting row components
+
+All twelve archived stops now verify under the same budgets. On 96 new shuffled 70-row formulas, component counting, distinct-column matching and forced signed exclusions raise coverage from 12 to 72. [Evidence, cost and scope](sharing-rank.md).
+
+Next target the twelve tight-rank stops with two live columns per component involved in a signed conflict. Reuse the binary-choice solver on the component domains. Encode both signed forbidden combinations and collisions for a physical column. Check a satisfying component assignment by placing all singleton rows and verifying the raw clauses. Include the six SAT and six UNSAT stops, single-choice controls, a singleton that invalidates a proposed lift, and domains with a third choice. The other twelve stops have slack and repeated copies of the same few row pairs. Their sparse counterparts suggest testing a matching bound on the union of permitted row pairs before expanding copies across columns.
+
+## Earlier priority after representing sharing by anchored pairs
 
 All six archived four-row stops now yield checked models. The same representation decides 66/78 new shuffled 70-row inputs within the original limits, including seven-row groups, and preserves all 168 triangle-free controls. The 12 new stops have independent reference answers. [Sharing reduction and verified boundaries](anchored-sharing.md).
 

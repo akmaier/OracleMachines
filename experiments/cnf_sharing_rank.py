@@ -1,0 +1,221 @@
+"""Bound the total sharing by row components, matching whole components at equality."""
+from . import cnf_anchored_sharing as prior
+from . import cnf_partner_search as partners
+from .cnf_singleton_partner_tree import component_masks
+
+packed, options, workspace = prior.packed, prior.options, prior.workspace
+FORMAT = 'cnf-sharing-rank-v1'
+
+
+def partition(lower, meter):
+    h, w = len(lower[0]), len(lower)
+    words = (h + 63) // 64
+    meter.reserve((10 + 3*words)*h + 3*w + 16)
+    meter.visit('scan_component_permissions', 2*h*w + h + w)
+    graph, columns = [0]*h, []
+    pair_count = 0
+    for j, column in enumerate(lower):
+        present = False
+        for b, mask in enumerate(column):
+            if mask:
+                meter.visit('union_lower_permissions', 5 + 2*words)
+                graph[b] |= mask
+                pair_count += mask.bit_count()
+                present = True
+        if present:
+            columns.append(j)
+    active = 0
+    # Visit in ascending order so higher-row bits added to lower rows never
+    # enter the loop that turns each distinct edge into an undirected pair.
+    for b, mask in enumerate(graph):
+        if mask:
+            active |= (1 << b) | mask
+            meter.visit('index_component_neighbors', 5 + 3*words + (6 + 3*words)*mask.bit_count())
+            for a in partners.indices(mask):
+                graph[a] |= 1 << b
+    excluded = ((1 << h) - 1) ^ active
+    parts = list(component_masks(graph, meter, excluded))
+    meter.visit('count_component_rank', 4 + 2*words + len(parts))
+    return parts, columns, pair_count, active.bit_count() - len(parts)
+
+
+def tight_placement(lower, links, parts, columns, meter, stats):
+    """Every component must fit a distinct column. Links still need a witness."""
+    h, w = len(lower[0]), len(lower)
+    words = (h + 63) // 64
+    meter.reserve(6*len(parts) + 2*w + 8)
+    domains, rows = [], []
+    for part in parts:
+        members = tuple(partners.indices(part))
+        rows.append(members)
+        domain = []
+        meter.reserve(6 + (9+words)*len(members))
+        meter.visit('read_component_members', (6 + 2*words)*len(members))
+        checks = []
+        prefix = 0
+        for b in members:
+            if prefix:
+                checks.append((b, prefix))
+            prefix |= 1 << b
+        for j in columns:
+            for b, smaller in checks:
+                meter.visit('test_whole_component', 4 + 2*words)
+                if lower[j][b] & smaller != smaller:
+                    break
+            else:
+                meter.reserve(2)
+                domain.append(j)
+        if not domain:
+            stats['method'] = 'empty-domain'
+            return 'unsat', None
+        domains.append(domain)
+
+    result = match_components(h, w, rows, domains, links, (), meter, stats)
+    if result is not None:
+        return result
+
+    # Only a one-column domain supplies a forced assignment. Never turn
+    # a tentative matching edge into an exclusion on another component.
+    component = [-1]*h
+    meter.reserve(2*h + 18*len(links) + 4*len(parts) + 8)
+    meter.visit('index_component_units', 2*h + 3*len(parts))
+    for i, members in enumerate(rows):
+        for r in members:
+            component[r] = i
+    forbidden, singleton_bans = set(), set()
+    for x, y in links:
+        for (j,a),(k,b) in ((x,y),(y,x)):
+            meter.visit('project_forced_exclusion', 10)
+            i, target = component[a], component[b]
+            if i >= 0 and i != target and len(domains[i]) == 1 and domains[i][0] == j:
+                if target < 0:
+                    singleton_bans.add((k,b))
+                else:
+                    forbidden.add((target,k))
+    removed = 0
+    for i, domain in enumerate(domains):
+        meter.visit('filter_component_domain', 4*len(domain))
+        meter.reserve(2*len(domain) + 2)
+        domains[i] = [j for j in domain if (i,j) not in forbidden]
+        removed += len(domain)-len(domains[i])
+    stats.update(pruned_columns=removed, singleton_bans=len(singleton_bans))
+    meter.visit('screen_pruned_domains', 2*len(domains))
+    if any(not domain for domain in domains):
+        stats['method'] = 'forced-exclusion'
+        return 'unsat', None
+    if not removed and not singleton_bans:
+        return None
+    return match_components(h, w, rows, domains, links, singleton_bans, meter, stats)
+
+
+def match_components(h, w, rows, domains, links, banned, meter, stats):
+    owner, changes = [-1]*w, []
+    meter.reserve(2*w + 4*len(rows) + 8)
+    for i in range(len(rows)):
+        if partners.augment(range(len(rows)), i, domains, owner, changes, meter) is not None:
+            stats['method'] = 'column-shortage'
+            return 'unsat', None
+    meter.visit('collect_matched_components', 3*w)
+    groups = [(j, rows[i]) for j,i in enumerate(owner) if i >= 0]
+    placement = options.slots.linked.completion(h, w, groups, banned, meter)
+    if placement is None:
+        return None
+    for (j,a),(k,b) in links:
+        meter.visit('verify_component_placement_link', 6)
+        if placement[a] == j and placement[b] == k:
+            stats['matching_conflict'] = True
+            return None
+    stats['method'] = 'component-matching'
+    return 'sat', placement
+
+
+def exact_packing(lower, links, columns, meter, stats):
+    """Search active columns and lift the selected groups in the full matrix."""
+    h,w = len(lower[0]),len(lower)
+    meter.reserve(8*len(columns) + 6*len(links) + 12)
+    meter.visit('compact_sharing_columns', 4*len(columns) + 6*len(links))
+    index = {j:i for i,j in enumerate(columns)}
+    compact = [lower[j] for j in columns]
+    constraints = [((index[j],r),(index[k],s)) for (j,r),(k,s) in links if j in index and k in index]
+    vertices, neighbors = prior.sharing_graph(compact, constraints, meter, stats)
+    chosen = options.maximum_sharing(neighbors, meter)
+    gain = chosen.bit_count()
+    stats.update(maximum=gain, method='clique')
+    if gain < h-w:
+        return 'unsat', None
+    meter.reserve(10*gain + 4)
+    meter.visit('extract_compact_choices', (12 + (len(vertices)+63)//64)*gain)
+    groups = {}
+    for v in partners.indices(chosen):
+        i, a, b = vertices[v]
+        j = columns[i]
+        if j not in groups:
+            groups[j] = [a]
+        groups[j].append(b)
+    result = options.slots.linked.lift_groups(h,w,list(groups.items()),links,meter)
+    if result is None:
+        stats['boundary'] = 'singleton-extension'
+        return 'open', None
+    return result
+
+
+def packing(lower, links, meter, stats):
+    h,w = len(lower[0]),len(lower)
+    with workspace(meter):
+        parts, columns, pair_count, rank = partition(lower, meter)
+        stats.update(rank=rank, required=h-w, pairs=pair_count, components=len(parts))
+        if rank < h-w:
+            stats['method'] = 'component-bound'
+            return 'unsat', None
+        result = None
+        if rank == h-w:
+            with workspace(meter):
+                result = tight_placement(lower,links,parts,columns,meter,stats)
+            if result is not None and result[1] is not None:
+                meter.reserve(h + 3)
+        if result is None:
+            if pair_count > options.MAX_OPTIONS:
+                stats['boundary'] = 'vertex-limit'
+                return 'open', None
+            result = exact_packing(lower,links,columns,meter,stats)
+    if result[1] is not None:
+        meter.reserve(h+3)
+    return result
+
+
+def classify(source, proof, meter, stats=None):
+    if type(proof) is not dict or set(proof) != {'matrix','format'} or proof['format'] != FORMAT:
+        raise ValueError('Invalid component certificate')
+    lower,links = options.slots.relations(source,proof['matrix'],meter)
+    return packing(lower,links,meter,{} if stats is None else stats)
+
+
+def probe(catalog, source, limits):
+    try:
+        meter = packed.Meter(history=catalog.words, limits=limits)
+    except packed.LimitReached as stop:
+        return dict(verdict='open', stop=stop.resource, required_resource=stop.required,
+                    work=0, peak=catalog.words if catalog.words <= limits.storage else 0), None
+    stats, cert = dict(verdict='open'), None
+    try:
+        if type(source) not in (tuple,list) or not source:
+            raise ValueError('Missing source')
+        matrix, lower, links = prior.bind(catalog, source, meter)
+        links, moves = options.prior.repair(lower,links,meter)
+        stats['bound_input_work'] = meter.work
+        verdict, placement = packing(lower,links,meter,stats)
+        if verdict != 'open':
+            for r,cycle in moves:
+                with workspace(meter):
+                    meter.reserve(len(cycle)+2)
+                    meter.visit('retain_repaired_matrix',5+5*len(cycle))
+                    cells = [matrix[r][j] for j in cycle]
+                    for i,j in enumerate(cycle):
+                        matrix[r][j] = cells[i-1]
+            stats.update(verdict=verdict,repairs=moves)
+            cert = dict(format=FORMAT,matrix=matrix),placement
+    except packed.LimitReached as stop:
+        stats.update(stop=stop.resource,required_resource=stop.required)
+    except ValueError:
+        stats['rejected'] = True
+    return dict(stats,work=meter.work,peak=meter.peak),cert

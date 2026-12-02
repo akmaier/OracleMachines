@@ -22061,6 +22061,37 @@ controls still verify. Of the twelve new open inputs, six exceed the
 other six the singleton matcher fails after sufficient sharing has been
 found, and independent placements satisfy the original clauses.
 
+\paragraph{Row components before compatibility expansion.}
+Join two demands when some column permits them to share. If the resulting
+graph on $h$ rows has $C$ components, including isolated rows, different
+components must use different columns. Hence total savings cannot exceed
+$h-C$. If there are $w$ columns and $C>w$, the formula is UNSAT. At $C=w$
+each component must fit intact in a distinct column. A column is eligible
+for the whole component exactly when it permits every pair of its members.
+Without cross-column exclusions this yields a polynomial-time bipartite
+matching test once the signed rectangle is verified. With such exclusions
+we check the resulting placement. A single-column domain also permits us
+to discard choices that violate a link to a forced component.
+
+On all six archived 129-vertex stops, the repeated permissions involve just
+four rows. Their saving is at most three against a requirement of six or
+seven. The bound certifies UNSAT before expanding a single pair vertex.
+On the other six archived stops, whole-component matching supplies a
+placement satisfying every original clause. Together these results close
+all twelve stops within the earlier query limits. When components can
+split, or a proposed matching conflicts and no forced endpoint resolves
+it, the solver can still need the exact sharing search.
+
+On 96 new shuffled 70-row inputs the method decides 36 SAT and 36 UNSAT,
+up from 12 decisions on the same inputs. Of 18 linked formulas with a
+forced component, 14 violate a signed link in the initial matching.
+Projecting exclusions from the forced column resolves all 14, giving eight
+SAT placements and six contradictions. Of the 24 remaining open inputs,
+twelve have slack and repeated permissions, and twelve have tight rank
+but two live choices per conflicting component. The component scan adds
+0.28\% to aggregate logical work on the 168 earlier triangle-free controls, and
+all their decisions and signed partitions are preserved.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

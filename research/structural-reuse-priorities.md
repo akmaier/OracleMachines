@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-02. The hourly investigation now studies finite, reusable
+Updated 2026-12-03. The hourly investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing recovered color correspondence
+## Current priority after conditioning on a vertex cover
+
+A fixed cover of three private three-choice vertices gives one exact rule for arbitrarily many independent outside vertices. Among schemes that retain original exterior vertices and preserve every cover assignment, the sharp worst-case counts grow quadratically for perfect matchings and cubically for partial matchings. On a projected graph with 1,024 outside vertices, six representatives sufficed on the obstruction and its one-clause repair. The direct scan was cheaper in reverse order. On raw shuffled inputs, coordinate recovery consumed the entire original budget in four of twelve cases. [Proofs, counterexamples and costs](palette-vertex-cover.md)
+
+Next fix the cover and vary the number and placement of incomplete incidences. Can the perfect-neighbor parity equations inside a partially damaged exterior vertex still remove redundant constraints, with only the damaged triples paying the cubic cost? Test both verdicts, including single-clause repairs, and measure representation size, compilation, queries, lifting and end-to-end recovery separately.
+
+## Earlier priority after testing recovered color correspondence
 
 One reversible extension rule now constructs a witness on every finite square-grid subgraph with three choices and arbitrary edge matchings. A separate transport rule recognizes consistent local names even when a dense bipartite core survives. On the projected 64 × 64 independently permuted grid, peeling and witness checking took 861,571 operations. All twelve original-budget stops on the 46 raw controls still occurred during coordinate recovery. A clause-checked pair on the same complete bipartite graph also reproduces the six-neighbor threshold for unsatisfiable three-choice correspondence constraints. [Proofs, measurements and controls](palette-correspondence.md).
 

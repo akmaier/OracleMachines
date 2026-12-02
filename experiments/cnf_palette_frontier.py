@@ -3,6 +3,7 @@ from collections import defaultdict, deque
 
 from . import cnf_linked_columns as linked
 from . import cnf_palette_correspondence as correspondence
+from . import cnf_palette_cover as covering
 
 packed = linked.packed
 
@@ -230,7 +231,7 @@ def projected_model(choices, graph, denied, meter, info, advance, *, scheme, ord
 
     if scheme == 'frontier':
         return ordered(choices, graph)
-    if scheme == 'peel-transport':
+    if scheme != 'transport':
         advance('edge_loads')
         with linked.workspace(meter):
             load = correspondence.edge_loads(choices, graph, denied, meter)
@@ -261,9 +262,22 @@ def projected_model(choices, graph, denied, meter, info, advance, *, scheme, ord
                 index = {v:i for i,v in enumerate(live)}
                 domains = [choices[v] for v in live]
                 neighbors = [{index[u] for u in graph[v] if u in index} for v in live]
-                core_model = ordered(domains, neighbors)
             else:
-                core_model = ordered(choices, graph)
+                domains, neighbors = choices, graph
+            cover = None
+            if scheme in ('cover-scan', 'cover-cubes', 'cover-rank'):
+                advance('find_cover')
+                with linked.workspace(meter):
+                    cover = covering.find_cover(neighbors, meter)
+                meter.reserve(len(cover)+4)
+                info['cover_size'] = len(cover)
+            if cover is not None and len(cover) <= covering.QUERY_LIMIT:
+                advance('cover')
+                info['method'] = scheme
+                core_model = covering.decide(cover, domains, neighbors, denied, meter, info, scheme)
+            else:
+                info['method'] = 'frontier'
+                core_model = ordered(domains, neighbors)
         else:
             meter.reserve(len(live)+4)
     if core_model is None or not removed:
@@ -276,7 +290,7 @@ def solve(source, limits, *, order_policy='layers', merge=True, scheme='frontier
     """Return a checked verdict or an explicit recognition/resource boundary."""
     if order_policy not in ('layers', 'input'):
         raise ValueError('unknown order policy')
-    if scheme not in ('frontier', 'transport', 'peel-transport'):
+    if scheme not in ('frontier', 'transport', 'peel-transport', 'cover-scan', 'cover-cubes', 'cover-rank'):
         raise ValueError('unknown palette scheme')
     info = dict(verdict='open', stages={})
     try:

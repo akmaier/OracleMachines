@@ -22236,6 +22236,43 @@ at most one active vertex and three states per layer. At $k=12$ the measured
 widths were 6,144 and three. The bound is specific to the stated ordering
 and representation of the residual.
 
+On the three-choice rectangles, an untouched demand row now supplies the
+physical column coordinates from raw shuffled clauses. Counting exclusions
+to every other row identifies a pivot, after which we bind and check the
+full source. Project the forced pairs onto their private columns. A
+breadth-first sweep from a farthest vertex, with lower-degree vertices
+first in each layer, leaves at most one live vertex on the comb. On a
+rectangular strip of width $a$ and length at least $a$, such a sweep starts
+at a corner. Each distance layer has at most $a$ vertices and only two
+adjacent layers can remain live. A single recurrence therefore has at most
+$3^{2a}$ states per layer for every length. On a shuffled 24-vertex comb
+the rule tried 210 choices and peaked at three states. End-to-end work was
+13.46 million logical operations, including recovery and the source model
+check. The original two-million-operation cap stopped during recovery.
+
+There is a complementary obstruction for \emph{every} fixed ordering of
+whole vertices on the $s\times s$ grid, $s\geq2$. Cut the order when the
+first row is complete. If another row is untouched, every column has a
+vertical crossing edge. Otherwise each of the $s-1$ remaining rows has a
+horizontal crossing edge. Select one crossing per such line and keep the
+larger parity class of line indices. The selected endpoints induce a
+matching of size at least $\lfloor s/2\rfloor$. Start with a two-color
+checkerboard and recolor an arbitrary subset of its selected prefix
+endpoints with color three. Each prefix extends. Recoloring just one
+corresponding suffix endpoint with color three tests whether its prefix
+endpoint was recolored. Hence some layer has at least
+$2^{\lfloor s/2\rfloor}$ distinct nonempty labeled suffix relations.
+Together with the $3^{2s}$ sweep bound, the minimum possible peak over
+all fixed vertex orders grows as $2^{\Theta(s)}$.
+Independent enumeration and minimization over all orders gave exact
+minimum peaks of 6, 9, 18 and 18 on the $2\times2$, $2\times3$,
+$3\times3$ and $3\times4$ grids. The statement concerns explicit ordered
+residuals. For the decision problem the checkerboard itself is a witness.
+Related pathwidth lower bounds for ordered Boolean compilation are known
+for bounded-degree monotone formulas \citep{amarilli2018width}.
+Here the crossing edges distinguish residuals directly on the three named
+choices of each projected vertex.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -22317,6 +22354,12 @@ Ailon, N., Chazelle, B., Clarkson, K.~L., Liu, D., Mulzer, W., and Seshadhri, C.
 Self-improving algorithms.
 \emph{SIAM Journal on Computing}, 40(2), 350--375.
 \href{https://doi.org/10.1137/090766437}{doi:10.1137/090766437}.
+
+\bibitem[Amarilli et~al.(2018)Amarilli, Monet, and Senellart]{amarilli2018width}
+Amarilli, A., Monet, M., and Senellart, P. (2018).
+Connecting width and structure in knowledge compilation.
+In \emph{21st International Conference on Database Theory}, LIPIcs 98, 6:1--6:17.
+\url{https://doi.org/10.4230/LIPIcs.ICDT.2018.6}.
 
 \bibitem[Amarilli et~al.(2021)Amarilli, Jachiet, and Paperman]{amarilli2021dynamic}
 Amarilli, A., Jachiet, L., and Paperman, C. (2021).

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing one scheme across increasing sizes
+## Current priority after testing every fixed order on square grids
+
+The solver now recovers private three-choice domains and a distance-layer order from raw shuffled clauses. The same recurrence has at most three active states on combs and bounded width on each fixed-width strip. For an $s$ by $s$ grid, **every** fixed vertex order has a cut with at least $2^{\lfloor s/2\rfloor}$ different nonempty suffix relations. The grid still has a direct two-color witness. On 34 fresh raw inputs the merged scheme decided 20 at the original caps and all 34 at higher caps. Every original-budget stop occurred during coordinate recovery. [Constructive bound, exact counts and comparisons](ordered-palette-frontiers.md).
+
+Next test whether a cheaper decision scheme can transport local color labels along the recovered graph and check a global two-color witness without building the residual tables. Count the cost of checking non-tree edges and lifting the placement. Compare increasing square grids with a twisted cycle edge, partial forbidden matchings, and non-bipartite SAT and UNSAT controls. Record failed recognition and retain the exact frontier route for the remaining cases.
+
+## Earlier priority after testing one scheme across increasing sizes
 
 The mandatory-pair projection closes the eight targeted column and signed conflicts. In a parameterized rectangle, two choices per mandatory pair suffice to represent any graph bipartiteness instance, with one polynomial solution scheme for all sizes given verified coordinates. Three choices per pair encode arbitrary graph 3-colorability. The number of schemes used on a finite panel cannot establish an all-size efficiency bound. [Construction and proof](finite-sat-schemes.md) · [Measured partition](../experiments/results/cnf-mandatory-pairs/partition.json).
 

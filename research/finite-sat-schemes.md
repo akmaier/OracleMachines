@@ -53,7 +53,11 @@ Consequently, a layered scheme that respects this order and uses one state per d
 
 This example has one finite strategy, infinitely many input sizes and provably different costs under different orderings. It gives a scoped negative result and a constructive way around it. [Measured layer sizes and coloring checks](../experiments/results/cnf-palette-coloring/verification.json).
 
-## Research priority
+## From a single bad order to a limit on every fixed order
+
+Raw signed clauses now suffice to recover the variables, private choices and a distance-layer order, with at most three active states on combs of arbitrary length. On a square grid of side $s$, every fixed vertex order has at least $2^{\lfloor s/2\rfloor}$ distinct nonempty residuals at some cut. Independent enumeration gives an optimal peak of 18 for both the 3 × 3 and 3 × 4 grids. The grids themselves have a two-color witness, so the exponential cost is specific to explicit ordered residuals. The next comparison targets direct witness construction with locally permuted color names. [Proofs, raw-input measurements and scope](ordered-palette-frontiers.md).
+
+## Earlier research priority
 
 Test a single compositional rule on the three-choice family by carrying the colors of the vertices still connected to the unprocessed part of the graph. Along a supplied ordering with frontier size at most $b$, at most $3^b$ distinct frontier assignments occur per layer. Start with paths, cycles and fixed-width strips, then increase the width at fixed size. Charge recovering the interaction graph, finding or verifying the ordering, transitioning and merging states, and lifting the answer. Measure the effect of signed color permutations and compare with unmerged branching. A lower bound for this particular representation needs an explicit family of distinguishable boundary assignments. A bound for unrestricted SAT algorithms would require a separate argument.
 

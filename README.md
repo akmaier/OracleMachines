@@ -32,7 +32,10 @@ The current research focus is whether a finite set of reusable rules can cover
 growing SAT families efficiently. One signed-rectangle construction separates a
 binary-choice family with a uniform polynomial solution from a three-choice
 family that can express arbitrary graph 3-coloring. [Scheme partition, proof
-and scaling experiments](research/finite-sat-schemes.md).
+and scaling experiments](research/finite-sat-schemes.md). Starting from shuffled
+clauses, a distance-layer order keeps at most three active states on combs of
+any length. On growing square grids every fixed vertex order has exponentially
+many distinct residuals in the grid side. [Proofs, costs and scope](research/ordered-palette-frontiers.md).
 
 The combined portfolio has verified decisions for **all 171 fixed inputs**,
 with **112 SAT and 59 UNSAT**. Eleven of the final 13 matched archived inputs,

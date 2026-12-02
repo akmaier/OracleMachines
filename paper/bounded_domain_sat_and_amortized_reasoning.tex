@@ -21950,6 +21950,39 @@ resolved none of these ties. All 144 queries across the four panels produced
 checked decisions, using at most 1,968,550 operations and 189,084 live
 words. These bounds include the resident bank.
 
+\paragraph{Retrieval with entirely fresh names.}
+The original bank declined all 72 fully renamed presentations of 36 formulas.
+A probe reading the width of one demand and the total clause count nominates
+all four donors of the correct family in every presentation. A second probe
+counts binary occurrences of each complemented demand literal, sorts the
+counts within each demand, and sorts each rank across demands. Among equal
+dimensions it retains every donor at minimum $L_1$ distance. On the 36
+shuffled presentations this profile recovers the family in every case and
+retains the generating donor in 30. Pooling all degrees irrespective of the
+demand retains that donor in 20. Both rankings are invariant under signed
+bijective renaming and reordering of the input.
+
+For 24 width-63 shuffled queries we duplicated one existing exclusion until
+each input had 152,300 clauses. The width and size probe retains the right
+family on 12 of these queries, and the degree profile on all 24. This is a
+retrieval result. For a five-demand, four-choice pigeonhole CNF, switching
+the endpoints of two exclusions preserves the entire degree profile and
+the clause count. Exhaustion of all $4^5$ one-choice-per-demand placements
+gives zero solutions before the switch and four afterward.
+
+The degree index costs 1,951 words beyond the 64,220-word coordinate bank,
+and 23,442,345 additional acquisition operations. On the original shuffles
+the degree probe uses 1,945,052--1,978,863 of the two million operations.
+The width and size probe uses 284--24,740. Using only an 88-word catalog
+of the learned dimensions and sizes, the cheap probe followed by column
+recovery and full verification checks all 36 grouped presentations (12 SAT
+and 24 UNSAT), matching the cold solver. Every shuffled presentation reaches
+the full checker and then exceeds the work limit. With the same storage ceiling,
+all 36 proposed matrices verify in 2,252,537--2,322,357 total operations. The
+excess over budget ranges from 252,537 to 322,357. All 24 matched-count shuffles
+also verify under the relaxed work allowance. A new process replays the retained
+matrices against all source clauses and checks the SAT placements.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

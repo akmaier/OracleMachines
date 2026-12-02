@@ -12,7 +12,13 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after testing training clauses on renamed rows
+## Current priority after retrieving families with entirely fresh names
+
+Degree profiles retrieve the correct family on all 36 fully shuffled queries and on all 24 equal-clause-count controls. On the original 36, width and size alone do just as well and leave at least 1,975,260 operations. All 36 grouped counterparts verify within the cap. On the archived shuffles the 88-word catalog produces a matrix that checks in all 36 cases when given an additional 252,537–322,357 operations at the same storage ceiling. Six shuffled degree rankings discard the generating donor seed. Preserve ties and treat even a unique match as a proposal. [Methods, measured costs and a degree-preserving SAT/UNSAT switch](fully-renamed-retrieval.md).
+
+Next measure whether column recovery and verification can share work on fully shuffled sources. Start with the small dimension catalog. Target at least 322,357 saved operations for coverage of all 36 archived shuffles. Test whether the first pass that locates the demands can also collect sampled binary endpoints, then reuse their signed addresses when building the verified exclusion masks. Compare smaller samples and account for every revisit or repair. Charge retained records and check every source occurrence exactly as required by the certificate. Replay SAT models and UNSAT bounds on the 36 archived shuffles, count-matched duplicates and the opposite-verdict degree collision. Keep the 36 grouped inputs as the coverage baseline.
+
+## Earlier priority after testing training clauses on renamed rows
 
 The bounded solver now recovers the historical order on all 36 archived distinguishable pairs using training clauses. Adding the orientation check costs 0.19% in aggregate on the 72 archived two-row queries, plus a one-time scan of twelve donor formulas. A new exclusion can make two rows distinguishable in the target even when the training evidence gives them equal scores. Keep the tie explicit and score the SAT certificate independently. [Held-out edits, control cases and measured costs](training-row-witnesses.md).
 

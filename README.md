@@ -170,7 +170,12 @@ one clause from the exact pre-renaming source distinguishes the two row orders i
 The bank now recovers those 36 row orders using up to eight pairs of training
 clauses within the query budget. On 36 controls where a new exclusion breaks a
 previous row symmetry, the training evidence gives a tie in every case.
-The bank misses all 72 fully fresh labelings.
+With all names fresh, width and clause count retrieve the correct family on all
+72 archived queries. Across 24 shuffled controls with equal dimensions and clause
+counts, degree profiles retrieve the correct family on 24 and clause counts on 12.
+The verifier decides all 36 grouped inputs within budget. The 36 shuffled inputs
+verify at the original storage ceiling with 252,537–322,357 extra operations.
+[Retrieval, costs and a SAT/UNSAT degree collision](research/fully-renamed-retrieval.md) ·
 [Training witnesses on renamed rows and held-out edits](research/training-row-witnesses.md) ·
 [Whole-row recovery and indistinguishable signed maps](research/anonymous-rows.md) ·
 [Quarter-row recovery and query costs](research/quarter-renamed-cells.md) ·

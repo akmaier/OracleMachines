@@ -159,7 +159,10 @@ from their raw clauses within the original limits.
 On a separate renaming panel, the learned coordinates verify all 72 controls
 after replacing one marker in each of 70 rows. A search specialized to two replacements per row
 now recovers all 140 signed cells on each of the 36 shuffled inputs, up from
-9/36. The bank misses all 72 fully fresh labelings.
+9/36. With four fresh cells per row, the matcher recovers all 280 signed
+replacements on each of the 36 shuffled inputs, up from three in-budget decisions.
+The bank misses all 72 fully fresh labelings.
+[Four-cell matching and misleading exclusions](research/four-renamed-cells.md) ·
 [Shuffled two-replacement results](research/paired-renaming.md) ·
 [Coordinate transfer after renaming](research/renamed-coordinates.md) ·
 [Overlapping pairs and learned coordinates](research/pair-options.md) ·

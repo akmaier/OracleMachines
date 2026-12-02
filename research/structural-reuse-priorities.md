@@ -12,7 +12,14 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after resolving two shuffled replacements
+## Current priority after checking four-cell correspondences
+
+All 36 shuffled four-replacement queries now verify within the original limits, up from three. Their 10,080 signed replacements agree with the hidden maps. On six controls a deliberately misleading exclusion swaps two cells in the initial proposal. Carrying the verifier's row transposition into the archived patch restores both cells.
+
+Next infer the vacancy count from each demand and test the same matching procedure on the archived quarter-row controls, with 15 or 16 fresh cells per demand. The general matcher finished 0/36 shuffled. Measure how many cells can be fixed from surviving endpoints, how many depend on other newly assigned cells, and when it is cheaper to revisit a doubtful match. Keep the work for failed queries and the separate verdict and correspondence checks. Nominating a template with no surviving names remains a distinct gap.
+[Four-cell matching, bounds and replay](four-renamed-cells.md).
+
+## Earlier priority after resolving two shuffled replacements
 
 With two vacancies in a demand, either replacement can supply evidence for the same binary choice. Combining those votes and validating the survivors in one pass recovers every replacement on all 36 archived shuffled inputs. The result also holds when both missing cells and literal order are independently randomized. The largest archived query uses 1,997,412 of 2,000,000 operations.
 

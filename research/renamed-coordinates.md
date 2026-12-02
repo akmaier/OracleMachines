@@ -2,6 +2,8 @@
 
 The earlier bank could recognize another formula with the same signed demands. Changing one variable could invalidate its entire stored matrix. This experiment asks how much of a correspondence can be recovered from a target CNF under the original limits of 2,000,000 logical operations and 200,000 live logical words. [Earlier exact-label experiment](pair-options.md).
 
+A follow-up recovered the signed correspondence on all 36 shuffled two-replacement cases within the original limits. The table below records the earlier baseline. [Paired vacancy results](paired-renaming.md).
+
 ## Learning and testing
 
 The bank contains the same twelve checked matrices as before. They cost 22,411,513 operations to acquire and occupy 64,220 words including the index. The test starts from the 70-row competing-pair controls, with three private palettes, two topologies, two forms of competition, and neutral versus critical clause deletions. The 36 distinct formulas appear in two orders. Each has 63 or 64 cells per row.

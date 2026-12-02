@@ -157,8 +157,10 @@ When row pairs can overlap, a signed exclusion can rule out several sharing
 combinations at once. The expanded portfolio verifies 2,237 of 2,309 inputs
 from their raw clauses within the original limits.
 On a separate renaming panel, the learned coordinates verify all 72 controls
-after replacing one marker in each of 70 rows. Two replacements per row
-give 45/72 within budget. The bank misses all 72 fully fresh labelings.
+after replacing one marker in each of 70 rows. A search specialized to two replacements per row
+now recovers all 140 signed cells on each of the 36 shuffled inputs, up from
+9/36. The bank misses all 72 fully fresh labelings.
+[Shuffled two-replacement results](research/paired-renaming.md) ·
 [Coordinate transfer after renaming](research/renamed-coordinates.md) ·
 [Overlapping pairs and learned coordinates](research/pair-options.md) ·
 [Row-coordinate repair and competing owners](research/row-repair.md) ·

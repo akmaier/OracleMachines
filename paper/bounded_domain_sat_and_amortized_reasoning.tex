@@ -21821,6 +21821,19 @@ against 1,333,862,163 for standalone solves throughout. Both sides use
 a relaxed cold solve where required. Finding useful coordinates with disjoint variable
 names and a bounded search remains open.
 
+With exactly two missing cells in a demand, their column assignments are
+complementary. A later procedure checks the surviving cells while accumulating
+their occupied-column mask. It combines sampled signed exclusions incident
+to either replacement into one vote on the two assignments. The complete
+source verifier still checks every exclusion. On the same 36 shuffled
+two-replacement inputs this procedure recovers all 140 signed replacements
+per input and checks all 24 UNSAT and 12 SAT answers. The largest query
+uses 1,997,412 operations and peak storage is 194,677 words including the
+resident bank. A control choosing two random cells per row and reshuffling
+both clauses and their literals also recovers all replacements on all 36
+formulas. Independent replay compares the decoded coordinates with the
+withheld generating maps and checks each proof on its raw clauses.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

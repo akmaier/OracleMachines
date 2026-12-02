@@ -5,6 +5,16 @@ and a valid partition covering the entire problem. Continue improving known
 families as supporting work. This is a research plan, not an achieved efficient
 partition or a new tractability theorem.
 
+## Reuse resource matching after a local choice is fixed
+
+Counting unshared pairs resolves the two-wheel obstruction. Fixing one owner
+can also turn inconsistent color correspondences into an ordinary matching
+on the remaining choices. The two reductions check all 80 fresh signed
+controls. Test the structural boundary with two misaligned edges in one
+connected group. In parallel with that research direction, the nearest of
+the 17 inherited budget stops needs 11,540 fewer operations during
+discovery and checking. [Coverage and next experiments](pair-deficits.md).
+
 ## Count the spare places required by linked groups
 
 Checked reductions to 2-SAT and finite-domain choices resolve tight linked

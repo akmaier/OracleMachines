@@ -12,7 +12,20 @@ Recognized-family optimization continues as supporting work. A complete
 classification and efficient solution of every resulting cell are separate
 obligations; retain overlaps, checked recognition and composition costs.
 
-## Current priority after checking cross-column exclusions
+## Current priority after counting unshared pairs
+
+The two-wheel contradiction and all 80 fresh controls now verify. Minimum
+costs add across disconnected groups. Under a local permutation mismatch,
+fixing one owner can restore an exclusive-resource matching shared by its
+four branches. Coverage reaches 1,568 of 1,585 inputs. All 17 remaining
+cases pass at double the limits. Start with the incomparable pair domains
+whose SAT proof needs 11,540 fewer operations to fit. Compare shared
+occurrence indexing during discovery with the recorded 1,477,894-operation
+discovery pass. Preserve the independent cold check. For broader structural
+coverage, place two misaligned edges in one connected component.
+[Measured deficits, resource matching and remaining gaps](pair-deficits.md).
+
+## Earlier priority after checking cross-column exclusions
 
 All four archived linked formulas and 83 of 84 fresh controls now verify.
 Tight groups reduce to Boolean orientations or finite-domain column choices.

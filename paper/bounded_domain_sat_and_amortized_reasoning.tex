@@ -21542,6 +21542,48 @@ enumeration confirms the contradiction. Its single-exclusion repair verifies
 in 1,392,108 operations. This suggests computing a minimum sharing deficit
 per independent group before verifying any remaining singleton assignments.
 
+\subsection{Minimum sharing deficits across linked choices}
+\label{sec:pair-deficits}
+
+In the private-pair class of Section~\ref{sec:linked-columns}, let $p$
+be the number of row pairs that could share. Each can occupy one of its
+private columns or forgo sharing at cost one. If $d$ pairs forgo sharing,
+the rows occupy $h-p+d$ columns. Therefore $d\leq w+p-h$ is necessary.
+Minimize $d$ subject to the signed exclusions between sharing choices.
+Eliminating a variable records the minimum compatible sum of its own
+cost and its children's costs for each separator assignment. Disconnected
+roots contribute additively. A minimum above the available slack certifies
+UNSAT. A smaller minimum requires a compatible assignment of the remaining
+singletons. The checker returns to the conditional packing search if the
+chosen minimum fails to extend.
+
+The two odd wheels in the archived 56-row formula have costs one and one
+with only one spare place. The contradiction verifies in 1,368,357 operations,
+including discovery. Removing one exclusion lowers one root cost to zero
+and yields a full model in 1,368,703 operations. In a separate control two
+four-cliques share a vertex, and omitting that vertex repairs both. Adding
+separate obstruction counts would overstate the minimum in that component.
+
+Wide choice graphs sometimes yield a smaller matching problem. Build a
+graph on the individual sharing values using their signed conflicts. If
+all values in one component have distinct owners and at most one pair is
+compatible, model the component as an exclusive resource with one possible
+double occupancy. Enumerate consistent doubles, fix their owners and
+resources, and match the remaining owners to singly occupied resources.
+Every projected assignment is represented in one such branch. The maximum
+matching sizes yield the exact deficit. When fixing one owner restores
+this structure, try each sharing value and the unshared value, reusing
+the residual resource graph across branches.
+
+Two seven-cliques with a permuted forbidden pairing on one edge in each
+require three omissions apiece. A 56-row source with slack five verifies
+as UNSAT in 1,416,430 operations. Deleting one exclusion lowers the costs
+to three and two and yields a verified model in 1,420,109 operations.
+Disabling the matching reduction exhausts the two-million-operation limit
+in cold checking alone on both inputs. All 80 new controls verify, compared
+with 33 under the preceding portfolio. The combined panel has 1,568
+decisions on 1,585 inputs. The 17 remaining cases pass at double the limits.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

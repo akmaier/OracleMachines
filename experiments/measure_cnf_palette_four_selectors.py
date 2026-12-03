@@ -252,10 +252,10 @@ def six_partition_audit():
     return dict(cubics_by_forbidden_coefficient=histogram, certificates=certificates, **prior.cost(run))
 
 
-def hidden_six(copies, phase, mode):
-    d, k = 12*copies, 12*copies+6
+def six_field_terms(copies, phase, coefficient=1):
+    d = 12*copies
     _,_,traces = six.field_tables(meter())
-    terms = [t << d for t in trace_terms(phase) if t.bit_count()==3]
+    terms = [t << d for t in trace_terms(phase,coefficient) if t.bit_count()==3]
     for group in range(copies):
         for i in range(6):
             for j in range(6):
@@ -263,6 +263,12 @@ def hidden_six(copies, phase, mode):
                 for h in range(6):
                     if traces[six.multiply(xy,1 << h)]:
                         terms.append((1 << (d+h)) | (1 << (12*group+i)) | (1 << (12*group+6+j)))
+    return terms
+
+
+def hidden_six(copies, phase, mode):
+    k = 12*copies+6
+    terms = six_field_terms(copies,phase)
     poly, affine, _, _ = prior.study.fixture(k,terms,k,1,95206,mode)
     run = meter(poly.words+4)
     row = dict(physical_bits=k, phase_exponent=phase, mixing=mode, seed=95206)

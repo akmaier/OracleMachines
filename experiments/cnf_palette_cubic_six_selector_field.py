@@ -184,7 +184,7 @@ def check_labels(terms, fit, meter):
         return score
 
 
-def hidden_obstruction(slices, meter):
+def hidden_obstruction(slices, meter, *, equations=None):
     """Linear dependencies of all physical chart signs, with monomials treated as free."""
     if slices.selector_bits != 6:
         raise ValueError('six selectors required')
@@ -197,7 +197,8 @@ def hidden_obstruction(slices, meter):
         constants = 0
         selector_monomials = [t for t in range(64) if t.bit_count() <= 2]
         for t in range(64):
-            eq = three.alignment_equation(slices,meter,labels=1 << t)
+            eq = (three.alignment_equation(slices,meter,labels=1 << t)
+                  if equations is None else equations[t])
             constants |= eq.constant << t
             coefficients = [eq.slope]+list(eq.edges.neighbors)
             packed = int.from_bytes(b''.join(v.to_bytes(row_bytes,'little') for v in coefficients),'little')

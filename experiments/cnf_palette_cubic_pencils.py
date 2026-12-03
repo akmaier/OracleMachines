@@ -131,23 +131,29 @@ class SelectorSlices:
                 meter.visit('interpolate_selector_signs', self.selector_bits*len(signs)*6)
                 if any(c and t.bit_count()>2 for t,c in enumerate(coefficients)):
                     return None
-            rows = list(self.background.edges.neighbors)
-            slope = self.background.slope ^ sums.combine(self.forms, linear, meter, limbs)
-            for i, row in enumerate(self.polars[side]):
-                earlier = row & ((1 << i) - 1)
-                other = sums.combine(self.forms, earlier, meter, limbs)
-                slope ^= core.add_product(rows, self.forms[i], other, meter, limbs)
-            for j, mask in enumerate(masks):
-                other = sums.combine(self.forms, mask, meter, limbs)
-                slope ^= core.add_product(rows, self.forms[d + j], other, meter, limbs)
-                if signs[1 << j] ^ signs[0]:
-                    slope ^= self.forms[d + j]
-            for i, j in combinations(range(len(masks)), 2):
-                a, b = 1 << i, 1 << j
-                if signs[0] ^ signs[a] ^ signs[b] ^ signs[a | b]:
-                    slope ^= core.add_product(rows, self.forms[d + i], self.forms[d + j], meter, limbs)
-            meter.visit('restore_selector_quadratic', (self.background.edges.arity + 12) * (limbs + 4))
-            return sums.minima.LiftedQuadratic(core.Quadratic(tuple(rows)), slope, signs[0] ^ self.background.constant)
+            return self.lift_coefficients(side,linear,masks,signs,meter)
+
+    def lift_coefficients(self, side, linear, masks, signs, meter):
+        """Pull a chart quadratic with a known quadratic selector truth table back to the source."""
+        d = self.data_bits
+        limbs = (self.background.edges.arity + 63) // 64
+        rows = list(self.background.edges.neighbors)
+        slope = self.background.slope ^ sums.combine(self.forms, linear, meter, limbs)
+        for i, row in enumerate(self.polars[side]):
+            earlier = row & ((1 << i) - 1)
+            other = sums.combine(self.forms, earlier, meter, limbs)
+            slope ^= core.add_product(rows, self.forms[i], other, meter, limbs)
+        for j, mask in enumerate(masks):
+            other = sums.combine(self.forms, mask, meter, limbs)
+            slope ^= core.add_product(rows, self.forms[d + j], other, meter, limbs)
+            if signs[1 << j] ^ signs[0]:
+                slope ^= self.forms[d + j]
+        for i, j in combinations(range(len(masks)), 2):
+            a, b = 1 << i, 1 << j
+            if signs[0] ^ signs[a] ^ signs[b] ^ signs[a | b]:
+                slope ^= core.add_product(rows, self.forms[d + i], self.forms[d + j], meter, limbs)
+        meter.visit('restore_selector_quadratic', (self.background.edges.arity + 12) * (limbs + 4))
+        return sums.minima.LiftedQuadratic(core.Quadratic(tuple(rows)), slope, signs[0] ^ self.background.constant)
 
 
 class TwoSelectors(SelectorSlices):

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after finding where perfect alignment fails
+## Current priority after constructing hidden six-selector optima
+
+The six-selector field construction now finds and independently checks a nearest quadratic from densely mixed coefficients through 54 bits. The same field rule proves a three-way partition with zero, one or two wrong slice signs once four unaffected field pairs are available. A shuffled 66-bit refinement realizes the one-miss case. At every size at most ten field pairs carry the selector-pair/data coefficients after changing basis, so fourteen total pairs suffice for all such refinements. A shared, supplied field selector has a bounded syndrome summary even when composition depth grows. [Proof, resource bounds and remaining cases](hidden-six-selector-field.md)
+
+**Next conjecture.** Resolve the dense 30-bit refinement with phase exponent 21 and extra term of exponent 12. One field pair carries a residual data coefficient and one pair is unaffected. Test whether varying both linear slope factors jointly can attain a one-point error despite the current encoder's decline. Enumerate the candidate point syndromes before solving for the slopes, and independently verify any fit on the physical coefficients. If every one-miss target is impossible, preserve a checkable exclusion and find the true optimum. Compare to the existing sign-equation scan under the same budget. Separately, the dense 66-bit pure-field case exhausts the budget during selector recognition.
+
+## Earlier priority after finding where perfect alignment fails
 
 Four full-rank hidden selectors always admit a perfectly aligned optimum at $m\ge7$. One algorithm counts and indexes every nearest quadratic and recovered a checked fit on the 36-bit dense panel. In the subfield multiplication family with a cubic on the selectors, perfect alignment covers every cubic part at width five and exactly one quarter at width six. A second rule gives the exact optimum on the remaining three quarters by allowing two missed signs. The compiler constructs those fits from supplied field coordinates. On densely mixed 30- and 42-bit coefficient lists it independently proved that two misses are necessary. As the width grows, deciding perfect alignment after arbitrary future shared-selector joins requires exactly $s(s-4)(s-5)/6$ bits of detachable state for $s\ge5$. [Four hidden selectors](four-hidden-selectors.md) · [Growing-width partition and six-selector repair](subfield-selector-obstruction.md)
 

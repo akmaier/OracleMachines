@@ -34,30 +34,36 @@ class NearestQuadratics:
 
     def lift(self, seed_index, shift, meter):
         """Return one quadratic in the physical high-bit variables."""
-        forms = self.law.forms
-        n = 1 << len(forms)
-        if not (0 <= shift < n and 0 <= seed_index < len(self.seeds)):
+        if not 0 <= seed_index < len(self.seeds):
             raise ValueError('invalid quadratic seed or translation')
-        error = self.seeds[seed_index]
-        limbs = (self.law.arity+63)//64
-        with core.anf.indexed.workspace(meter):
-            meter.reserve((self.law.arity+8)*(limbs+2) + len(forms)*3 + (n+63)//64)
-            def value(z):
-                meter.visit('read_translated_error', 5+(n+63)//64)
-                return self.law.cubic_value(z,meter) ^ ((error >> (z ^ shift)) & 1)
-            constant = value(0)
-            linear = [value(1 << i) ^ constant for i in range(len(forms))]
-            slope = self.law.linear
-            rows = list(self.law.background.neighbors) if self.law.background else [0]*self.law.arity
-            meter.visit('copy_quadratic_lift', len(rows)*(limbs+2)+len(forms)*(limbs+3))
-            for i,form in enumerate(forms):
-                if linear[i]:
-                    slope ^= form
-                for j in range(i):
-                    pair = (1 << i) | (1 << j)
-                    if value(pair) ^ constant ^ linear[i] ^ linear[j]:
-                        slope ^= core.add_product(rows,form,forms[j],meter,limbs)
-            return LiftedQuadratic(core.Quadratic(tuple(rows)),slope,constant)
+        return lift_error(self.law,self.seeds[seed_index],shift,meter)
+
+
+def lift_error(law,error,shift,meter):
+    """Interpolate a quadratic from a translated core error and lift its coefficients."""
+    forms = law.forms
+    n = 1 << len(forms)
+    if not 0 <= shift < n:
+        raise ValueError('invalid quadratic seed or translation')
+    limbs = (law.arity+63)//64
+    with core.anf.indexed.workspace(meter):
+        meter.reserve((law.arity+8)*(limbs+2) + len(forms)*3 + (n+63)//64)
+        def value(z):
+            meter.visit('read_translated_error', 5+(n+63)//64)
+            return law.cubic_value(z,meter) ^ ((error >> (z ^ shift)) & 1)
+        constant = value(0)
+        linear = [value(1 << i) ^ constant for i in range(len(forms))]
+        slope = law.linear
+        rows = list(law.background.neighbors) if law.background else [0]*law.arity
+        meter.visit('copy_quadratic_lift', len(rows)*(limbs+2)+len(forms)*(limbs+3))
+        for i,form in enumerate(forms):
+            if linear[i]:
+                slope ^= form
+            for j in range(i):
+                pair = (1 << i) | (1 << j)
+                if value(pair) ^ constant ^ linear[i] ^ linear[j]:
+                    slope ^= core.add_product(rows,form,forms[j],meter,limbs)
+        return LiftedQuadratic(core.Quadratic(tuple(rows)),slope,constant)
 
 
 def truth_axes(rank,meter):

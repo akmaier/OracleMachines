@@ -23237,6 +23237,28 @@ comparison through six inputs gave very similar costs for the two cubic
 evaluators. The proofs, control instances and distinct acquisition
 models appear in \path{research/hidden-cubic-coordinates.md}.
 
+\paragraph{One affine orbit through six essential variables.}
+Consider the set of points on which a cubic and a nearest quadratic
+disagree. An invertible affine map that preserves the cubic's
+degree-three part, allowing an additive quadratic correction, permutes
+these optimal error sets. For each of the six cubic types on six bits
+the action is transitive. This covers any number of physical variables
+when the cubic depends on at most six linear coordinates modulo quadratics.
+For a seven-bit example, the 88 translation representatives split into
+affine orbits of 48 and 40 representatives. Their error sets both have
+size 40. Their maximum intersections with an affine hyperplane are 28
+and 24, which certifies that the orbits are distinct. Explicit linear
+generators and translations reproduce all 11,264 backgrounds.
+
+On a seven-bit truth table with a withheld basis and an independent
+quadratic background, scanning eight stored donors and materializing
+all translation representatives took 976,011 logical operations.
+Fresh search took 20,978,546. Building the entire catalog cost
+44,106,619 operations across eight donor instances. The same generator
+serves both prototypes. The measurements and proofs in
+\path{research/cubic-symmetry-orbits.md} leave open how many
+prototypes this action requires as the essential dimension grows.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

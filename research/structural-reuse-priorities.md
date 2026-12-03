@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering hidden linear coordinates
+## Current priority after classifying cubic explanations under affine symmetry
+
+Every cubic with at most six essential bits has one affine orbit of nearest quadratic error sets. A seven-bit example needs exactly two prototypes. Its 11,264 nearest backgrounds split into groups of 6,144 and 5,120 with different maximum hyperplane occupancies. On a mixed seven-bit truth table, scanning eight donors and regenerating all 88 translation representatives took 976,011 operations, compared with 20,978,546 for fresh search. The catalog costs 44,106,619 operations across its eight builds. A known equivalent rank-nine pair exceeded the 500,000-word transfer allowance. [Proof, measured costs and controls](cubic-symmetry-orbits.md)
+
+**Next conjecture.** Direct sums of the seven-bit example might require a growing number of affine orbits of optimal errors while still admitting a fixed compositional generator. Start with two copies. Bound the optimum over quadratic cross terms by their bilinear rank, and test whether selecting the two different prototypes in each block yields genuinely distinct, globally optimal error sets. Look for an invertible mixing that merges candidate types or a cross term that improves distance. Compare with disjoint triples, where one orbit works at every rank. Charge finding the block decomposition when coordinates are hidden. Keep the mathematical optimum and the budget of the general tensor matcher separate.
+
+## Earlier priority after recovering hidden linear coordinates
 
 A cubic correction can be recovered as a quadratic plus a cubic on the minimum number of independent parity bits. One three-bit rule covers provably unboundedly many physical types, including 1,083,709 cubic top-part types at 64 shores when additive quadratics are identified. At 192 shores the explicit polynomial needed 110,592 cubic terms in every physical output orientation. Acquisition from those terms fit in 491,951 words and returned a 27-word descriptor. On raw six-input SAT queries the two cubic evaluators cost nearly the same. [Proofs, input costs and independent checks](hidden-cubic-coordinates.md)
 

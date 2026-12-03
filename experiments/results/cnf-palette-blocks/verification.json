@@ -1,0 +1,5963 @@
+{
+  "all_single_edits": {
+    "add/0": 30,
+    "add/1": 24,
+    "delete/1": 27
+  },
+  "boundary_controls": {
+    "ambiguous": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 2,
+              "block_candidates": 2,
+              "blocks": 1,
+              "description_work": 288,
+              "discovery_work": 184,
+              "overlapping_candidates": 1,
+              "projection_work": 894,
+              "residual_edges": 1,
+              "residual_vertices": 2,
+              "table_hits": 0,
+              "table_work": 481,
+              "tables_built": 1
+            }
+          ],
+          "block_lift_work": 46,
+          "construction_work": 1256,
+          "core": 0,
+          "final_block_scan_work": 6,
+          "max_restored_neighbors": 1,
+          "method": "peel",
+          "peak_words": 993,
+          "peeled": 2,
+          "residual_work": 126,
+          "restore_trials": 2,
+          "verdict": "sat",
+          "witness_check_work": 106,
+          "work": 1362
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 2,
+              "block_candidates": 2,
+              "blocks": 1,
+              "description_work": 593,
+              "discovery_work": 184,
+              "overlapping_candidates": 1,
+              "projection_work": 1181,
+              "residual_edges": 1,
+              "residual_vertices": 2,
+              "table_hits": 0,
+              "table_work": 463,
+              "tables_built": 1
+            }
+          ],
+          "block_lift_work": 46,
+          "construction_work": 1543,
+          "core": 0,
+          "final_block_scan_work": 6,
+          "max_restored_neighbors": 1,
+          "method": "peel",
+          "peak_words": 1011,
+          "peeled": 2,
+          "residual_work": 126,
+          "restore_trials": 2,
+          "verdict": "sat",
+          "witness_check_work": 106,
+          "work": 1649
+        },
+        "cover-mixed": {
+          "bind_work": 87,
+          "compile_work": 827,
+          "construction_work": 2207,
+          "core": 6,
+          "cover_assignments": 1,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 3,
+          "exterior": 3,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 933,
+          "peeled": 0,
+          "query_work": 78,
+          "representatives": 3,
+          "signature_hits": 0,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "witness_check_work": 106,
+          "work": 2313
+        }
+      },
+      "vertices": 6
+    },
+    "broken-boundary": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 87,
+          "block_layers": [],
+          "block_lift_work": 0,
+          "compile_work": 827,
+          "construction_work": 2752,
+          "core": 6,
+          "cover_assignments": 2,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 3,
+          "exterior": 3,
+          "final_block_scan_work": 108,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "max_restored_neighbors": 1,
+          "method": "cover-mixed",
+          "peak_words": 1149,
+          "peeled": 2,
+          "query_work": 156,
+          "representatives": 3,
+          "residual_work": 2644,
+          "restore_trials": 2,
+          "signature_hits": 0,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "witness_check_work": 134,
+          "work": 2886
+        },
+        "block-reuse": {
+          "bind_work": 87,
+          "block_layers": [],
+          "block_lift_work": 0,
+          "compile_work": 827,
+          "construction_work": 2752,
+          "core": 6,
+          "cover_assignments": 2,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 3,
+          "exterior": 3,
+          "final_block_scan_work": 108,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "max_restored_neighbors": 1,
+          "method": "cover-mixed",
+          "peak_words": 1149,
+          "peeled": 2,
+          "query_work": 156,
+          "representatives": 3,
+          "residual_work": 2644,
+          "restore_trials": 2,
+          "signature_hits": 0,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "witness_check_work": 134,
+          "work": 2886
+        },
+        "cover-mixed": {
+          "bind_work": 87,
+          "compile_work": 827,
+          "construction_work": 2644,
+          "core": 6,
+          "cover_assignments": 2,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 3,
+          "exterior": 3,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "max_restored_neighbors": 1,
+          "method": "cover-mixed",
+          "peak_words": 1149,
+          "peeled": 2,
+          "query_work": 156,
+          "representatives": 3,
+          "restore_trials": 2,
+          "signature_hits": 0,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "witness_check_work": 134,
+          "work": 2778
+        }
+      },
+      "vertices": 8
+    },
+    "same-terminals": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 15,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 2,
+              "blocks": 2,
+              "description_work": 576,
+              "discovery_work": 248,
+              "overlapping_candidates": 0,
+              "projection_work": 1764,
+              "residual_edges": 1,
+              "residual_vertices": 2,
+              "table_hits": 0,
+              "table_work": 926,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 536,
+          "construction_work": 2834,
+          "core": 2,
+          "cover_assignments": 3,
+          "cover_size": 1,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 6,
+          "forbidden_tuples": 3,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1391,
+          "peeled": 0,
+          "query_work": 63,
+          "representatives": 1,
+          "residual_work": 816,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "unsat",
+          "work": 2834
+        },
+        "block-reuse": {
+          "bind_work": 15,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 2,
+              "blocks": 2,
+              "description_work": 1186,
+              "discovery_work": 248,
+              "overlapping_candidates": 0,
+              "projection_work": 1929,
+              "residual_edges": 1,
+              "residual_vertices": 2,
+              "table_hits": 1,
+              "table_work": 481,
+              "tables_built": 1
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 536,
+          "construction_work": 2999,
+          "core": 2,
+          "cover_assignments": 3,
+          "cover_size": 1,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 6,
+          "forbidden_tuples": 3,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1319,
+          "peeled": 0,
+          "query_work": 63,
+          "representatives": 1,
+          "residual_work": 816,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "unsat",
+          "work": 2999
+        },
+        "cover-mixed": {
+          "bind_work": 164,
+          "compile_work": 1648,
+          "construction_work": 9447,
+          "core": 10,
+          "cover_assignments": 81,
+          "cover_size": 4,
+          "cycle_edges": 1,
+          "equation_rank": 6,
+          "exterior": 6,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1154,
+          "peeled": 0,
+          "query_work": 5528,
+          "representatives": 6,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 8,
+          "verdict": "unsat",
+          "work": 9447
+        }
+      },
+      "vertices": 10
+    },
+    "same-terminals-repair": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 15,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 2,
+              "blocks": 2,
+              "description_work": 576,
+              "discovery_work": 248,
+              "overlapping_candidates": 0,
+              "projection_work": 1764,
+              "residual_edges": 1,
+              "residual_vertices": 2,
+              "table_hits": 0,
+              "table_work": 926,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 82,
+          "compile_work": 381,
+          "construction_work": 2761,
+          "core": 2,
+          "cover_assignments": 3,
+          "cover_size": 1,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 6,
+          "forbidden_tuples": 2,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1403,
+          "peeled": 0,
+          "query_work": 63,
+          "representatives": 1,
+          "residual_work": 661,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "sat",
+          "witness_check_work": 204,
+          "work": 2965
+        },
+        "block-reuse": {
+          "bind_work": 15,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 2,
+              "blocks": 2,
+              "description_work": 1186,
+              "discovery_work": 248,
+              "overlapping_candidates": 0,
+              "projection_work": 1929,
+              "residual_edges": 1,
+              "residual_vertices": 2,
+              "table_hits": 1,
+              "table_work": 481,
+              "tables_built": 1
+            }
+          ],
+          "block_lift_work": 82,
+          "compile_work": 381,
+          "construction_work": 2926,
+          "core": 2,
+          "cover_assignments": 3,
+          "cover_size": 1,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 6,
+          "forbidden_tuples": 2,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1331,
+          "peeled": 0,
+          "query_work": 63,
+          "representatives": 1,
+          "residual_work": 661,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "sat",
+          "witness_check_work": 204,
+          "work": 3130
+        },
+        "cover-mixed": {
+          "bind_work": 164,
+          "compile_work": 1648,
+          "construction_work": 8181,
+          "core": 10,
+          "cover_assignments": 61,
+          "cover_size": 4,
+          "cycle_edges": 0,
+          "equation_rank": 6,
+          "exterior": 6,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1154,
+          "peeled": 0,
+          "query_work": 4486,
+          "representatives": 6,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "witness_check_work": 204,
+          "work": 8385
+        }
+      },
+      "vertices": 10
+    }
+  },
+  "distinct_signatures": {
+    "add": 216,
+    "clean": 6,
+    "delete": 108
+  },
+  "nested": {
+    "clique-repair/1": {
+      "deleted": [
+        0,
+        0,
+        5,
+        0
+      ],
+      "expected": "sat",
+      "propagated": [
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5131,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2757,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 236,
+          "compile_work": 480,
+          "construction_work": 7527,
+          "core": 4,
+          "cover_assignments": 1,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2617,
+          "peeled": 0,
+          "query_work": 32,
+          "representatives": 1,
+          "residual_work": 1306,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "witness_check_work": 575,
+          "work": 8102
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 6979,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2775,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 236,
+          "compile_work": 480,
+          "construction_work": 9375,
+          "core": 4,
+          "cover_assignments": 1,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2617,
+          "peeled": 0,
+          "query_work": 32,
+          "representatives": 1,
+          "residual_work": 1306,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 2,
+          "verdict": "sat",
+          "witness_check_work": 575,
+          "work": 9950
+        },
+        "cover-mixed": {
+          "attempts": 41208,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 11,
+          "method": "frontier",
+          "peak_states": 7088,
+          "peak_words": 499997,
+          "peeled": 0,
+          "states_retained": 14266,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "open",
+          "work": 987502
+        }
+      },
+      "vertices": 28
+    },
+    "clique-repair/2": {
+      "deleted": [
+        0,
+        0,
+        29,
+        0
+      ],
+      "expected": "sat",
+      "propagated": [
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 15552,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 46701,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 0,
+              "table_work": 25439,
+              "tables_built": 54
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5162,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2788,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 2320,
+          "compile_work": 480,
+          "construction_work": 63398,
+          "core": 4,
+          "cover_assignments": 19,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 17083,
+          "peeled": 0,
+          "query_work": 553,
+          "representatives": 1,
+          "residual_work": 1743,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "sat",
+          "witness_check_work": 5111,
+          "work": 68509
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 32022,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 41010,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 47,
+              "table_work": 3278,
+              "tables_built": 7
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 4663,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 5,
+              "table_work": 459,
+              "tables_built": 1
+            }
+          ],
+          "block_lift_work": 2320,
+          "compile_work": 480,
+          "construction_work": 57208,
+          "core": 4,
+          "cover_assignments": 19,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 13339,
+          "peeled": 0,
+          "query_work": 553,
+          "representatives": 1,
+          "residual_work": 1743,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 0,
+          "verdict": "sat",
+          "witness_check_work": 5111,
+          "work": 62319
+        },
+        "cover-mixed": {
+          "attempts": 61551,
+          "core": 244,
+          "cover_size": 82,
+          "cycle_edges": 1,
+          "layers": 25,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 10752,
+          "peak_words": 499994,
+          "peeled": 0,
+          "states_retained": 27486,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 1479495
+        }
+      },
+      "vertices": 244
+    },
+    "clique-repair/3": {
+      "deleted": [
+        0,
+        0,
+        245,
+        0
+      ],
+      "expected": "sat",
+      "propagated": [
+        [
+          0,
+          0,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 486,
+              "blocks": 486,
+              "description_work": 139968,
+              "discovery_work": 59538,
+              "overlapping_candidates": 0,
+              "projection_work": 420562,
+              "residual_edges": 486,
+              "residual_vertices": 244,
+              "table_hits": 0,
+              "table_work": 229308,
+              "tables_built": 486
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 15552,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 46549,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 0,
+              "table_work": 25287,
+              "tables_built": 54
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5203,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2829,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 21036,
+          "compile_work": 480,
+          "construction_work": 561826,
+          "core": 4,
+          "cover_assignments": 8,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 146029,
+          "peeled": 0,
+          "query_work": 234,
+          "representatives": 1,
+          "residual_work": 1466,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 1,
+          "verdict": "sat",
+          "witness_check_work": 45935,
+          "work": 607761
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 486,
+              "blocks": 486,
+              "description_work": 288198,
+              "discovery_work": 59538,
+              "overlapping_candidates": 0,
+              "projection_work": 342793,
+              "residual_edges": 486,
+              "residual_vertices": 244,
+              "table_hits": 479,
+              "table_work": 3309,
+              "tables_built": 7
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 32022,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 38191,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 53,
+              "table_work": 459,
+              "tables_built": 1
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 4694,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 5,
+              "table_work": 490,
+              "tables_built": 1
+            }
+          ],
+          "block_lift_work": 21036,
+          "compile_work": 480,
+          "construction_work": 475190,
+          "core": 4,
+          "cover_assignments": 8,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 0,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 107365,
+          "peeled": 0,
+          "query_work": 234,
+          "representatives": 1,
+          "residual_work": 1466,
+          "signature_hits": 0,
+          "transport": "non-permutation",
+          "tree_edges": 1,
+          "verdict": "sat",
+          "witness_check_work": 45935,
+          "work": 521125
+        },
+        "cover-mixed": {
+          "attempts": 34238,
+          "core": 2188,
+          "cover_size": 730,
+          "cycle_edges": 2,
+          "layers": 16,
+          "max_boundary": 11,
+          "method": "frontier",
+          "peak_states": 6096,
+          "peak_words": 499998,
+          "peeled": 0,
+          "states_retained": 12258,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 1494904
+        }
+      },
+      "vertices": 2188
+    },
+    "clique/1": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5179,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2805,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 7928,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2533,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 7928
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 7045,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 9794,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2533,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 9794
+        },
+        "cover-mixed": {
+          "attempts": 48406,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 17,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 12192,
+          "peak_words": 499987,
+          "peeled": 0,
+          "states_retained": 24462,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "open",
+          "work": 1174468
+        }
+      },
+      "vertices": 28
+    },
+    "clique/2": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 15552,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 46732,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 0,
+              "table_work": 25470,
+              "tables_built": 54
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5197,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2823,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 61296,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 16511,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 61296
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 32022,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 40573,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 48,
+              "table_work": 2841,
+              "tables_built": 6
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 4204,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 6,
+              "table_work": 0,
+              "tables_built": 0
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 54144,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 12623,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 54144
+        },
+        "cover-mixed": {
+          "attempts": 61551,
+          "core": 244,
+          "cover_size": 82,
+          "cycle_edges": 1,
+          "layers": 25,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 10752,
+          "peak_words": 499994,
+          "peeled": 0,
+          "states_retained": 27486,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 1479495
+        }
+      },
+      "vertices": 244
+    },
+    "clique/3": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 486,
+              "blocks": 486,
+              "description_work": 139968,
+              "discovery_work": 59538,
+              "overlapping_candidates": 0,
+              "projection_work": 420619,
+              "residual_edges": 486,
+              "residual_vertices": 244,
+              "table_hits": 0,
+              "table_work": 229365,
+              "tables_built": 486
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 15552,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 46615,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 0,
+              "table_work": 25353,
+              "tables_built": 54
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5242,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2868,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 541381,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 141081,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 541381
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 486,
+              "blocks": 486,
+              "description_work": 288198,
+              "discovery_work": 59538,
+              "overlapping_candidates": 0,
+              "projection_work": 342325,
+              "residual_edges": 486,
+              "residual_vertices": 244,
+              "table_hits": 480,
+              "table_work": 2841,
+              "tables_built": 6
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 54,
+              "blocks": 54,
+              "description_work": 32022,
+              "discovery_work": 6618,
+              "overlapping_candidates": 0,
+              "projection_work": 37732,
+              "residual_edges": 54,
+              "residual_vertices": 28,
+              "table_hits": 54,
+              "table_work": 0,
+              "tables_built": 0
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 4204,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 6,
+              "table_work": 0,
+              "tables_built": 0
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 453166,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 102201,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 453166
+        },
+        "cover-mixed": {
+          "attempts": 34238,
+          "core": 2188,
+          "cover_size": 730,
+          "cycle_edges": 2,
+          "layers": 16,
+          "max_boundary": 11,
+          "method": "frontier",
+          "peak_states": 6096,
+          "peak_words": 499998,
+          "peeled": 0,
+          "states_retained": 12258,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 1494904
+        }
+      },
+      "vertices": 2188
+    },
+    "cycle/1": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 4,
+              "blocks": 4,
+              "description_work": 1152,
+              "discovery_work": 496,
+              "overlapping_candidates": 0,
+              "projection_work": 3515,
+              "residual_edges": 4,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 1915,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 164,
+          "construction_work": 4621,
+          "core": 0,
+          "final_block_scan_work": 12,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 1840,
+          "peeled": 4,
+          "residual_work": 434,
+          "restore_trials": 7,
+          "verdict": "sat",
+          "witness_check_work": 393,
+          "work": 5014
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 4,
+              "blocks": 4,
+              "description_work": 2372,
+              "discovery_work": 496,
+              "overlapping_candidates": 0,
+              "projection_work": 3755,
+              "residual_edges": 4,
+              "residual_vertices": 4,
+              "table_hits": 2,
+              "table_work": 935,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 164,
+          "construction_work": 4861,
+          "core": 0,
+          "final_block_scan_work": 12,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 1716,
+          "peeled": 4,
+          "residual_work": 434,
+          "restore_trials": 7,
+          "verdict": "sat",
+          "witness_check_work": 393,
+          "work": 5254
+        },
+        "cover-mixed": {
+          "attempts": 3828,
+          "construction_work": 69966,
+          "core": 20,
+          "cover_size": 8,
+          "cycle_edges": 2,
+          "layers": 20,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 333,
+          "peak_words": 12686,
+          "peeled": 0,
+          "states_retained": 1276,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "witness_check_work": 393,
+          "work": 70359
+        }
+      },
+      "vertices": 20
+    },
+    "cycle/2": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 36,
+              "blocks": 36,
+              "description_work": 10368,
+              "discovery_work": 4416,
+              "overlapping_candidates": 0,
+              "projection_work": 31211,
+              "residual_edges": 36,
+              "residual_vertices": 20,
+              "table_hits": 0,
+              "table_work": 17019,
+              "tables_built": 36
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 4,
+              "blocks": 4,
+              "description_work": 1152,
+              "discovery_work": 496,
+              "overlapping_candidates": 0,
+              "projection_work": 3506,
+              "residual_edges": 4,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 1906,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 1560,
+          "construction_work": 41622,
+          "core": 0,
+          "final_block_scan_work": 12,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 11518,
+          "peeled": 4,
+          "residual_work": 421,
+          "restore_trials": 5,
+          "verdict": "sat",
+          "witness_check_work": 3417,
+          "work": 45039
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 36,
+              "blocks": 36,
+              "description_work": 21348,
+              "discovery_work": 4416,
+              "overlapping_candidates": 0,
+              "projection_work": 28013,
+              "residual_edges": 36,
+              "residual_vertices": 20,
+              "table_hits": 30,
+              "table_work": 2841,
+              "tables_built": 6
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 4,
+              "blocks": 4,
+              "description_work": 2372,
+              "discovery_work": 496,
+              "overlapping_candidates": 0,
+              "projection_work": 2820,
+              "residual_edges": 4,
+              "residual_vertices": 4,
+              "table_hits": 4,
+              "table_work": 0,
+              "tables_built": 0
+            }
+          ],
+          "block_lift_work": 1560,
+          "construction_work": 37738,
+          "core": 0,
+          "final_block_scan_work": 12,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 9070,
+          "peeled": 4,
+          "residual_work": 421,
+          "restore_trials": 5,
+          "verdict": "sat",
+          "witness_check_work": 3417,
+          "work": 41155
+        },
+        "cover-mixed": {
+          "attempts": 48267,
+          "core": 164,
+          "cover_size": 56,
+          "cycle_edges": 1,
+          "layers": 17,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 12192,
+          "peak_words": 499997,
+          "peeled": 0,
+          "states_retained": 24534,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 11,
+          "verdict": "open",
+          "work": 1229629
+        }
+      },
+      "vertices": 164
+    },
+    "cycle/3": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 324,
+              "blocks": 324,
+              "description_work": 93312,
+              "discovery_work": 39696,
+              "overlapping_candidates": 0,
+              "projection_work": 280727,
+              "residual_edges": 324,
+              "residual_vertices": 164,
+              "table_hits": 0,
+              "table_work": 153207,
+              "tables_built": 324
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 36,
+              "blocks": 36,
+              "description_work": 10368,
+              "discovery_work": 4416,
+              "overlapping_candidates": 0,
+              "projection_work": 31229,
+              "residual_edges": 36,
+              "residual_vertices": 20,
+              "table_hits": 0,
+              "table_work": 17037,
+              "tables_built": 36
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 4,
+              "blocks": 4,
+              "description_work": 1152,
+              "discovery_work": 496,
+              "overlapping_candidates": 0,
+              "projection_work": 3470,
+              "residual_edges": 4,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 1870,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 14044,
+          "construction_work": 374516,
+          "core": 0,
+          "final_block_scan_work": 12,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 97566,
+          "peeled": 4,
+          "residual_work": 426,
+          "restore_trials": 6,
+          "verdict": "sat",
+          "witness_check_work": 30633,
+          "work": 405149
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 324,
+              "blocks": 324,
+              "description_work": 192132,
+              "discovery_work": 39696,
+              "overlapping_candidates": 0,
+              "projection_work": 229181,
+              "residual_edges": 324,
+              "residual_vertices": 164,
+              "table_hits": 318,
+              "table_work": 2841,
+              "tables_built": 6
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 36,
+              "blocks": 36,
+              "description_work": 21348,
+              "discovery_work": 4416,
+              "overlapping_candidates": 0,
+              "projection_work": 25172,
+              "residual_edges": 36,
+              "residual_vertices": 20,
+              "table_hits": 36,
+              "table_work": 0,
+              "tables_built": 0
+            },
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 4,
+              "blocks": 4,
+              "description_work": 2372,
+              "discovery_work": 496,
+              "overlapping_candidates": 0,
+              "projection_work": 2820,
+              "residual_edges": 4,
+              "residual_vertices": 4,
+              "table_hits": 4,
+              "table_work": 0,
+              "tables_built": 0
+            }
+          ],
+          "block_lift_work": 14044,
+          "construction_work": 316263,
+          "core": 0,
+          "final_block_scan_work": 12,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 71790,
+          "peeled": 4,
+          "residual_work": 426,
+          "restore_trials": 6,
+          "verdict": "sat",
+          "witness_check_work": 30633,
+          "work": 346896
+        },
+        "cover-mixed": {
+          "attempts": 58651,
+          "core": 1460,
+          "cover_size": 488,
+          "cycle_edges": 1,
+          "layers": 25,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 10752,
+          "peak_words": 499998,
+          "peeled": 0,
+          "states_retained": 27486,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 14,
+          "verdict": "open",
+          "work": 1781989
+        }
+      },
+      "vertices": 1460
+    }
+  },
+  "nominal_limits": {
+    "pairs": 65536,
+    "storage": 200000,
+    "work": 2000000
+  },
+  "previous_four_clique": {
+    "expected": "unsat",
+    "runs": {
+      "block-direct": {
+        "bind_work": 67,
+        "block_layers": [
+          {
+            "ambiguous_centers": 0,
+            "block_candidates": 6,
+            "blocks": 6,
+            "description_work": 1728,
+            "discovery_work": 738,
+            "overlapping_candidates": 0,
+            "projection_work": 5206,
+            "residual_edges": 6,
+            "residual_vertices": 4,
+            "table_hits": 0,
+            "table_work": 2832,
+            "tables_built": 6
+          }
+        ],
+        "block_lift_work": 0,
+        "compile_work": 280,
+        "construction_work": 7955,
+        "core": 4,
+        "cover_assignments": 27,
+        "cover_size": 3,
+        "cycle_edges": 1,
+        "equation_rank": 1,
+        "exterior": 1,
+        "final_block_scan_work": 116,
+        "forbidden_tuples": 0,
+        "lift_omitted_work": 0,
+        "method": "cover-mixed",
+        "peak_words": 2533,
+        "peeled": 0,
+        "query_work": 765,
+        "representatives": 1,
+        "residual_work": 1895,
+        "signature_hits": 0,
+        "transport": "odd-cycle",
+        "tree_edges": 3,
+        "verdict": "unsat",
+        "work": 7955
+      },
+      "block-reuse": {
+        "bind_work": 67,
+        "block_layers": [
+          {
+            "ambiguous_centers": 0,
+            "block_candidates": 6,
+            "blocks": 6,
+            "description_work": 3558,
+            "discovery_work": 738,
+            "overlapping_candidates": 0,
+            "projection_work": 5157,
+            "residual_edges": 6,
+            "residual_vertices": 4,
+            "table_hits": 4,
+            "table_work": 953,
+            "tables_built": 2
+          }
+        ],
+        "block_lift_work": 0,
+        "compile_work": 280,
+        "construction_work": 7906,
+        "core": 4,
+        "cover_assignments": 27,
+        "cover_size": 3,
+        "cycle_edges": 1,
+        "equation_rank": 1,
+        "exterior": 1,
+        "final_block_scan_work": 116,
+        "forbidden_tuples": 0,
+        "lift_omitted_work": 0,
+        "method": "cover-mixed",
+        "peak_words": 2245,
+        "peeled": 0,
+        "query_work": 765,
+        "representatives": 1,
+        "residual_work": 1895,
+        "signature_hits": 0,
+        "transport": "odd-cycle",
+        "tree_edges": 3,
+        "verdict": "unsat",
+        "work": 7906
+      },
+      "cover-mixed": {
+        "attempts": 48407,
+        "core": 28,
+        "cover_size": 10,
+        "cycle_edges": 2,
+        "layers": 17,
+        "max_boundary": 12,
+        "method": "frontier",
+        "peak_states": 12192,
+        "peak_words": 499987,
+        "peeled": 0,
+        "states_retained": 24462,
+        "stop": "storage",
+        "stopped_in": "frontier",
+        "transport": "inconsistent-cycle",
+        "tree_edges": 11,
+        "verdict": "open",
+        "work": 1174729
+      }
+    },
+    "vertices": 28
+  },
+  "projected": {
+    "clique/12/0": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 66,
+              "blocks": 66,
+              "description_work": 19008,
+              "discovery_work": 8022,
+              "overlapping_candidates": 0,
+              "projection_work": 56886,
+              "residual_edges": 66,
+              "residual_vertices": 12,
+              "table_hits": 0,
+              "table_work": 31188,
+              "tables_built": 66
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 73196,
+          "core": 12,
+          "cover_size": 11,
+          "cycle_edges": 1,
+          "final_block_scan_work": 36,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 18078,
+          "peeled": 0,
+          "residual_work": 8252,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 11,
+          "verdict": "unsat",
+          "work": 73196
+        },
+        "block-reuse": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 66,
+              "blocks": 66,
+              "description_work": 39138,
+              "discovery_work": 8022,
+              "overlapping_candidates": 0,
+              "projection_work": 48669,
+              "residual_edges": 66,
+              "residual_vertices": 12,
+              "table_hits": 60,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 64979,
+          "core": 12,
+          "cover_size": 11,
+          "cycle_edges": 1,
+          "final_block_scan_work": 36,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 13758,
+          "peeled": 0,
+          "residual_work": 8252,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 11,
+          "verdict": "unsat",
+          "work": 64979
+        },
+        "cover-mixed": {
+          "attempts": 46382,
+          "core": 276,
+          "cover_size": 78,
+          "cycle_edges": 1,
+          "layers": 17,
+          "max_boundary": 13,
+          "method": "frontier",
+          "peak_states": 12288,
+          "peak_words": 499985,
+          "peeled": 0,
+          "states_retained": 24630,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 39,
+          "verdict": "open",
+          "work": 1271370
+        }
+      },
+      "vertices": 276
+    },
+    "clique/12/1": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 66,
+              "blocks": 66,
+              "description_work": 19008,
+              "discovery_work": 8022,
+              "overlapping_candidates": 0,
+              "projection_work": 56859,
+              "residual_edges": 66,
+              "residual_vertices": 12,
+              "table_hits": 0,
+              "table_work": 31161,
+              "tables_built": 66
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 73169,
+          "core": 12,
+          "cover_size": 11,
+          "cycle_edges": 1,
+          "final_block_scan_work": 36,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 18078,
+          "peeled": 0,
+          "residual_work": 8252,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 11,
+          "verdict": "unsat",
+          "work": 73169
+        },
+        "block-reuse": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 66,
+              "blocks": 66,
+              "description_work": 39138,
+              "discovery_work": 8022,
+              "overlapping_candidates": 0,
+              "projection_work": 48669,
+              "residual_edges": 66,
+              "residual_vertices": 12,
+              "table_hits": 60,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 64979,
+          "core": 12,
+          "cover_size": 11,
+          "cycle_edges": 1,
+          "final_block_scan_work": 36,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 13758,
+          "peeled": 0,
+          "residual_work": 8252,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 11,
+          "verdict": "unsat",
+          "work": 64979
+        },
+        "cover-mixed": {
+          "attempts": 46382,
+          "core": 276,
+          "cover_size": 78,
+          "cycle_edges": 2,
+          "layers": 17,
+          "max_boundary": 13,
+          "method": "frontier",
+          "peak_states": 12288,
+          "peak_words": 499985,
+          "peeled": 0,
+          "states_retained": 24630,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 65,
+          "verdict": "open",
+          "work": 1272476
+        }
+      },
+      "vertices": 276
+    },
+    "clique/24/0": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 276,
+              "blocks": 276,
+              "description_work": 79488,
+              "discovery_work": 33468,
+              "overlapping_candidates": 0,
+              "projection_work": 237387,
+              "residual_edges": 276,
+              "residual_vertices": 24,
+              "table_hits": 0,
+              "table_work": 130263,
+              "tables_built": 276
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 299866,
+          "core": 24,
+          "cover_size": 23,
+          "cycle_edges": 1,
+          "final_block_scan_work": 72,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 72504,
+          "peeled": 0,
+          "residual_work": 28939,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 23,
+          "verdict": "unsat",
+          "work": 299866
+        },
+        "block-reuse": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 276,
+              "blocks": 276,
+              "description_work": 163668,
+              "discovery_work": 33468,
+              "overlapping_candidates": 0,
+              "projection_work": 194145,
+              "residual_edges": 276,
+              "residual_vertices": 24,
+              "table_hits": 270,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 256624,
+          "core": 24,
+          "cover_size": 23,
+          "cycle_edges": 1,
+          "final_block_scan_work": 72,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 53064,
+          "peeled": 0,
+          "residual_work": 28939,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 23,
+          "verdict": "unsat",
+          "work": 256624
+        },
+        "cover-mixed": {
+          "attempts": 35853,
+          "core": 1128,
+          "cover_size": 300,
+          "cycle_edges": 2,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499984,
+          "peeled": 0,
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 1260081
+        }
+      },
+      "vertices": 1128
+    },
+    "clique/24/1": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 276,
+              "blocks": 276,
+              "description_work": 79488,
+              "discovery_work": 33468,
+              "overlapping_candidates": 0,
+              "projection_work": 237747,
+              "residual_edges": 276,
+              "residual_vertices": 24,
+              "table_hits": 0,
+              "table_work": 130623,
+              "tables_built": 276
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 300226,
+          "core": 24,
+          "cover_size": 23,
+          "cycle_edges": 1,
+          "final_block_scan_work": 72,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 72504,
+          "peeled": 0,
+          "residual_work": 28939,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 23,
+          "verdict": "unsat",
+          "work": 300226
+        },
+        "block-reuse": {
+          "attempts": 48,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 276,
+              "blocks": 276,
+              "description_work": 163668,
+              "discovery_work": 33468,
+              "overlapping_candidates": 0,
+              "projection_work": 194145,
+              "residual_edges": 276,
+              "residual_vertices": 24,
+              "table_hits": 270,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "construction_work": 256624,
+          "core": 24,
+          "cover_size": 23,
+          "cycle_edges": 1,
+          "final_block_scan_work": 72,
+          "layers": 4,
+          "max_boundary": 4,
+          "method": "frontier",
+          "peak_states": 6,
+          "peak_words": 53064,
+          "peeled": 0,
+          "residual_work": 28939,
+          "states_retained": 15,
+          "transport": "odd-cycle",
+          "tree_edges": 23,
+          "verdict": "unsat",
+          "work": 256624
+        },
+        "cover-mixed": {
+          "attempts": 35852,
+          "core": 1128,
+          "cover_size": 300,
+          "cycle_edges": 2,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499984,
+          "peeled": 0,
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 1260074
+        }
+      },
+      "vertices": 1128
+    },
+    "clique/4/0": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5215,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 7964,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2533,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 7964
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5620,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 3,
+              "table_work": 1416,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 8369,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2317,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 8369
+        },
+        "cover-mixed": {
+          "attempts": 48605,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 2,
+          "layers": 17,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 12192,
+          "peak_words": 500000,
+          "peeled": 0,
+          "states_retained": 24534,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "open",
+          "work": 1197793
+        }
+      },
+      "vertices": 28
+    },
+    "clique/4/1": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5206,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2832,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 7955,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2533,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 7955
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 6083,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 2,
+              "table_work": 1879,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "construction_work": 8832,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 2389,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 8832
+        },
+        "cover-mixed": {
+          "attempts": 48471,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 17,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 12192,
+          "peak_words": 499983,
+          "peeled": 0,
+          "states_retained": 24486,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "open",
+          "work": 1182175
+        }
+      },
+      "vertices": 28
+    },
+    "clique/6/0": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 159,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 15,
+              "blocks": 15,
+              "description_work": 4320,
+              "discovery_work": 1833,
+              "overlapping_candidates": 0,
+              "projection_work": 12963,
+              "residual_edges": 15,
+              "residual_vertices": 6,
+              "table_hits": 0,
+              "table_work": 7080,
+              "tables_built": 15
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 1442,
+          "construction_work": 29662,
+          "core": 6,
+          "cover_assignments": 243,
+          "cover_size": 5,
+          "cycle_edges": 1,
+          "equation_rank": 6,
+          "exterior": 1,
+          "final_block_scan_work": 18,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 5010,
+          "peeled": 0,
+          "query_work": 11664,
+          "representatives": 1,
+          "residual_work": 14848,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 5,
+          "verdict": "unsat",
+          "work": 29662
+        },
+        "block-reuse": {
+          "bind_work": 159,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 15,
+              "blocks": 15,
+              "description_work": 8895,
+              "discovery_work": 1833,
+              "overlapping_candidates": 0,
+              "projection_work": 12836,
+              "residual_edges": 15,
+              "residual_vertices": 6,
+              "table_hits": 10,
+              "table_work": 2378,
+              "tables_built": 5
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 1442,
+          "construction_work": 29535,
+          "core": 6,
+          "cover_assignments": 243,
+          "cover_size": 5,
+          "cycle_edges": 1,
+          "equation_rank": 6,
+          "exterior": 1,
+          "final_block_scan_work": 18,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 4290,
+          "peeled": 0,
+          "query_work": 11664,
+          "representatives": 1,
+          "residual_work": 14848,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 5,
+          "verdict": "unsat",
+          "work": 29535
+        },
+        "cover-mixed": {
+          "attempts": 46864,
+          "core": 66,
+          "cover_size": 21,
+          "cycle_edges": 1,
+          "layers": 17,
+          "max_boundary": 13,
+          "method": "frontier",
+          "peak_states": 12288,
+          "peak_words": 499985,
+          "peeled": 0,
+          "states_retained": 24630,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "open",
+          "work": 1216708
+        }
+      },
+      "vertices": 66
+    },
+    "clique/6/1": {
+      "expected": "unsat",
+      "runs": {
+        "block-direct": {
+          "bind_work": 159,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 15,
+              "blocks": 15,
+              "description_work": 4320,
+              "discovery_work": 1833,
+              "overlapping_candidates": 0,
+              "projection_work": 12972,
+              "residual_edges": 15,
+              "residual_vertices": 6,
+              "table_hits": 0,
+              "table_work": 7089,
+              "tables_built": 15
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 1442,
+          "construction_work": 29671,
+          "core": 6,
+          "cover_assignments": 243,
+          "cover_size": 5,
+          "cycle_edges": 1,
+          "equation_rank": 6,
+          "exterior": 1,
+          "final_block_scan_work": 18,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 5010,
+          "peeled": 0,
+          "query_work": 11664,
+          "representatives": 1,
+          "residual_work": 14848,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 5,
+          "verdict": "unsat",
+          "work": 29671
+        },
+        "block-reuse": {
+          "bind_work": 159,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 15,
+              "blocks": 15,
+              "description_work": 8895,
+              "discovery_work": 1833,
+              "overlapping_candidates": 0,
+              "projection_work": 13299,
+              "residual_edges": 15,
+              "residual_vertices": 6,
+              "table_hits": 9,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 1442,
+          "construction_work": 29998,
+          "core": 6,
+          "cover_assignments": 243,
+          "cover_size": 5,
+          "cycle_edges": 1,
+          "equation_rank": 6,
+          "exterior": 1,
+          "final_block_scan_work": 18,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 4362,
+          "peeled": 0,
+          "query_work": 11664,
+          "representatives": 1,
+          "residual_work": 14848,
+          "signature_hits": 0,
+          "transport": "odd-cycle",
+          "tree_edges": 5,
+          "verdict": "unsat",
+          "work": 29998
+        },
+        "cover-mixed": {
+          "attempts": 46864,
+          "core": 66,
+          "cover_size": 21,
+          "cycle_edges": 2,
+          "layers": 17,
+          "max_boundary": 13,
+          "method": "frontier",
+          "peak_states": 12288,
+          "peak_words": 499985,
+          "peeled": 0,
+          "states_retained": 24630,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 17,
+          "verdict": "open",
+          "work": 1217170
+        }
+      },
+      "vertices": 66
+    },
+    "cycle/128/0": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 128,
+              "blocks": 128,
+              "description_work": 36864,
+              "discovery_work": 15872,
+              "overlapping_candidates": 0,
+              "projection_work": 111544,
+              "residual_edges": 128,
+              "residual_vertices": 128,
+              "table_hits": 0,
+              "table_work": 60344,
+              "tables_built": 128
+            }
+          ],
+          "block_lift_work": 5248,
+          "construction_work": 146640,
+          "core": 0,
+          "final_block_scan_work": 384,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 38420,
+          "peeled": 128,
+          "residual_work": 13592,
+          "restore_trials": 166,
+          "verdict": "sat",
+          "witness_check_work": 12545,
+          "work": 159185
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 128,
+              "blocks": 128,
+              "description_work": 75904,
+              "discovery_work": 15872,
+              "overlapping_candidates": 0,
+              "projection_work": 93081,
+              "residual_edges": 128,
+              "residual_vertices": 128,
+              "table_hits": 122,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 5248,
+          "construction_work": 128177,
+          "core": 0,
+          "final_block_scan_work": 384,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 29636,
+          "peeled": 128,
+          "residual_work": 13592,
+          "restore_trials": 166,
+          "verdict": "sat",
+          "witness_check_work": 12545,
+          "work": 140722
+        },
+        "cover-mixed": {
+          "attempts": 292323,
+          "construction_work": 5127727,
+          "core": 640,
+          "cover_size": 256,
+          "cycle_edges": 1,
+          "layers": 640,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 425090,
+          "peeled": 0,
+          "states_retained": 97441,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "witness_check_work": 12545,
+          "work": 5140272
+        }
+      },
+      "vertices": 640
+    },
+    "cycle/128/1": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 128,
+              "blocks": 128,
+              "description_work": 36864,
+              "discovery_work": 15872,
+              "overlapping_candidates": 0,
+              "projection_work": 111661,
+              "residual_edges": 128,
+              "residual_vertices": 128,
+              "table_hits": 0,
+              "table_work": 60461,
+              "tables_built": 128
+            }
+          ],
+          "block_lift_work": 5248,
+          "construction_work": 146807,
+          "core": 0,
+          "final_block_scan_work": 384,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 38420,
+          "peeled": 128,
+          "residual_work": 13642,
+          "restore_trials": 173,
+          "verdict": "sat",
+          "witness_check_work": 12545,
+          "work": 159352
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 128,
+              "blocks": 128,
+              "description_work": 75904,
+              "discovery_work": 15872,
+              "overlapping_candidates": 0,
+              "projection_work": 93081,
+              "residual_edges": 128,
+              "residual_vertices": 128,
+              "table_hits": 122,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 5248,
+          "construction_work": 128227,
+          "core": 0,
+          "final_block_scan_work": 384,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 29636,
+          "peeled": 128,
+          "residual_work": 13642,
+          "restore_trials": 173,
+          "verdict": "sat",
+          "witness_check_work": 12545,
+          "work": 140772
+        },
+        "cover-mixed": {
+          "attempts": 291522,
+          "construction_work": 5109960,
+          "core": 640,
+          "cover_size": 256,
+          "cycle_edges": 2,
+          "layers": 640,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 424010,
+          "peeled": 0,
+          "states_retained": 97174,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "witness_check_work": 12545,
+          "work": 5122505
+        }
+      },
+      "vertices": 640
+    },
+    "cycle/3/0": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2607,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1407,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "construction_work": 3444,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 1545,
+          "peeled": 3,
+          "residual_work": 333,
+          "restore_trials": 6,
+          "verdict": "sat",
+          "witness_check_work": 295,
+          "work": 3739
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3077,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 1,
+              "table_work": 962,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 123,
+          "construction_work": 3914,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 1502,
+          "peeled": 3,
+          "residual_work": 333,
+          "restore_trials": 6,
+          "verdict": "sat",
+          "witness_check_work": 295,
+          "work": 4209
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 2573,
+          "construction_work": 10835,
+          "core": 15,
+          "cover_assignments": 48,
+          "cover_size": 6,
+          "cycle_edges": 1,
+          "equation_rank": 9,
+          "exterior": 9,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1501,
+          "peeled": 0,
+          "query_work": 4935,
+          "representatives": 9,
+          "signature_hits": 0,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "witness_check_work": 295,
+          "work": 11130
+        }
+      },
+      "vertices": 15
+    },
+    "cycle/3/1": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2625,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1425,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "construction_work": 3457,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 1545,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "verdict": "sat",
+          "witness_check_work": 295,
+          "work": 3752
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3522,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1407,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "construction_work": 4354,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 1606,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "verdict": "sat",
+          "witness_check_work": 295,
+          "work": 4649
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 2592,
+          "construction_work": 9671,
+          "core": 15,
+          "cover_assignments": 36,
+          "cover_size": 6,
+          "cycle_edges": 1,
+          "equation_rank": 9,
+          "exterior": 9,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 1502,
+          "peeled": 0,
+          "query_work": 3869,
+          "representatives": 9,
+          "signature_hits": 0,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "sat",
+          "witness_check_work": 295,
+          "work": 9966
+        }
+      },
+      "vertices": 15
+    },
+    "cycle/32/0": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 32,
+              "blocks": 32,
+              "description_work": 9216,
+              "discovery_work": 3968,
+              "overlapping_candidates": 0,
+              "projection_work": 27940,
+              "residual_edges": 32,
+              "residual_vertices": 32,
+              "table_hits": 0,
+              "table_work": 15140,
+              "tables_built": 32
+            }
+          ],
+          "block_lift_work": 1312,
+          "construction_work": 36754,
+          "core": 0,
+          "final_block_scan_work": 96,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 10100,
+          "peeled": 32,
+          "residual_work": 3438,
+          "restore_trials": 48,
+          "verdict": "sat",
+          "witness_check_work": 3137,
+          "work": 39891
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 32,
+              "blocks": 32,
+              "description_work": 18976,
+              "discovery_work": 3968,
+              "overlapping_candidates": 0,
+              "projection_work": 25401,
+              "residual_edges": 32,
+              "residual_vertices": 32,
+              "table_hits": 26,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 1312,
+          "construction_work": 34215,
+          "core": 0,
+          "final_block_scan_work": 96,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 8228,
+          "peeled": 32,
+          "residual_work": 3438,
+          "restore_trials": 48,
+          "verdict": "sat",
+          "witness_check_work": 3137,
+          "work": 37352
+        },
+        "cover-mixed": {
+          "attempts": 69114,
+          "construction_work": 1213980,
+          "core": 160,
+          "cover_size": 64,
+          "cycle_edges": 2,
+          "layers": 160,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 107606,
+          "peeled": 0,
+          "states_retained": 23038,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "witness_check_work": 3137,
+          "work": 1217117
+        }
+      },
+      "vertices": 160
+    },
+    "cycle/32/1": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 32,
+              "blocks": 32,
+              "description_work": 9216,
+              "discovery_work": 3968,
+              "overlapping_candidates": 0,
+              "projection_work": 27931,
+              "residual_edges": 32,
+              "residual_vertices": 32,
+              "table_hits": 0,
+              "table_work": 15131,
+              "tables_built": 32
+            }
+          ],
+          "block_lift_work": 1312,
+          "construction_work": 36743,
+          "core": 0,
+          "final_block_scan_work": 96,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 10100,
+          "peeled": 32,
+          "residual_work": 3436,
+          "restore_trials": 47,
+          "verdict": "sat",
+          "witness_check_work": 3137,
+          "work": 39880
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 32,
+              "blocks": 32,
+              "description_work": 18976,
+              "discovery_work": 3968,
+              "overlapping_candidates": 0,
+              "projection_work": 25401,
+              "residual_edges": 32,
+              "residual_vertices": 32,
+              "table_hits": 26,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 1312,
+          "construction_work": 34213,
+          "core": 0,
+          "final_block_scan_work": 96,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 8228,
+          "peeled": 32,
+          "residual_work": 3436,
+          "restore_trials": 47,
+          "verdict": "sat",
+          "witness_check_work": 3137,
+          "work": 37350
+        },
+        "cover-mixed": {
+          "attempts": 68961,
+          "construction_work": 1210531,
+          "core": 160,
+          "cover_size": 64,
+          "cycle_edges": 1,
+          "layers": 160,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 107402,
+          "peeled": 0,
+          "states_retained": 22987,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "witness_check_work": 3137,
+          "work": 1213668
+        }
+      },
+      "vertices": 160
+    },
+    "cycle/512/0": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 512,
+              "blocks": 512,
+              "description_work": 147456,
+              "discovery_work": 63488,
+              "overlapping_candidates": 0,
+              "projection_work": 446365,
+              "residual_edges": 512,
+              "residual_vertices": 512,
+              "table_hits": 0,
+              "table_work": 241565,
+              "tables_built": 512
+            }
+          ],
+          "block_lift_work": 20992,
+          "construction_work": 587107,
+          "core": 0,
+          "final_block_scan_work": 1536,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 151700,
+          "peeled": 512,
+          "residual_work": 54726,
+          "restore_trials": 720,
+          "verdict": "sat",
+          "witness_check_work": 50177,
+          "work": 637284
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 512,
+              "blocks": 512,
+              "description_work": 303616,
+              "discovery_work": 63488,
+              "overlapping_candidates": 0,
+              "projection_work": 363801,
+              "residual_edges": 512,
+              "residual_vertices": 512,
+              "table_hits": 506,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 20992,
+          "construction_work": 504543,
+          "core": 0,
+          "final_block_scan_work": 1536,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 115268,
+          "peeled": 512,
+          "residual_work": 54726,
+          "restore_trials": 720,
+          "verdict": "sat",
+          "witness_check_work": 50177,
+          "work": 554720
+        },
+        "cover-mixed": {
+          "attempts": 288356,
+          "core": 2560,
+          "cover_size": 1024,
+          "cycle_edges": 1,
+          "layers": 631,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 499994,
+          "peeled": 0,
+          "states_retained": 96192,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "open",
+          "work": 5633842
+        }
+      },
+      "vertices": 2560
+    },
+    "cycle/512/1": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 512,
+              "blocks": 512,
+              "description_work": 147456,
+              "discovery_work": 63488,
+              "overlapping_candidates": 0,
+              "projection_work": 446482,
+              "residual_edges": 512,
+              "residual_vertices": 512,
+              "table_hits": 0,
+              "table_work": 241682,
+              "tables_built": 512
+            }
+          ],
+          "block_lift_work": 20992,
+          "construction_work": 587047,
+          "core": 0,
+          "final_block_scan_work": 1536,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 151700,
+          "peeled": 512,
+          "residual_work": 54549,
+          "restore_trials": 696,
+          "verdict": "sat",
+          "witness_check_work": 50177,
+          "work": 637224
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 512,
+              "blocks": 512,
+              "description_work": 303616,
+              "discovery_work": 63488,
+              "overlapping_candidates": 0,
+              "projection_work": 363801,
+              "residual_edges": 512,
+              "residual_vertices": 512,
+              "table_hits": 506,
+              "table_work": 2841,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 20992,
+          "construction_work": 504366,
+          "core": 0,
+          "final_block_scan_work": 1536,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 115268,
+          "peeled": 512,
+          "residual_work": 54549,
+          "restore_trials": 696,
+          "verdict": "sat",
+          "witness_check_work": 50177,
+          "work": 554543
+        },
+        "cover-mixed": {
+          "attempts": 288568,
+          "core": 2560,
+          "cover_size": 1024,
+          "cycle_edges": 2,
+          "layers": 631,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 499995,
+          "peeled": 0,
+          "states_retained": 96273,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 5638443
+        }
+      },
+      "vertices": 2560
+    },
+    "cycle/8/0": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 8,
+              "blocks": 8,
+              "description_work": 2304,
+              "discovery_work": 992,
+              "overlapping_candidates": 0,
+              "projection_work": 6994,
+              "residual_edges": 8,
+              "residual_vertices": 8,
+              "table_hits": 0,
+              "table_work": 3794,
+              "tables_built": 8
+            }
+          ],
+          "block_lift_work": 328,
+          "construction_work": 9191,
+          "core": 0,
+          "final_block_scan_work": 24,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 3020,
+          "peeled": 8,
+          "residual_work": 853,
+          "restore_trials": 11,
+          "verdict": "sat",
+          "witness_check_work": 785,
+          "work": 9976
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 8,
+              "blocks": 8,
+              "description_work": 4744,
+              "discovery_work": 992,
+              "overlapping_candidates": 0,
+              "projection_work": 8009,
+              "residual_edges": 8,
+              "residual_vertices": 8,
+              "table_hits": 3,
+              "table_work": 2369,
+              "tables_built": 5
+            }
+          ],
+          "block_lift_work": 328,
+          "construction_work": 10206,
+          "core": 0,
+          "final_block_scan_work": 24,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 2884,
+          "peeled": 8,
+          "residual_work": 853,
+          "restore_trials": 11,
+          "verdict": "sat",
+          "witness_check_work": 785,
+          "work": 10991
+        },
+        "cover-mixed": {
+          "attempts": 13179,
+          "construction_work": 233982,
+          "core": 40,
+          "cover_size": 16,
+          "cycle_edges": 2,
+          "layers": 40,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 28046,
+          "peeled": 0,
+          "states_retained": 4393,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 11,
+          "verdict": "sat",
+          "witness_check_work": 785,
+          "work": 234767
+        }
+      },
+      "vertices": 40
+    },
+    "cycle/8/1": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 8,
+              "blocks": 8,
+              "description_work": 2304,
+              "discovery_work": 992,
+              "overlapping_candidates": 0,
+              "projection_work": 6949,
+              "residual_edges": 8,
+              "residual_vertices": 8,
+              "table_hits": 0,
+              "table_work": 3749,
+              "tables_built": 8
+            }
+          ],
+          "block_lift_work": 328,
+          "construction_work": 9162,
+          "core": 0,
+          "final_block_scan_work": 24,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 3020,
+          "peeled": 8,
+          "residual_work": 869,
+          "restore_trials": 13,
+          "verdict": "sat",
+          "witness_check_work": 785,
+          "work": 9947
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 8,
+              "blocks": 8,
+              "description_work": 4744,
+              "discovery_work": 992,
+              "overlapping_candidates": 0,
+              "projection_work": 8009,
+              "residual_edges": 8,
+              "residual_vertices": 8,
+              "table_hits": 3,
+              "table_work": 2369,
+              "tables_built": 5
+            }
+          ],
+          "block_lift_work": 328,
+          "construction_work": 10222,
+          "core": 0,
+          "final_block_scan_work": 24,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 2884,
+          "peeled": 8,
+          "residual_work": 869,
+          "restore_trials": 13,
+          "verdict": "sat",
+          "witness_check_work": 785,
+          "work": 11007
+        },
+        "cover-mixed": {
+          "attempts": 13125,
+          "construction_work": 232505,
+          "core": 40,
+          "cover_size": 16,
+          "cycle_edges": 1,
+          "layers": 40,
+          "max_boundary": 6,
+          "method": "frontier",
+          "peak_states": 441,
+          "peak_words": 27974,
+          "peeled": 0,
+          "states_retained": 4375,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 7,
+          "verdict": "sat",
+          "witness_check_work": 785,
+          "work": 233290
+        }
+      },
+      "vertices": 40
+    },
+    "near-clique/4/0": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 5,
+              "blocks": 5,
+              "description_work": 1440,
+              "discovery_work": 617,
+              "overlapping_candidates": 0,
+              "projection_work": 4311,
+              "residual_edges": 5,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2324,
+              "tables_built": 5
+            }
+          ],
+          "block_lift_work": 200,
+          "construction_work": 5722,
+          "core": 0,
+          "final_block_scan_work": 64,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 2097,
+          "peeled": 4,
+          "residual_work": 530,
+          "restore_trials": 8,
+          "verdict": "sat",
+          "witness_check_work": 484,
+          "work": 6206
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 5,
+              "blocks": 5,
+              "description_work": 2965,
+              "discovery_work": 617,
+              "overlapping_candidates": 0,
+              "projection_work": 5409,
+              "residual_edges": 5,
+              "residual_vertices": 4,
+              "table_hits": 1,
+              "table_work": 1897,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 200,
+          "construction_work": 6820,
+          "core": 0,
+          "final_block_scan_work": 64,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 2097,
+          "peeled": 4,
+          "residual_work": 530,
+          "restore_trials": 8,
+          "verdict": "sat",
+          "witness_check_work": 484,
+          "work": 7304
+        },
+        "cover-mixed": {
+          "attempts": 15168,
+          "construction_work": 288124,
+          "core": 24,
+          "cover_size": 9,
+          "cycle_edges": 2,
+          "layers": 24,
+          "max_boundary": 10,
+          "method": "frontier",
+          "peak_states": 1296,
+          "peak_words": 59351,
+          "peeled": 0,
+          "states_retained": 5056,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 17,
+          "verdict": "sat",
+          "witness_check_work": 484,
+          "work": 288608
+        }
+      },
+      "vertices": 24
+    },
+    "near-clique/4/1": {
+      "expected": "sat",
+      "runs": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 5,
+              "blocks": 5,
+              "description_work": 1440,
+              "discovery_work": 617,
+              "overlapping_candidates": 0,
+              "projection_work": 4329,
+              "residual_edges": 5,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2342,
+              "tables_built": 5
+            }
+          ],
+          "block_lift_work": 200,
+          "construction_work": 5708,
+          "core": 0,
+          "final_block_scan_work": 64,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 2097,
+          "peeled": 4,
+          "residual_work": 498,
+          "restore_trials": 4,
+          "verdict": "sat",
+          "witness_check_work": 484,
+          "work": 6192
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 5,
+              "blocks": 5,
+              "description_work": 2965,
+              "discovery_work": 617,
+              "overlapping_candidates": 0,
+              "projection_work": 4919,
+              "residual_edges": 5,
+              "residual_vertices": 4,
+              "table_hits": 2,
+              "table_work": 1407,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 200,
+          "construction_work": 6298,
+          "core": 0,
+          "final_block_scan_work": 64,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 1993,
+          "peeled": 4,
+          "residual_work": 498,
+          "restore_trials": 4,
+          "verdict": "sat",
+          "witness_check_work": 484,
+          "work": 6782
+        },
+        "cover-mixed": {
+          "attempts": 13692,
+          "construction_work": 259377,
+          "core": 24,
+          "cover_size": 9,
+          "cycle_edges": 1,
+          "layers": 24,
+          "max_boundary": 9,
+          "method": "frontier",
+          "peak_states": 1296,
+          "peak_words": 49343,
+          "peeled": 0,
+          "states_retained": 4564,
+          "transport": "inconsistent-cycle",
+          "tree_edges": 10,
+          "verdict": "sat",
+          "witness_check_work": 484,
+          "work": 259861
+        }
+      },
+      "vertices": 24
+    }
+  },
+  "raw": {
+    "clique/0/add-neutral": {
+      "clauses": 580482,
+      "expected": "unsat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 136812,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1999997
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999997
+        },
+        "block-reuse": {
+          "peak_words": 136812,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1999997
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999997
+        },
+        "cover-mixed": {
+          "peak_words": 136812,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1999997
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999997
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5250,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2876,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183519,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 5250,
+            "coordinates": 10662986,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 44000,
+            "relations": 7850869,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18565854
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 6083,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 2,
+              "table_work": 1879,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183375,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 6083,
+            "coordinates": 10662986,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 44000,
+            "relations": 7850869,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18566687
+        },
+        "cover-mixed": {
+          "attempts": 28454,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499977,
+          "peeled": 0,
+          "required": 500002,
+          "stages": {
+            "coordinates": 10662986,
+            "edge_loads": 3298,
+            "find_cover": 1302,
+            "frontier": 686436,
+            "order": 1900,
+            "peel": 412,
+            "projection": 44000,
+            "relations": 7850869,
+            "transport": 462
+          },
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 19251665
+        }
+      },
+      "seed": 814304,
+      "source": "0ba696053e6716a2fd5241c6b9021edfd79e2724e1e0944ec637c84459769b5b",
+      "vertices": 28
+    },
+    "clique/0/clean": {
+      "clauses": 580481,
+      "expected": "unsat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 136812,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999995
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999995
+        },
+        "block-reuse": {
+          "peak_words": 136812,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999995
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999995
+        },
+        "cover-mixed": {
+          "peak_words": 136812,
+          "required": 2000004,
+          "stages": {
+            "coordinates": 1999995
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999995
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5224,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2850,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183495,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 5224,
+            "coordinates": 10662968,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 43988,
+            "relations": 7850839,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18565768
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5620,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 3,
+              "table_work": 1416,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183279,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 5620,
+            "coordinates": 10662968,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 43988,
+            "relations": 7850839,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18566164
+        },
+        "cover-mixed": {
+          "attempts": 28456,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499978,
+          "peeled": 0,
+          "required": 500003,
+          "stages": {
+            "coordinates": 10662968,
+            "edge_loads": 3298,
+            "find_cover": 1302,
+            "frontier": 686477,
+            "order": 1900,
+            "peel": 412,
+            "projection": 43988,
+            "relations": 7850839,
+            "transport": 462
+          },
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 19251646
+        }
+      },
+      "seed": 814304,
+      "source": "ef21fd43de140000a528a9de8bbd8e7e960f8df59e05e6a749b16b29ac69ef55",
+      "vertices": 28
+    },
+    "clique/0/delete": {
+      "clauses": 580480,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 136812,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1999993
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999993
+        },
+        "block-reuse": {
+          "peak_words": 136812,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1999993
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999993
+        },
+        "cover-mixed": {
+          "peak_words": 136812,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1999993
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999993
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5149,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2775,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 236,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 6,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 265510,
+          "peeled": 0,
+          "query_work": 192,
+          "representatives": 1,
+          "residual_work": 1322,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_lift": 236,
+            "block_projection": 5149,
+            "coordinates": 10662950,
+            "cover": 539,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "lift": 2383661,
+            "peel": 52,
+            "projection": 43976,
+            "relations": 7850809,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 20948957
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 6070,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 2,
+              "table_work": 1866,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 236,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 6,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 265366,
+          "peeled": 0,
+          "query_work": 192,
+          "representatives": 1,
+          "residual_work": 1322,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_lift": 236,
+            "block_projection": 6070,
+            "coordinates": 10662950,
+            "cover": 539,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "lift": 2383661,
+            "peel": 52,
+            "projection": 43976,
+            "relations": 7850809,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 20949878
+        },
+        "cover-mixed": {
+          "attempts": 28457,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499979,
+          "peeled": 0,
+          "required": 500004,
+          "stages": {
+            "coordinates": 10662950,
+            "edge_loads": 3298,
+            "find_cover": 1302,
+            "frontier": 686511,
+            "order": 1900,
+            "peel": 412,
+            "projection": 43976,
+            "relations": 7850809,
+            "transport": 462
+          },
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 5,
+          "verdict": "open",
+          "work": 19251620
+        }
+      },
+      "seed": 814304,
+      "source": "dc07091e8f80d17b14232b6015c2e7ef60d6edc860ac46f03e3f718aa0bb10a2",
+      "vertices": 28
+    },
+    "clique/1/add-neutral": {
+      "clauses": 580482,
+      "expected": "unsat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 136812,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "block-reuse": {
+          "peak_words": 136812,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "cover-mixed": {
+          "peak_words": 136812,
+          "required": 2000001,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5183,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2809,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183519,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 5183,
+            "coordinates": 10663682,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 44000,
+            "relations": 7850869,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18566483
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 6101,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 2,
+              "table_work": 1897,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183375,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 6101,
+            "coordinates": 10663682,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 44000,
+            "relations": 7850869,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18567401
+        },
+        "cover-mixed": {
+          "attempts": 28455,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499977,
+          "peeled": 0,
+          "required": 500002,
+          "stages": {
+            "coordinates": 10663682,
+            "edge_loads": 3298,
+            "find_cover": 1302,
+            "frontier": 686443,
+            "order": 1900,
+            "peel": 412,
+            "projection": 44000,
+            "relations": 7850869,
+            "transport": 732
+          },
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 11,
+          "verdict": "open",
+          "work": 19252638
+        }
+      },
+      "seed": 814305,
+      "source": "290a10a307dbc643d2bfe08f242990ef1560fc67d2b679179c47c7ae324594d7",
+      "vertices": 28
+    },
+    "clique/1/clean": {
+      "clauses": 580481,
+      "expected": "unsat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 136812,
+          "required": 2000008,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "block-reuse": {
+          "peak_words": 136812,
+          "required": 2000008,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        },
+        "cover-mixed": {
+          "peak_words": 136812,
+          "required": 2000008,
+          "stages": {
+            "coordinates": 1999999
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999999
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5197,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2823,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183495,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 5197,
+            "coordinates": 10663664,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 43988,
+            "relations": 7850839,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18566437
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5629,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 3,
+              "table_work": 1425,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 0,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 27,
+          "cover_size": 3,
+          "cycle_edges": 1,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 183279,
+          "peeled": 0,
+          "query_work": 765,
+          "representatives": 1,
+          "residual_work": 1895,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_projection": 5629,
+            "coordinates": 10663664,
+            "cover": 1112,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "peel": 52,
+            "projection": 43988,
+            "relations": 7850839,
+            "transport": 220
+          },
+          "transport": "odd-cycle",
+          "tree_edges": 3,
+          "verdict": "unsat",
+          "work": 18566869
+        },
+        "cover-mixed": {
+          "attempts": 28457,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499978,
+          "peeled": 0,
+          "required": 500003,
+          "stages": {
+            "coordinates": 10663664,
+            "edge_loads": 3298,
+            "find_cover": 1302,
+            "frontier": 686484,
+            "order": 1900,
+            "peel": 412,
+            "projection": 43988,
+            "relations": 7850839,
+            "transport": 732
+          },
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 11,
+          "verdict": "open",
+          "work": 19252619
+        }
+      },
+      "seed": 814305,
+      "source": "397b3f2a996b263b17af4f1420921ebe854d5e75bc4f43496e1b86ecb1958d83",
+      "vertices": 28
+    },
+    "clique/1/delete": {
+      "clauses": 580480,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 136812,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1999997
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999997
+        },
+        "block-reuse": {
+          "peak_words": 136812,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1999997
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999997
+        },
+        "cover-mixed": {
+          "peak_words": 136812,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1999997
+          },
+          "stop": "work",
+          "stopped_in": "coordinates",
+          "verdict": "open",
+          "work": 1999997
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 1728,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 5202,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 0,
+              "table_work": 2828,
+              "tables_built": 6
+            }
+          ],
+          "block_lift_work": 236,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 16,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 265510,
+          "peeled": 0,
+          "query_work": 490,
+          "representatives": 1,
+          "residual_work": 1620,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_lift": 236,
+            "block_projection": 5202,
+            "coordinates": 10663646,
+            "cover": 837,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "lift": 2383661,
+            "peel": 52,
+            "projection": 43976,
+            "relations": 7850809,
+            "transport": 220
+          },
+          "transport": "non-permutation",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 20950004
+        },
+        "block-reuse": {
+          "bind_work": 67,
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 6,
+              "blocks": 6,
+              "description_work": 3558,
+              "discovery_work": 738,
+              "overlapping_candidates": 0,
+              "projection_work": 6119,
+              "residual_edges": 6,
+              "residual_vertices": 4,
+              "table_hits": 2,
+              "table_work": 1915,
+              "tables_built": 4
+            }
+          ],
+          "block_lift_work": 236,
+          "compile_work": 280,
+          "core": 4,
+          "cover_assignments": 16,
+          "cover_size": 3,
+          "cycle_edges": 0,
+          "equation_rank": 1,
+          "exterior": 1,
+          "final_block_scan_work": 116,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 265366,
+          "peeled": 0,
+          "query_work": 490,
+          "representatives": 1,
+          "residual_work": 1620,
+          "signature_hits": 0,
+          "stages": {
+            "block_discovery": 854,
+            "block_lift": 236,
+            "block_projection": 6119,
+            "coordinates": 10663646,
+            "cover": 837,
+            "edge_loads": 370,
+            "find_cover": 141,
+            "lift": 2383661,
+            "peel": 52,
+            "projection": 43976,
+            "relations": 7850809,
+            "transport": 220
+          },
+          "transport": "non-permutation",
+          "tree_edges": 3,
+          "verdict": "sat",
+          "work": 20950921
+        },
+        "cover-mixed": {
+          "attempts": 28458,
+          "core": 28,
+          "cover_size": 10,
+          "cycle_edges": 1,
+          "layers": 16,
+          "max_boundary": 12,
+          "method": "frontier",
+          "peak_states": 6144,
+          "peak_words": 499979,
+          "peeled": 0,
+          "required": 500004,
+          "stages": {
+            "coordinates": 10663646,
+            "edge_loads": 3298,
+            "find_cover": 1302,
+            "frontier": 686518,
+            "order": 1900,
+            "peel": 412,
+            "projection": 43976,
+            "relations": 7850809,
+            "transport": 732
+          },
+          "states_retained": 12342,
+          "stop": "storage",
+          "stopped_in": "frontier",
+          "transport": "inconsistent-cycle",
+          "tree_edges": 11,
+          "verdict": "open",
+          "work": 19252593
+        }
+      },
+      "seed": 814305,
+      "source": "5749bc263347775e118cc2880b341a5ab9a4b20b9eb8dddcd7c2108411d339df",
+      "vertices": 28
+    },
+    "cycle/0/add-neutral": {
+      "clauses": 96866,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 51188,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1808708,
+            "relations": 191282
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999990
+        },
+        "block-reuse": {
+          "peak_words": 51188,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1808708,
+            "relations": 191282
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999990
+        },
+        "cover-mixed": {
+          "peak_words": 51188,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1808708,
+            "relations": 191282
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999990
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2629,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1429,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80869,
+          "peeled": 3,
+          "residual_work": 320,
+          "restore_trials": 4,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 2629,
+            "coordinates": 1808708,
+            "edge_loads": 189,
+            "lift": 406552,
+            "peel": 75,
+            "projection": 10998,
+            "relations": 1246136,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 3475847
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3580,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1465,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80869,
+          "peeled": 3,
+          "residual_work": 320,
+          "restore_trials": 4,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 3580,
+            "coordinates": 1808708,
+            "edge_loads": 189,
+            "lift": 406552,
+            "peel": 75,
+            "projection": 10998,
+            "relations": 1246136,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 3476798
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 3081,
+          "core": 15,
+          "cover_assignments": 71,
+          "cover_size": 6,
+          "cycle_edges": 2,
+          "equation_rank": 8,
+          "exterior": 9,
+          "forbidden_tuples": 10,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 80943,
+          "peeled": 0,
+          "query_work": 8751,
+          "representatives": 9,
+          "signature_hits": 0,
+          "stages": {
+            "coordinates": 1808708,
+            "cover": 12108,
+            "edge_loads": 1653,
+            "find_cover": 675,
+            "lift": 406552,
+            "peel": 213,
+            "projection": 10998,
+            "relations": 1246136,
+            "transport": 654
+          },
+          "transport": "inconsistent-cycle",
+          "tree_edges": 10,
+          "verdict": "sat",
+          "work": 3487697
+        }
+      },
+      "seed": 814303,
+      "source": "545b9794b8d9b530d409a148a669bf1c9b95cd43c7f915ad2ee5042f375f04ed",
+      "vertices": 15
+    },
+    "cycle/0/clean": {
+      "clauses": 96865,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 51188,
+          "required": 2000008,
+          "stages": {
+            "coordinates": 1808690,
+            "relations": 191306
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999996
+        },
+        "block-reuse": {
+          "peak_words": 51188,
+          "required": 2000008,
+          "stages": {
+            "coordinates": 1808690,
+            "relations": 191306
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999996
+        },
+        "cover-mixed": {
+          "peak_words": 51188,
+          "required": 2000008,
+          "stages": {
+            "coordinates": 1808690,
+            "relations": 191306
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999996
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2616,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1416,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80845,
+          "peeled": 3,
+          "residual_work": 320,
+          "restore_trials": 4,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 2616,
+            "coordinates": 1808690,
+            "edge_loads": 189,
+            "lift": 406548,
+            "peel": 75,
+            "projection": 10986,
+            "relations": 1246108,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 3475772
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3068,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 1,
+              "table_work": 953,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80773,
+          "peeled": 3,
+          "residual_work": 320,
+          "restore_trials": 4,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 3068,
+            "coordinates": 1808690,
+            "edge_loads": 189,
+            "lift": 406548,
+            "peel": 75,
+            "projection": 10986,
+            "relations": 1246108,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 3476224
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 2571,
+          "core": 15,
+          "cover_assignments": 71,
+          "cover_size": 6,
+          "cycle_edges": 2,
+          "equation_rank": 9,
+          "exterior": 9,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 80837,
+          "peeled": 0,
+          "query_work": 8751,
+          "representatives": 9,
+          "signature_hits": 0,
+          "stages": {
+            "coordinates": 1808690,
+            "cover": 11598,
+            "edge_loads": 1653,
+            "find_cover": 675,
+            "lift": 406548,
+            "peel": 213,
+            "projection": 10986,
+            "relations": 1246108,
+            "transport": 654
+          },
+          "transport": "inconsistent-cycle",
+          "tree_edges": 10,
+          "verdict": "sat",
+          "work": 3487125
+        }
+      },
+      "seed": 814303,
+      "source": "9668bfc43f221991e8636d3c2ab2365fde29291c7b3b1cd8e6e7e1972011288d",
+      "vertices": 15
+    },
+    "cycle/0/delete": {
+      "clauses": 96864,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 51188,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1808672,
+            "relations": 191318
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999990
+        },
+        "block-reuse": {
+          "peak_words": 51188,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1808672,
+            "relations": 191318
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999990
+        },
+        "cover-mixed": {
+          "peak_words": 51188,
+          "required": 2000002,
+          "stages": {
+            "coordinates": 1808672,
+            "relations": 191318
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999990
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2559,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1359,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80813,
+          "peeled": 3,
+          "residual_work": 320,
+          "restore_trials": 4,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 2559,
+            "coordinates": 1808672,
+            "edge_loads": 189,
+            "lift": 406544,
+            "peel": 75,
+            "projection": 10974,
+            "relations": 1246080,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 3475653
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3527,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1412,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80813,
+          "peeled": 3,
+          "residual_work": 320,
+          "restore_trials": 4,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 3527,
+            "coordinates": 1808672,
+            "edge_loads": 189,
+            "lift": 406544,
+            "peel": 75,
+            "projection": 10974,
+            "relations": 1246080,
+            "restore": 56
+          },
+          "verdict": "sat",
+          "work": 3476621
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 2771,
+          "core": 15,
+          "cover_assignments": 71,
+          "cover_size": 6,
+          "cycle_edges": 2,
+          "equation_rank": 8,
+          "exterior": 9,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 80841,
+          "peeled": 0,
+          "query_work": 8751,
+          "representatives": 9,
+          "signature_hits": 0,
+          "stages": {
+            "coordinates": 1808672,
+            "cover": 11798,
+            "edge_loads": 1653,
+            "find_cover": 675,
+            "lift": 406544,
+            "peel": 213,
+            "projection": 10974,
+            "relations": 1246080,
+            "transport": 654
+          },
+          "transport": "inconsistent-cycle",
+          "tree_edges": 10,
+          "verdict": "sat",
+          "work": 3487263
+        }
+      },
+      "seed": 814303,
+      "source": "48e08695b95b87026078c836ae002dc01c640c5130a3381845e6c45388b28b64",
+      "vertices": 15
+    },
+    "cycle/1/add-neutral": {
+      "clauses": 96866,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 51244,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1808708,
+            "relations": 191286
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999994
+        },
+        "block-reuse": {
+          "peak_words": 51244,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1808708,
+            "relations": 191286
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999994
+        },
+        "cover-mixed": {
+          "peak_words": 51244,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1808708,
+            "relations": 191286
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999994
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2625,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1425,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80869,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 2625,
+            "coordinates": 1808708,
+            "edge_loads": 189,
+            "lift": 406552,
+            "peel": 75,
+            "projection": 10998,
+            "relations": 1246136,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 3475851
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3032,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 1,
+              "table_work": 917,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80797,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 3032,
+            "coordinates": 1808708,
+            "edge_loads": 189,
+            "lift": 406552,
+            "peel": 75,
+            "projection": 10998,
+            "relations": 1246136,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 3476258
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 3106,
+          "core": 15,
+          "cover_assignments": 6,
+          "cover_size": 6,
+          "cycle_edges": 1,
+          "equation_rank": 8,
+          "exterior": 9,
+          "forbidden_tuples": 10,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 80945,
+          "peeled": 0,
+          "query_work": 907,
+          "representatives": 9,
+          "signature_hits": 0,
+          "stages": {
+            "coordinates": 1808708,
+            "cover": 4289,
+            "edge_loads": 1653,
+            "find_cover": 675,
+            "lift": 406552,
+            "peel": 213,
+            "projection": 10998,
+            "relations": 1246136,
+            "transport": 519
+          },
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 3479743
+        }
+      },
+      "seed": 814304,
+      "source": "a4eb56b0b4dc7a3ef1bb57725d7c447fd188ec8b83a40a14c991940407779ef8",
+      "vertices": 15
+    },
+    "cycle/1/clean": {
+      "clauses": 96865,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 51244,
+          "required": 2000012,
+          "stages": {
+            "coordinates": 1808690,
+            "relations": 191310
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "block-reuse": {
+          "peak_words": 51244,
+          "required": 2000012,
+          "stages": {
+            "coordinates": 1808690,
+            "relations": 191310
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 2000000
+        },
+        "cover-mixed": {
+          "peak_words": 51244,
+          "required": 2000012,
+          "stages": {
+            "coordinates": 1808690,
+            "relations": 191310
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 2000000
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2634,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1434,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80845,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 2634,
+            "coordinates": 1808690,
+            "edge_loads": 189,
+            "lift": 406548,
+            "peel": 75,
+            "projection": 10986,
+            "relations": 1246108,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 3475798
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3050,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 1,
+              "table_work": 935,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80773,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 3050,
+            "coordinates": 1808690,
+            "edge_loads": 189,
+            "lift": 406548,
+            "peel": 75,
+            "projection": 10986,
+            "relations": 1246108,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 3476214
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 2608,
+          "core": 15,
+          "cover_assignments": 6,
+          "cover_size": 6,
+          "cycle_edges": 1,
+          "equation_rank": 9,
+          "exterior": 9,
+          "forbidden_tuples": 0,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 80839,
+          "peeled": 0,
+          "query_work": 907,
+          "representatives": 9,
+          "signature_hits": 0,
+          "stages": {
+            "coordinates": 1808690,
+            "cover": 3791,
+            "edge_loads": 1653,
+            "find_cover": 675,
+            "lift": 406548,
+            "peel": 213,
+            "projection": 10986,
+            "relations": 1246108,
+            "transport": 519
+          },
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 3479183
+        }
+      },
+      "seed": 814304,
+      "source": "632e7d7b4a541312ede9671600184baa060658fb6831d380f30c028b978c5191",
+      "vertices": 15
+    },
+    "cycle/1/delete": {
+      "clauses": 96864,
+      "expected": "sat",
+      "nominal": {
+        "block-direct": {
+          "peak_words": 51244,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1808672,
+            "relations": 191322
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999994
+        },
+        "block-reuse": {
+          "peak_words": 51244,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1808672,
+            "relations": 191322
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999994
+        },
+        "cover-mixed": {
+          "peak_words": 51244,
+          "required": 2000006,
+          "stages": {
+            "coordinates": 1808672,
+            "relations": 191322
+          },
+          "stop": "work",
+          "stopped_in": "relations",
+          "verdict": "open",
+          "work": 1999994
+        }
+      },
+      "scaling": {
+        "block-direct": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 864,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 2599,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 0,
+              "table_work": 1399,
+              "tables_built": 3
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80813,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 2599,
+            "coordinates": 1808672,
+            "edge_loads": 189,
+            "lift": 406544,
+            "peel": 75,
+            "projection": 10974,
+            "relations": 1246080,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 3475701
+        },
+        "block-reuse": {
+          "block_layers": [
+            {
+              "ambiguous_centers": 0,
+              "block_candidates": 3,
+              "blocks": 3,
+              "description_work": 1779,
+              "discovery_work": 372,
+              "overlapping_candidates": 0,
+              "projection_work": 3015,
+              "residual_edges": 3,
+              "residual_vertices": 3,
+              "table_hits": 1,
+              "table_work": 900,
+              "tables_built": 2
+            }
+          ],
+          "block_lift_work": 123,
+          "core": 0,
+          "final_block_scan_work": 9,
+          "max_restored_neighbors": 2,
+          "method": "peel",
+          "peak_words": 80741,
+          "peeled": 3,
+          "residual_work": 328,
+          "restore_trials": 5,
+          "stages": {
+            "block_discovery": 381,
+            "block_lift": 123,
+            "block_projection": 3015,
+            "coordinates": 1808672,
+            "edge_loads": 189,
+            "lift": 406544,
+            "peel": 75,
+            "projection": 10974,
+            "relations": 1246080,
+            "restore": 64
+          },
+          "verdict": "sat",
+          "work": 3476117
+        },
+        "cover-mixed": {
+          "bind_work": 276,
+          "compile_work": 2796,
+          "core": 15,
+          "cover_assignments": 6,
+          "cover_size": 6,
+          "cycle_edges": 1,
+          "equation_rank": 8,
+          "exterior": 9,
+          "forbidden_tuples": 4,
+          "lift_omitted_work": 0,
+          "method": "cover-mixed",
+          "peak_words": 80843,
+          "peeled": 0,
+          "query_work": 907,
+          "representatives": 9,
+          "signature_hits": 0,
+          "stages": {
+            "coordinates": 1808672,
+            "cover": 3979,
+            "edge_loads": 1653,
+            "find_cover": 675,
+            "lift": 406544,
+            "peel": 213,
+            "projection": 10974,
+            "relations": 1246080,
+            "transport": 519
+          },
+          "transport": "inconsistent-cycle",
+          "tree_edges": 8,
+          "verdict": "sat",
+          "work": 3479309
+        }
+      },
+      "seed": 814304,
+      "source": "82e33eeb164f75e0e35a4e5d7e20f6a466de1d612f019e6cc21b351c49ec93d0",
+      "vertices": 15
+    }
+  },
+  "scaling_limits": {
+    "pairs": 65536,
+    "storage": 500000,
+    "work": 24000000
+  },
+  "stale_witnesses_on_neutral_additions": [
+    {
+      "added": [
+        0,
+        1,
+        3,
+        0
+      ],
+      "invalidated_witness": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "added": [
+        0,
+        1,
+        4,
+        0
+      ],
+      "invalidated_witness": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "added": [
+        0,
+        0,
+        5,
+        1
+      ],
+      "invalidated_witness": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "added": [
+        0,
+        2,
+        5,
+        0
+      ],
+      "invalidated_witness": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "added": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "invalidated_witness": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "added": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "invalidated_witness": [
+        0,
+        2,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "added": [
+        1,
+        1,
+        4,
+        0
+      ],
+      "invalidated_witness": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "added": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "invalidated_witness": [
+        0,
+        2,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "added": [
+        1,
+        2,
+        5,
+        0
+      ],
+      "invalidated_witness": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "added": [
+        2,
+        0,
+        5,
+        0
+      ],
+      "invalidated_witness": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "added": [
+        2,
+        0,
+        5,
+        1
+      ],
+      "invalidated_witness": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "added": [
+        2,
+        1,
+        5,
+        1
+      ],
+      "invalidated_witness": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "added": [
+        2,
+        1,
+        5,
+        2
+      ],
+      "invalidated_witness": [
+        0,
+        2,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "added": [
+        2,
+        2,
+        5,
+        0
+      ],
+      "invalidated_witness": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        0
+      ]
+    }
+  ]
+}

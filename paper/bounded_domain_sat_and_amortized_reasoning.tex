@@ -22410,6 +22410,59 @@ The general projected solver reached its frontier storage cap on the
 same 28-vertex graph. The ledgers and independent checks are in
 \path{experiments/results/cnf-palette-damage/verification.json}.
 
+\subsection{Recognizing and eliminating repeated two-terminal blocks}
+
+Three degree-three vertices with the same triple of neighbors, one of
+which itself has degree three, expose a four-vertex interior. Only the
+other two common neighbors are terminals. For each of nine terminal
+pairs try the three center values. Conditional on these values the
+remaining three choices are independent. Retain one full local witness
+per extendible pair. Conjoin the resulting relation with existing
+terminal constraints. Disjoint interiors may share terminals, and lifting
+in reverse elimination order restores a model. This specializes exact
+variable elimination~\citep{dechter1999bucket} to a recognizer that
+needs no supplied block boundaries.
+
+When a tree of five perfect matchings joins a pivot to the spokes and an
+anchor spoke to the remaining vertices, transport the colors along this
+tree. Its five matchings become identities. Sorting the three spokes by
+their normalized conflict masks gives a cache key for the full local
+constraints, with inverse maps for witnesses. On clean copies of the
+preceding inequality construction, all independent renamings cancel
+except the pivot's name order. Enumerating this order and the terminal
+and spoke orders gives six distinct keys.
+
+Starting with a simple matched graph of minimum degree at least two,
+replace every edge by a fresh copy, relabeling its second terminal to
+implement the required matching. Each previous vertex has degree at
+least six in the expansion, so one pass recovers every new private
+center and its three spokes. Iterating recovers an arbitrary number $d$
+of uniform expansion layers. The expanded graph has $9^d m$ edges and
+$n+m(9^d-1)/2$ vertices. Scanning the geometrically decreasing layers,
+constructing at most six tables, and restoring a positive witness take
+linear expected work in the projected graph under the dictionary model,
+in addition to solving the base graph. Raw coordinate recovery remains
+an additional cost. The base graph may encode general 3-colorability.
+
+For equal terminal colors $t$ in a clean block, spoke $j$ is the only
+blocker when $z=t+j$. At that spoke three distinct colors are forbidden.
+Deleting one forbidden pair frees exactly one value of $t$, since each
+neighbor's chosen color is bijective in $t$. Thus one deletion propagates
+one pair along one chain of $d$ blocks. On the three-layer four-clique,
+the solver found 486, 54 and six interiors on successive passes. It
+proved UNSAT using six generated tables and 453,166 operations on the
+2,188-vertex projected graph. Its single-pair repair was SAT in 521,125
+operations, including full model checking, with nine generated tables.
+
+The archived 28-vertex four-clique which exhausted the previous frontier
+cap now takes 7,906 operations and 2,245 peak logical words. Twelve fresh
+raw controls include a one-clause repair and a relation-preserving
+addition. At the higher caps both block methods decided all twelve,
+compared with six for the previous solver. All twelve stopped during
+source recovery or relation extraction at the original caps. The ledger
+\path{experiments/results/cnf-palette-blocks/verification.json} records
+direct compilation, cached compilation, budget stops and witness costs.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

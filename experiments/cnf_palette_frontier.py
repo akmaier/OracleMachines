@@ -4,6 +4,7 @@ from collections import defaultdict, deque
 from . import cnf_linked_columns as linked
 from . import cnf_palette_correspondence as correspondence
 from . import cnf_palette_cover as covering
+from . import cnf_palette_blocks as blocks
 
 packed = linked.packed
 
@@ -218,6 +219,45 @@ def frontier(choices, graph, denied, order, meter, stats, merge=True):
 
 
 def projected_model(choices, graph, denied, meter, info, advance, *, scheme, order_policy, merge):
+    if scheme in blocks.SCHEMES:
+        # Keep the lift for each eliminated layer and share exact tables across layers.
+        layers, history = [], []
+        cache = {} if scheme == 'block-reuse' else None
+        info['block_layers'] = layers
+        while True:
+            advance('block_discovery')
+            start = meter.work
+            layer = {}
+            with linked.workspace(meter):
+                found = blocks.discover(graph, meter, layer)
+            layer['discovery_work'] = meter.work-start
+            if not found:
+                info['final_block_scan_work'] = layer['discovery_work']
+                break
+            meter.reserve(11*len(found)+36)
+            advance('block_projection')
+            start = meter.work
+            n = len(graph)
+            live, choices, graph, denied, records = blocks.reduce_graph(
+                choices, graph, denied, found, meter, layer, cache)
+            history.append((n, live, records))
+            layer['projection_work'] = meter.work-start
+            layers.append(layer)
+        if cache is not None:
+            meter.release(32*len(cache))
+            del cache
+        start = meter.work
+        model = projected_model(choices, graph, denied, meter, info, advance,
+                                scheme='cover-mixed', order_policy=order_policy, merge=merge)
+        info.update(residual_work=meter.work-start, block_lift_work=0)
+        if model is not None and history:
+            advance('block_lift')
+            start = meter.work
+            for n,live,records in reversed(history):
+                model = blocks.restore(n, live, model, records, meter)
+            info['block_lift_work'] = meter.work-start
+        return model
+
     def ordered(domains, neighbors):
         advance('order')
         meter.reserve(16*len(domains) + 10)
@@ -291,7 +331,7 @@ def solve(source, limits, *, order_policy='layers', merge=True, scheme='frontier
     """Return a checked verdict or an explicit recognition/resource boundary."""
     if order_policy not in ('layers', 'input'):
         raise ValueError('unknown order policy')
-    if scheme not in ('frontier', 'transport', 'peel-transport', *covering.SCHEMES):
+    if scheme not in ('frontier', 'transport', 'peel-transport', *covering.SCHEMES, *blocks.SCHEMES):
         raise ValueError('unknown palette scheme')
     info = dict(verdict='open', stages={})
     try:
@@ -302,7 +342,7 @@ def solve(source, limits, *, order_policy='layers', merge=True, scheme='frontier
     stage, previous = 'coordinates', meter.work
     def advance(name):
         nonlocal stage, previous
-        info['stages'][stage] = meter.work-previous
+        info['stages'][stage] = info['stages'].get(stage, 0) + meter.work-previous
         stage, previous = name, meter.work
 
     try:

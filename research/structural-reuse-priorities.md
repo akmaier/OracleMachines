@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing deletions from perfect matchings
+## Current priority after recovering recursive blocks
+
+The projected solver now discovers two-terminal blocks, builds their exact relation and lifts models through any number of uniform expansion layers. Six local tables suffice for every clean depth. On the exact archived 28-vertex four-clique failure, it proved UNSAT in 7,906 operations and 2,245 logical words. A three-layer, 2,188-vertex repair was SAT after one pair deletion propagated through three enclosing blocks. At the higher raw caps, the new routes decided all twelve controls and the previous route decided six. The original caps still stopped all twelve before block recognition. [Proofs, costs and limits](recursive-palette-blocks.md)
+
+Next test incremental updates with a verified dependency index. Measure how much work can be confined to the changed block and its ancestors, and whether global witness checking dominates. Include edits that preserve the terminal relation but break a saved witness, replies for both verdicts, and fresh renamings which require separate correspondence recovery.
+
+## Earlier priority after testing deletions from perfect matchings
 
 A fixed four-private-vertex construction represents an ordinary graph inequality using only cyclic perfect matchings on a bipartite graph. Every cover assignment extends at exterior degree two. At exterior degree three the decision problem already includes all of graph 3-colorability. The separate cost of retaining every cover-assignment answer is now sharp under sparse edits. For cover size $k$, at most $e$ deletions touching at most $h$ cover vertices give a worst-case representative count of $\Theta(k^2+\min(e,hk^2))$. On all 30 supplied-cover controls, direct scanning was cheaper for a single decision than compiling either representation. [Constructions, checks and matched costs](palette-matching-deletions.md)
 

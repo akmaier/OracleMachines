@@ -8,7 +8,15 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering binary Latin compositions
+## Current priority after recovering anonymous counting rules
+
+One recognizer now discovers the output, bit bindings and target count of a four-symbol relation. The complete single-layer family has exactly $\lfloor k/2\rfloor+2$ inequivalent types at $k\ge4$ inputs when pure parity is included. A single uniform evaluator covers every type. All 88 shuffled scope instances regenerated exactly. On 3,168 raw clauses, acquisition and 90 checked queries fell from 15,554,828 to 5,498,225 operations. With entry-only access to the Boolean quotient, certifying the middle-layer law requires all $2^k$ entries at $k\ge9$. [Identification, width bounds, counterexamples and signed costs](hidden-count-layers.md)
+
+**Next conjecture.** One uniformly recoverable counting rule covers arbitrary sets of allowed weights in the low-parity correction. Start with two layers, complementary layers, pure parity, an endpoint edit that stays symmetric about another center, and genuinely asymmetric edits. Marginal and pair correlations can vanish on unions, and different distinguished outputs may become valid. Derive which symmetries suffice to recover a center without enumerating all symbol labelings. Count the bits needed to store the weight set and verify every reconstructed row. Compare with the single-layer rule and explicit factors under identical signed workloads.
+
+The immediate raw-input cost limit is independent of the counting law. The common decoder reserves 1,656,320 words on the six-input, 12,400-clause case. Compare a streaming or more closely accounted common decoder on identical inputs and all routes before claiming any six-input end-to-end gain. A separate succinct-input trial should charge verification of the succinct encoding and distinguish source access from consuming a supplied quotient.
+
+## Earlier priority after recovering binary Latin compositions
 
 One greedy contraction rule now recognizes an arbitrary tree of binary Latin operations from the complete shuffled scope list. All 720 intermediate permutations of the six-element example were recovered, including 648 that require a composition. At five shores the balanced six-element case fell from 13,892,327 to 5,259,427 checked operations. A separate order-four family shows that even the best deterministic read-once binary tree computing a specified output needs a growing message alphabet at an internal edge. For even input count $k$ the optimal peak is $2k/3+O(1)$ symbols. Counting upper bits and combining a parity computes that family with one rule when the bit bindings are supplied. [Proofs, exact censuses and signed comparisons](latin-composition-trees.md)
 

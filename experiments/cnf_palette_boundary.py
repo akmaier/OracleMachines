@@ -7,6 +7,7 @@ from . import cnf_palette_generators as generators
 from . import cnf_palette_abelian as abelian
 from . import cnf_palette_group as ordered_group
 from . import cnf_palette_latin_tree as latin_tree
+from . import cnf_palette_count_layer as count_layer
 
 indexed = single.indexed
 DIGITS = indexed.DIGITS
@@ -495,7 +496,8 @@ def compile_boundary_core(size, roots, scheme, meter):
                     'abelian':lambda m:graph.compile_generators(m, abelian.recover),
                     'abelian-table':lambda m:graph.compile_generators(m, abelian.recover_table),
                     'group':lambda m:graph.compile_generators(m, ordered_group.recover),
-                    'latin-tree':lambda m:graph.compile_generators(m, latin_tree.recover)}
+                    'latin-tree':lambda m:graph.compile_generators(m, latin_tree.recover),
+                    'count-layer':lambda m:graph.compile_generators(m, count_layer.recover)}
         table = compiler[scheme](meter)
         if table is None:
             return None

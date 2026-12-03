@@ -22997,6 +22997,50 @@ one uniform algorithm computing counts and parities suffices when
 the bit bindings are given. Exact finite-width checks and the model
 boundaries appear in \path{research/latin-composition-trees.md}.
 
+\subsection{Recovering an anonymous counting rule}
+
+Replace the middle test by $[W=r]$ and hide the target, output
+position and all symbol bindings. Include pure parity as the case
+with no exceptional weight. At each $k\ge4$ this family has exactly
+$\lfloor k/2\rfloor+2$ types up to symbol and shore permutations.
+A single procedure recognizes them from the complete scope list.
+Try the three two-block partitions of a temporary output alphabet,
+obtain the upper-bit partitions from its baseline coordinate lines,
+and verify upper parity and a consistent Boolean low-parity
+correction on every row. The even upper-parity plane has $k$ free
+bits. Changing orientations translates this plane and adds an affine
+function to the correction. A Walsh transform gives the distances to
+all affine functions. Keep a background whose exceptional support has
+size $\binom{k}{r}$. On that support the omitted coordinate is constant.
+Among the others, coordinate majorities recover a noncentral sphere's
+center. For the middle sphere, disagreements with a reference bit
+recover the relative orientations. Checking every exceptional point
+certifies the full sphere because its cardinality is already known.
+
+At $k\ge9$ the largest layer occupies less than one quarter of the
+plane while distinct affine functions differ on at least half the
+plane. Thus the background is unique. An interior target identifies
+the only constant position on its support and its canonical radius
+$\min(r,k-r)$. For nonlinear corrections the upper-bit partitions
+are unique as well: toggling any two low bits preserves the relation,
+so any second parity equation using one low bit would use all of them
+and make the correction affine. Independent finite enumeration gives
+the same radius and output classification at $4\le k\le8$.
+Endpoints permit any output, and complementing the counted bits
+identifies radii $r$ and $k-r$. For $k\ge9$ a deterministic exact
+recognizer inspecting Boolean entries must read every entry on the
+middle-layer example. One flipped entry gives neither its original
+layer size nor any other layer size and remains too close to the
+original affine background for a different background to work.
+
+Across 88 shuffled complete scope inputs, every recovered descriptor
+regenerated every row. On 3,168 raw clauses, setup and 90 signed
+queries including checked models took 5,498,225 logical operations
+versus 15,554,828 with explicit factors. Direct scope recognition
+succeeded at six inputs, where the common CNF decoder exceeded the
+500,000-word limit. The reproducible census and the resource bound
+for arbitrary radius appear in \path{research/hidden-count-layers.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

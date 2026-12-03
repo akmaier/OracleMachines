@@ -7,20 +7,75 @@ from experiments import cnf_palette_cubic_slice_check as check
 from experiments import cnf_palette_hidden_six_field as hidden
 from experiments import measure_cnf_palette_four_selectors as study
 from experiments import measure_cnf_palette_hidden_six_field as measured
+from experiments import measure_cnf_palette_joint_six_field as joint_study
 
 
 class HiddenFieldTests(TestCase):
-    def test_refined_physical_witness_and_unresolved_bound(self):
+    def test_joint_fit_reaches_the_separate_encoders_lower_bound(self):
         solved = measured.physical(5,21,'permutation',95206,refinement=12)['field']
         self.assertEqual((solved['status'],len(solved['missed_labels'])),('checked',1))
         small = measured.physical(2,21,'linear',95206,refinement=12)['field']
-        if small['status']=='checked':
-            self.assertEqual(len(small['missed_labels']),1)
-        else:
-            self.assertEqual((small['status'],small['minimum_misses_lower_bound']),('declined',1))
+        self.assertEqual((small['status'],len(small['missed_labels']),small['correlation']),
+                         ('checked',1,17027072))
+        separate = measured.physical(2,21,'linear',95206,refinement=12,joint_slopes=False)['field']
+        self.assertEqual((separate['status'],separate['minimum_misses_lower_bound']),('declined',1))
+
+    def test_three_joint_templates_under_coordinate_and_phase_changes(self):
+        six = study.six
+        logs,powers,trace = six.field_tables(study.meter())
+        for e,f,ratio,weight,template in ((6,24,2,0,(32,)),(10,12,2,1,(16,32)),(12,36,1,1,(8,32))):
+            for shift in (0,1,2,19):
+                phase,defects = 0,[0]*64
+                for t in range(64):
+                    if not t:
+                        phase |= 1
+                        continue
+                    z = logs[t]+shift
+                    value = powers[e*z%63] ^ six.multiply(ratio,powers[f*z%63])
+                    # Scaling, a linear data slope and t times a linear slope
+                    # all preserve the optimum. Put the residual on the last Y.
+                    value = six.multiply(27,value) ^ powers[8*logs[t]%63] ^ powers[17*logs[t]%63]
+                    defects[t] = value << 30
+                    phase |= (1 ^ trace[powers[21*z%63]] ^ trace[powers[11*z%63]]) << t
+                fit = hidden.codes.solve_refinement(phase,defects,3,study.meter())
+                self.assertEqual(len(fit.missed_labels),weight)
+                if shift==0:
+                    self.assertEqual(fit.joint_template,template)
+                wrong = []
+                for t,addition in enumerate(hidden.codes.binary_sums(fit.slope_basis)):
+                    point = addition ^ defects[t]
+                    sign = ((phase ^ fit.selector_truth) >> t) & 1
+                    for i in range(3):
+                        b,c = (point >> (12*i)) & 63,(point >> (12*i+6)) & 63
+                        if t:
+                            y = next(y for y in range(64) if six.multiply(t,y)==b)
+                            sign ^= trace[six.multiply(c,y)]
+                        else:
+                            self.assertEqual((b,c),(0,0))
+                    if sign:
+                        wrong.append(t)
+                self.assertEqual(tuple(wrong),fit.missed_labels)
 
     def test_genuine_nonfield_pencil(self):
         self.assertEqual(measured.nonfield()['status'],'declined')
+
+    def test_weighted_three_term_witness(self):
+        control = joint_study.three_term_control()
+        self.assertEqual(len(control['failed_templates']),8)
+        self.assertTrue(all(row['remainder'] for row in control['failed_templates']))
+        self.assertEqual(control['minimum_misses'],0)
+
+    def test_future_update_distinguishes_shared_directions(self):
+        six = study.six
+        logs,powers,_ = six.field_tables(study.meter())
+        phase = six.truth(study.trace_terms(21))
+        p = [0]+[powers[12*logs[t]%63] for t in range(1,64)]
+        def distance(direction):
+            defects = [((v if direction & 1 else 0) ^ ((v << 12) if direction & 2 else 0)) for v in p]
+            fit = hidden.codes.solve_refinement(phase,defects,6,study.meter())
+            return len(fit.missed_labels)
+        self.assertEqual((distance(1),distance(2)),(1,1))
+        self.assertEqual((distance(1^1),distance(2^1)),(2,1))
 
     def test_dense_negative_with_extra_physical_variables(self):
         k = 33

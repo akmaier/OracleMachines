@@ -167,9 +167,12 @@ class HiddenFieldFit:
     dirty_pairs: int
     obstruction_rank: int
     clean_pairs_used: int
+    joint_template: tuple = ()
+    eligible_targets: int = 0
+    templates_tried: int = 0
 
 
-def lift_field(slices, field, shifts, residuals, meter):
+def lift_field(slices, field, shifts, residuals, meter, *, joint_slopes=True):
     d = slices.data_bits
     limbs = (d+63)//64
     copies = d//12
@@ -198,9 +201,9 @@ def lift_field(slices, field, shifts, residuals, meter):
         meter.visit('recover_selector_phase',64*(100+160*copies+12*len(residuals)))
         if any(t.bit_count()>3 for t in terms):
             raise AssertionError('linear section produced a noncubic phase')
-        if residuals:
+        if residuals or joint_slopes:
             phase_word = sum(value << t for t,value in enumerate(phase))
-            fit = codes.solve_refinement(phase_word,defects,copies,meter)
+            fit = codes.solve_refinement(phase_word,defects,copies,meter,joint_slopes=joint_slopes)
             if fit is None:
                 return None
         else:
@@ -231,17 +234,18 @@ def lift_field(slices, field, shifts, residuals, meter):
         score = (1 << d) + ((63-2*len(missed)) << (d//2))
         dirty = (max(defects).bit_length()+11)//12
         return HiddenFieldFit(q,slices.forms[-6:],tuple(missed),score << free,dirty,
-                              fit.obstruction_rank,fit.clean_pairs_used)
+                              fit.obstruction_rank,fit.clean_pairs_used,fit.joint_template,
+                              fit.eligible_targets,fit.templates_tried)
 
 
-def solve_slices(slices, meter):
+def solve_slices(slices, meter, *, joint_slopes=True):
     with sums.workspace(meter):
         field = scalar_field(slices,meter)
         if field is None:
             return None
         meter.reserve(field.words)
         shifts, residuals = section(slices,field,meter)
-        return lift_field(slices,field,shifts,residuals,meter)
+        return lift_field(slices,field,shifts,residuals,meter,joint_slopes=joint_slopes)
 
 
 def recover(poly, meter, *, slope=0, constant=0):

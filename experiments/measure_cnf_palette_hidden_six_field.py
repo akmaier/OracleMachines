@@ -1,5 +1,6 @@
 """Replay exact six-selector fits, charging recognition, a physical lift and verification."""
 from argparse import ArgumentParser
+from functools import partial
 from itertools import combinations
 import json
 from pathlib import Path
@@ -12,15 +13,17 @@ from . import measure_cnf_palette_four_selectors as prior
 six, core, meter = prior.six, prior.core, prior.meter
 
 
-def refinement_terms(copies, exponent):
-    """Cubic part of Tr(t^exponent X_0). The quadratic part is free fit background."""
+def refinement_terms(copies, exponent, coefficient=1, slot=0):
+    """Cubic part of a trace monomial times the specified data coordinate."""
+    if not 0 <= slot < 2*copies or not 1 <= coefficient < 64:
+        raise ValueError('invalid field coordinate or coefficient')
     logs,powers,traces = six.field_tables(meter())
     terms = []
     for i in range(6):
-        table = [0]+[traces[powers[(i+exponent*logs[t])%63]] for t in range(1,64)]
+        table = [0]+[traces[powers[(logs[coefficient]+i+exponent*logs[t])%63]] for t in range(1,64)]
         for mask in hidden.anf_terms(table,6):
             if mask.bit_count()==2:
-                terms.append((mask << (12*copies)) | (1 << i))
+                terms.append((mask << (12*copies)) | (1 << (6*slot+i)))
     return terms
 
 
@@ -71,17 +74,28 @@ def scan(slices, run, record):
 
 
 def physical(copies, phase, mode, seed, *, refinement=None, coefficient=1,
-             extra_bits=0, compare=False):
+             extra_bits=0, compare=False, joint_slopes=True, extra_terms=(), expected_misses=None):
     essential = 12*copies+6
     k = essential+extra_bits
     terms = prior.six_field_terms(copies,phase,coefficient)
     if refinement is not None:
         terms += refinement_terms(copies,refinement)
+    if extra_terms:
+        terms = sorted(set(terms).symmetric_difference(extra_terms))
     if mode=='named':
         poly,affine = prior.previous.named_polynomial(k,terms),0
     else:
         poly,affine,_,_ = prior.prior.study.fixture(k,terms,essential,1,seed,mode)
-    expected = 0 if phase==11 or coefficient==0 or refinement==6 else (1 if refinement==12 else 2)
+    if expected_misses is not None:
+        expected = expected_misses
+    elif phase in (11,21):
+        square = six.multiply(coefficient,coefficient)
+        fourth = six.multiply(square,square)
+        eighth = six.multiply(fourth,fourth)
+        forbidden = coefficient ^ fourth ^ six.multiply(eighth,eighth) if phase==21 else 0
+        expected = 0 if not forbidden or refinement in (6,18,20) else (1 if refinement in (12,24) else 2)
+    else:
+        raise ValueError('supply the expected optimum for this phase')
     row = dict(copies=copies,physical_bits=k,phase_exponent=phase,coefficient=coefficient,
                refinement_exponent=refinement,mixing=mode,seed=seed,source_terms=len(poly.terms))
     for route in (('field','scan') if compare else ('field',)):
@@ -99,7 +113,7 @@ def physical(copies, phase, mode, seed, *, refinement=None, coefficient=1,
             record['acquire_and_recognize_work'] = mark = run.work
             stage = 'solve'
             if route=='field':
-                result = hidden.solve_slices(slices,run)
+                result = hidden.solve_slices(slices,run,joint_slopes=joint_slopes)
                 if result is None:
                     record.update(status='declined',constructive_work=run.work)
                     stage = 'certify_remaining_bound'
@@ -110,6 +124,9 @@ def physical(copies, phase, mode, seed, *, refinement=None, coefficient=1,
                     fit,missed = result.quadratic,result.missed_labels
                     record.update(dirty_pairs=result.dirty_pairs,syndrome_rank=result.obstruction_rank,
                                   clean_pairs_used=result.clean_pairs_used)
+                    if result.joint_template:
+                        record.update(joint_template=result.joint_template,eligible_targets=result.eligible_targets,
+                                      templates_tried=result.templates_tried)
             else:
                 with hidden.sums.workspace(run):
                     result = scan(slices,run,record)
@@ -162,7 +179,7 @@ def native(copies):
     defects = [sum(1 << (12*j) for j,m in enumerate(masks) if (t & m)==m) for t in range(64)]
     phase = six.truth(prior.trace_terms(21))
     run.visit('read_field_chart',64*(100+12*len(masks)))
-    fit = hidden.codes.solve_refinement(phase,defects,copies,run)
+    fit = hidden.codes.solve_refinement(phase,defects,copies,run,joint_slopes=False)
     if fit is None:
         raise AssertionError('ten data directions and four spare pairs suffice')
     mark = run.work
@@ -236,17 +253,18 @@ def shared_tree(n,balanced,mixed):
 
 
 def measure():
-    cases = [physical(2,21,'named',95300,coefficient=0,compare=True),
-             physical(2,11,'linear',95206,compare=True),
-             physical(2,21,'permutation',95206,compare=True),
-             physical(2,21,'linear',95206,compare=True),
-             physical(2,21,'linear',95301,coefficient=32,extra_bits=3),
-             physical(3,21,'linear',95206,compare=True),
-             physical(4,21,'linear',95206),
-             physical(5,21,'linear',95206),
-             physical(2,21,'linear',95206,refinement=12),
-             physical(5,21,'permutation',95206,refinement=12),
-             physical(5,21,'permutation',95206,refinement=6)]
+    separate = partial(physical,joint_slopes=False)
+    cases = [separate(2,21,'named',95300,coefficient=0,compare=True),
+             separate(2,11,'linear',95206,compare=True),
+             separate(2,21,'permutation',95206,compare=True),
+             separate(2,21,'linear',95206,compare=True),
+             separate(2,21,'linear',95301,coefficient=32,extra_bits=3),
+             separate(3,21,'linear',95206,compare=True),
+             separate(4,21,'linear',95206),
+             separate(5,21,'linear',95206),
+             separate(2,21,'linear',95206,refinement=12),
+             separate(5,21,'permutation',95206,refinement=12),
+             separate(5,21,'permutation',95206,refinement=6)]
     return dict(physical=cases,nonfield_control=nonfield(),supplied_chart=[native(r) for r in (14,32,64)],
                 supplied_trees=[shared_tree(n,balanced,mixed) for n in (15,64,255)
                                 for mixed in (False,True) for balanced in (True,False)])

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after constructing hidden six-selector optima
+## Current priority after closing the two-pair one-miss case
+
+The dense 30-bit exponent-12 refinement attains exactly one miss in 4,636,846 operations. One joint slope solver with three fixed templates attains the exact optimum for all 2,846 normalized pure, monomial and binomial cases, with only two field pairs. The eight unit-coefficient templates all fail on one three-term control where a weighted template attains perfect alignment. When updates use the same $r$ marked data directions and four spare pairs are available, the optimum-score summary for arbitrary future additive updates requires $30r+2$ bits. [Constructive partition, catalog counterexample and sharp state bound](joint-six-selector-slopes.md)
+
+**Next conjecture.** Determine whether the five-bit lower bound is attainable with two pairs for every one-direction, three-term refinement. Keep the clean first slope at $t^4$ and let the other first slope vary over $\alpha t^8+\beta t^{16}+\delta t^{32}$. On each minimum-weight target, fixing these three coefficients leaves a binary linear membership problem. Exploit field scalings and Frobenius conjugation, recording how witnesses move back to the original chart. Compare a compact generating rule against direct weighted-template enumeration. A failure for the whole weighted family is an obstruction to this fixed clean slope. Excluding all two-pair fits needs a separate argument. The dense 66-bit recognition budget remains a distinct implementation gap.
+
+## Earlier priority after constructing hidden six-selector optima
 
 The six-selector field construction now finds and independently checks a nearest quadratic from densely mixed coefficients through 54 bits. The same field rule proves a three-way partition with zero, one or two wrong slice signs once four unaffected field pairs are available. A shuffled 66-bit refinement realizes the one-miss case. At every size at most ten field pairs carry the selector-pair/data coefficients after changing basis, so fourteen total pairs suffice for all such refinements. A shared, supplied field selector has a bounded syndrome summary even when composition depth grows. [Proof, resource bounds and remaining cases](hidden-six-selector-field.md)
 

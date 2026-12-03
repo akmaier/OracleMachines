@@ -36,6 +36,9 @@ class NativeSolution:
     missed_labels: tuple
     obstruction_rank: int
     clean_pairs_used: int
+    joint_template: tuple = ()
+    eligible_targets: int = 0
+    templates_tried: int = 0
 
 
 def from_pure(terms, copies, meter):
@@ -56,8 +59,116 @@ def insert(basis, word, coefficient, meter):
     return bool(remaining)
 
 
-def solve_refinement(phase, defects, copies, meter):
-    """Return a checked minimum-weight sign target when the available clean pairs realize it.
+JOINT_TEMPLATES = ((16,32),(32,),(8,32))
+
+
+def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weight):
+    """Fix one slope per pair and solve for both opposite slopes and the selector quadratic."""
+    logs,powers,traces = tables
+    occupied = 0
+    for point in defects:
+        occupied |= point
+    slot = ((occupied & -occupied).bit_length()-1)//6 if occupied else 0
+    meter.visit('locate_joint_field_direction',64*(6+(12*copies+63)//64))
+    if occupied >> (6*slot+6):
+        return None
+    values = [point >> (6*slot) for point in defects]
+    coefficients = {}
+    if occupied:
+        # Polynomial interpolation on K*. Retain the positive representative 63.
+        for exponent in range(1,64):
+            coefficient = 0
+            for t,value in enumerate(values):
+                if value:
+                    coefficient ^= powers[(logs[value]-exponent*logs[t])%63]
+            if coefficient:
+                coefficients[exponent] = coefficient
+        meter.visit('interpolate_one_field_direction',63*64*18)
+    if any(e.bit_count()>2 for e in coefficients):
+        return None
+    intrinsic = [e for e in coefficients if e.bit_count()==2 and not e & 1]
+    if len(intrinsic)>2:
+        return None
+    first = intrinsic[0] if intrinsic else 0
+    scale = coefficients.get(first,1)
+    # Normalize the forbidden cubic coefficient by changing the label to rho*t.
+    gamma = wanted & 63
+    log_rho = logs[gamma]//21 if gamma else 0
+    if gamma and powers[21*log_rho]!=gamma:
+        raise AssertionError('the forbidden cubic coefficient must lie in GF(4)')
+    log_scale = (logs[scale]-first*log_rho)%63
+    linear = [0]*6
+    for exponent,coefficient in coefficients.items():
+        if exponent.bit_count()==1:
+            for i in range(6):
+                linear[i] ^= powers[(logs[coefficient]+exponent*i)%63]
+
+    syndromes = set(binary_sums([row for row,_ in basis.values()]))
+    meter.reserve(2600)
+    errors = []
+    for missed in combinations(range(1,64),weight):
+        delta = wanted
+        for t in missed:
+            delta ^= checks[t]
+        if delta in syndromes:
+            meter.reserve(8)
+            errors.append((missed,sum(1 << t for t in missed)))
+        meter.visit('enumerate_optimal_field_targets',12+8*weight)
+    other_pair = 0 if slot//2 else 1
+    clean_slot = 2*other_pair
+    common, definitions = {}, []
+    def add(rows,columns,word,definition):
+        if insert(rows,word,1 << len(columns),meter):
+            columns.append(definition)
+    for mask in range(1,64):
+        if mask.bit_count()<=2:
+            add(common,definitions,six.truth((mask,)),('selector',mask))
+    for j in range(2,6):
+        exponent = 3+(1 << j)
+        for u in range(6):
+            word = sum(traces[powers[(u+logs[t]*exponent)%63]] << t for t in range(1,64))
+            add(common,definitions,word,(clean_slot+1,j,u))
+    meter.visit('build_common_cubic_span',64*(21*8+24*18))
+    if len(common)!=39:
+        raise AssertionError('one clean pair must span the 18 attainable cubic coefficients')
+    constant = phase & 1
+    target = phase ^ (((1 << 64)-1) if constant else 0)
+    for attempt,template in enumerate(JOINT_TEMPLATES,1):
+        fixed = linear.copy()
+        for exponent in template:
+            for i in range(6):
+                fixed[i] ^= powers[(log_scale+exponent*(log_rho+i))%63]
+        effective = [f^b for f,b in zip(values,binary_sums(fixed))]
+        variable, columns = common.copy(), definitions.copy()
+        for j in range(6):
+            exponents = [(logs[v]+((1 << j)-1)*logs[t])%63 if v else None
+                         for t,v in enumerate(effective)]
+            for u in range(6):
+                word = sum(traces[powers[(v+u)%63]] << t for t,v in enumerate(exponents) if v is not None)
+                add(variable,columns,word,(slot^1,j,u))
+        meter.visit('build_joint_slope_span',64*(36*18+6*16))
+        for missed,error in errors:
+            remainder,choice = six.reduce_word(target ^ error,variable,meter)
+            if remainder:
+                continue
+            slopes = [(fixed[i] << (6*slot)) | (powers[4*i%63] << (6*clean_slot)) for i in range(6)]
+            selector = [0] if constant else []
+            for bit in six.core.set_bits(choice):
+                definition = columns[bit.bit_length()-1]
+                if definition[0]=='selector':
+                    selector.append(definition[1])
+                else:
+                    right,j,u = definition
+                    for i in range(6):
+                        slopes[i] ^= powers[(u+i*(1 << j))%63] << (6*right)
+            meter.visit('decode_joint_field_slopes',64*(12+6*len(columns)))
+            return NativeSolution(six.truth(selector),tuple(slopes),missed,len(basis),
+                                  1 if occupied else 2,template,len(errors),attempt)
+    return None
+
+
+def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
+    """Construct a fit at the syndrome lower bound when either slope construction realizes it.
 
     phase and defects use canonical field labels. Each packed defect is the
     trace-linear coefficient on X_0,Y_0,X_1,Y_1,..., with affected pairs first.
@@ -116,6 +227,12 @@ def solve_refinement(phase, defects, copies, meter):
             break
         else:
             raise AssertionError('the five-bit quotient has covering radius two')
+
+        if joint_slopes:
+            with six.pencils.sums.workspace(meter):
+                joint = joint_fit(phase,defects,copies,meter,(logs,powers,traces),basis,wanted,check,size)
+            if joint is not None:
+                return joint
 
         slopes = [0]*6
         for bit in six.core.set_bits(chosen):

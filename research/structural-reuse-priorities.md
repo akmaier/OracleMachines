@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after ruling out coupling gains through seven essential bits
+## Current priority after certifying all eight-bit quartets
+
+Every best quadratic splits for any four independent cubic corrections of at most eight essential bits each. One recursively applied rule also settles any mixture of types 12, 15, 23 and 31 at every size. For arbitrary Boolean blocks, a separate all-size proof excludes every nonzero quadratic coupling whose interaction ranks on the edges of a supplied block tree are at most three. The three previously proposed correlation-80 examples are all type 25 under verified linear substitutions. [Classification, tree proof and physical benchmarks](eight-bit-cubic-coupling.md)
+
+**Next conjecture.** Test five copies of type 24. Across all five-block multisets 224 of 42,504 remain unresolved. For the repeated type a singleton cut must have rank four and a two-block cut must have rank four or five to evade the current bounds. Extend the quartet proof by checking which rank increments of the pair maps can coexist across all cuts. The single-block rank-four energy bound is attained, so improving that number in isolation cannot settle the case. Verify any numerical witness on the original blocks and track the cost of recognizing an admissible coupling description. Pairs with one eight-bit and one nine-bit block also remain open.
+
+## Earlier priority after ruling out coupling gains through seven essential bits
 
 One rule now proves that every best quadratic splits for a cubic of at most seven essential bits paired with any independent Boolean function. A 4,309-byte collection of subspace bases and witnesses covers all eleven nonzero types. For one seven-bit type, a static list of blockwise cuts needs exactly $2^m$ entries to cover the attaining twists on $m$ copies. A fixed two-choice rule generates the required cuts. Four densely mixed seven-bit donors were recovered within the recognition budget. Five densely mixed donors and the 49,280-clause raw fixture remain unresolved. [Proof, exact census and measured costs](cubic-slice-covers.md)
 

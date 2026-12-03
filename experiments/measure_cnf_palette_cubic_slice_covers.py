@@ -180,11 +180,15 @@ def donors():
     return catalog,dict(proof_bytes=len(data),decode_once_work=8*len(data),donors=costs)
 
 
-def mixed_product(names,k,mode,seed,catalog,*,table=False,perturb=False,indexed=True):
-    width = 7*len(names)
-    terms = tuple(term<<(7*i) for i,name in enumerate(names) for term in find.FAMILIES[name])
+def mixed_product(names,k,mode,seed,catalog,*,table=False,perturb=False,indexed=True,families=None):
+    families = find.FAMILIES if families is None else families
+    block_width = len(catalog[names[0]].law.forms)
+    if any(len(catalog[name].law.forms)!=block_width for name in names):
+        raise ValueError('benchmark expects blocks of equal width')
+    width = block_width*len(names)
+    terms = tuple(term<<(block_width*i) for i,name in enumerate(names) for term in families[name])
     poly,slope,groups,noise = study.fixture(k,terms,width,1,seed,mode,perturb=perturb)
-    repo = {n:q for n,q in catalog.items() if len(q.law.forms)==7}
+    repo = {n:q for n,q in catalog.items() if len(q.law.forms)==block_width}
     words = sum(q.words+5 for q in repo.values())
     setup = meter(words)
     index = study.sums.index_donors(repo.values(),setup) if indexed else None
@@ -231,7 +235,8 @@ def mixed_product(names,k,mode,seed,catalog,*,table=False,perturb=False,indexed=
     recovered = [labels[id(q)] for q in result.donors]
     if Counter(recovered)!=Counter(names):
         raise AssertionError('wrong mixture of scalar-center donors')
-    bias = prod(128-2*q.distance for q in result.donors)<<(k-width)
+    block_points = 1<<block_width
+    bias = prod(block_points-2*q.distance for q in result.donors)<<(k-width)
     distance = ((1<<k)-bias)//2
     count = prod(q.count for q in result.donors)
     if fresh['status']=='complete' and (distance,count)!=(fresh['distance'],fresh['count']):
@@ -242,7 +247,7 @@ def mixed_product(names,k,mode,seed,catalog,*,table=False,perturb=False,indexed=
     lift_work = 0
     outputs = set()
     for i in range(6):
-        choices = [(rng.randrange(len(q.seeds)),rng.randrange(128)) for q in result.donors]
+        choices = [(rng.randrange(len(q.seeds)),rng.randrange(block_points)) for q in result.donors]
         lift = meter(result.words+retained)
         quadratic = result.lift(choices,lift)
         lift_work = max(lift_work,lift.work)

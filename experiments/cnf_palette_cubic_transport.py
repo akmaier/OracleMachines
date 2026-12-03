@@ -39,6 +39,70 @@ def contraction_table(law,meter):
     return table,colors
 
 
+def incidence_signatures(table, colors, meter):
+    """Canonical vector colors from null contractions and colors of sums."""
+    n = len(colors)
+    signatures = []
+    for v,row in enumerate(table):
+        counts = Counter((c,colors[v^w],u==0) for w,(c,u) in enumerate(zip(colors,row)))
+        meter.visit('refine_tensor_directions',n*9+len(counts)*(4+len(counts).bit_length()))
+        signatures.append((colors[v],tuple(sorted(counts.items()))))
+    return signatures
+
+
+def packed_tensor_images(src, dst, sc, dc, basis, spans, meter):
+    """Intersect the allowed target directions for each existing span point at once."""
+    n = len(sc)
+    chunks = (n+63)//64
+    r = len(basis)
+    with indexed.workspace(meter):
+        palette = max(dc)+1
+        meter.reserve(n*(palette+3)*(chunks+2)+n*(r+6))
+        translated = [[0]*palette for _ in range(n)]
+        null = []
+        parity_masks = []
+        meter.visit('index_tensor_candidate_masks',n*n*(9+3*chunks))
+        for b,row in enumerate(dst):
+            nulls = character = 0
+            for w,value in enumerate(row):
+                bit = 1<<w
+                translated[b][dc[w^b]] |= bit
+                if not value:
+                    nulls |= bit
+                if parity(b&w):
+                    character |= bit
+            null.append(nulls)
+            parity_masks.append(character)
+        universal = (1<<n)-1
+
+        def extend(i,images,picked,occupied):
+            if i==r:
+                return images
+            v = basis[i]
+            possible = universal ^ occupied
+            for a,b in zip(spans[i],images):
+                possible &= translated[b][sc[v^a]]
+            for j,b in enumerate(picked):
+                a = basis[j]
+                possible &= null[b] if not src[a][v] else universal ^ null[b]
+                for k,c in enumerate(picked[:j]):
+                    odd = parity_masks[dst[b][c]]
+                    possible &= odd if parity(src[a][basis[k]] & v) else universal ^ odd
+            meter.visit('intersect_tensor_candidates',
+                        (len(images)+i+1)*(5+chunks)+i*i*(5+chunks))
+            for bit in set_bits(possible):
+                w = bit.bit_length()-1
+                extra = [y^w for y in images]
+                meter.visit('extend_tensor_candidate',len(extra)*(6+chunks)+3*i+4)
+                result = extend(i+1,images+extra,picked+[w],
+                                occupied | sum(1<<z for z in extra))
+                if result is not None:
+                    return result
+            return None
+
+        return extend(0,[0],[],1)
+
+
 def tensor_map(source,target,meter):
     """Find a linear pushforward preserving the cubic top, with both bases withheld."""
     r = len(source.forms)
@@ -59,6 +123,17 @@ def tensor_map(source,target,meter):
         meter.visit('partition_transfer_directions', 8*n)
         if Counter(sc)!=Counter(dc):
             return None
+        if r>=8:
+            # Share the palette so integer color comparisons transfer between the two bases.
+            with indexed.workspace(meter):
+                meter.reserve(2*n*(8+12*len(set(sc))**2))
+                palette = {}
+                def color(table,initial):
+                    return [palette.setdefault(key,len(palette))
+                            for key in incidence_signatures(table,initial,meter)]
+                sc,dc = color(src,sc),color(dst,dc)
+                if Counter(sc)!=Counter(dc):
+                    return None
         # Choose the next source direction with fewest candidates of equal
         # radical size and equal null-pair incidences with the current basis.
         basis = []
@@ -70,6 +145,12 @@ def tensor_map(source,target,meter):
         for i in range(r):
             outside = set(range(1,n)).difference(span)
             keys = {v:(sc[v],tuple(src[v][u]==0 for u in basis)) for v in outside}
+            if r>=8:
+                contractions = [src[a][b] for j,a in enumerate(basis) for b in basis[:j]]
+                meter.visit('select_constrained_basis',
+                            len(outside)*(5+4*len(span)+(4+words)*len(contractions)))
+                keys = {v:(key,tuple(parity(v & row) for row in contractions),
+                           tuple(sc[v^u] for u in span)) for v,key in keys.items()}
             sizes = Counter(keys.values())
             v = min(outside,key=lambda w:(sizes[keys[w]],w))
             meter.visit('choose_tensor_transfer_basis', n*(8+3*i)+len(span)*4)
@@ -108,7 +189,7 @@ def tensor_map(source,target,meter):
                             if result is not None:
                                 return result
             return None
-        result = extend(0,[0],[])
+        result = packed_tensor_images(src,dst,sc,dc,basis,spans,meter) if r>=8 else extend(0,[0],[])
         if result is None:
             return None
         lookup = dict(zip(span,result))

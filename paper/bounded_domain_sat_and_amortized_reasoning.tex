@@ -23343,6 +23343,33 @@ twist tuples. A single rule chooses the appropriate cut locally in each
 block. This lower bound concerns a particular certificate language for
 quadratic approximation of the SAT correction factor.
 
+\paragraph{Bounded interaction rank and eight-bit corrections.}
+A rank-three cross term pairs two vectors of signed fiber sums through
+the order-eight Walsh matrix. Every even sign on three bits is
+quadratic. An odd sign divided by six pairs with any coordinate atom
+with magnitude at most one, and two such odd atoms pair with magnitude
+at most $20/36$. Subtracting the smallest coordinate magnitude from an
+odd sign pattern decomposes each signed fiber vector into these atoms
+and coordinate atoms, with total mass bounded by its local optimum.
+The affine-difference lemma then gives strict loss for nonzero
+coupling. Induction on a supplied tree, allowing arbitrary quadratic
+twists in each subtree's boundary forms, extends strict loss to any
+number of Boolean blocks whenever every tree cut has rank at most three.
+
+For eight-bit cubic blocks we separately bounded unrestricted cross
+maps using the energies of Walsh spectra on affine frequency flats.
+Burnside's lemma gives 32 types, including 20 of essential rank eight.
+The single-block and product energy bounds certify 8,854 of the 8,855
+four-block multisets directly. For the last quartet, competing
+couplings would need rank four across every singleton and balanced
+cut, with nonzero pair maps of rank two. The 355 possible equality
+patterns of their incident image planes each violate at least one
+balanced cut. Thus all quartets split. Across five-block multisets,
+224 of 42,504 remain unresolved. Arbitrary mixtures of four specified
+types split at every size by the product energy bound. These
+conclusions describe optimal quadratic explanations of the correction
+factors used in the SAT compiler.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

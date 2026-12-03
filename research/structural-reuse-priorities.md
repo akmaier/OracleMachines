@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering recursive blocks
+## Current priority after separating rule count from retained memory
+
+One fixed rule answers a family of named SAT edits on $m$ copies of the same block, yet an exact online solver needs at least $m$ bits to distinguish all possible prefixes. All prefixes have the same verdict, terminal relation, length and a common satisfying assignment. The next edit can reveal any chosen bit. The versioned index reproduced all 256 answer profiles on eight copies and updated only three of 546 blocks on a depth-three clique repair. The checked raw SAT witness still exceeded the 2M work cap. [Proof, assumptions and matched costs](incremental-palette-blocks.md)
+
+Next test whether independent single-edit queries on a fixed clean hierarchy can use a precomputed root effect in constant time after linear acquisition. Compare query cost and storage with eager updates. Use the paired-edit counterexample to locate where a cumulative stream needs additional state, and account for recognition on fresh sources and model checking.
+
+## Earlier priority after recovering recursive blocks
 
 The projected solver now discovers two-terminal blocks, builds their exact relation and lifts models through any number of uniform expansion layers. Six local tables suffice for every clean depth. On the exact archived 28-vertex four-clique failure, it proved UNSAT in 7,906 operations and 2,245 logical words. A three-layer, 2,188-vertex repair was SAT after one pair deletion propagated through three enclosing blocks. At the higher raw caps, the new routes decided all twelve controls and the previous route decided six. The original caps still stopped all twelve before block recognition. [Proofs, costs and limits](recursive-palette-blocks.md)
 

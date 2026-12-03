@@ -58,6 +58,11 @@ def local_description(nodes, choices, denied, meter, reuse):
         edges.append(tuple(masks))
     if not reuse:
         return nodes, domains, tuple(edges)
+    return normalize(nodes, domains, edges, meter)
+
+
+def normalize(nodes, domains, edges, meter):
+    """Transport a local nine-mask description and preserve its witness coordinates."""
     meter.visit('find_block_frames', 42)
     pivot = next((i for i in range(3) if all(row[i] in MATCHINGS for row in edges)), None)
     anchor = next((j for j,row in enumerate(edges) if all(m in MATCHINGS for m in row)), None)
@@ -176,6 +181,11 @@ def restore(n, live, reduced, records, meter):
     model = [None]*n
     for v,c in zip(live,reduced):
         model[v] = c
+    lift_into(model, records, meter)
+    return model
+
+
+def lift_into(model, records, meter):
     for nodes,domains,table in records:
         a,b = (cols.index(model[v]) for v,cols in zip(nodes[:2],domains[:2]))
         meter.visit('lift_block_witness', 28)
@@ -184,4 +194,3 @@ def restore(n, live, reduced, records, meter):
             raise AssertionError('unextendible terminal pair')
         for v,cols,c in zip(nodes[2:],domains[2:],extension):
             model[v] = cols[c]
-    return model

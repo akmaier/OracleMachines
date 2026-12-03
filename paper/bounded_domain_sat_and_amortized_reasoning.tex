@@ -22463,6 +22463,48 @@ source recovery or relation extraction at the original caps. The ledger
 \path{experiments/results/cnf-palette-blocks/verification.json} records
 direct compilation, cached compilation, budget stops and witness costs.
 
+\subsection{One update rule with exponentially many distinguishable histories}
+
+Fix the two terminal colors of the preceding ternary block to $(0,2)$.
+Write $(u,c,v,d)$ for an exclusion of colors $c,d$ on vertices $u,v$.
+Consider three extra exclusions
+\[
+ A=(0,0,3,2),\qquad B=(1,2,3,1),\qquad C=(0,1,3,0).
+\]
+Each alone preserves all six terminal assignments of the unpinned
+block. At the pinned terminals the clean block already excludes color
+zero at spoke 3. Adding both $A$ and $B$ excludes its two remaining
+colors. The assignment $(0,2,1,1,1,2)$ satisfies $A$ and $C$ together,
+and $(0,2,1,2,1,2)$ satisfies $B$ and $C$ together.
+
+Attach $m$ disjoint private copies to the same pinned terminals. Encode
+a string $s$ by adding $A$ in copy $i$ if $s_i=1$ and $C$ otherwise,
+in a fixed order. Every prefix of length $m$ has the same verdict
+and admits the same full model, given by the first displayed witness
+in each copy. Adding $B$ to copy $i$ now gives UNSAT exactly when
+$s_i=1$. Distinct strings must therefore lead to distinct retained
+states for any exact online solver that cannot reread past operations
+for free. This gives $2^m$ states, or $m$ bits of history. For the
+promised single next probe a fixed rule storing those bits suffices.
+Unbounded state requirements here coexist with a finite rule
+description. The bound concerns this input protocol.
+
+Independent enumeration found 30 individually neutral additions.
+Of their 435 pairs, 30 jointly lose one terminal assignment.
+Every unequal terminal pair occurs as such a loss. The dynamic index
+reproduced all 256 response profiles on eight parallel copies. On a
+fixed hierarchy of depth $d$, a named edit can update its local
+extension witnesses and at most one enclosing table per layer.
+One deletion in the clean uniform family changes $d$ distinct tables,
+requiring $d$ writes if they are eagerly materialized. On the
+2,188-vertex projected four-clique, the initial query and four edits
+took 797,733 operations including acquisition and full positive model
+checking, compared with 2,401,954 for five cold solves. On the
+580,481-clause raw source the SAT repair took 2,825 operations through
+decision after acquisition and 2,387,361 through model verification.
+The ledger is
+\path{experiments/results/cnf-palette-block-stream/verification.json}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

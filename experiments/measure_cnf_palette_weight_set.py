@@ -15,27 +15,33 @@ SIGNED = [(3,3),(4,3),(4,6),(4,17),(4,0),(5,9),(5,6),(5,33),
 
 
 def fixture(k, kind, seed):
+    special = {'changed center':12,'changed output':3,'asymmetric edit':9,'one row':3}
+    profile = special.get(kind, kind)
+    def correction(x, data):
+        value = (profile >> x.bit_count()) & 1
+        if kind == 'one row':
+            return value ^ (not any(data))
+        if kind in ('changed center','changed output','asymmetric edit'):
+            return value ^ (x == 1)
+        return value
+    return scopes_from_correction(k, seed, correction)
+
+
+def scopes_from_correction(k, seed, correction):
     rng = Random(seed)
     labels = rng.sample(range(4*(k+1)),4*(k+1))
     rows = []
-    special = {'changed center':12,'changed output':3,'asymmetric edit':9,'one row':3}
-    profile = special.get(kind, kind)
     for data in product(range(4),repeat=k):
         x = sum((digit//2) << i for i,digit in enumerate(data))
         low = sum(digit%2 for digit in data)%2
-        correction = (profile >> x.bit_count()) & 1
-        if kind == 'one row':
-            correction ^= not any(data)
-        elif kind in ('changed center','changed output','asymmetric edit'):
-            correction ^= x == 1
-        y = 2*(x.bit_count()%2) + (low ^ correction)
+        y = 2*(x.bit_count()%2) + (low ^ correction(x, data))
         rows.append(tuple(sorted(labels[4*i+v] for i,v in enumerate((*data,y)))))
     rng.shuffle(rows)
     return rows,labels
 
 
-def signed_fixture(b,kind,seed):
-    rows,labels = fixture(b-1,kind,seed)
+def signed_fixture(b,kind,seed,make_scopes=fixture):
+    rows,labels = make_scopes(b-1,kind,seed)
     raw,choices = base.encode_signed_scopes(4*b,rows,Random(2356231+seed))
     return raw,[choices[v] for v in labels]
 

@@ -23069,6 +23069,40 @@ An asymmetric edit required explicit factors and raised the total from
 the common decoder's storage allowance. The proofs, census and exact
 read-once message bounds appear in \path{research/hidden-weight-sets.md}.
 
+\paragraph{The minimum number of exchangeable groups.}
+Partition the counted coordinates into disjoint nonempty groups and let the
+correction depend on the Hamming weight of each group. On the even upper
+parity plane join $i,j$ precisely when
+$f(a)\mathbin\oplus f(a\mathbin\oplus e_i\mathbin\oplus e_j)$ is constant
+on at least one of the two diagonals $a_i\mathbin\oplus a_j=q$.
+The successful diagonal and its value specify the relative input orientation
+and affine slope for a swap. Choose these along a spanning tree of each
+component. The corrected function is invariant under the tree transpositions
+and thus under all permutations of the component. Conversely, every pair
+in a counted group must pass the test. Omitting a singleton shore removes
+one component. Omitting any other shore leaves the number of components
+unchanged. This yields the exact minimum for every output in
+$O(k^2 2^k)$ indexed operations on the supplied quotient.
+
+At four inputs, the 65,536 possible corrections split into 3,648, 40,000,
+15,360 and 6,528 tables needing one through four counts respectively.
+They give 6, 11, 2 and 2 types up to arbitrary symbol and shore permutations.
+On the earlier five-input asymmetric edit, two counters reduced acquisition
+and 90 checked queries from 17,027,159 operations with explicit factors to
+5,920,098. A second edit requires three counters. The two-counter route
+then uses explicit factors and pays the additional recognition cost.
+
+An unbounded obstruction comes from the quadratic correction summing
+adjacent upper-bit products on a cycle of $k+1$ shores. A pair is compatible
+precisely when its two graph neighborhoods agree or are complements
+outside the pair. For $k\ge6$ each pair on the cycle has both a discrepancy
+and an agreement. Every output therefore leaves all $k$ counters necessary.
+A segment in a supplied cycle order has a 16-state summary consisting of
+its first and last upper bits, upper parity, and low parity corrected by
+its internal edges. Concatenation adds one cross-edge product and closing
+the cycle adds one more. This composition works for any cycle length.
+Proofs and independent checks appear in \path{research/hidden-count-groups.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

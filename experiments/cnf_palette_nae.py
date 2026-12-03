@@ -129,7 +129,8 @@ def compile_signed_nae(clauses, meter, *, scheme='abelian'):
     arithmetic = {'explicit':None, 'cyclic':boundary.generators.recover_cyclic,
                   'abelian':boundary.abelian.recover, 'abelian-table':boundary.abelian.recover_table,
                   'group':boundary.ordered_group.recover, 'latin-tree':boundary.latin_tree.recover,
-                  'count-layer':boundary.count_layer.recover, 'weight-set':boundary.weight_set.recover}
+                  'count-layer':boundary.count_layer.recover, 'weight-set':boundary.weight_set.recover,
+                  'block-counts':boundary.block_counts.recover}
     if scheme not in arithmetic:
         raise ValueError('unknown NAE evaluator')
     with indexed.workspace(meter):

@@ -22,6 +22,20 @@ class CountLayer:
         return count_point(self.inputs, weights, colors, meter)
 
 
+def advance_counts(even, odd, colors, i, color, step):
+    """Propagate the two low parities on one shore, shifting on an upper one."""
+    a,b,c,d = colors[4*i:4*i+4]
+    next_even = (even if a == color else 0) | (odd if b == color else 0)
+    next_odd = (odd if a == color else 0) | (even if b == color else 0)
+    if c == color:
+        next_even |= even << step
+        next_odd |= odd << step
+    if d == color:
+        next_even |= odd << step
+        next_odd |= even << step
+    return next_even, next_odd
+
+
 def count_point(k, weights, colors, meter):
     """Test a complete coloring using the selected bits of a weight mask."""
     if len(colors) != 4*(k+1):
@@ -45,15 +59,7 @@ def count_point(k, weights, colors, meter):
             for i in range(k):
                 active_limbs = (min(i+1,cap)+64)//64
                 meter.visit('propagate_count_weights', 24 + 14*active_limbs)
-                a, b, c, d = colors[4*i:4*i+4]
-                next_even = (even if a == color else 0) | (odd if b == color else 0)
-                next_odd = (odd if a == color else 0) | (even if b == color else 0)
-                if c == color:
-                    next_even |= even << 1
-                    next_odd |= odd << 1
-                if d == color:
-                    next_even |= odd << 1
-                    next_odd |= even << 1
+                next_even, next_odd = advance_counts(even, odd, colors, i, color, 1)
                 if i >= cap:
                     meter.visit('fold_count_overflow', 8*limbs)
                     if next_even & overflow:
@@ -149,7 +155,7 @@ def recover(scopes, arity, meter):
     return recover_count_rule(scopes, arity, meter, layer_descriptions, CountLayer)
 
 
-def recover_count_rule(scopes, arity, meter, descriptions, evaluator):
+def recover_count_rule(scopes, arity, meter, descriptions, evaluator=None):
     k = arity-1
     if k < 2 or len(scopes).bit_length() != 2*k+1 or len(scopes) != 1 << (2*k):
         return None
@@ -201,5 +207,6 @@ def recover_count_rule(scopes, arity, meter, descriptions, evaluator):
                         ordered[2*(hi ^ ((center >> i) & 1)) + lo] = v
                     groups.append(ordered)
                 groups.append(groups.pop(omitted))
-                return tuple(v for group in groups for v in group), evaluator(k,parameter)
+                law = evaluator(k,parameter) if evaluator is not None else parameter
+                return tuple(v for group in groups for v in group), law
     return None

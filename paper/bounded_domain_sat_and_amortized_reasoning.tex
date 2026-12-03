@@ -22357,6 +22357,59 @@ budget stops came during raw coordinate recovery.  The artifact
 vertex orders, every resource stop, and the distinguishing assignments
 audit through $k=16$.
 
+\subsection{Sparse matching deletions and a degree-three decision boundary}
+
+Suppose at most $e$ forbidden pairs are deleted from perfect
+cover-to-exterior matchings, touching at most $h$ labeled cover vertices
+out of $k$. The worst-case minimum number of original exterior vertices
+preserving every cover assignment is
+$\Theta(k^2+\min\{e,hk^2\})$ as $k$ grows. To see the upper bound, use
+the preceding parity basis on fully matched triples within each exterior
+vertex. Each remaining obstruction uses one blocker per exterior color
+and includes a damaged cover vertex. Its partial assignment uses at most
+three cover vertices. There are at most
+$\sum_{i=1}^{3}3^i[\binom{k}{i}-\binom{k-h}{i}]$ distinct such
+assignments. Marking one vertex for each new obstruction adds at most
+this many vertices and at most $e$.
+
+For the matching lower bound, take disjoint cover sets $A,B,C$ with
+$|A|=\min(h,\lfloor k/3\rfloor)$ and split the remaining vertices
+evenly between $B$ and $C$. For each of up to $e$ selected triples
+$(i,j,\ell)\in A\times B\times C$, attach a vertex by three identity
+matchings and delete the single forbidden pair $(1,1)$ at $i$.
+Set all of $A$ to 1 except $i=0$, and set $j=1$, $\ell=2$ with the
+remaining variables in $B\cup C$ zero. Only the selected triple blocks
+all three exterior colors. Every selected vertex is indispensable. The
+undamaged quadratic family provides the other term. At $k=24$, we
+verified distinguishing assignments for all 132 exterior vertices with
+one damaged cover coordinate and all 512 with eight. Direct scanning
+cost less than either compiled method on all 30 one-shot supplied-cover
+controls. On the twelve shuffled raw controls, six finished at the
+original caps and all twelve at the higher caps.
+
+The decision problem is already NP-complete with no deletions at all,
+even on bipartite graphs with exterior degree three and cyclic edge
+permutations. At exterior degree at most two every cover assignment
+extends when both shores are independent. For the degree-three reduction,
+take an edge of a graph 3-colorability instance~\citep{GareyJohnsonStockmeyer1976}
+with terminal values $x,y$. Add a private $z$ on the same shore and three
+private exterior vertices indexed by $j=0,1,2$. At vertex $j$ the three
+neighbors forbid $x$, $y+s_j$, and $z-s_j-j$ modulo three, where
+$(s_0,s_1,s_2)=(1,1,2)$. If $x=y$, vertex $j$ blocks exactly $z=x+j$,
+so there is no extension. Otherwise some $s_j$ makes the first two
+forbidden colors equal. Each of the remaining vertices can exclude
+at most one $z$, leaving an extension. Fresh copies for all $m$ edges
+therefore realize arbitrary graph 3-colorability with $4m$ extra vertices
+and $9m$ matched edges. A full assignment is checked in linear time.
+Correspondence homomorphisms provide the general setting~\citep{FederHellCorrespondence}.
+
+An exhaustive enumeration of all 729 local assignments gave, by terminal
+pair, extension counts with rows $(0,2,4)$, $(4,0,2)$ and $(2,4,0)$.
+The encoded four-clique had zero models in the supplied-block audit.
+The general projected solver reached its frontier storage cap on the
+same 28-vertex graph. The ledgers and independent checks are in
+\path{experiments/results/cnf-palette-damage/verification.json}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -22432,6 +22485,16 @@ Caching shows how to reuse exact answers. Certification with terminating fallbac
 \small
 \raggedright
 \begin{thebibliography}{99}
+
+\bibitem[Garey et~al.(1976)]{GareyJohnsonStockmeyer1976}
+M.~R. Garey, D.~S. Johnson, and L.~Stockmeyer.
+Some simplified NP-complete graph problems.
+\emph{Theoretical Computer Science} 1(3), 237--267, 1976.
+\url{https://doi.org/10.1016/0304-3975(76)90059-1}.
+
+\bibitem[Feder and Hell(2018)]{FederHellCorrespondence}
+T.~Feder and P.~Hell. Complexity of Correspondence Homomorphisms.
+arXiv:1703.05881v2, 2018. \url{https://arxiv.org/abs/1703.05881}.
 
 \bibitem[Jansen and Pieterse(2018)]{JansenPieterseColor}
 B.~M.~P. Jansen and A.~Pieterse.

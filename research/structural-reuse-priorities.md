@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after conditioning on a vertex cover
+## Current priority after testing deletions from perfect matchings
+
+A fixed four-private-vertex construction represents an ordinary graph inequality using only cyclic perfect matchings on a bipartite graph. Every cover assignment extends at exterior degree two. At exterior degree three the decision problem already includes all of graph 3-colorability. The separate cost of retaining every cover-assignment answer is now sharp under sparse edits. For cover size $k$, at most $e$ deletions touching at most $h$ cover vertices give a worst-case representative count of $\Theta(k^2+\min(e,hk^2))$. On all 30 supplied-cover controls, direct scanning was cheaper for a single decision than compiling either representation. [Constructions, checks and matched costs](palette-matching-deletions.md)
+
+Next recover small private blocks with two terminals from the projected graph without supplying their membership. Reuse an exact terminal relation, reconstruct a source model, and compare with the current frontier on graph-coloring gadgets, their single-pair edits and ambiguous or overlapping candidates. The 28-vertex encoding of the four-clique exhausted frontier storage. Count recognition and generation, and keep the cost of solving the residual graph visible.
+
+## Earlier priority after conditioning on a vertex cover
 
 A fixed cover of three private three-choice vertices gives one exact rule for arbitrarily many independent outside vertices. Among schemes that retain original exterior vertices and preserve every cover assignment, the sharp worst-case counts grow quadratically for perfect matchings and cubically for partial matchings. On a projected graph with 1,024 outside vertices, six representatives sufficed on the obstruction and its one-clause repair. The direct scan was cheaper in reverse order. On raw shuffled inputs, coordinate recovery consumed the entire original budget in four of twelve cases. [Proofs, counterexamples and costs](palette-vertex-cover.md)
 

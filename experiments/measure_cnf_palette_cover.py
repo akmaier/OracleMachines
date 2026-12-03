@@ -25,11 +25,12 @@ def blockers(k, n, relations):
     return by_vertex
 
 
-def raw_case(size, full, omit, seed):
-    n = 3+size
+def raw_case(size, full, omit, seed, *, k=3, schemes=SCHEMES, expected=None):
+    n = k+size
     relations, names = prior.rename(n, full, seed)
     raw, matrix = base.colors.from_conflicts(n,3,sorted(relations),seed+293)
-    expected = 'unsat' if omit is None else 'sat'
+    if expected is None:
+        expected = 'unsat' if omit is None else 'sat'
     if omit is not None:
         u,c,v,d = omit
         key = (u,names[u][c],v,names[v][d])
@@ -40,9 +41,9 @@ def raw_case(size, full, omit, seed):
         raw.pop(positions[0])
         relations.remove(key)
     base.check_recovery(raw,matrix,n,relations)
-    exterior = blockers(3,n,relations)
+    exterior = blockers(k,n,relations)
     extensions = 0
-    for assignment in product(range(3),repeat=3):
+    for assignment in product(range(3),repeat=k):
         fixed = set(enumerate(assignment))
         options = [next((d for d,blocked in enumerate(colors) if fixed.isdisjoint(blocked)),None)
                    for colors in exterior]
@@ -57,7 +58,7 @@ def raw_case(size, full, omit, seed):
                source=base.colors.previous.stars.old.rectangles.digest(raw), expected=expected)
     for label,limits in [('nominal',base.NOMINAL),('scaling',base.SCALING)]:
         out[label] = {}
-        for scheme in SCHEMES:
+        for scheme in schemes:
             row = prior.rule.solve(raw,limits,scheme=scheme)
             if row['verdict'] not in (expected,'open') or row['work'] != sum(row['stages'].values()):
                 raise ValueError('raw verdict or accounting disagrees')

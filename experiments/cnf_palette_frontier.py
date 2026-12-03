@@ -265,7 +265,7 @@ def projected_model(choices, graph, denied, meter, info, advance, *, scheme, ord
             else:
                 domains, neighbors = choices, graph
             cover = None
-            if scheme in ('cover-scan', 'cover-cubes', 'cover-rank'):
+            if scheme in covering.SCHEMES:
                 advance('find_cover')
                 with linked.workspace(meter):
                     cover = covering.find_cover(neighbors, meter)
@@ -274,7 +274,8 @@ def projected_model(choices, graph, denied, meter, info, advance, *, scheme, ord
             if cover is not None and len(cover) <= covering.QUERY_LIMIT:
                 advance('cover')
                 info['method'] = scheme
-                core_model = covering.decide(cover, domains, neighbors, denied, meter, info, scheme)
+                core_model = covering.decide(cover, domains, neighbors, denied, meter, info, scheme,
+                                             profile=scheme=='cover-mixed')
             else:
                 info['method'] = 'frontier'
                 core_model = ordered(domains, neighbors)
@@ -290,7 +291,7 @@ def solve(source, limits, *, order_policy='layers', merge=True, scheme='frontier
     """Return a checked verdict or an explicit recognition/resource boundary."""
     if order_policy not in ('layers', 'input'):
         raise ValueError('unknown order policy')
-    if scheme not in ('frontier', 'transport', 'peel-transport', 'cover-scan', 'cover-cubes', 'cover-rank'):
+    if scheme not in ('frontier', 'transport', 'peel-transport', *covering.SCHEMES):
         raise ValueError('unknown palette scheme')
     info = dict(verdict='open', stages={})
     try:

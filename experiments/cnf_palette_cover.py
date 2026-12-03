@@ -4,6 +4,7 @@ from itertools import combinations, product
 
 # Query policy. The projection bounds themselves hold for every cover size.
 QUERY_LIMIT = 6
+SCHEMES = ('cover-scan', 'cover-cubes', 'cover-rank', 'cover-mixed')
 
 
 def find_cover(graph, meter):
@@ -48,7 +49,7 @@ def find_cover(graph, meter):
     return tuple(sorted(best))
 
 
-def exterior_signature(v, cover_index, choices, graph, denied, meter):
+def exterior_signature(v, cover_index, choices, graph, denied, meter, incomplete=None):
     """Three lists of cover values, one list blocking each exterior color."""
     degree = len(graph[v])
     meter.visit('read_exterior_relation', 8+(36+3*degree.bit_length())*degree)
@@ -57,6 +58,7 @@ def exterior_signature(v, cover_index, choices, graph, denied, meter):
     for u in sorted(graph[v]):
         base = 3*cover_index[u]
         hits = [0,0,0]
+        bijective = True
         for c, left in enumerate(choices[u]):
             count = 0
             for d, right in enumerate(choices[v]):
@@ -65,9 +67,11 @@ def exterior_signature(v, cover_index, choices, graph, denied, meter):
                     hits[d] += 1
                     count += 1
             if count != 1:
-                perfect = False
-        if hits != [1,1,1]:
+                bijective = False
+        if not bijective or hits != [1,1,1]:
             perfect = False
+            if incomplete is not None:
+                incomplete.add(cover_index[u])
     return tuple(sorted(tuple(sorted(group)) for group in groups)), perfect
 
 
@@ -109,7 +113,24 @@ def mark_equations(groups, basis, meter):
     return added
 
 
-def representatives(cover, exterior, choices, graph, denied, meter, info, *, parity):
+def mark_mixed(groups, incomplete, seen, basis, meter):
+    """Use parity on complete incidences and partition other blockers by first damaged color."""
+    good, damaged = [[], [], []], [[], [], []]
+    meter.visit('partition_palette_blockers', 12+5*sum(map(len,groups)))
+    for color, group in enumerate(groups):
+        for code in group:
+            target = damaged if code//3 in incomplete else good
+            target[color].append(code)
+    added = mark_equations(good, basis, meter)
+    for color in range(3):
+        # Groups before the first damaged blocker must come from complete edges.
+        factors = [*good[:color], damaged[color], *groups[color+1:]]
+        if all(factors) and mark_cubes(factors, seen, meter):
+            added = True
+    return added
+
+
+def representatives(cover, exterior, choices, graph, denied, meter, info, *, parity, split=False):
     """Retain a source vertex for every new obstruction or independent equation."""
     k = len(cover)
     meter.reserve(28*(k+1) + 4*((1+9*k*(k-1)//2+63)//64))
@@ -117,8 +138,13 @@ def representatives(cover, exterior, choices, graph, denied, meter, info, *, par
     index = {v:i for i,v in enumerate(cover)}
     kept, seen, basis, cache = [], set(), {}, set()
     hits = 0
+    if split:
+        meter.reserve(16*(k+1))
     for v in exterior:
-        groups, perfect = exterior_signature(v, index, choices, graph, denied, meter)
+        incomplete = set() if split else None
+        if split:
+            meter.visit('classify_palette_incidences', 2+3*len(graph[v]))
+        groups, perfect = exterior_signature(v, index, choices, graph, denied, meter, incomplete)
         # Cache only signatures that contributed a representative. Dropping this
         # cache changes preprocessing cost but leaves the projection identical.
         size = sum(map(len,groups))
@@ -128,6 +154,8 @@ def representatives(cover, exterior, choices, graph, denied, meter, info, *, par
             continue
         if parity and perfect:
             added = mark_equations(groups, basis, meter)
+        elif split and len(graph[v])-len(incomplete) >= 3:
+            added = mark_mixed(groups, incomplete, seen, basis, meter)
         else:
             added = mark_cubes(groups, seen, meter)
         if added:
@@ -152,7 +180,8 @@ def extend(model, vertices, choices, graph, denied, meter):
     return True
 
 
-def decide(cover, choices, graph, denied, meter, info, policy):
+def decide(cover, choices, graph, denied, meter, info, policy, *, profile=False):
+    start = meter.work
     n = len(graph)
     k = len(cover)
     meter.reserve(12*n + 4*k*k + 16)
@@ -162,12 +191,16 @@ def decide(cover, choices, graph, denied, meter, info, policy):
     if any(not graph[v] <= inside for v in exterior):
         raise ValueError('invalid-vertex-cover')
     internal = [(u,v) for u,v in combinations(cover,2) if v in graph[u]]
+    bound = meter.work
     check = exterior
     if policy != 'cover-scan':
         check = representatives(cover, exterior, choices, graph, denied, meter, info,
-                                parity=policy=='cover-rank')
+                                parity=policy in ('cover-rank','cover-mixed'), split=policy=='cover-mixed')
     model = [None]*n
     info.update(cover_assignments=0, exterior=len(exterior))
+    compiled = meter.work
+    if profile:
+        info.update(bind_work=bound-start, compile_work=compiled-bound, lift_omitted_work=0)
     for values in product(*(choices[v] for v in cover)):
         meter.visit('try_cover_assignment', 3+3*k+3*len(internal))
         info['cover_assignments'] += 1
@@ -176,10 +209,15 @@ def decide(cover, choices, graph, denied, meter, info, policy):
         if any((model[u],model[v]) in denied for u,v in internal):
             continue
         if extend(model, check, choices, graph, denied, meter):
+            found = meter.work
             if len(check) != len(exterior):
                 kept = set(check)
                 meter.visit('locate_omitted_vertices', 2*(len(exterior)+len(check)))
                 if not extend(model, (v for v in exterior if v not in kept), choices, graph, denied, meter):
                     raise AssertionError('representative cover model failed to lift')
+            if profile:
+                info.update(query_work=found-compiled, lift_omitted_work=meter.work-found)
             return model
+    if profile:
+        info['query_work'] = meter.work-compiled
     return None

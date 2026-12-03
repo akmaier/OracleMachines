@@ -68,7 +68,7 @@ def gram_sum(rows, slope, offset, run):
 def check_source(poly, affine, constant, fit, selectors, run):
     """Substitute the selector pivots directly into the source ANF and proposed fit."""
     k = poly.arity - 1
-    if (fit.edges.arity != poly.arity or len(selectors) not in (2, 3)
+    if (fit.edges.arity != poly.arity or len(selectors) not in (2, 3, 4, 6)
             or any(v <= 0 or v.bit_length() > k for v in selectors)):
         raise ValueError('incompatible physical fit or selector coordinates')
     width = len(selectors)
@@ -79,7 +79,9 @@ def check_source(poly, affine, constant, fit, selectors, run):
     with pencils.sums.workspace(run):
         # Stream the original terms. A cubic coefficient needs only one bit in
         # a packed row for its two smaller indices, even if it later cancels.
-        run.reserve((comb(d, 2) + 2*k*k + 15*k + 48) * (3 + limbs))
+        # Sixty-four slices can require more rows than the old quadratic allowance.
+        extra_rows = max(0, labels*d - 2*k*k)
+        run.reserve((comb(d, 2) + 2*k*k + extra_rows + 15*k + 48) * (3 + limbs))
         run.visit('read_original_and_lift', (len(poly.terms) + k*k + 10) * (6 + limbs))
         section = {0:0}
         pivots = []

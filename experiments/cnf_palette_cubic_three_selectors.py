@@ -36,19 +36,27 @@ def first_optimum(slices, meter):
     raise AssertionError('a quadratic with this mixed coefficient must have a zero')
 
 
-def alignment_equation(slices, meter):
-    """ANF of the parity of the eight sign bits as a quadratic in three data slopes."""
-    if slices.selector_bits != 3:
-        raise ValueError('three selectors required')
+def alignment_equation(slices, meter, *, labels=None):
+    """Interpolate a weighted slice-sign parity as a quadratic in mixed slopes."""
+    width = slices.selector_bits
+    if width not in (3, 4, 6):
+        raise ValueError('three, four or six selectors required')
+    label_count = len(slices.polars)
+    if labels is None:
+        labels = (1 << label_count) - 1
+    if labels < 0 or labels.bit_length() > label_count:
+        raise ValueError('invalid label weights')
     d = slices.data_bits
-    limbs = (3*d + 63)//64
+    limbs = (width*d + 63)//64
     axes = tuple(1 << i for i in range(d))
     with sums.workspace(meter):
-        meter.reserve((18*d + 32)*(3 + limbs))
-        rows = [0] * (3*d)
+        meter.reserve(((12+2*width)*d + 32)*(3 + limbs))
+        rows = [0] * (width*d)
         slope = 0
-        offset = slices.offsets[0]
-        for t in range(1, 8):
+        offset = slices.offsets[0] if labels & 1 else 0
+        for t in range(1, label_count):
+            if not labels & (1 << t):
+                continue
             polar = pencils.xor_rows(slices.polars[0], slices.polars[t], meter, limbs)
             linear = slices.slopes[0] ^ slices.slopes[t]
             offset ^= pencils.quadratic_sum(polar, linear, slices.offsets[t], meter) < 0
@@ -196,20 +204,23 @@ class ThreeSelectorOptima:
     def lift(self, index, meter):
         if not 0 <= index < self.count:
             raise ValueError('three-selector quadratic index out of range')
-        d = self.slices.data_bits
-        side = index & 7
         packed = self.aligned.decode(index >> 3, meter)
-        # Translate the selector label of the residual error from zero to side.
-        slopes = self.slices.slopes
-        masks = []
-        for j in range(3):
-            change = slopes[0] ^ slopes[side] ^ slopes[1 << j] ^ slopes[side ^ (1 << j)]
-            masks.append(change ^ ((packed >> (d*j)) & ((1 << d)-1)))
-        meter.visit('translate_alignment_slice', 18 + 12*((d+63)//64))
-        fit = self.slices.try_lift(side, masks, meter)
-        if fit is None:
-            raise AssertionError('decoded a mixed slope outside the alignment quadric')
-        return fit
+        return lift_from_zero(self.slices, index & 7, packed, meter)
+
+
+def lift_from_zero(slices, side, packed, meter):
+    """Translate a certified label-zero fit to another flat slice."""
+    d = slices.data_bits
+    slopes = slices.slopes
+    masks = []
+    for j in range(slices.selector_bits):
+        change = slopes[0] ^ slopes[side] ^ slopes[1 << j] ^ slopes[side ^ (1 << j)]
+        masks.append(change ^ ((packed >> (d*j)) & ((1 << d)-1)))
+    meter.visit('translate_alignment_slice', slices.selector_bits*(6+4*((d+63)//64)))
+    fit = slices.try_lift(side, masks, meter)
+    if fit is None:
+        raise AssertionError('decoded mixed slopes outside the alignment conditions')
+    return fit
 
 
 def compile_family(slices, meter):

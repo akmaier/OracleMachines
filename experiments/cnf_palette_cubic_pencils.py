@@ -68,10 +68,16 @@ class SelectorSlices:
         return len(self.forms) - self.selector_bits
 
     @property
-    def correlation(self):
+    def correlation_bound(self):
         d = self.data_bits
         score = (1 << d) + ((len(self.polars) - 1) << (d // 2))
         return score << (self.background.edges.arity - 1 - len(self.forms))
+
+    @property
+    def correlation(self):
+        if self.selector_bits > 4:
+            raise ValueError('attainment of the slice bound requires a separate certificate')
+        return self.correlation_bound
 
     @property
     def distance(self):
@@ -106,6 +112,25 @@ class SelectorSlices:
                 signs.append(int(score < 0))
             if self.selector_bits == 3 and sum(signs) % 2:
                 return None
+            if self.selector_bits == 4:
+                # The dual of quadratic truth tables on four bits is the affine code.
+                syndrome = 0
+                for label, negative in enumerate(signs):
+                    if negative:
+                        syndrome ^= 16 | label
+                meter.visit('check_five_sign_parities', 5*len(signs))
+                if syndrome:
+                    return None
+            if self.selector_bits > 4:
+                coefficients = list(signs)
+                for i in range(self.selector_bits):
+                    bit = 1 << i
+                    for t in range(len(signs)):
+                        if t & bit:
+                            coefficients[t] ^= coefficients[t ^ bit]
+                meter.visit('interpolate_selector_signs', self.selector_bits*len(signs)*6)
+                if any(c and t.bit_count()>2 for t,c in enumerate(coefficients)):
+                    return None
             rows = list(self.background.edges.neighbors)
             slope = self.background.slope ^ sums.combine(self.forms, linear, meter, limbs)
             for i, row in enumerate(self.polars[side]):
@@ -145,8 +170,8 @@ def recover(law, meter, *, slope=0, constant=0):
 
 def recover_slices(law, width, meter, *, slope=0, constant=0):
     """Certify the common data space and all pairwise full-rank differences."""
-    if width not in (2, 3):
-        raise ValueError('supported selector widths are two and three')
+    if width not in (2, 3, 4, 6):
+        raise ValueError('supported selector widths are two, three, four and six')
     if slope < 0 or slope.bit_length() >= law.arity or constant not in (0, 1):
         raise ValueError('invalid physical affine binding')
     r = len(law.forms)

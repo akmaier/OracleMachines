@@ -6,6 +6,14 @@ scheduled around noon Europe/Berlin. The hourly OracleMachines investigation
 remains guided by our own gap analysis. External results are leads, not imported
 axioms or a replacement research agenda.
 
+## 3 December 2026 — separating rule count from representation size
+
+The hourly research focus is now uniform composition as SAT instances grow. Capelli, Choi, Mengel, Muñoz and Van den Broeck study tree decision diagrams and relate bottom-up compilation to factor width. Their comparison with ordered binary decision diagrams motivates measuring the same query both as a table and as a tree of factors. Our current two-edit experiment uses ternary relations on a particular recovered hierarchy. Applying the paper’s more general representation would require a translation and a separate cost comparison. [alphaXiv record](https://www.alphaxiv.org/abs/2604.05537) · [Authors’ preprint](https://arxiv.org/abs/2604.05537)
+
+The pequalnp edge-function note gives a small example of the same methodological distinction. On a four-cycle, an assignment selects both ends of an edge exactly when it selects a vertex on each shore. Checking all 16 Boolean assignments reproduces the identity $(x_0 \lor x_2) \land (x_1 \lor x_3)$. This verifies the factored expression used here as an analogy. The circuit lower bound in their note uses its own specified gate model and plays no role in our SAT argument. [Project note, §6](https://pequalnp.com/papers/note-1)
+
+Our concrete follow-up is to compare explicit joint tables with shared factors while increasing how many leaf constraints a query changes. The measured depth-three cases already demonstrate that cheap table queries can take too many requests to recover setup cost. [Local proofs and matched workload](joint-edit-palette-profiles.md)
+
 ## 2 December 2026 — which training clauses still identify a renamed row?
 
 **Up to eight pairs of training clauses recovered the original row order on all 36 asymmetric targets.** The same rule left all 36 symmetric controls tied. The previous bank-only ordering matched the generating map on 16 of the asymmetric cases. The archived patch already places the columns correctly up to a row exchange. This audit scores those two candidate row orders. It selects evidence using the actual training formula, and only consults the withheld renaming after scoring. It is an offline comparison, with no new SAT decisions or measured query-budget result. [Previous results and scope](anonymous-rows.md) · [Per-case scores and full edit distances](external-watch/2026-12-02-training-row-witnesses.json).

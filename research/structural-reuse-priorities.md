@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after classifying independent single-scope edits
+## Current priority after separating depth from simultaneous query width
+
+For two edited leaves in one recursive graft, one composition rule works at every depth. Its possible labeled arm relations stabilize at 5,490 after six steps. Over arbitrary exteriors, increasing the number of disjoint edited scopes to $k$ can require $9^k$ bits in a standalone exact response. Clean three-colorable expansions also have sharp tolerances to added exclusions, determined by whether edits occupy one, two, three or four scopes. [All-size results, hypotheses and benchmarks](joint-edit-palette-profiles.md)
+
+Next vary **query width** on the clean hierarchy. Omit three or more independently selected leaves, keep the residual core fixed, and compare the explicit joint relation with a tree of bounded-interface factors evaluated only on the requested masks. Implement the $O(k+U)$ local evaluation bound for $k$ edited leaves whose paths touch $U$ distinct blocks. Compare it with applying the edits sequentially and measure whether setup, residual decision and witness lifting preserve the saving. Determine which growing sets of joint responses can already be distinguished inside clean grafts. Include terminal pins, four-scope obstructions, and cases whose edited leaves reach distinct roots. Check whether a lower bound for standalone tables transfers to this shared representation before drawing any conclusion about the number of efficient schemes.
+
+## Earlier priority after classifying independent single-scope edits
 
 A clean recursive expansion of an ordinary three-coloring core has exactly three possible responses at a named leaf, at every positive depth. The surrounding instance permits no color pair there, only the original forbidden matching, or all nine pairs once the leaf constraint is omitted. For an arbitrary outer condition on the same recursively transported block, the exact number of types up to compatible color renaming and orientation stabilizes at 34 from depth three onward. A general ternary scope admits 512 labeled decision profiles, and a single nine-bit rule handles them all. On the depth-three four-clique the specialized compiler recovered its setup cost on the 333rd distinct query in the measured order. [Proofs, closure census and end-to-end costs](single-edit-palette-profiles.md)
 

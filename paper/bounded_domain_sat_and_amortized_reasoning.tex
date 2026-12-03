@@ -22558,6 +22558,87 @@ clause-checked SAT assignment. The finite tables, closure
 representatives and cost comparisons are recorded in
 \path{experiments/results/cnf-palette-single-edit/verification.json}.
 
+\subsection{Two simultaneous edits separate composition depth from query width}
+
+A ternary edge has nine possible ordered color pairs. For two named edges,
+let $J$ record which assignments to their ports extend when both edges are
+omitted. Replacing the two forbidden masks by $F,G$ preserves satisfiability
+exactly when $J$ contains a pair outside $F$ and $G$ on the respective
+ports. The two separate marginal relations can lose this information.
+On a six-vertex block with terminals pinned to $(0,2)$, each of two
+specific additions preserves a witness, while their conjunction is UNSAT.
+
+Consider the independently transported clean grafts above. For each of the
+nine edge roles, omit that edge and enumerate all $3^6$ assignments.
+The nine rows of the transfer carry a parent terminal pair to its feasible
+child pairs. Align the right color along the omitted matching and allow
+the twelve compatible frames at the parent. There are 60 distinct labeled
+one-step relations. Starting at the identity and extending every relation
+by each one-step Boolean matrix product gives the following exact counts.
+\[
+\begin{array}{c|rrrrrrr}
+\text{arm length}&0&1&2&3&4&5&6\\ \hline
+\text{relations}&1&60&576&3168&5394&5622&5490
+\end{array}
+\]
+The sets at lengths six and seven are equal. Induction proves that the
+5,490 labeled possibilities persist at every larger length. Independent
+grafting realizes each product. For two paths meeting at a block, their
+arm relations $A,B$ transport its joint table $C$ to $A^{\mathsf T}CB$.
+There are 7,867 distinct labeled sibling tables in the fixed local
+coordinates when three or more independently transported layers separate
+the meeting block from an arbitrary exterior. Distinct residual roots
+still interact through the original core.
+
+There is also a sharp all-depth bound for additions on a positive-depth
+clean expansion of any ordinary three-colorable graph with an edge. With
+at most one, two, three, or four or more affected leaf scopes, the minimum
+number of previously allowed pairs that must be forbidden to make the
+expansion UNSAT is respectively $6,6,5,4$. A simultaneous three-cycle acts
+freely on full models. At each leaf both orbits of three allowed tuples
+are globally realized. Write $h_i,l_i$ for the larger and smaller edit
+counts in those orbits. Choose a model using the less affected orbit at a
+scope maximizing $h_i-l_i$. At most $\sum h_i-\max(h_i-l_i)$ of its three
+rotations are lost. With two scopes this bound is at most half the total
+number of edits. For four edits split $2,1,1$, avoid the double scope if
+both its hits share an orbit, and otherwise avoid a singleton. For three
+singletons avoid any one. These arguments give the lower bounds. For
+sharpness a single newest-layer block suffices. Exhaustion of its 18
+models supplies witnesses at each threshold and exactly 63 killing sets
+of size four, all on distinct scopes.
+
+For $k$ disjoint queried ternary edges an arbitrary exterior can realize
+any subset of the $9^k$ joint points. For each unwanted point use a fresh
+binary tree of ternary selectors. A selector can be inactive or choose one
+of its two children. Force the root active using a binary constraint to a
+dummy. A selected internal child must be active, and a selected input
+leaf must differ from its designated value. These binary constraints give
+an active path exactly when the input differs somewhere from that point.
+Conjoin the private trees for all unwanted points. Pinning each queried
+edge to a single allowed tuple then reads one membership bit. Thus a
+standalone exact profile for all replacements needs $9^k$ bits in the
+worst case and a membership table attains the bound. The exterior itself
+can have size $O(k9^k)$. The proof applies to this query interface.
+Given one query and a known clean hierarchy with stored links, mark
+the paths from its $k$ changed leaves, stopping at an already marked
+ancestor. Recompute the $U$ distinct marked blocks bottom up using the
+cached masks on unaffected children. Each block has nine inputs and at
+most $3^6$ local assignments. This takes $O(k+U)$ indexed operations
+before the residual solve, with $U$ at most $k$ times the depth. Thus
+one fixed evaluator suffices on this family even as query width grows.
+
+In 3,298 matched two-mask queries, compiled tables, on-demand composition
+and guarded tentative edits agreed. On each depth-three benchmark pair,
+the compiled method cost more end to end over the measured 194 requests.
+On a 20-vertex cycle, enumerating residual assignments exhausted the
+two-million-operation limit. Reducing the table to pinned residual
+decisions recovered all 81 entries in 360,695 operations, compared with
+3,543 for one on-demand decision after setup. At 168 vertices even the
+pinned compilation hit the warm cap while a single decision cost 28,037. On a 580,481-clause source a two-clause repair
+took 118 operations for the warm verdict and 2,388,624 through a checked
+model. The reproducible census and workload ledger are in
+\path{experiments/results/cnf-palette-joint-edit/verification.json}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

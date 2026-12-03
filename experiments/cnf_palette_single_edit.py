@@ -288,8 +288,8 @@ def has_global_color_names(index, meter):
         return True
 
 
-def clean_root_contexts(index, roots, meter):
-    """Use color symmetry when certified. Expanded SAT edges only need all unequal pairs."""
+def clean_root_contexts(index, roots, meter, *, exact=False):
+    """Use certified color symmetry. Exact contexts also check equality on expanded SAT edges."""
     if not has_global_color_names(index, meter):
         external, baseline = residual_contexts(roots, meter)
         return external, baseline, 'enumeration', 0
@@ -305,7 +305,7 @@ def clean_root_contexts(index, roots, meter):
             scope = (index.live[u], index.live[v])
             meter.visit('route_symmetric_edge', 12)
             unequal = FULL ^ slot.mask if baseline else 0
-            if baseline and scope not in index.source:
+            if baseline and not exact and scope not in index.source:
                 # The verified local transition sends any superset of these six
                 # tuples to FULL on every child. No equality trial is necessary.
                 external[scope] = unequal
@@ -393,6 +393,7 @@ class RawDecisionQueries:
         with stream.index.lock:
             self.stream = stream
             self.revision = stream.index.revision
+            self.trial_token = stream.index.trial_token
             if clean:
                 self.profiles = CleanDecisionProfiles(stream.index, meter)
             else:
@@ -407,6 +408,8 @@ class RawDecisionQueries:
 
     def query(self, clause, add, meter):
         with self.stream.index.lock:
+            if self.trial_token is not self.stream.index.trial_token:
+                raise ValueError('raw query belongs to a different hypothetical source')
             _, edge, _, old, new = self.stream._bind(clause, add, self.revision, meter)
             if bool(old) != bool(new):
                 return self.profiles.flip(edge, meter)

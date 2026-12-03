@@ -101,6 +101,7 @@ class BlockIndex:
             raise ValueError('invalid palette size')
         self.lock = RLock()
         self.revision = 0
+        self.trial_token = None
         self.n = n
         self.training = {}
         self.history = []
@@ -181,12 +182,30 @@ class BlockIndex:
     @contextmanager
     def trial(self,edge,add,revision,meter):
         """Apply one hypothetical edit under lock and restore the base even on a budget stop."""
+        with self._trial_state(meter) as undo:
+            yield self._edit(edge,add,revision,meter,undo)
+
+    @contextmanager
+    def trial_mask(self,scope,mask,revision,meter):
+        """Replace an entire named source relation for one hypothetical query."""
+        with self._trial_state(meter) as undo:
+            meter.visit('bind_source_replacement',16)
+            if (type(revision) is not int or revision!=self.revision or scope not in self.source
+                    or type(mask) is not int or not 0<=mask<512):
+                raise ValueError('invalid replacement or stale revision')
+            yield self._replace(scope,mask,meter,undo)
+
+    @contextmanager
+    def _trial_state(self,meter):
         with self.lock, workspace(meter):
             undo = []
+            # Revisions can recur in independent hypothetical branches.
+            original_token = self.trial_token
+            self.trial_token = object()
             try:
-                patch = self._edit(edge,add,revision,meter,undo)
-                yield patch
+                yield undo
             finally:
+                self.trial_token = original_token
                 if undo:
                     scope,source,root,base_revision,slots,records = undo
                     for slot,counts,mask in slots:
@@ -212,7 +231,11 @@ class BlockIndex:
         old = self.source[u,v]
         if bool(old & bit) == add:
             raise ValueError('source exclusion already in requested state')
-        source_mask = old ^ bit
+        return self._replace((u,v),old ^ bit,meter,undo)
+
+    def _replace(self,scope,source_mask,meter,undo):
+        u,v = scope
+        old = self.source[scope]
         slot,new = self.slots[u,v],source_mask
         edges,records = [],[]
         hits = 0

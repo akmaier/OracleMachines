@@ -1,0 +1,998 @@
+{
+  "arm_census": {
+    "distinct_at_any_length": 6775,
+    "layers": [
+      {
+        "count": 1,
+        "sha256": "53936ae66d6b1cb29a2f7a4b4b2a12e43151b5d2d523a2a03302a525f6d5f6fc"
+      },
+      {
+        "count": 60,
+        "sha256": "a3e32d19588bab605f36d3b34b6b50dae4c332d7b0a380e7259660e6a9ad412e"
+      },
+      {
+        "count": 576,
+        "sha256": "bbf39bad53af246d78d3b35efbbd244bf7f09672b1c5df09cc96f95ba3f9ada7"
+      },
+      {
+        "count": 3168,
+        "sha256": "f97d3a3dd2f23c25182ecb024a55def0f1f5192932e0afd26aecf0934f1d338f"
+      },
+      {
+        "count": 5394,
+        "sha256": "32037f391f127efeb32ac82aa2df64cc7e33d34c2133654edad3f6e0388b2fd3"
+      },
+      {
+        "count": 5622,
+        "sha256": "0c7c8397195abbc0a702907354d0f086e4851897f6e91a7255d842667913b8a7"
+      },
+      {
+        "count": 5490,
+        "sha256": "d24c26abc0c7b12a76e847d28331e3b6b7c2b71f6e18ea9967b08202e75765c5"
+      }
+    ],
+    "one_step_transfers": 60,
+    "stable_from": 6
+  },
+  "graphs": {
+    "clique-3/depth-1": {
+      "baseline": "sat",
+      "blocks": 3,
+      "pair_index_words": 2951,
+      "queries": {
+        "residual": {
+          "first_amortized_query": {
+            "guarded_eager": 34,
+            "on_demand": 1
+          },
+          "guarded_shortcuts": 72,
+          "join": "residual",
+          "peak_after_recognition": 4134,
+          "profile_compilation": 1543,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 415925,
+            "on_demand": 316999
+          },
+          "sat": 167,
+          "scopes": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "supported_joint_points": 54
+        },
+        "siblings": {
+          "first_amortized_query": {
+            "guarded_eager": 51,
+            "on_demand": 43
+          },
+          "guarded_shortcuts": 72,
+          "join": "block",
+          "peak_after_recognition": 3491,
+          "profile_compilation": 32358,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 411079,
+            "on_demand": 153450
+          },
+          "sat": 134,
+          "scopes": [
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "supported_joint_points": 21
+        }
+      },
+      "root_calls": 4,
+      "root_method": "color-symmetry",
+      "rotation": {
+        "guard_query_work": 12544,
+        "guard_setup_after_recognition": 70743,
+        "guard_words": 287,
+        "queries": 128,
+        "tentative_query_work": 351348
+      },
+      "setup_peak": 3813,
+      "setup_work": {
+        "guarded_eager": 5660,
+        "pair_index": 82177,
+        "recognition": 4802
+      },
+      "source_scopes": 27,
+      "templates": 2,
+      "vertices": 15
+    },
+    "clique-3/depth-2": {
+      "baseline": "sat",
+      "blocks": 30,
+      "pair_index_words": 25588,
+      "queries": {
+        "residual": {
+          "first_amortized_query": {
+            "guarded_eager": 92,
+            "on_demand": 2
+          },
+          "guarded_shortcuts": 72,
+          "join": "residual",
+          "peak_after_recognition": 26770,
+          "profile_compilation": 2075,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 641895,
+            "on_demand": 388375
+          },
+          "sat": 173,
+          "scopes": [
+            [
+              0,
+              70
+            ],
+            [
+              1,
+              25
+            ]
+          ],
+          "supported_joint_points": 60
+        },
+        "separate-branches": {
+          "first_amortized_query": {
+            "guarded_eager": 103,
+            "on_demand": 20
+          },
+          "guarded_shortcuts": 75,
+          "join": "block",
+          "peak_after_recognition": 26136,
+          "profile_compilation": 25171,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 587633,
+            "on_demand": 249318
+          },
+          "sat": 167,
+          "scopes": [
+            [
+              0,
+              70
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "supported_joint_points": 54
+        },
+        "siblings": {
+          "first_amortized_query": {
+            "guarded_eager": 99,
+            "on_demand": 40
+          },
+          "guarded_shortcuts": 75,
+          "join": "block",
+          "peak_after_recognition": 26136,
+          "profile_compilation": 30705,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 637926,
+            "on_demand": 157919
+          },
+          "sat": 136,
+          "scopes": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              98
+            ]
+          ],
+          "supported_joint_points": 24
+        }
+      },
+      "root_calls": 4,
+      "root_method": "color-symmetry",
+      "rotation": {
+        "guard_query_work": 12544,
+        "guard_setup_after_recognition": 227061,
+        "guard_words": 2123,
+        "queries": 128,
+        "tentative_query_work": 538928
+      },
+      "setup_peak": 27090,
+      "setup_work": {
+        "guarded_eager": 43449,
+        "pair_index": 340252,
+        "recognition": 39678
+      },
+      "source_scopes": 243,
+      "templates": 6,
+      "vertices": 123
+    },
+    "clique-3/depth-3": {
+      "baseline": "sat",
+      "blocks": 273,
+      "pair_index_words": 225577,
+      "queries": {
+        "residual": {
+          "first_amortized_query": {
+            "guarded_eager": null,
+            "on_demand": 1
+          },
+          "guarded_shortcuts": 69,
+          "join": "residual",
+          "peak_after_recognition": 226743,
+          "profile_compilation": 2535,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 884302,
+            "on_demand": 460639
+          },
+          "sat": 182,
+          "scopes": [
+            [
+              0,
+              63
+            ],
+            [
+              1,
+              132
+            ]
+          ],
+          "supported_joint_points": 69
+        },
+        "separate-branches": {
+          "first_amortized_query": {
+            "guarded_eager": null,
+            "on_demand": 16
+          },
+          "guarded_shortcuts": 70,
+          "join": "block",
+          "peak_after_recognition": 226133,
+          "profile_compilation": 26666,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 883727,
+            "on_demand": 337748
+          },
+          "sat": 179,
+          "scopes": [
+            [
+              0,
+              63
+            ],
+            [
+              3,
+              12
+            ]
+          ],
+          "supported_joint_points": 66
+        },
+        "siblings": {
+          "first_amortized_query": {
+            "guarded_eager": null,
+            "on_demand": 39
+          },
+          "guarded_shortcuts": 67,
+          "join": "block",
+          "peak_after_recognition": 226133,
+          "profile_compilation": 30645,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 931409,
+            "on_demand": 161816
+          },
+          "sat": 137,
+          "scopes": [
+            [
+              0,
+              63
+            ],
+            [
+              0,
+              567
+            ]
+          ],
+          "supported_joint_points": 24
+        }
+      },
+      "root_calls": 4,
+      "root_method": "color-symmetry",
+      "rotation": {
+        "guard_query_work": 12544,
+        "guard_setup_after_recognition": 432736,
+        "guard_words": 18647,
+        "queries": 128,
+        "tentative_query_work": 674840
+      },
+      "setup_peak": 227079,
+      "setup_work": {
+        "guarded_eager": 362257,
+        "pair_index": 1465630,
+        "recognition": 332226
+      },
+      "source_scopes": 2187,
+      "templates": 6,
+      "vertices": 1095
+    },
+    "clique-4/depth-1": {
+      "baseline": "unsat",
+      "blocks": 6,
+      "pair_index_words": 5700,
+      "queries": {
+        "residual": {
+          "first_amortized_query": {
+            "guarded_eager": 42,
+            "on_demand": 2
+          },
+          "guarded_shortcuts": 73,
+          "join": "residual",
+          "peak_after_recognition": 7639,
+          "profile_compilation": 2824,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 624957,
+            "on_demand": 780648
+          },
+          "sat": 89,
+          "scopes": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "supported_joint_points": 15
+        },
+        "siblings": {
+          "first_amortized_query": {
+            "guarded_eager": 50,
+            "on_demand": 21
+          },
+          "guarded_shortcuts": 72,
+          "join": "block",
+          "peak_after_recognition": 6240,
+          "profile_compilation": 14349,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 525866,
+            "on_demand": 144709
+          },
+          "sat": 76,
+          "scopes": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "supported_joint_points": 9
+        }
+      },
+      "root_calls": 7,
+      "root_method": "color-symmetry",
+      "rotation": null,
+      "setup_peak": 6752,
+      "setup_work": {
+        "guarded_eager": 10728,
+        "pair_index": 130441,
+        "recognition": 8588
+      },
+      "source_scopes": 54,
+      "templates": 3,
+      "vertices": 28
+    },
+    "clique-4/depth-2": {
+      "baseline": "unsat",
+      "blocks": 60,
+      "pair_index_words": 50454,
+      "queries": {
+        "residual": {
+          "first_amortized_query": {
+            "guarded_eager": 93,
+            "on_demand": 2
+          },
+          "guarded_shortcuts": 73,
+          "join": "residual",
+          "peak_after_recognition": 52153,
+          "profile_compilation": 3392,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 803501,
+            "on_demand": 693487
+          },
+          "sat": 106,
+          "scopes": [
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              179
+            ]
+          ],
+          "supported_joint_points": 30
+        },
+        "separate-branches": {
+          "first_amortized_query": {
+            "guarded_eager": 100,
+            "on_demand": 11
+          },
+          "guarded_shortcuts": 73,
+          "join": "block",
+          "peak_after_recognition": 51002,
+          "profile_compilation": 12589,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 765096,
+            "on_demand": 249183
+          },
+          "sat": 77,
+          "scopes": [
+            [
+              0,
+              22
+            ],
+            [
+              6,
+              22
+            ]
+          ],
+          "supported_joint_points": 9
+        },
+        "siblings": {
+          "first_amortized_query": {
+            "guarded_eager": 98,
+            "on_demand": 18
+          },
+          "guarded_shortcuts": 73,
+          "join": "block",
+          "peak_after_recognition": 51002,
+          "profile_compilation": 14391,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 769512,
+            "on_demand": 157978
+          },
+          "sat": 74,
+          "scopes": [
+            [
+              0,
+              22
+            ],
+            [
+              0,
+              126
+            ]
+          ],
+          "supported_joint_points": 6
+        }
+      },
+      "root_calls": 7,
+      "root_method": "color-symmetry",
+      "rotation": null,
+      "setup_peak": 51986,
+      "setup_work": {
+        "guarded_eager": 77594,
+        "pair_index": 457139,
+        "recognition": 75454
+      },
+      "source_scopes": 486,
+      "templates": 6,
+      "vertices": 244
+    },
+    "clique-4/depth-3": {
+      "baseline": "unsat",
+      "blocks": 546,
+      "pair_index_words": 450432,
+      "queries": {
+        "residual": {
+          "first_amortized_query": {
+            "guarded_eager": null,
+            "on_demand": 1
+          },
+          "guarded_shortcuts": 73,
+          "join": "residual",
+          "peak_after_recognition": 452255,
+          "profile_compilation": 3978,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 983507,
+            "on_demand": 767229
+          },
+          "sat": 111,
+          "scopes": [
+            [
+              0,
+              404
+            ],
+            [
+              3,
+              32
+            ]
+          ],
+          "supported_joint_points": 36
+        },
+        "separate-branches": {
+          "first_amortized_query": {
+            "guarded_eager": null,
+            "on_demand": 9
+          },
+          "guarded_shortcuts": 72,
+          "join": "block",
+          "peak_after_recognition": 450988,
+          "profile_compilation": 14741,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 964118,
+            "on_demand": 338659
+          },
+          "sat": 96,
+          "scopes": [
+            [
+              0,
+              404
+            ],
+            [
+              1,
+              105
+            ]
+          ],
+          "supported_joint_points": 21
+        },
+        "siblings": {
+          "first_amortized_query": {
+            "guarded_eager": null,
+            "on_demand": 18
+          },
+          "guarded_shortcuts": 72,
+          "join": "block",
+          "peak_after_recognition": 450988,
+          "profile_compilation": 14415,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 958480,
+            "on_demand": 161728
+          },
+          "sat": 70,
+          "scopes": [
+            [
+              0,
+              404
+            ],
+            [
+              0,
+              1478
+            ]
+          ],
+          "supported_joint_points": 6
+        }
+      },
+      "root_calls": 7,
+      "root_method": "color-symmetry",
+      "rotation": null,
+      "setup_peak": 451964,
+      "setup_work": {
+        "guarded_eager": 658456,
+        "pair_index": 2484667,
+        "recognition": 656316
+      },
+      "source_scopes": 4374,
+      "templates": 6,
+      "vertices": 2188
+    },
+    "parallel-with-direct-constraint": {
+      "baseline": "unsat",
+      "blocks": 2,
+      "pair_index_words": 1915,
+      "queries": {
+        "conjunction": {
+          "first_amortized_query": {
+            "guarded_eager": 24,
+            "on_demand": 2
+          },
+          "guarded_shortcuts": 74,
+          "join": "shared-scope",
+          "peak_after_recognition": 2542,
+          "profile_compilation": 718,
+          "queries": 194,
+          "query_work": {
+            "compiled": 6596,
+            "guarded_eager": 272986,
+            "on_demand": 111356
+          },
+          "sat": 17,
+          "scopes": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "supported_joint_points": 3
+        }
+      },
+      "root_calls": 0,
+      "root_method": "enumeration",
+      "rotation": null,
+      "setup_peak": 2597,
+      "setup_work": {
+        "guarded_eager": 3672,
+        "pair_index": 40515,
+        "recognition": 2805
+      },
+      "source_scopes": 19,
+      "templates": 1,
+      "vertices": 10
+    }
+  },
+  "limits": {
+    "pairs": 65536,
+    "storage": 500000,
+    "work": 24000000
+  },
+  "local": {
+    "models": 18,
+    "obstructions_by_size_and_scopes": {
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {
+        "4": 63
+      }
+    },
+    "possible_exclusions": 54,
+    "sharp_witnesses": [
+      {
+        "edits": [
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ]
+        ],
+        "models_after_removing_each": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "scopes": 1
+      },
+      {
+        "edits": [
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            2
+          ],
+          [
+            0,
+            2,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            4,
+            1
+          ]
+        ],
+        "models_after_removing_each": [
+          3,
+          3,
+          1,
+          5,
+          5,
+          1
+        ],
+        "scopes": 2
+      },
+      {
+        "edits": [
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            1,
+            4,
+            2
+          ],
+          [
+            2,
+            0,
+            3,
+            0
+          ]
+        ],
+        "models_after_removing_each": [
+          3,
+          3,
+          3,
+          4,
+          4
+        ],
+        "scopes": 3
+      },
+      {
+        "edits": [
+          [
+            0,
+            0,
+            3,
+            1
+          ],
+          [
+            0,
+            2,
+            5,
+            1
+          ],
+          [
+            1,
+            0,
+            5,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            2
+          ]
+        ],
+        "models_after_removing_each": [
+          3,
+          5,
+          5,
+          5
+        ],
+        "scopes": 4
+      }
+    ]
+  },
+  "raw": {
+    "K4": {
+      "acquisition": 21473960,
+      "clauses": 580481,
+      "peak": 181474,
+      "profile_setup": 21676242,
+      "profile_words": 51106,
+      "queries": [
+        {
+          "cold_checked": 20950724,
+          "decision": 118,
+          "nominal_checked": "open-work",
+          "operation": "two-deletions",
+          "raw_checked": 2388624,
+          "tentative_checked": 2388506,
+          "verdict": "sat"
+        },
+        {
+          "cold_checked": 18567679,
+          "decision": 118,
+          "nominal_checked": "unsat",
+          "operation": "two-redundant-copies",
+          "raw_checked": 118,
+          "tentative_checked": 2252,
+          "verdict": "unsat"
+        }
+      ],
+      "seed": 855200,
+      "vertices": 28
+    },
+    "pinned": {
+      "acquisition": 311454,
+      "clauses": 7980,
+      "peak": 12062,
+      "profile_setup": 356293,
+      "profile_words": 8305,
+      "queries": [
+        {
+          "cold_checked": 307129,
+          "decision": 118,
+          "nominal_checked": "sat",
+          "operation": "first-alone",
+          "raw_checked": 37861,
+          "tentative_checked": 37743,
+          "verdict": "sat"
+        },
+        {
+          "cold_checked": 307129,
+          "decision": 118,
+          "nominal_checked": "sat",
+          "operation": "second-alone",
+          "raw_checked": 37861,
+          "tentative_checked": 37743,
+          "verdict": "sat"
+        },
+        {
+          "cold_checked": 271501,
+          "decision": 118,
+          "nominal_checked": "unsat",
+          "operation": "both",
+          "raw_checked": 118,
+          "tentative_checked": 3005,
+          "verdict": "unsat"
+        }
+      ],
+      "seed": 855100,
+      "vertices": 6
+    }
+  },
+  "residual_limits": [
+    {
+      "assignment_enumeration": "open-work",
+      "enumeration_work": 1999983,
+      "on_demand": "sat",
+      "on_demand_work": 3543,
+      "pinned_result": "81-points",
+      "pinned_work": 360695,
+      "setup": 70663,
+      "vertices": 20
+    },
+    {
+      "on_demand": "sat",
+      "on_demand_work": 13473,
+      "pinned_result": "81-points",
+      "pinned_work": 1175645,
+      "setup": 1057873,
+      "vertices": 80
+    },
+    {
+      "on_demand": "sat",
+      "on_demand_work": 21417,
+      "pinned_result": "81-points",
+      "pinned_work": 1827605,
+      "setup": 2684857,
+      "vertices": 128
+    },
+    {
+      "on_demand": "sat",
+      "on_demand_work": 28037,
+      "pinned_result": "open-work",
+      "pinned_work": 1999951,
+      "setup": 4609157,
+      "vertices": 168
+    }
+  ],
+  "selectors": {
+    "forbidden_point_queries": 6561,
+    "point_assignments": 81
+  },
+  "sibling_census": {
+    "arbitrary_parent_depths": [
+      {
+        "disjoint_vertices": 9052,
+        "parent_contexts": 512,
+        "sharing_vertex": 7029,
+        "union": 16052
+      },
+      {
+        "disjoint_vertices": 5832,
+        "parent_contexts": 330,
+        "sharing_vertex": 4549,
+        "union": 10352
+      },
+      {
+        "disjoint_vertices": 4788,
+        "parent_contexts": 272,
+        "sharing_vertex": 3822,
+        "union": 8581
+      },
+      {
+        "disjoint_vertices": 4356,
+        "parent_contexts": 248,
+        "sharing_vertex": 3540,
+        "union": 7867
+      }
+    ],
+    "port_pairs": 36
+  }
+}

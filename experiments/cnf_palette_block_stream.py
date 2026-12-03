@@ -1,6 +1,6 @@
 """Bind a stream of named binary-clause edits to one recovered raw palette rectangle."""
 from collections import Counter
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 
 from . import cnf_palette_block_index as indexed
 
@@ -99,22 +99,24 @@ class RawBlockStream:
             else:
                 self.extra.discard(key)
 
-    def trial_answer(self,clause,add,revision,meter,*,witness=True):
-        """Check a hypothetical raw edit, then discard its source changes and solver memo."""
+    @contextmanager
+    def trial(self,clause,add,revision,meter):
+        """Bind one hypothetical edit, nesting safely even for duplicate clauses."""
         with self.index.lock, indexed.workspace(meter):
             key,edge,delta,old,new = self._bind(clause,add,revision,meter)
             meter.visit('save_and_restore_raw_trial',30)
             present = key in self.active
             supported = edge in self.support
             root = self.index.root_model
+            original_token = self.index.trial_token
             change = (self.index.trial(edge,add,revision,meter)
                       if bool(old)!=bool(new) else nullcontext())
             with change:
                 self._apply_counts(key,edge,delta,new)
                 try:
-                    info,placement = self.answer(meter,witness=witness)
-                    info.update(base_revision=revision, revision=revision+1)
-                    return info,placement
+                    self.index.revision = revision+1
+                    self.index.trial_token = object()
+                    yield
                 finally:
                     self._apply_counts(key,edge,-delta,old)
                     if not present:
@@ -122,6 +124,15 @@ class RawBlockStream:
                     if not supported:
                         del self.support[edge]
                     self.index.root_model = root
+                    self.index.revision = revision
+                    self.index.trial_token = original_token
+
+    def trial_answer(self,clause,add,revision,meter,*,witness=True):
+        """Check a hypothetical raw edit, then discard its source changes and solver memo."""
+        with self.trial(clause,add,revision,meter):
+            info,placement = self.answer(meter,witness=witness)
+            info.update(base_revision=revision,revision=revision+1)
+            return info,placement
 
     def answer(self,meter,*,witness=True):
         with self.index.lock:

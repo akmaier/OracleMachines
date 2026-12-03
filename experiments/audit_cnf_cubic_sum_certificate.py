@@ -1,4 +1,4 @@
-"""Independent pointwise audit of the published seven-bit proof, using only the standard library."""
+"""Independent pointwise audit of the published cubic Walsh proofs, using only the standard library."""
 from argparse import ArgumentParser
 from itertools import combinations
 import json
@@ -50,6 +50,7 @@ def audit(certificate):
     atoms = {}
     recorded = set()
     sizes = {}
+    attained = 0
     for row in certificate['representatives']:
         rep = row['representative']
         assert rep not in recorded
@@ -77,7 +78,7 @@ def audit(certificate):
         assert not recorded.intersection(seen)
         recorded.update(seen)
         sizes[rep] = len(seen)
-        # Direct 128-by-128 character sums independently verify each exact LP witness.
+        # Direct character sums independently verify each exact LP witness.
         sign = 1<<(len(axes)+len(pairs))
         weights = [(a,int(w)) for a,w in row['atoms']]
         denom = int(row['denominator'])
@@ -93,8 +94,8 @@ def audit(certificate):
             walsh = sum((-1)**(((x&t).bit_count()+(full_truths[rep]>>x))%2) for x in range(n))
             mixture = sum((-w if (atoms[a]>>t)&1 else w) for a,w in weights)
             assert mixture==walsh*denom
-    assert len(recorded)==len(full_truths) and certificate['bias_sum']==48
-    assert abs(n-2*cubic.bit_count())==48
+            attained = max(attained,abs(walsh))
+    assert len(recorded)==len(full_truths) and attained==certificate['bias_sum']
     return dict(quotient_sizes=sizes,direct_support_moves=len(recorded)*len(maps),
                 integer_identities=len(sizes)*n,distinct_signed_quadratics=len(atoms))
 

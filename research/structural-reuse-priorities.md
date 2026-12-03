@@ -8,7 +8,15 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after proving unbounded affine prototype counts
+## Current priority after ruling out coupling gains through six essential bits
+
+One reusable rule now covers the cubic in which one bit switches any number of pair products on or off. Every nearest quadratic splits when such a block is paired with any independent Boolean function. A library using only independent sums and invertible coordinate changes needs a distinct donor at every odd essential rank. With the selector and pairs hidden by dense mixing, recognition and independent verification fit the budget at 65 bits. Exhausting an unequal three-bit and five-bit pair gave 68 discrepancies for independent optima and at least 76 for any nonzero coupling. [Proof, recognition costs and exhaustive controls](cubic-hinges.md)
+
+We also classified every cubic on at most six essential bits. A new exact Walsh certificate covers the 468,720-member six-bit orbit, and four quadratic slices cover the 166,656-member orbit. The complete census forces optimal quadratics to split from any independent Boolean partner. [Six-class proof and witnesses](cubic-hinges.md#every-cubic-with-at-most-six-essential-bits-splits-from-any-partner)
+
+**Next conjecture.** Test pairs with at least seven essential bits on both sides. Start with the uncertified seven-bit representative $(7,25,97,42)$, where fixing the first two bits makes each slice quadratic. Its local correlation is 56. Compute the four slice-rank bounds over shared quadratic twists and check the polar kernels whenever the bound is tight. The term involving both selectors and a data bit can constrain the attainable affine signs across slices. If the bound is loose, compare the Walsh witness procedure on the same form or test the bent-dual construction on eight or more bits. A lower bound from one coupled candidate must exceed certified local optima to demonstrate an advantage.
+
+## Earlier priority after proving unbounded affine prototype counts
 
 For $m$ independent copies of the seven-bit cubic, exactly $m+1$ affine prototypes are necessary and sufficient for all $11{,}264^m$ nearest quadratic explanations. One finite block generator reaches them all. A checked 66,181-byte integer certificate proves that coupling this particular block to any Boolean partner strictly worsens optimal correlation. The compiler recovered four densely mixed blocks at 28 essential bits within the existing work cap. Five densely mixed blocks exhausted that cap. [Proof, recognition and source checks](cubic-direct-sums.md)
 

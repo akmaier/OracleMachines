@@ -1,4 +1,4 @@
-"""Offline LP search for exact signed-quadratic Walsh witnesses on the seven-bit donor."""
+"""Offline LP search for exact signed-quadratic Walsh witnesses on a catalogued cubic donor."""
 from argparse import ArgumentParser
 from fractions import Fraction
 from itertools import combinations
@@ -36,11 +36,11 @@ def exact_positive_weights(columns,values):
     return weights
 
 
-def discover():
+def discover(family='rank-seven extension', dictionary_size=22000):
     import numpy as np
     from scipy.optimize import linprog
     prior_path = Path(__file__).parent/'results/cnf-palette-cubic-symmetry/build.json'
-    donor = next(d for d in json.loads(prior_path.read_text())['donors'] if d['family']=='rank-seven extension')
+    donor = next(d for d in json.loads(prior_path.read_text())['donors'] if d['family']==family)
     rank,terms = donor['rank'],donor['terms']
     law = previous.core.factor(previous.core.anf.Polynomial(rank+1,tuple(terms)),previous.meter())
     generators = donor['linear_generators']
@@ -52,7 +52,7 @@ def discover():
     sign_bit = 1<<len(monomials)
     masks = np.array([sum(int((x&t)==t)<<i for i,t in enumerate(monomials)) for x in range(n)],dtype=np.uint32)
     rng = np.random.default_rng(20261203)
-    codes = np.r_[np.arange(n,dtype=np.uint32),rng.integers(0,sign_bit,22000,dtype=np.uint32)]
+    codes = np.r_[np.arange(n,dtype=np.uint32),rng.integers(0,sign_bit,dictionary_size,dtype=np.uint32)]
     atoms = 1-2*(np.bitwise_count(masks[:,None]&codes[None,:])%2).astype(np.int8)
     base = [0]+[1<<i for i in range(rank)]
     scale = 256
@@ -94,6 +94,8 @@ def discover():
 if __name__=='__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('destination',type=Path)
+    parser.add_argument('--family',default='rank-seven extension')
+    parser.add_argument('--dictionary-size',type=int,default=22000)
     args = parser.parse_args()
-    output = json.dumps(discover(),separators=(',',':'),sort_keys=True)
+    output = json.dumps(discover(args.family,args.dictionary_size),separators=(',',':'),sort_keys=True)
     args.destination.write_text(output.replace('],[','],\n[').replace('},{','},\n{')+'\n')

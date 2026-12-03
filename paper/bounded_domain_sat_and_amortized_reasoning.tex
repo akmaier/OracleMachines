@@ -23281,6 +23281,45 @@ which is impossible. The certificate and its exact checker are given in
 of inequivalent explanations from the number of instructions needed
 to generate them on this family.
 
+\paragraph{A shared selector covers infinitely many independent-block types.}
+For $h\ge1$, let $F_h=t\sum_{i=1}^h u_iv_i$ on independent bits, with
+arithmetic modulo two. Its alternating cubic tensor has essential rank
+$2h+1$ and vanishes on wedging with the covector $t$. A direct sum of
+two nonzero cubic tensors on complementary spaces has no such covector,
+by comparing components of bidegrees $(3,1)$ and $(1,3)$. A fixed
+library allowing only independent sums, changes of basis and additional
+quadratics therefore needs a donor of each rank $2h+1$. Sharing one
+selector across the products gives a uniform construction at every rank.
+
+On the two selector slices, a quadratic approximation leaves residual
+polar ranks $2a,2b$ with $a+b\ge h$. Summing out each paired product
+reduces the remaining phase to a quadratic correction on any independent
+partner. The two slices give a normalized bound proportional to
+$2^{-a}+2^{-b}\le 1+2^{-h}$. Equality forces a rank-zero slice and,
+by the affine-difference argument above, zero cross terms with the
+partner. All $2^{2h+1}$ nearest quadratics of $F_h$ come from translating
+one error. With $h=32$ and the linear coordinates densely mixed, the
+recognizer recovered the 480-word descriptor from the named polynomial
+in 1{,}284{,}295 logical operations. Coefficient expansion checked one
+named lift in another 690{,}250 operations after the lift was generated.
+Proofs, input costs and the mixed-pair exhaustion appear in
+\path{research/cubic-hinges.md}.
+
+The complete six-bit census gives strict separation against every
+independent Boolean partner for all $2^{20}$ named cubic top parts.
+For the representative with masks $(35,21,14)$, a rational Walsh
+certificate of mass at most 32 covers all 512 quadratic classes. For
+$(21,37,41,38,26)$, conditioning on two selector bits leaves four
+quadratic slices. Enumerating all 64 shared polar twists bounds the
+sum of their correlation coefficients by the attained value 28.
+On every tight twist the slice radicals span all four data coordinates,
+so the affine-difference argument excludes every data-to-partner
+cross term. Comparing the four slices excludes selector-to-partner
+cross terms as well. Quadratics, one-selector forms and two independent
+triples account for the other four types. An advantage from coupling a
+pair of cubic corrections consequently requires at least seven essential
+bits in each block. This conclusion concerns quadratic approximation.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

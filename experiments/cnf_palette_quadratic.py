@@ -17,6 +17,9 @@ class Quadratic:
         return 6 + n*(1 + (n+63)//64)
 
     def value(self, ones, meter):
+        return self.edge_parity(ones,meter)
+
+    def edge_parity(self, ones, meter):
         """Sum edge products over GF(2), counting each induced edge once."""
         value = 0
         limbs = (len(self.neighbors)+63)//64
@@ -69,31 +72,36 @@ class Quadratic:
                 return True
             if rest and free & (flexible_zero | flexible_one):
                 return True
-            if self.value(base,meter) ^ ((base & slope).bit_count()%2) ^ offset == 0:
-                return True
-            if not rest:
-                return False
+            return self._restricted(base, pivot, rest, slope, offset, meter)
 
-            # Free directions toggle a pair (i,pivot) and preserve even parity.
-            # The constant at the base is one. Any nonzero restricted linear
-            # or quadratic coefficient makes the value zero somewhere.
-            pivot_row = self.neighbors[pivot.bit_length()-1]
-            pivot_linear = (pivot_row & base).bit_count()%2 ^ bool(slope & pivot)
-            while rest:
-                meter.visit('restrict_quadratic_row', 12 + 14*limbs)
-                bit = rest & -rest
-                rest ^= bit
-                row = self.neighbors[bit.bit_length()-1]
-                adjacent = bool(row & pivot)
-                linear = (row & base).bit_count()%2 ^ bool(slope & bit)
-                if linear ^ pivot_linear ^ adjacent:
-                    return True
-                pairs = row ^ pivot_row
-                if adjacent:
-                    pairs = ~pairs
-                if pairs & rest:
-                    return True
+    def _restricted(self, base, pivot, rest, slope, offset, meter):
+        """Test the background quadratic on an affine cube with fixed low parity."""
+        limbs = (len(self.neighbors)+63)//64
+        if self.edge_parity(base,meter) ^ ((base & slope).bit_count()%2) ^ offset == 0:
+            return True
+        if not rest:
             return False
+
+        # Free directions toggle a pair (i,pivot) and preserve even parity.
+        # The constant at the base is one. Any nonzero restricted linear
+        # or quadratic coefficient makes the value zero somewhere.
+        pivot_row = self.neighbors[pivot.bit_length()-1]
+        pivot_linear = (pivot_row & base).bit_count()%2 ^ bool(slope & pivot)
+        while rest:
+            meter.visit('restrict_quadratic_row', 12 + 14*limbs)
+            bit = rest & -rest
+            rest ^= bit
+            row = self.neighbors[bit.bit_length()-1]
+            adjacent = bool(row & pivot)
+            linear = (row & base).bit_count()%2 ^ bool(slope & bit)
+            if linear ^ pivot_linear ^ adjacent:
+                return True
+            pairs = row ^ pivot_row
+            if adjacent:
+                pairs = ~pairs
+            if pairs & rest:
+                return True
+        return False
 
     def point(self, colors, meter):
         n = len(self.neighbors)

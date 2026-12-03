@@ -23148,6 +23148,46 @@ All 990 signed answers agreed with Z3. The switching and rank-width
 references, exact census and scope of the succinct-input reductions
 appear in \path{research/hidden-quadratic-scopes.md}.
 
+\paragraph{Exact point exceptions and a bounded number of backgrounds.}
+Let $N=2^k$. One procedure recovers a quadratic $Q$ and a set of
+exceptional points $E$ whenever $f=Q\oplus {\bf1}_E$ with $|E|\le N/8$.
+It preserves every exceptional value. Below the boundary, majority votes
+on disjoint square faces recover each pair coefficient
+\citep{reed1954majority}. After subtracting the quadratic terms,
+disjoint edges determine the linear terms, and a final majority gives
+the constant. At a tied pair vote, choose one face of each parity.
+Any admissible candidate has exactly one discrepancy on each face
+that votes against its coefficient. Trying the eight selected positions
+individually therefore recovers every candidate with the strict decoder.
+
+The boundary admits exactly one, two or eight backgrounds. Relative to
+one candidate, the difference to another has minimum nonzero quadratic
+weight $N/4$ and contains the entire discrepancy set. A quadratic at
+this weight is the indicator of an affine subspace of codimension two.
+Consequently the alternatives correspond precisely to such subspaces
+containing the affine span of $E$. That span has codimension at most
+three. Its codimension determines whether there are zero, one or seven
+alternatives. A single verified explanation and up to seven pairs of
+normal vectors describe the entire list. On an 18-input supplied truth
+table with 32,768 exceptions, generating this shared description of all
+eight backgrounds took 13.60 million operations and peaked at 479,966
+logical words.
+
+On a complete-color restriction with $s$ free upper bits, a nonempty
+quadratic zero set has at least $2^{s-2}$ points for $s\ge2$.
+When exceptions can erase all of them the cube has at most $4|E|$
+assignments. When the background has no zero, it suffices to check
+whether an exceptional point satisfies the fixed coordinates.
+All 65,536 four-input correction tables lie within the closed radius.
+At six inputs there are already 990 inequivalent types with two edits
+and 6,860 with three under arbitrary shore and symbol relabeling.
+On the six-input cubic midpoint, setup and 90 checked queries cost
+25,866,940 operations versus 78,738,003 with explicit factors.
+All 1,080 signed decisions across 12 workloads agreed with Z3.
+The sum of two disjoint cubic terms lay outside the radius.
+Proofs and the distinction between raw CNF and a supplied quotient
+are in \path{research/hidden-quadratic-exceptions.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -23687,6 +23727,13 @@ Prasad, M.~R., Chong, P., and Keutzer, K. (2001).
 Why is combinational ATPG efficiently solvable for practical VLSI circuits?
 \emph{Journal of Electronic Testing}, 17:509--527.
 doi:10.1023/A:1012820722053.
+
+\bibitem[Reed(1954)]{reed1954majority}
+Reed, I.~S. (1954).
+A class of multiple-error-correcting codes and the decoding scheme.
+\emph{Transactions of the IRE Professional Group on Information Theory},
+4(4), 38--49.
+\href{https://doi.org/10.1109/TIT.1954.1057465}{doi:10.1109/TIT.1954.1057465}.
 
 \bibitem[R\'egin(1994)]{regin1994}
 R\'egin, J.-C. (1994).

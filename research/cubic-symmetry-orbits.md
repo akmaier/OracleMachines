@@ -16,7 +16,7 @@ $W_{e'}(v)=(-1)^{v\cdot b}W_e(A^T v)$. The search extends a basis of the target 
 
 For the seven-bit polynomial with monomial masks $(21,37,41,38,26,67)$ both prototypes have 40 error points. The largest number of these points in an affine hyperplane is $(40+\max_{v\ne0}|W_e(v)|)/2$. It equals **28** for the orbit with 48 translation representatives and **24** for the orbit with 40. An affine bijection maps hyperplanes to hyperplanes, so no sequence of allowed moves crosses this split. Eight stored linear generators and arbitrary translations reproduce both entire orbits. Removing the last monomial gives a six-bit core with 56 translation representatives. Six generators from one prototype suffice there.
 
-This separation persists at every physical dimension $k\ge7$ after adding dummy coordinates, mixing variables invertibly and adding any quadratic. All nearest errors pull back through $L$. Inactive coordinates multiply the weights and maximum hyperplane counts by $2^{k-r}$, since Fourier coefficients outside the dual image of $L$ vanish. The quotient symmetries lift to automorphisms after choosing a complement to the kernel. Thus the same two roots are necessary and sufficient on that growing family. For the disjoint-triples family, one root suffices at every rank $3m$ and has $8^m$ translations. The maximum number of roots needed over *all* increasing essential ranks remains open. [Completeness under lifting](hidden-cubic-coordinates.md#reproducing-nearest-quadratic-explanations) · [Disjoint-triples theorem](hidden-cubic-scopes.md#how-many-explanations-can-one-construction-generate)
+This separation persists at every physical dimension $k\ge7$ after adding dummy coordinates, mixing variables invertibly and adding any quadratic. All nearest errors pull back through $L$. Inactive coordinates multiply the weights and maximum hyperplane counts by $2^{k-r}$, since Fourier coefficients outside the dual image of $L$ vanish. The quotient symmetries lift to automorphisms after choosing a complement to the kernel. Thus the same two roots are necessary and sufficient on that growing family. For the disjoint-triples family, one root suffices at every rank $3m$ and has $8^m$ translations. The follow-up direct-sum theorem gives an unbounded sequence as essential rank grows. [All-size certificate](cubic-direct-sums.md) [Completeness under lifting](hidden-cubic-coordinates.md#reproducing-nearest-quadratic-explanations) · [Disjoint-triples theorem](hidden-cubic-scopes.md#how-many-explanations-can-one-construction-generate)
 
 ## What it costs to use the result
 
@@ -48,7 +48,9 @@ On two 12,400-clause shuffled SAT instances the ordinary cubic compiler recovere
 
 A seven-bit cubic with masks $(7,25,97,42)$ exhausted all eight donors with no match. A known equivalent pair at rank nine required 1,148,468 words for the dense contraction search under the 500,000-word allowance. Its planted change $x_0\mapsto x_0+x_3$ provides an independent positive witness. The router reports the resource limit as unresolved. Every measured operation has the same 24-million-operation and 500,000-word allowances as before. [Measurements and negative controls](../experiments/results/cnf-palette-cubic-symmetry/build.json)
 
-## Next question
+## Follow-up question
+
+The [direct-sum study](cubic-direct-sums.md) answers the following question raised by this experiment.
 
 Can direct sums of the seven-bit example force a growing number of inequivalent optimal errors under the full affine group? First test two copies, treating cross-block quadratic terms as candidates. Determine whether the minimum distance and the hyperplane invariant survive coupling before inferring any growth from independent prototype choices. A bounded block construction that generates many inequivalent errors would itself be evidence for a finite set of reusable instructions.
 

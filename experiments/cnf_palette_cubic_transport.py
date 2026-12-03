@@ -7,16 +7,23 @@ from .cnf_palette_cubic_core import parity, set_bits
 indexed = symmetry.indexed
 
 
-def contraction_table(law,meter):
-    """T(a,b,-) for every pair of core directions, with the radical size for each a."""
+def contraction_rows(law,meter):
+    """T(e_i,e_j,-) on coordinate directions of the essential core."""
     r = len(law.forms)
-    n = 1 << r
     rows = [[0]*r for _ in range(r)]
     meter.visit('build_transfer_tensor', len(law.triples)*32+r*r)
     for term in law.triples:
         for a in set_bits(term):
             for b in set_bits(term ^ a):
                 rows[a.bit_length()-1][b.bit_length()-1] ^= term ^ a ^ b
+    return rows
+
+
+def contraction_table(law,meter):
+    """T(a,b,-) for every pair of core directions, with the radical size for each a."""
+    r = len(law.forms)
+    n = 1 << r
+    rows = contraction_rows(law,meter)
     basis = []
     meter.visit('tabulate_transfer_tensor', (n+r)*n*(4+(r+63)//64))
     for row in rows:

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after classifying cubic explanations under affine symmetry
+## Current priority after proving unbounded affine prototype counts
+
+For $m$ independent copies of the seven-bit cubic, exactly $m+1$ affine prototypes are necessary and sufficient for all $11{,}264^m$ nearest quadratic explanations. One finite block generator reaches them all. A checked 66,181-byte integer certificate proves that coupling this particular block to any Boolean partner strictly worsens optimal correlation. The compiler recovered four densely mixed blocks at 28 essential bits within the existing work cap. Five densely mixed blocks exhausted that cap. [Proof, recognition and source checks](cubic-direct-sums.md)
+
+**Next conjecture.** Determine whether a different cubic can benefit from quadratic cross terms. Test pairs in which neither block already has a separation proof. A concrete witness search starts with a cubic $f$ on an even number $r$ of bits whose sign Walsh transform is $2^{r/2}(-1)^{g}$ with cubic $g$. The cross term $x\cdot y$ then gives joint correlation $2^{3r/2}$. Certifying $M(f)M(g)$ below that value refutes universal multiplicativity, where $M$ is best absolute correlation with a quadratic. Verify both local bounds and the joint witness in the original coordinates. For a positive case, try the same finite Walsh certificate and charge discovering it. Preserve an inconclusive outcome if neither witness fits the budget.
+
+## Earlier priority after classifying cubic explanations under affine symmetry
 
 Every cubic with at most six essential bits has one affine orbit of nearest quadratic error sets. A seven-bit example needs exactly two prototypes. Its 11,264 nearest backgrounds split into groups of 6,144 and 5,120 with different maximum hyperplane occupancies. On a mixed seven-bit truth table, scanning eight donors and regenerating all 88 translation representatives took 976,011 operations, compared with 20,978,546 for fresh search. The catalog costs 44,106,619 operations across its eight builds. A known equivalent rank-nine pair exceeded the 500,000-word transfer allowance. [Proof, measured costs and controls](cubic-symmetry-orbits.md)
 

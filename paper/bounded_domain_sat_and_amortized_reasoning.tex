@@ -23255,9 +23255,31 @@ quadratic background, scanning eight stored donors and materializing
 all translation representatives took 976,011 logical operations.
 Fresh search took 20,978,546. Building the entire catalog cost
 44,106,619 operations across eight donor instances. The same generator
-serves both prototypes. The measurements and proofs in
-\path{research/cubic-symmetry-orbits.md} leave open how many
-prototypes this action requires as the essential dimension grows.
+serves both prototypes. The local measurements and proofs appear in
+\path{research/cubic-symmetry-orbits.md}.
+
+\paragraph{Unbounded affine prototype counts under a fixed composition rule.}
+Let $G$ denote the seven-bit example above. For $m$ independent copies,
+all $11{,}264^m$ nearest quadratic backgrounds are obtained by summing
+local optima. The core distance is $(128^m-48^m)/2$. Exactly $m+1$
+affine orbits are required. If $j$ local errors have the first type,
+their product of signs has exactly $2j$ Walsh coefficients of magnitude
+$32\cdot48^{m-1}$, an affine invariant. Block permutations and local
+affine symmetries reach every combination at a fixed $j$.
+
+The strict separation follows from a finite integer certificate.
+For every local quadratic $p$, the sign Walsh transform of $G+p$
+is a positive mixture of quadratic signs with total weight at most 48.
+The differences between a reference phase and seven other phases are
+affine with independent slopes. Against any partner on independent
+variables, substitution of its linear coupling map into these phases
+therefore bounds the joint correlation by 48 times the partner's
+local optimum. Equality with a nonzero coupling would give the partner
+two nearest quadratics differing by a nonconstant affine function,
+which is impossible. The certificate and its exact checker are given in
+\path{research/cubic-direct-sums.md}. The result separates the number
+of inequivalent explanations from the number of instructions needed
+to generate them on this family.
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -23188,6 +23188,29 @@ The sum of two disjoint cubic terms lay outside the radius.
 Proofs and the distinction between raw CNF and a supplied quotient
 are in \path{research/hidden-quadratic-exceptions.md}.
 
+\paragraph{One cubic rule with exponentially many quadratic explanations.}
+For a quadratic plus the XOR of $m$ disjoint three-variable products
+on $k\ge3m$ inputs, the minimum distance to a quadratic truth table is
+$2^{k-3m}(8^m-6^m)/2$. Exactly $8^m$ quadratics attain it.
+One three-bit choice per block specifies the exceptional point where a
+local quadratic differs from the triple product. Taking the XOR of the
+local choices generates all minimizers. The rank of the contraction
+map of the cubic part is $3m$, so any expression using products of three
+affine forms and a free quadratic requires at least $m$ products.
+On six inputs, allowing arbitrary invertible linear changes of variables
+and additive quadratics gives six cubic classes, including the zero
+class. The class with the greatest distance has 3,584 nearest quadratics
+in 56 translation orbits.
+
+Recovering degree-three coefficients from anonymous four-symbol shores
+and restricting them directly covered the two-triple case on 12,400
+shuffled clauses. Setup and 90 checked requests took 23,616,930 logical
+operations versus 72,218,104 for explicit factors. Across 13 workloads,
+all 1,170 signed decisions agreed with Z3. The source-list and supplied
+truth-table experiments have different acquisition costs. The all-size
+proof and the costs of both input models are recorded in
+\path{research/hidden-cubic-scopes.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

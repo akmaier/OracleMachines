@@ -217,12 +217,12 @@ def exhaustive_masks():
     return dict(inputs=k,restrictions=total,feasible=feasible)
 
 
-def targeted_signed(k,family,seed):
-    raw,names = signed_fixture(k+1,family,seed)
+def targeted_signed(k,family,seed,*,scheme='quadratic-edits',fixture=signed_fixture,truth=correction):
+    raw,names = fixture(k+1,family,seed)
     background = prior.truth_table(k,'cycle')
-    table = correction(k,family,seed)
+    table = truth(k,family,seed)
     setup = meter()
-    profile = base.signed.compile_signed_nae(raw,setup,scheme='quadratic-edits')
+    profile = base.signed.compile_signed_nae(raw,setup,scheme=scheme)
     reference = base.signed.compile_signed_nae(raw,meter(),scheme='explicit')
     decisions = positive = different = work = 0
     for x in range(1 << k):

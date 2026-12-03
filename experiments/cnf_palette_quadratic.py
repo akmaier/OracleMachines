@@ -2,14 +2,19 @@
 from dataclasses import dataclass
 
 from . import cnf_palette_count_layer as single
+from .cnf_palette_polynomial import ParityPlane
 
 indexed = single.indexed
 
 
 @dataclass(frozen=True)
-class Quadratic:
+class Quadratic(ParityPlane):
     # Symmetric adjacency masks. The temporary output has an isolated row.
     neighbors: tuple
+
+    @property
+    def arity(self):
+        return len(self.neighbors)
 
     @property
     def words(self):
@@ -29,50 +34,6 @@ class Quadratic:
             meter.visit('evaluate_quadratic_row', 5 + 6*limbs)
             value ^= (self.neighbors[bit.bit_length()-1] & ones).bit_count()%2
         return value
-
-    def has_scope(self, masks, meter):
-        """Does one color admit at least one forbidden tuple on these shores?"""
-        n = len(self.neighbors)
-        if len(masks) != n:
-            raise ValueError('expected one symbol mask per shore')
-        limbs = (n+63)//64
-        with indexed.workspace(meter):
-            meter.reserve(24*limbs + 18)
-            forced = free = slope = offset = flexible_zero = flexible_one = 0
-            for i,mask in enumerate(masks):
-                meter.visit('read_quadratic_domain', 14 + 8*limbs)
-                if mask < 0 or mask > 15:
-                    raise ValueError('symbol masks must use only the four shore symbols')
-                if not mask:
-                    return False
-                zero, one = mask & 3, mask >> 2
-                bit = 1 << i
-                if not zero:
-                    forced |= bit
-                elif one:
-                    free |= bit
-                # Pick low zero when available. Alternatives are recorded separately.
-                offset ^= int(zero == 2)
-                if (zero == 2) != (one == 2):
-                    slope |= bit
-                if zero == 3:
-                    flexible_zero |= bit
-                if one == 3:
-                    flexible_one |= bit
-
-            meter.visit('restrict_upper_parity', 8 + 14*limbs)
-            pivot = free & -free
-            base = forced
-            if base.bit_count()%2:
-                if not pivot:
-                    return False
-                base |= pivot
-            rest = free ^ pivot
-            if (flexible_zero & ~base) or (flexible_one & base):
-                return True
-            if rest and free & (flexible_zero | flexible_one):
-                return True
-            return self._restricted(base, pivot, rest, slope, offset, meter)
 
     def _restricted(self, base, pivot, rest, slope, offset, meter):
         """Test the background quadratic on an affine cube with fixed low parity."""
@@ -103,28 +64,6 @@ class Quadratic:
                 return True
         return False
 
-    def point(self, colors, meter):
-        n = len(self.neighbors)
-        if len(colors) != 4*n:
-            raise ValueError('expected four symbols per shore')
-        with indexed.workspace(meter):
-            meter.reserve(3*n + 12)
-            # The last shore often rules out colors. Process only colors present there.
-            for color in indexed.DIGITS:
-                meter.visit('read_quadratic_output', 4)
-                if color not in colors[-4:]:
-                    continue
-                masks = []
-                for i in range(0,4*n,4):
-                    meter.visit('collect_quadratic_color', 12)
-                    mask = sum((c == color) << j for j,c in enumerate(colors[i:i+4]))
-                    if not mask:
-                        break
-                    masks.append(mask)
-                else:
-                    if self.has_scope(masks,meter):
-                        return False
-        return True
 
 
 def descriptions(table, k, meter):

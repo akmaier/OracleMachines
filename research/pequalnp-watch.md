@@ -2,7 +2,7 @@
 
 The daily `review-external-sat-research` automation reviews
 [alphaXiv](https://www.alphaxiv.org/) and [pequalnp.com](https://pequalnp.com/),
-scheduled around noon Europe/Berlin. The hourly OracleMachines investigation
+scheduled around noon Europe/Berlin. The half-hourly OracleMachines investigation
 remains guided by our own gap analysis. External results are leads, not imported
 axioms or a replacement research agenda.
 

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after resolving quadratic exceptions and ambiguous backgrounds
+## Current priority after recovering hidden cubic corrections
+
+A single degree-three rule recovered the sum of two disjoint triples from 12,400 shuffled clauses. Setup and 90 checked queries cost 23,616,930 operations versus 72,218,104 for explicit factors. For $m$ disjoint triples there are exactly $8^m$ nearest quadratic explanations. One local construction generates them all. Translation alone needs 56 seeds on another six-input cubic. The number of explanations, the number of seeds for a particular construction, and the number of evaluation rules therefore measure different things. [Proofs, six-input census and signed controls](hidden-cubic-scopes.md)
+
+**Next conjecture.** A hidden linear change of coordinates can expose a smaller cubic core. Recover the kernel of the map taking a direction to the quadratic part of the directional derivative. Work on the quotient, lift each recovered quadratic background, and verify in the original coordinates. Vary core dimension independently of the number of shores and withhold the generating basis. Measure the cost of translating the original domain restrictions. Include the disjoint case and the six-input class with 56 translation seeds. Compare with direct polynomial evaluation on identical signed queries.
+
+## Earlier priority after resolving quadratic exceptions and ambiguous backgrounds
 
 The edited-quadratic scheme recovers the original four-symbol relation through the one-eighth boundary. Although the number of inequivalent instances grows, one background and up to seven pairs of affine equations generate every possible explanation at that boundary. On the six-input cubic midpoint, setup and 90 checked queries dropped from 78,738,003 to 25,866,940 operations. The two-disjoint-cubic case lies 14 entries from its nearest quadratic and has 64 nearest backgrounds. This is the next concrete coverage gap. [Classification, shared descriptions and budgeted SAT results](hidden-quadratic-exceptions.md)
 

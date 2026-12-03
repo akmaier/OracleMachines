@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering hidden cubic corrections
+## Current priority after recovering hidden linear coordinates
+
+A cubic correction can be recovered as a quadratic plus a cubic on the minimum number of independent parity bits. One three-bit rule covers provably unboundedly many physical types, including 1,083,709 cubic top-part types at 64 shores when additive quadratics are identified. At 192 shores the explicit polynomial needed 110,592 cubic terms in every physical output orientation. Acquisition from those terms fit in 491,951 words and returned a 27-word descriptor. On raw six-input SAT queries the two cubic evaluators cost nearly the same. [Proofs, input costs and independent checks](hidden-cubic-coordinates.md)
+
+**Next conjecture.** Some nearest backgrounds that require different seeds under translation can be generated from the same seed by an invertible linear map preserving the cubic top part. Start with the disjoint case, the 56 seeds at six essential inputs, and the 88 seeds at seven. Compute orbits with explicit transformations and verify the induced quadratic correction and lifted physical error set. Charge discovering the automorphisms, retaining their generators and producing an individual background. Compare the total cost with the known translation transversal. Keep physical shore relabeling distinct from arbitrary changes of core coordinates.
+
+## Earlier priority after recovering hidden cubic corrections
 
 A single degree-three rule recovered the sum of two disjoint triples from 12,400 shuffled clauses. Setup and 90 checked queries cost 23,616,930 operations versus 72,218,104 for explicit factors. For $m$ disjoint triples there are exactly $8^m$ nearest quadratic explanations. One local construction generates them all. Translation alone needs 56 seeds on another six-input cubic. The number of explanations, the number of seeds for a particular construction, and the number of evaluation rules therefore measure different things. [Proofs, six-input census and signed controls](hidden-cubic-scopes.md)
 

@@ -151,6 +151,8 @@ def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False, selection=
                 generators.append(dict(kind='weight set', weights=item.weights, inputs=item.inputs))
             elif isinstance(item, boundary.block_counts.TwoCounts):
                 generators.append(dict(kind='two counts', first=item.first, weights=item.weights, inputs=item.inputs))
+            elif isinstance(item, boundary.cubic_core.CubicCore):
+                generators.append(dict(kind='cubic core', rank=len(item.forms), monomials=len(item.triples)))
             elif isinstance(item, boundary.polynomial.Polynomial):
                 generators.append(dict(kind='polynomial', monomials=len(item.terms)))
             elif isinstance(item, boundary.quadratic_edits.EditedQuadratic):

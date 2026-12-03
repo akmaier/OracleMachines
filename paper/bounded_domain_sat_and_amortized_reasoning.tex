@@ -23211,6 +23211,32 @@ truth-table experiments have different acquisition costs. The all-size
 proof and the costs of both input models are recorded in
 \path{research/hidden-cubic-scopes.md}.
 
+\paragraph{Recovering the minimum number of linear coordinates.}
+Flatten the cubic coefficient tensor into a binary matrix with rows
+indexed by coordinate pairs. Its reduced row basis gives a map $L$ of
+rank $r$. The original correction equals $Q(x)+G(Lx)$, where $Q$ is
+quadratic and $G$ is cubic in $r$ variables. Any linear representation
+of the cubic part modulo quadratics needs at least $r$ coordinates.
+A physical pin restriction induces an affine space. Derivatives of $Q$
+test variation along its intersection with $\ker L$. When the correction
+is constant along these fibers, section points through Hamming weight
+three suffice to decide the original complete-color query.
+
+In rank three the cubic top-part types under shore permutations,
+allowing an arbitrary additive quadratic, are spanning multisets of shore
+signatures in binary affine three-space modulo its affine group.
+Their count on $n$ shores is $\binom{n+7}{7}/1344+O(n^6)$. On a family
+with $4m$ equally grouped shores every physical output needs $m^3$
+explicit cubic monomials, whereas three parity forms and one product
+suffice. At 192 shores the supplied 110,592 terms yielded a 27-word
+descriptor under the 500,000-word acquisition allowance.
+On a seven-dimensional core, 88 translation representatives generated
+all 11,264 nearest quadratic backgrounds at distance 40. An independent
+two-slice enumeration agreed on the complete list. The raw signed
+comparison through six inputs gave very similar costs for the two cubic
+evaluators. The proofs, control instances and distinct acquisition
+models appear in \path{research/hidden-cubic-coordinates.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

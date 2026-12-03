@@ -155,7 +155,8 @@ def compile_signed_nae(clauses, meter, *, scheme='abelian'):
                   'group':boundary.ordered_group.recover, 'latin-tree':boundary.latin_tree.recover,
                   'count-layer':boundary.count_layer.recover, 'weight-set':boundary.weight_set.recover,
                   'block-counts':boundary.block_counts.recover, 'quadratic':boundary.quadratic.recover,
-                  'quadratic-edits':boundary.quadratic_edits.recover, 'cubic':boundary.polynomial.recover}
+                  'quadratic-edits':boundary.quadratic_edits.recover, 'cubic':boundary.polynomial.recover,
+                  'cubic-core':boundary.cubic_core.recover}
     if scheme not in arithmetic:
         raise ValueError('unknown NAE evaluator')
     with indexed.workspace(meter):

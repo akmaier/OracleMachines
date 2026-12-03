@@ -376,8 +376,8 @@ def joined_states(catalog):
     return dict(supports=summaries,trees=trees)
 
 
-def shared_data():
-    """Measure additive joins on the *same* marked field data with four reserved pairs."""
+def shared_data(reserved_pairs=4, *, joint_slopes=False):
+    """Measure additive joins on the *same* marked field data with spare field pairs."""
     table,powers,trace,inverse = field_arithmetic()
     # On a free Y slope c_j*t^(2^j), only these pairs of coefficients reach
     # the two missing orbits. Check the exponent census, including rotations.
@@ -432,7 +432,7 @@ def shared_data():
             coset = {gamma^v for v in codes.binary_sums([w for w,_ in fields.values()])}
             return 0 if 0 in coset else (1 if coset & check else 2)
         # A separate witness compiler sees the ten-coefficient source on every direction.
-        compare = meter(64*(5+(12*(r+4)+63)//64)+22000)
+        compare = meter(64*(5+(12*(r+reserved_pairs)+63)//64)+22000)
         compare.visit('prepare_shared_data_witness_arithmetic',64*64*96)
         defects = [0]*64
         for i in range(r):
@@ -448,14 +448,14 @@ def shared_data():
         actual_gamma = trace4[coefficient]
         if actual_gamma!=(0,1,58,59)[key >> (30*r)]:
             raise AssertionError('mismatched cubic phase')
-        fit = codes.solve_refinement(phase,defects,r+4,compare,joint_slopes=False)
+        fit = codes.solve_refinement(phase,defects,r+reserved_pairs,compare,joint_slopes=joint_slopes)
         if fit is None:
-            raise AssertionError('four reserved pairs suffice')
+            raise AssertionError('reserved pairs failed to realize the syndrome bound')
         wrong = []
         for t,addition in enumerate(codes.binary_sums(fit.slope_basis)):
             point = addition^defects[t]
             sign = ((phase^fit.selector_truth) >> t) & 1
-            for i in range(r+4):
+            for i in range(r+reserved_pairs):
                 b,c = (point >> (12*i)) & 63,(point >> (12*i+6)) & 63
                 if t:
                     y = table[b][inverse[t]]
@@ -464,7 +464,7 @@ def shared_data():
                     raise AssertionError('unmatched flat slope')
             if sign:
                 wrong.append(t)
-        compare.visit('check_shared_data_witness',64*(r+4)*(32+(12*r+63)//64))
+        compare.visit('check_shared_data_witness',64*(r+reserved_pairs)*(32+(12*r+63)//64))
         if tuple(wrong)!=fit.missed_labels:
             raise AssertionError('named data witness is incorrect')
         for balanced in (True,False):
@@ -485,7 +485,7 @@ def shared_data():
             root,depth = visit(0,n)
             if root!=key or decode(root,run)!=len(wrong):
                 raise AssertionError('shared-data score differs from independent witness')
-            results.append(dict(marked_directions=r,reserved_pairs=4,summary_bits=30*r+2,
+            results.append(dict(marked_directions=r,reserved_pairs=reserved_pairs,summary_bits=30*r+2,
                                 leaves=n,depth=depth,joins=n-1,misses=len(wrong),
                                 independent_witness=prior.prior.prior.cost(compare),**prior.prior.prior.cost(run)))
     return results

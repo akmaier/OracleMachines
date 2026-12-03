@@ -124,9 +124,11 @@ def physical(copies, phase, mode, seed, *, refinement=None, coefficient=1,
                     fit,missed = result.quadratic,result.missed_labels
                     record.update(dirty_pairs=result.dirty_pairs,syndrome_rank=result.obstruction_rank,
                                   clean_pairs_used=result.clean_pairs_used)
-                    if result.joint_template:
+                    if result.templates_tried:
                         record.update(joint_template=result.joint_template,eligible_targets=result.eligible_targets,
                                       templates_tried=result.templates_tried)
+                    if result.orbit_parameters:
+                        record['orbit_parameters'] = result.orbit_parameters
             else:
                 with hidden.sums.workspace(run):
                     result = scan(slices,run,record)
@@ -172,16 +174,16 @@ def nonfield():
     return dict(status='declined',full_rank_differences=63,**prior.prior.cost(run))
 
 
-def native(copies):
+def native(copies, *, joint_slopes=False):
     run = meter(64*(4+(12*copies+63)//64))
     _,_,traces = six.field_tables(run)
     masks = [(1 << i) | (1 << j) for i,j in combinations(range(1,6),2)]
     defects = [sum(1 << (12*j) for j,m in enumerate(masks) if (t & m)==m) for t in range(64)]
     phase = six.truth(prior.trace_terms(21))
     run.visit('read_field_chart',64*(100+12*len(masks)))
-    fit = hidden.codes.solve_refinement(phase,defects,copies,run,joint_slopes=False)
+    fit = hidden.codes.solve_refinement(phase,defects,copies,run,joint_slopes=joint_slopes)
     if fit is None:
-        raise AssertionError('ten data directions and four spare pairs suffice')
+        raise AssertionError('failed to recover the promised ten-direction fit')
     mark = run.work
     missed = []
     for t,added in enumerate(hidden.codes.binary_sums(fit.slope_basis)):

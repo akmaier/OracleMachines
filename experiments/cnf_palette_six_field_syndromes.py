@@ -1,8 +1,9 @@
 """Fit arbitrary six-selector field refinements using two missing trace coefficients."""
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 
 from . import cnf_palette_cubic_six_selector_field as six
+from . import cnf_palette_field_products as products
 
 
 def field_dot(a, b):
@@ -39,6 +40,7 @@ class NativeSolution:
     joint_template: tuple = ()
     eligible_targets: int = 0
     templates_tried: int = 0
+    orbit_parameters: tuple = ()
 
 
 def from_pure(terms, copies, meter):
@@ -62,7 +64,31 @@ def insert(basis, word, coefficient, meter):
 JOINT_TEMPLATES = ((16,32),(32,),(8,32))
 
 
-def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weight):
+def canonical_ratios(support, ratios):
+    """Return the least log-ratio tuple and the chart taking the input there."""
+    differences = [e-support[0] for e in support[1:]]
+    return min((tuple(((v << j)+3*h*d)%63 for v,d in zip(ratios,differences)),j,h)
+               for j in range(6) for h in range(21))
+
+
+def orbit_templates(support, coefficients, log_rho, logs, meter):
+    first = support[0] if support else 0
+    ratios = [(logs[coefficients[e]]-logs[coefficients[first]]+(first-e)*log_rho)%63
+              for e in support[1:]]
+    _,j,h = canonical_ratios(support,ratios)
+    meter.visit('canonicalize_field_ratios',126*(16+12*len(ratios)))
+    inverse = 1 << ((-j)%6)
+    # Specialize the seed in the canonical chart and pull its coefficients back.
+    for conjugate in range(2):
+        for rotation in range(7):
+            powers = (8,16,32)
+            weights = tuple(inverse*((logs[c] << conjugate)+3*(rotation-h)*(e-first))%63
+                            for e,c in zip(powers,(1,2,3)))
+            meter.visit('transport_weighted_field_template',96)
+            yield powers,weights,(j,h,conjugate,rotation)
+
+
+def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weight, *, strategy=True):
     """Fix one slope per pair and solve for both opposite slopes and the selector quadratic."""
     logs,powers,traces = tables
     occupied = 0
@@ -87,7 +113,8 @@ def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weig
     if any(e.bit_count()>2 for e in coefficients):
         return None
     intrinsic = [e for e in coefficients if e.bit_count()==2 and not e & 1]
-    if len(intrinsic)>2:
+    dense_cubic = len(intrinsic)>3 and 20 in intrinsic
+    if len(intrinsic)>3 and not dense_cubic:
         return None
     first = intrinsic[0] if intrinsic else 0
     scale = coefficients.get(first,1)
@@ -133,20 +160,35 @@ def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weig
         raise AssertionError('one clean pair must span the 18 attainable cubic coefficients')
     constant = phase & 1
     target = phase ^ (((1 << 64)-1) if constant else 0)
-    for attempt,template in enumerate(JOINT_TEMPLATES,1):
+    if dense_cubic:
+        # With C=c*t^2 the product contributes c*t*P(t), a cubic.
+        # The relative trace of c*a_20 supplies any forbidden cubic coefficient.
+        templates = (((),(),()),)
+    elif strategy=='enumerate':
+        # A direct scan in the same normalized source chart, including zero weights.
+        templates = (((8,16,32),tuple(logs[c] if c else None for c in coefficients),())
+                     for coefficients in product(range(64),repeat=3))
+    elif strategy=='orbit' or len(intrinsic)==3:
+        templates = orbit_templates(intrinsic,coefficients,log_rho,logs,meter)
+    else:
+        templates = ((template,(0,)*len(template),()) for template in JOINT_TEMPLATES)
+    for attempt,(template,weights,action) in enumerate(templates,1):
         fixed = linear.copy()
-        for exponent in template:
+        for exponent,coefficient in zip(template,weights):
+            if coefficient is None:
+                continue
             for i in range(6):
-                fixed[i] ^= powers[(log_scale+exponent*(log_rho+i))%63]
+                fixed[i] ^= powers[(log_scale+coefficient+exponent*(log_rho+i))%63]
         effective = [f^b for f,b in zip(values,binary_sums(fixed))]
         variable, columns = common.copy(), definitions.copy()
-        for j in range(6):
+        for j in ((1,) if dense_cubic else range(6)):
             exponents = [(logs[v]+((1 << j)-1)*logs[t])%63 if v else None
                          for t,v in enumerate(effective)]
             for u in range(6):
                 word = sum(traces[powers[(v+u)%63]] << t for t,v in enumerate(exponents) if v is not None)
                 add(variable,columns,word,(slot^1,j,u))
-        meter.visit('build_joint_slope_span',64*(36*18+6*16))
+        right_powers = 1 if dense_cubic else 6
+        meter.visit('build_joint_slope_span',64*right_powers*(6*18+16))
         for missed,error in errors:
             remainder,choice = six.reduce_word(target ^ error,variable,meter)
             if remainder:
@@ -163,7 +205,7 @@ def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weig
                         slopes[i] ^= powers[(u+i*(1 << j))%63] << (6*right)
             meter.visit('decode_joint_field_slopes',64*(12+6*len(columns)))
             return NativeSolution(six.truth(selector),tuple(slopes),missed,len(basis),
-                                  1 if occupied else 2,template,len(errors),attempt)
+                                  1 if occupied else 2,template,len(errors),attempt,action)
     return None
 
 
@@ -172,6 +214,9 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
 
     phase and defects use canonical field labels. Each packed defect is the
     trace-linear coefficient on X_0,Y_0,X_1,Y_1,..., with affected pairs first.
+    'orbit' uses the weighted seed on every support of size at most three.
+    'enumerate' is the direct coefficient-scan baseline on the same supports.
+    False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
             or any(v < 0 or v.bit_length()>12*copies for v in defects)):
@@ -230,7 +275,8 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
 
         if joint_slopes:
             with six.pencils.sums.workspace(meter):
-                joint = joint_fit(phase,defects,copies,meter,(logs,powers,traces),basis,wanted,check,size)
+                joint = joint_fit(phase,defects,copies,meter,(logs,powers,traces),basis,wanted,check,size,
+                                  strategy=joint_slopes)
             if joint is not None:
                 return joint
 
@@ -248,6 +294,16 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
         if syndrome(word):
             raise AssertionError('chosen dirty slopes did not repair the syndrome')
         meter.visit('specialize_dirty_slopes',64*(100+100*dirty))
+
+        if joint_slopes:
+            clean = products.minimum_products(word,6,(logs,powers,traces),meter)
+            if clean is None:
+                raise AssertionError('zero syndrome word is outside the clean code')
+            if clean.pairs>copies-dirty:
+                return None
+            result = tuple(v ^ (w << (12*dirty)) for v,w in zip(slopes,clean.slope_basis))
+            selector = clean.selector_truth ^ (((1 << 64)-1) if constant else 0)
+            return NativeSolution(selector,result,missed,len(basis),clean.pairs)
 
         clean_basis, generators = {}, []
         def add_word(value,generator):

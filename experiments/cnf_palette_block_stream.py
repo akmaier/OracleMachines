@@ -1,5 +1,6 @@
 """Bind a stream of named binary-clause edits to one recovered raw palette rectangle."""
 from collections import Counter
+from contextlib import nullcontext
 
 from . import cnf_palette_block_index as indexed
 
@@ -59,37 +60,68 @@ class RawBlockStream:
         self.extra = set()
         self.index = indexed.BlockIndex(len(choices),masks,meter)
 
+    def _bind(self,clause,add,revision,meter):
+        """Resolve a signed delta under the caller's index lock."""
+        meter.visit('bind_signed_clause_delta',26)
+        if (type(add) is not bool or type(revision) is not int
+                or revision!=self.index.revision or len(clause)!=2
+                or any(type(x) is not int or x not in self.address for x in clause)):
+            raise ValueError('unbound clause edit or stale revision')
+        key = clause_key(*clause)
+        (u,c),(v,d) = (self.address[x] for x in key)
+        if u>v:
+            u,c,v,d = v,d,u,c
+        edge = (u,c,v,d)
+        if (u,v) not in self.index.source or (not add and not self.active[key]):
+            raise ValueError('missing clause or edit outside indexed scopes')
+        delta = 1 if add else -1
+        old = self.support[edge]
+        return key,edge,delta,old,old+delta
+
     def edit(self,clause,add,revision,meter):
         with self.index.lock:
-            meter.visit('bind_signed_clause_delta',26)
-            if (type(add) is not bool or type(revision) is not int
-                    or revision!=self.index.revision or len(clause)!=2
-                    or any(type(x) is not int or x not in self.address for x in clause)):
-                raise ValueError('unbound clause edit or stale revision')
-            key = clause_key(*clause)
-            (u,c),(v,d) = (self.address[x] for x in key)
-            if u>v:
-                u,c,v,d = v,d,u,c
-            edge = (u,c,v,d)
-            if (u,v) not in self.index.source or (not add and not self.active[key]):
-                raise ValueError('missing clause or edit outside indexed scopes')
-            delta = 1 if add else -1
-            old = self.support[edge]
-            new = old+delta
+            key,edge,delta,old,new = self._bind(clause,add,revision,meter)
             if bool(old)!=bool(new):
                 result = self.index.edit(edge,add,revision,meter)
             else:
                 self.index.revision += 1
                 result = dict(revision=self.index.revision,blocks_visited=0,training_hits=0,
                               root_changed=False,root_cached=self.index.root_model is not indexed.UNKNOWN)
-            self.active[key] += delta
-            self.support[edge] = new
-            if key not in self.base_counts:
-                if self.active[key]:
-                    self.extra.add(key)
-                else:
-                    self.extra.discard(key)
+            self._apply_counts(key,edge,delta,new)
             return result
+
+    def _apply_counts(self,key,edge,delta,new):
+        self.active[key] += delta
+        self.support[edge] = new
+        if key not in self.base_counts:
+            if self.active[key]:
+                self.extra.add(key)
+            else:
+                self.extra.discard(key)
+
+    def trial_answer(self,clause,add,revision,meter,*,witness=True):
+        """Check a hypothetical raw edit, then discard its source changes and solver memo."""
+        with self.index.lock, indexed.workspace(meter):
+            key,edge,delta,old,new = self._bind(clause,add,revision,meter)
+            meter.visit('save_and_restore_raw_trial',30)
+            present = key in self.active
+            supported = edge in self.support
+            root = self.index.root_model
+            change = (self.index.trial(edge,add,revision,meter)
+                      if bool(old)!=bool(new) else nullcontext())
+            with change:
+                self._apply_counts(key,edge,delta,new)
+                try:
+                    info,placement = self.answer(meter,witness=witness)
+                    info.update(base_revision=revision, revision=revision+1)
+                    return info,placement
+                finally:
+                    self._apply_counts(key,edge,-delta,old)
+                    if not present:
+                        del self.active[key]
+                    if not supported:
+                        del self.support[edge]
+                    self.index.root_model = root
 
     def answer(self,meter,*,witness=True):
         with self.index.lock:

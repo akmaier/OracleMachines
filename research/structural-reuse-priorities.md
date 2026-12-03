@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after separating rule count from retained memory
+## Current priority after classifying independent single-scope edits
+
+A clean recursive expansion of an ordinary three-coloring core has exactly three possible responses at a named leaf, at every positive depth. The surrounding instance permits no color pair there, only the original forbidden matching, or all nine pairs once the leaf constraint is omitted. For an arbitrary outer condition on the same recursively transported block, the exact number of types up to compatible color renaming and orientation stabilizes at 34 from depth three onward. A general ternary scope admits 512 labeled decision profiles, and a single nine-bit rule handles them all. On the depth-three four-clique the specialized compiler recovered its setup cost on the 333rd distinct query in the measured order. [Proofs, closure census and end-to-end costs](single-edit-palette-profiles.md)
+
+Next test simultaneous changes to two named scopes. Reuse the single-scope computations where the paths are disjoint, then measure which joint information their first common ancestor or residual graph needs. Include the previously distinguishing pair of neutral edits, edits in separate branches and source-checked positive witnesses. Compare explicit joint tables with composing them on demand, and retain an open result when the residual search exceeds budget.
+
+## Earlier priority after separating rule count from retained memory
 
 One fixed rule answers a family of named SAT edits on $m$ copies of the same block, yet an exact online solver needs at least $m$ bits to distinguish all possible prefixes. All prefixes have the same verdict, terminal relation, length and a common satisfying assignment. The next edit can reveal any chosen bit. The versioned index reproduced all 256 answer profiles on eight copies and updated only three of 546 blocks on a depth-three clique repair. The checked raw SAT witness still exceeded the 2M work cap. [Proof, assumptions and matched costs](incremental-palette-blocks.md)
 

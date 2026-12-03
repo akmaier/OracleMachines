@@ -22505,6 +22505,59 @@ decision after acquisition and 2,387,361 through model verification.
 The ledger is
 \path{experiments/results/cnf-palette-block-stream/verification.json}.
 
+\subsection{Finite response types for a fixed base and one independent edit}
+
+Omit a named ternary binary constraint $e=(u,v)$. Let $D_e$ contain
+the pairs on $u,v$ extending to a model of all remaining constraints.
+Replacing $e$ by a forbidden mask $F$ gives SAT exactly when
+$D_e\setminus F$ is nonempty. The nine bits of $D_e$ suffice.
+They are sharp for general self-contained labeled profiles. For any
+set $S$ of the nine pairs, impose $w=v$, permit $S$ on $(u,w)$ and
+initially forbid all pairs on $(u,v)$. Releasing one named pair gives
+SAT exactly when it belongs to $S$. This realizes all 512 response
+functions with three variables.
+
+Consider instead the clean uniform expansion of an ordinary
+three-coloring core $G$. On a core edge, permuting all three colors
+preserves the rest of the graph. Every unequal pair extends when
+$G$ is colorable. If $G$ is uncolorable but $G-e$ is colorable,
+exactly the three equal pairs extend after omitting $e$.
+When $G-e$ is uncolorable, none extend. To pass an outside context down one block,
+omit a child edge and enumerate the $3^6$ local assignments.
+For all nine child edges, the three matching pairs at the terminals
+yield exactly the child's own matching. The six nonmatching pairs at
+the terminals yield all nine child pairs. The empty set yields none.
+By induction, exactly three response types occur among all leaves of
+positive-depth expansions in this family. They are attained at every
+such depth by the triangle, four-clique and five-clique, respectively
+giving full, matching and empty support.
+
+For arbitrary outside constraints on the same block, identify the
+right terminal's colors with the left terminal's along the matching.
+Compatible renamings then act by a simultaneous color permutation and
+optional terminal exchange. For child $j$ precompute $L_j(t)$, its
+feasible pairs after omission conditional on terminal pair $t$.
+The image of a parent context $S$ is the union of $L_j(t)$ over $t\in S$,
+in the child's matching coordinates. Starting with all 512 masks,
+applying each child map in every permitted frame yields 330, 272 and
+248 labeled masks at depths one through three. Up to compatible
+renaming and exchange there are 74, 46, 36 and 34 types at depths
+zero through three. The image of the 34-type set is that same set,
+proving stabilization at all subsequent depths. This counts possible
+single-scope responses over all independently oriented grafts.
+
+On the projected depth-three four-clique the three-type compiler
+first recovered its preparation cost at query 333 of the measured
+order. Including acquisition, 3,072 distinct decisions took
+1,262,203 operations versus 5,658,353 for guarded tentative edits.
+On the one-layer triangle the tentative method remained cheaper over
+all 243 single-pair flips. On a fresh 580,481-clause source,
+compilation cost 21,616,995 operations. The independent single-clause
+repair took 48 operations through decision and 2,387,584 through its
+clause-checked SAT assignment. The finite tables, closure
+representatives and cost comparisons are recorded in
+\path{experiments/results/cnf-palette-single-edit/verification.json}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

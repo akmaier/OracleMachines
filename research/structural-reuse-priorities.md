@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering generators from shuffled scopes
+## Current priority after recovering finite abelian groups
+
+One recognizer and one query rule cover every finite abelian zero-sum law, even with the groups and names hidden. The number of group types at order $2^s$ grows with $s$. On the five-shore Klein instance the factor description fell from 3,336 to 48 words and the signed workload with checked witnesses used 1,420,025 logical operations versus 3,444,412 with explicit scopes. The smaller three-shore case favored the explicit route. [Proof, exact census and measured costs](abelian-scope-families.md)
+
+Next test whether a **single ordered group product** can cover the abelian rules and the noncommutative control. Start with the permutation group on three symbols, at four or more shores. Withhold the coordinate order as well as the group, shore partition and all name maps. Normalize the one-coordinate lines at a common baseline, reconstruct a candidate multiplication table from two coordinates, and ask whether slices on other pairs determine a consistent order up to reversal and the choice of output. Verify the resulting product on every source tuple. Include nonassociative, corrupted and incomplete controls. Charge the search for coordinate order and the full cost of checked partial queries. If an order is ambiguous, exhibit equivalent descriptions or a query that actually separates them. This tests the need for another rule when the existing sum ceases to commute.
+
+## Earlier priority after recovering generators from shuffled scopes
 
 One fixed rule recovers Cartesian products and another recovers cyclic addition at all moduli and arities $b\ge3$ from anonymous NAE scopes. The cyclic family requires $m^{b-1}$ positive products yet admits a checked description with $bm$ named residues. Acquisition matters. On three shores of 12 names the cyclic profile shrank from 1,592 to 56 words and sped up complete queries, while setup and later pruning on partial queries made the combined workload more expensive. [Proofs, measurements and controls](generated-scope-families.md)
 

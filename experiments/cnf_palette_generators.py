@@ -103,67 +103,77 @@ class CyclicScopes:
             return True
 
 
-def recover_cyclic(scopes, arity, meter):
-    """Recover a shuffled cyclic addition table and verify every listed scope."""
+def transversal_lines(scopes, arity, meter):
+    """Recover a total transversal function and its coordinate lines inside a caller workspace."""
     if arity < 3 or arity - 1 >= len(scopes).bit_length():
         return None
+    entries = len(scopes) * arity
+    meter.reserve(4 * entries + 16)
+    meter.visit('collect_cyclic_names', 4 * entries)
+    vertices = {v for edge in scopes for v in edge}
+    m, remainder = divmod(len(vertices), arity)
+    if remainder or m < 2 or m ** (arity - 1) != len(scopes):
+        return None
+
+    # In a group law every cross-shore pair occurs and no within-shore pair does.
+    # Build pair sets sparsely and charge only for new incidences.
+    neighbors = {v: set() for v in vertices}
+    for edge in scopes:
+        for v in edge:
+            meter.visit('read_scope_pairs', 4 * arity)
+            for u in edge:
+                if u != v and u not in neighbors[v]:
+                    meter.reserve(6)
+                    neighbors[v].add(u)
+    meter.visit('recover_cyclic_shores', 7 * sum(map(len, neighbors.values()))
+                + (4 + len(vertices).bit_length()) * len(vertices))
+    groups = {}
+    for v in sorted(vertices):
+        groups.setdefault(frozenset(neighbors[v]), []).append(v)
+    shores = tuple(groups.values())
+    if len(shores) != arity or any(len(group) != m for group in shores):
+        return None
+
+    meter.reserve((arity + 10) * len(scopes) + 20 * len(vertices) + 12)
+    role = {v: i for i, group in enumerate(shores) for v in group}
+    output = {}
+    for edge in scopes:
+        meter.visit('verify_transversal_function', 12 * arity)
+        row = [None] * arity
+        for v in edge:
+            row[role[v]] = v
+        if None in row:
+            return None
+        key = tuple(row[:-1])
+        if key in output:
+            return None
+        output[key] = row[-1]
+
+    # Each coordinate line through base translates one input alphabet onto the output.
+    base = [group[0] for group in shores[:-1]]
+    origin = output[tuple(base)]
+    lines = []
+    for i, group in enumerate(shores[:-1]):
+        meter.visit('recover_coordinate_line', (5 + 2 * arity) * m)
+        line = {}
+        for v in group:
+            base[i] = v
+            line[v] = output[tuple(base)]
+        base[i] = group[0]
+        if len(set(line.values())) != m:
+            return None
+        lines.append(line)
+    return shores, output, base, origin, lines
+
+
+def recover_cyclic(scopes, arity, meter):
+    """Recover a shuffled cyclic addition table and verify every listed scope."""
     with indexed.workspace(meter):
-        entries = len(scopes) * arity
-        meter.reserve(4 * entries + 16)
-        meter.visit('collect_cyclic_names', 4 * entries)
-        vertices = {v for edge in scopes for v in edge}
-        m, remainder = divmod(len(vertices), arity)
-        if remainder or m < 2 or m ** (arity - 1) != len(scopes):
+        frame = transversal_lines(scopes, arity, meter)
+        if frame is None:
             return None
-
-        # In a cyclic law every cross-shore pair occurs and no within-shore pair does.
-        # Build pair sets sparsely and charge only for new incidences.
-        neighbors = {v: set() for v in vertices}
-        for edge in scopes:
-            for v in edge:
-                meter.visit('read_scope_pairs', 4 * arity)
-                for u in edge:
-                    if u != v and u not in neighbors[v]:
-                        meter.reserve(6)
-                        neighbors[v].add(u)
-        meter.visit('recover_cyclic_shores', 7 * sum(map(len, neighbors.values()))
-                    + (4 + len(vertices).bit_length()) * len(vertices))
-        groups = {}
-        for v in sorted(vertices):
-            groups.setdefault(frozenset(neighbors[v]), []).append(v)
-        shores = tuple(groups.values())
-        if len(shores) != arity or any(len(group) != m for group in shores):
-            return None
-
-        meter.reserve((arity + 10) * len(scopes) + 20 * len(vertices) + 12)
-        role = {v: i for i, group in enumerate(shores) for v in group}
-        output = {}
-        for edge in scopes:
-            meter.visit('verify_transversal_function', 12 * arity)
-            row = [None] * arity
-            for v in edge:
-                row[role[v]] = v
-            if None in row:
-                return None
-            key = tuple(row[:-1])
-            if key in output:
-                return None
-            output[key] = row[-1]
-
-        # Each coordinate line through base translates one input alphabet onto the output.
-        base = [group[0] for group in shores[:-1]]
-        origin = output[tuple(base)]
-        lines = []
-        for i, group in enumerate(shores[:-1]):
-            meter.visit('recover_coordinate_line', (5 + 2 * arity) * m)
-            line = {}
-            for v in group:
-                base[i] = v
-                line[v] = output[tuple(base)]
-            base[i] = group[0]
-            if len(set(line.values())) != m:
-                return None
-            lines.append(line)
+        shores, output, base, origin, lines = frame
+        m = len(shores[0])
         # Try translations along the second coordinate. A generator visits all m labels.
         inverse_first = {y: x for x, y in lines[0].items()}
         for shift in shores[1]:
@@ -186,12 +196,12 @@ def recover_cyclic(scopes, arity, meter):
             meter.visit('certify_zero_sum_scope', 5 * arity)
             if sum(residues[v] for v in edge) % m:
                 return None
-        meter.visit('bind_verified_residues', (3 + m.bit_length()) * len(vertices))
+        meter.visit('bind_verified_residues', (3 + m.bit_length()) * (arity * m))
         names = tuple(v for group in shores for v in sorted(group, key=residues.__getitem__))
         return names, CyclicScopes(m)
 
 
-def compress_factors(table, meter):
+def compress_factors(table, meter, arithmetic=recover_cyclic):
     """Replace pure NAE buckets only when their standalone representation shrinks."""
     with indexed.workspace(meter):
         meter.reserve(16 * len(table.factors) + 16)
@@ -206,9 +216,8 @@ def compress_factors(table, meter):
             if len(scopes) < 2:
                 continue
             original = (8 + arity) * len(scopes)
-            # A cyclic law has singleton open-link classes. Try that recognizer
-            # only if the cheaper product representation did not compress.
-            for recover in (recover_products, recover_cyclic):
+            # A group law has singleton open-link classes. Try arithmetic after products.
+            for recover in (recover_products, arithmetic):
                 candidate = recover(scopes, arity, meter)
                 if candidate is None:
                     continue

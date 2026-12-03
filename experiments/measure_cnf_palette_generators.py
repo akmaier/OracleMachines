@@ -59,10 +59,11 @@ def make_queries(arity, m, rng):
         yield colors
 
 
-def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False):
+def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False, selection=None,
+              methods=None, verify_graph=None):
     rng = Random(seed)
     width = arity * m
-    scopes = scope_family(arity, m, family, rng)
+    scopes = scope_family(arity, m, family, rng) if selection is None else selection(rng)
     size, edges = prior.hypergraph(arity, m, scopes)
     # Both the graph and its exposed order hide the planting. Only the harness sees the inverse.
     label = rng.sample(range(size), size)
@@ -70,7 +71,9 @@ def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False):
     graph_edges = [(label[u], label[v]) for u, v in edges]
     rng.shuffle(graph_edges)
     boundary_names = [label[v] for v in order]
-    graphs = prior.GraphOracle(size, graph_edges) if width <= 9 else None
+    if verify_graph is None:
+        verify_graph = width <= 9
+    graphs = prior.GraphOracle(size, graph_edges) if verify_graph else None
     points = []
     mixed = []
     for q, colors in enumerate(make_queries(arity, m, rng)):
@@ -99,10 +102,11 @@ def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False):
         mixed.append(([domains[v] for v in order], [(order.index(u), order.index(v), mask)], possible))
 
     routes = {}
-    methods = [('explicit', boundary.ColorExterior.compile_factors),
-               ('generators', boundary.ColorExterior.compile_generators)]
+    if methods is None:
+        methods = [('explicit', boundary.ColorExterior.compile_factors),
+                   ('generators', boundary.ColorExterior.compile_generators)]
     if reverse:
-        methods.reverse()
+        methods = list(reversed(methods))
     for key, compile_table in methods:
         if elapsed is not None:
             from time import perf_counter_ns
@@ -133,6 +137,10 @@ def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False):
                 generators.append(dict(kind='products', cells=len(item.ends), boxes=len(item.boxes)))
             elif isinstance(item, boundary.generators.CyclicScopes):
                 generators.append(dict(kind='cyclic', modulus=item.modulus))
+            elif isinstance(item, boundary.abelian.AbelianCoordinates):
+                generators.append(dict(kind='abelian coordinates', radices=item.radices))
+            elif isinstance(item, boundary.abelian.AbelianTable):
+                generators.append(dict(kind='abelian table', entries=item.order**2))
         routes[key] = dict(generators=generators, factors=len(table.factors), words=table.words,
                            compile=setup.work, compile_peak=setup.peak, point=point_work,
                            mixed=mixed_work, branches=branches, query_peak=query_peak,

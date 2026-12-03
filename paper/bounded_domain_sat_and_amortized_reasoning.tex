@@ -22861,6 +22861,53 @@ model, proof and reproducible cost ledger are in
 \path{research/generated-scope-families.md} and
 \path{experiments/results/cnf-palette-generators/build.json}.
 
+\subsection{One query scheme across infinitely many algebraic types}
+
+Replace the residues in the preceding construction by any finite abelian
+group $G$ of order $m$. The shore partition, group operation, and
+coordinate labels may all be withheld. For $b\ge3$, co-occurrence still
+recovers the shores. Take a baseline on all inputs and identify each
+input with the output labels along its one-coordinate line. Relative to
+the baseline output, a change on an input contributes its displacement
+in the group. A slice on two coordinates therefore gives a binary
+addition table on the output labels. The evaluator may keep its entries
+after checking the group axioms, or recover cyclic factors and bind the
+names to mixed-radix coordinates. In either case it verifies all
+$m^{b-1}$ distinct source tuples and the bijections on every shore.
+One routine accumulates reachable sums for each color and tests for a
+zero. Complete queries take $O(bm^2)$ additions. Arbitrary partial queries
+can also incur branching over free names.
+
+For the coordinate route, greedily take a longest cyclic subgroup
+disjoint from the subgroup already spanned except at zero. Inductively
+the span has a complement, so the new generator projects to an element
+of maximal order in the quotient. In each primary component its
+projection has a unit coefficient in a largest cyclic factor and can
+replace that generator. The cyclic summands for different primes have
+coprime orders. Their product is a cyclic summand, so adjoining the
+generator leaves the enlarged span with a complement. This recovers
+at most $\log_2 m$ cyclic factors and requires $bm$ named bindings.
+Acquisition reads the entire input and builds a temporary binary table.
+
+Even at a common order $2^s$, the groups $C_4^j\times C_2^{s-2j}$
+for $0\le j\le\lfloor s/2\rfloor$ have distinct types, since their
+numbers of solutions to $2x=0$ are $2^{s-j}$. Every choice on $q<b$
+distinct shores has the same $m^{b-q-1}$ completions for every type.
+The normalized binary operation recovers the type. Thus the number of
+types grows without bound while the code for recognition and complete
+queries stays fixed. On known ordered shores there are
+$(m!)^b/(m^{b-1}|\operatorname{Aut}(G)|)$ labeled relations of each
+type by the offset and automorphism argument above.
+
+An exhaustive enumeration reconstructed all 576 Latin squares of order
+four, 432 cyclic and 144 of Klein type. Independent Boolean solving
+agreed on all 270 signed queries across three instances. On five shores
+over the Klein group, the factor description shrank from 3,336 to 48
+logical words. Setup and 90 signed queries including checked models
+took 1,420,025 operations versus 3,444,412 for explicit scopes. On three
+shores the corresponding costs were 318,735 and 234,470. Details and
+controls are in \path{research/abelian-scope-families.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

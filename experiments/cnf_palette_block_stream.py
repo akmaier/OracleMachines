@@ -127,6 +127,41 @@ class RawBlockStream:
                     self.index.revision = revision
                     self.index.trial_token = original_token
 
+    @contextmanager
+    def trial_many(self, edits, revision, meter):
+        """Apply the final state of a sequence of signed deltas to the hierarchy once."""
+        with self._batch_masks(edits,revision,meter) as masks:
+            with self.index.trial_masks(masks,revision,meter) as info:
+                yield info
+
+    @contextmanager
+    def _batch_masks(self, edits, revision, meter):
+        """Bind ordered raw deltas, preserving their multiplicities for source checking."""
+        with self.index.lock, indexed.workspace(meter):
+            if type(revision) is not int or revision!=self.index.revision:
+                raise ValueError('stale raw batch revision')
+            masks = {}
+            undo = []
+            try:
+                for clause,add in edits:
+                    key,edge,delta,old,new = self._bind(clause,add,revision,meter)
+                    meter.reserve(24)
+                    meter.visit('save_and_restore_raw_batch_edit', 40)
+                    undo.append((key,edge,delta,old,key in self.active,edge in self.support))
+                    self._apply_counts(key,edge,delta,new)
+                    if bool(old) != bool(new):
+                        u,c,v,d = edge
+                        scope = u,v
+                        masks[scope] = masks.get(scope,self.index.source[scope]) ^ (1<<(3*c+d))
+                yield masks
+            finally:
+                for key,edge,delta,old,present,supported in reversed(undo):
+                    self._apply_counts(key,edge,-delta,old)
+                    if not present:
+                        del self.active[key]
+                    if not supported:
+                        del self.support[edge]
+
     def trial_answer(self,clause,add,revision,meter,*,witness=True):
         """Check a hypothetical raw edit, then discard its source changes and solver memo."""
         with self.trial(clause,add,revision,meter):

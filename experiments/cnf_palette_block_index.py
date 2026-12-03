@@ -196,6 +196,101 @@ class BlockIndex:
             yield self._replace(scope,mask,meter,undo)
 
     @contextmanager
+    def trial_masks(self, replacements, revision, meter):
+        """Apply one simultaneous query; visit each affected ancestor at most once."""
+        with self.lock, workspace(meter):
+            if type(revision) is not int or revision != self.revision:
+                raise ValueError('stale batch revision')
+            before_source = {}
+            before_slots = {}
+            before_blocks = {}
+            root_pairs = {}
+            pending = {}
+            root, token = self.root_model, self.trial_token
+
+            def replace_support(slot, scope, old, new):
+                if slot not in before_slots:
+                    meter.reserve(32)
+                    meter.visit('save_and_restore_batch_slot', 16)
+                    before_slots[slot] = slot.counts, slot.mask
+                slot.counts, slot.mask = slot.replacement(old,new,meter)
+                if slot.reader is None:
+                    root_pairs[slot] = scope
+
+            try:
+                for scope, mask in replacements.items():
+                    meter.visit('bind_batch_source', 16)
+                    if scope not in self.source or type(mask) is not int or not 0 <= mask < 512:
+                        raise ValueError('invalid batch replacement')
+                    old = self.source[scope]
+                    if old == mask:
+                        continue
+                    slot = self.slots[scope]
+                    meter.reserve(8)
+                    before_source[scope] = old
+                    self.source[scope] = mask
+                    replace_support(slot,scope,old,mask)
+                    block = slot.reader
+                    while block is not None and block not in pending:
+                        meter.reserve(16)
+                        meter.visit('mark_batch_ancestor', 10)
+                        pending[block] = 0
+                        block = block.output.reader
+
+                # Several child blocks may contribute to the same parent input.
+                for block in pending:
+                    meter.visit('count_marked_children', 8)
+                    parent = block.output.reader
+                    if parent is not None:
+                        pending[parent] += 1
+                ready = [block for block,count in pending.items() if not count]
+                hits = 0
+                while ready:
+                    block = ready.pop()
+                    meter.visit('route_marked_block', 32)
+                    if any(slot in before_slots and slot.mask != before_slots[slot][1]
+                           for row in block.edges for slot,_ in row):
+                        meter.reserve(172)
+                        before_blocks[block] = block.mask, block.record
+                        mask, record, hit = block.compile(self.training,meter,False)
+                        hits += int(hit)
+                        if mask != block.mask:
+                            replace_support(block.output,block.nodes[:2],block.mask,mask)
+                        # Even an unchanged terminal verdict can require a new lifting witness.
+                        block.mask, block.record = mask, record
+                    parent = block.output.reader
+                    if parent is not None:
+                        pending[parent] -= 1
+                        if not pending[parent]:
+                            ready.append(parent)
+
+                for slot,scope in root_pairs.items():
+                    meter.visit('guard_batch_root', 14)
+                    self.root_model = self._surviving_root(self.root_model,scope,before_slots[slot][1],slot.mask)
+                self.revision += 1
+                self.trial_token = object()
+                yield dict(marked_blocks=len(pending),compiled_blocks=len(before_blocks),
+                           training_hits=hits,changed_sources=len(before_source),
+                           changed_roots=sum(slot.mask != before_slots[slot][1] for slot in root_pairs))
+            finally:
+                self.source.update(before_source)
+                for slot,(counts,mask) in before_slots.items():
+                    slot.counts, slot.mask = counts, mask
+                for block,(mask,record) in before_blocks.items():
+                    block.mask, block.record = mask, record
+                self.root_model, self.revision, self.trial_token = root, revision, token
+
+    def _surviving_root(self, root, scope, old, new):
+        if root is None and old & ~new:
+            return UNKNOWN
+        if root is not None and root is not UNKNOWN:
+            a,b = scope
+            value = 3*root[self.root_index[a]] + root[self.root_index[b]]
+            if new & (1<<value):
+                return UNKNOWN
+        return root
+
+    @contextmanager
     def _trial_state(self,meter):
         with self.lock, workspace(meter):
             undo = []
@@ -253,13 +348,7 @@ class BlockIndex:
                 root_changed = True
                 # Strengthening preserves UNSAT. A prior SAT model is reusable
                 # whenever its chosen terminal pair survives the replacement.
-                if root_model is None and (slot.mask & ~mask):
-                    root_model = UNKNOWN
-                elif root_model is not None and root_model is not UNKNOWN:
-                    a,b = root_pair
-                    value = 3*root_model[self.root_index[a]] + root_model[self.root_index[b]]
-                    if mask & (1<<value):
-                        root_model = UNKNOWN
+                root_model = self._surviving_root(root_model,root_pair,slot.mask,mask)
                 break
             meter.reserve(168)
             new,record,hit = block.compile(self.training,meter,False,slot,mask)

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after separating depth from simultaneous query width
+## Current priority after bounding the information in named edits
+
+On clean recursive expansions of a bounded core, one evaluator answers simultaneous replacements on any number of named leaf scopes. Its worst-case standalone response size is exactly $\Theta(k\log(k+1))$ bits for $k$ names in arbitrary order, and $\Theta(k)$ bits when their geometric traversal order is supplied. A triangle core with a hidden matching already realizes the lower bounds. On four pairs we recovered 209 distinct labeled responses, which reduce to five ranks under independent renaming of the two shores. [Construction, model and costs](multi-edit-palette-profiles.md)
+
+Next vary the **residual interface** independently of recursion depth and number of edited leaves. Hold the marked forest fixed and grow the number of residual vertices incident to its active roots. For $r$ exposed ternary vertices, enumerating $3^r$ boundary assignments gives an exact exterior summary. Identify which subsets of these assignments an ordinary three-coloring core can realize, taking global color symmetry into account. Seek a matching construction or a smaller uniform representation. Compare compiling the boundary, re-solving the residual per query and checking a raw witness. Charge acquisition of the exterior and include cases where compilation never pays back.
+
+## Earlier priority after separating depth from simultaneous query width
 
 For two edited leaves in one recursive graft, one composition rule works at every depth. Its possible labeled arm relations stabilize at 5,490 after six steps. Over arbitrary exteriors, increasing the number of disjoint edited scopes to $k$ can require $9^k$ bits in a standalone exact response. Clean three-colorable expansions also have sharp tolerances to added exclusions, determined by whether edits occupy one, two, three or four scopes. [All-size results, hypotheses and benchmarks](joint-edit-palette-profiles.md)
 

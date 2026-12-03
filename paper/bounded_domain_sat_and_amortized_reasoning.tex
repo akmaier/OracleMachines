@@ -22639,6 +22639,74 @@ took 118 operations for the warm verdict and 2,388,624 through a checked
 model. The reproducible census and workload ledger are in
 \path{experiments/results/cnf-palette-joint-edit/verification.json}.
 
+\subsection{One rule for arbitrarily many named edits on a bounded core}
+
+Fix a constant bound on the number of residual vertices in a recursive
+ternary block expansion. A query supplies $k$ new forbidden masks on
+distinct named source scopes in an agreed order, all against one base.
+A standalone summary must decide every such simultaneous replacement
+without reading the base again. Its optimal worst-case size is
+$\Theta(k\log(k+1))$ bits, independent of the expansion depth.
+If the query ports are supplied in traversal order of the compressed
+expression, the optimal worst-case size is $\Theta(k)$ bits.
+
+For the upper bound summarize each unmarked subtree by its terminal mask.
+With one varying input, the relation between the terminal pair and that
+input pair is a Boolean $9\times9$ matrix. Compose a whole one-child
+path into a single matrix. At a branching block retain its local masks,
+varying input positions and orientations, and project the four private
+vertices when the query arrives. At a shared scope take the union of
+the forbidden masks of its producers. A fixed sibling can be folded
+into a one-child transfer. A forest with $k$ leaves has at most $k-1$
+branching nodes after unary suppression and at most $2k-1$ remaining
+arms, including those to the active roots. Local symbols come from a
+fixed finite alphabet, so a traversal encodes the forest in $O(k)$ bits.
+Its permutation of query names costs $O(k\log(k+1))$ additional bits in
+arbitrary order. Evaluate the forest bottom up and check the bounded
+core. Preprocessing, acquiring a source by name and lifting a full model
+have separate costs.
+
+For the lower bound choose $m$ disjoint newest-layer blocks in a uniform
+triangle expansion of $O(m)$ vertices, on center-to-spoke edges of
+different penultimate blocks. Rebind the endpoint palettes so one common
+base model presents $(0,2)$ at each selected edge with identity forbidden
+matching. In each newest block, whose terminals, center and spokes are
+numbered $0,1$, $2$ and $3,4,5$, name two ports
+$A=(2,3)$ and $B=(0,4)$. A flag either retains the base mask or pins
+$A$ to $(1,1)$, respectively $B$ to $(0,2)$. Each pin alone extends at
+the common boundary. Among the 18 block models, the two pins never
+extend together. Rotating both private colors at vertices 2 and 3 by
+minus one modulo three makes the two pins compatible at that boundary
+and preserves both named base masks. Both variants admit the same
+six-vertex model $(0,2,1,1,1,2)$.
+
+Independently choose blocking or free sites and permute the vertex names
+of the $B$ ports in pairs. Each such pair has common witness values
+$(0,1)$, so even the vertex-indexed witness is identical. The simultaneous
+query is SAT exactly when its chosen $A$ and $B$ indices contain no
+blocking matched pair. Each collision is locally impossible at all
+boundaries, and otherwise every interior extends at the common boundary.
+Singleton-pair probes distinguish all $\binom mr^2r!$ labeled responses
+of rank $r$. Taking $r=m$ and $k=2m$ proves the arbitrary-order lower
+bound. With wiring fixed, independently changing which sites block
+gives $2^m$ distinguishable responses in the same leaf order. These
+constructions use only flags and therefore apply to arbitrary replacement
+masks. Independently relabeling the two shores leaves $m+1$ ranks in
+the flag family. A single uniform decision rule handles every rank.
+
+The recognizer recovered all 209 labeled partial matchings on four
+pairs, taking its input from the formula with the pairing withheld.
+At 27 pairs the recognized flag summary used 33 logical words and
+97,792 operations for 512 verdicts, after 359,388 operations beyond
+projected recognition. In 1,536 matched arbitrary-mask requests the
+sequential, shared-path and compiled verdicts agreed. A warm
+eight-deletion repair on a 580,481-clause source required 8,484
+shared-path operations for its verdict and 2,393,025 through a checked
+raw model. The latter exceeds the nominal two-million-operation cap.
+The ledger and material for reproduction are in
+\path{experiments/results/cnf-palette-batch/verification.json} and
+\path{research/multi-edit-palette-profiles.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

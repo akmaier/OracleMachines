@@ -143,6 +143,8 @@ def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False, selection=
                 generators.append(dict(kind='abelian table', entries=item.order**2))
             elif isinstance(item, boundary.abelian.GroupTable):
                 generators.append(dict(kind='ordered group table', entries=item.order**2))
+            elif isinstance(item, boundary.latin_tree.LatinTree):
+                generators.append(dict(kind='binary Latin tree', gates=len(item.gates), tables=len(item.tables)))
         routes[key] = dict(generators=generators, factors=len(table.factors), words=table.words,
                            compile=setup.work, compile_peak=setup.peak, point=point_work,
                            mixed=mixed_work, branches=branches, query_peak=query_peak,

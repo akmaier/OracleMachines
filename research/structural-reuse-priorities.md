@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering a hidden multiplication order
+## Current priority after recovering binary Latin compositions
+
+One greedy contraction rule now recognizes an arbitrary tree of binary Latin operations from the complete shuffled scope list. All 720 intermediate permutations of the six-element example were recovered, including 648 that require a composition. At five shores the balanced six-element case fell from 13,892,327 to 5,259,427 checked operations. A separate order-four family shows that even the best deterministic read-once binary tree computing a specified output needs a growing message alphabet at an internal edge. For even input count $k$ the optimal peak is $2k/3+O(1)$ symbols. Counting upper bits and combining a parity computes that family with one rule when the bit bindings are supplied. [Proofs, exact censuses and signed comparisons](latin-composition-trees.md)
+
+Next ask whether **the counting rule itself can be recovered** when the four symbols on every shore, the output, and the threshold are hidden. Use observable derivatives or continuation signatures to propose two binary coordinates at each leaf, determine which choices give the same rule up to relabeling, and verify each proposed generator against the entire listed input. Vary the middle threshold, include parity-only and almost-threshold controls, and identify any relabelings or thresholds that genuinely cannot be distinguished. Charge acquisition, growing intermediate states, complete and partial signed queries and checked witnesses. Compare against both explicit factors and the recovered Latin tree. A second question is whether tabulating continuation classes on a supplied tree can handle the same family without naming the count law.
+
+## Earlier priority after recovering a hidden multiplication order
 
 One ordered group product now covers every finite group on arbitrarily many shores. For the six permutations of three objects, recognition recovered the circular order and all name bindings in every one of 120 five-shore shuffle trials. On the 4,008-clause signed instance, the group route took 5,405,619 checked operations versus 14,270,432 explicit. The common raw decoder reached its storage limit at six shores. One case rigorously separates the next family. A bijection inserted between two group products changes the numbers of distinct pair-completion sets from 6, 6, 36 to 6, 18, 36, excluding every flat product on those shores. [Proof, exact distance and costs](ordered-group-scopes.md)
 

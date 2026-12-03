@@ -1,0 +1,2340 @@
+{
+  "binary_tables": [
+    {
+      "independent_bits": 4,
+      "order": 4,
+      "recovered": 16
+    },
+    {
+      "independent_bits": 9,
+      "order": 6,
+      "recovered": 512
+    }
+  ],
+  "flat_topologies": [
+    {
+      "arity": 4,
+      "group": "S3",
+      "shapes": 2
+    },
+    {
+      "arity": 5,
+      "group": "S3",
+      "shapes": 5
+    },
+    {
+      "arity": 6,
+      "group": "S3",
+      "shapes": 14
+    },
+    {
+      "arity": 4,
+      "group": "Klein",
+      "shapes": 3
+    },
+    {
+      "arity": 5,
+      "group": "Klein",
+      "shapes": 15
+    },
+    {
+      "arity": 6,
+      "group": "Klein",
+      "shapes": 105
+    }
+  ],
+  "limits": {
+    "storage": 500000,
+    "work": 24000000
+  },
+  "middle_queries": [
+    {
+      "inputs": 3,
+      "recovery": {
+        "outcome": "declined",
+        "peak": 4592,
+        "trials": 3,
+        "work": 12801
+      },
+      "sat": 59,
+      "supplied_queries": 90
+    },
+    {
+      "inputs": 4,
+      "recovery": {
+        "outcome": "declined",
+        "peak": 13204,
+        "trials": 6,
+        "work": 61234
+      },
+      "sat": 64,
+      "supplied_queries": 90
+    },
+    {
+      "inputs": 6,
+      "recovery": {
+        "outcome": "declined",
+        "peak": 202724,
+        "trials": 15,
+        "work": 1520799
+      },
+      "sat": 71,
+      "supplied_queries": 90
+    }
+  ],
+  "middle_widths": [
+    {
+      "best_tree_peak_symbols": 6,
+      "inputs": 4,
+      "widths_by_prefix_size": [
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "best_tree_peak_symbols": 8,
+      "inputs": 6,
+      "widths_by_prefix_size": [
+        4,
+        6,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "best_tree_peak_symbols": 10,
+      "inputs": 8,
+      "widths_by_prefix_size": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        10,
+        8
+      ]
+    },
+    {
+      "best_tree_peak_symbols": 12,
+      "inputs": 12,
+      "widths_by_prefix_size": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        14,
+        12,
+        10,
+        8
+      ]
+    }
+  ],
+  "raw_limit": {
+    "arity": 6,
+    "clauses": 23472,
+    "direct_scope_check": {
+      "depth": 3,
+      "gates": 4,
+      "outcome": "recognized",
+      "peak": 343396,
+      "tables": 2,
+      "trials": 8,
+      "words": 170,
+      "work": 2261296
+    },
+    "family": "S3 balanced",
+    "routes": {
+      "explicit": {
+        "outcome": "unresolved",
+        "peak": 305108,
+        "required": 2881688,
+        "resource": "storage",
+        "work": 210708
+      },
+      "group": {
+        "outcome": "unresolved",
+        "peak": 305108,
+        "required": 2881688,
+        "resource": "storage",
+        "work": 210708
+      },
+      "latin-tree": {
+        "outcome": "unresolved",
+        "peak": 305108,
+        "required": 2881688,
+        "resource": "storage",
+        "work": 210708
+      }
+    },
+    "seed": 314870,
+    "variables": 108
+  },
+  "shapes": [
+    {
+      "family": "mixed balanced",
+      "fixed_output": true,
+      "fixture_seed": 32484,
+      "order": 4,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 3,
+          "words": 107,
+          "work": 61415
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 3,
+          "words": 107,
+          "work": 61415
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 4,
+          "words": 107,
+          "work": 61792
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 4,
+          "words": 107,
+          "work": 61996
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 5,
+          "words": 107,
+          "work": 62289
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 3,
+          "words": 107,
+          "work": 61415
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "mixed balanced",
+      "fixed_output": false,
+      "fixture_seed": 32484,
+      "order": 4,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 3,
+          "words": 107,
+          "work": 61415
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 4,
+          "words": 107,
+          "work": 61996
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 6,
+          "words": 107,
+          "work": 62870
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 6,
+          "words": 107,
+          "work": 62402
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 6,
+          "words": 107,
+          "work": 62402
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 5,
+          "words": 107,
+          "work": 62025
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "mixed chain",
+      "fixed_output": true,
+      "fixture_seed": 32484,
+      "order": 4,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 4,
+          "words": 107,
+          "work": 61996
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 4,
+          "words": 107,
+          "work": 61792
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 6,
+          "words": 107,
+          "work": 62402
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 6,
+          "words": 107,
+          "work": 62402
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 8,
+          "words": 107,
+          "work": 62724
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 9,
+          "words": 107,
+          "work": 66413
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "mixed chain",
+      "fixed_output": false,
+      "fixture_seed": 32484,
+      "order": 4,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 4,
+          "words": 107,
+          "work": 61792
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 3,
+          "words": 107,
+          "work": 61415
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 6,
+          "words": 107,
+          "work": 63230
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 6,
+          "words": 107,
+          "work": 62582
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 3,
+          "words": 107,
+          "work": 61415
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 13292,
+          "tables": 2,
+          "trials": 7,
+          "words": 107,
+          "work": 62707
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "mixed balanced",
+      "fixed_output": true,
+      "fixture_seed": 32485,
+      "order": 4,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 9,
+          "words": 138,
+          "work": 304707
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 7,
+          "words": 138,
+          "work": 304241
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 7,
+          "words": 138,
+          "work": 304097
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 5,
+          "words": 138,
+          "work": 302911
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 8,
+          "words": 138,
+          "work": 304474
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 7,
+          "words": 138,
+          "work": 304097
+        }
+      ],
+      "shores": 6
+    },
+    {
+      "family": "mixed balanced",
+      "fixed_output": false,
+      "fixture_seed": 32485,
+      "order": 4,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 8,
+          "words": 138,
+          "work": 306178
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 9,
+          "words": 138,
+          "work": 305703
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 7,
+          "words": 138,
+          "work": 304241
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 6,
+          "words": 138,
+          "work": 303144
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 7,
+          "words": 138,
+          "work": 304241
+        },
+        {
+          "depth": 3,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 7,
+          "words": 138,
+          "work": 304097
+        }
+      ],
+      "shores": 6
+    },
+    {
+      "family": "mixed chain",
+      "fixed_output": true,
+      "fixture_seed": 32485,
+      "order": 4,
+      "planted_depth": 4,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 16,
+          "words": 138,
+          "work": 306986
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 19,
+          "words": 138,
+          "work": 309365
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 14,
+          "words": 138,
+          "work": 315532
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 17,
+          "words": 138,
+          "work": 307603
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 16,
+          "words": 138,
+          "work": 306950
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 11,
+          "words": 138,
+          "work": 306949
+        }
+      ],
+      "shores": 6
+    },
+    {
+      "family": "mixed chain",
+      "fixed_output": false,
+      "fixture_seed": 32485,
+      "order": 4,
+      "planted_depth": 4,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 13,
+          "words": 138,
+          "work": 306971
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 10,
+          "words": 138,
+          "work": 306872
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 18,
+          "words": 138,
+          "work": 312240
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 13,
+          "words": 138,
+          "work": 308015
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 17,
+          "words": 138,
+          "work": 308767
+        },
+        {
+          "depth": 4,
+          "gates": 4,
+          "outcome": "recognized",
+          "peak": 48852,
+          "tables": 3,
+          "trials": 11,
+          "words": 138,
+          "work": 306949
+        }
+      ],
+      "shores": 6
+    },
+    {
+      "family": "mixed balanced",
+      "fixed_output": true,
+      "fixture_seed": 32486,
+      "order": 4,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 7,
+          "words": 149,
+          "work": 1498547
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 11,
+          "words": 149,
+          "work": 1506499
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 10,
+          "words": 149,
+          "work": 1500038
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 10,
+          "words": 149,
+          "work": 1499954
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 11,
+          "words": 149,
+          "work": 1501711
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 12,
+          "words": 149,
+          "work": 1504548
+        }
+      ],
+      "shores": 7
+    },
+    {
+      "family": "mixed balanced",
+      "fixed_output": false,
+      "fixture_seed": 32486,
+      "order": 4,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 11,
+          "words": 149,
+          "work": 1500271
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 10,
+          "words": 149,
+          "work": 1499210
+        },
+        {
+          "depth": 4,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 12,
+          "words": 149,
+          "work": 1497456
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 11,
+          "words": 149,
+          "work": 1506655
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 9,
+          "words": 149,
+          "work": 1499517
+        },
+        {
+          "depth": 4,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 15,
+          "words": 149,
+          "work": 1505355
+        }
+      ],
+      "shores": 7
+    },
+    {
+      "family": "mixed chain",
+      "fixed_output": true,
+      "fixture_seed": 32486,
+      "order": 4,
+      "planted_depth": 5,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 18,
+          "words": 149,
+          "work": 1513542
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 26,
+          "words": 149,
+          "work": 1507654
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 21,
+          "words": 149,
+          "work": 1514949
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 29,
+          "words": 149,
+          "work": 1531201
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 31,
+          "words": 149,
+          "work": 1513931
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 25,
+          "words": 149,
+          "work": 1518977
+        }
+      ],
+      "shores": 7
+    },
+    {
+      "family": "mixed chain",
+      "fixed_output": false,
+      "fixture_seed": 32486,
+      "order": 4,
+      "planted_depth": 5,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 4,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 15,
+          "words": 149,
+          "work": 1501971
+        },
+        {
+          "depth": 4,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 15,
+          "words": 149,
+          "work": 1500699
+        },
+        {
+          "depth": 3,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 12,
+          "words": 149,
+          "work": 1498236
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 27,
+          "words": 149,
+          "work": 1519311
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 33,
+          "words": 149,
+          "work": 1509573
+        },
+        {
+          "depth": 5,
+          "gates": 5,
+          "outcome": "recognized",
+          "peak": 202900,
+          "tables": 3,
+          "trials": 31,
+          "words": 149,
+          "work": 1522679
+        }
+      ],
+      "shores": 7
+    },
+    {
+      "family": "S3 balanced",
+      "fixed_output": true,
+      "fixture_seed": 32484,
+      "order": 6,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 3,
+          "words": 197,
+          "work": 296785
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 3,
+          "words": 197,
+          "work": 296785
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 4,
+          "words": 197,
+          "work": 297602
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 4,
+          "words": 197,
+          "work": 297602
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 5,
+          "words": 197,
+          "work": 298059
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 3,
+          "words": 197,
+          "work": 296785
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "S3 balanced",
+      "fixed_output": false,
+      "fixture_seed": 32484,
+      "order": 6,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 3,
+          "words": 197,
+          "work": 296785
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 2,
+          "trials": 4,
+          "words": 157,
+          "work": 297614
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 2,
+          "trials": 7,
+          "words": 157,
+          "work": 299393
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 7,
+          "words": 197,
+          "work": 299801
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 9,
+          "words": 197,
+          "work": 299911
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 5,
+          "words": 197,
+          "work": 298083
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "S3 chain",
+      "fixed_output": true,
+      "fixture_seed": 32484,
+      "order": 6,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 4,
+          "words": 197,
+          "work": 297602
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 4,
+          "words": 197,
+          "work": 297602
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 6,
+          "words": 197,
+          "work": 298876
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 6,
+          "words": 197,
+          "work": 298912
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 8,
+          "words": 197,
+          "work": 299430
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 9,
+          "words": 197,
+          "work": 299911
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "S3 chain",
+      "fixed_output": false,
+      "fixture_seed": 32484,
+      "order": 6,
+      "planted_depth": 3,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 4,
+          "words": 197,
+          "work": 297602
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 3,
+          "words": 197,
+          "work": 296785
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 6,
+          "words": 197,
+          "work": 298912
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 6,
+          "words": 197,
+          "work": 298888
+        },
+        {
+          "depth": 2,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 3,
+          "words": 197,
+          "work": 296785
+        },
+        {
+          "depth": 3,
+          "gates": 3,
+          "outcome": "recognized",
+          "peak": 55708,
+          "tables": 3,
+          "trials": 7,
+          "words": 197,
+          "work": 299453
+        }
+      ],
+      "shores": 5
+    },
+    {
+      "family": "Steiner tree",
+      "fixed_output": true,
+      "fixture_seed": 32483,
+      "order": 10,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 2,
+          "words": 288,
+          "work": 176802
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 2,
+          "words": 288,
+          "work": 176802
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 2,
+          "words": 288,
+          "work": 176802
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 3,
+          "words": 288,
+          "work": 177947
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 4,
+          "words": 288,
+          "work": 179092
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 2,
+          "words": 288,
+          "work": 176802
+        }
+      ],
+      "shores": 4
+    },
+    {
+      "family": "Steiner tree",
+      "fixed_output": false,
+      "fixture_seed": 32483,
+      "order": 10,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 4,
+          "words": 288,
+          "work": 179092
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 3,
+          "words": 288,
+          "work": 177959
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 2,
+          "words": 288,
+          "work": 176802
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 4,
+          "words": 288,
+          "work": 179092
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 3,
+          "words": 288,
+          "work": 177947
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 42820,
+          "tables": 2,
+          "trials": 3,
+          "words": 288,
+          "work": 177959
+        }
+      ],
+      "shores": 4
+    },
+    {
+      "family": "D4 tree",
+      "fixed_output": true,
+      "fixture_seed": 32483,
+      "order": 8,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 2,
+          "words": 208,
+          "work": 92528
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 2,
+          "words": 208,
+          "work": 92528
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 2,
+          "words": 208,
+          "work": 92528
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 3,
+          "words": 208,
+          "work": 93301
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 4,
+          "words": 208,
+          "work": 94050
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 2,
+          "words": 208,
+          "work": 92528
+        }
+      ],
+      "shores": 4
+    },
+    {
+      "family": "D4 tree",
+      "fixed_output": false,
+      "fixture_seed": 32483,
+      "order": 8,
+      "planted_depth": 2,
+      "rename_seeds": [
+        15290,
+        15291,
+        15292,
+        15293,
+        15294,
+        15295
+      ],
+      "runs": [
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 4,
+          "words": 208,
+          "work": 94050
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 3,
+          "words": 208,
+          "work": 93289
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 2,
+          "words": 208,
+          "work": 92528
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 4,
+          "words": 208,
+          "work": 94098
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 3,
+          "words": 208,
+          "work": 93289
+        },
+        {
+          "depth": 2,
+          "gates": 2,
+          "outcome": "recognized",
+          "peak": 23676,
+          "tables": 2,
+          "trials": 3,
+          "words": 208,
+          "work": 93301
+        }
+      ],
+      "shores": 4
+    }
+  ],
+  "signed": [
+    {
+      "arity": 4,
+      "clauses": 744,
+      "family": "twisted pair",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 2156625,
+          "compile": 86418,
+          "compile_peak": 76888,
+          "decision_work": 644805,
+          "factor_words": 2600,
+          "models": 59,
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2243043,
+          "total_decisions": 731223
+        },
+        "group": {
+          "checked_work": 2156625,
+          "compile": 153413,
+          "compile_peak": 76888,
+          "decision_work": 644805,
+          "factor_words": 2600,
+          "models": 59,
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2310038,
+          "total_decisions": 798218
+        },
+        "latin-tree": {
+          "checked_work": 1061727,
+          "compile": 160967,
+          "compile_peak": 76888,
+          "decision_work": 307961,
+          "factor_words": 144,
+          "models": 59,
+          "profile_words": 7456,
+          "query_peak": 9040,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 1222694,
+          "total_decisions": 468928
+        }
+      },
+      "sat": 59,
+      "seed": 52189,
+      "source_literals": 2808,
+      "variables": 72
+    },
+    {
+      "arity": 4,
+      "clauses": 1664,
+      "family": "D4 tree",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 4654366,
+          "compile": 194030,
+          "compile_peak": 171404,
+          "decision_work": 1368761,
+          "factor_words": 6152,
+          "models": 57,
+          "profile_words": 21944,
+          "query_peak": 25404,
+          "rules": [],
+          "total_checked": 4848396,
+          "total_decisions": 1562791
+        },
+        "group": {
+          "checked_work": 4654366,
+          "compile": 349228,
+          "compile_peak": 171404,
+          "decision_work": 1368761,
+          "factor_words": 6152,
+          "models": 57,
+          "profile_words": 21944,
+          "query_peak": 25404,
+          "rules": [],
+          "total_checked": 5003594,
+          "total_decisions": 1717989
+        },
+        "latin-tree": {
+          "checked_work": 1913560,
+          "compile": 366249,
+          "compile_peak": 171404,
+          "decision_work": 406109,
+          "factor_words": 208,
+          "models": 57,
+          "profile_words": 16000,
+          "query_peak": 17904,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 2279809,
+          "total_decisions": 772358
+        }
+      },
+      "sat": 57,
+      "seed": 52190,
+      "source_literals": 6432,
+      "variables": 96
+    },
+    {
+      "arity": 5,
+      "clauses": 4008,
+      "family": "S3 balanced",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 13341275,
+          "compile": 551052,
+          "compile_peak": 450888,
+          "decision_work": 3987961,
+          "factor_words": 16856,
+          "models": 54,
+          "profile_words": 57582,
+          "query_peak": 64125,
+          "rules": [],
+          "total_checked": 13892327,
+          "total_decisions": 4539013
+        },
+        "group": {
+          "checked_work": 13341275,
+          "compile": 1062430,
+          "compile_peak": 450888,
+          "decision_work": 3987961,
+          "factor_words": 16856,
+          "models": 54,
+          "profile_words": 57582,
+          "query_peak": 64125,
+          "rules": [],
+          "total_checked": 14403705,
+          "total_decisions": 5050391
+        },
+        "latin-tree": {
+          "checked_work": 4139083,
+          "compile": 1120344,
+          "compile_peak": 450888,
+          "decision_work": 351679,
+          "factor_words": 197,
+          "models": 54,
+          "profile_words": 40923,
+          "query_peak": 42763,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 5259427,
+          "total_decisions": 1472023
+        }
+      },
+      "sat": 54,
+      "seed": 52191,
+      "source_literals": 19710,
+      "variables": 90
+    },
+    {
+      "arity": 5,
+      "clauses": 4008,
+      "family": "S3 chain",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 15001942,
+          "compile": 550512,
+          "compile_peak": 450748,
+          "decision_work": 4380119,
+          "factor_words": 16856,
+          "models": 65,
+          "profile_words": 57582,
+          "query_peak": 64125,
+          "rules": [],
+          "total_checked": 15552454,
+          "total_decisions": 4930631
+        },
+        "group": {
+          "checked_work": 15001942,
+          "compile": 1061917,
+          "compile_peak": 450748,
+          "decision_work": 4380119,
+          "factor_words": 16856,
+          "models": 65,
+          "profile_words": 57582,
+          "query_peak": 64125,
+          "rules": [],
+          "total_checked": 16063859,
+          "total_decisions": 5442036
+        },
+        "latin-tree": {
+          "checked_work": 4864558,
+          "compile": 1121067,
+          "compile_peak": 450748,
+          "decision_work": 315921,
+          "factor_words": 157,
+          "models": 65,
+          "profile_words": 40883,
+          "query_peak": 42723,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 5985625,
+          "total_decisions": 1436988
+        }
+      },
+      "sat": 65,
+      "seed": 52192,
+      "source_literals": 19710,
+      "variables": 90
+    },
+    {
+      "arity": 5,
+      "clauses": 848,
+      "family": "mixed balanced",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 3358497,
+          "compile": 114614,
+          "compile_peak": 95140,
+          "decision_work": 958203,
+          "factor_words": 3336,
+          "models": 67,
+          "profile_words": 12252,
+          "query_peak": 14365,
+          "rules": [],
+          "total_checked": 3473111,
+          "total_decisions": 1072817
+        },
+        "group": {
+          "checked_work": 3358497,
+          "compile": 217946,
+          "compile_peak": 95140,
+          "decision_work": 958203,
+          "factor_words": 3336,
+          "models": 67,
+          "profile_words": 12252,
+          "query_peak": 14365,
+          "rules": [],
+          "total_checked": 3576443,
+          "total_decisions": 1176149
+        },
+        "latin-tree": {
+          "checked_work": 1286085,
+          "compile": 231211,
+          "compile_peak": 95140,
+          "decision_work": 213611,
+          "factor_words": 107,
+          "models": 67,
+          "profile_words": 9023,
+          "query_peak": 10463,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 1517296,
+          "total_decisions": 444822
+        }
+      },
+      "sat": 67,
+      "seed": 52193,
+      "source_literals": 4020,
+      "variables": 60
+    },
+    {
+      "arity": 5,
+      "clauses": 848,
+      "family": "mixed chain",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 2970385,
+          "compile": 115370,
+          "compile_peak": 95336,
+          "decision_work": 876013,
+          "factor_words": 3336,
+          "models": 58,
+          "profile_words": 12252,
+          "query_peak": 14365,
+          "rules": [],
+          "total_checked": 3085755,
+          "total_decisions": 991383
+        },
+        "group": {
+          "checked_work": 2970385,
+          "compile": 218702,
+          "compile_peak": 95336,
+          "decision_work": 876013,
+          "factor_words": 3336,
+          "models": 58,
+          "profile_words": 12252,
+          "query_peak": 14365,
+          "rules": [],
+          "total_checked": 3189087,
+          "total_decisions": 1094715
+        },
+        "latin-tree": {
+          "checked_work": 1184763,
+          "compile": 231669,
+          "compile_peak": 95336,
+          "decision_work": 255315,
+          "factor_words": 107,
+          "models": 58,
+          "profile_words": 9023,
+          "query_peak": 10463,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 1416432,
+          "total_decisions": 486984
+        }
+      },
+      "sat": 58,
+      "seed": 52194,
+      "source_literals": 4020,
+      "variables": 60
+    },
+    {
+      "arity": 4,
+      "clauses": 3160,
+      "family": "Steiner tree",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 9107980,
+          "compile": 366706,
+          "compile_peak": 324488,
+          "decision_work": 2600525,
+          "factor_words": 12008,
+          "models": 57,
+          "profile_words": 41464,
+          "query_peak": 47092,
+          "rules": [],
+          "total_checked": 9474686,
+          "total_decisions": 2967231
+        },
+        "group": {
+          "checked_work": 9107980,
+          "compile": 659257,
+          "compile_peak": 324488,
+          "decision_work": 2600525,
+          "factor_words": 12008,
+          "models": 57,
+          "profile_words": 41464,
+          "query_peak": 47092,
+          "rules": [],
+          "total_checked": 9767237,
+          "total_decisions": 3259782
+        },
+        "latin-tree": {
+          "checked_work": 3282006,
+          "compile": 697054,
+          "compile_peak": 324488,
+          "decision_work": 513257,
+          "factor_words": 288,
+          "models": 57,
+          "profile_words": 29744,
+          "query_peak": 31968,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 3979060,
+          "total_decisions": 1210311
+        }
+      },
+      "sat": 57,
+      "seed": 52195,
+      "source_literals": 12360,
+      "variables": 120
+    },
+    {
+      "arity": 4,
+      "clauses": 744,
+      "family": "S3",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 2055669,
+          "compile": 86472,
+          "compile_peak": 76902,
+          "decision_work": 633101,
+          "factor_words": 2600,
+          "models": 55,
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2142141,
+          "total_decisions": 719573
+        },
+        "group": {
+          "checked_work": 953471,
+          "compile": 159430,
+          "compile_peak": 76902,
+          "decision_work": 264662,
+          "factor_words": 106,
+          "models": 55,
+          "profile_words": 7418,
+          "query_peak": 8746,
+          "rules": [
+            "GroupTable"
+          ],
+          "total_checked": 1112901,
+          "total_decisions": 424092
+        },
+        "latin-tree": {
+          "checked_work": 1038187,
+          "compile": 160023,
+          "compile_peak": 76902,
+          "decision_work": 324207,
+          "factor_words": 104,
+          "models": 55,
+          "profile_words": 7416,
+          "query_peak": 9000,
+          "rules": [
+            "LatinTree"
+          ],
+          "total_checked": 1198210,
+          "total_decisions": 484230
+        }
+      },
+      "sat": 55,
+      "seed": 52196,
+      "source_literals": 2808,
+      "variables": 72
+    },
+    {
+      "arity": 4,
+      "clauses": 744,
+      "family": "one changed",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 2063557,
+          "compile": 86310,
+          "compile_peak": 76860,
+          "decision_work": 621073,
+          "factor_words": 2600,
+          "models": 57,
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2149867,
+          "total_decisions": 707383
+        },
+        "group": {
+          "checked_work": 2063557,
+          "compile": 146647,
+          "compile_peak": 76860,
+          "decision_work": 621073,
+          "factor_words": 2600,
+          "models": 57,
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2210204,
+          "total_decisions": 767720
+        },
+        "latin-tree": {
+          "checked_work": 2063557,
+          "compile": 146647,
+          "compile_peak": 76860,
+          "decision_work": 621073,
+          "factor_words": 2600,
+          "models": 57,
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2210204,
+          "total_decisions": 767720
+        }
+      },
+      "sat": 57,
+      "seed": 52197,
+      "source_literals": 2808,
+      "variables": 72
+    },
+    {
+      "arity": 4,
+      "clauses": 741,
+      "family": "one missing",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 1999168,
+          "compile": 85331,
+          "compile_peak": 76389,
+          "decision_work": 609939,
+          "factor_words": 2588,
+          "models": 54,
+          "profile_words": 9873,
+          "query_peak": 11929,
+          "rules": [],
+          "total_checked": 2084499,
+          "total_decisions": 695270
+        },
+        "group": {
+          "checked_work": 1999168,
+          "compile": 121668,
+          "compile_peak": 76389,
+          "decision_work": 609939,
+          "factor_words": 2588,
+          "models": 54,
+          "profile_words": 9873,
+          "query_peak": 11929,
+          "rules": [],
+          "total_checked": 2120836,
+          "total_decisions": 731607
+        },
+        "latin-tree": {
+          "checked_work": 1999168,
+          "compile": 121668,
+          "compile_peak": 76389,
+          "decision_work": 609939,
+          "factor_words": 2588,
+          "models": 54,
+          "profile_words": 9873,
+          "query_peak": 11929,
+          "rules": [],
+          "total_checked": 2120836,
+          "total_decisions": 731607
+        }
+      },
+      "sat": 54,
+      "seed": 52198,
+      "source_literals": 2796,
+      "variables": 72
+    },
+    {
+      "arity": 5,
+      "clauses": 848,
+      "family": "middle weight",
+      "queries": 90,
+      "routes": {
+        "explicit": {
+          "checked_work": 3599479,
+          "compile": 113804,
+          "compile_peak": 94930,
+          "decision_work": 967179,
+          "factor_words": 3336,
+          "models": 71,
+          "profile_words": 12252,
+          "query_peak": 14365,
+          "rules": [],
+          "total_checked": 3713283,
+          "total_decisions": 1080983
+        },
+        "group": {
+          "checked_work": 3599479,
+          "compile": 217171,
+          "compile_peak": 94930,
+          "decision_work": 967179,
+          "factor_words": 3336,
+          "models": 71,
+          "profile_words": 12252,
+          "query_peak": 14365,
+          "rules": [],
+          "total_checked": 3816650,
+          "total_decisions": 1184350
+        },
+        "latin-tree": {
+          "checked_work": 3599479,
+          "compile": 225803,
+          "compile_peak": 94930,
+          "decision_work": 967179,
+          "factor_words": 3336,
+          "models": 71,
+          "profile_words": 12252,
+          "query_peak": 14365,
+          "rules": [],
+          "total_checked": 3825282,
+          "total_decisions": 1192982
+        }
+      },
+      "sat": 71,
+      "seed": 52199,
+      "source_literals": 4020,
+      "variables": 60
+    }
+  ],
+  "twist_census": [
+    {
+      "cases": 36,
+      "compatible_shapes": 2,
+      "interned_tables": 1,
+      "kind": "affine"
+    },
+    {
+      "cases": 36,
+      "compatible_shapes": 2,
+      "interned_tables": 1,
+      "kind": "anti-affine"
+    },
+    {
+      "cases": 648,
+      "compatible_shapes": 1,
+      "interned_tables": 2,
+      "kind": "requires composition"
+    }
+  ]
+}

@@ -22950,6 +22950,53 @@ Thus this control requires a different composition within this
 representation. Proofs and matched measurements appear in
 \path{research/ordered-group-scopes.md}.
 
+\subsection{Discovering a binary composition and bounding its interface}
+
+A binary Latin operation permutes its output when either input varies
+with the other fixed. Consider a tree of such operations on $k$ distinct
+input leaves of alphabet size $m$, with an additional shore naming the
+output. Any shore can serve as output by inverting the gates along its
+path. As before, co-occurrence recovers the shores. Identify each input
+alphabet with the output labels on its line through a fixed baseline,
+so changing just one input to $x$ produces $x$. For two positions
+$i,j$ take the baseline slice $g(x,y)$, require a Latin table, and
+check on every listed tuple that replacing $(x,y)$ by $(g(x,y),0)$
+preserves the output. If it does, contract the pair. Two sibling leaves
+of a genuine tree always pass. Any passing pair can be chosen because
+its residual is the original function with input $j$ fixed at 0.
+Fixing a leaf in a Latin tree creates a unary permutation that can be
+absorbed into the adjacent gate. Thus this greedy rule is complete for
+the specified family. Compilation reads the complete listed relation.
+With the tree recovered, a complete coloring costs $O(km^2)$ table
+operations propagating the possible symbols for each color.
+
+On $S_3$ every relation $t(ab)cd=e$ with a bijection $t$ admits this
+two-stage representation. A flat product suffices exactly when
+$t(e)^{-1}t$ preserves or reverses multiplication. Its conjugated
+operation on the first two inputs and the ordinary multiplication on
+the other pairs must agree up to reversal. All 720 middle permutations
+were recovered, including the 648 outside the flat family. On a
+five-shore balanced composition, acquisition and 90 signed queries
+with checked positive models used 5,259,427 logical operations versus
+13,892,327 for explicit factors.
+
+There is a separate limitation even on four-symbol leaves. Write each
+input as $(a_i,u_i)\in\{0,1\}^2$, put $W=\sum_i a_i$, and return
+$(W\bmod2,\,(\bigoplus_i u_i)\oplus[W=k/2])$ for even $k\ge6$.
+This operation is invertible in every single input. In any deterministic
+read-once binary tree computing this output, some subtree and its
+complement both have at least $\lceil k/3\rceil$ leaves. On a block of
+size $s$ at this cut, at least $\min(s,k-s)+1$ weights can still be
+completed to $k/2$. Distinct such weights trigger the output flip at
+distinct suffix weights, and each block admits either lower parity.
+At least $2\lceil k/3\rceil+2$ distinct messages are required.
+Splitting into three blocks of size at most $\lceil k/3\rceil$ and
+merging equal continuation functions attains at most
+$2\lceil k/3\rceil+6$. The optimal alphabet grows linearly, although
+one uniform algorithm computing counts and parities suffices when
+the bit bindings are given. Exact finite-width checks and the model
+boundaries appear in \path{research/latin-composition-trees.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -311,7 +311,7 @@ def two_marked_control():
     phase = sum(trace[row[21]] << t for t,row in enumerate(powers))
     values = [row[12] | (row[24] << 12) for row in powers]
     run = meter(272)
-    small = codes.solve_refinement(phase,values,2,run)
+    small = codes.solve_refinement(phase,values,2,run,joint_slopes='algebraic')
     assert small is None
     large = codes.solve_refinement(phase,values,3,meter())
     assert len(large.missed_labels)==1 and prev.wrong_labels(phase,values,3,large,field)==large.missed_labels

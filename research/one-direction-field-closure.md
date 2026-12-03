@@ -83,6 +83,6 @@ Entries are total logical work with the same input and sign verifier. Direct enu
 | 66-bit permuted, nine terms | Perfect | 8,010,524 |
 | 66-bit dense, nine terms | Budget reached during selector recognition | 23,999,993 |
 
-Each successful source run includes recognition from the cubic coefficients, lifting the fit and checking its signed physical correlation. The next open family has **two independent marked directions and no spare pair**. For $t^{12}X_0+t^{24}X_1$ and phase $\operatorname{Tr}(t^{21})$, the five-bit bound permits one miss. The current two-pair encoder declines. The ledger checks a one-miss fit with three total pairs. The two-pair optimum on that input remains open.
+Each successful source run includes recognition from the cubic coefficients, lifting the fit and checking its signed physical correlation. The earlier two-pair encoder left **two independent marked directions and no spare pair** unresolved. For $t^{12}X_0+t^{24}X_1$ and phase $\operatorname{Tr}(t^{21})$, the five-bit bound permits one miss. That encoder declined. The ledger checks a one-miss fit with three total pairs. The subsequent [two-direction construction](two-direction-field-closure.md) attains one miss with two pairs and covers the complete three-exponent rank-two family.
 
 Reproduce the ledger from the repository root with `python3 -m experiments.measure_cnf_palette_four_term_field /tmp/four-term-field.json`.

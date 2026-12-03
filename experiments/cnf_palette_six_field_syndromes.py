@@ -1,5 +1,5 @@
 """Fit arbitrary six-selector field refinements using two missing trace coefficients."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import combinations, product
 
 from . import cnf_palette_cubic_six_selector_field as six
@@ -71,6 +71,8 @@ def shared_data_misses(gamma, directions, tables, meter):
     Each row contains coefficients at exponents 6,12,18,20,24 in that order.
     The syndrome distance is attained on one direction with two total pairs,
     and on arbitrary one-sided marked directions with one unaffected pair.
+    With independent intrinsic coefficient columns or a single dependency,
+    at least two independent directions suffice without an unaffected pair.
     """
     logs,powers,trace = tables
     meter.visit('read_shared_phase',8)
@@ -361,29 +363,189 @@ def algebraic_fit(phase, values, slot, linear, coeffs, leader, rank, tables, che
     return NativeSolution(selector,slopes,missed,rank,fit.pairs-1,prescribed_method=method)
 
 
-def one_spare_fit(phase, defects, slopes, added, missed, rank, copies, tables, meter):
+def paired_span_fit(phase, defects, missed, rank, copies, tables, meter, initial_slopes=None):
+    """Anchor two independent coefficient vectors and solve all opposite slopes linearly."""
+    logs,powers,trace = tables
+    occupied = 0
+    for point in defects:
+        occupied |= point
+    slots = []
+    mixed_mask = 0
+    for pair in range(copies):
+        axes = (occupied >> (12*pair)) & 4095
+        if axes & 63 and axes >> 6:
+            mixed_mask |= 4095 << (12*pair)
+        elif axes:
+            slots.append(2*pair+int(bool(axes >> 6)))
+    if len(slots)<2:
+        return None
+    meter.reserve(1000+(160+24*len(slots))*(1+(12*copies+63)//64))
+    if mixed_mask:
+        if initial_slopes is None:
+            return None
+        frozen = tuple(point & mixed_mask for point in initial_slopes)
+        for t,point in enumerate(binary_sums(frozen)):
+            value = pair_product((point^defects[t]) & mixed_mask)
+            if value:
+                phase ^= trace[powers[(logs[value]-logs[t])%63]] << t
+        meter.visit('freeze_two_sided_pivot_pairs',64*(100+100*copies))
+
+    def multiply(a,b):
+        return powers[(logs[a]+logs[b])%63] if a and b else 0
+
+    values = [[(point >> (6*slot)) & 63 for point in defects] for slot in slots]
+    def column(exponent):
+        coefficients = []
+        for row in values:
+            value = 0
+            for t in range(1,64):
+                if row[t]:
+                    value ^= powers[(logs[row[t]]-exponent*logs[t])%63]
+            coefficients.append(value)
+        meter.visit('interpolate_marked_field_column',64*20*len(slots))
+        return coefficients
+
+    anchors = []
+    for exponent in range(2,63,2):
+        if exponent.bit_count()==2:
+            coefficients = column(exponent)
+            if any(coefficients):
+                anchors.append(coefficients)
+    linear = [column(1 << j) for j in range(6)]
+    attempts = 0
+    for i,first in enumerate(anchors):
+        pivot = next(k for k,v in enumerate(first) if v)
+        for second in anchors[i+1:]:
+            meter.visit('compare_field_anchor_columns',32*len(slots))
+            if all(multiply(a,second[pivot])==multiply(b,first[pivot]) for a,b in zip(first,second)):
+                continue
+            for weight in (2,4):
+                for left,right in ((first,second),(second,first)):
+                    attempts += 1
+                    fit = fit_fixed_columns(phase,defects,missed,rank,slots,left,right,linear,tables,
+                                            meter,attempts,weight)
+                    if fit is not None:
+                        if mixed_mask:
+                            return replace(fit,slope_basis=tuple(a|b for a,b in zip(fit.slope_basis,frozen)),
+                                           prescribed_method='mixed_paired_span')
+                        return fit
+    return None
+
+
+def fit_fixed_columns(phase, defects, missed, rank, slots, first, second, linear, tables, meter, attempts, weight):
+    """Solve the chosen minimum-error target with the two anchors fixed in the native chart."""
+    logs,powers,trace = tables
+    def multiply(a,b):
+        return powers[(logs[a]+logs[b])%63] if a and b else 0
+    # Cancel the binary-linear part, then anchor the two columns to
+    # t^32 and t^4 + weight*t^8 + t^16 in their original data coordinates.
+    slopes = []
+    for t in (1,2,4,8,16,32):
+        monomials = [powers[((1 << j)*logs[t])%63] for j in range(6)]
+        seed = monomials[2] ^ multiply(weight,monomials[3]) ^ monomials[4]
+        point = 0
+        for i,slot in enumerate(slots):
+            v = multiply(first[i],monomials[5]) ^ multiply(second[i],seed)
+            for j,b in enumerate(monomials):
+                v ^= multiply(linear[j][i],b)
+            point |= v << (6*slot)
+        slopes.append(point)
+    fixed = binary_sums(slopes)
+    meter.visit('specialize_two_field_columns',len(slots)*(64*12+6*160))
+
+    rows,definitions = {},[]
+    def add(word,definition):
+        if insert(rows,word,1 << len(definitions),meter):
+            definitions.append(definition)
+    for mask in range(1,64):
+        if mask.bit_count()<=2:
+            add(six.truth((mask,)),('selector',mask))
+    coordinates = [six.truth((1 << j,)) for j in range(6)]
+    meter.visit('build_paired_selector_columns',27*64*8)
+    for slot in slots:
+        quotient = [0]
+        for t in range(1,64):
+            v = ((fixed[t]^defects[t]) >> (6*slot)) & 63
+            quotient.append(powers[(logs[v]-logs[t])%63] if v else 0)
+        for u in range(6):
+            word = sum(trace[multiply(v,1 << u)] << t for t,v in enumerate(quotient))
+            for j,coordinate in enumerate(coordinates):
+                add(word & coordinate,(j,(1 << u) << (6*(slot^1))))
+        meter.visit('build_paired_field_columns',64*(6*20+18)+36*12)
+    constant = ((1 << 64)-1) if phase & 1 else 0
+    target = phase ^ constant ^ sum(1 << t for t in missed)
+    remainder,choice = six.reduce_word(target,rows,meter)
+    if remainder:
+        return None
+    terms = []
+    for bit in six.core.set_bits(choice):
+        j,value = definitions[bit.bit_length()-1]
+        if j=='selector':
+            terms.append(value)
+        else:
+            slopes[j] ^= value
+    meter.visit('decode_paired_field_solution',64*(8+len(terms)*8)+24*len(definitions))
+    return NativeSolution(six.truth(terms)^constant,tuple(slopes),missed,rank,0,
+                          (32,4,8,16),1,attempts,prescribed_method='paired_span')
+
+
+def one_spare_fit(phase, defects, slopes, added, missed, rank, copies, tables, meter, *, mixed=False):
     """Reuse an occupied one-sided pair together with the last unused pair."""
     logs,powers,trace = tables
     occupied = 0
     for point in defects:
         occupied |= point
     slots,spare = [],None
+    two_sided = False
     for pair in range(copies):
         axes = (occupied >> (12*pair)) & 4095
         if not axes:
             spare = pair
         elif axes & 63 and axes >> 6:
-            return None
+            if not mixed:
+                return None
+            two_sided = True
         else:
             slots.append(2*pair+int(bool(axes >> 6)))
-    if spare is None or len(slots)<2:
+    if spare is None or not slots or (not two_sided and len(slots)<2):
         return None
     slot = slots[0]
     values = [(point >> (6*slot)) & 63 for point in defects]
-    a20 = 0
-    for t,v in enumerate(values):
-        if v:
-            a20 ^= powers[(logs[v]-20*logs[t])%63]
+    def at_twenty(row):
+        value = 0
+        for t,v in enumerate(row):
+            if v:
+                value ^= powers[(logs[v]-20*logs[t])%63]
+        return value
+    a20 = at_twenty(values)
+    shear = None
+    if a20 and two_sided:
+        if len(slots)<2:
+            return None
+        other = slots[1]
+        other_values = [(point >> (6*other)) & 63 for point in defects]
+        b20 = at_twenty(other_values)
+        if b20:
+            ratio = (logs[a20]-logs[b20])%63
+            def shear(point):
+                # P_i += d P_j and C_j += d C_i preserve the pair product.
+                a = (point >> (6*other)) & 63
+                b = (point >> (6*(slot^1))) & 63
+                if a:
+                    point ^= powers[(ratio+logs[a])%63] << (6*slot)
+                if b:
+                    point ^= powers[(ratio+logs[b])%63] << (6*(other^1))
+                return point
+            defects = [shear(point) for point in defects]
+            slopes = [shear(point) for point in slopes]
+            added = binary_sums(slopes)
+            values = [(point >> (6*slot)) & 63 for point in defects]
+        else:
+            slot,values = other,other_values
+        meter.visit('cancel_field_twenty_on_one_sided_axis',64*(72+12*copies))
+        if at_twenty(values):
+            raise AssertionError('field shear failed to cancel exponent twenty')
+        a20 = 0
     meter.visit('select_one_sided_field_pair',64*(32+copies*8))
     mask = 4095 << (12*(slot//2))
     if a20:
@@ -407,8 +569,10 @@ def one_spare_fit(phase, defects, slopes, added, missed, rank, copies, tables, m
         return None
     lifted = tuple(original | ((col & 63) << (6*slot)) | (((col >> 6) & 63) << (6*(slot^1)))
                    | ((col >> 12) << (12*spare)) for original,col in zip(others,local.slope_basis))
+    if shear is not None:
+        lifted = tuple(shear(point) for point in lifted)
     return NativeSolution(local.selector_truth,lifted,missed,rank,local.clean_pairs_used,
-                          prescribed_method='one_spare')
+                          prescribed_method='mixed_spare' if two_sided else 'one_spare')
 
 
 def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
@@ -419,6 +583,7 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     'orbit' uses the weighted seed on sparse supports up to size four.
     'enumerate' scans weights directly. 'algebraic' constructs two pairs on
     every one-direction support using the prescribed-slope rank criterion.
+    The default also solves opposite slopes together on multiple marked axes.
     False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
@@ -504,8 +669,13 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
                 raise AssertionError('zero syndrome word is outside the clean code')
             if clean.pairs>copies-dirty:
                 if copies>=3 and (joint_slopes is True or joint_slopes=='algebraic'):
-                    return one_spare_fit(phase,defects,slopes,added,missed,len(basis),copies,
-                                         (logs,powers,traces),meter)
+                    spare = one_spare_fit(phase,defects,slopes,added,missed,len(basis),copies,
+                                          (logs,powers,traces),meter,mixed=joint_slopes is True)
+                    if spare is not None:
+                        return spare
+                if joint_slopes is True:
+                    return paired_span_fit(phase,defects,missed,len(basis),copies,(logs,powers,traces),
+                                           meter,initial_slopes=slopes)
                 return None
             result = tuple(v ^ (w << (12*dirty)) for v,w in zip(slopes,clean.slope_basis))
             selector = clean.selector_truth ^ (((1 << 64)-1) if constant else 0)

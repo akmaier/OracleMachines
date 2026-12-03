@@ -100,7 +100,7 @@ def section(slices, field, meter):
     return shifts,tuple(remainder)
 
 
-def field_coordinates(field, traces, meter, preferred):
+def field_coordinates(field, traces, meter, preferred, *, pivot_preferred=False):
     """Return canonical hyperbolic coordinates of each binary data unit vector."""
     d = len(field.first_inverse)
     limbs = (d+63)//64
@@ -127,17 +127,35 @@ def field_coordinates(field, traces, meter, preferred):
             return sums.combine(field.operators[a],v,meter,limbs)
 
         binary_span, remaining = {}, []
-        for axis in tuple(preferred)+axes:
+        preferred = tuple(preferred)
+        preferred_size = 0
+        for index,axis in enumerate(preferred+axes):
             old_size = len(binary_span)
             core.insert_row(binary_span,axis,meter,limbs)
             if len(binary_span) != old_size:
                 remaining.append(axis)
+                if index<len(preferred):
+                    preferred_size += 1
                 for mat in scalar_basis[1:]:
                     core.insert_row(binary_span,sums.combine(mat,axis,meter,limbs),meter,limbs)
                 if len(binary_span) != old_size+6:
                     raise AssertionError('short field orbit')
         columns = []
         while remaining:
+            if pivot_preferred and preferred_size>=2:
+                # Remove a nondegenerate plane spanned by two projected
+                # intrinsic columns before placing any radical directions.
+                for a in range(preferred_size-1):
+                    rows = images(remaining[a])
+                    b = next((j for j in range(a+1,preferred_size) if pairing(rows,remaining[j])),None)
+                    if b is not None:
+                        second = remaining.pop(b)
+                        first = remaining.pop(a)
+                        remaining[:0] = [first,second]
+                        preferred_size -= 2
+                        break
+                else:
+                    pivot_preferred = False
             # Handle defect vectors first so each consumes at most one pair.
             u = remaining.pop(0)
             u_rows = images(u)
@@ -174,14 +192,37 @@ class HiddenFieldFit:
     prescribed_method: str = ''
 
 
-def lift_field(slices, field, shifts, residuals, meter, *, joint_slopes=True):
+def intrinsic_preference(field, residuals, meter):
+    """Interpolate the ten intrinsic coefficient vectors in the recovered physical field."""
+    logs,powers,_ = six.field_tables(meter)
+    limbs = (len(field.first_inverse)+63)//64
+    columns = []
+    for exponent in range(2,63,2):
+        if exponent.bit_count()!=2:
+            continue
+        column = 0
+        for mask,vector in residuals:
+            coefficient = 0
+            for label,t in enumerate(field.labels):
+                if label & mask==mask:
+                    coefficient ^= powers[-exponent*logs[t]%63]
+            if coefficient:
+                column ^= sums.combine(field.operators[coefficient],vector,meter,limbs)
+        if column:
+            columns.append(column)
+    meter.visit('interpolate_physical_field_columns',10*64*len(residuals)*18)
+    return columns
+
+
+def lift_field(slices, field, shifts, residuals, meter, *, joint_slopes=True, intrinsic=False):
     d = slices.data_bits
     limbs = (d+63)//64
     copies = d//12
     with sums.workspace(meter):
         meter.reserve((24*d+2048)*(3+limbs))
         _,_,traces = six.field_tables(meter)
-        units = field_coordinates(field,traces,meter,[v for _,v in residuals])
+        preferred = intrinsic_preference(field,residuals,meter) if intrinsic else [v for _,v in residuals]
+        units = field_coordinates(field,traces,meter,preferred,pivot_preferred=intrinsic)
         native_shifts = [sums.combine(units,h,meter,limbs) for h in shifts]
         origins = codes.binary_sums(native_shifts)
         defects = [0]*64
@@ -247,7 +288,12 @@ def solve_slices(slices, meter, *, joint_slopes=True):
             return None
         meter.reserve(field.words)
         shifts, residuals = section(slices,field,meter)
-        return lift_field(slices,field,shifts,residuals,meter,joint_slopes=joint_slopes)
+        if joint_slopes=='intrinsic' or (joint_slopes is True and slices.data_bits>=96 and len(residuals)>=8):
+            return lift_field(slices,field,shifts,residuals,meter,intrinsic=True)
+        result = lift_field(slices,field,shifts,residuals,meter,joint_slopes=joint_slopes)
+        if result is None and joint_slopes is True and len(residuals)>=2:
+            return lift_field(slices,field,shifts,residuals,meter,intrinsic=True)
+        return result
 
 
 def recover(poly, meter, *, slope=0, constant=0):

@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-03. The investigation now studies finite, reusable
+Updated 2026-12-04. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after closing every one-direction support
+## Current priority after closing two directions with one dependency
+
+Two marked field directions attain the five-bit bound without a spare pair on all 45 independent two-exponent profiles and all 498,960 normalized three-exponent profiles of rank two. Fixing two marked-side slope maps leaves a binary linear system for all opposite slopes. The same construction works for any one-sided coefficient span of rank at least two with at most one dependency. Choosing intrinsic columns before symplectic elimination reduces the sufficient total for the general six-selector field family to **nine pairs**. A permuted 114-bit source passed the original correlation check in 22,396,041 logical operations. The densely mixed 114-bit fixture exhausted the storage allowance during acquisition. [Proof, rank census, hidden sources and scope](two-direction-field-closure.md)
+
+**Next conjecture.** For two one-sided axes with four intrinsic exponents and two field dependencies, does some choice of the same two anchor maps span the whole attainable sign space? Normalize two independent columns to the coordinate units, then vary both remaining columns. Use selector scaling and Frobenius transport to reduce equivalent profiles. Preserve common missing targets when no specialization has full rank, since separate rank deficits can still cover all minimum-error targets together. Test cubic phases and higher-degree targets left by frozen pairs. A closure result would cover the outstanding eight-pair case, an isotropic span of dimension eight with ten nonzero columns. Track physical source acquisition separately.
+
+## Earlier priority after closing every one-direction support
 
 Two field pairs attain the optimum for all ten-coefficient refinements on one GF(64) direction, covering all $2^{60}$ coefficient vectors by construction. A second calculation verified 311,787 four-term orbits. Arbitrarily many marked one-sided directions now require only one spare pair, and eleven total pairs suffice for arbitrary field refinements. A proportionality test gives an exact three-way partition with the established growing message bound. The dense 66-bit case still exhausts the physical recognition budget. [Proofs, exact partition, witnesses and costs](one-direction-field-closure.md)
 

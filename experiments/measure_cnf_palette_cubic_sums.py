@@ -118,10 +118,10 @@ def verify_coefficients(blocks,choices,q,slope,constant,source,source_affine,run
                     sub = (sub-1)&x
             run.visit('check_source_coefficient',10+(1<<degree)*4)
             found = q.value(x,run)^core.parity(x&slope)^constant
-            for fs,(i,shift) in zip(blocks.forms,choices):
+            for donor,fs,(i,shift) in zip(blocks.donors,blocks.forms,choices):
                 run.visit('check_lifted_error_polynomial',8+r*(5+(k+63)//64))
                 z = sum(core.parity(x&f)<<j for j,f in enumerate(fs))
-                found ^= (blocks.donor.seeds[i]>>(z^shift))&1
+                found ^= (donor.seeds[i]>>(z^shift))&1
             if found!=target:
                 raise AssertionError('failed original-coordinate cubic identity')
 

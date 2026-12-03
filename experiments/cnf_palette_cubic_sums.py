@@ -165,17 +165,25 @@ class RecoveredBlocks:
     law: core.CubicCore
     donor: minima.NearestQuadratics
     forms: tuple
+    block_donors: tuple = ()
+
+    @property
+    def donors(self):
+        """One donor per block. A repeated donor is stored once."""
+        return self.block_donors or (self.donor,)*len(self.forms)
 
     @property
     def words(self):
         limbs = (self.law.arity+63)//64
-        return self.law.words+self.donor.words+6+sum(2+len(block)*(1+limbs) for block in self.forms)
+        donor_words = sum(d.words for d in {id(d):d for d in self.donors}.values())
+        return self.law.words+donor_words+len(self.block_donors)+6+sum(2+len(block)*(1+limbs) for block in self.forms)
 
     def lift(self, choices, meter):
         """One named quadratic from one donor seed and translation per block."""
         r = len(self.donor.law.forms)
-        if len(choices)!=len(self.forms) or any(not 0<=i<len(self.donor.seeds) or not 0<=a<1<<r
-                                               for i,a in choices):
+        donors = self.donors
+        if len(choices)!=len(self.forms) or any(not 0<=i<len(donor.seeds) or not 0<=a<1<<r
+                                               for donor,(i,a) in zip(donors,choices)):
             raise ValueError('invalid block minimizer choices')
         k = self.law.arity-1
         limbs = (k+64)//64
@@ -183,10 +191,10 @@ class RecoveredBlocks:
             meter.reserve((k+4)*(5+limbs)+4*len(choices))
             def value(x):
                 v = self.law.value(x,meter)
-                for forms,(index,shift) in zip(self.forms,choices):
+                for donor,forms,(index,shift) in zip(donors,self.forms,choices):
                     meter.visit('lift_summand_error',7+((1<<r)+63)//64+r*(4+limbs))
                     z = sum(core.parity(f & x)<<i for i,f in enumerate(forms))
-                    v ^= (self.donor.seeds[index] >> (z ^ shift)) & 1
+                    v ^= (donor.seeds[index] >> (z ^ shift)) & 1
                 return v
             constant = value(0)
             linear = [value(1<<i)^constant for i in range(k)]
@@ -202,8 +210,47 @@ class RecoveredBlocks:
 
 def recover(law,donor,meter):
     """Recognize sums of copies of a core with scalar center, modulo a quadratic."""
+    return recover_catalog(law,(donor,),meter)
+
+
+def contraction_profile(law,meter):
+    """Histogram of radical dimensions in the alternating contraction pencil."""
     r = len(law.forms)
-    width = len(donor.law.forms)
+    limbs = (r+63)//64
+    with workspace(meter):
+        meter.reserve((r+4)**2*(limbs+3))
+        rows = transport.contraction_rows(law,meter)
+        polar = [0]*r
+        counts = [0]*(r+1)
+        for step in range(1<<r):
+            if step:
+                i = (step & -step).bit_length()-1
+                polar = [a^b for a,b in zip(polar,rows[i])]
+            meter.visit('index_component_profile',4+r*(3+limbs))
+            basis = {}
+            for row in polar:
+                core.insert_row(basis,row,meter,limbs)
+            counts[r-len(basis)] += 1
+        return tuple(counts)
+
+
+def index_donors(catalog,meter):
+    index = {}
+    for donor in catalog:
+        profile = contraction_profile(donor.law,meter)
+        meter.reserve(len(profile)+7)
+        index.setdefault(profile,[]).append(donor)
+    return index
+
+
+def recover_catalog(law,catalog,meter,*,index=None):
+    """Recover independent scalar-center components from a catalog of equal-width donors."""
+    if not catalog:
+        return None
+    r = len(law.forms)
+    width = len(catalog[0].law.forms)
+    if any(len(d.law.forms)!=width for d in catalog):
+        raise ValueError('catalog requires one essential width')
     if width==0 or r==0 or r%width:
         return None
     limbs = (law.arity+63)//64
@@ -215,15 +262,25 @@ def recover(law,donor,meter):
         if blocks is None:
             return None
         columns = []
+        matches = []
         for block in blocks:
             terms = local_terms(rows,block,meter)
             local = core.CubicCore(width+1,tuple(1<<i for i in range(width)),terms,None,0)
-            matrix = transport.tensor_map(donor.law,local,meter)
-            if matrix is None:
+            candidates = catalog if index is None else index.get(contraction_profile(local,meter),())
+            for donor in candidates:
+                if len(catalog)>1:
+                    meter.visit('inspect_component_donor',4)
+                matrix = transport.tensor_map(donor.law,local,meter)
+                if matrix is not None:
+                    matches.append(donor)
+                    break
+            else:
                 return None
             # Compose the target block section with the donor-to-target isomorphism.
             for j in range(width):
                 column = (matrix >> (width*j)) & ((1<<width)-1)
                 columns.append(combine(block,column,meter,limbs))
         forms = dual_forms(columns,law.forms,meter,limbs)
-        return RecoveredBlocks(law,donor,tuple(forms[j:j+width] for j in range(0,r,width)))
+        bindings = tuple(forms[j:j+width] for j in range(0,r,width))
+        shared = all(d is matches[0] for d in matches)
+        return RecoveredBlocks(law,matches[0],bindings,() if shared else tuple(matches))

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after ruling out coupling gains through six essential bits
+## Current priority after ruling out coupling gains through seven essential bits
+
+One rule now proves that every best quadratic splits for a cubic of at most seven essential bits paired with any independent Boolean function. A 4,309-byte collection of subspace bases and witnesses covers all eleven nonzero types. For one seven-bit type, a static list of blockwise cuts needs exactly $2^m$ entries to cover the attaining twists on $m$ copies. A fixed two-choice rule generates the required cuts. Four densely mixed seven-bit donors were recovered within the recognition budget. Five densely mixed donors and the 49,280-clause raw fixture remain unresolved. [Proof, exact census and measured costs](cubic-slice-covers.md)
+
+**Next conjecture.** Can a quadratic cross term tie or improve the independent optimum for two essential eight-bit cubics? Start with the correlation-80 witnesses from the $f_6$ and $f_9$ extensions. Ranks one and two strictly lose by the fiber argument. Ranks seven and eight strictly lose by the spectral bound and the eight-bit covering radius. Test ranks three through six, charging the search for cross maps and local twists. For an upper bound try contracting derivative spectra on frequency flats. For a lower bound verify the physical quadratic and both local optima independently. Record separately any strict improvement, tie, or inconclusive search.
+
+## Earlier priority after ruling out coupling gains through six essential bits
 
 One reusable rule now covers the cubic in which one bit switches any number of pair products on or off. Every nearest quadratic splits when such a block is paired with any independent Boolean function. A library using only independent sums and invertible coordinate changes needs a distinct donor at every odd essential rank. With the selector and pairs hidden by dense mixing, recognition and independent verification fit the budget at 65 bits. Exhausting an unequal three-bit and five-bit pair gave 68 discrepancies for independent optima and at least 76 for any nonzero coupling. [Proof, recognition costs and exhaustive controls](cubic-hinges.md)
 

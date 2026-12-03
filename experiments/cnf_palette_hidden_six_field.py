@@ -171,6 +171,7 @@ class HiddenFieldFit:
     eligible_targets: int = 0
     templates_tried: int = 0
     orbit_parameters: tuple = ()
+    prescribed_method: str = ''
 
 
 def lift_field(slices, field, shifts, residuals, meter, *, joint_slopes=True):
@@ -236,7 +237,7 @@ def lift_field(slices, field, shifts, residuals, meter, *, joint_slopes=True):
         dirty = (max(defects).bit_length()+11)//12
         return HiddenFieldFit(q,slices.forms[-6:],tuple(missed),score << free,dirty,
                               fit.obstruction_rank,fit.clean_pairs_used,fit.joint_template,
-                              fit.eligible_targets,fit.templates_tried,fit.orbit_parameters)
+                              fit.eligible_targets,fit.templates_tried,fit.orbit_parameters,fit.prescribed_method)
 
 
 def solve_slices(slices, meter, *, joint_slopes=True):

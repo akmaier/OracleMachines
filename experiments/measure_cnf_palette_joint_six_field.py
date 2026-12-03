@@ -376,7 +376,7 @@ def joined_states(catalog):
     return dict(supports=summaries,trees=trees)
 
 
-def shared_data(reserved_pairs=4, *, joint_slopes=False):
+def shared_data(reserved_pairs=4, *, joint_slopes=False, marked=(1,8,32,64), proportional=False):
     """Measure additive joins on the *same* marked field data with spare field pairs."""
     table,powers,trace,inverse = field_arithmetic()
     # On a free Y slope c_j*t^(2^j), only these pairs of coefficients reach
@@ -398,7 +398,7 @@ def shared_data(reserved_pairs=4, *, joint_slopes=False):
     trace8 = [row[1]^row[8] for row in powers]
     check = {powers[z][21] | (powers[z][27] << 6) for z in inverse[1:]}
     results = []
-    for r in (1,8,32,64):
+    for r in marked:
         n = 127
         rng = Random(95480+r)
         leaves = [rng.getrandbits(60*r+2) for _ in range(n)]
@@ -483,11 +483,28 @@ def shared_data(reserved_pairs=4, *, joint_slopes=False):
                     run.visit('xor_shared_data_summary',8+2*limbs)
                     return left^right,1+max(ld,rd)
             root,depth = visit(0,n)
-            if root!=key or decode(root,run)!=len(wrong):
+            comparison = {}
+            if proportional:
+                # Both score decoders receive the same packed root. The full
+                # witness compiler above uses all ten coefficients per direction.
+                baseline = meter(run.live)
+                expected = decode(root,baseline)
+                start = run.work
+                run.visit('unpack_marked_coefficients',r*5*(8+limbs))
+                directions = [tuple((root >> (30*i+6*j)) & 63 for j in range(5)) for i in range(r)]
+                score = codes.shared_data_misses((0,1,58,59)[root >> (30*r)],directions,
+                                                six.field_tables(run),run)
+                if score!=expected:
+                    raise AssertionError('proportionality and syndrome decoders disagree')
+                comparison = dict(proportional_decoder_work=run.work-start,span_decoder_work=baseline.work)
+            else:
+                score = decode(root,run)
+            if root!=key or score!=len(wrong):
                 raise AssertionError('shared-data score differs from independent witness')
             results.append(dict(marked_directions=r,reserved_pairs=reserved_pairs,summary_bits=30*r+2,
                                 leaves=n,depth=depth,joins=n-1,misses=len(wrong),
-                                independent_witness=prior.prior.prior.cost(compare),**prior.prior.prior.cost(run)))
+                                independent_witness=prior.prior.prior.cost(compare),**comparison,
+                                **prior.prior.prior.cost(run)))
     return results
 
 

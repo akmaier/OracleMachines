@@ -12,12 +12,15 @@ class ProductFit:
     selector_truth: int
 
 
-def minimum_products(word, width, tables, meter):
+def minimum_products(word, width, tables, meter, *, fixed_right=None):
     """Factor a truth table on GF(2^width), returning None outside the clean code.
 
     The caller supplies verified discrete log, primitive power and absolute trace
     tables in a binary polynomial basis. Each returned column packs the two
-    field coefficients per pair on a single binary input axis.
+    field coefficients per pair on a single binary input axis. If supplied,
+    fixed_right lists the coefficients at t, t^2, ..., t^(size/2) of the
+    compulsory first pair's right slope. That pair counts even for slope zero.
+    The reported polar rank includes the appended axis when the right core is nonzero.
     """
     if width < 4:
         raise ValueError('at least four field selector bits are required')
@@ -26,11 +29,14 @@ def minimum_products(word, width, tables, meter):
     if (word < 0 or word.bit_length() > size or len(powers) != size-1
             or len(logs) != size or len(trace) != size):
         raise ValueError('incompatible field width, tables or selector word')
+    if fixed_right is not None and (len(fixed_right)!=width or
+                                    any(c<0 or c>=size for c in fixed_right)):
+        raise ValueError('incompatible prescribed field slope')
     with workspace(meter):
-        return _factor(word, width, logs, powers, trace, meter)
+        return _factor(word, width, logs, powers, trace, meter, fixed_right)
 
 
-def _factor(word, width, logs, powers, trace, meter):
+def _factor(word, width, logs, powers, trace, meter, fixed_right):
     size = 1 << width
     order = size-1
     core_degrees = [1 << i for i in range(2, width-1)]
@@ -58,10 +64,22 @@ def _factor(word, width, logs, powers, trace, meter):
         for j in range(i):
             polar[i][j] = polar[j][i] = coefficient(core_degrees[i]+core_degrees[j]-1)
 
+    # Adjoin the unit vector on the first left coordinate. Its polar row
+    # prescribes the right core, and its quadratic value prescribes the top.
+    anchored = fixed_right is not None and any(fixed_right[2:-1])
+    if anchored:
+        for row,entry in zip(polar,fixed_right[2:-1]):
+            row.append(entry)
+        polar.append(list(fixed_right[2:-1])+[0])
+        diagonal.append(multiply(fixed_right[-1],fixed_right[-1]))
+        n += 1
+        meter.reserve(24*n)
+        meter.visit('extend_prescribed_polar',16*n+16)
     factors = []
     pivots = []
     while True:
-        pivot = next(((a,b) for a in range(n) for b in range(a) if polar[a][b]), None)
+        axes = (n-1,) if anchored and not factors else range(n)
+        pivot = next(((a,b) for a in axes for b in range(a) if polar[a][b]), None)
         meter.visit('choose_field_polar_pivot', 8*(n*n+1))
         if pivot is None:
             break
@@ -89,8 +107,25 @@ def _factor(word, width, logs, powers, trace, meter):
         right.append(right_top)
         parity ^= trace[multiply(left_top,right_top)]
         meter.visit('solve_field_square_correction', 48*n+32)
-    if any(remainder) or parity:
+    if fixed_right is not None and not anchored and fixed_right[-1]:
+        # A pure top coefficient can supply any remaining square and parity.
+        inverse = powers[-logs[fixed_right[-1]] % order]
+        left = [multiply(x,inverse) for x in remainder+[trace.index(1) if parity else 0]]
+        factors.insert(0,(left,[0]*n+[fixed_right[-1]]))
+    elif any(remainder) or parity:
         factors.append(([0]*n+[1], remainder+[trace.index(1) if parity else 0]))
+
+    if anchored:
+        for left,right in factors:
+            del left[n-1]
+            del right[n-1]
+    elif fixed_right is not None and not fixed_right[-1]:
+        # The two low coefficients only change the free selector quadratic.
+        factors.insert(0,([0]*(n+1),[0]*(n+1)))
+    if fixed_right is not None:
+        if factors[0][1]!=list(fixed_right[2:]):
+            raise AssertionError('first factor lost the prescribed slope')
+        meter.visit('restore_prescribed_slope',width*48+16*n)
 
     degrees = core_degrees+[size//2]
     def evaluate(coefficients, t):
@@ -103,9 +138,12 @@ def _factor(word, width, logs, powers, trace, meter):
     slope_basis = []
     for j in range(width):
         point = 0
+        if fixed_right is not None:
+            t = 1 << j
+            point = (multiply(fixed_right[0],t) ^ multiply(fixed_right[1],multiply(t,t))) << width
         for i,(left,right) in enumerate(factors):
             pair = evaluate(left,1 << j) | (evaluate(right,1 << j) << width)
-            point |= pair << (2*i*width)
+            point ^= pair << (2*i*width)
         slope_basis.append(point)
     points = [0]
     for column in slope_basis:

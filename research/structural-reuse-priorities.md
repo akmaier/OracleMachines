@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after the three-term census and sharp clean-pair bound
+## Current priority after closing every one-direction support
+
+Two field pairs attain the optimum for all ten-coefficient refinements on one GF(64) direction, covering all $2^{60}$ coefficient vectors by construction. A second calculation verified 311,787 four-term orbits. Arbitrarily many marked one-sided directions now require only one spare pair, and eleven total pairs suffice for arbitrary field refinements. A proportionality test gives an exact three-way partition with the established growing message bound. The dense 66-bit case still exhausts the physical recognition budget. [Proofs, exact partition, witnesses and costs](one-direction-field-closure.md)
+
+**Next conjecture.** With two independent marked one-sided field directions and exactly two total pairs, can both affected partners jointly attain the five-bit bound? Start with $P_0=t^{12},P_1=t^{24}$ and the nonzero forbidden cubic phase. The syndrome permits one miss and the current encoder declines. Given candidate right slopes on both pairs, adjoin two pairwise-orthogonal distinguished coordinates to the quadratic form, prescribing both polar rows and their top squares. Determine the extra condition that forces the two distinguished vectors to be independent in a realization. Use it to construct a physical witness or exclude all choices for a stated target. Vary the two directions independently, retain the first genuine obstruction to a restricted method, and compare with a direct mixed-slope search under the same budget. Separately test whether ten total pairs suffice for arbitrary field refinements.
+
+## Earlier priority after the three-term census and sharp clean-pair bound
 
 At six selectors, one weighted slope seed attains the five-bit optimum with two field pairs on every one-direction three-term refinement. The finite certificate covers 476,280 normalized triples. A direct cubic cancellation also gives perfect alignment with two total pairs whenever the exponent-20 coefficient is nonzero, at every support size. An all-width factorization proves that a clean sign word needs at most $\lfloor(s-1)/2\rfloor$ unaffected pairs at selector width $s$, with examples attaining the bound. At width six this reduces the sufficient number of unaffected pairs to two, including for arbitrary support. [Orbit census and hidden tests](three-term-field-refinements.md) · [Exact factor counts and growing-width proof](minimum-field-products.md)
 

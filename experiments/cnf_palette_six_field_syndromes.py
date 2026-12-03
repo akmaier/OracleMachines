@@ -41,6 +41,7 @@ class NativeSolution:
     eligible_targets: int = 0
     templates_tried: int = 0
     orbit_parameters: tuple = ()
+    prescribed_method: str = ''
 
 
 def from_pure(terms, copies, meter):
@@ -64,6 +65,40 @@ def insert(basis, word, coefficient, meter):
 JOINT_TEMPLATES = ((16,32),(32,),(8,32))
 
 
+def shared_data_misses(gamma, directions, tables, meter):
+    """Exact score on marked X coordinates with a common GF(64) selector.
+
+    Each row contains coefficients at exponents 6,12,18,20,24 in that order.
+    The syndrome distance is attained on one direction with two total pairs,
+    and on arbitrary one-sided marked directions with one unaffected pair.
+    """
+    logs,powers,trace = tables
+    meter.visit('read_shared_phase',8)
+    if not gamma:
+        return 0
+    ratio = None
+    has_b = independent = False
+    for a6,a12,a18,a20,a24 in directions:
+        meter.visit('compare_shared_field_coefficients',48)
+        if a20:
+            return 0
+        for a,b in ((a6,a12),(a18,a24)):
+            has_b |= bool(b)
+            if not a:
+                independent |= bool(b)
+                continue
+            current = powers[(logs[b]-logs[a])%63] if b else 0
+            if ratio is None:
+                ratio = current
+            elif ratio!=current:
+                independent = True
+    if ratio is None:
+        return 1 if has_b else 2
+    if independent or not ratio or logs[ratio]%3:
+        return 0
+    return trace[powers[(7*logs[ratio]+logs[gamma])%63]]
+
+
 def canonical_ratios(support, ratios):
     """Return the least log-ratio tuple and the chart taking the input there."""
     differences = [e-support[0] for e in support[1:]]
@@ -79,7 +114,7 @@ def orbit_templates(support, coefficients, log_rho, logs, meter):
     meter.visit('canonicalize_field_ratios',126*(16+12*len(ratios)))
     inverse = 1 << ((-j)%6)
     # Specialize the seed in the canonical chart and pull its coefficients back.
-    for conjugate in range(2):
+    for conjugate in range(6 if len(support)>=4 else 2):
         for rotation in range(7):
             powers = (8,16,32)
             weights = tuple(inverse*((logs[c] << conjugate)+3*(rotation-h)*(e-first))%63
@@ -88,7 +123,7 @@ def orbit_templates(support, coefficients, log_rho, logs, meter):
             yield powers,weights,(j,h,conjugate,rotation)
 
 
-def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weight, *, strategy=True):
+def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weight, leader, *, strategy=True):
     """Fix one slope per pair and solve for both opposite slopes and the selector quadratic."""
     logs,powers,traces = tables
     occupied = 0
@@ -113,8 +148,9 @@ def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weig
     if any(e.bit_count()>2 for e in coefficients):
         return None
     intrinsic = [e for e in coefficients if e.bit_count()==2 and not e & 1]
-    dense_cubic = len(intrinsic)>3 and 20 in intrinsic
-    if len(intrinsic)>3 and not dense_cubic:
+    algebraic = strategy=='algebraic' or (strategy is True and len(intrinsic)>=4)
+    dense_cubic = (algebraic or len(intrinsic)>3) and 20 in intrinsic
+    if len(intrinsic)>4 and not dense_cubic and not algebraic and strategy!='enumerate':
         return None
     first = intrinsic[0] if intrinsic else 0
     scale = coefficients.get(first,1)
@@ -130,6 +166,8 @@ def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weig
             for i in range(6):
                 linear[i] ^= powers[(logs[coefficient]+exponent*i)%63]
 
+    if algebraic and not dense_cubic:
+        return algebraic_fit(phase,values,slot,linear,coefficients,leader,len(basis),tables,checks,meter)
     syndromes = set(binary_sums([row for row,_ in basis.values()]))
     meter.reserve(2600)
     errors = []
@@ -168,7 +206,7 @@ def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weig
         # A direct scan in the same normalized source chart, including zero weights.
         templates = (((8,16,32),tuple(logs[c] if c else None for c in coefficients),())
                      for coefficients in product(range(64),repeat=3))
-    elif strategy=='orbit' or len(intrinsic)==3:
+    elif strategy=='orbit' or len(intrinsic)>=3:
         templates = orbit_templates(intrinsic,coefficients,log_rho,logs,meter)
     else:
         templates = ((template,(0,)*len(template),()) for template in JOINT_TEMPLATES)
@@ -209,13 +247,178 @@ def joint_fit(phase, defects, copies, meter, tables, basis, wanted, checks, weig
     return None
 
 
+def algebraic_fit(phase, values, slot, linear, coeffs, leader, rank, tables, checks, meter):
+    """Attain the syndrome bound with two pairs for every one-direction support lacking t^20."""
+    logs,powers,trace = tables
+    missed,chosen,choices = leader
+    meter.reserve(512)
+    meter.visit('prepare_prescribed_field_fit',64*12+18*24)
+    target = phase ^ sum(1 << t for t in missed)
+    normalized = [v^l for v,l in zip(values,binary_sums(linear))]
+    constant = phase & 1
+    target ^= ((1 << 64)-1) if constant else 0
+
+    def mul(a,b):
+        return powers[(logs[a]+logs[b])%63] if a and b else 0
+    def power(a,e):
+        return powers[e*logs[a]%63] if a else 0
+    def project(word,labels):
+        value = 0
+        for bit in six.core.set_bits(word):
+            value ^= labels[bit.bit_length()-1]
+        meter.visit('project_field_sign_word',12*word.bit_count()+8)
+        return value
+    def change(j,c):
+        meter.visit('form_field_slope_change',64*24)
+        return sum(trace[powers[(logs[v]+logs[c]+((1 << j)-1)*logs[t])%63]] << t
+                   for t,v in enumerate(normalized) if v)
+    def residual():
+        word = target
+        for j,c in enumerate(right):
+            if c:
+                word ^= change(j,c)
+        return word
+
+    right = [0]*6
+    for bit in six.core.set_bits(chosen):
+        opposite,j,u = choices[bit.bit_length()-1]
+        if opposite!=(slot^1):
+            raise AssertionError('opposite slope lies outside the marked pair')
+        right[j] ^= powers[u]
+    required = project(target,checks)
+    if not required:
+        right = [0,0,0,0,0,1]
+        method = 'top_only'
+    else:
+        # With exponent 20 absent only core powers 4 and 16 can affect the syndrome.
+        if right[0] or right[1] or right[3] or right[5]:
+            raise AssertionError('unexpected active syndrome power')
+        fourier = [[0]+[powers[-e*logs[t]%63] for t in range(1,64)] for e in (23,19,11)]
+        meter.visit('acquire_field_pfaffian_rows',3*64*16)
+        def pfaffian(word):
+            value = 0
+            for c,row in zip(right[2:5],fourier):
+                if c:
+                    value ^= mul(c,project(word,row))
+            return value
+        weights = [power(coeffs.get(e,0),2) for e in (12,10,6)]
+        if any(weights):
+            # The derivative in the top coefficient is D*z^2. The nonzero
+            # field-linear functional D has binary rank six, the syndrome at most five.
+            derivative = 0
+            for c,w in zip(right[2:5],weights):
+                derivative ^= mul(c,w)
+            if not derivative:
+                rows,derivatives = {},[]
+                for index in range(18):
+                    axis,u = divmod(index,6)
+                    sy = project(change(axis+2,1 << u),checks)
+                    rem,comb = six.reduce_word(sy,rows,meter)
+                    comb ^= 1 << index
+                    derivatives.append(mul(1 << u,weights[axis]))
+                    if rem:
+                        rows[rem.bit_length()-1] = rem,comb
+                        continue
+                    for bit in six.core.set_bits(comb):
+                        derivative ^= derivatives[bit.bit_length()-1]
+                    if derivative:
+                        for bit in six.core.set_bits(comb):
+                            j,k = divmod(bit.bit_length()-1,6)
+                            right[j+2] ^= 1 << k
+                        break
+                if not derivative:
+                    raise AssertionError('syndrome kernel failed to change the field derivative')
+            value = pfaffian(residual())
+            right[5] = power(mul(value,power(derivative,62)),32)
+            method = 'top_pfaffian'
+        else:
+            # Here t^16 changes none of the three off-diagonal entries.
+            # Make its multiplier H_12 nonzero using a syndrome-free slope.
+            entry = project(residual(),fourier[2])
+            if not entry:
+                if coeffs.get(18):
+                    right[3] = 1
+                else:
+                    for u in range(6):
+                        if project(change(1,1 << u),fourier[2]):
+                            right[1] = 1 << u
+                            break
+                entry = project(residual(),fourier[2])
+            if not entry:
+                raise AssertionError('nonzero syndrome requires an adjustable off-diagonal entry')
+            right[4] ^= mul(pfaffian(residual()),power(entry,62))
+            method = 'core_pfaffian'
+    word = residual()
+    if project(word,checks) or (required and pfaffian(word)):
+        raise AssertionError('field construction failed its linear or polar checks')
+    fit = products.minimum_products(word,6,tables,meter,fixed_right=right)
+    if fit is None or fit.pairs>2:
+        raise AssertionError('the prescribed-slope rank certificate failed to lift')
+    spare = 2 if slot//2==0 else 0
+    slopes = tuple((((col & 63)^l) << (6*slot)) | (((col >> 6) & 63) << (6*(slot^1)))
+                   | ((col >> 12) << (6*spare)) for col,l in zip(fit.slope_basis,linear))
+    selector = fit.selector_truth ^ (((1 << 64)-1) if constant else 0)
+    return NativeSolution(selector,slopes,missed,rank,fit.pairs-1,prescribed_method=method)
+
+
+def one_spare_fit(phase, defects, slopes, added, missed, rank, copies, tables, meter):
+    """Reuse an occupied one-sided pair together with the last unused pair."""
+    logs,powers,trace = tables
+    occupied = 0
+    for point in defects:
+        occupied |= point
+    slots,spare = [],None
+    for pair in range(copies):
+        axes = (occupied >> (12*pair)) & 4095
+        if not axes:
+            spare = pair
+        elif axes & 63 and axes >> 6:
+            return None
+        else:
+            slots.append(2*pair+int(bool(axes >> 6)))
+    if spare is None or len(slots)<2:
+        return None
+    slot = slots[0]
+    values = [(point >> (6*slot)) & 63 for point in defects]
+    a20 = 0
+    for t,v in enumerate(values):
+        if v:
+            a20 ^= powers[(logs[v]-20*logs[t])%63]
+    meter.visit('select_one_sided_field_pair',64*(32+copies*8))
+    mask = 4095 << (12*(slot//2))
+    if a20:
+        # A cubic selector phase is completely repairable on this axis alone.
+        if missed:
+            return None
+        local_phase = phase
+        others = [0]*6
+    else:
+        # Freeze the other syndrome contributions. The residual phase can
+        # have higher degree, but its zero-error target is reachable here.
+        local_phase = phase ^ sum(1 << t for t in missed)
+        others = [v & ~mask for v in slopes]
+        for t in range(1,64):
+            product = pair_product((defects[t]^added[t]) & ~mask)
+            if product:
+                local_phase ^= trace[powers[(logs[product]-logs[t])%63]] << t
+        meter.visit('freeze_other_field_pairs',64*(100+100*copies))
+    local = solve_refinement(local_phase,values,2,meter,joint_slopes='algebraic')
+    if local is None or local.missed_labels:
+        return None
+    lifted = tuple(original | ((col & 63) << (6*slot)) | (((col >> 6) & 63) << (6*(slot^1)))
+                   | ((col >> 12) << (12*spare)) for original,col in zip(others,local.slope_basis))
+    return NativeSolution(local.selector_truth,lifted,missed,rank,local.clean_pairs_used,
+                          prescribed_method='one_spare')
+
+
 def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     """Construct a fit at the syndrome lower bound when either slope construction realizes it.
 
     phase and defects use canonical field labels. Each packed defect is the
     trace-linear coefficient on X_0,Y_0,X_1,Y_1,..., with affected pairs first.
-    'orbit' uses the weighted seed on every support of size at most three.
-    'enumerate' is the direct coefficient-scan baseline on the same supports.
+    'orbit' uses the weighted seed on sparse supports up to size four.
+    'enumerate' scans weights directly. 'algebraic' constructs two pairs on
+    every one-direction support using the prescribed-slope rank criterion.
     False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
@@ -276,7 +479,7 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
         if joint_slopes:
             with six.pencils.sums.workspace(meter):
                 joint = joint_fit(phase,defects,copies,meter,(logs,powers,traces),basis,wanted,check,size,
-                                  strategy=joint_slopes)
+                                  (missed,chosen,choices),strategy=joint_slopes)
             if joint is not None:
                 return joint
 
@@ -300,6 +503,9 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
             if clean is None:
                 raise AssertionError('zero syndrome word is outside the clean code')
             if clean.pairs>copies-dirty:
+                if copies>=3 and (joint_slopes is True or joint_slopes=='algebraic'):
+                    return one_spare_fit(phase,defects,slopes,added,missed,len(basis),copies,
+                                         (logs,powers,traces),meter)
                 return None
             result = tuple(v ^ (w << (12*dirty)) for v,w in zip(slopes,clean.slope_basis))
             selector = clean.selector_truth ^ (((1 << 64)-1) if constant else 0)

@@ -129,6 +129,8 @@ def physical(copies, phase, mode, seed, *, refinement=None, coefficient=1,
                                       templates_tried=result.templates_tried)
                     if result.orbit_parameters:
                         record['orbit_parameters'] = result.orbit_parameters
+                    if result.prescribed_method:
+                        record['prescribed_method'] = result.prescribed_method
             else:
                 with hidden.sums.workspace(run):
                     result = scan(slices,run,record)

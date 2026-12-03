@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from itertools import permutations, product
 
 from . import cnf_palette_single_edit as single
+from . import cnf_palette_generators as generators
 
 indexed = single.indexed
 DIGITS = indexed.DIGITS
@@ -393,6 +394,17 @@ class ColorExterior:
         tree = self.compile_forest(meter)
         return tree if tree is not None else self.compile_factors(meter)
 
+    def compile_generators(self, meter):
+        with indexed.workspace(meter):
+            explicit = self.compile_factors(meter)
+            try:
+                compact = generators.compress_factors(explicit, meter)
+            except indexed.frontier.packed.LimitReached:
+                # The exact factors already fit. Optional recognition retains its charges.
+                compact = explicit
+        meter.reserve(compact.words)
+        return compact
+
 
 def native_ports(ports, width, values, meter):
     """Transport all masks once and collect their necessary unary restrictions."""
@@ -476,7 +488,7 @@ def compile_boundary_core(size, roots, scheme, meter):
         named = tuple(dict.fromkeys(v for u,v,_ in active for v in (u,v)))
         graph = ColorExterior(size, ((u,v) for u,v,_ in fixed), named, meter)
         compiler = {'forest':graph.compile_forest,'orbit':graph.compile_orbits,'factors':graph.compile_factors,
-                    'structure':graph.compile_structure}
+                    'structure':graph.compile_structure,'generators':graph.compile_generators}
         table = compiler[scheme](meter)
         if table is None:
             return None

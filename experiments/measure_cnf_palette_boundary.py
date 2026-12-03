@@ -607,26 +607,31 @@ def anchored_path_audit():
 
 def signed_cycle_source():
     n,edges = hypergraph(3,1,[(0,1,2)])
+    words = list(product(COLORS,repeat=3))
+    words += [tuple(0 if mask & (1<<j) else None for j in range(3)) for mask in range(8)]
+    return signed_pin_source(n,edges,3,[(w,None in w or len(set(w))>1) for w in words],882600)
+
+
+def signed_pin_source(n,edges,width,answers,seed):
+    edges = list(edges)
     ports = []
-    for v in range(3):
+    for v in range(width):
         ports.append((v,n))
         edges.extend(((v,n),(v,n+1),(n,n+1)))
         n += 2
     graph = {(min(u,v),c,max(u,v),c) for u,v in edges for c in COLORS}
-    rel,frames = prior.generator.prior.rename(n,graph,882600)
-    raw,matrix = prior.source.base.colors.from_conflicts(n,3,sorted(rel),882601)
+    rel,frames = prior.generator.prior.rename(n,graph,seed)
+    raw,matrix = prior.source.base.colors.from_conflicts(n,3,sorted(rel),seed+1)
     raw = tuple(map(tuple,raw))
     def clause(u,a,v,b):
         return (-matrix[2*u][1+3*u+frames[u][a]],-matrix[2*v][1+3*v+frames[v][b]])
 
     names = [clause(u,0,v,0) for u,v in ports]
-    query_words = list(product(COLORS,repeat=3))
-    query_words += [tuple(0 if mask & (1<<j) else None for j in range(3)) for mask in range(8)]
     requests = []
-    for w in query_words:
+    for w,expected in answers:
         edits = [(clause(u,a,v,b),True) for (u,v),c in zip(ports,w) if c is not None
                  for a,b in product(COLORS,repeat=2) if a!=c and a!=b]
-        requests.append((edits,None in w or len(set(w))>1))
+        requests.append((edits,expected))
     return n,raw,names,requests
 
 
@@ -659,7 +664,7 @@ def signed_cycle_workload(fixture, schemes=('batched','residual','orbit','forest
                     meter = profile.request_meter(LIMIT)
                     ok,w = profile.answer(edits,meter,witness=checking)
                 if ok!=expected or (w is not None)!=(expected and checking):
-                    raise AssertionError('wrong signed three-terminal response')
+                    raise AssertionError('wrong signed boundary response')
                 if w is not None:
                     positives += 1
                     truth = {lit if w[h]==j else -lit for h,row in enumerate(stream.matrix)
@@ -677,9 +682,12 @@ def signed_cycle_workload(fixture, schemes=('batched','residual','orbit','forest
                               checked_work=checked_work,verified_raw_models=positives,query_peak=peak,
                               recognized_tapped_cycles=setup.counts['recognized_tapped_cycles'],
                               preparation_residual_calls=setup.counts['solve_pinned_exterior'])
+        if scheme=='generators':
+            routes[scheme]['generators'] = [type(local).__name__ for _,_,local in getattr(table,'factors',())
+                                            if local is not None]
     return dict(vertices=n,source_clauses=len(raw),acquisition_and_checked_base=prep.work,
                 acquisition_peak=prep.peak,queries=len(requests),sat=sum(ok for _,ok in requests),
-                checked_requests=9,routes=routes)
+                checked_requests=sum(i>=27 or i==5 for i in range(len(requests))),routes=routes)
 
 
 def measure():

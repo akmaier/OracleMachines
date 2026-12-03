@@ -22805,6 +22805,62 @@ base cost 2,141,439. The full graph proof, controls and measurements
 are in \path{research/three-color-boundaries.md} and
 \path{experiments/results/cnf-palette-boundary/verification.json}.
 
+\subsection{Recovering a uniform rule from many unnamed scopes}
+
+Let $F$ list the selected scopes of the tapped-cycle construction.
+The graph supplies neither the partition into shores nor a generating
+description of $F$. Two names with equal open links
+$\{e\setminus\{v\}:v\in e,\ e\in F\}$ never occur in one scope and can
+replace one another in every scope. Quotienting by these links gives a
+union of full Cartesian products. For each class collect the colors in
+the query. A product contains a monochromatic tuple exactly when its
+class color sets have a common element. A union of $t$ products on $b$
+common shores has at most $2^t$ membership patterns per shore and hence
+at most $2^{bt}$ quotient terms, independently of the shore sizes.
+
+For $b\ge 3$, consider the $m^{b-1}$ tuples whose coordinates sum to
+zero modulo $m\ge 2$. Keeping every other coordinate fixed permits
+exactly one value in the remaining coordinate. Thus every Cartesian
+product contained in $F$ is a singleton. A single uniform arithmetic
+evaluator nevertheless suffices for all $b,m$. For each color,
+accumulate the possible modular sums of names carrying that color,
+one shore at a time, and reject if zero is reachable at the last shore.
+
+The shores themselves are recoverable because two names co-occur
+exactly when they belong to different shores. Treat the last shore
+as the output and fix a baseline on all inputs. Each one-coordinate
+line through the baseline maps its input names bijectively to output
+names. In the first two coordinates, moving along the second coordinate
+acts on the first line's output labels by a translation. Some translation
+has a single orbit of length $m$. Starting at the baseline output,
+rank the output names along that orbit. The ranks of the input line
+outputs and the negated ranks on the output shore now sum to zero.
+Checking every observed tuple and the full distinct cardinality
+certifies the result. Unrecognized families retain their explicit factors.
+
+On known, ordered, named shores this one scheme has exactly
+$(m!)^b/(m^{b-1}\varphi(m))$ distinguishable responses under independent
+coordinate relabeling. A relabeling preserving the relation may translate
+each shore by an offset, the $b$ offsets summing to zero. After removing
+these, testing $(x,-x)$ and $(x,y,-x-y)$ on distinct coordinates forces
+all maps to be the same additive bijection, multiplication by a unit.
+With the shores withheld, co-occurrence identifies the unordered partition,
+giving $(bm)!/(b!m^{b-1}\varphi(m))$ responses. Pinning any $b$ names
+to zero detects precisely whether they form a selected scope. If they
+miss a shore, color that shore 1 and all other names 0. For an unselected
+transversal color the remaining names 1 in the first shore and 2 elsewhere.
+
+At $b=3,m=12$, the recovered full product summarized 1,728 scopes in
+68 logical words versus 19,016 for the factors. Including acquisition and
+setup, 90 complete and 30 partially specified queries used 935,183 versus
+2,965,021 logical operations. For the 144-scope cyclic selection, storage
+fell from 1,592 to 56 words and complete queries became cheaper, but
+later pruning raised the total from 329,747 to 356,944. A signed
+51,775-clause product control confirmed all 35 verdicts. The scope
+model, proof and reproducible cost ledger are in
+\path{research/generated-scope-families.md} and
+\path{experiments/results/cnf-palette-generators/build.json}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

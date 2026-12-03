@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after certifying all eight-bit quartets
+## Current priority after settling every repetition of type 24
+
+Two hidden linear selectors certify all compositions of type 24 with an arbitrary independent Boolean partner. The new proof closes 209 of 224 open five-block multisets, leaving 15. A single rule recovered two selectors and a checked optimum on a densely mixed 66-bit polynomial. It also checked the shuffled five-copy instance on 40 bits. Dense mixing across those five blocks remains an open recognition case. A separate 405-bit family used one finite-field rule with supplied coordinates even though any partition into quadratic slices needs at least 81 linear selectors. [Proofs, input costs and limits](cubic-selector-pencils.md)
+
+**Next conjecture.** Recover a three-selector multiplication example from the cubic coefficients alone, with the modulus, basis, labels and added quadratic all withheld. Start with six-bit field elements and three selectors on 15 physical bits. The contraction-rank predicate identifies the data space there. Once the space is recovered, seek mixed selector-by-data slopes for which the signs of its eight slice sums have even parity, so that one selector quadratic aligns them all. Compare enumeration of mixed slopes with solving the parity condition as a quadratic equation in their coefficients. Test several independent dense mixings, a singular-difference control and a polynomial containing a data-only cubic term. Charge solving and checking the original physical fit. For growing selector width the proved exponential query obstruction applies only to membership access. Tensor entries may reveal more structure. For the separate eight-bit frontier, five copies each of type 16 or type 25 are among the 15 unresolved multisets.
+
+## Earlier priority after certifying all eight-bit quartets
 
 Every best quadratic splits for any four independent cubic corrections of at most eight essential bits each. One recursively applied rule also settles any mixture of types 12, 15, 23 and 31 at every size. For arbitrary Boolean blocks, a separate all-size proof excludes every nonzero quadratic coupling whose interaction ranks on the edges of a supplied block tree are at most three. The three previously proposed correlation-80 examples are all type 25 under verified linear substitutions. [Classification, tree proof and physical benchmarks](eight-bit-cubic-coupling.md)
 

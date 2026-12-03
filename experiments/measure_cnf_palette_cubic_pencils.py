@@ -66,12 +66,14 @@ def gram_sum(rows, slope, offset, run):
 
 
 def check_source(poly, affine, constant, fit, selectors, run):
-    """Substitute two pivot coordinates directly into the source ANF and proposed fit."""
+    """Substitute the selector pivots directly into the source ANF and proposed fit."""
     k = poly.arity - 1
-    if (fit.edges.arity != poly.arity or len(selectors) != 2 or selectors[0] == selectors[1]
+    if (fit.edges.arity != poly.arity or len(selectors) not in (2, 3)
             or any(v <= 0 or v.bit_length() > k for v in selectors)):
         raise ValueError('incompatible physical fit or selector coordinates')
-    d = k - 2
+    width = len(selectors)
+    d = k - width
+    labels = 1 << width
     limbs = (k + 63) // 64
     images = [sum(bool(f & (1 << i)) << j for j, f in enumerate(selectors)) for i in range(k)]
     with pencils.sums.workspace(run):
@@ -79,13 +81,17 @@ def check_source(poly, affine, constant, fit, selectors, run):
         # a packed row for its two smaller indices, even if it later cancels.
         run.reserve((comb(d, 2) + 2*k*k + 15*k + 48) * (3 + limbs))
         run.visit('read_original_and_lift', (len(poly.terms) + k*k + 10) * (6 + limbs))
-        first = next(i for i, v in enumerate(images) if v)
-        second = next(i for i, v in enumerate(images) if v not in (0, images[first]))
-        section = {0:0, images[first]:1 << first, images[second]:1 << second,
-                   images[first] ^ images[second]:(1 << first) | (1 << second)}
-        free = [j for j in range(k) if j not in (first, second)]
+        section = {0:0}
+        pivots = []
+        for i, image in enumerate(images):
+            if image not in section:
+                pivots.append(i)
+                section.update({v ^ image: p ^ (1 << i) for v, p in section.items()})
+        if len(pivots) != width:
+            raise ValueError('dependent physical selectors')
+        free = [j for j in range(k) if j not in pivots]
         directions = [(1 << j) ^ section[images[j]] for j in free]
-        directions += [section[1], section[2]]
+        directions += [section[1 << j] for j in range(width)]
         factors = [tuple(1 << j for j, u in enumerate(directions) if u & (1 << i)) for i in range(k)]
         def terms():
             yield from poly.terms
@@ -96,12 +102,11 @@ def check_source(poly, affine, constant, fit, selectors, run):
             if constant ^ fit.constant:
                 yield 0
 
-        # Expand once, keeping the selector monomial 1, t1, t2 or t1*t2
-        # as an index. Then specialize the four checked sections.
+        # Expand once with the selector monomial as the index, then specialize.
         cubics = [0] * comb(d, 2)
-        rows = [[0] * d for _ in range(4)]
-        slopes = [0] * 4
-        offsets = [0] * 4
+        rows = [[0] * d for _ in range(labels)]
+        slopes = [0] * labels
+        offsets = [0] * labels
         mask = (1 << d) - 1
         for term in terms():
             if term.bit_count() > 3:
@@ -133,10 +138,10 @@ def check_source(poly, affine, constant, fit, selectors, run):
         if any(cubics):
             raise ValueError('source is not quadratic on the declared slice')
         scores = []
-        for t in range(4):
+        for t in range(labels):
             polar = list(rows[0])
             linear, offset = slopes[0], offsets[0]
-            for j in range(1, 4):
+            for j in range(1, labels):
                 if t & j == j:
                     polar = pencils.xor_rows(polar, rows[j], run, limbs)
                     linear ^= slopes[j]

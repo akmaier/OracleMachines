@@ -1,6 +1,7 @@
 """Recognize two hidden selector bits and generate every nearest quadratic."""
 from dataclasses import dataclass
 from itertools import combinations
+from math import prod
 
 from . import cnf_palette_cubic_sums as sums
 
@@ -51,7 +52,7 @@ def quadratic_sum(rows, slope, constant, meter):
 
 
 @dataclass(frozen=True)
-class TwoSelectors:
+class SelectorSlices:
     background: sums.minima.LiftedQuadratic
     forms: tuple
     polars: tuple
@@ -59,17 +60,18 @@ class TwoSelectors:
     offsets: tuple
 
     @property
-    def data_bits(self):
-        return len(self.forms) - 2
+    def selector_bits(self):
+        return len(self.polars).bit_length() - 1
 
     @property
-    def count(self):
-        return 1 << (2 + 2 * self.data_bits)
+    def data_bits(self):
+        return len(self.forms) - self.selector_bits
 
     @property
     def correlation(self):
         d = self.data_bits
-        return ((1 << d) + (3 << (d // 2))) << (self.background.edges.arity - 1 - len(self.forms))
+        score = (1 << d) + ((len(self.polars) - 1) << (d // 2))
+        return score << (self.background.edges.arity - 1 - len(self.forms))
 
     @property
     def distance(self):
@@ -78,21 +80,22 @@ class TwoSelectors:
     @property
     def words(self):
         limbs = (self.background.edges.arity + 63) // 64
-        return self.background.edges.words + (5 * self.data_bits + 16) * (2 + limbs) + 20
+        labels = len(self.polars)
+        return self.background.edges.words + ((labels+1)*self.data_bits + 4*labels)*(2+limbs) + 20
 
-    def lift(self, index, meter):
-        """Decode a flat slice and two data slopes, then restore physical coordinates."""
-        if not 0 <= index < self.count:
-            raise ValueError('quadratic index outside the two-selector family')
+    def try_lift(self, side, masks, meter):
+        """Orient the slice signs if they have a quadratic truth table on the selectors."""
         d = self.data_bits
-        side = index & 3
-        first = (index >> 2) & ((1 << d) - 1)
-        second = index >> (2 + d)
-        mixed = (0, first, second, first ^ second)
+        if not 0 <= side < len(self.polars) or len(masks) != self.selector_bits or any(
+                mask < 0 or mask.bit_length() > d for mask in masks):
+            raise ValueError('invalid selector slice or mixed slope')
+        mixed = [0]
+        for mask in masks:
+            mixed += [v ^ mask for v in mixed]
         linear = self.slopes[side] ^ mixed[side]
         limbs = (self.background.edges.arity + 63) // 64
         with sums.workspace(meter):
-            meter.reserve((self.background.edges.arity + 4 * d + 32) * (limbs + 3))
+            meter.reserve((self.background.edges.arity + 4*d + 8*len(mixed)) * (limbs + 3))
             signs = []
             for t, polar in enumerate(self.polars):
                 residual = xor_rows(polar, self.polars[side], meter, limbs)
@@ -101,47 +104,71 @@ class TwoSelectors:
                 if abs(score) != 1 << (d if t == side else d // 2):
                     raise AssertionError('unexpected signed sum on a certified slice')
                 signs.append(int(score < 0))
+            if self.selector_bits == 3 and sum(signs) % 2:
+                return None
             rows = list(self.background.edges.neighbors)
             slope = self.background.slope ^ sums.combine(self.forms, linear, meter, limbs)
             for i, row in enumerate(self.polars[side]):
                 earlier = row & ((1 << i) - 1)
                 other = sums.combine(self.forms, earlier, meter, limbs)
                 slope ^= core.add_product(rows, self.forms[i], other, meter, limbs)
-            for j, mask in enumerate((first, second)):
+            for j, mask in enumerate(masks):
                 other = sums.combine(self.forms, mask, meter, limbs)
                 slope ^= core.add_product(rows, self.forms[d + j], other, meter, limbs)
                 if signs[1 << j] ^ signs[0]:
                     slope ^= self.forms[d + j]
-            if sum(signs) % 2:
-                slope ^= core.add_product(rows, self.forms[d], self.forms[d + 1], meter, limbs)
+            for i, j in combinations(range(len(masks)), 2):
+                a, b = 1 << i, 1 << j
+                if signs[0] ^ signs[a] ^ signs[b] ^ signs[a | b]:
+                    slope ^= core.add_product(rows, self.forms[d + i], self.forms[d + j], meter, limbs)
             meter.visit('restore_selector_quadratic', (self.background.edges.arity + 12) * (limbs + 4))
             return sums.minima.LiftedQuadratic(core.Quadratic(tuple(rows)), slope, signs[0] ^ self.background.constant)
 
 
+class TwoSelectors(SelectorSlices):
+    @property
+    def count(self):
+        return 1 << (2 + 2 * self.data_bits)
+
+    def lift(self, index, meter):
+        """Decode a flat slice and two data slopes, then restore physical coordinates."""
+        if not 0 <= index < self.count:
+            raise ValueError('quadratic index outside the two-selector family')
+        d = self.data_bits
+        return self.try_lift(index & 3, ((index >> 2) & ((1 << d)-1), index >> (2+d)), meter)
+
+
 def recover(law, meter, *, slope=0, constant=0):
     """Recover a full-rank two-selector pencil from an essential core of dimension >=8."""
+    return recover_slices(law, 2, meter, slope=slope, constant=constant)
+
+
+def recover_slices(law, width, meter, *, slope=0, constant=0):
+    """Certify the common data space and all pairwise full-rank differences."""
+    if width not in (2, 3):
+        raise ValueError('supported selector widths are two and three')
     if slope < 0 or slope.bit_length() >= law.arity or constant not in (0, 1):
         raise ValueError('invalid physical affine binding')
     r = len(law.forms)
-    d = r - 2
-    if d < 6 or d % 2:
+    d = r - width
+    if d < 2*(2*width-1) or d % 2:
         return None
     limbs = (law.arity + 63) // 64
     with sums.workspace(meter):
-        meter.reserve((2 * r * r + 28 * r + 64) * (3 + limbs))
+        meter.reserve((2 * r * r + (12 + 4*(1 << width)) * r + 64) * (3 + limbs))
         tensor = sums.transport.contraction_rows(law, meter)
         meter.visit('index_wide_polar_rows', 6*len(law.triples)*(limbs-1))
-        # At most four quotient representatives are needed. A contraction of
-        # rank at most four identifies a data direction on every promised input.
+        # On the promise, data contractions have rank at most twice the
+        # selector width. Every other contraction has rank at least d.
         cosets = [(0, (0,) * r)]
         data, selectors = [], []
         for i, rows in enumerate(tensor):
             for point, contraction in cosets:
-                if rank(xor_rows(rows, contraction, meter, limbs), meter, limbs) <= 4:
+                if rank(xor_rows(rows, contraction, meter, limbs), meter, limbs) <= 2*width:
                     data.append((1 << i) ^ point)
                     break
             else:
-                if len(selectors) == 2:
+                if len(selectors) == width:
                     return None
                 selectors.append(1 << i)
                 cosets += [(point ^ (1 << i), xor_rows(rows, c, meter, limbs)) for point, c in cosets]
@@ -166,8 +193,7 @@ def recover(law, meter, *, slope=0, constant=0):
             if changes and rank(rows, meter, limbs) != d:
                 return None
             changes.append(rows)
-        # Every sample uses at most two non-selector axes plus the two
-        # selector pivots. The previously acquired tensor indexes its terms.
+        # Every sample uses at most two data axes plus the selector pivots. The previously acquired tensor indexes its terms.
         def value(point):
             bits = tuple(core.set_bits(point))
             meter.visit('evaluate_sparse_section', 6 + (len(bits) + 1)**3 * (2 + limbs))
@@ -190,7 +216,8 @@ def recover(law, meter, *, slope=0, constant=0):
         meter.visit('retain_selector_slices', (r * r + 10 * r + 16) * (3 + limbs))
         edges = law.background or core.Quadratic((0,) * law.arity)
         background = sums.minima.LiftedQuadratic(edges, law.linear ^ slope, constant)
-        return TwoSelectors(background, forms, polars, tuple(slopes), tuple(offsets))
+        descriptor = TwoSelectors if width == 2 else SelectorSlices
+        return descriptor(background, forms, polars, tuple(slopes), tuple(offsets))
 
 
 def polynomial_remainder(a, b, meter, limbs):
@@ -277,7 +304,7 @@ class IndependentPencils:
 
     @property
     def count(self):
-        return 1 << sum(2 + 2*f.data_bits for _, f in self.blocks)
+        return prod(fit.count for _, fit in self.blocks)
 
     @property
     def correlation(self):
@@ -297,10 +324,16 @@ class IndependentPencils:
             rows = q.edges.neighbors
             slope, offset = q.slope, q.constant
             for _, fit in self.blocks:
-                digits = 2 + 2*fit.data_bits
-                meter.visit('decode_local_pencil_index', 8 + 4*((index.bit_length()+digits+63)//64))
-                digit = index & ((1 << digits) - 1)
-                index >>= digits
+                radix = fit.count
+                digits = radix.bit_length()-1
+                words = (index.bit_length()+digits+63)//64
+                if radix & (radix-1):
+                    meter.visit('decode_product_alignment_index', 10+6*words*words)
+                    index, digit = divmod(index, radix)
+                else:
+                    meter.visit('decode_local_pencil_index', 8+4*words)
+                    digit = index & (radix-1)
+                    index >>= digits
                 local = fit.lift(digit, meter)
                 rows = xor_rows(rows, local.edges.neighbors, meter, limbs)
                 slope ^= local.slope
@@ -362,7 +395,16 @@ def recover_independent(poly, meter, *, slope=0, constant=0):
         blocks = []
         for support, axes, terms in partitions:
             law = core.CubicCore(k+1, axes, tuple(terms), None, 0)
-            fit = recover(law, meter)
+            if len(axes) % 2:
+                from .cnf_palette_cubic_three_selectors import compile_family
+                with sums.workspace(meter):
+                    slices = recover_slices(law, 3, meter)
+                    if slices is None:
+                        return None
+                    meter.reserve(slices.words)
+                    fit = compile_family(slices, meter)
+            else:
+                fit = recover(law, meter)
             if fit is None:
                 return None
             meter.reserve(fit.words + 5)

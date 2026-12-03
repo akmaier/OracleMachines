@@ -5,6 +5,7 @@ from itertools import permutations, product
 from . import cnf_palette_single_edit as single
 from . import cnf_palette_generators as generators
 from . import cnf_palette_abelian as abelian
+from . import cnf_palette_group as ordered_group
 
 indexed = single.indexed
 DIGITS = indexed.DIGITS
@@ -491,7 +492,8 @@ def compile_boundary_core(size, roots, scheme, meter):
         compiler = {'forest':graph.compile_forest,'orbit':graph.compile_orbits,'factors':graph.compile_factors,
                     'structure':graph.compile_structure,'generators':graph.compile_generators,
                     'abelian':lambda m:graph.compile_generators(m, abelian.recover),
-                    'abelian-table':lambda m:graph.compile_generators(m, abelian.recover_table)}
+                    'abelian-table':lambda m:graph.compile_generators(m, abelian.recover_table),
+                    'group':lambda m:graph.compile_generators(m, ordered_group.recover)}
         table = compiler[scheme](meter)
         if table is None:
             return None

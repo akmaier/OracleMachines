@@ -1,0 +1,768 @@
+{
+  "four_shore_splits": [
+    {
+      "family": "S3",
+      "seed": 84916,
+      "splits": [
+        {
+          "distinct_completions": 6,
+          "pair": [
+            0,
+            1
+          ]
+        },
+        {
+          "distinct_completions": 6,
+          "pair": [
+            0,
+            2
+          ]
+        },
+        {
+          "distinct_completions": 36,
+          "pair": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "family": "Klein",
+      "seed": 84916,
+      "splits": [
+        {
+          "distinct_completions": 4,
+          "pair": [
+            0,
+            1
+          ]
+        },
+        {
+          "distinct_completions": 4,
+          "pair": [
+            0,
+            2
+          ]
+        },
+        {
+          "distinct_completions": 4,
+          "pair": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "family": "twisted pair",
+      "seed": 84916,
+      "splits": [
+        {
+          "distinct_completions": 18,
+          "pair": [
+            0,
+            1
+          ]
+        },
+        {
+          "distinct_completions": 6,
+          "pair": [
+            0,
+            2
+          ]
+        },
+        {
+          "distinct_completions": 36,
+          "pair": [
+            0,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "storage": 500000,
+    "work": 24000000
+  },
+  "order_distances": [
+    {
+      "arity": 3,
+      "commuting_pairs": 18,
+      "distances": {
+        "18": 1
+      },
+      "distinct": 2,
+      "group": "S3",
+      "orders": 2,
+      "outputs": 36
+    },
+    {
+      "arity": 4,
+      "commuting_pairs": 18,
+      "distances": {
+        "108": 15
+      },
+      "distinct": 6,
+      "group": "S3",
+      "orders": 6,
+      "outputs": 216
+    },
+    {
+      "arity": 5,
+      "commuting_pairs": 18,
+      "distances": {
+        "648": 180,
+        "810": 96
+      },
+      "distinct": 24,
+      "group": "S3",
+      "orders": 24,
+      "outputs": 1296
+    },
+    {
+      "arity": 6,
+      "commuting_pairs": 18,
+      "distances": {
+        "3888": 2100,
+        "4860": 5040
+      },
+      "distinct": 120,
+      "group": "S3",
+      "orders": 120,
+      "outputs": 7776
+    },
+    {
+      "arity": 4,
+      "commuting_pairs": 40,
+      "distances": {
+        "192": 15
+      },
+      "distinct": 6,
+      "group": "D4",
+      "orders": 6,
+      "outputs": 512
+    },
+    {
+      "arity": 4,
+      "commuting_pairs": 16,
+      "distances": {
+        "0": 15
+      },
+      "distinct": 1,
+      "group": "Klein",
+      "orders": 6,
+      "outputs": 64
+    }
+  ],
+  "order_trials": [
+    {
+      "arity": 4,
+      "checked_rows_per_trial": 216,
+      "comparison_histogram": {
+        "2": 8,
+        "5": 16
+      },
+      "different_oriented_presentations": 8,
+      "group": "S3",
+      "trials": 24
+    },
+    {
+      "arity": 5,
+      "checked_rows_per_trial": 1296,
+      "comparison_histogram": {
+        "3": 10,
+        "6": 30,
+        "7": 80
+      },
+      "different_oriented_presentations": 10,
+      "group": "S3",
+      "trials": 120
+    },
+    {
+      "arity": 6,
+      "checked_rows_per_trial": 7776,
+      "comparison_histogram": {
+        "7": 1,
+        "8": 1,
+        "9": 2,
+        "10": 1
+      },
+      "different_oriented_presentations": 5,
+      "group": "S3",
+      "trials": 5
+    },
+    {
+      "arity": 4,
+      "checked_rows_per_trial": 512,
+      "comparison_histogram": {
+        "2": 8,
+        "5": 16
+      },
+      "different_oriented_presentations": 8,
+      "group": "D4",
+      "trials": 24
+    },
+    {
+      "arity": 4,
+      "checked_rows_per_trial": 64,
+      "comparison_histogram": {
+        "0": 24
+      },
+      "different_oriented_presentations": 24,
+      "group": "Klein",
+      "trials": 24
+    }
+  ],
+  "signed": [
+    {
+      "arity": 3,
+      "clauses": 180,
+      "family": "S3",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 401421,
+          "compile": 25717,
+          "compile_peak": 17448,
+          "decision_work": 127475,
+          "factor_words": 404,
+          "models": 55,
+          "outcome": "answered",
+          "profile_words": 2382,
+          "query_peak": 3559,
+          "rules": [],
+          "total_checked": 427138,
+          "total_decisions": 153192
+        },
+        "explicit": {
+          "checked_work": 401421,
+          "compile": 16146,
+          "compile_peak": 17448,
+          "decision_work": 127475,
+          "factor_words": 404,
+          "models": 55,
+          "outcome": "answered",
+          "profile_words": 2382,
+          "query_peak": 3559,
+          "rules": [],
+          "total_checked": 417567,
+          "total_decisions": 143621
+        },
+        "group": {
+          "checked_work": 414500,
+          "compile": 28144,
+          "compile_peak": 17448,
+          "decision_work": 199427,
+          "factor_words": 100,
+          "models": 55,
+          "outcome": "answered",
+          "profile_words": 2078,
+          "query_peak": 3238,
+          "rules": [
+            "GroupTable"
+          ],
+          "total_checked": 442644,
+          "total_decisions": 227571
+        }
+      },
+      "sat": 55,
+      "seed": 84700,
+      "source_literals": 486,
+      "variables": 54
+    },
+    {
+      "arity": 4,
+      "clauses": 744,
+      "family": "S3",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 2092947,
+          "compile": 151351,
+          "compile_peak": 76846,
+          "decision_work": 617317,
+          "factor_words": 2600,
+          "models": 56,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2244298,
+          "total_decisions": 768668
+        },
+        "explicit": {
+          "checked_work": 2092947,
+          "compile": 86256,
+          "compile_peak": 76846,
+          "decision_work": 617317,
+          "factor_words": 2600,
+          "models": 56,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2179203,
+          "total_decisions": 703573
+        },
+        "group": {
+          "checked_work": 965796,
+          "compile": 159214,
+          "compile_peak": 76846,
+          "decision_work": 258700,
+          "factor_words": 106,
+          "models": 56,
+          "outcome": "answered",
+          "profile_words": 7418,
+          "query_peak": 8746,
+          "rules": [
+            "GroupTable"
+          ],
+          "total_checked": 1125010,
+          "total_decisions": 417914
+        }
+      },
+      "sat": 56,
+      "seed": 84701,
+      "source_literals": 2808,
+      "variables": 72
+    },
+    {
+      "arity": 5,
+      "clauses": 4008,
+      "family": "S3",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 13719758,
+          "compile": 1060477,
+          "compile_peak": 450790,
+          "decision_work": 4068937,
+          "factor_words": 16856,
+          "models": 57,
+          "outcome": "answered",
+          "profile_words": 57582,
+          "query_peak": 64125,
+          "rules": [],
+          "total_checked": 14780235,
+          "total_decisions": 5129414
+        },
+        "explicit": {
+          "checked_work": 13719758,
+          "compile": 550674,
+          "compile_peak": 450790,
+          "decision_work": 4068937,
+          "factor_words": 16856,
+          "models": 57,
+          "outcome": "answered",
+          "profile_words": 57582,
+          "query_peak": 64125,
+          "rules": [],
+          "total_checked": 14270432,
+          "total_decisions": 4619611
+        },
+        "group": {
+          "checked_work": 4297841,
+          "compile": 1107778,
+          "compile_peak": 450790,
+          "decision_work": 315872,
+          "factor_words": 112,
+          "models": 57,
+          "outcome": "answered",
+          "profile_words": 40838,
+          "query_peak": 42334,
+          "rules": [
+            "GroupTable"
+          ],
+          "total_checked": 5405619,
+          "total_decisions": 1423650
+        }
+      },
+      "sat": 57,
+      "seed": 84702,
+      "source_literals": 19710,
+      "variables": 90
+    },
+    {
+      "arity": 4,
+      "clauses": 1664,
+      "family": "D4",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 4690436,
+          "compile": 345827,
+          "compile_peak": 171544,
+          "decision_work": 1387525,
+          "factor_words": 6152,
+          "models": 55,
+          "outcome": "answered",
+          "profile_words": 21944,
+          "query_peak": 25404,
+          "rules": [],
+          "total_checked": 5036263,
+          "total_decisions": 1733352
+        },
+        "explicit": {
+          "checked_work": 4690436,
+          "compile": 194570,
+          "compile_peak": 171544,
+          "decision_work": 1387525,
+          "factor_words": 6152,
+          "models": 55,
+          "outcome": "answered",
+          "profile_words": 21944,
+          "query_peak": 25404,
+          "rules": [],
+          "total_checked": 4885006,
+          "total_decisions": 1582095
+        },
+        "group": {
+          "checked_work": 1746614,
+          "compile": 363965,
+          "compile_peak": 171544,
+          "decision_work": 322390,
+          "factor_words": 150,
+          "models": 55,
+          "outcome": "answered",
+          "profile_words": 15942,
+          "query_peak": 17526,
+          "rules": [
+            "GroupTable"
+          ],
+          "total_checked": 2110579,
+          "total_decisions": 686355
+        }
+      },
+      "sat": 55,
+      "seed": 84703,
+      "source_literals": 6432,
+      "variables": 96
+    },
+    {
+      "arity": 4,
+      "clauses": 256,
+      "family": "Klein",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 447209,
+          "compile": 50495,
+          "compile_peak": 26480,
+          "decision_work": 110309,
+          "factor_words": 70,
+          "models": 69,
+          "outcome": "answered",
+          "profile_words": 2790,
+          "query_peak": 3862,
+          "rules": [
+            "AbelianTable"
+          ],
+          "total_checked": 497704,
+          "total_decisions": 160804
+        },
+        "explicit": {
+          "checked_work": 837261,
+          "compile": 28258,
+          "compile_peak": 26480,
+          "decision_work": 235889,
+          "factor_words": 776,
+          "models": 69,
+          "outcome": "answered",
+          "profile_words": 3496,
+          "query_peak": 4732,
+          "rules": [],
+          "total_checked": 865519,
+          "total_decisions": 264147
+        },
+        "group": {
+          "checked_work": 447209,
+          "compile": 50799,
+          "compile_peak": 26480,
+          "decision_work": 110309,
+          "factor_words": 70,
+          "models": 69,
+          "outcome": "answered",
+          "profile_words": 2790,
+          "query_peak": 3862,
+          "rules": [
+            "GroupTable"
+          ],
+          "total_checked": 498008,
+          "total_decisions": 161108
+        }
+      },
+      "sat": 69,
+      "seed": 84704,
+      "source_literals": 912,
+      "variables": 48
+    },
+    {
+      "arity": 4,
+      "clauses": 741,
+      "family": "one missing",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 1980276,
+          "compile": 121938,
+          "compile_peak": 76459,
+          "decision_work": 627591,
+          "factor_words": 2588,
+          "models": 57,
+          "outcome": "answered",
+          "profile_words": 9873,
+          "query_peak": 11929,
+          "rules": [],
+          "total_checked": 2102214,
+          "total_decisions": 749529
+        },
+        "explicit": {
+          "checked_work": 1980276,
+          "compile": 85601,
+          "compile_peak": 76459,
+          "decision_work": 627591,
+          "factor_words": 2588,
+          "models": 57,
+          "outcome": "answered",
+          "profile_words": 9873,
+          "query_peak": 11929,
+          "rules": [],
+          "total_checked": 2065877,
+          "total_decisions": 713192
+        },
+        "group": {
+          "checked_work": 1980276,
+          "compile": 121938,
+          "compile_peak": 76459,
+          "decision_work": 627591,
+          "factor_words": 2588,
+          "models": 57,
+          "outcome": "answered",
+          "profile_words": 9873,
+          "query_peak": 11929,
+          "rules": [],
+          "total_checked": 2102214,
+          "total_decisions": 749529
+        }
+      },
+      "sat": 57,
+      "seed": 84705,
+      "source_literals": 2796,
+      "variables": 72
+    },
+    {
+      "arity": 4,
+      "clauses": 744,
+      "family": "one changed",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 2077012,
+          "compile": 145861,
+          "compile_peak": 76818,
+          "decision_work": 640889,
+          "factor_words": 2600,
+          "models": 58,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2222873,
+          "total_decisions": 786750
+        },
+        "explicit": {
+          "checked_work": 2077012,
+          "compile": 86148,
+          "compile_peak": 76818,
+          "decision_work": 640889,
+          "factor_words": 2600,
+          "models": 58,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2163160,
+          "total_decisions": 727037
+        },
+        "group": {
+          "checked_work": 2077012,
+          "compile": 145861,
+          "compile_peak": 76818,
+          "decision_work": 640889,
+          "factor_words": 2600,
+          "models": 58,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2222873,
+          "total_decisions": 786750
+        }
+      },
+      "sat": 58,
+      "seed": 84706,
+      "source_literals": 2808,
+      "variables": 72
+    },
+    {
+      "arity": 4,
+      "clauses": 744,
+      "family": "twisted pair",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 2094161,
+          "compile": 151513,
+          "compile_peak": 76888,
+          "decision_work": 638013,
+          "factor_words": 2600,
+          "models": 59,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2245674,
+          "total_decisions": 789526
+        },
+        "explicit": {
+          "checked_work": 2094161,
+          "compile": 86418,
+          "compile_peak": 76888,
+          "decision_work": 638013,
+          "factor_words": 2600,
+          "models": 59,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2180579,
+          "total_decisions": 724431
+        },
+        "group": {
+          "checked_work": 2094161,
+          "compile": 153412,
+          "compile_peak": 76888,
+          "decision_work": 638013,
+          "factor_words": 2600,
+          "models": 59,
+          "outcome": "answered",
+          "profile_words": 9912,
+          "query_peak": 11972,
+          "rules": [],
+          "total_checked": 2247573,
+          "total_decisions": 791425
+        }
+      },
+      "sat": 59,
+      "seed": 84707,
+      "source_literals": 2808,
+      "variables": 72
+    },
+    {
+      "arity": 3,
+      "clauses": 420,
+      "family": "Steiner loop",
+      "queries": 90,
+      "routes": {
+        "abelian-table": {
+          "checked_work": 944680,
+          "compile": 67071,
+          "compile_peak": 40612,
+          "decision_work": 286509,
+          "factor_words": 1108,
+          "models": 58,
+          "outcome": "answered",
+          "profile_words": 5354,
+          "query_peak": 7111,
+          "rules": [],
+          "total_checked": 1011751,
+          "total_decisions": 353580
+        },
+        "explicit": {
+          "checked_work": 944680,
+          "compile": 41160,
+          "compile_peak": 40612,
+          "decision_work": 286509,
+          "factor_words": 1108,
+          "models": 58,
+          "outcome": "answered",
+          "profile_words": 5354,
+          "query_peak": 7111,
+          "rules": [],
+          "total_checked": 985840,
+          "total_decisions": 327669
+        },
+        "group": {
+          "checked_work": 944680,
+          "compile": 67651,
+          "compile_peak": 40612,
+          "decision_work": 286509,
+          "factor_words": 1108,
+          "models": 58,
+          "outcome": "answered",
+          "profile_words": 5354,
+          "query_peak": 7111,
+          "rules": [],
+          "total_checked": 1012331,
+          "total_decisions": 354160
+        }
+      },
+      "sat": 58,
+      "seed": 84708,
+      "source_literals": 1170,
+      "variables": 90
+    }
+  ],
+  "signed_compile_limit": {
+    "arity": 6,
+    "clauses": 23472,
+    "family": "S3",
+    "routes": {
+      "abelian-table": {
+        "outcome": "unresolved",
+        "peak": 305108,
+        "required": 2881688,
+        "resource": "storage",
+        "work": 210708
+      },
+      "explicit": {
+        "outcome": "unresolved",
+        "peak": 305108,
+        "required": 2881688,
+        "resource": "storage",
+        "work": 210708
+      },
+      "group": {
+        "outcome": "unresolved",
+        "peak": 305108,
+        "required": 2881688,
+        "resource": "storage",
+        "work": 210708
+      }
+    },
+    "seed": 84816,
+    "variables": 108
+  },
+  "subset_responses": [
+    {
+      "arity": 3,
+      "complete_colorings": 384,
+      "distinct_prefixes": 64,
+      "group": "S3"
+    },
+    {
+      "arity": 8,
+      "complete_colorings": 384,
+      "distinct_prefixes": 64,
+      "group": "S3"
+    },
+    {
+      "arity": 4,
+      "complete_colorings": 2048,
+      "distinct_prefixes": 256,
+      "group": "D4"
+    }
+  ]
+}

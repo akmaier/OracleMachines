@@ -8,7 +8,7 @@ indexed = shared.indexed
 
 
 def sumset_point(law, colors, meter):
-    """A monochromatic scope exists iff one color can attain the identity sum."""
+    """Fold left to right. A monochromatic scope exists iff a color reaches the identity."""
     m = law.order
     with indexed.workspace(meter):
         meter.reserve(16*m + 12)
@@ -37,7 +37,7 @@ def sumset_point(law, colors, meter):
 
 
 @dataclass(frozen=True)
-class AbelianTable:
+class GroupTable:
     plus: tuple
 
     @property
@@ -53,6 +53,11 @@ class AbelianTable:
 
     def add(self, x, y):
         return self.plus[x][y]
+
+
+@dataclass(frozen=True)
+class AbelianTable(GroupTable):
+    """Cayley table additionally certified to commute."""
 
 
 @dataclass(frozen=True)
@@ -137,39 +142,59 @@ def coordinate_basis(plus, meter):
     return None
 
 
+def normalized_plane(frame, meter):
+    """Express a two-input slice on one common alphabet, with the baseline at zero."""
+    shores, output, base, origin, lines = frame
+    arity = len(shores)
+    symbols = [origin] + [v for v in shores[-1] if v != origin]
+    m = len(symbols)
+    meter.reserve(m*m + 24*m + 8*m*arity + 24)
+    meter.visit('index_group_plane', (3*arity+12)*m)
+    index = {v: i for i, v in enumerate(symbols)}
+    left, right = [{y: x for x, y in line.items()} for line in lines[:2]]
+    base = list(base)
+    plus = []
+    for x in symbols:
+        base[0] = left[x]
+        row = []
+        meter.visit('read_group_plane', (7 + 2*arity)*m)
+        for y in symbols:
+            base[1] = right[y]
+            row.append(index[output[tuple(base)]])
+        if len(set(row)) != m:
+            return None
+        plus.append(tuple(row))
+    return symbols, index, plus
+
+
+def associative(table, meter):
+    m = len(table)
+    for i in range(m):
+        for j in range(m):
+            meter.visit('verify_group_associativity', 6*m)
+            if any(table[table[i][j]][k] != table[i][table[j][k]] for k in range(m)):
+                return False
+    return True
+
+
 def recover(scopes, arity, meter, *, full_table=False):
     """Recover a law on one output alphabet, then certify it on every observed row."""
     with indexed.workspace(meter):
         frame = shared.transversal_lines(scopes, arity, meter)
         if frame is None:
             return None
-        shores, output, base, origin, lines = frame
-        symbols = [origin] + [v for v in shores[-1] if v != origin]
+        shores, _, _, _, lines = frame
+        plane = normalized_plane(frame, meter)
+        if plane is None:
+            return None
+        symbols, index, plus = plane
         m = len(symbols)
-        meter.reserve(m*m + 24*m + 8*m*arity + 24)
-        meter.visit('index_group_plane', (3*arity+12)*m)
-        index = {v: i for i, v in enumerate(symbols)}
-        left, right = [{y: x for x, y in line.items()} for line in lines[:2]]
-        plus = []
-        for x in symbols:
-            base[0] = left[x]
-            row = []
-            meter.visit('read_group_plane', (7 + 2*arity)*m)
-            for y in symbols:
-                base[1] = right[y]
-                row.append(index[output[tuple(base)]])
-            if len(set(row)) != m:
-                return None
-            plus.append(tuple(row))
         meter.visit('verify_commutative_loop', 6*m*m + 4*m)
         if any(plus[0][i] != i or any(plus[i][j] != plus[j][i] for j in range(i)) for i in range(m)):
             return None
         if full_table:
-            for i in range(m):
-                for j in range(m):
-                    meter.visit('verify_group_associativity', 6*m)
-                    if any(plus[plus[i][j]][k] != plus[i][plus[j][k]] for k in range(m)):
-                        return None
+            if not associative(plus, meter):
+                return None
             law, order = AbelianTable(tuple(plus)), range(m)
         else:
             result = coordinate_basis(plus, meter)

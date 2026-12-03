@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering finite abelian groups
+## Current priority after recovering a hidden multiplication order
+
+One ordered group product now covers every finite group on arbitrarily many shores. For the six permutations of three objects, recognition recovered the circular order and all name bindings in every one of 120 five-shore shuffle trials. On the 4,008-clause signed instance, the group route took 5,405,619 checked operations versus 14,270,432 explicit. The common raw decoder reached its storage limit at six shores. One case rigorously separates the next family. A bijection inserted between two group products changes the numbers of distinct pair-completion sets from 6, 6, 36 to 6, 18, 36, excluding every flat product on those shores. [Proof, exact distance and costs](ordered-group-scopes.md)
+
+Next test whether one recursive rule recovers **compositions with a hidden intermediate alphabet**. On the four-shore control, identify a bipartition having exactly six distinct sets of completions. Assign a fresh symbol to each class, reconstruct both local relations, and validate their composition against the full input. Vary the intermediate bijection, the group and the hidden shore order, and include other small Latin operations and corrupted inputs. Then vary tree depth separately from intermediate alphabet size. Charge finding the cuts and recovering the bijections, and compare complete and partial signed queries with explicit scopes. Report ambiguous cuts and the cost of retaining equivalent decompositions.
+
+## Earlier priority after recovering finite abelian groups
 
 One recognizer and one query rule cover every finite abelian zero-sum law, even with the groups and names hidden. The number of group types at order $2^s$ grows with $s$. On the five-shore Klein instance the factor description fell from 3,336 to 48 words and the signed workload with checked witnesses used 1,420,025 logical operations versus 3,444,412 with explicit scopes. The smaller three-shore case favored the explicit route. [Proof, exact census and measured costs](abelian-scope-families.md)
 

@@ -22908,6 +22908,48 @@ took 1,420,025 operations versus 3,444,412 for explicit scopes. On three
 shores the corresponding costs were 318,735 and 234,470. Details and
 controls are in \path{research/abelian-scope-families.md}.
 
+\subsection{Which order information does a noncommuting product require?}
+
+Let the selected scopes be the identity tuples of any finite group $G$
+on $b\ge3$ independently renamed shores, with their multiplication order
+also hidden. Rotate the product to place any chosen output last. The
+one-coordinate lines through a baseline still identify all alphabets.
+Write $a_i$ for the baseline inputs and $A_i=a_1\cdots a_i$ in true
+order, with $A_0=e$. In normalized output coordinates the change at
+position $i$ is $t_i=A_{i-1}x_i a_i^{-1}A_{i-1}^{-1}$, and their product
+telescopes to $(x_1\cdots x_{b-1})A_{b-1}^{-1}$. A two-input slice
+therefore gives group multiplication or its opposite. Check the group
+axioms. If $uv\ne vu$, insert $u,v$ through the lines on any pair of
+shores and read which of $uv,vu$ occurs. Comparison sorting recovers
+the input order in $O(b\log b)$ probes. Reversing the order and taking
+the opposite multiplication gives the same function. Verify every
+listed row. For each query color the same set-product rule now combines
+adjacent blocks in order, at any arity.
+
+With the group bindings and output fixed, all $(b-1)!$ input orders
+are distinct for nonabelian $G$. Their exact minimum distance in changed
+outputs is $m^{b-1}(1-c/m)$, where $m=|G|$ and $c$ counts conjugacy
+classes. Two distinct orders reverse a pair $x,y$. Fixing the other
+inputs makes agreement equivalent to $L(x)y=yR(x)$, with $R$ a bijection.
+For each $x$ this permits at most $|C_G(R(x))|$ choices of $y$, so at
+most $mc$ pairs agree. An adjacent swap attains the bound. Independently
+of arity, the summaries for a prefix must distinguish all $2^m$ subsets
+of the group. Color any chosen subset of the first shore 0 and its
+complement 1. On later shores use colors 0 and 2, allowing 0 only on
+identities and finally on $x^{-1}$. A conflict tests membership of $x$.
+
+All 120 five-shore discovery orders over $S_3$ recovered the planted
+circular order up to rotation and reversal. On 4,008 signed clauses,
+setup and 90 assumption queries with checked positive models fell
+from 14,270,432 to 5,405,619 logical operations. The six-shore raw
+decoder exceeded the common storage cap. A four-shore control
+$t(ab)cd=e$ with one internal bijection had 6, 18 and 36 distinct
+completion sets across the three pair partitions. Every flat product
+of order six has two consecutive pair partitions with six sets each.
+Thus this control requires a different composition within this
+representation. Proofs and matched measurements appear in
+\path{research/ordered-group-scopes.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -107,7 +107,11 @@ def signed_fixture(b, factors, seed):
     rng = Random(seed)
     m = prod(factors)
     scopes = group_scopes(b, factors, rng)
-    names = rng.sample(range(1,3*b*m+1), 3*b*m)
+    return encode_signed_scopes(b*m, scopes, rng)
+
+
+def encode_signed_scopes(width, scopes, rng):
+    names = rng.sample(range(1,3*width+1), 3*width)
     names = [name if rng.randrange(2) else -name for name in names]
     choices = [tuple(names[i:i+3]) for i in range(0,len(names),3)]
     clauses = list(choices)
@@ -132,9 +136,9 @@ def signed_queries(b, names, seed):
     return queries
 
 
-def signed_panel(b, factors, seed):
+def signed_panel(b, factors, seed, *, fixture=signed_fixture, schemes=('explicit','cyclic','abelian-table','abelian')):
     import z3
-    raw, names = signed_fixture(b, factors, seed)
+    raw, names = fixture(b, factors, seed)
     variables = [z3.Bool(f'v{i}') for i in range(3*len(names)+1)]
     def literal(x):
         return variables[x] if x>0 else z3.Not(variables[-x])
@@ -147,7 +151,7 @@ def signed_panel(b, factors, seed):
             raise AssertionError('unresolved independent raw check')
         queries.append((pins,status==z3.sat))
     routes = {}
-    for scheme in ('explicit','cyclic','abelian-table','abelian'):
+    for scheme in schemes:
         setup = prior.meter()
         profile = signed.compile_signed_nae(raw,setup,scheme=scheme)
         if profile is None:
@@ -192,15 +196,15 @@ def measure():
                 per_request_limits=dict(work=prior.prior.LIMIT.work, storage=prior.prior.LIMIT.storage))
 
 
-def raw_timings(b, factors, seed):
+def raw_timings(b, factors, seed, *, fixture=signed_fixture, schemes=('explicit','abelian-table','abelian')):
     from time import perf_counter_ns
     from statistics import median
     import z3
-    raw, names = signed_fixture(b, factors, seed)
+    raw, names = fixture(b, factors, seed)
     queries = signed_queries(b, names, seed)
     def literal(x):
         return variables[x] if x>0 else z3.Not(variables[-x])
-    elapsed = {key:[] for key in ('explicit','abelian-table','abelian','Z3 assumptions')}
+    elapsed = {key:[] for key in (*schemes,'Z3 assumptions')}
     expected = None
     for repeat in range(6):
         methods = list(elapsed)

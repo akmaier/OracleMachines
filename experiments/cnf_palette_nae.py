@@ -127,7 +127,8 @@ def _decode(raw, meter):
 def compile_signed_nae(clauses, meter, *, scheme='abelian'):
     """Return None outside the verified encoding. Each signed domain has three private choices."""
     arithmetic = {'explicit':None, 'cyclic':boundary.generators.recover_cyclic,
-                  'abelian':boundary.abelian.recover, 'abelian-table':boundary.abelian.recover_table}
+                  'abelian':boundary.abelian.recover, 'abelian-table':boundary.abelian.recover_table,
+                  'group':boundary.ordered_group.recover}
     if scheme not in arithmetic:
         raise ValueError('unknown NAE evaluator')
     with indexed.workspace(meter):
@@ -139,22 +140,29 @@ def compile_signed_nae(clauses, meter, *, scheme='abelian'):
             rows.append(tuple(row))
             source_words += 5 + len(row)
         raw = tuple(rows)
-        meter.reserve(10*source_words + 20)
-        decoded = _decode(raw, meter)
+        with indexed.workspace(meter):
+            meter.reserve(10*source_words + 20)
+            decoded = _decode(raw, meter)
         if decoded is None:
             return None
         choices, scopes = decoded
         meter.visit('store_signed_nae_binding', 15*len(choices)+6*len(scopes))
-        address = {abs(lit):(v,c,lit) for v,row in enumerate(choices) for c,lit in enumerate(row)}
         words = 8+sum(8+len(s) for s in scopes)
+        # The decoder's maps and frame graph are gone. Keep its returned scopes
+        # and choices, the explicit table, and the address map live during compression.
+        binding_words = 32*len(choices) + 12
+        meter.reserve(words + len(scopes) + binding_words + 4)
+        address = {abs(lit):(v,c,lit) for v,row in enumerate(choices) for c,lit in enumerate(row)}
         table = boundary.FactorTable(len(choices),tuple((s,True,None) for s in scopes),words)
         if arithmetic[scheme] is not None:
             try:
-                table = boundary.generators.compress_factors(table, meter, arithmetic[scheme])
+                candidate = boundary.generators.compress_factors(table, meter, arithmetic[scheme])
+                if candidate is not table:
+                    meter.reserve(candidate.words)
+                    table = candidate
             except indexed.frontier.packed.LimitReached:
                 pass  # The fully verified explicit factors already fit in the reserved workspace.
-        owned = source_words + 32*len(choices) + table.words + 12
-        meter.reserve(owned)
+        owned = source_words + binding_words + table.words
         result = SignedNAE(raw, choices, address, table, owned)
     meter.reserve(owned)
     return result

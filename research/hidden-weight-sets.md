@@ -1,0 +1,56 @@
+# One counting rule for exponentially many four-symbol relations
+
+At $k\ge2$ inputs, a single uniform procedure recovers exactly
+$(2^{k-1}+2^{\lfloor k/2\rfloor})/2$ inequivalent types in this family from complete listed relations. At eight inputs the count is 72. At sixteen it is 16,512. The binary profile specifying the type uses at most $k+1$ bits. The decoder also recovers the original names so the evaluator can answer queries in the source coordinates.
+
+## What counts as one type
+
+A scope selects one of four symbols on each of $k+1$ shores. It forbids making those symbols monochromatic. Give each symbol two local bits $(a_i,u_i)$. A tuple occurs exactly when
+
+$$
+\bigoplus_i a_i=0,\qquad \bigoplus_i u_i=g\left(\sum_{i\ne j} a_i\right).
+$$
+
+The Boolean profile $g(0),\ldots,g(k)$, the omitted shore $j$, the allocation of names to shores, and all symbol bindings are hidden. We identify two types whenever independent renamings of the four symbols and a permutation of the shores carry one complete relation into the other. The previous single-layer law used $g(w)=[w=r]$. A profile with several selected weights is generally inequivalent to every single layer. [Single-layer experiment and the shared scope decoder](hidden-count-layers.md)
+
+## How to recover the profile
+
+The shared decoder tests the three possible binary partitions of a temporary output shore. For each, the one-coordinate lines determine candidate upper bits on all shores. It checks all $4^k$ input rows for upper parity zero and a consistent low correction on the $2^k$ points of the upper parity plane. Reordering the two blocks translates the upper bits, and reversing the two symbols within a block adds an affine low correction. For each possible omitted shore the remaining bits give free coordinates $x$. We must recognize a table $f(x)=g(|x\oplus c|)\oplus b\cdot x\oplus e$.
+
+Fix a reference bit 0 and set $c_0=b_0=0$. Complementing the entire center reverses the weights, and complementing the entire slope adds weight parity and possibly a constant, so a valid description with these choices always exists. For each $i>0$, examine every $x$ with $x_0=0$. Compare $f(x)$ with $f(x\oplus e_0\oplus e_i)$ separately on $x_i=0$ and $x_i=1$. At least one of the two differences must be constant. That diagonal is where the two centered bits differ and their swap toggles both raw bits. Select the relative center that makes this true, and take its constant as $b_i$. On the other diagonal the centered swap fixes the input and imposes no condition.
+
+These choices for different $i$ have only their fixed reference in common. After translation and affine correction, every transposition $(0,i)$ preserves the resulting table. Those transpositions generate all permutations, hence there is one well-defined value per weight. Read the $k+1$ values on a chain of representatives, choose the least mask under reflection and independent odd/even toggles, and verify the reconstructed value at every table entry. Try the next possible output if a swap fails. The decoder returns the symbol bindings for the first certified description. Testing all roles takes $O(k^2 2^k)$ indexed operations and $O(2^k+k)$ extra indexed words on the supplied quotient. Common acquisition takes $O(k^2 4^k)$ indexed operations on the complete list. The $4^k$ rows matter when comparing a listed input with a succinct description. [Implementation](../experiments/cnf_palette_weight_set.py)
+
+## Why the type count survives all renamings
+
+**Binary partitions.** Every balanced partition bit of a four-symbol alphabet is $a$, $u$, or $a\oplus u$ up to a constant. Toggling two arbitrary low bits preserves membership, hence any second upper-parity equation uses the same low-bit coefficient on every shore. A zero coefficient recovers the given partitions. A coefficient of one forces the low correction to be affine on the parity plane. All affine profiles belong to one type.
+
+**Centers for a fixed omitted shore.** With the binary partitions aligned, two symmetric profiles can differ by reversing the weight and adding a constant or weight parity. To see that these exhaust the possibilities, suppose translating a symmetric table by a nonconstant vector gives another symmetric table after adding an affine function. Swap two positions with different translation bits. On the diagonal where the translated weight changes by two, the affine difference is constant. Thus $g(t+2)\oplus g(t)=d$ for every $0\le t\le k-2$. This gives exactly the profiles
+$g(w)=A\oplus B(w\bmod 2)\oplus d(\binom w2\bmod 2)$.
+The last term on bits is a degree-two polynomial. Translating it changes only affine terms. The difference between the two symmetric profiles is therefore symmetric affine, which consists exactly of constant and parity. A constant translation vector directly gives the original or reversed profile.
+
+**Which shores can be omitted.** Write $\delta_t=g(t)\oplus g(t+1)$. Every shore can be omitted if either the even-indexed differences or the odd-indexed differences are constant. Otherwise only the planted output can be omitted. To see necessity, replace a counted input by the old output $v$ and swap $v$ with an ordinary counted bit $a$. If the other $k-2$ bits have weight $t$, the missing input is $v\oplus a\oplus(t\bmod2)$. The diagonal $q=v\oplus a$ therefore tests $\delta_{t+(q\oplus(t\bmod2))}$. As $t$ varies these indices exhaust the parity-$q$ subsequence. One diagonal must have constant differences. For sufficiency, let $h$ be the weight of all $k-1$ ordinary bits and $i$ the missing input. The output satisfies $v=i\oplus(h\bmod2)$. If odd differences are constant $d$, using $v$ instead of $i$ changes $g(h+i)$ by $d(h\bmod2)$. If even differences are constant $d$, using $1-v$ changes it by $d(1-(h\bmod2))$. Either expression is affine, so the very same profile works for each alternative output.
+
+**Counting.** Independent toggles on even and odd weights act freely on the $2^{k+1}$ strings, leaving $2^{k-1}$ classes. Weight reversal is an involution on these classes with $2^{\lfloor k/2\rfloor}$ fixed classes. For odd $k=2m+1$, a profile fixed up to toggles has one common toggle on each reflected pair, and $m+1$ initial bits can be chosen independently. For even $k=2m$, the middle entry forces its parity's toggle to zero. The other toggle, the middle bit and one bit for each of $m$ reflected pairs are free. Dividing by four gives the claimed fixed count in both cases. The number of reversal orbits is half the sum of the total and the fixed count. Any fixed-length encoding of the type at known $k$ needs at least $\lceil\log_2 T_k\rceil$ bits for $T_k$ types. Explicit enumeration of all translations, outputs and affine quotients independently confirmed 2, 3, 6, 10 and 20 types at $k=2,\ldots,6$. It also checked the returned set of valid outputs on every one of the 65,536 four-input Boolean tables.
+
+## One generated family needs nearly one message symbol per input
+
+Fix the output, the bindings and the profile. A deterministic binary tree reads each input symbol once and computes the output symbol. A subtree containing $s$ inputs has upper weight $w$ and low parity $u$. Its continuations distinguish the upper parity of $w$ and all the bits of the window $g(w),\ldots,g(w+k-s)$ up to simultaneous complementation with $u$. For $1\le s<k$, both low parities occur at each possible $w$. Hence the minimum message alphabet at that cut is twice the number of distinct pairs consisting of $w\bmod2$ and the window normalized by its first bit, for $0\le w\le s$. These continuation classes can be merged at every node because agreement on all completions persists when sibling inputs are fixed. Minimizing the largest cut alphabet over binary splits gives the exact optimum.
+
+For $g(w)=\lfloor w/2\rfloor\bmod2$, shifting a window by two complements it. Every proper cut needs exactly four symbols. For a second uniform construction take the first $k$ bits of a binary de Bruijn cycle of order $\ell=\lceil\log_2 k\rceil$ as the successive differences of $g$, starting with $g(0)=0$. An Euler tour on binary words of length $\ell-1$ generates the cycle. Every $\ell$-bit word occurs once, so when $k-s\ge\ell$ the first $\ell$ differences distinguish every window, even up to complement. At such a cut the alphabet is exactly $2(s+1)$. [N. G. de Bruijn, *A combinatorial problem*](https://pure.tue.nl/ws/files/4442708/597473.pdf)
+
+For $k\ge4$, descend from the root while a child contains more than $k-\ell$ inputs. The larger child of the last node then has between $\lceil(k-\ell+1)/2\rceil$ and $k-\ell$ inputs. Every tree therefore needs at least $k-\ell+2$ symbols somewhere. A balanced tree uses at most $2(\lceil k/2\rceil+1)$ at every proper cut. The optimum is linear in $k$ symbols, or logarithmic in bits. At $k=8,16,32,64,128,256$ the measured optimal alphabets were 10, 16, 32, 64, 126 and 252. This bound concerns single messages inside a read-once tree computing the specified output. The signed SAT evaluator instead propagates sets of reachable weights by color and parity for complete queries. Partial pins use the shared exact search.
+
+## What the raw SAT cases cost
+
+All 80 shuffled scope lists at three through six inputs regenerated exactly. On twelve raw signed CNFs, each route answered the same 90 queries per CNF. Z3 independently checked all 1,080 decisions, and the 780 positive models per route satisfied the original clauses and pins. Each request had a 24,000,000-operation and 500,000-word allowance. Seven of the twelve families gained a certified descriptor over the single-layer route. Both routes fell back to explicit factors on two controls.
+
+| Inputs and profile | Clauses | Checked operations, explicit | Single layer | Weight set |
+|---|---:|---:|---:|---:|
+| Four, weights 1 and 2 | 848 | 3,335,274 | 3,454,124 | 1,418,441 |
+| Five, weights 0 and 3 | 3,168 | 16,722,586 | 17,302,435 | 5,841,557 |
+| Five, asymmetric single-entry edit | 3,168 | 17,027,159 | 17,607,008 | 17,608,068 |
+
+For five inputs and weights 0 and 3, explicit factors took 14,344 words and the recovered factor took 47. Acquisition rose from 510,702 to 1,092,121 operations. Six alternately ordered runs gave median setup-plus-query times of 407.72 ms for explicit factors, 89.65 ms for weight sets and 286.41 ms for incremental Z3, including witness checks. The rejected edit shows the cost of attempting recognition. Direct six-input tests begin with decoded scopes. For the separate six-input, 12,400-clause raw case with weights 0 and 3, all three routes requested 1,656,320 words in the common decoder and exceeded the 500,000-word cap. [Deterministic results](../experiments/results/cnf-palette-weight-set/build.json) · [Timing samples](../experiments/results/cnf-palette-weight-set/timings.json)
+
+To reproduce the deterministic results, run `python3 -m experiments.measure_cnf_palette_weight_set /tmp/weight-sets.json` at the repository root. Add `--timings` for the separate timing panel. The remaining coverage question is whether independent counters can discover two hidden groups of exchangeable inputs where one count no longer suffices. [Current priorities](structural-reuse-priorities.md)

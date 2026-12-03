@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-03. The hourly investigation now studies finite, reusable
+Updated 2026-12-03. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering anonymous counting rules
+## Current priority after classifying arbitrary sets of weights
+
+One counting rule recognizes every set of weights for a complete four-symbol relation under independent symbol renaming and permutation of all shores. At $k$ inputs it covers exactly $(2^{k-1}+2^{\lfloor k/2\rfloor})/2$ inequivalent types. All 80 shuffled scope lists regenerated exactly. The new route acquired descriptors on seven signed workloads where the single-layer route fell back to explicit factors. On five inputs with weights 0 and 3, setup and 90 checked queries fell from 16,722,586 to 5,841,557 operations. The six-input raw decoder still requested 1,656,320 words on the shared 500,000-word allowance. [Proof, raw costs and controls](hidden-weight-sets.md)
+
+**Next conjecture.** A single additional rule that counts two hidden groups separately can explain some observed failures of the one-count rule. Recover the groups from the quotient with their membership, orientations and distinguished output withheld. Start with two exchangeable groups, a singleton edit and an edit requiring a third group. Compare exact accepting roles and groupings against independent exhaustive enumeration at small sizes. Charge recovery of both groups and the full two-dimensional weight table. Preserve overlap with the one-count route, and compare the same raw CNFs and checked queries.
+
+## Earlier priority after recovering anonymous counting rules
 
 One recognizer now discovers the output, bit bindings and target count of a four-symbol relation. The complete single-layer family has exactly $\lfloor k/2\rfloor+2$ inequivalent types at $k\ge4$ inputs when pure parity is included. A single uniform evaluator covers every type. All 88 shuffled scope instances regenerated exactly. On 3,168 raw clauses, acquisition and 90 checked queries fell from 15,554,828 to 5,498,225 operations. With entry-only access to the Boolean quotient, certifying the middle-layer law requires all $2^k$ entries at $k\ge9$. [Identification, width bounds, counterexamples and signed costs](hidden-count-layers.md)
 

@@ -18,59 +18,64 @@ class CountLayer:
         return 6
 
     def point(self, colors, meter):
-        k = self.inputs
-        if len(colors) != 4*(k+1):
-            raise ValueError('expected four colors per count-layer shore')
-        # Weights above the exceptional radius need just their parity. The two
-        # highest representatives alternate as more upper ones are added.
-        cap = 1 if self.radius is None else min(k, self.radius+2)
-        limbs = (cap+64)//64
-        with indexed.workspace(meter):
-            meter.reserve(18*limbs + 20)
-            meter.visit('build_count_parity_masks', 8*limbs + 4)
-            even_weight = (1 << (2*(cap//2+1)))//3
-            parity_masks = (even_weight, even_weight << 1)
-            overflow = 1 << (cap+1)
-            output = colors[4*k:]
-            for color in indexed.DIGITS:
-                meter.visit('read_count_output', 4)
-                if color not in output:
-                    continue
-                even, odd = 1, 0
-                for i in range(k):
-                    active_limbs = (min(i+1,cap)+64)//64
-                    meter.visit('propagate_count_weights', 24 + 14*active_limbs)
-                    a, b, c, d = colors[4*i:4*i+4]
-                    next_even = (even if a == color else 0) | (odd if b == color else 0)
-                    next_odd = (odd if a == color else 0) | (even if b == color else 0)
-                    if c == color:
-                        next_even |= even << 1
-                        next_odd |= odd << 1
-                    if d == color:
-                        next_even |= odd << 1
-                        next_odd |= even << 1
-                    if i >= cap:
-                        meter.visit('fold_count_overflow', 8*limbs)
-                        if next_even & overflow:
-                            next_even = (next_even ^ overflow) | (overflow >> 2)
-                        if next_odd & overflow:
-                            next_odd = (next_odd ^ overflow) | (overflow >> 2)
-                    even, odd = next_even, next_odd
-                    if not (even or odd):
-                        break
+        weights = 0 if self.radius is None else 1 << self.radius
+        return count_point(self.inputs, weights, colors, meter)
+
+
+def count_point(k, weights, colors, meter):
+    """Test a complete coloring using the selected bits of a weight mask."""
+    if len(colors) != 4*(k+1):
+        raise ValueError('expected four colors per count-layer shore')
+    # Weights above the highest selected weight need just their parity. The two
+    # highest representatives alternate as more upper ones are added.
+    cap = min(k, weights.bit_length()+1)
+    limbs = (cap+64)//64
+    with indexed.workspace(meter):
+        meter.reserve(18*limbs + 20)
+        meter.visit('build_count_parity_masks', 8*limbs + 4)
+        even_weight = (1 << (2*(cap//2+1)))//3
+        parity_masks = (even_weight, even_weight << 1)
+        overflow = 1 << (cap+1)
+        output = colors[4*k:]
+        for color in indexed.DIGITS:
+            meter.visit('read_count_output', 4)
+            if color not in output:
+                continue
+            even, odd = 1, 0
+            for i in range(k):
+                active_limbs = (min(i+1,cap)+64)//64
+                meter.visit('propagate_count_weights', 24 + 14*active_limbs)
+                a, b, c, d = colors[4*i:4*i+4]
+                next_even = (even if a == color else 0) | (odd if b == color else 0)
+                next_odd = (odd if a == color else 0) | (even if b == color else 0)
+                if c == color:
+                    next_even |= even << 1
+                    next_odd |= odd << 1
+                if d == color:
+                    next_even |= odd << 1
+                    next_odd |= even << 1
+                if i >= cap:
+                    meter.visit('fold_count_overflow', 8*limbs)
+                    if next_even & overflow:
+                        next_even = (next_even ^ overflow) | (overflow >> 2)
+                    if next_odd & overflow:
+                        next_odd = (next_odd ^ overflow) | (overflow >> 2)
+                even, odd = next_even, next_odd
                 if not (even or odd):
-                    continue
-                if self.radius is not None:
-                    meter.visit('apply_count_exception', 6*limbs)
-                    flip = (even ^ odd) & (1 << self.radius)
-                    even ^= flip
-                    odd ^= flip
-                meter.visit('meet_count_output', 12+4*limbs)
-                for high, parity_mask in enumerate(parity_masks):
-                    if ((output[2*high] == color and even & parity_mask)
-                            or (output[2*high+1] == color and odd & parity_mask)):
-                        return False
-        return True
+                    break
+            if not (even or odd):
+                continue
+            if weights:
+                meter.visit('apply_count_exception', 6*limbs)
+                flip = (even ^ odd) & weights
+                even ^= flip
+                odd ^= flip
+            meter.visit('meet_count_output', 12+4*limbs)
+            for high, parity_mask in enumerate(parity_masks):
+                if ((output[2*high] == color and even & parity_mask)
+                        or (output[2*high+1] == color and odd & parity_mask)):
+                    return False
+    return True
 
 
 def affine_correlations(table, meter):
@@ -141,6 +146,10 @@ def layer_descriptions(table, k, meter):
 
 
 def recover(scopes, arity, meter):
+    return recover_count_rule(scopes, arity, meter, layer_descriptions, CountLayer)
+
+
+def recover_count_rule(scopes, arity, meter, descriptions, evaluator):
     k = arity-1
     if k < 2 or len(scopes).bit_length() != 2*k+1 or len(scopes) != 1 << (2*k):
         return None
@@ -175,11 +184,11 @@ def recover(scopes, arity, meter):
                 residual[upper] = low
             else:
                 # All 4^k tuples were checked, so each k-bit upper pattern occurred.
-                with closing(layer_descriptions(residual,k,meter)) as options:
+                with closing(descriptions(residual,k,meter)) as options:
                     found = next(options, None)
                 if found is None:
                     continue
-                omitted, center, radius, slope, offset = found
+                omitted, center, parameter, slope, offset = found
                 meter.visit('bind_count_coordinates', 48*arity)
                 groups = []
                 for i,group in enumerate(shores):
@@ -192,5 +201,5 @@ def recover(scopes, arity, meter):
                         ordered[2*(hi ^ ((center >> i) & 1)) + lo] = v
                     groups.append(ordered)
                 groups.append(groups.pop(omitted))
-                return tuple(v for group in groups for v in group), CountLayer(k,radius)
+                return tuple(v for group in groups for v in group), evaluator(k,parameter)
     return None

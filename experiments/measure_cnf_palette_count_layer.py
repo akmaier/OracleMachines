@@ -120,10 +120,10 @@ def brute_ambiguity(k):
     return dict(inputs=k, possible_tables=truth_tables, cases=reports)
 
 
-def raw_limit():
-    raw, names = signed_fixture(7,3,118623)
+def raw_limit(fixture=signed_fixture, parameter=3, schemes=SCHEMES):
+    raw, names = fixture(7,parameter,118623)
     routes = {}
-    for scheme in SCHEMES:
+    for scheme in schemes:
         run = meter()
         try:
             profile = base.signed.compile_signed_nae(raw,run,scheme=scheme)

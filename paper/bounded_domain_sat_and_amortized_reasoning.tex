@@ -23041,6 +23041,34 @@ succeeded at six inputs, where the common CNF decoder exceeded the
 500,000-word limit. The reproducible census and the resource bound
 for arbitrary radius appear in \path{research/hidden-count-layers.md}.
 
+\paragraph{Arbitrary sets of accepted weights.}
+Replace the single layer by any Boolean profile $g(0),\ldots,g(k)$.
+Once the upper parity plane is acquired, choose each possible output in turn.
+Compare every remaining coordinate with a common reference. On one of the
+two diagonals, flipping both bits must have constant Boolean difference.
+Its diagonal selects the relative orientation and its difference selects
+the relative affine slope. The corrected table is invariant under every
+transposition with the reference and therefore depends only on weight.
+The implementation verifies the recovered description on every quotient entry.
+
+For $k\ge2$ there are exactly
+$(2^{k-1}+2^{\lfloor k/2\rfloor})/2$ inequivalent types under independent
+symbol permutations and arbitrary shore permutations. Weight reversal and
+independent toggles on even and odd weights give all profile equivalences.
+A different output is possible exactly when either parity subsequence of
+$g(w)\mathbin\oplus g(w+1)$ is constant. In that case every output works
+with the same profile up to the stated equivalences. The number of types
+thus grows exponentially under a single uniform recognition rule.
+
+Across 80 complete shuffled scope lists at three through six inputs,
+the recovered descriptions regenerated every row. On 3,168 raw signed
+clauses with weights zero and three, setup and 90 checked queries cost
+5,841,557 operations versus 16,722,586 with explicit factors.
+An asymmetric edit required explicit factors and raised the total from
+17,027,159 to 17,608,068. On 12,400 raw clauses all three routes exceeded
+the common decoder's storage allowance. The proofs, census and exact
+read-once message bounds appear in \path{research/hidden-weight-sets.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after closing two directions with one dependency
+## Current priority after the four-pair closure
+
+Four arbitrary data pairs suffice to attain the optimum for every recognized six-selector field refinement, improving the previous sufficient count of nine. Three one-sided pairs already suffice by a deterministic construction. This settles the eight-direction case with two field dependencies. With only two pairs, a separate census closes all 5,834,430 normalized four-exponent profiles lying on two projective lines. A dense 54-bit source with all four pairs occupied on both sides yielded a verified perfect fit in 19,988,661 logical operations. [Proofs, independent checks and measurements](conditional-field-slopes.md)
+
+**Next conjecture.** Do three total pairs suffice when both sides can carry corrections? Freeze a feasible syndrome assignment and determine which rank-one clean characters survive the three right-slope equations. Characterize their compatibility with the actual coefficients on the other sides, then test whether the surviving characters share an excluded minimum-error target. Check arbitrary residual phases and preserve the original-coordinate witnesses or exclusions. Failure of an individual fixed-slope system leaves the other systems available. At two total pairs, four intrinsic columns on three or four projective lines remain open. Track dense source acquisition separately from construction in a supplied chart.
+
+## Earlier priority after closing two directions with one dependency
 
 Two marked field directions attain the five-bit bound without a spare pair on all 45 independent two-exponent profiles and all 498,960 normalized three-exponent profiles of rank two. Fixing two marked-side slope maps leaves a binary linear system for all opposite slopes. The same construction works for any one-sided coefficient span of rank at least two with at most one dependency. Choosing intrinsic columns before symplectic elimination reduces the sufficient total for the general six-selector field family to **nine pairs**. A permuted 114-bit source passed the original correlation check in 22,396,041 logical operations. The densely mixed 114-bit fixture exhausted the storage allowance during acquisition. [Proof, rank census, hidden sources and scope](two-direction-field-closure.md)
 

@@ -4,6 +4,7 @@ from itertools import combinations, product
 
 from . import cnf_palette_cubic_six_selector_field as six
 from . import cnf_palette_field_products as products
+from . import cnf_palette_field_fiber as fiber
 
 
 def field_dot(a, b):
@@ -71,8 +72,8 @@ def shared_data_misses(gamma, directions, tables, meter):
     Each row contains coefficients at exponents 6,12,18,20,24 in that order.
     The syndrome distance is attained on one direction with two total pairs,
     and on arbitrary one-sided marked directions with one unaffected pair.
-    With independent intrinsic coefficient columns or a single dependency,
-    at least two independent directions suffice without an unaffected pair.
+    Three one-sided pairs suffice without an extra pair. With two marked
+    directions the paired-span certificates cover specific exponent profiles.
     """
     logs,powers,trace = tables
     meter.visit('read_shared_phase',8)
@@ -363,7 +364,7 @@ def algebraic_fit(phase, values, slot, linear, coeffs, leader, rank, tables, che
     return NativeSolution(selector,slopes,missed,rank,fit.pairs-1,prescribed_method=method)
 
 
-def paired_span_fit(phase, defects, missed, rank, copies, tables, meter, initial_slopes=None):
+def paired_span_fit(phase, defects, missed, rank, copies, tables, meter, initial_slopes=None, fiber_fallback=False):
     """Anchor two independent coefficient vectors and solve all opposite slopes linearly."""
     logs,powers,trace = tables
     occupied = 0
@@ -379,6 +380,7 @@ def paired_span_fit(phase, defects, missed, rank, copies, tables, meter, initial
             slots.append(2*pair+int(bool(axes >> 6)))
     if len(slots)<2:
         return None
+    limit_anchors = fiber_fallback and (copies>=4 or (copies==3 and not mixed_mask))
     meter.reserve(1000+(160+24*len(slots))*(1+(12*copies+63)//64))
     if mixed_mask:
         if initial_slopes is None:
@@ -405,25 +407,61 @@ def paired_span_fit(phase, defects, missed, rank, copies, tables, meter, initial
         meter.visit('interpolate_marked_field_column',64*20*len(slots))
         return coefficients
 
-    anchors = []
+    anchors = {}
     for exponent in range(2,63,2):
         if exponent.bit_count()==2:
             coefficients = column(exponent)
             if any(coefficients):
-                anchors.append(coefficients)
+                anchors[exponent] = coefficients
     linear = [column(1 << j) for j in range(6)]
     attempts = 0
-    for i,first in enumerate(anchors):
-        pivot = next(k for k,v in enumerate(first) if v)
-        for second in anchors[i+1:]:
+    def charts():
+        yield 0,0
+        if len(anchors)!=4 or limit_anchors:
+            return
+        # Identify the two projective lines and normalize the two remaining
+        # scalar ratios under selector scaling and field conjugation.
+        groups = []
+        for e,v in anchors.items():
+            for f,base,pivot in groups:
+                if all(multiply(a,v[pivot])==multiply(b,base[pivot]) for a,b in zip(base,v)):
+                    break
+            else:
+                groups.append((e,v,next(i for i,c in enumerate(v) if c)))
+        if len(groups)==2:
+            # The census orders extra exponents by line, then exponent.
+            ratios = []
+            for f,base,pivot in groups:
+                for e,v in anchors.items():
+                    if e!=f and all(multiply(a,v[pivot])==multiply(b,base[pivot]) for a,b in zip(base,v)):
+                        ratios.append(((logs[v[pivot]]-logs[base[pivot]])%63,e-f))
+            _,j,h = min((tuple(((v << j)+h*d)%63 for v,d in ratios),j,h)
+                        for j in range(6) for h in range(63))
+            meter.visit('normalize_two_field_lines',378*52+len(slots)*512)
+            for rotation in (h,(h+1)%63):
+                if (j,rotation)!=(0,0):
+                    yield j,rotation
+    for conjugate,rotation in charts():
+        inverse = 1 << ((-conjugate)%6)
+        for e,f in combinations(anchors,2):
+            first,second = anchors[e],anchors[f]
+            pivot = next(k for k,v in enumerate(first) if v)
             meter.visit('compare_field_anchor_columns',32*len(slots))
             if all(multiply(a,second[pivot])==multiply(b,first[pivot]) for a,b in zip(first,second)):
                 continue
             for weight in (2,4):
-                for left,right in ((first,second),(second,first)):
+                for top,middle in ((e,f),(f,e)):
+                    if limit_anchors and attempts:
+                        return None
                     attempts += 1
-                    fit = fit_fixed_columns(phase,defects,missed,rank,slots,left,right,linear,tables,
-                                            meter,attempts,weight)
+                    transported = None
+                    if conjugate or rotation:
+                        transported = [powers[(rotation*(exponent-power)+log_weight)*inverse%63]
+                                       for exponent,power,log_weight in ((top,32,0),(middle,4,0),
+                                                                         (middle,8,logs[weight]),(middle,16,0))]
+                        meter.visit('pull_back_field_anchor_weights',96)
+                    fit = fit_fixed_columns(phase,defects,missed,rank,slots,anchors[top],anchors[middle],
+                                            linear,tables,meter,attempts,weight,transported)
                     if fit is not None:
                         if mixed_mask:
                             return replace(fit,slope_basis=tuple(a|b for a,b in zip(fit.slope_basis,frozen)),
@@ -432,7 +470,7 @@ def paired_span_fit(phase, defects, missed, rank, copies, tables, meter, initial
     return None
 
 
-def fit_fixed_columns(phase, defects, missed, rank, slots, first, second, linear, tables, meter, attempts, weight):
+def fit_fixed_columns(phase, defects, missed, rank, slots, first, second, linear, tables, meter, attempts, weight, transported=None):
     """Solve the chosen minimum-error target with the two anchors fixed in the native chart."""
     logs,powers,trace = tables
     def multiply(a,b):
@@ -443,9 +481,13 @@ def fit_fixed_columns(phase, defects, missed, rank, slots, first, second, linear
     for t in (1,2,4,8,16,32):
         monomials = [powers[((1 << j)*logs[t])%63] for j in range(6)]
         seed = monomials[2] ^ multiply(weight,monomials[3]) ^ monomials[4]
+        top = monomials[5]
+        if transported:
+            top = multiply(transported[0],top)
+            seed = multiply(transported[1],monomials[2]) ^ multiply(transported[2],monomials[3]) ^ multiply(transported[3],monomials[4])
         point = 0
         for i,slot in enumerate(slots):
-            v = multiply(first[i],monomials[5]) ^ multiply(second[i],seed)
+            v = multiply(first[i],top) ^ multiply(second[i],seed)
             for j,b in enumerate(monomials):
                 v ^= multiply(linear[j][i],b)
             point |= v << (6*slot)
@@ -453,39 +495,13 @@ def fit_fixed_columns(phase, defects, missed, rank, slots, first, second, linear
     fixed = binary_sums(slopes)
     meter.visit('specialize_two_field_columns',len(slots)*(64*12+6*160))
 
-    rows,definitions = {},[]
-    def add(word,definition):
-        if insert(rows,word,1 << len(definitions),meter):
-            definitions.append(definition)
-    for mask in range(1,64):
-        if mask.bit_count()<=2:
-            add(six.truth((mask,)),('selector',mask))
-    coordinates = [six.truth((1 << j,)) for j in range(6)]
-    meter.visit('build_paired_selector_columns',27*64*8)
-    for slot in slots:
-        quotient = [0]
-        for t in range(1,64):
-            v = ((fixed[t]^defects[t]) >> (6*slot)) & 63
-            quotient.append(powers[(logs[v]-logs[t])%63] if v else 0)
-        for u in range(6):
-            word = sum(trace[multiply(v,1 << u)] << t for t,v in enumerate(quotient))
-            for j,coordinate in enumerate(coordinates):
-                add(word & coordinate,(j,(1 << u) << (6*(slot^1))))
-        meter.visit('build_paired_field_columns',64*(6*20+18)+36*12)
-    constant = ((1 << 64)-1) if phase & 1 else 0
-    target = phase ^ constant ^ sum(1 << t for t in missed)
-    remainder,choice = six.reduce_word(target,rows,meter)
-    if remainder:
+    values = [[((v^d) >> (6*s)) & 63 for v,d in zip(fixed,defects)] for s in slots]
+    target = phase ^ sum(1 << t for t in missed)
+    fit = fiber.free_slopes(target,values,[s^1 for s in slots],tables,meter)
+    if fit is None:
         return None
-    terms = []
-    for bit in six.core.set_bits(choice):
-        j,value = definitions[bit.bit_length()-1]
-        if j=='selector':
-            terms.append(value)
-        else:
-            slopes[j] ^= value
-    meter.visit('decode_paired_field_solution',64*(8+len(terms)*8)+24*len(definitions))
-    return NativeSolution(six.truth(terms)^constant,tuple(slopes),missed,rank,0,
+    selector,partners = fit
+    return NativeSolution(selector,tuple(a^b for a,b in zip(slopes,partners)),missed,rank,0,
                           (32,4,8,16),1,attempts,prescribed_method='paired_span')
 
 
@@ -584,6 +600,8 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     'enumerate' scans weights directly. 'algebraic' constructs two pairs on
     every one-direction support using the prescribed-slope rank criterion.
     The default also solves opposite slopes together on multiple marked axes.
+    'fiber' directly completes three one-sided or four arbitrary pairs and
+    uses the default strategy on smaller configurations.
     False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
@@ -592,6 +610,11 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     dirty = (max(defects).bit_length()+11)//12
     with six.pencils.sums.workspace(meter):
         meter.reserve(6200+(100+100*dirty)*(1+(12*copies+63)//64))
+        direct_slots,occupied = [],0
+        if joint_slopes=='fiber':
+            direct_slots,occupied = fiber.select_slots(defects,copies,meter)
+            if not direct_slots:
+                joint_slopes = True
         logs,powers,traces = six.field_tables(meter)
         # A nonzero label's two forbidden polynomial coefficients.
         check = [0]+[powers[-21*logs[t] % 63] | (powers[-27*logs[t] % 63] << 6) for t in range(1,64)]
@@ -641,7 +664,7 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
         else:
             raise AssertionError('the five-bit quotient has covering radius two')
 
-        if joint_slopes:
+        if joint_slopes and joint_slopes!='fiber':
             with six.pencils.sums.workspace(meter):
                 joint = joint_fit(phase,defects,copies,meter,(logs,powers,traces),basis,wanted,check,size,
                                   (missed,chosen,choices),strategy=joint_slopes)
@@ -663,6 +686,24 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
             raise AssertionError('chosen dirty slopes did not repair the syndrome')
         meter.visit('specialize_dirty_slopes',64*(100+100*dirty))
 
+        tables = logs,powers,traces
+        def lift_fiber(slots,occupied):
+            base = [d^a for d,a in zip(defects,added)]
+            selector,correction,method,attempts = fiber.lift(word,base,slots,tables,check,meter)
+            lifted = tuple(a^b for a,b in zip(slopes,correction))
+            used = 0
+            for slope in lifted:
+                used |= slope
+            clean_pairs = 0
+            for slot in slots:
+                offset = 12*(slot//2)
+                axes = (used >> offset) & 4095
+                if not ((occupied >> offset) & 4095) and axes & 63 and axes >> 6:
+                    clean_pairs += 1
+            return NativeSolution(selector ^ (((1 << 64)-1) if constant else 0),lifted,missed,len(basis),clean_pairs,
+                                  templates_tried=attempts,prescribed_method=method)
+        if direct_slots:
+            return lift_fiber(direct_slots,occupied)
         if joint_slopes:
             clean = products.minimum_products(word,6,(logs,powers,traces),meter)
             if clean is None:
@@ -674,8 +715,13 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
                     if spare is not None:
                         return spare
                 if joint_slopes is True:
-                    return paired_span_fit(phase,defects,missed,len(basis),copies,(logs,powers,traces),
-                                           meter,initial_slopes=slopes)
+                    paired = paired_span_fit(phase,defects,missed,len(basis),copies,tables,meter,
+                                             initial_slopes=slopes,fiber_fallback=True)
+                    if paired is not None:
+                        return paired
+                    slots,occupied = fiber.select_slots(defects,copies,meter)
+                    if slots:
+                        return lift_fiber(slots,occupied)
                 return None
             result = tuple(v ^ (w << (12*dirty)) for v,w in zip(slopes,clean.slope_basis))
             selector = clean.selector_truth ^ (((1 << 64)-1) if constant else 0)

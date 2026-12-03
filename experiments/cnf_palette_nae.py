@@ -56,7 +56,12 @@ class SignedNAE:
             return True, model
 
 
-def _decode(raw, meter):
+def _decode(raw, meter, *, streamed=False):
+    if streamed:
+        meter.visit('size_streamed_nae_decoder', 3*len(raw))
+        # Per binary row, allow for the signed adjacency, triangle and address
+        # maps. One sorted scratch row is live at a time in the second pass.
+        meter.reserve(100*sum(len(row)==2 for row in raw) + 12*max(map(len,raw),default=0) + 128)
     # The binary part must be exactly the three mutual exclusions of each disjoint choice triple.
     adjacent, signs = {}, {}
     for row in raw:
@@ -81,7 +86,7 @@ def _decode(raw, meter):
         names = tuple(signs[u] for u in sorted(vs))
         position.update((name,(len(triples),i)) for i,name in enumerate(names))
         triples.append(names)
-    present, scopes = set(), {}
+    present, scopes, pairs = set(), {}, {}
     for clause in raw:
         if len(clause) == 2:
             continue
@@ -96,7 +101,21 @@ def _decode(raw, meter):
             scope = tuple(v for v,_ in row)
             if len(set(scope)) != len(scope):
                 return None
-            scopes.setdefault(scope, set()).add(tuple(c for _,c in row))
+            if streamed:
+                # Each scope must cover all three colors of its first vertex.
+                # A global pair permutation then fixes the rest of each row.
+                if scope not in scopes:
+                    meter.reserve(len(scope)+14)
+                u,first = row[0]
+                scopes[scope] = scopes.get(scope,0) | (1 << first)
+                meter.visit('stream_nae_matching_pairs', 8*len(scope))
+                for v,c in row[1:]:
+                    key = (u,v)
+                    if key not in pairs:
+                        meter.reserve(24)
+                    pairs[key] = pairs.get(key,0) | (1 << (3*first+c))
+            else:
+                scopes.setdefault(scope, set()).add(tuple(c for _,c in row))
         else:
             return None
     if len(present) != len(triples):
@@ -104,18 +123,23 @@ def _decode(raw, meter):
 
     # Each scope contributes a matching from its first local alphabet onto every other.
     # Shared scopes must induce consistent transport around all cycles.
-    pairs = {}
-    for scope, rows in scopes.items():
-        meter.visit('verify_nae_matchings', 22*len(scope))
-        if len(rows) != 3:
+    if streamed:
+        meter.visit('check_streamed_nae_matchings', 3*len(scopes) + 4*len(pairs))
+        if (any(seen != 7 for seen in scopes.values())
+                or any(mask not in indexed.blocks.MATCHINGS for mask in pairs.values())):
             return None
-        for i in range(1,len(scope)):
-            key = (scope[0], scope[i])
-            mask = 0
-            for row in rows:
-                mask |= 1 << (3*row[0]+row[i])
-            if mask not in indexed.blocks.MATCHINGS or pairs.setdefault(key,mask) != mask:
+    else:
+        for scope, rows in scopes.items():
+            meter.visit('verify_nae_matchings', 22*len(scope))
+            if len(rows) != 3:
                 return None
+            for i in range(1,len(scope)):
+                key = (scope[0], scope[i])
+                mask = 0
+                for row in rows:
+                    mask |= 1 << (3*row[0]+row[i])
+                if mask not in indexed.blocks.MATCHINGS or pairs.setdefault(key,mask) != mask:
+                    return None
     roots = [(u,v,indexed.Edge((),mask)) for (u,v),mask in pairs.items()]
     frames = boundary.single.aligned_color_frames(len(triples), roots, meter)
     if frames is None:
@@ -130,7 +154,7 @@ def compile_signed_nae(clauses, meter, *, scheme='abelian'):
                   'abelian':boundary.abelian.recover, 'abelian-table':boundary.abelian.recover_table,
                   'group':boundary.ordered_group.recover, 'latin-tree':boundary.latin_tree.recover,
                   'count-layer':boundary.count_layer.recover, 'weight-set':boundary.weight_set.recover,
-                  'block-counts':boundary.block_counts.recover}
+                  'block-counts':boundary.block_counts.recover, 'quadratic':boundary.quadratic.recover}
     if scheme not in arithmetic:
         raise ValueError('unknown NAE evaluator')
     with indexed.workspace(meter):
@@ -143,8 +167,11 @@ def compile_signed_nae(clauses, meter, *, scheme='abelian'):
             source_words += 5 + len(row)
         raw = tuple(rows)
         with indexed.workspace(meter):
-            meter.reserve(10*source_words + 20)
-            decoded = _decode(raw, meter)
+            materialized_words = 10*source_words + 20
+            streamed = meter.live + materialized_words > meter.limits.storage
+            if not streamed:
+                meter.reserve(materialized_words)
+            decoded = _decode(raw, meter, streamed=streamed)
         if decoded is None:
             return None
         choices, scopes = decoded

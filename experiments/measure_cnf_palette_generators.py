@@ -151,6 +151,8 @@ def benchmark(arity, m, family, seed, *, elapsed=None, reverse=False, selection=
                 generators.append(dict(kind='weight set', weights=item.weights, inputs=item.inputs))
             elif isinstance(item, boundary.block_counts.TwoCounts):
                 generators.append(dict(kind='two counts', first=item.first, weights=item.weights, inputs=item.inputs))
+            elif isinstance(item, boundary.quadratic.Quadratic):
+                generators.append(dict(kind='quadratic', edges=sum(row.bit_count() for row in item.neighbors)//2))
         routes[key] = dict(generators=generators, factors=len(table.factors), words=table.words,
                            compile=setup.work, compile_peak=setup.peak, point=point_work,
                            mixed=mixed_work, branches=branches, query_peak=query_peak,

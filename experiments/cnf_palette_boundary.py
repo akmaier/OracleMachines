@@ -10,6 +10,7 @@ from . import cnf_palette_latin_tree as latin_tree
 from . import cnf_palette_count_layer as count_layer
 from . import cnf_palette_weight_set as weight_set
 from . import cnf_palette_block_counts as block_counts
+from . import cnf_palette_quadratic as quadratic
 
 indexed = single.indexed
 DIGITS = indexed.DIGITS
@@ -501,7 +502,8 @@ def compile_boundary_core(size, roots, scheme, meter):
                     'latin-tree':lambda m:graph.compile_generators(m, latin_tree.recover),
                     'count-layer':lambda m:graph.compile_generators(m, count_layer.recover),
                     'weight-set':lambda m:graph.compile_generators(m, weight_set.recover),
-                    'block-counts':lambda m:graph.compile_generators(m, block_counts.recover)}
+                    'block-counts':lambda m:graph.compile_generators(m, block_counts.recover),
+                    'quadratic':lambda m:graph.compile_generators(m, quadratic.recover)}
         table = compiler[scheme](meter)
         if table is None:
             return None

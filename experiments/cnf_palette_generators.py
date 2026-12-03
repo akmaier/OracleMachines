@@ -218,7 +218,12 @@ def compress_factors(table, meter, arithmetic=recover_cyclic):
             original = (8 + arity) * len(scopes)
             # A group law has singleton open-link classes. Try arithmetic after products.
             for recover in (recover_products, arithmetic):
-                candidate = recover(scopes, arity, meter)
+                try:
+                    candidate = recover(scopes, arity, meter)
+                except indexed.frontier.packed.LimitReached as stop:
+                    if recover is recover_products and stop.resource == 'storage':
+                        continue  # Arithmetic recovery has a different workspace requirement.
+                    raise
                 if candidate is None:
                     continue
                 names, evaluator = candidate

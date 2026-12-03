@@ -23103,6 +23103,51 @@ its internal edges. Concatenation adds one cross-edge product and closing
 the cycle adds one more. This composition works for any cycle length.
 Proofs and independent checks appear in \path{research/hidden-count-groups.md}.
 
+\paragraph{Quadratic corrections without a supplied order.}
+A single procedure now recovers all Boolean corrections of degree at most
+two on the upper parity plane. Values at weights zero, one and two determine
+the constant, linear and pair coefficients. Deleting the lowest set bit
+from each input gives a parent whose value and pair-coefficient row certify
+the child's value. Every table entry is checked. An invertible change
+of free coordinates preserves the degree bound, and the four-symbol
+bindings absorb the constant and linear terms.
+
+For each color its allowed symbols fix or free each upper bit. Impose even
+parity. If a feasible upper assignment permits both low values on a shore,
+either total low parity can be realized. Otherwise the low contribution is
+affine on the feasible upper bits. Take a base assignment and eliminate a
+free pivot. When the base fails, any surviving nonconstant coefficient of
+the restricted quadratic gives a satisfying tuple. Bit rows test the
+constant, linear and quadratic parts in
+$O(k\lceil(k+1)/64\rceil)$ logical word operations for a complete coloring.
+Partial signed queries also charge the common search and model check.
+
+Under all symbol and shore relabelings, the types coincide with the
+classical graph switching classes on $k+1$ vertices
+\citep{mallows1975twographs}. Switching a cut
+adds only an affine term on the even plane, and the parities of edges
+on triples determine the coefficient graph when one shore is isolated.
+Enumeration recovered 2, 3, 7, 16 and 54 types at $k=2,\ldots,6$.
+Across a cut $S\mid T$ of the counted inputs, the exact message length
+in a deterministic read-once tree computing the output symbol is
+$1+\operatorname{rank}_{2}[{\bf1}_S\mid A_{ST}]$ bits. The extra low
+bit is independent of the upper parity and the cross-edge linear terms.
+Thus the optimal peak is within two bits of the coefficient graph's
+rank-width. The random-graph rank-width bound of \citet{lee2010rankwidth}
+gives examples requiring exponentially many message symbols even with the
+best tree.
+
+On the six-input cycle with 12,400 raw clauses, the shared decoder
+retained a three-color mask per scope and a common matching per incident
+pair. The quadratic route peaked at 495,100 logical words, within the
+original 500,000-word allowance. Acquisition and 90 checked queries cost
+22,811,292 versus 68,333,801 operations with explicit factors. The
+nonquadratic two-group grid still favored counting, at 23,964,952 versus
+73,311,130 for attempting the quadratic route and using explicit factors.
+All 990 signed answers agreed with Z3. The switching and rank-width
+references, exact census and scope of the succinct-input reductions
+appear in \path{research/hidden-quadratic-scopes.md}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -23510,6 +23555,12 @@ Software, pinned version used in the accompanying formalization.
 \url{https://github.com/leanprover/lean4/tree/v4.24.0/src/Std/Sat}.
 \url{https://github.com/leanprover/lean4/tree/v4.24.0/src/Std/Tactic/BVDecide/LRAT}.
 
+\bibitem[Lee et~al.(2010)Lee, Lee, and Oum]{lee2010rankwidth}
+Lee, C., Lee, J., and Oum, S. (2010).
+Rank-width of random graphs.
+\emph{arXiv preprint arXiv:1001.0461}.
+\url{https://arxiv.org/abs/1001.0461}.
+
 \bibitem[Lenchner(2019)]{lenchner2019}
 Lenchner, J. (2019).
 From Hall's marriage theorem to Boolean satisfiability and back.
@@ -23533,6 +23584,12 @@ Lin, C.-C., Jaech, A., Li, X., Gormley, M.~R., and Eisner, J. (2021).
 Limitations of autoregressive models and their alternatives.
 In \emph{Proceedings of NAACL-HLT}, pp.~5147--5173.
 \href{https://doi.org/10.18653/v1/2021.naacl-main.405}{doi:10.18653/v1/2021.naacl-main.405}.
+
+\bibitem[Mallows and Sloane(1975)]{mallows1975twographs}
+Mallows, C.~L., and Sloane, N.~J.~A. (1975).
+Two-graphs, switching classes and Euler graphs are equal in number.
+\emph{SIAM Journal on Applied Mathematics}, 28(4), 876--880.
+\href{https://doi.org/10.1137/0128070}{doi:10.1137/0128070}.
 
 \bibitem[McCarthy and Painter(1967)]{mccarthy1967compiler}
 McCarthy, J., and Painter, J. (1967).

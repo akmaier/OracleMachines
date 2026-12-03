@@ -234,7 +234,7 @@ class MarkedProfile:
 
 def compile_marked(index, named_scopes, meter, *, core_scheme='residual'):
     """Eliminate unmarked subtrees and collapse maximal one-child paths to single transfers."""
-    if core_scheme not in ('residual','orbit','forest','factors','structure','generators','abelian','abelian-table','group','latin-tree','count-layer','weight-set','block-counts'):
+    if core_scheme not in ('residual','orbit','forest','factors','structure','generators','abelian','abelian-table','group','latin-tree','count-layer','weight-set','block-counts','quadratic'):
         raise ValueError('unknown marked core scheme')
     with index.lock, indexed.workspace(meter):
         arity = len(named_scopes)

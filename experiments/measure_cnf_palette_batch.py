@@ -366,7 +366,7 @@ def graph_panels():
     return panels
 
 
-def raw_workload(kind, seed):
+def raw_workload(kind, seed, *, core_scheme='residual'):
     if kind=='pinned':
         n,graph,changes = source.interacting_family(1,*source.edit_catalog()[:2])
         extra = next(e for e in sorted(graph) if (e[0],e[2]) not in [(x[0],x[2]) for x in changes])
@@ -397,7 +397,7 @@ def raw_workload(kind, seed):
         for (u,a,v,b),_,alias in ops:
             addresses[u,v] = (-matrix[2*u+int(alias)][1+3*u+names[u][a]],-matrix[2*v][1+3*v+names[v][b]])
     compilation = stream.index.request_meter(LIMIT)
-    raw_profile = batch.RawMarkedQueries(stream,addresses.values(),compilation)
+    raw_profile = batch.RawMarkedQueries(stream,addresses.values(),compilation,core_scheme=core_scheme)
     rows = []
     for label,ops,expected in cases:
         edits = [((-matrix[2*u+int(alias)][1+3*u+names[u][a]],-matrix[2*v][1+3*v+names[v][b]]),add)
@@ -448,9 +448,13 @@ def raw_workload(kind, seed):
             bounded = 'open-'+exc.resource
         rows.append(dict(operation=label,width=len(ops),expected=cold['verdict'],cost=costs,
                          cold_checked=cold['work'],warm_nominal_checked=bounded))
-    return dict(clauses=len(raw),baseline=original['verdict'],setup_including_verdict=setup.work,
-                acquisition_peak=setup.peak,profile_extra_setup=compilation.work,
-                profile_peak_including_base=compilation.peak,profile_words_including_base=raw_profile.words,rows=rows)
+    result = dict(clauses=len(raw),baseline=original['verdict'],setup_including_verdict=setup.work,
+                  acquisition_peak=setup.peak,profile_extra_setup=compilation.work,
+                  profile_peak_including_base=compilation.peak,profile_words_including_base=raw_profile.words,rows=rows)
+    if core_scheme!='residual':
+        core = raw_profile.profile.core_table
+        result['selected_core'] = type(getattr(core,'table',core)).__name__
+    return result
 
 
 def local_points(index, ports, meter):

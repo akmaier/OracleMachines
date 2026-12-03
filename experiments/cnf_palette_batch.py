@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from itertools import product
 
 from . import cnf_palette_block_index as indexed
+from . import cnf_palette_boundary as boundary
 from . import cnf_palette_joint_edit as joint
 
 FULL = (1 << 9) - 1
@@ -231,8 +232,10 @@ class MarkedProfile:
             return indexed.residual_model(self.core_size,roots,meter) is not None
 
 
-def compile_marked(index, named_scopes, meter):
+def compile_marked(index, named_scopes, meter, *, core_scheme='residual'):
     """Eliminate unmarked subtrees and collapse maximal one-child paths to single transfers."""
+    if core_scheme not in ('residual','orbit','forest','factors','structure'):
+        raise ValueError('unknown marked core scheme')
     with index.lock, indexed.workspace(meter):
         arity = len(named_scopes)
         active = {}
@@ -319,8 +322,11 @@ def compile_marked(index, named_scopes, meter):
         if active:
             raise AssertionError('unconsumed marked input')
         core_table = None
-        if len(index.live)<=4:
+        if core_scheme!='residual':
+            core_table = boundary.compile_boundary_core(len(index.live),roots,core_scheme,meter)
+        if core_table is None and len(index.live)<=4:
             core_table = compile_small_core(len(index.live),roots,meter)
+        if core_table is not None:
             owned += core_table.words - (8*len(roots)+12)
             roots = ()
         profile = MarkedProfile(arity,len(index.live),tuple(steps),tuple(roots),core_table,owned)
@@ -330,7 +336,7 @@ def compile_marked(index, named_scopes, meter):
 
 class RawMarkedQueries:
     """Bind signed changes on a fixed list of named ports to a frozen mask profile."""
-    def __init__(self, stream, clauses, meter):
+    def __init__(self, stream, clauses, meter, *, core_scheme='residual'):
         with stream.index.lock:
             self.stream = stream
             self.revision = stream.index.revision
@@ -346,7 +352,7 @@ class RawMarkedQueries:
                 meter.visit('index_compiled_raw_port', 18)
                 self.positions[scope] = len(self.base_masks)
                 self.base_masks.append(stream.index.source[scope])
-            self.profile = compile_marked(stream.index,self.positions,meter)
+            self.profile = compile_marked(stream.index,self.positions,meter,core_scheme=core_scheme)
             meter.reserve(12)
             self.words = stream.index.words+self.profile.words+14*len(self.positions)+12
 

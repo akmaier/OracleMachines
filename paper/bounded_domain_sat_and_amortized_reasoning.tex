@@ -22707,6 +22707,104 @@ The ledger and material for reproduction are in
 \path{experiments/results/cnf-palette-batch/verification.json} and
 \path{research/multi-edit-palette-profiles.md}.
 
+\subsection{How many boundary responses can ordinary three-coloring express?}
+
+Expose $r$ named vertices in an ordinary three-coloring graph. A
+standalone summary must answer whether any supplied coloring of those
+vertices extends to the whole graph. For $r>0$ the exact worst-case
+number of bits is $N_r=(3^r+3)/6$, with $N_0=1$. If each component
+after deleting the boundary touches at most $b$ exposed vertices,
+the worst-case size is $\Theta_b(r^b)$ for every fixed $b\ge2$.
+For forest exteriors the sharp bound is $\Theta(r\log(r+1))$ bits.
+All three bounds concern the same named assignment interface.
+
+Global color permutations leave every extension answer invariant.
+To obtain $N_r$ by Burnside's count, observe that the identity fixes $3^r$ words,
+each transposition fixes one, and neither three-cycle fixes a nonempty
+word. Every union of orbits is realizable. Introduce a private reference
+triangle and reject each labeled word in the complementary orbits with
+its own list-coloring path from Lemma~15 of \citet{JaffkeJansenColor}.
+Implement a list by edges to the excluded reference colors. The paths
+have disjoint interiors, and the choice of reference coloring permutes
+the excluded set into itself. This uses $O((r+1)3^r)$ vertices and edges.
+The use of coloring gadgets to represent constraint relations also
+appears in work on bounded hubs~\cite{esmer2024hubs}. The $2^{N_r}$
+responses are distinguishable even with uncolored future graphs. For a
+test of one orbit, impose inequalities between its color-class
+representatives. Force each remaining terminal equal to its representative
+by giving the pair two adjacent common private neighbors. This gluing test
+has $O(r)$ size. If instead we expose the reference triangle in the path
+construction, then arbitrary subsets of the $3^{r-3}$ relative data
+words give distinguishable responses on $r$ terminals. Deleting these
+terminals leaves disjoint paths. Some sources must be large since
+padding to $n$ labeled vertices permits
+at most $2^{\binom n2}$ simple graphs.
+
+For the bounded-contact upper bound, project each interior component
+onto its contact set $S$, then conjoin projections on the same set.
+Include boundary edges as binary factors and the verdict for components
+with no contacts. In predetermined scope order the description takes
+at most $\sum_{j=0}^{\min(b,r)}\binom rj N_j$ bits.
+For sharpness divide $bm$ terminals into $b$ shores of size $m$.
+Select any subset of the $m^b$ tuples choosing one vertex per shore.
+For each selected tuple make a private odd cycle and attach each cycle
+vertex to one tuple terminal, using all terminals and repeating the
+first contact if $b$ is even. Each cycle vertex has a two-color list.
+Identical lists cannot color an odd cycle. For nonidentical lists,
+choose adjacent vertices with different lists, start with a color
+absent from the predecessor's list, and color forward greedily. The
+cycle therefore enforces that the tuple is nonmonochromatic.
+
+To read a chosen selection bit give the tuple color 0, the other
+vertices of its first shore color 1, and all other vertices color 2.
+Exactly that tuple is monochromatic. All underlying instances are
+colorable. Every partial assignment of fewer than $b$ terminals leaves
+one shore unpinned and another with at most one pin. Thus the two
+shores can receive different constant colors. Pinning the chosen $b$
+terminals to 0 distinguishes its presence. Thus a single local
+rule has arbitrarily high minimum interaction order across this family.
+
+One can also keep all site sizes, boundary incidences and a full model
+fixed. At every possible tuple retain a path on an odd number
+$L\ge\max(5,b)$ of private vertices. Attach the first $b$ to their
+respective shores and any padding to the last shore. Close the path from
+its final vertex to the first to select that tuple. Moving the closing
+edge from the final vertex to the penultimate one instead leaves an
+even cycle with a leaf, which extends every boundary coloring. A common
+model gives the first shore color 1, the other shores 2, the first vertex
+of each path 2, and the remaining path alternating colors 0 and 1.
+In the six-shore control, 67 such graphs each had 460 vertices and
+896 edges. The recognizer recovered all tested selections without a
+residual solve and their 4,288 named probes agreed.
+
+In a forest, repeatedly discard unmarked vertices of degree at most two.
+Any coloring extends in reverse order. Remaining unnamed vertices have
+degree at least three, and the degree sum bounds their number by $r$.
+One can encode the tree shapes, marked positions and names in
+$O(r\log(r+1))$ bits and evaluate arbitrary unary lists in linear work.
+For sharpness join $m$ pairs $A_i,B_{\pi(i)}$ by edges with a hidden
+permutation $\pi$ and link neighboring $A_i$ through private
+degree-two vertices. These links accept all endpoint colors. A named
+coloring with $A_i,B_j$ assigned 0, other $A$ vertices 1 and other $B$
+vertices 2 fails exactly when $\pi(i)=j$. This gives $m!$ different
+responses even on connected trees.
+
+To carry the probes through clean expansions, attach a private triangle at
+each exposed vertex, follow one incident edge through successive layers,
+and strengthen its leaf mask to require the chosen color at that vertex.
+All original edge restrictions still hold and every permitted core
+model extends. The same three probes recovered all 24 feasible and
+three infeasible color triples at depths zero through two. An independent
+Boolean SAT encoding verified every ordinary boundary response through
+three terminals, and all 14 single-orbit exclusions at four terminals.
+On a 51,772-clause shuffled source the structural route recovered the
+odd cycle and used 44,600 query operations for 35 verdicts after
+6,655 operations of additional preparation. The source-backed batch
+route used 290,403 query operations. Acquiring and checking the shared
+base cost 2,141,439. The full graph proof, controls and measurements
+are in \path{research/three-color-boundaries.md} and
+\path{experiments/results/cnf-palette-boundary/verification.json}.
+
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}
 
@@ -22792,6 +22890,17 @@ Some simplified NP-complete graph problems.
 \bibitem[Feder and Hell(2018)]{FederHellCorrespondence}
 T.~Feder and P.~Hell. Complexity of Correspondence Homomorphisms.
 arXiv:1703.05881v2, 2018. \url{https://arxiv.org/abs/1703.05881}.
+
+\bibitem[Jaffke and Jansen(2017)]{JaffkeJansenColor}
+L.~Jaffke and B.~M.~P. Jansen.
+Fine-Grained Parameterized Complexity Analysis of Graph Coloring Problems.
+arXiv:1701.06985, 2017. \url{https://arxiv.org/abs/1701.06985}.
+
+\bibitem[Can Esmer et~al.(2024)]{esmer2024hubs}
+B.~Can Esmer, J.~Focke, D.~Marx, and P.~Rz\k{a}\.zewski.
+Fundamental Problems on Bounded-Treewidth Graphs: The Real Source of Hardness.
+\emph{ICALP 2024}, LIPIcs 297, Article~34.
+\url{https://doi.org/10.4230/LIPIcs.ICALP.2024.34}.
 
 \bibitem[Jansen and Pieterse(2018)]{JansenPieterseColor}
 B.~M.~P. Jansen and A.~Pieterse.

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after bounding the information in named edits
+## Current priority after classifying ordinary three-coloring boundaries
+
+The number of contacts per interior component separates an infinite hierarchy of information costs under one rule. With $r$ named boundary vertices and a fixed maximum of $b\ge2$ contacts, the worst-case exact summary takes $\Theta_b(r^b)$ bits. A private odd cycle per selected $b$-tuple realizes the lower bound. Every assignment on fewer than $b$ vertices extends, yet $b$ pins can read a chosen bit. The corresponding sharp bounds for forest exteriors and unrestricted ordinary exteriors are $\Theta(r\log(r+1))$ bits and exactly $(3^r+3)/6$ bits for $r>0$. The signed 51,772-clause control recovered the cycle from the formula and returned all 35 verdicts correctly. [Proofs, costs and independent checks](three-color-boundaries.md)
+
+Next test **whether a large set of detected interactions has a short generator**. On the $b$-shore family, start with a Cartesian product of allowed indices for each shore. A monochromatic selected tuple exists exactly when some color occurs in every shore's chosen set. Compare this aggregate test with storing each detected cycle. Withhold the product description and charge recovering and verifying it from the scopes. Then test unions of overlapping products, a single missing tuple, random selections and a modular-sum selection. The last has a simple arithmetic description while every Cartesian product contained in its graph is a singleton. Separate the cost of certifying one representation from the number of strategies needed, and retain the explicit-scope fallback. Measure setup, mixed and point queries, storage and checked raw answers.
+
+## Earlier priority after bounding the information in named edits
 
 On clean recursive expansions of a bounded core, one evaluator answers simultaneous replacements on any number of named leaf scopes. Its worst-case standalone response size is exactly $\Theta(k\log(k+1))$ bits for $k$ names in arbitrary order, and $\Theta(k)$ bits when their geometric traversal order is supplied. A triangle core with a hidden matching already realizes the lower bounds. On four pairs we recovered 209 distinct labeled responses, which reduce to five ranks under independent renaming of the two shores. [Construction, model and costs](multi-edit-palette-profiles.md)
 

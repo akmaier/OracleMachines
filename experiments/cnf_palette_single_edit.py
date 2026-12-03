@@ -255,37 +255,41 @@ def certify_transitions(key, table, meter):
             raise ValueError('block lacks the clean omission transitions')
 
 
+def aligned_color_frames(n, roots, meter):
+    """Return each vertex's local names for global colors, or None on a conflict."""
+    meter.reserve(14*n + 14*len(roots) + 10)
+    meter.visit('index_root_matchings', 5*n)
+    neighbors = [[] for _ in range(n)]
+    for u, v, slot in roots:
+        meter.visit('align_root_matching', 28)
+        perm = indexed.blocks.MATCHINGS.get(slot.mask)
+        if perm is None:
+            return None
+        neighbors[u].append((v,perm))
+        neighbors[v].append((u,tuple(perm.index(d) for d in DIGITS)))
+    frames = [None] * n
+    for start in range(n):
+        if frames[start] is not None:
+            continue
+        frames[start] = DIGITS
+        stack = [start]
+        while stack:
+            u = stack.pop()
+            for v, perm in neighbors[u]:
+                meter.visit('verify_relative_root_names', 13)
+                frame = tuple(perm[d] for d in frames[u])
+                if frames[v] is None:
+                    frames[v] = frame
+                    stack.append(v)
+                elif frames[v] != frame:
+                    return None
+    return frames
+
+
 def has_global_color_names(index, meter):
     """Align root matchings, including around odd cycles, without asking for a coloring."""
     with indexed.workspace(meter):
-        n = len(index.live)
-        meter.reserve(14*n + 14*len(index.roots) + 10)
-        meter.visit('index_root_matchings', 5*n)
-        neighbors = [[] for _ in range(n)]
-        for u, v, slot in index.roots:
-            meter.visit('align_root_matching', 28)
-            perm = indexed.blocks.MATCHINGS.get(slot.mask)
-            if perm is None:
-                return False
-            neighbors[u].append((v,perm))
-            neighbors[v].append((u,tuple(perm.index(d) for d in DIGITS)))
-        frames = [None] * n
-        for start in range(n):
-            if frames[start] is not None:
-                continue
-            frames[start] = DIGITS
-            stack = [start]
-            while stack:
-                u = stack.pop()
-                for v, perm in neighbors[u]:
-                    meter.visit('verify_relative_root_names', 13)
-                    frame = tuple(perm[d] for d in frames[u])
-                    if frames[v] is None:
-                        frames[v] = frame
-                        stack.append(v)
-                    elif frames[v] != frame:
-                        return False
-        return True
+        return aligned_color_frames(len(index.live), index.roots, meter) is not None
 
 
 def clean_root_contexts(index, roots, meter, *, exact=False):

@@ -78,14 +78,14 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 26 November 2026}
+\date{8 November 2026; publication revision 4 December 2026}
 
 \begin{document}
 \maketitle
 \vspace{-0.7cm}
 
 \begin{abstract}
-Whether $\Pclass=\NPclass$ does not by itself determine whether a System 1/System 2 architecture saves computation. Learning allows us to spend computation once and reuse the result. Yet, a fast answer at inference time tells us little about the work needed to acquire it. Here, we use Boolean satisfiability to examine this trade. We connect established ideas from knowledge compilation, speedup learning, nonuniform complexity, memoization, and certifying algorithms. We account for construction, storage, finite precision, evaluation, and verification separately. Finite tables and explicit neural constructions illustrate how exact answers can be stored. Across input lengths, compact exact models give standard nonuniform complexity consequences. Uniform polynomial-time construction would give a polynomial-time SAT algorithm. We then examine exact caching and a certified predictor with a complete solver as fallback. Certification preserves correctness, while elementary cost bounds describe when saved search repays acquisition and inference. The reuse identity applies to every decidable language, including problems beyond NP. Its validity requires neither $\Pclass=\NPclass$ nor $\Pclass\neq\NPclass$; actual savings require the stated cost inequalities. Cheap certification and efficient acquisition remain separate requirements. Explicit budgets also limit additional work when prediction fails. A Lean development verifies binary parsing, compact restricted coverage, operational reference search and payload bounds, reusable witnesses and refutations, and a sound connection to an external CDCL solver. A persistent service retains results, certificates, normalized components, selected internal clauses, and a bounded online predictor. A restricted component theorem makes interface width and acquisition costs explicit. A separate affine construction certifies growing variable blocks with polynomial boundary summaries and charged elimination. Public and chronological experiments exhibit both savings and substantial conversion, certification, and storage overhead. Our contribution is a focused perspective on resource accounting for learned reasoning. Benefits for practical learned systems remain an algorithmic and empirical question.
+Whether $\Pclass=\NPclass$ does not by itself determine whether a System 1/System 2 architecture saves computation. Learning allows us to spend computation once and reuse the result. Yet, a fast answer at inference time tells us little about the work needed to acquire it. Here, we use Boolean satisfiability to examine this trade. We connect established ideas from knowledge compilation, speedup learning, nonuniform complexity, memoization, and certifying algorithms. We account for construction, storage, finite precision, evaluation, and verification separately. Finite tables and explicit neural constructions illustrate how exact answers can be stored. Across input lengths, compact exact models give standard nonuniform complexity consequences. Uniform polynomial-time construction would give a polynomial-time SAT algorithm. We then examine exact caching and a certified predictor with a complete solver as fallback. Certification preserves correctness, while elementary cost bounds describe when saved search repays acquisition and inference. The reuse identity applies to every decidable language, including problems beyond NP. Its validity requires neither $\Pclass=\NPclass$ nor $\Pclass\neq\NPclass$; actual savings require the stated cost inequalities. Cheap certification and efficient acquisition remain separate requirements. Explicit budgets also limit additional work when prediction fails. A Lean development verifies binary parsing, compact restricted coverage, operational reference search and payload bounds, reusable witnesses and refutations, and a sound connection to an external CDCL solver. A persistent service retains results, certificates, normalized components, selected internal clauses, and a bounded online predictor. A restricted component theorem makes interface width and acquisition costs explicit. A separate affine construction certifies growing variable blocks with polynomial boundary summaries and charged elimination. Public and chronological experiments exhibit both savings and substantial conversion, certification, and storage overhead. In a supplied field chart, a single binary monomial can occupy every cubic trace orbit, although a fixed rule computes one coefficient at a time. At width 785 we reconstruct a full witness from three input bit positions. Our contribution is a focused perspective on resource accounting for learned reasoning. Benefits for practical learned systems remain an algorithmic and empirical question.
 \end{abstract}
 
 \paragraph{Contributions and reproducibility.}
@@ -96,11 +96,8 @@ analysis and manuscript drafting.  This is an AI-assisted research manuscript,
 submitted to the alphaXiv AI Track.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  The first alphaXiv publication covers repository checkpoint \texttt{918fc95a}.
-This working revision additionally records checked B13 strengthening, generic
-and conditioned failed-literal saturation, repeated cross-pivot implication summaries,
-their source-only certificates, and causal slicing of native reconstruction; published-version
-metadata and exact PDFs are retained separately in the repository.  Machine checks support the stated artifacts and
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{10c21e8d}.
+The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs.  Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
 
@@ -23369,6 +23366,171 @@ balanced cut. Thus all quartets split. Across five-block multisets,
 types split at every size by the product energy bound. These
 conclusions describe optimal quadratic explanations of the correction
 factors used in the SAT compiler.
+
+\subsection{How many fixed field maps cover every cubic?}
+\label{sec:field-map-reuse}
+
+Consider a Boolean cubic correction on a selector $t$ in a supplied binary
+basis of $K=\mathbb F_{2^s}$. Write $X_j(t)=t^{2^j}$ and let
+$\operatorname{Tr}$ be the absolute field trace. A library fixes $k$
+binary-linear maps $L_i:K\to K$ before the target arrives. A fit consists
+of binary-linear right slopes $C_i,S$ and a free Boolean function $Q$
+of degree at most two. The function to be matched on the original bits is
+\[
+ Q(t)+\operatorname{Tr}\!\left(t^3S(t)+
+                   \sum_{i=1}^{k}tL_i(t)C_i(t)\right).
+\]
+We call each specified $L_i$ a mark. The first trace term supplies one
+additional, fixed left factor $t^2$. The question is whether the attainable
+cubic part covers the requested correction. In the six-selector field
+construction, two pairs suffice for all syndrome-compatible targets on
+the cubic-row support with exponents $6,10,18,34$. The proofs cover
+dependent columns and account for the original quadratic corrections.
+Increasing the selector width changes the dimension of the cubic space.
+The field operations and the class of permitted marks are part of the input
+specification. The corresponding derivations are in
+\path{research/outer-cubic-row-closure.md} and
+\path{research/cubic-profile-libraries.md}.
+
+For $k\le s-3$, the free left factor contributes at most $s(s-3)$ cubic
+dimensions. The $k$ further marks contribute at most
+$s\bigl(k(s-4)-\binom{k}{2}\bigr)$ after removing diagonal and
+duplicate cross products. A universal library must reach
+$\binom{s}{3}$. At width 22 the minimum is three unrestricted marks,
+four when the library admits a two-term basis modulo the clean powers,
+and five when each mark must be a pure Frobenius power. A bounded
+candidate generator attains the unrestricted lower bound at every
+tested width from 4 through 82. Its general success remains open.
+At width 191 a full library and a deficient library each have 34 marks.
+Every proper mark-subspace rank agrees between the two libraries, while
+the complete equations differ by one binary dimension. A parity check
+detects the missing dimension.
+
+At width 785 the lower bound is 143 marks. A fixed partition with two
+edited exponents attains it. The rank certificate checks all 17 factors
+of the rotation polynomial. The reduced system has 101,530 selected
+exterior coordinates. With the saved recurrences, an independently
+specified full-field target required 451,064 nonbinary border
+applications and 218,276,837,693 visits to terms in the native tapes.
+Here the border is the square system remaining after sparse triangular
+elimination. The binary factor, preparation, reconstruction and physical
+checks require additional work. Two separately solved targets spanned
+a family of $2^{1570}$ targets under simultaneous Frobenius rotations
+and addition. Both witnesses and a composition whose recipe was withheld
+were reconstructed and checked in the original coordinates.
+
+\subsection{When whole witnesses must grow while one construction rule suffices}
+\label{sec:whole-field-witnesses}
+
+In a normal basis, squaring a coefficient rotates its $s$ bits. Let
+$R=\mathbb F_2[z]/(z^s+1)$ act on whole witnesses by simultaneous
+rotation and XOR, with $z$ denoting one rotation. A list of supplied
+witnesses defines a matrix over $R$ whose columns are their cubic coefficient
+vectors. Its image is the family reachable by reuse. Factoring $z^s+1$
+and choosing local pivots of smallest valuation computes that image
+also when factors repeat. In a primary component for $f$, let $r_f$
+be the number of nonzero cyclic summands of the image $I_f$.
+The quotient $I_f/fI_f$ needs $r_f$ residue-field generators.
+Conversely, CRT combines the first generators across factors, then the
+second, padding shorter lists with zeros. The minimum size of a
+recombined library is exactly $\max_f r_f$.
+
+At width 785 we supplied 17 templates with the same ten occupied
+orbit coordinates. Removing any one lost at least one reachable
+dimension. Two recombined templates generated the full 1,570-bit image,
+and one could not. Each reachable target had $2^{11775}$ recipes in the
+supplied list. Independent binary elimination agreed on all 13 query
+verdicts. Its prepared table answered repeated queries faster, while
+the primary construction had a lower preparation cost and peak memory.
+The per-presentation measurements and negative controls are in
+\path{research/joint-frobenius-templates.md}.
+
+\begin{proposition}
+At every width $s\ge5$, the clean cubic family supplied by the single
+left factor $t^2$ needs exactly $s-3$ whole generators under simultaneous
+Frobenius rotation and XOR. One uniform rule constructs its slope.
+\end{proposition}
+\begin{proof}
+A term at slope index $j$ contributes the triple $(0,1,j)$ of Frobenius
+exponents. The indices $2$ through $s-2$ represent distinct full
+rotation orbits. The consecutive triple also accounts for $j=s-1$.
+Every other triple has a unique oriented adjacent pair. The slope
+indices 0 and 1 carry to lower degrees. The full orbits have disjoint
+sets of exponent monomials, and each carries $s$ independent binary
+coefficient bits. The image therefore has $s(s-3)$ dimensions. The
+rotations of one whole generator span at most $s$ dimensions. Choosing
+one normal-generator coefficient per orbit attains the bound. Given
+the canonical coefficients themselves, assigning the coefficient on
+$(0,1,j)$ directly to slope entry $j$ constructs the entire slope.
+\end{proof}
+
+\subsection{A three-bit input with a dense field expansion}
+\label{sec:binary-field-expansion}
+
+The cost of providing a field target can be measured starting with an
+ordinary binary monomial. Let $K$ have polynomial basis
+$1,u,\ldots,u^{s-1}$. Write $x_i(t)$ for bit $i$. A trace dual $d_i$
+satisfies $x_i(t)=\operatorname{Tr}(d_it)$. With a multiplication law
+and a normal generator, one row of trace pairings and its rotations
+determine the full binary pairing matrix. Inverting it recovers the
+duals of the requested physical coordinates.
+
+\begin{proposition}
+For $s\ge4$ with $3\nmid s$, the monomial
+$x_{s-3}x_{s-2}x_{s-1}$ has a nonzero coefficient on every cubic trace
+orbit. Explicitly listing these coefficients takes $(s-1)(s-2)/6$
+records. Given three trace duals, one rule computes a requested
+full-period cubic coefficient using nine field multiplications.
+\end{proposition}
+\begin{proof}
+Write $F(v)=v^2$. For the product of functionals with duals $d,e,f$,
+let $w=(d,e,f)$. At distinct exponents $(0,a,b)$ the six assignments in
+the product of the three trace expansions give
+the determinant of the matrix with rows $w$, $F^a(w)$ and $F^b(w)$.
+Repeated exponents carry to lower degrees. On a full orbit the
+coefficient at its canonical exponent occurs once in the trace
+expansion. Three two-by-two minors and the final row expansion use
+nine field products.
+
+Put $g=d_{s-1}$. The top bit of $ut$ equals $x_{s-2}(t)$ plus a
+multiple of $x_{s-1}(t)$, and the top bit of $u^2t$ similarly exposes
+$x_{s-3}(t)$. Thus the three highest-coordinate duals are an invertible
+binary change of columns from $g,gu,gu^2$. The determinant of the
+change is one. Factoring $g,F^a(g),F^b(g)$ from the rows leaves the
+Vandermonde determinant on $u,F^a(u),F^b(u)$. These conjugates are
+distinct since $u$ has degree $s$. All cubic orbits have period $s$. Indeed,
+a triple with a nontrivial rotational stabilizer would be equally
+spaced, requiring $3\mid s$. Dividing $\binom{s}{3}$ by $s$ gives the
+record count.
+\end{proof}
+
+A separate width-785 test specified only bits 17, 241 and 689 of the
+polynomial basis as the three monomial factors in the supplied chart.
+All 102,312 cubic trace coefficients were nonzero. Its 392 quadratic
+and one linear trace terms were also necessary to match the complete
+polynomial. Two expansion orders produced identical coefficients.
+Merging conjugate pair terms first reduced the number of table-based
+coefficient multiplications from 617,010 to 309,290. In fresh processes
+under a common 256~MiB budget the two conversions took 8.46 and 4.24
+seconds respectively, with peaks near 99.3~MiB. On the same target,
+64 individual cubic queries used 576 field multiplications. These
+operations work on 785-bit field elements.
+
+The cached inverse on this converted input used the same 451,064
+nonbinary border applications as the earlier trace target. All factor
+solutions were multiplied back through their equations. Expanding the
+named slopes and restored selector gave the complete converted polynomial.
+A physical evaluator also checked eleven original binary labels, including
+the minimal satisfying label and each one-bit deletion. The repository
+stores the 10,051,470-byte packed coordinate witness, two independent
+rebuilds agreed, and small-width tests enumerate original labels after
+invertible changes of coordinates. The input monomial itself can be
+evaluated by testing its three bits. Here the expensive operation is
+constructing a witness in the prescribed representation. Efficient
+discovery of such charts from arbitrary CNF and a uniform efficient
+decision procedure for unrestricted SAT remain open.
+\href{https://github.com/akmaier/OracleMachines/blob/10c21e8d/research/binary-cubic-trace-input.md}{Proof, measurements and replay instructions}
+are available at the evidence revision.
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

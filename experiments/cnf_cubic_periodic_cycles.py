@@ -1,6 +1,7 @@
 """Close a periodic signed cycle via its two-state transfer trace and determinant."""
 from collections import Counter
 from dataclasses import dataclass
+from functools import partial
 from math import comb
 
 from .cnf_cubic_cross_components import (
@@ -121,19 +122,12 @@ class PeriodicCyclePlan(CrossComponentPlan):
     power_entries: int
 
 
-def _compare_marked(word, template, chart, background, common, search, limit, audit, cycle_windows):
-    # Four-vertex halves already have an elementary closed trace. At larger sizes
-    # try the quotient first, so an affordable count does not build both responses.
-    builders = ("orbit", "marked") if len(word)//2 > 4 else ("marked", "orbit")
+def _price_candidates(builders, background, search, limit, audit):
     best = None
-    for name in builders:
+    for name, build in builders:
         work = Work(limit, steps=search)
         try:
-            if name == "orbit":
-                plan = shore_orbit_plan(word, template[1], background, common, work,
-                                       local_window=cycle_windows, skip_zeros=cycle_windows)
-            else:
-                plan = two_mark_plan(word, template, chart, background, common, work)
+            plan = build(work)
         except _LimitReached:
             if audit is not None:
                 audit.append(dict(background=background, candidate=name, search=search, setup=work.steps,
@@ -149,9 +143,22 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
     return best
 
 
+def _compare_marked(word, template, chart, background, common, search, limit, audit, cycle_windows):
+    def orbit(work):
+        return shore_orbit_plan(word, template[1], background, common, work,
+                                local_window=cycle_windows, skip_zeros=cycle_windows)
+
+    def marked(work):
+        return two_mark_plan(word, template, chart, background, common, work)
+
+    # Four-vertex halves already have an elementary closed trace.
+    builders = (("orbit", orbit), ("marked", marked))
+    return _price_candidates(builders if len(word)//2 > 4 else builders[::-1], background, search, limit, audit)
+
+
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
                         share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False,
-                        cycle_intervals=False):
+                        cycle_intervals=False, split_intervals=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -179,7 +186,16 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                         if audit is not None:
                             audit.append(dict(background=background, status="no repeat", setup=work.steps, search=search))
                         continue
-                    candidate = interval_plan(word, span, background, common, work)
+                    if split_intervals and 5 <= span.width <= 8:
+                        forward = partial(interval_plan, word, span, background, common)
+                        choice = _price_candidates((("split interval", partial(forward, split=True)),
+                                                    ("forward interval", forward)),
+                                                   background, search, compile_limit, audit)
+                        if choice is None:
+                            continue
+                        candidate, work = choice
+                    else:
+                        candidate = interval_plan(word, span, background, common, work)
                 elif shore_orbits and not template[0]:
                     choice = _compare_marked(word, template, chart, background, common, search, compile_limit, audit,
                                              cycle_windows)

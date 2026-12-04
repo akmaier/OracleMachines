@@ -6,6 +6,7 @@ from math import comb
 from .cnf_cubic_cross_components import _join, _nonzero, _segment_trace
 from .cnf_cubic_marked_cycles import FoldStats, _fold, _variable
 from .cnf_cubic_shore_orbits import ShoreOrbitPlan, _corner_join, _finish_orbits, _members
+from .cnf_cubic_split_intervals import split_correction
 
 
 @dataclass(frozen=True)
@@ -164,9 +165,16 @@ class IntervalStats:
     short_rows: int = 0
     short_uses: int = 0
     build_steps: int = 0
+    split_products: int = 0
+    split_terms: int = 0
+    split_probes: int = 0
+    split_steps: int = 0
+    coefficient_slots: int = 0
+    right_trace_steps: int = 0
+    root_join_steps: int = 0
 
 
-def _response(word, span, radix, work, folds, stats, recursive, short, clip, depth):
+def _response(word, span, radix, work, folds, stats, recursive, short, clip, depth, split=False):
     h = len(word)//2
     work.charge(len(word)+2)
     word = word[span.cut:]+word[:span.cut]
@@ -182,11 +190,18 @@ def _response(word, span, radix, work, folds, stats, recursive, short, clip, dep
                 return _fold(segment, marks, radix, work, folds, True, depth+1)
             child = _interval(len(segment)//2, marks, work)
             if child.width <= 4:
-                return _response(segment, child, radix, work, folds, stats, recursive, short, False, depth+1)
+                return _response(segment, child, radix, work, folds, stats, recursive, short, False, depth+1, split)
         return _segment_trace(segment, radix, work)
 
-    a, b = trace(left), trace(right)
+    a = trace(left)
+    before_right = work.steps
+    b = trace(right)
+    if depth == 1:
+        stats.right_trace_steps = work.steps-before_right
+    before_join = work.steps
     result = _corner_join(a, b, work, h, radix) if clip else _join(a, b, work)
+    if depth == 1:
+        stats.root_join_steps = work.steps-before_join
     if short and span.width <= 4:
         # A shore sign equals (-1) to the number of disagreements on that shore.
         work.charge(2*span.width)
@@ -195,6 +210,11 @@ def _response(word, span, radix, work, folds, stats, recursive, short, clip, dep
         size = _short_correction(result, left, right, span, radix, work, clip, signs)
         stats.short_uses += 1
         stats.short_rows = max(stats.short_rows, size)
+    elif split and span.width >= 5:
+        before = work.steps
+        size = split_correction(result, left, right, span.width, radix, work, clip, stats)
+        stats.split_steps += work.steps-before
+        stats.split_terms = max(stats.split_terms, size)
     else:
         size = _generic_correction(result, left, right, span.width, radix, work, clip, stats)
         stats.kernel_terms = max(stats.kernel_terms, size)
@@ -212,9 +232,16 @@ class IntervalCyclePlan(ShoreOrbitPlan):
     peak_short_rows: int
     short_kernels: int
     kernel_build_steps: int
+    split_products: int
+    peak_split_terms: int
+    split_probes: int
+    split_steps: int
+    coefficient_slots: int
+    right_trace_steps: int
+    root_join_steps: int
 
 
-def interval_plan(word, span, background, common, work, *, recursive=True, short=True):
+def interval_plan(word, span, background, common, work, *, recursive=True, short=True, split=False):
     n = len(word)
     search = work.steps
     work.charge(n+2)
@@ -222,9 +249,12 @@ def interval_plan(word, span, background, common, work, *, recursive=True, short
     right_sign = (-1)**sum(t == 1 for t in word)
     radix = 1 << (2*n).bit_length()
     folds, stats = FoldStats(), IntervalStats()
-    response = _response(word, span, radix, work, folds, stats, recursive, short, True, 1)
+    response = _response(word, span, radix, work, folds, stats, recursive, short, True, 1, split)
     plan = _finish_orbits(response, n, radix, left_sign, right_sign, background, common, work, folds, search, True)
     return IntervalCyclePlan(**vars(plan), interval=span, interval_folds=stats.applications,
                              peak_kernel_terms=stats.kernel_terms, peak_boundary_terms=stats.boundary_terms,
                              peak_short_rows=stats.short_rows, short_kernels=stats.short_uses,
-                             kernel_build_steps=stats.build_steps)
+                             kernel_build_steps=stats.build_steps, split_products=stats.split_products,
+                             peak_split_terms=stats.split_terms, split_probes=stats.split_probes,
+                             split_steps=stats.split_steps, coefficient_slots=stats.coefficient_slots,
+                             right_trace_steps=stats.right_trace_steps, root_join_steps=stats.root_join_steps)

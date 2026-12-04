@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering clustered half-cycle disagreements
+## Current priority after splitting signed cycle intervals
+
+The split transfer admits 208 width-six and 416 width-seven labels on the 16-point cycle. Total coverage rose from 3,140 to 4,804 per background. Four scalar channels suffice at every width, and an explicit width-six matrix has rank four, proving this interface size necessary for a bilinear join of independent segment messages. Polynomial support still grows. A dispersed width-twelve split costs more than the forward transfer. [Proof, census and cost crossover](cubic-split-intervals.md)
+
+**Next conjecture.** Reuse the half trace when a shore-preserving rotation or reflection followed by whole-shore sign flips maps one half to the other. The trace product becomes a signed difference of two parity-sector squares. Test the cost of discovering that relation, generating the square from unordered pairs, and evaluating the result on raw inputs. All 256 width-eight words at 16 points have this relation. Supplying the second trace for free admits zero, while supplying its product as well would admit 192. Include related halves at smaller widths and unrelated controls with the same shore totals.
+
+## Earlier priority after recovering clustered half-cycle disagreements
 
 One four-entry recurrence generates the correction for arbitrarily many disagreements between same-shore halves. The normalized polynomial has infinitely many possible values, and an explicit coefficient table needs at least quadratically many shore-count rows on consecutive changes. In the 16-point census, recursive use and short exact forms raised admissions from 1,012 to 3,140 per background. Gains reach width five. The cheapest width-six fold costs 5,856 against the 4,096 cap. [Proof, exact scope and same-budget controls](cubic-cycle-intervals.md)
 

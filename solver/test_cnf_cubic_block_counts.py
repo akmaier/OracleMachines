@@ -99,3 +99,53 @@ class CubicBlockCounts(TestCase):
         for terms in ([-1], [16], [15]):
             with self.assertRaises(ValueError):
                 count_anf(4, terms)
+
+    def test_components_against_all_cartesian_cuts_of_observed_labels(self):
+        rng = Random(124506)
+        for _ in range(250):
+            width = 6
+            blocks = []
+            for _ in range(rng.randrange(1, 8)):
+                rows = tuple(rng.randrange(64) for _ in range(rng.randrange(4)))
+                blocks.append((rows, rng.randrange(1 << len(rows))))
+            fixed = rng.randrange(64)
+            values = fixed & rng.randrange(64)
+            points = [x for x in range(64) if x & fixed == values]
+            columns = {}
+            for j, (rows, target) in enumerate(blocks):
+                labels = [sum(((x & m).bit_count() % 2) << i for i, m in enumerate(rows))
+                          for x in points]
+                if target in labels and len(set(labels)) > 1:
+                    columns[j] = labels
+            ids = list(columns)
+            tuples = set(zip(*columns.values())) if columns else {()}
+            together = {i: set(ids) for i in ids}
+            for mask in range(1 << len(ids)):
+                left = [j for j in range(len(ids)) if mask & (1 << j)]
+                right = [j for j in range(len(ids)) if not mask & (1 << j)]
+                left_size = len({tuple(row[j] for j in left) for row in tuples})
+                right_size = len({tuple(row[j] for j in right) for row in tuples})
+                if left_size * right_size == len(tuples):
+                    for j in left:
+                        together[ids[j]].difference_update(ids[k] for k in right)
+            expected = {frozenset(g) for g in together.values()}
+            result = count_products(width, blocks, fixed, values)
+            self.assertEqual({frozenset(g) for g in result.groups}, expected)
+            physical = truth(width, blocks, 0)
+            self.assertEqual(result.count, sum(physical[x] for x in points))
+
+    def test_many_way_relation_and_total_state_cap(self):
+        # All pairwise intersections of these first three lines are zero.
+        blocks = [((3,), 1), ((5,), 0), ((6,), 1), ((16,), 0)]
+        self.assertEqual(count_products(5, blocks).groups, ((0, 1, 2), (3,)))
+        # Four independently coupled pairs. Eight total states, two per group.
+        blocks = []
+        for j in range(4):
+            a, b, c = (1 << (3 * j + i) for i in range(3))
+            blocks.extend([((a, b), 3), ((a, c), 3)])
+        low = count_products(12, blocks, max_states=7)
+        self.assertEqual((low.count, low.states_needed, low.states_visited), (None, 8, 0))
+        result = count_products(12, blocks, max_states=8)
+        self.assertEqual((result.route, result.states_visited), ("components", 8))
+        self.assertEqual(result.count, sum(truth(12, blocks, 0)))
+        self.assertIsNone(count_products(12, blocks, max_states=8, split_components=False).count)

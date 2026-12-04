@@ -16,6 +16,8 @@ For a single degree-three Boolean predicate, the cubic part of an XOR of two aff
 
 For conditional counts given the block masks, let $h$ be the sum of the surviving local ranks minus their joint rank $r$. Independent blocks need one character, and the general enumeration uses $2^{\min(h,r)}$ states. If one parity occurs in $h+1$ block spaces, a polynomial recognition step finds it and two branches give the exact count even for unbounded $h$. Stars and separate pairs can have the same $h$ and different separator behavior. Exact counting on the full conditioned family is #P-hard. [Cost partition and same-rank experiments](cubic-block-completion-counts.md)
 
+The finest partition of those blocks into independent linear spans is unique and recoverable in polynomial time. With $g$ components and maximum component exponent $w=\max_G\min(r_G,h_G)$, exact counting from the supplied recipe takes at most $g2^w$ enumeration states plus polynomial preprocessing and work per state. One additional physical pin can merge all groups. The planted family shows that a two-entry interface can still suffice when the generating partition is known. [Partition proof and withheld-group controls](cubic-block-components.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

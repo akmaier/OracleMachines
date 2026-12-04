@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after counting across a hidden shared parity
+## Current priority after recovering independent block groups
+
+The counter recovers the finest partition of the supplied blocks into groups with independent linear spans, even after the physical coordinates and local bases change. The three archived matching misses now cost 27 states each. One extra pin touching 10 of 128 pairs costs 2,284 states. Touching 11 costs 4,330 and exceeds the same cap. A reference with the planted partition needs only two signed totals even if the pin touches every pair. [Proof, exact partitions and costs](cubic-block-components.md)
+
+**Next conjecture.** Recover a cut with a one-bit linear interface from the final restricted block masks when a crossing relation makes the direct-sum partition trivial. Withhold the previous partition and the crossing equation. Verify candidate cuts by the intersection dimension of their spans, then compare cut acquisition and conditional counting with the direct-sum counter and the supplied-partition reference. Include controls with two independent crossing equations and measure recursion depth separately from interface width.
+
+## Earlier priority after counting across a hidden shared parity
 
 The conditional counter now measures joint rank and the number of independent relations between blocks. It recognizes when a single hidden parity accounts for all these relations and then counts in two branches at every size. It found the separator on the 128-block star with 127 independent relations. Thirteen independently coupled pairs on the same number of blocks exceeded the 4,096-state cap. [Proof, equal-rank controls and acquisition costs](cubic-block-completion-counts.md)
 

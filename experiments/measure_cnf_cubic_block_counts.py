@@ -1,6 +1,7 @@
 """Replay rank-sensitive counting against exhaustive labels and a hidden-star identity."""
 from argparse import ArgumentParser
 from dataclasses import asdict
+from functools import partial
 from math import prod
 from pathlib import Path
 from random import Random
@@ -8,8 +9,13 @@ from time import perf_counter
 import json
 import tracemalloc
 
-from .cnf_cubic_block_counts import count_products, count_anf
+from . import cnf_cubic_block_counts as counts
 from . import cnf_palette_trace_pairs as pairs
+
+
+# Freeze the original whole-system baseline for the published shared-parity panel.
+count_products = partial(counts.count_products, split_components=False)
+count_anf = partial(counts.count_anf, split_components=False)
 
 
 def fixture(block_count, coupled, shape):
@@ -143,6 +149,7 @@ def main():
             record = dict(shape=shape, blocks=size, pinned=h, expected=expected, recipe=asdict(counted),
                           rank_only_states=rank_only.states_visited,
                           physical_labels=labels, exhaustive_ran=labels <= budget)
+            record["recipe"].pop("groups")
             if labels <= budget:
                 assert exhaustive(width, blocks, fixed, values) == expected
 
@@ -151,6 +158,7 @@ def main():
                 bare = count_anf(width, terms, fixed, values, max_states=budget)
                 assert bare.count == expected
                 record.update(anf_terms=len(terms), from_anf=asdict(bare))
+                record["from_anf"].pop("groups")
                 if size == 2:
                     recovered = pairs.factor_binary_pair(width, terms)
                     assert recovered is not None

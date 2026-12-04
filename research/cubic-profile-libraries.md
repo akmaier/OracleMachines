@@ -26,7 +26,7 @@ Use the least irreducible degree-$s$ polynomial in increasing order of its binar
 
 $$ L_i(e_j)=[a+is+j]^{-1},\qquad 0\le i<k,\quad 0\le j<s. $$
 
-The additions inside the brackets are integer additions. Extend these assignments by binary linearity. Try offsets $a=1,2,4$ in that order. Accept a library only after exact binary elimination gives full cubic rank. If all three fail, the public generator uses the proved power cover below. The search for an irreducible modulus fixes a reproducible arithmetic convention for the census. Its trial count is saved separately. The solver itself takes the field multiplication law as input. A library obtained in one field basis can be transported through any invertible binary re-encoding of the chart.
+The additions inside the brackets are integer additions. Extend these assignments by binary linearity. Try offsets $a=1,2,4$ in that order. Accept a library only after exact binary elimination gives full cubic rank. If all three fail, the public generator uses the power cover below at odd widths and the subsequent two-term subfield construction at even widths. [Even-width fallback and its optimality class](subfield-cubic-profiles.md) The search for an irreducible modulus fixes a reproducible arithmetic convention for the census. Its trial count is saved separately. The solver itself takes the field multiplication law as input. A library obtained in one field basis can be transported through any invertible binary re-encoding of the chart.
 
 | Width | 4 | 8 | 11 | 12 | 16 | 22 | 32 | 40 | 44 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

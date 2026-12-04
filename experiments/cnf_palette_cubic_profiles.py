@@ -226,7 +226,7 @@ def reciprocal_profiles(s,k,offset,mul,unit):
 
 
 def universal_chart(s,mul,*,observe=None):
-    """Try a bounded, reproducible family at the general lower bound, then use a proved pure cover."""
+    """Try reciprocal profiles at the lower bound, then use a proved cover for this width."""
     k = mark_lower_bound(s)
     unit = field_unit(s,mul)
     for offset in (1,2,4):
@@ -236,6 +236,9 @@ def universal_chart(s,mul,*,observe=None):
         if not chart.checks:
             return chart,('reciprocal',offset)
         del chart
+    if s%2==0:
+        from .cnf_palette_binomial_profiles import subfield_chart
+        return subfield_chart(s,mul),('subfield',0)
     bases = frobenius_basis(s,mul)
     powers = pure_powers(s)
     chart = PowerChart([bases[d] for d in powers],bases,[(unit,d) for d in powers],unit,mul)
@@ -256,15 +259,73 @@ def trace_duals(gram):
     return [v >> s for v in rows]
 
 
+def cubic_spectrum(terms,s,mul,conjugates,routes):
+    """Contract an ANF's alternating cubic tensor with one trace-dual column first."""
+    n = [[0]*s for _ in range(s)]
+    dual = conjugates[0]
+    low = set()
+    for term in terms:
+        if term<0 or term.bit_length()>s or term.bit_count()>3:
+            raise ValueError('expected cubic ANF in the supplied selector coordinates')
+        if term.bit_count()<3:
+            low.symmetric_difference_update((term,))
+            continue
+        first = term & -term
+        rest = term ^ first
+        second = rest & -rest
+        a,b,c = first.bit_length()-1,second.bit_length()-1,(rest^second).bit_length()-1
+        for x,y,z in ((a,b,c),(b,c,a),(c,a,b)):
+            n[x][y] ^= dual[z]
+            n[y][x] ^= dual[z]
+    row_cache = {}
+    coeffs = []
+    for d,j,_,_ in routes:
+        if d not in row_cache:
+            vec = conjugates[d]
+            row = [0]*s
+            for i,entries in enumerate(n):
+                for h,v in enumerate(entries):
+                    if v:
+                        row[h] ^= mul(vec[i],v)
+            row_cache[d] = row
+        value = 0
+        for x,y in zip(row_cache[d],conjugates[j]):
+            if x:
+                value ^= mul(x,y)
+        coeffs.append(value)
+    return coeffs,low
+
+
+def match_selector(low,axes,factors,rows,trace_mask,mul):
+    # Match the free selector on all weight-zero, one and two inputs.
+    singles = []
+    for i,x in enumerate(axes):
+        v = 0
+        for left,right in zip(factors,rows):
+            v ^= mul(left[i],right[i])
+        single = (mul(x,v)&trace_mask).bit_count()%2
+        singles.append(single)
+        if single:
+            low.symmetric_difference_update((x,))
+        for j in range(i):
+            t = x|(1 << j)
+            v = 0
+            for left,right in zip(factors,rows):
+                v ^= mul(left[i]^left[j],right[i]^right[j])
+            if ((mul(t,v)&trace_mask).bit_count()^single^singles[j])&1:
+                low.symmetric_difference_update((t,))
+    return sorted(low)
+
+
 class PowerChart:
     """Direct trace-orbit decoder for scaled Frobenius profiles in an arbitrary binary basis."""
     @classmethod
-    def recognize(cls,profiles,s,mul):
+    def recognize(cls,profiles,s,mul,*,unit=None,bases=None):
         if s<4:
             raise ValueError('at least four selectors are required')
         profiles = tuple(tuple(row) for row in profiles)
-        unit = field_unit(s,mul)
-        bases = frobenius_basis(s,mul)
+        unit = field_unit(s,mul) if unit is None else unit
+        bases = frobenius_basis(s,mul) if bases is None else bases
         specs = identify_powers(profiles,bases,unit,mul)
         if any(spec is None for spec in specs):
             return None
@@ -300,41 +361,7 @@ class PowerChart:
         self.rank = sum(comb(s,k) for k in range(4))-self.codimension
 
     def spectrum(self,terms):
-        """Contract an ANF's alternating cubic tensor with one trace-dual column first."""
-        s,mul = self.s,self.mul
-        n = [[0]*s for _ in range(s)]
-        dual = self.conjugates[0]
-        low = set()
-        for term in terms:
-            if term<0 or term.bit_length()>s or term.bit_count()>3:
-                raise ValueError('expected cubic ANF in the supplied selector coordinates')
-            if term.bit_count()<3:
-                low.symmetric_difference_update((term,))
-                continue
-            first = term & -term
-            rest = term ^ first
-            second = rest & -rest
-            a,b,c = first.bit_length()-1,second.bit_length()-1,(rest^second).bit_length()-1
-            for x,y,z in ((a,b,c),(b,c,a),(c,a,b)):
-                n[x][y] ^= dual[z]
-                n[y][x] ^= dual[z]
-        row_cache = {}
-        coeffs = []
-        for d,j,_,_ in self.routes:
-            if d not in row_cache:
-                vec = self.conjugates[d]
-                row = [0]*s
-                for i,entries in enumerate(n):
-                    for h,v in enumerate(entries):
-                        if v:
-                            row[h] ^= mul(vec[i],v)
-                row_cache[d] = row
-            value = 0
-            for x,y in zip(row_cache[d],self.conjugates[j]):
-                if x:
-                    value ^= mul(x,y)
-            coeffs.append(value)
-        return coeffs,low
+        return cubic_spectrum(terms,self.s,self.mul,self.conjugates,self.routes)
 
     def solve(self,terms):
         spectrum,low = self.spectrum(terms)
@@ -349,28 +376,50 @@ class PowerChart:
             c = mul(inverse,coefficient)
             for i,x in enumerate(self.bases[j]):
                 rows[slot][i] ^= mul(c,x)
-        # Match the free selector on all weight-zero, one and two inputs.
-        singles = []
-        for i,x in enumerate(self.bases[0]):
-            v = 0
-            for left,right in zip(self.factors,rows):
-                v ^= mul(left[i],right[i])
-            single = (mul(x,v)&self.trace_mask).bit_count()%2
-            singles.append(single)
-            if single:
-                low.symmetric_difference_update((x,))
-            for j in range(i):
-                t = x|(1 << j)
-                v = 0
-                for left,right in zip(self.factors,rows):
-                    v ^= mul(left[i]^left[j],right[i]^right[j])
-                if ((mul(t,v)&self.trace_mask).bit_count()^single^singles[j])&1:
-                    low.symmetric_difference_update((t,))
-        return dict(selector_terms=sorted(low),right_slopes=rows)
+        selector = match_selector(low,self.bases[0],self.factors,rows,self.trace_mask,mul)
+        return dict(selector_terms=selector,right_slopes=rows)
 
 
 def prepare_chart(profiles,s,mul):
-    """Recognize unlabeled pure factors if possible, otherwise factor the general cubic map."""
+    """Choose a decoder for the supplied maps in their original binary coordinates."""
+    if s<4:
+        raise ValueError('at least four selectors are required')
     profiles = tuple(tuple(row) for row in profiles)
-    pure = PowerChart.recognize(profiles,s,mul)
-    return pure if pure is not None else CubicChart(profiles,s,mul)
+    unit = field_unit(s,mul)
+    bases = frobenius_basis(s,mul)
+    pure = PowerChart.recognize(profiles,s,mul,unit=unit,bases=bases)
+    if pure is not None:
+        return pure
+    from .cnf_palette_binomial_profiles import BinomialChart
+    sparse = BinomialChart.recognize(profiles,s,mul,unit=unit,bases=bases)
+    return sparse if sparse is not None else CubicChart(profiles,s,mul,unit=unit)
+
+
+def obstruction_matrix(s, check):
+    """Contract a physical binary cubic parity check with the field coordinate vector."""
+    if s < 4 or check < 0 or check.bit_length() > comb(s, 3):
+        raise ValueError('invalid cubic parity check')
+    matrix = [[0] * s for _ in range(s)]
+    for bit, (a, b, c) in enumerate(combinations(range(s), 3)):
+        if (check >> bit) & 1:
+            matrix[b][c] ^= 1 << a
+            matrix[a][c] ^= 1 << b
+            matrix[a][b] ^= 1 << c
+    for i in range(s):
+        for j in range(i):
+            matrix[i][j] = matrix[j][i]
+    return matrix
+
+
+def obstruction_response(matrix, profile, mul):
+    """All entries vanish exactly when this mark preserves the given parity check."""
+    if len(profile) != len(matrix):
+        raise ValueError('the matrix and profile must have the same width')
+    result = []
+    for row in matrix:
+        value = 0
+        for a, b in zip(row, profile):
+            if a and b:
+                value ^= mul(a, b)
+        result.append(value)
+    return result

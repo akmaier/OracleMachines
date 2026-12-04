@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after minimizing the cubic profile library
+## Current priority after separating sparse and unrestricted profiles
+
+At width 22 three unrestricted marks cover every cubic target. Every three-mark library reducible to two-term profiles misses at least 22 binary dimensions, regardless of coefficients. Four two-term marks suffice. For every even width from eight onward the exact minimum among arbitrary four-element-subfield-linear marks is $\lfloor s/4\rfloor-1$. A single spanning-tree rule attains it and transports witnesses through hidden changes of basis. [All-width proof, exhaustive width-22 obstruction and measured costs](subfield-cubic-profiles.md)
+
+**Next conjecture.** Can two binomial marks and one trinomial attain full cubic rank at width 22? Contract the binomial graph, project the trinomial columns onto its remaining components and test their joint rank. Seek a uniform construction beating the subfield count on growing widths or a support obstruction independent of weights. A vanished old parity check alone gives insufficient evidence for coverage. Charge support recognition, graph construction, the residual fit and original-coordinate witness reconstruction.
+
+## Earlier priority after minimizing the cubic profile library
 
 For every selector width from 4 through 44, the exact minimum number of fixed one-sided marks attains a strengthened dimension bound. Width 44 needs eight marks plus one spare pair. A deterministic generator tries three reciprocal maps and has a proved all-width Frobenius fallback. Within the pure Frobenius class the exact minimum is known at every width. Mixed maps can save further marks. [Proofs, negative cases, original-coordinate witnesses and costs](cubic-profile-libraries.md)
 

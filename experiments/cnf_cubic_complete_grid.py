@@ -1,4 +1,4 @@
-"""Polynomial exact counts on verified complete grids of supplied cubic factors."""
+"""Verified grid charts and signed counts for complete grids of cubic factors."""
 from dataclasses import dataclass
 
 from .cnf_palette_cyclic_minor import binary_basis
@@ -54,12 +54,20 @@ def _zero_weights(size, negatives):
 
 
 def grid_axes(spaces, choices, dimension):
-    """Verify one cell per axis pair and a full independent basis of the dependency dual."""
+    """Return the two sizes and character basis for a complete grid."""
+    chart = grid_chart(spaces, choices, dimension, allow_holes=False)
+    return chart[:3] if chart is not None else None
+
+
+def grid_chart(spaces, choices, dimension, allow_holes):
+    """Verify distinct cells and independent axes, returning the disjoint missing rectangles."""
     if choices.status != "resolved" or len(choices.alternatives) != 1 or choices.cover_count != 2:
         return None
     left, right = choices.alternatives[0]
     r, c = len(left), len(right)
-    if min(r, c) < 2 or r * c != len(spaces) or 1 + r + c != dimension:
+    if min(r, c) < 2 or 1 + r + c != dimension or r * c < len(spaces):
+        return None
+    if r * c != len(spaces) and not allow_holes:
         return None
     common = set(spaces[0])
     for space in spaces[1:]:
@@ -69,18 +77,35 @@ def grid_axes(spaces, choices, dimension):
     u = common.pop()
     axes = [u]
     labels = [[] for _ in spaces]
-    for axis, groups in enumerate((left, right)):
+    for groups in (left, right):
         for i, group in enumerate(groups):
             plane = set(spaces[group[0]])
             for j in group:
                 plane.intersection_update(spaces[j])
-                labels[j].append((axis, i))
+                labels[j].append(i)
             if len(plane) != 3 or u not in plane:
                 return None
             axes.append(min(plane - {u}))
     basis = binary_basis(axes)
-    if len(basis) != dimension or len(set(map(tuple, labels))) != r * c:
+    if len(basis) != dimension or len(set(map(tuple, labels))) != len(labels):
         return None
     # Every block contains u and both incident representatives. Independence and
     # the three-factor limit make these its entire response space.
-    return r, c, basis
+    holes = ()
+    if r * c != len(spaces):
+        missing = [(1 << c) - 1] * r
+        for i, j in labels:
+            missing[i] ^= 1 << j
+        by_columns = {}
+        used = 0
+        for i, columns in enumerate(missing):
+            if not columns:
+                continue
+            if columns not in by_columns:
+                if columns & used:
+                    return None
+                used |= columns
+                by_columns[columns] = 0
+            by_columns[columns] |= 1 << i
+        holes = tuple((rows, columns) for columns, rows in by_columns.items())
+    return r, c, basis, holes

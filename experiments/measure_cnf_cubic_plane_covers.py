@@ -1,18 +1,23 @@
 """Reproduce the plane-incidence cover experiment from shuffled final factor masks."""
 from argparse import ArgumentParser
+from functools import partial
 from itertools import product
 from math import comb, prod
 from pathlib import Path
 from random import Random
 import json
 
-from .cnf_cubic_block_counts import _group_plan, _plan, _plane_supports, count_products
+from .cnf_cubic_block_counts import _group_plan, _plan, _plane_supports, count_products as current_counter
 from .cnf_cubic_plane_covers import cheapest_cover, cover_choices
 from .cnf_palette_cyclic_minor import binary_basis
 from .measure_cnf_cubic_block_counts import exhaustive, profile
 from .measure_cnf_cubic_block_interfaces import fold, verify_certificate
 from .measure_cnf_cubic_response_planes import check_archives, encode, fixture, spaces_of
 from .measure_cnf_cubic_short_relations import membership
+
+
+# Reproduce the original complete-grid experiment after adding the hole counter.
+count_products = partial(current_counter, grid_holes=False)
 
 
 def signed_profile(blocks, side):

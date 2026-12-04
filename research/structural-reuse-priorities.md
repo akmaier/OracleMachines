@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after counting hidden complete grids
+## Current priority after counting grids with missing rectangles
+
+A single polynomial recurrence counts hidden grids whose missing cells form vertex-disjoint rectangles, including growing matchings and mixed stars. A perfect matching uses at most four signed types at any size. With all four present, the recovered 33 × 33 case costs 3,919 steps and the 34 × 34 case costs 4,151 against a 4,096-step cap. Two missing graphs with the same degree sequences give different exact counts. [All-size argument, matched budgets and counterexamples](cubic-grid-holes.md)
+
+**Next conjecture.** Extend the missing-edge calculation to forests where adjacent rows have overlapping, unequal missing neighborhoods. Test whether a message carrying one boundary bit and a partial zero count suffices. Recover the forest from the shuffled masks, vary path length and branching depth, and then add a cycle. Charge acquisition, convolutions, retained coefficients, and end-to-end checking against rectangle and flat-interface counting.
+
+## Earlier priority after counting hidden complete grids
 
 Two-coloring recovered the missing row and column partitions. For complete rectangular grids, grouping character assignments by their row and column zero counts produced a uniform polynomial model counter. On a hidden 32-by-32 grid it used 1,189 counting steps. Every balanced cell decomposition of the same input has a cut with at least 33 independent boundary bits. [Recognition, counting identity, restricted lower bound and controls](cubic-plane-covers.md)
 

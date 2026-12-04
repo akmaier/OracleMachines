@@ -26,6 +26,8 @@ With two internal checks per group a fixed rule recovers memberships whenever th
 
 On the complete $r\times c$ cubic grid the incidence sets of shared planes reveal both partitions by two-coloring. With the common character bit zero, a pair of zero counts $i,j$ determines the local weight through $ij$. All $(r+1)(c+1)$ weights can be summed in polynomial time even as both dimensions grow. Every balanced decomposition has a cut of dimension at least $1+\min(r,c)$, an exponential obstacle for explicit boundary tables on squares. The same input thus separates two precisely specified counting schemes. [Proof and independent physical counts](cubic-plane-covers.md)
 
+The same chart also admits a polynomial count when the missing cells form vertex-disjoint rectangles. A perfect matching needs at most four signed endpoint types at any size. With all four present the recurrence costs 3,919 steps at side 33 and 4,151 at side 34. This gives an explicit family where a fixed number of types suffices while the work of applying them grows. Two missing graphs with identical degree sequences give different exact answers, which rules out using degrees alone for general grids. [Recurrence, cost formula and counterexample](cubic-grid-holes.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

@@ -32,6 +32,48 @@ def truth_to_anf(bits, width):
 
 
 class CubicBlockCounts(TestCase):
+    def test_missing_rectangles_against_every_affine_phase(self):
+        from experiments.cnf_cubic_grid_holes import hole_grid_plan
+
+        for r, c, holes in (
+            (3, 3, [(1, 4), (2, 1), (4, 2)]),
+            (4, 5, [(3, 1), (4, 6)]),
+            (5, 4, [(3, 3), (12, 4)]),
+        ):
+            cells = [(1 << i, 1 << j) for i in range(r) for j in range(c)
+                     if not any(left & (1 << i) and right & (1 << j) for left, right in holes)]
+            size = 1 << (1 + r + c)
+            spectrum = []
+            for word in range(size):
+                zero_cells = sum(not (word & 1 or (word >> 1) & row or (word >> (1 + r)) & col)
+                                 for row, col in cells)
+                spectrum.append((-2)**len(cells) * (-3)**zero_cells)
+            # Transform the literal cell weights, yielding one answer for every sign pattern.
+            span = 1
+            while span < size:
+                for start in range(0, size, 2 * span):
+                    for j in range(start, start + span):
+                        a, b = spectrum[j], spectrum[j + span]
+                        spectrum[j], spectrum[j + span] = a + b, a - b
+                span *= 2
+            for phase, total in enumerate(spectrum):
+                self.assertEqual(hole_grid_plan(r, c, phase, holes).bias() * size, total)
+
+    def test_matching_holes_at_budget_with_pins_and_a_free_bit(self):
+        from experiments.measure_cnf_cubic_plane_covers import grid_system
+
+        n, blocks, _, _, expected, _ = grid_system([(8, 8)], "holes", 0, 9, 5119)
+        capped = count_products(n, blocks, max_states=4096, grid_holes=False)
+        self.assertEqual((capped.count, capped.states_needed), (None, 8704))
+        fit = count_products(n, blocks, max_states=4096)
+        self.assertEqual((fit.count, fit.route, fit.states_visited), (expected, "grid_hole_weights", 316))
+        below = count_products(n, blocks, max_states=315)
+        self.assertEqual((below.count, below.states_needed, below.states_visited), (None, 316, 0))
+        pin = 1 << n
+        lifted = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in blocks]
+        fixed = count_products(n + 2, lifted, pin, pin, constant=1, max_states=316)
+        self.assertEqual((fixed.count, fixed.states_visited), (2 * ((1 << n) - expected), 316))
+
     def test_complete_grid_weights_in_physical_coordinates(self):
         from experiments.measure_cnf_cubic_plane_covers import grid_system
         for side in range(32):

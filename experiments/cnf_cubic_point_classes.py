@@ -6,6 +6,45 @@ from math import comb, prod
 from .cnf_cubic_complete_grid import _zero_weights
 
 
+def signed_neighbors(k, pairs, pair_phase):
+    neighbors = [0] * k
+    sign_bytes = pair_phase.to_bytes((len(pairs)+7)//8, "little")
+    for j, pair in enumerate(pairs):
+        if sign_bytes[j//8] & (1 << (j % 8)):
+            u = pair & -pair
+            v = pair ^ u
+            neighbors[u.bit_length()-1] |= v
+            neighbors[v.bit_length()-1] |= u
+    return neighbors
+
+
+def pair_powers(k, background):
+    # The two leading units serve unattainable endpoint counts at i = 0,1.
+    regular, flipped = [1, 1], [1, 1]
+    power = 1
+    for _ in range(k + 1):
+        regular.append(power + background)
+        flipped.append(power - background)
+        power *= -3
+    return regular, flipped
+
+
+def pair_term(k, i, exceptions, one, two, term, regular, flipped):
+    exceptional = (exceptions - two - one, one, two)
+    classes = (comb(k-i, 2), i*(k-i), comb(i, 2))
+    for d, (n, e) in enumerate(zip(classes, exceptional)):
+        term *= regular[i-d+2]**(n-e)
+        term *= flipped[i-d+2]**e
+    return term
+
+
+def normalized_pair_bias(k, scalar, common):
+    pairs = comb(k, 2)
+    bias, remainder = divmod((-2)**(pairs * (k-2)) * (scalar + common), 1 << (1+k+pairs))
+    assert remainder == 0
+    return bias
+
+
 def twin_classes(neighbors):
     """Return the maximal classes whose transpositions preserve the signed edges."""
     opened, closed = {}, {}
@@ -51,13 +90,7 @@ class PointClassPlan:
 
     def bias(self):
         k = self.points
-        # The two leading units serve unattainable endpoint counts at i = 0,1.
-        regular, flipped = [1, 1], [1, 1]
-        power = 1
-        for _ in range(k + 1):
-            regular.append(power + self.background)
-            flipped.append(power - self.background)
-            power *= -3
+        regular, flipped = pair_powers(k, self.background)
         scalar = 0
         for profile in product(*self.supports):
             zeros = [z for z, _ in profile]
@@ -67,28 +100,14 @@ class PointClassPlan:
             two = sum(comb(zeros[a], 2) for a in self.interiors)
             two += sum(zeros[a]*zeros[b] for a, b in self.crossings)
             one = degree_sum - 2*two
-            exceptional = (self.exceptions - two - one, one, two)
-            classes = (comb(k-i, 2), i*(k-i), comb(i, 2))
-            for d, (n, e) in enumerate(zip(classes, exceptional)):
-                term *= regular[i-d+2]**(n-e)
-                term *= flipped[i-d+2]**e
+            term = pair_term(k, i, self.exceptions, one, two, term, regular, flipped)
             scalar += term
-        pairs = comb(k, 2)
-        bias, remainder = divmod((-2)**(pairs * (k-2)) * (scalar + self.common), 1 << (1+k+pairs))
-        assert remainder == 0
-        return bias
+        return normalized_pair_bias(k, scalar, self.common)
 
 
-def point_class_plan(k, point_phase, pairs, pair_phase, common):
+def point_class_plan(k, point_phase, pairs, pair_phase, common, *, neighbors=None):
     """Compile the quotient of a verified pair-incidence chart without labeled classes."""
-    neighbors = [0] * k
-    sign_bytes = pair_phase.to_bytes((len(pairs)+7)//8, "little")
-    for j, pair in enumerate(pairs):
-        if sign_bytes[j//8] & (1 << (j % 8)):
-            u = pair & -pair
-            v = pair ^ u
-            neighbors[u.bit_length()-1] |= v
-            neighbors[v.bit_length()-1] |= u
+    neighbors = signed_neighbors(k, pairs, pair_phase) if neighbors is None else neighbors
     groups = twin_classes(neighbors)
     reps = [group & -group for group in groups]
     rows = [neighbors[rep.bit_length()-1] for rep in reps]

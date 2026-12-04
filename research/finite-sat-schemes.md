@@ -34,6 +34,8 @@ The dispatcher now recovers that pair-incidence chart and sums out the symmetric
 
 The counter also recovers the maximal classes of points with identical signs to every third point. For a fixed number of classes it sums a polynomial number of signed class-weight profiles, even after a fixed number of arbitrary pair flips. A negative clique plus a perfect matching to an independent set has only singleton classes and forces this loop through exponentially many profiles. Simultaneously permuting matched pairs still gives a polynomial count with the pairing supplied. [Recognized family and boundary for independent point swaps](cubic-point-classes.md)
 
+The simultaneous-pair scheme now recovers its own matching. Degree and adjacency checks certify both shores, and four joint phase types suffice for a polynomial exact count even with unmatched points. Every point phase on eight perfect pairs fits the 4,096-step cap. A second disjoint matching can invalidate both single-partner descriptions. Ordering the resulting cross cycles still gives a polynomial physical verifier with two boundary bits. [Matching proof, complete small phase census and limits](cubic-matched-pairs.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

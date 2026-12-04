@@ -1,0 +1,61 @@
+# Recovering and counting interchangeable matched pairs
+
+**One uniform rule recovered the matching and counted all 65,536 point-phase assignments on an eight-pair chart within 4,096 coefficient steps.** The range was 1,277–4,005 steps. Independently transforming the physical parity sum checked every labeled assignment. On the shuffled 16-point input with all point phases positive, the old dispatcher priced 6,488,149 steps. The new route returned the same exact count in 3,461. [Measurement artifact](../experiments/results/cnf-cubic-matched-pairs/build.json) · [Earlier point-class boundary](cubic-point-classes.md)
+
+## Certificate from the physical input
+
+The input consists of physical masks and affine targets for an XOR of cubic products. The existing certificate first recovers the grid and the signed complete-pair chart. In the graph on its $k$ points, take either sign as the foreground. Seek a foreground clique of size $L\ge3$, an independent shore of size $R$, and a nonempty matching of $m$ foreground edges between them. The case $m=0$ already has a point-class plan. Both shores may contain unmatched vertices. When $L=R=m$ this is the graph known as a thin spider, with its complement covered by exchanging the signs. [Graph terminology](https://arxiv.org/pdf/1504.05322#page=3) · [Pair-incidence recovery](cubic-pair-signs.md)
+
+Every clique point has degree at least two, and every independent point has degree at most one. These inequalities determine the candidate shores uniquely for the chosen sign. Check every clique row against the entire proposed clique, check that the other shore has no internal edges, and read at most one cross neighbor on either side. An accepted matching is consequently exact. The two sign orientations reuse the signed adjacency masks. Regression tests compared the returned clique and partners against a separate enumeration of all allowed constructions on **every one of the 32,768 six-point sign graphs**, in both colors. [Recognizer and counter](../experiments/cnf_cubic_matched_pairs.py) · [Tests](../solver/test_cnf_cubic_block_counts.py)
+
+The complete matching permits every simultaneous permutation of its pairs. Separate clique and independent degrees distinguish the shores, so these permutations are exactly the graph automorphisms when $m=L=R\ge3$. At uniform point phase the four counts of pairs with neither endpoint zero, just the clique endpoint zero, just the independent endpoint zero, or both zero thus index exactly $\binom{m+3}{3}$ assignment orbits. Individual point swaps alone give $2^{2m}$ profiles. This comparison concerns the representations and allows further coincidences between the numerical weights of different orbits.
+
+## Counting arbitrary point phases
+
+For $n$ points with $p$ negative phases, let $W(n,p,z)$ be the coefficient of $X^z$ in $(X-1)^p(X+1)^{n-p}$. It sums the signs of all assignments with exactly $z$ zeros. The implementation uses the same signed binomial recurrence as the grid and point-class plans. [Shared recurrence](../experiments/cnf_cubic_complete_grid.py)
+
+Choose either endpoint of the matching as the outer shore. Split its matched points by the phase of their inner partner. Select $a$ outer zeros in the positive-partner group and $b$ in the negative-partner group. Their signed multiplicity is the product of the two outer $W$ coefficients, allowing the outer phases in either group to be arbitrary. Put $x=a+b$ and let $q$ count all negative inner phases. The inner points paired to outer zeros have size $x$ and contain $b$ negative phases. The other inner points have size $m-x$ and contain $q-b$ negative phases. Choosing $c$ zeros in the first pool and $d$ in the second therefore multiplies the weight by
+
+$$
+W(x,b,c)\,W(m-x,q-b,d).
+$$
+
+There are $c$ matched edges with two zero endpoints, $x+c+d$ matched zero endpoints in total, and $x+d-c$ matched edges with one zero endpoint. The independent signed weight polynomials of unmatched points on the two shores supply their extra zero counts. Write $i$ for all zero points and $A$ for all zero clique points. Exactly $E_2=\binom A2+c$ foreground edges have two zero endpoints and $E_1=A(L-A)+x+d-c$ have one. The total foreground edge count is $\binom L2+m$. Those counts and $i$ suffice for the existing six powered factors and the physical normalization. This proves correctness for every size, either foreground sign and every assignment of point phases. [Shared pair product](../experiments/cnf_cubic_point_classes.py)
+
+Different $a,b$ can give the same $x$. At each $x$ the compiler prices evaluating slices directly and accumulating their coefficients into one $(c,d)$ table. A symmetry can remove rows or columns of this table. Record the multiplicities of the four ordered outer/inner phase pairs. If flipping all outer phases preserves these multiplicities, the coefficient is its own negative when $m-x$ is odd and hence vanishes. Flipping all inner phases similarly requires $c+d\equiv m\pmod2$. Flipping both requires $c+d\equiv x\pmod2$. These tests follow by pairing contributions under a permutation of the matched pairs. They also apply when unmatched points have arbitrary phases. The compiler tests the two endpoint orientations and shares the price when their phase-type histograms coincide.
+
+For a fixed $x$, a table has at most $(x+1)(m-x+1)$ entries. The cached signed rows use $O((m+1)^3+k)$ integer entries across all sizes and sign counts. There are at most $O((m+1)^2)$ slices. Let $F\le(L-m+1)(R-m+1)$ count the unmatched weight combinations. Summing slice contributions costs at most $O((m+1)^4)$ operations. Evaluating the accumulated tables costs at most $O((m+1)^3 F)$. A cheaper direct layer preserves this upper bound. Compilation, shore validation and selection are polynomial too. The pair product contains $O(k^2)$ factors with $O(k)$ bits each before aggregation, so exact integer arithmetic preserves polynomial bit complexity for this family. One table is live at a time during evaluation.
+
+## Budget boundaries and independent checks
+
+| Matched pairs | Phase histograms admitted / possible | Labeled phases admitted / possible | Lowest–highest price |
+|---:|---:|---:|---:|
+| 4 | 35 / 35 | 256 / 256 | 310–799 |
+| 6 | 84 / 84 | 4,096 / 4,096 | 968–2,032 |
+| 8 | 165 / 165 | 65,536 / 65,536 | 1,277–4,005 |
+| 9 | 16 / 220 | 960 / 262,144 | 3,453–5,465 |
+| 10 | 12 / 286 | 127,008 / 1,048,576 | 3,080–7,152 |
+| 12 | 1 / 455 | 369,600 / 16,777,216 | 3,536–11,529 |
+
+Each row covers perfect matchings with one fixed foreground graph. All weak compositions of $m$ into four phase-type counts were tested, with each histogram weighted by its multinomial number of labelings. An independently implemented physical projector added the four endpoint choices one pair at a time for every representative. At eight pairs a separate Walsh transform evaluated the literal physical subset weights for all $2^{16}$ individual phase assignments, without using the orbit formula. The artifact records a digest for each representative. [Reproduction and physical references](../experiments/measure_cnf_cubic_matched_pairs.py)
+
+Replaying the preceding 33 physical inputs raised coverage from 24 to 29 exact answers at the same cap. All five gains were on cross matchings, including two incomplete matchings. On a new mixed-phase input with shores of sizes five and seven, five matched pairs cost 2,597 steps in either shore order. In contrast, the uniform-phase 16-point input with only two matched pairs still required 9,526 steps. [Prior panel](../experiments/results/cnf-cubic-point-classes/build.json) · [Raw replay](../experiments/results/cnf-cubic-matched-pairs/build.json)
+
+When every point phase is positive and the matching is perfect, the implementation costs exactly $20\binom{m+3}{3}+2\binom{m+2}{2}+8m+7$ steps. The cubic term pays for the completed profiles. The triangular terms cover the binomial rows and prefixes shared across profiles. At eight pairs this gives 3,461 steps, and at nine it gives 4,589. In contrast, equal multiplicities of all four phase types at twelve pairs cost 3,536. Cancellations permit that larger input to fit. Incomplete matchings with the same number of points can cost more because the unmatched shore weights add another independent sum.
+
+The tariff counts binomial entries, slice and unmatched-weight construction, signed prefixes, accumulation, table initialization, parity tests on strided rows, point and edge counts, powered factors and the final sum. The implementation prices a layer without constructing its full numeric table. A quoted price includes setup of the selected plan. Comparing losing candidates and recovering the physical chart have separate timing evidence. The Gray comparator batches equal products on the supplied chart under the same arithmetic cap. The physical references have access to planted labels and report their own resources. Physical-input checks include permutation of point names, changing the physical basis, reordering factors, transposition, opposite edge signs, and a pinned coordinate with a free output multiplicity. [Timing and exact outputs](../experiments/results/cnf-cubic-matched-pairs/build.json)
+
+On the 24-point input with three pairs of each phase type, the public counter took 33.54 seconds from 6,072 encoded physical blocks. Counting on the recovered chart took 2.19 milliseconds. The previous dispatcher took 35.24 seconds to report a price above the cap. The separate benchmark that reconstructs the chart and checks it against the planted labels took 66.74 seconds. These timings identify physical chart acquisition as the main cost on this input. [Case timings](../experiments/results/cnf-cubic-matched-pairs/build.json)
+
+## Where single partners stop
+
+Starting from a perfect matching, add a second disjoint matching of foreground cross edges. Choose it to form one long alternating cycle or disjoint four-cycles. With $h\ge4$ points per shore all foreground and background degrees are at least two, so neither sign can give the required independent shore of degree at most one. Both sign graphs contain $h$-cliques. On the long cycle, the two distinct neighbors of each point also distinguish it from every other point on the same shore. Thus the independent-point loop still has $4^h$ profiles at positive point phase. Matched degrees alone cannot determine the count. The long-cycle and disjoint-square counts differed for each of $h=4,6,8$.
+
+A physical verifier with the two shores supplied can traverse each cross component. It retains the preceding selection bit and, for a cycle, its first bit. Alongside these bits it retains the number selected on each shore, the sum of their cross degrees and the number of cross edges with both endpoints selected. The latter two statistics determine the number of cross edges with one selected endpoint by double counting. Adding the known clique contribution finishes the physical sum. For maximum cross degree two these four counters have polynomial range, giving $O(k^5)$ transitions and $O(k^4)$ live entries as upper bounds. At eight points per shore the long cycle took 5,718 transitions and four squares took 4,076. Both needed two boundary bits and 235 final profiles. These transition counts precede the final physical products. A single added cross edge instead produces a four-vertex path and short matching components, with one boundary bit. The verifier reproduced the literal count on all nine path and cycle controls. [Transfer verifier and measurements](../experiments/measure_cnf_cubic_matched_pairs.py)
+
+**Next conjecture.** Recover cross components of maximum degree two and price repeated paths and cycles by their endpoint responses. When the foreground clique has at least four vertices, degree above two already identifies its candidate vertices. Verify both shores and every cross edge. Compare a long cycle with repeated four-cycles at identical degrees, including mixed phases, and test whether reusing a component response brings either case below 4,096 counting steps.
+
+~~~sh
+python3 -m experiments.measure_cnf_cubic_matched_pairs /tmp/cubic-matched-pairs.json
+python3 -m unittest solver.test_cnf_cubic_block_counts
+~~~

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering point classes
+## Current priority after recovering matched pairs
+
+On signed pair-incidence grids the counter now recovers a clique, an independent shore and a matching between them. A single signed-binomial scheme covers arbitrary point phases, unequal shores and incomplete matchings. All 65,536 point phases on eight perfect pairs fit 4,096 steps. The same budget admitted 960 of 262,144 phases on nine pairs. Adding a second matching can leave every point distinct while the cross graph still has a two-bit boundary. [All-size argument, phase census and equal-degree controls](cubic-matched-pairs.md)
+
+**Next conjecture.** Infer a clique with a cross graph of maximum degree two in either sign. Reuse component responses across repeated paths and cycles. Price acquisition, signed summaries, boundary tables and the final pair product. Compare disjoint four-cycles with one long cycle under the same budget, and test mixed point phases and a degree-three near miss.
+
+## Earlier priority after recovering point classes
 
 Hidden pair-incidence grids now have an exact counting route based on the neighborhood diversity of the signed pair graph. One rule recovers all three previously excluded dense controls, including the 16-point count in 621 steps. A bounded number of edge flips preserves polynomial coverage for a fixed number of initial classes. A growing matching of flips can make every point distinguishable, although simultaneous permutations of the pairs still give a polynomial physical sum. [Proof, equal-input comparisons and obstruction](cubic-point-classes.md)
 

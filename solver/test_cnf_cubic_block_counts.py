@@ -51,6 +51,89 @@ class CubicBlockCounts(TestCase):
             for candidate in (plan, classes):
                 self.assertEqual(((1 << n) - candidate.bias()) // 2, expected)
 
+    def test_matching_shores_against_all_six_point_graphs(self):
+        from itertools import permutations
+        from experiments.cnf_cubic_matched_pairs import matching_shores
+        from experiments.cnf_cubic_point_classes import signed_neighbors
+
+        k = 6
+        pairs = list(combinations(range(k), 2))
+        masks = [(1 << a) | (1 << b) for a, b in pairs]
+        bits = {pair: 1 << j for j, pair in enumerate(pairs)}
+        expected = {}
+        for size in range(3, k):
+            for clique in combinations(range(k), size):
+                outside = set(range(k)) - set(clique)
+                inside = sum(bits[pair] for pair in combinations(clique, 2))
+                for n in range(1, min(size, len(outside))+1):
+                    for left in combinations(clique, n):
+                        for right in permutations(outside, n):
+                            matching = tuple(zip(left, right))
+                            signs = inside | sum(bits[tuple(sorted(pair))] for pair in matching)
+                            expected[signs] = sum(1 << v for v in clique), matching
+        for signs in range(1 << len(pairs)):
+            rows = signed_neighbors(k, masks, signs)
+            self.assertEqual(matching_shores(rows, 1), expected.get(signs))
+            self.assertEqual(matching_shores(rows, -1), expected.get(signs ^ ((1 << len(pairs))-1)))
+
+    def test_matching_phases_against_physical_projector(self):
+        from experiments.cnf_cubic_matched_pairs import matched_pair_plan
+        from experiments.cnf_cubic_point_classes import signed_neighbors
+        from experiments.measure_cnf_cubic_grid_holes import physical_reference
+
+        for left, right, matched in ((3, 3, 3), (3, 4, 2)):
+            k = left+right
+            pairs = list(combinations(range(k), 2))
+            masks = [(1 << a) | (1 << b) for a, b in pairs]
+            cells = [(j, v) for j, ab in enumerate(pairs) for v in range(k) if v not in ab]
+            signs = sum(1 << j for j, (a, b) in enumerate(pairs) if b < left or (a < matched and b == left+a))
+            width = 3*len(cells)-1-k-len(pairs)
+            for pair_phase in (signs, signs ^ ((1 << len(pairs))-1)):
+                rows = signed_neighbors(k, masks, pair_phase)
+                for phase in range(1 << k):
+                    twist = (pair_phase << 1) | (phase << (len(pairs)+1))
+                    expected = physical_reference(len(pairs), k, cells, [0]*len(cells), twist, None)
+                    plan = matched_pair_plan(rows, phase, 0)
+                    self.assertEqual(((1 << width)-plan.bias())//2, expected)
+
+    def test_batching_recovers_sixteen_point_phase_boundary(self):
+        from experiments.cnf_cubic_matched_pairs import matched_pair_plan
+        from experiments.cnf_cubic_point_classes import signed_neighbors
+        from experiments.measure_cnf_cubic_pair_signs import enumerate_points
+
+        h = 8
+        k = 2*h
+        pairs = list(combinations(range(k), 2))
+        masks = [(1 << a) | (1 << b) for a, b in pairs]
+        signs = sum(1 << j for j, (a, b) in enumerate(pairs) if b < h or b == h+a)
+        rows = signed_neighbors(k, masks, signs)
+        width = 3*len(pairs)*(k-2)-len(pairs)-k-1
+        for types, cost in (((0, 1, 1, 1, 1, 2, 2, 3), 4005), ((0, 0, 1, 1, 2, 2, 3, 3), 1277)):
+            phase = sum(((t & 1) << i) | ((t >> 1) << (h+i)) for i, t in enumerate(types))
+            plan = matched_pair_plan(rows, phase, 0)
+            self.assertEqual(plan.states, cost)
+            self.assertTrue(any(layer.columns for layer in plan.layers))
+            expected = enumerate_points(k, masks, phase, signs, 0)[0]
+            self.assertEqual(((1 << width)-plan.bias())//2, expected)
+
+    def test_recovered_matching_budget_and_lifting(self):
+        from experiments.measure_cnf_cubic_pair_signs import pair_fixture
+        from experiments.measure_cnf_cubic_point_classes import paired_reference
+
+        h = 4
+        edges = set(combinations(range(h), 2)) | {(v, h+v) for v in range(h)}
+        f = pair_fixture(2*h, edges, False, 0, 0, 19, transpose=True)
+        expected, _ = paired_reference(h)
+        fit = count_products(f.width, f.blocks, max_states=4096)
+        self.assertEqual((fit.count, fit.route), (expected, "matched_pair_weights"))
+        cost = fit.states_visited
+        miss = count_products(f.width, f.blocks, max_states=cost-1)
+        self.assertEqual((miss.count, miss.states_needed, miss.states_visited), (None, cost, 0))
+        pin = 1 << f.width
+        lifted = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in f.blocks]
+        fixed = count_products(f.width+2, lifted, pin, pin, constant=1, max_states=cost)
+        self.assertEqual((fixed.count, fixed.route, fixed.states_visited), (2*((1 << f.width)-expected), fit.route, cost))
+
     def test_twin_classes_match_every_point_transposition(self):
         from experiments.cnf_cubic_point_classes import twin_classes
 

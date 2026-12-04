@@ -20,7 +20,7 @@ from .measure_cnf_cubic_response_planes import encode
 
 CAP = 4096
 # Preserve the published baseline before point-class routing.
-count_products = partial(current_counter, point_classes=False)
+count_products = partial(current_counter, point_classes=False, matched_pairs=False)
 
 
 def physical_classes(k, pair_phase, point_phase, common, groups):

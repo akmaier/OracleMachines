@@ -1,5 +1,6 @@
 """Recover signed point classes from shuffled cubic masks and test their counting boundary."""
 from argparse import ArgumentParser
+from functools import partial
 from hashlib import sha256
 from itertools import combinations
 from math import comb, prod
@@ -8,12 +9,16 @@ from random import Random
 from time import perf_counter
 import json
 
-from .cnf_cubic_block_counts import count_products
+from .cnf_cubic_block_counts import count_products as current_counter
 from .cnf_cubic_pair_signs import pair_incidence, pair_sign_plan
 from .cnf_cubic_point_classes import point_class_plan
 from .measure_cnf_cubic_block_counts import profile
 from .measure_cnf_cubic_grid_holes import inspect_incidence, physical_reference
 from .measure_cnf_cubic_pair_signs import CAP, enumerate_points, pair_fixture, physical_classes
+
+
+# Preserve the published portfolio before matched-pair routing.
+count_products = partial(current_counter, matched_pairs=False)
 
 
 def independent_partition(k, edges):
@@ -66,8 +71,7 @@ def digest(answer):
     return sha256(answer.to_bytes((answer.bit_length()+7)//8, "big")).hexdigest()
 
 
-def measure(k, pattern, point_phase=0, flips=0, seed=5119, transpose=False, invert=False, timed=False,
-            permutation_seed=None):
+def panel_edges(k, pattern, flips):
     half = k//2
     edges = set(combinations(range(half), 2))
     if pattern == "two cliques":
@@ -86,6 +90,13 @@ def measure(k, pattern, point_phase=0, flips=0, seed=5119, transpose=False, inve
         edges.update((a, half+a) for a in range(flips))
     elif pattern != "clique":
         raise ValueError(pattern)
+    return edges
+
+
+def measure(k, pattern, point_phase=0, flips=0, seed=5119, transpose=False, invert=False, timed=False,
+            permutation_seed=None):
+    half = k//2
+    edges = panel_edges(k, pattern, flips)
     if permutation_seed is not None:
         permutation = Random(permutation_seed).sample(range(k), k)
         edges = {tuple(sorted((permutation[u], permutation[v]))) for u, v in edges}

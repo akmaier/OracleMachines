@@ -78,7 +78,8 @@ def select_slots(defects,copies,meter,*,allow_two=False,prefer_three=False):
     return ((single+double)[:count] if available else []),occupied
 
 
-def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=False, syndrome_rank=5, four_columns=False, classified_only=False):
+def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=False, syndrome_rank=5,
+         four_columns=False, classified_only=False, cubic_quotient=False):
     """Return delta slopes from a feasible syndrome assignment; word has zero syndrome.
 
     Three one-sided pairs use the core plane. For mixed quadratic defects,
@@ -121,13 +122,17 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=F
     independent = False
     if free_low:
         meter.reserve(800+n*100+12*(1+max(slots)//10))
+        classify = n==2 and (four_columns or cubic_quotient)
         proof = low_characters.certificate(base,slots,tables,meter,syndrome_rank=syndrome_rank,
-                                           classify_support=four_columns and n==2)
+                                           classify_support=classify)
         if proof is None:
             return None
-        if four_columns and n==2:
-            if proof['cubic_rank']==18 and set(proof['intrinsic_support'])<={6,10,18,34}:
-                return cubic_row.lift(word,base,slots,tables,checks,meter)
+        if classify:
+            if set(proof['intrinsic_support'])<={6,10,18,34}:
+                missing = 18-proof['cubic_rank']
+                if not missing or (cubic_quotient and proof['rank_without_diagonal']==12):
+                    return cubic_row.lift(word,base,slots,tables,checks,meter,missing=missing,
+                                          syndrome_column=proof['exponent_18_column'])
             independent = proof['four_independent']
             if classified_only and not independent:
                 return None

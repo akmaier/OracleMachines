@@ -49,3 +49,5 @@ The replay constructed and checked the separating update on 320 prefix pairs at 
 * **Dependent columns.** Taking $d_{34}=d_6$ with $d_6,d_{10},d_{18}$ independent leaves only 17 cubic bits from the low correction. One saved target declined after eight trials, then attained its one-miss optimum on the second trial after exchanging the two sides of the first physical pair. Its lifted witness was also checked in the original coordinates. The next question is whether the spare freedom in the power-4 correction always recovers that missing bit. A fifth nonzero exponent and unbounded selector width are separate open cases.
 
 Run `python3 -m experiments.measure_cnf_palette_four_independent_field /tmp/four-independent.json` to reproduce the ledger. [Full machine-readable results](../experiments/results/cnf-palette-four-independent-field/build.json) · [Regression tests](../solver/test_cnf_palette_four_independent_field.py)
+
+The later cubic-row construction resolves the dependent example with 17 low bits and the cases with 12 whenever the two middle columns are independent. [Proof and original-orientation witness](cubic-row-quotient.md)

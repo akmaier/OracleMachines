@@ -114,7 +114,7 @@ class SeedGeometry:
         self.meter.visit('construct_joint_field_plane',1800)
         return p,self.scale(q,self.inverse(self.polar(p,q)))
 
-    def finish(self,before,points,low,high,h,d18,w,column_basis,complete_quotient):
+    def finish(self,before,points,low,high,h,plane_column,w,column_basis,complete_quotient,*,expected_rank=8):
         """Fit short syndrome and the middle quotient, then the remaining h bits."""
         meter = self.meter
         H = [sum(self.trace[self.powers[(j+7*self.logs[t])%63]] << t for t in range(1,64))
@@ -133,7 +133,7 @@ class SeedGeometry:
             else:
                 kernel.append(tag)
         rest,v = six.reduce_word(project(before,augmented),rows,meter)
-        if rest or len(rows)!=8:
+        if rest or len(rows)!=expected_rank:
             raise AssertionError('rotation failed to span the short and middle coefficients')
 
         def residual(v):
@@ -141,7 +141,7 @@ class SeedGeometry:
             return before^combine(high,v)^combine(H,self.norm(v))
         after = residual(v)
         if h==1 and project(after,low_rows):
-            # A 16-dimensional affine kernel exceeds the maximal isotropic
+            # The affine kernel has dimension at least 16, exceeding the maximal isotropic
             # dimension (12) of the nondegenerate missing-bit polar form.
             for k in kernel:
                 if not project(residual(v^k),low_rows):
@@ -166,8 +166,8 @@ class SeedGeometry:
             moved = [point^self.scale(v,self.powers[4*self.logs[t]%63]) if t else point
                      for t,point in enumerate(points)]
             meter.visit('translate_joint_plane_origin',64*102)
-            extra,chosen = complete_quotient(after,moved,low,6,d18,self.tables,meter,
-                                             plane=self.joint_plane(pack(d18),w))
+            extra,chosen = complete_quotient(after,moved,low,6,plane_column,self.tables,meter,
+                                             plane=self.joint_plane(pack(plane_column),w))
             powers4 = [a^b for a,b in zip(powers4,extra)]
         else:
             rest,chosen = six.reduce_word(after,low_rows,meter)

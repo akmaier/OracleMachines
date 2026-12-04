@@ -79,7 +79,7 @@ def select_slots(defects,copies,meter,*,allow_two=False,prefer_three=False):
 
 
 def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=False, syndrome_rank=5,
-         four_columns=False, classified_only=False, cubic_quotient=False, rotated_row=False):
+         four_columns=False, classified_only=False, cubic_quotient=False, rotated_row=False, trace_seed=False):
     """Return delta slopes from a feasible syndrome assignment; word has zero syndrome.
 
     Three one-sided pairs use the core plane. For mixed quadratic defects,
@@ -122,17 +122,21 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=F
     independent = False
     if free_low:
         meter.reserve(800+n*100+12*(1+max(slots)//10))
-        classify = n==2 and (four_columns or cubic_quotient or rotated_row)
+        classify = n==2 and (four_columns or cubic_quotient or rotated_row or trace_seed)
         proof = low_characters.certificate(base,slots,tables,meter,syndrome_rank=syndrome_rank,
-                                           classify_support=classify,include_rotation=rotated_row and n==2)
+                                           classify_support=classify,include_rotation=(rotated_row or trace_seed) and n==2,
+                                           include_trace=trace_seed and n==2)
         if proof is None:
             return None
         if classify:
             if set(proof['intrinsic_support'])<={6,10,18,34}:
                 missing = 18-proof['cubic_rank']
-                if not missing or ((cubic_quotient or rotated_row) and proof['rank_without_diagonal']==12):
+                if not missing or ((cubic_quotient or rotated_row or trace_seed) and proof['rank_without_diagonal']==12):
                     return cubic_row.lift(word,base,slots,tables,checks,meter,missing=missing,
                                           syndrome_column=proof['exponent_18_column'])
+                if 'trace_columns' in proof:
+                    return cubic_row.lift(word,base,slots,tables,checks,meter,missing=12-proof['cubic_rank'],
+                                          trace_columns=proof['trace_columns'])
                 if 'rotation_columns' in proof:
                     return cubic_row.lift(word,base,slots,tables,checks,meter,missing=12-proof['cubic_rank'],
                                           syndrome_column=proof['exponent_18_column'],

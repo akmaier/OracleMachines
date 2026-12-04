@@ -2,6 +2,7 @@
 from . import cnf_palette_cubic_six_selector_field as six
 from . import cnf_palette_field_products as products
 from . import cnf_palette_rotated_row as rotated
+from . import cnf_palette_trace_seed as trace_seed
 
 
 def column_basis(columns,meter,*,allow_quadratic=False):
@@ -136,7 +137,7 @@ def complete_cubic_quotient(before,points,generators,missing,syndrome_column,tab
     return [scale(v,powers[4*j%63]) for j in range(6)],chosen
 
 
-def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column=(), rotation_columns=None):
+def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column=(), rotation_columns=None, trace_columns=None):
     """The caller has classified the intrinsic columns on the selected two pairs."""
     logs,powers,trace = tables
     axes = tuple(s for slot in slots for s in (slot,slot^1))
@@ -200,19 +201,24 @@ def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column
     seed = products.minimum_products(bottom,6,tables,meter)
     if seed is None or seed.pairs>2:
         raise AssertionError('clean high layer required more than two pairs')
-    seed_columns = seed.slope_basis
-    if rotation_columns is not None:
-        geometry = rotated.SeedGeometry(tables,meter)
-        seed_columns,combined = geometry.orient(seed,*rotation_columns)
-    delta = [a^b for a,b in zip(linear,seed_columns)]
-    def current_points():
-        return [a^b for a,b in zip(data,expand(delta))]
     def syndrome(v):
         value = 0
         for bit in six.core.set_bits(v):
             value ^= checks[bit.bit_length()-1]
         meter.visit('project_cubic_row_syndrome',12+12*v.bit_count())
         return value
+
+    seed_columns = seed.slope_basis
+    if trace_columns is not None or rotation_columns is not None:
+        geometry = rotated.SeedGeometry(tables,meter)
+    if trace_columns is not None:
+        short = syndrome(normalized) & 63
+        seed_columns,combined = trace_seed.orient(seed,*trace_columns,short,geometry)
+    elif rotation_columns is not None:
+        seed_columns,combined = geometry.orient(seed,*rotation_columns)
+    delta = [a^b for a,b in zip(linear,seed_columns)]
+    def current_points():
+        return [a^b for a,b in zip(data,expand(delta))]
 
     def changes(points,exponent,axis):
         partner_shift = 6*(axis^1)
@@ -227,13 +233,15 @@ def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column
     # Against one coordinate change c*t^e, only its paired coordinate
     # contributes. Columns on different coordinates can be added modulo
     # selector quadratics when e=2.
-    if rotation_columns is not None:
+    if rotation_columns is not None or trace_columns is not None:
         points = current_points()
         low,high = ([w for axis in range(4) for w in changes(points,e,axis)] for e in (2,4))
+        plane_column = trace_columns[1] if trace_columns is not None else syndrome_column
         extra = geometry.finish(word^origin^signs(points),points,low,high,missing,
-                                syndrome_column,combined,column_basis,complete_cubic_quotient)
+                                plane_column,combined,column_basis,complete_cubic_quotient,
+                                expected_rank=6 if trace_columns is not None else 8)
         delta = [a^b for a,b in zip(delta,extra)]
-        method = 'rotated_row'
+        method = 'trace_seed' if trace_columns is not None else 'rotated_row'
     else:
         method = 'cubic_quotient' if missing else 'cubic_row'
         for exponent in (4,2):

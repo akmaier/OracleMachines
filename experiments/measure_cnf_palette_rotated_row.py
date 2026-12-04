@@ -31,25 +31,30 @@ def fixture(h,mu,rng,field,*,outer='generic'):
     return matrix
 
 
-def compare(phase,values,copies,field):
+def verified_comparison(phase,values,copies,field,strategy,baseline):
     g,distance = previous.original_distance(values,phase,copies,field)
-    old = paired.native(phase,values,copies,field,strategy='cubic_quotient')
+    old = paired.native(phase,values,copies,field,strategy=baseline)
     run = paired.meter(64*(4+(12*copies+63)//64))
-    fit = paired.codes.solve_refinement(phase,values,copies,run,joint_slopes='rotated_row')
-    assert fit and fit.prescribed_method=='rotated_row' and fit.templates_tried==1
+    fit = paired.codes.solve_refinement(phase,values,copies,run,joint_slopes=strategy)
+    assert fit and fit.prescribed_method==strategy and fit.templates_tried==1
     assert paired.prev.prev.wrong_labels(phase,values,copies,fit,field)==fit.missed_labels
     run.visit('independent_full_label_check',64*(6*8+copies*32+6*6))
     assert len(fit.missed_labels)==distance
     if old['status']=='checked':
         assert len(old['missed_labels'])==distance
-    tests = run.counts['test_cubic_seed_rotation']//480
+    record = dict(phase=phase,syndrome_rank=g,minimum_misses=distance,seed_completed_once=fit.templates_tried,
+                  selector=fit.selector_truth,slope_basis=fit.slope_basis,missed_labels=fit.missed_labels,
+                  work=run.work,peak_words=run.peak,previous={k:v for k,v in old.items()
+                                                            if k not in ('selector','slope_basis')})
+    return record,run.counts
+
+
+def compare(phase,values,copies,field):
+    record,counts = verified_comparison(phase,values,copies,field,'rotated_row','cubic_quotient')
+    tests = counts['test_cubic_seed_rotation']//480
     assert 1<=tests<=4
-    return dict(phase=phase,syndrome_rank=g,minimum_misses=distance,rotation_vectors_tested=tests,
-                seed_completed_once=fit.templates_tried,spare_axis_added=bool(run.counts['add_spare_high_axis']),
-                binary_polar_tests=run.counts['test_cubic_binary_polar']//160,
-                selector=fit.selector_truth,slope_basis=fit.slope_basis,missed_labels=fit.missed_labels,
-                work=run.work,peak_words=run.peak,previous={k:v for k,v in old.items()
-                                                         if k not in ('selector','slope_basis')})
+    return dict(**record,rotation_vectors_tested=tests,spare_axis_added=bool(counts['add_spare_high_axis']),
+                binary_polar_tests=counts['test_cubic_binary_polar']//160)
 
 
 def mixed_trials(field):
@@ -229,15 +234,15 @@ def partition(field):
                 all_nonzero_d18=(q**4-1)*q**12,zero_d18=q**12)
 
 
-def retention_states(field):
+def retention_states(field,*,middle=(18,)):
     """Common future additions distinguish the whole gate-relevant record."""
     rng = Random(95905)
-    eta_mask = (1 << 24)-1
+    eta_mask = (1 << (24*len(middle)))-1
     forbidden = tuple(e for e in prior.prior.EXPONENTS if e not in SUPPORT)
     assert len(forbidden)==6
     rows = []
     for extras in ((),forbidden):
-        exponents = (18,)+extras
+        exponents = middle+extras
         bits = 24*len(exponents)
         mask = (1 << bits)-1
         for blocks in (1,2,4,8,16):
@@ -252,7 +257,7 @@ def retention_states(field):
                 block = ((diff & -diff).bit_length()-1)//bits
                 shift = block*bits
                 aj,bj = (v >> shift & mask for v in (a,b))
-                chosen = bj^1 if (aj^bj) >> 24 else ((bj & ~eta_mask) | (aj & eta_mask))
+                chosen = bj^1 if (aj^bj) & ~eta_mask else ((bj & ~eta_mask) | (aj & eta_mask))
                 update = (a & ~(mask << shift)) | (chosen << shift)
                 same += accepts(a)==accepts(b)
                 assert not accepts(a^update) and accepts(b^update)
@@ -263,12 +268,13 @@ def retention_states(field):
                 for i in range(blocks):
                     word = (state >> (bits*i)) & mask
                     matrix = [[(word >> (24*j+6*k)) & 63 for j in range(len(exponents))]
-                              +[rng.randrange(64) for _ in range(3)] for k in range(4)]
-                    data = prior.prior.mixed_values(exponents+(6,10,34),matrix,field)
+                              +[rng.randrange(64) for e in SUPPORT if e not in middle] for k in range(4)]
+                    data = prior.prior.mixed_values(exponents+tuple(e for e in SUPPORT if e not in middle),matrix,field)
                     run = paired.meter()
                     cert = previous.low.certificate(data,(0,2),previous.prior.six.field_tables(run),run,
                                                     classify_support=True)
-                    memberships.append(18 in cert['intrinsic_support'] and set(cert['intrinsic_support'])<=set(SUPPORT))
+                    memberships.append(bool(set(middle).intersection(cert['intrinsic_support'])) and
+                                       set(cert['intrinsic_support'])<=set(SUPPORT))
                 assert any(memberships)==accepts(state)
             rows.append(dict(blocks=blocks,tracked_exponents=exponents,necessary_and_sufficient_bits=bits*blocks,
                              distinguishable_states_power_of_two=bits*blocks,comparisons=64,same_before=same,
@@ -348,7 +354,7 @@ def boundaries(field):
                               power16_witness=[added[1 << j] for j in range(6)],selector=0,fallback=excluded))
 
 
-def physical_replay(matrix,mode,seed,field):
+def physical_replay(matrix,mode,seed,field,*,strategy='rotated_row',baseline='cubic_quotient',extra_bits=0):
     copies = len(matrix)//2
     values = prior.prior.mixed_values(SUPPORT,matrix,field)
     _,distance = previous.original_distance(values,prior.trace_word(21,1,field),copies,field)
@@ -357,9 +363,9 @@ def physical_replay(matrix,mode,seed,field):
         for e,c in zip(SUPPORT,row):
             if c:
                 terms.symmetric_difference_update(previous.prior.prior.refinement_terms(copies,e,c,axis))
-    options = dict(extra_terms=terms,expected_misses=distance)
-    case = previous.prior.prior.physical(copies,21,mode,seed,compare=True,joint_slopes='rotated_row',**options)
-    old = previous.prior.prior.physical(copies,21,mode,seed,joint_slopes='cubic_quotient',**options)
+    options = dict(extra_terms=terms,expected_misses=distance,extra_bits=extra_bits)
+    case = previous.prior.prior.physical(copies,21,mode,seed,compare=True,joint_slopes=strategy,**options)
+    old = previous.prior.prior.physical(copies,21,mode,seed,joint_slopes=baseline,**options)
     return dict(matrix=matrix,**case,previous=old['field'])
 
 
@@ -391,12 +397,17 @@ def wider_sources(field):
     return rows
 
 
-def joined_cases(field):
+def dependent_middle_triple(row,field):
+    a,eta,z = row
+    return [a,field[0][5][eta],eta,z]
+
+
+def joined_cases(field,*,expand=dependent_middle_triple,score=compare,seed_base=95904):
     # Three arbitrary K-vectors A, eta, Z on the selected pairs, d10 = 5 eta.
     # All other coefficients and the phase can vary independently on each leaf.
     rows = []
     for copies in (2,8,32):
-        rng = Random(95904+copies)
+        rng = Random(seed_base+copies)
         count = 12+(2*copies-4)*10
         width = 64+6*count
         leaves = [rng.getrandbits(width) for _ in range(127)]
@@ -416,11 +427,11 @@ def joined_cases(field):
             row = [(root >> (offset+6*i)) & 63 for i in range(size)]
             offset += 6*size
             if axis<4:
-                row.insert(1,field[0][5][row[1]])
+                row = expand(row,field)
             sides.append(paired.prev.field_values(SUPPORT if axis<4 else prior.prior.EXPONENTS,row,field))
         assert offset==width
         values = [sum(v[t] << (6*i) for i,v in enumerate(sides)) for t in range(64)]
-        fit = compare(root & ((1 << 64)-1),values,copies,field)
+        fit = score(root & ((1 << 64)-1),values,copies,field)
         words = (width+63)//64
         expanded = count+4
         decode = 64**2*6*8+count*(18+words)+expanded*64*12+4*32+64*(8+2*copies*(8+words))
@@ -431,7 +442,7 @@ def joined_cases(field):
             join_peak = (127+peak)*words+8*(depth+1)
             trees.append(dict(depth=depth,additions=126,join_peak_words=join_peak,total_work=work+fit['work'],
                               previous_work=work+fit['previous']['work'],peak_words_upper=max(join_peak,live+fit['peak_words'])))
-        rows.append(dict(pairs=copies,seed=95904+copies,payload_bits=width,root_expansion_work=decode,trees=trees,fit=fit))
+        rows.append(dict(pairs=copies,seed=seed_base+copies,payload_bits=width,root_expansion_work=decode,trees=trees,fit=fit))
     return rows
 
 

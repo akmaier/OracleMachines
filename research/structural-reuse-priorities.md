@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after orienting the two-pair high seed
+## Current priority after prescribing the high trace
+
+Two selected pairs attain every compatible target on cubic rows whenever either middle column $d_{10},d_{18}$ is nonzero. The new construction covers $d_{18}=0$, $d_{10}\ne0$ with arbitrary outer columns and uses one generated determinant-preserving map. At even selector width $s\ge4$ exactly $6s+1$ fixed images of a nonzero seed are necessary and sufficient for the isolated relative-trace requirement. The algorithm directly computes one image and also avoids a prescribed line. The full sign-fit theorem is at six selectors. All 1,536 unshifted targets passed, with seven previous declines and 34.6% less work. [Proof, exact catalog size, costs and witnesses](trace-prescribed-cubic-rows.md)
+
+**Next conjecture.** Can the same two pairs attain every compatible target when $d_{10}=d_{18}=0$? Begin with independent $A=d_6,Z=d_{34}$, for which the low slopes span orbit 7. Prescribe the short trace on $V=B_{16}$ and orient $U=B_8$ so the map $\langle Z,v\rangle^2+\langle U,v\rangle$ is onto on $V^\perp$, after prescribing $\langle V,v\rangle$ for orbit 19. For nonzero orbit-23 polar, preserve the two individual norms and the mutual polar of the high pair. In matrix coordinates, try conjugacy on the stabilizer of an invertible $V$ and determinant-one shears for rank-one $V$. Check the zero-polar and spare-axis cases separately. A verified example has the correct short trace yet ties $C_{11}$ to $C_{19}^2$ under one seed, while a second seed gives a perfect fit. Retain the established one-sided and lower-rank overlaps, the costs of hidden recognition, and the distinction between the all-width trace primitive and the six-selector optimum.
+
+## Earlier priority after orienting the two-pair high seed
 
 On cubic-row supports $\{6,10,18,34\}$, two selected pairs attain every compatible target whenever $d_{18}\ne0$. Four candidate high-seed orientations suffice even with dependent middle columns. The construction checked all 1,536 unshifted targets, including ten previous declines, with 35.0% less charged work. Exact recognition under future additions needs $24m$ bits on a promised cubic support and $168m$ bits when updates can introduce other intrinsic exponents on $m$ named blocks. Dense 66- and 78-bit source acquisition still exceeds the work allowance. [Proof, witnesses, costs and limits](rotated-cubic-rows.md)
 

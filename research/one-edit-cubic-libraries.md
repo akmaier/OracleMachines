@@ -60,4 +60,4 @@ Construct a physical normal basis deterministically. For each primary factor $f^
 
 Reproduce with **python3 -m experiments.measure_cnf_palette_cyclic_minor /tmp/one-edit.json**. The driver compiles the helper in a temporary directory. [Measurement driver](../experiments/measure_cnf_palette_cyclic_minor.py)
 
-**Next question.** Which single toggles can remove every dependency at the constant residue of a tight balanced partition? Use the projected 154-row width-191 systems, including the 138 failing toggles, to seek a criterion before checking the higher-degree factors. The next tight width on the two known positive branches is 785. A scalable negative test or a proof for a growing family matters more than a larger isolated rank calculation.
+**Follow-up.** Across balanced partitions the feasible exponents are now classified at all four widths. At width 191, four of the original 138 failing toggles are impossible at any partition and the other 134 have full repairs elsewhere. Two fixed edits attain full first-slot capacity on every width from eleven onward. [Exact obstruction, complete finite censuses and width-785 result](sparse-trace-edits.md)

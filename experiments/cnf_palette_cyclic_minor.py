@@ -393,10 +393,10 @@ class MinorChart:
         return dict(selector_terms=selector, right_slopes=right)
 
 
-def first_block_repairs(s):
+def first_block_repairs(s, *, seed=47101):
     """Test every single toggle in block zero after eliminating the common prefix once."""
     layout = cyclic.OrbitLayout(s)
-    parts, _ = partition_edits(s, 0)
+    parts, _ = partition_edits(s, 0, seed=seed)
     if not parts:
         raise ValueError('at least one prescribed mark is required')
     prefix = {}

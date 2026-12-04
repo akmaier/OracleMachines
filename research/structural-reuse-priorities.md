@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after repairing tight partitions
+## Current priority after classifying sparse edits
+
+The sum of a balanced partition after edits at positions 2 and 3 attains its full first-mark allowance at every width from eleven onward. Keeping these same two positions gives universal libraries at the four tested tight widths, with one, seven, one and three shuffle seeds tried respectively. At width 191 the single-edit question is also settled over balanced partitions. Exactly 184 positions admit a full library and four fail in every partition. At width 785 a sparse reduction checks all 305,371 two-edit directions and finds that 304,976 attain full first-slot capacity. [Proof, rank certificates, physical control and costs](sparse-trace-edits.md)
+
+**Next conjecture.** With edits fixed at 2 and 3, identify dependencies between the remaining blocks before assembling the full width-785 matrix. Start with pairs or small sums of blocks in the previously failed width-82 and width-191 seeds. Test whether a local obstruction predicts each failure. For joint failures that survive those checks, retain an explicit dependency across blocks and measure how many blocks it needs. Keep the 143-mark width-785 construction open until all residues pass.
+
+## Earlier priority after repairing tight partitions
 
 At widths 11, 22, 82 and 191, toggling one coefficient in a balanced partition attains the unrestricted minimum in the cubic field chart. Width 191 needs 34 marks. The repaired partition has 189 terms and the same-budget dense seed has 3,202. Each unedited partition contains a rank-one trace direction modulo the clean space. With 34 blocks at width 191 this costs at least 17,953 dimensions. Every exactly tight optimal library must avoid all binary-rank-one and rank-two representatives. [Proof, exact rank certificates and original-coordinate witnesses](one-edit-cubic-libraries.md)
 

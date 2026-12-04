@@ -16,7 +16,7 @@ def binary_rank(columns):
     return len(rows)
 
 
-def certificate(base,slots,tables,meter,*,syndrome_rank=5,classify_support=False):
+def certificate(base,slots,tables,meter,*,syndrome_rank=5,classify_support=False,include_rotation=False):
     """Return rank counts for quadratic data on the selected pairs, or None outside the promise."""
     logs,powers,_ = tables
     axes = [side for slot in slots for side in (slot,slot^1)]
@@ -110,6 +110,9 @@ def certificate(base,slots,tables,meter,*,syndrome_rank=5,classify_support=False
             independent = binary_rank(multiples)==24
             meter.visit('classify_four_field_columns',24*(6*len(axes)+24*16))
         profile = dict(intrinsic_support=support,four_independent=independent,exponent_18_column=tuple(data[18]))
+        if include_rotation and set(support)<={6,10,18,34} and rank_zero==6 and any(data[18]):
+            profile['rotation_columns'] = (tuple(data[10]),tuple(data[18]),tuple(data[34]))
+            meter.visit('select_dependent_middle_columns',80)
     return dict(**profile,cubic_rank=rank,rank_without_diagonal=rank_zero,subfield_rank=rank_u,
                 counts=counts,compatible_rank_one_upper=strong_one,fixed_rank_one_upper=fixed_one,slot_flips=flips,
                 fixed_failure_bound=bound(fixed_one),joint_bias_bound=bound(strong_one))

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering the missing cubic bits
+## Current priority after orienting the two-pair high seed
+
+On cubic-row supports $\{6,10,18,34\}$, two selected pairs attain every compatible target whenever $d_{18}\ne0$. Four candidate high-seed orientations suffice even with dependent middle columns. The construction checked all 1,536 unshifted targets, including ten previous declines, with 35.0% less charged work. Exact recognition under future additions needs $24m$ bits on a promised cubic support and $168m$ bits when updates can introduce other intrinsic exponents on $m$ named blocks. Dense 66- and 78-bit source acquisition still exceeds the work allowance. [Proof, witnesses, costs and limits](rotated-cubic-rows.md)
+
+**Next conjecture.** For $d_{18}=0$ start with $d_6,d_{10},d_{34}$ independent. The short syndrome must now be set by the high coefficient $B_{16}$. Can one determinant-preserving change give it a prescribed relative trace against $d_6$ and put it outside the line of $d_{10}$? Then the power-4 response in orbit 19, $\langle d_{10},v\rangle^{16}+\langle B_{16},v\rangle$, is onto and the low slopes cover orbits 7 and 11. Try prescribing a nonzero field value in the required relative-trace fiber and matching the product norm of $B_{16}$. Handle the zero high coefficient separately. A saved perfect target forces a power-16 change from the zero seed. Charge the full lift and compare to the bounded baseline on original labels and hidden sources. The cases $d_6=0$, $d_{10}=0$, off-support inputs and growing selector width have separate constraints.
+
+## Earlier priority after recovering the missing cubic bits
 
 For intrinsic exponents in $\{6,10,18,34\}$, two selected pairs realize every compatible target whenever $d_{10},d_{18}$ are independent. The lowest slopes can miss zero, one or six bits. A computed scalar on a syndrome-preserving plane supplies all remaining bits in one specialization. Every one of the 64 scalars is necessary in a fixed catalog of full-rank completions for that plane convention. The eight-trial decline with $d_{34}=d_6$ now returns the optimal one-miss witness on its original labels. [Proof, exact partition, catalog boundary and charged replays](cubic-row-quotient.md)
 

@@ -1,6 +1,7 @@
 """Construct two field-pair corrections when all intrinsic terms are t² times a linear map."""
 from . import cnf_palette_cubic_six_selector_field as six
 from . import cnf_palette_field_products as products
+from . import cnf_palette_rotated_row as rotated
 
 
 def column_basis(columns,meter,*,allow_quadratic=False):
@@ -63,7 +64,7 @@ def plane_scalar(product_cols,right_cols,missing,tables,meter):
     return (available & -available).bit_length()-1
 
 
-def complete_cubic_quotient(before,points,generators,missing,syndrome_column,tables,meter):
+def complete_cubic_quotient(before,points,generators,missing,syndrome_column,tables,meter,*,plane=None):
     """Use a symplectic field plane inside the t^4 syndrome kernel to finish the low fit."""
     logs,powers,trace = tables
     meter.reserve(1850)
@@ -79,13 +80,16 @@ def complete_cubic_quotient(before,points,generators,missing,syndrome_column,tab
 
     # The t^4 syndrome is the relative trace of <d_18,v>. Its field
     # hyperplane contains a nondegenerate plane for the physical polar form.
-    linear_form = [syndrome_column[i^1] for i in range(4)]
-    pivot = next(i for i,c in enumerate(linear_form) if c)
-    inverse = powers[-logs[linear_form[pivot]]%63]
-    kernel = [(1 << (6*i)) ^ (mul(c,inverse) << (6*pivot)) for i,c in enumerate(linear_form) if i!=pivot]
-    left,right = next((v,w) for i,v in enumerate(kernel) for w in kernel[:i] if polar(v,w))
-    right = scale(right,powers[-logs[polar(left,right)]%63])
-    meter.visit('construct_syndrome_kernel_plane',1100)
+    if plane is None:
+        linear_form = [syndrome_column[i^1] for i in range(4)]
+        pivot = next(i for i,c in enumerate(linear_form) if c)
+        inverse = powers[-logs[linear_form[pivot]]%63]
+        kernel = [(1 << (6*i)) ^ (mul(c,inverse) << (6*pivot)) for i,c in enumerate(linear_form) if i!=pivot]
+        left,right = next((v,w) for i,v in enumerate(kernel) for w in kernel[:i] if polar(v,w))
+        right = scale(right,powers[-logs[polar(left,right)]%63])
+        meter.visit('construct_syndrome_kernel_plane',1100)
+    else:
+        left,right = plane
 
     def direction_words(v,scalars):
         # The square term is linear over F2. Under the absolute trace,
@@ -132,8 +136,8 @@ def complete_cubic_quotient(before,points,generators,missing,syndrome_column,tab
     return [scale(v,powers[4*j%63]) for j in range(6)],chosen
 
 
-def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column=()):
-    """The caller has checked the cubic-row support and independent d_10,d_18."""
+def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column=(), rotation_columns=None):
+    """The caller has classified the intrinsic columns on the selected two pairs."""
     logs,powers,trace = tables
     axes = tuple(s for slot in slots for s in (slot,slot^1))
     # Work in four consecutive local coordinates, in the chosen physical pairing.
@@ -196,7 +200,11 @@ def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column
     seed = products.minimum_products(bottom,6,tables,meter)
     if seed is None or seed.pairs>2:
         raise AssertionError('clean high layer required more than two pairs')
-    delta = [a^b for a,b in zip(linear,seed.slope_basis)]
+    seed_columns = seed.slope_basis
+    if rotation_columns is not None:
+        geometry = rotated.SeedGeometry(tables,meter)
+        seed_columns,combined = geometry.orient(seed,*rotation_columns)
+    delta = [a^b for a,b in zip(linear,seed_columns)]
     def current_points():
         return [a^b for a,b in zip(data,expand(delta))]
     def syndrome(v):
@@ -206,48 +214,57 @@ def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column
         meter.visit('project_cubic_row_syndrome',12+12*v.bit_count())
         return value
 
+    def changes(points,exponent,axis):
+        partner_shift = 6*(axis^1)
+        entries = []
+        for t,point in enumerate(points[1:],1):
+            v = (point >> partner_shift) & 63
+            if v:
+                entries.append((t,logs[v]+(exponent-1)*logs[t]))
+        meter.visit('build_cubic_row_changes',64*(16+6*16))
+        return [sum(trace[powers[(k+u)%63]] << t for t,k in entries) for u in range(6)]
+
     # Against one coordinate change c*t^e, only its paired coordinate
     # contributes. Columns on different coordinates can be added modulo
     # selector quadratics when e=2.
-    for exponent in (4,2):
+    if rotation_columns is not None:
         points = current_points()
-        before = word^origin^signs(points)
-        def changes(axis):
-            partner_shift = 6*(axis^1)
-            entries = []
-            for t,point in enumerate(points[1:],1):
-                v = (point >> partner_shift) & 63
-                if v:
-                    entries.append((t,logs[v]+(exponent-1)*logs[t]))
-            meter.visit('build_cubic_row_changes',64*(16+6*16))
-            return [sum(trace[powers[(k+u)%63]] << t for t,k in entries) for u in range(6)]
-        if exponent==4:
-            wanted = syndrome(before)
-            if not wanted:
-                continue
-            # Any axis with nonzero opposite d_18 sweeps the entire F4
-            # syndrome. Keeping to one axis makes this correction linear.
-            for axis in range(4):
-                image = [syndrome(v) for v in changes(axis)]
-                if any(image):
-                    selected = [(axis,u) for u in solve_linear(wanted,image)]
-                    break
+        low,high = ([w for axis in range(4) for w in changes(points,e,axis)] for e in (2,4))
+        extra = geometry.finish(word^origin^signs(points),points,low,high,missing,
+                                syndrome_column,combined,column_basis,complete_cubic_quotient)
+        delta = [a^b for a,b in zip(delta,extra)]
+        method = 'rotated_row'
+    else:
+        method = 'cubic_quotient' if missing else 'cubic_row'
+        for exponent in (4,2):
+            points = current_points()
+            before = word^origin^signs(points)
+            if exponent==4:
+                wanted = syndrome(before)
+                if not wanted:
+                    continue
+                # Any axis with nonzero opposite d_18 sweeps the entire F4
+                # syndrome. Keeping to one axis makes this correction linear.
+                for axis in range(4):
+                    image = [syndrome(v) for v in changes(points,exponent,axis)]
+                    if any(image):
+                        selected = [(axis,u) for u in solve_linear(wanted,image)]
+                        break
+                else:
+                    raise AssertionError('full cubic rank had no exponent-21 correction')
             else:
-                raise AssertionError('full cubic rank had no exponent-21 correction')
-        else:
-            generators = [v for axis in range(4) for v in changes(axis)]
-            if missing:
-                extra,chosen = complete_cubic_quotient(before,points,generators,missing,syndrome_column,tables,meter)
-                delta = [a^b for a,b in zip(delta,extra)]
-                selected = [divmod(k,6) for k in range(24) if (chosen >> k)&1]
-            else:
-                selected = [divmod(k,6) for k in solve_linear(before,generators,allow_quadratic=True)]
-        for axis,u in selected:
-            for j in range(6):
-                delta[j] ^= powers[(u+j*exponent)%63] << (6*axis)
+                generators = [v for axis in range(4) for v in changes(points,exponent,axis)]
+                if missing:
+                    extra,chosen = complete_cubic_quotient(before,points,generators,missing,syndrome_column,tables,meter)
+                    delta = [a^b for a,b in zip(delta,extra)]
+                    selected = [divmod(k,6) for k in range(24) if (chosen >> k)&1]
+                else:
+                    selected = [divmod(k,6) for k in solve_linear(before,generators,allow_quadratic=True)]
+            for axis,u in selected:
+                for j in range(6):
+                    delta[j] ^= powers[(u+j*exponent)%63] << (6*axis)
     selector = word^origin^signs(current_points())
     # Cross terms between low changes are selector quadratics. Recover and
     # check the actual selector after applying all the changes together.
     solve_linear(selector,(),allow_quadratic=True)
-    method = 'cubic_quotient' if missing else 'cubic_row'
     return selector,tuple(physical(c) for c in delta),method,1

@@ -604,6 +604,7 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     'low_fiber' also tries a joint low-slope certificate with two pairs.
     'four_columns' also certifies every four-independent-column two-pair chart.
     'cubic_quotient' completes the missing cubic bits when d_10,d_18 are independent.
+    'rotated_row' also handles dependent middle columns with nonzero d_18.
     False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
@@ -613,9 +614,10 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     with six.pencils.sums.workspace(meter):
         meter.reserve(6200+(100+100*dirty)*(1+(12*copies+63)//64))
         direct_slots,occupied = [],0
-        cubic_quotient = joint_slopes is True or joint_slopes=='cubic_quotient'
+        rotated_row = joint_slopes is True or joint_slopes=='rotated_row'
+        cubic_quotient = rotated_row or joint_slopes=='cubic_quotient'
         four_columns = cubic_quotient or joint_slopes=='four_columns'
-        if joint_slopes in ('fiber','low_fiber','four_columns','cubic_quotient'):
+        if joint_slopes in ('fiber','low_fiber','four_columns','cubic_quotient','rotated_row'):
             prefer_three = joint_slopes!='fiber'
             direct_slots,occupied = fiber.select_slots(defects,copies,meter,allow_two=prefer_three,prefer_three=prefer_three)
             if not direct_slots:
@@ -714,7 +716,8 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
             base = [d^a for d,a in zip(defects,added)]
             free_low = len(slots)==2 or (len(slots)==3 and any((occupied >> (6*(s^1))) & 63 for s in slots))
             fit = fiber.lift(word,base,slots,tables,check,meter,free_low=free_low,syndrome_rank=len(basis),
-                             four_columns=four_columns,classified_only=classified_only,cubic_quotient=cubic_quotient)
+                             four_columns=four_columns,classified_only=classified_only,cubic_quotient=cubic_quotient,
+                             rotated_row=rotated_row)
             if fit is None:
                 return None
             selector,correction,method,attempts = fit

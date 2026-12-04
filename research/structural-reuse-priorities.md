@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after reusing periodic cycle segments
+## Current priority after recovering two changed cycle phases
+
+Recursive half-cycle traces brought **336 more sign assignments** on the 16-cycle within the 4,096-step cap, raising coverage to 644 of 65,536. A second recursion level accounted for 272 of those gains. For odd copy counts, at most four seed traces cover both defect positions and all separations. The exact two-change recognizer still covers a vanishing fraction of long words. [Proof, census and raw-mask checks](cubic-marked-cycles.md)
+
+**Next conjecture.** Use the two independent shore-complement symmetries during coefficient construction. The cheapest adjacent, opposite-shore defect pair costs 4,839 steps and its 142 coefficients have only 37 symmetry orbits. Test whether charging orbit recognition, signed reconstruction and the six physical factors per terminal profile still permits the 4,096-step budget. Compare both shores and several separations, a fixed-point cancellation, a three-change control and shuffled raw inputs. Keep the uncompressed sequential and two-mark prices as baselines.
+
+## Earlier priority after reusing periodic cycle segments
 
 A repeated segment's trace and determinant give an exact count on a connected signed cycle. A marked trace handles one changed phase. This brought 308 of the 65,536 sign assignments on a single 16-cycle within the 4,096-step cap, up from zero. The balanced period-four case costs 2,138 steps and a one-phase defect costs 3,392. Two changes on the same shore already give at least a linear number of distinct responses as their separation varies. [All-size argument, exhaustive census and physical controls](cubic-periodic-cycles.md)
 

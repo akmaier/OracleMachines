@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from math import comb
 
 from .cnf_cubic_cross_components import (
-    CrossComponentPlan, Work, _LimitReached, _finish, _join, _local_response, _nonzero, component_charts,
+    CrossComponentPlan, Work, _LimitReached, _finish, _join, _local_response, _nonzero, _segment_trace, component_charts,
 )
+from .cnf_cubic_marked_cycles import two_mark_plan, two_mark_template
 
 
 @dataclass(frozen=True)
@@ -41,18 +42,6 @@ def repetition(word, work):
         else:
             return Repetition(tuple(segment), copies, defect)
     return None
-
-
-def _segment_trace(word, radix, work):
-    if len(word) != 2:
-        return _local_response(True, word, radix, work)
-    # Closing two vertices uses the cross edge twice. A simple K1,1 has only one edge.
-    work.local_builds += 1
-    work.charge(10)
-    clique, outside = sorted(word, reverse=True)
-    s, t = 1-2*(clique & 1), 1-2*(outside & 1)
-    x, y = radix**3 + 2*radix, radix**2 + 2*radix
-    return {0: s*t, x: t, y: s, x+y+2: 1}
 
 
 def _trace_power(rep, radix, work, share_boundary):
@@ -131,7 +120,7 @@ class PeriodicCyclePlan(CrossComponentPlan):
 
 
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
-                        share_boundary=True):
+                        share_boundary=True, two_mark_cycles=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -146,19 +135,24 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
         search = 0
         try:
             rep = repetition(word, work)
-            search = work.steps
             if rep is None:
-                if audit is not None:
-                    audit.append(dict(background=background, status="no repeat", setup=search, search=search))
-                continue
-            radix = 1 << (2*len(word)).bit_length()
-            response, retained = _trace_power(rep, radix, work, share_boundary)
-            plan = _finish(len(word), chart, background, common, response, radix, work)
+                template = two_mark_template(word, work) if two_mark_cycles else None
+                search = work.steps
+                if template is None:
+                    if audit is not None:
+                        audit.append(dict(background=background, status="no repeat", setup=work.steps, search=work.steps))
+                    continue
+                candidate = two_mark_plan(word, template, chart, background, common, work)
+            else:
+                search = work.steps
+                radix = 1 << (2*len(word)).bit_length()
+                response, retained = _trace_power(rep, radix, work, share_boundary)
+                plan = _finish(len(word), chart, background, common, response, radix, work)
+                candidate = PeriodicCyclePlan(**vars(plan), repetition=rep, period_search=search, power_entries=retained)
         except _LimitReached:
             if audit is not None:
                 audit.append(dict(background=background, status="limited", setup=work.steps, search=search or work.steps))
             continue
-        candidate = PeriodicCyclePlan(**vars(plan), repetition=rep, period_search=search, power_entries=retained)
         if audit is not None:
             audit.append(dict(background=background, status="priced", setup=work.steps, search=search,
                               price=candidate.states))

@@ -81,7 +81,7 @@ $$
 
 Indeed the terms involving an identity matrix cancel in the difference since $J^2=I$ and the trace permits cyclic rotation. The remaining factor is $\operatorname{tr}(MJMJ)-\operatorname{tr}(M^2)=-4M_{01}M_{10}$. Regression tests evaluated the formula against the full sequential response at three polynomial specializations, including a zero determinant, on signed segments of lengths two, four and six. [Two-marker checks](../solver/test_cnf_cubic_periodic_cycles.py)
 
-**Next conjecture.** Test whether the two-marker formula fits the existing cap, and generalize it to different positions within the base segment. Compare changes on the same and opposite shores, adjacent and widely separated defects, and equally numerous defects that yield different physical counts. Price discovering the base word and both positions alongside composition. The daily background review's distinction between local endpoint checks and cycle closure also applies here. [4 December background review](pequalnp-watch.md#4-december-2026-noon--hidden-cubic-blocks-and-the-cost-of-fixing-input-bits)
+The follow-up recovered two changed phases at arbitrary positions and priced both recognition and composition. It admitted 336 additional 16-cycle assignments. [Two changed signs in a repeated cycle](cubic-marked-cycles.md)
 
 ~~~sh
 python3 -m experiments.measure_cnf_cubic_periodic_cycles /tmp/cubic-periodic-cycles.json

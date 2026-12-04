@@ -141,6 +141,18 @@ def _local_response(cycle, word, radix, work, *, split_first=False):
     return (live[0, 0], live[1, 0]) if split_first else live[0, 0]
 
 
+def _segment_trace(word, radix, work):
+    if len(word) != 2:
+        return _local_response(True, word, radix, work)
+    # Closing two vertices uses the cross edge twice. A simple K1,1 has only one edge.
+    work.local_builds += 1
+    work.charge(10)
+    clique, outside = sorted(word, reverse=True)
+    s, t = 1-2*(clique & 1), 1-2*(outside & 1)
+    x, y = radix**3 + 2*radix, radix**2 + 2*radix
+    return {0: s*t, x: t, y: s, x+y+2: 1}
+
+
 def _join(left, right, work):
     """Sparse polynomial product. Squaring shares both orders of each unequal pair."""
     result = Counter()

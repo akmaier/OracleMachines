@@ -135,7 +135,7 @@ def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, shap
         assert physical is None or physical == literal
         physical = literal
     old = run("previous_dispatch", lambda: count_products(f.width, f.blocks, max_states=CAP, periodic_cycles=False))
-    result = run("current_dispatch", lambda: count_products(f.width, f.blocks, max_states=CAP))
+    result = run("current_dispatch", lambda: count_products(f.width, f.blocks, max_states=CAP, two_mark_cycles=False))
     for answer in (old, result):
         assert answer.count == (physical if answer.states_needed <= CAP else None)
 
@@ -263,7 +263,7 @@ def replay_archive(measured):
                 edges = {tuple(sorted((names[a], names[b]))) for a, b in geometry(n//2, shape)}
                 phases = sum(((phase >> i) & 1) << v for i, v in enumerate(names))
                 f = pair_fixture(n, edges, invert, phases, 0, seed, transposed)
-                result = count_products(f.width, f.blocks, max_states=CAP)
+                result = count_products(f.width, f.blocks, max_states=CAP, two_mark_cycles=False)
                 price, route = result.states_needed, result.route
                 assert result.count == (int(r["expected_hex"], 16) if price <= CAP else None)
             assert r["price"] > CAP or price <= CAP

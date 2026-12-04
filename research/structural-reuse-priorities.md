@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after the three-pair closure
+## Current priority after the four-column two-pair closure
+
+Two selected field pairs attain every compatible target on all 210 four-exponent supports with four independent columns. The sharper joint character count certifies 209. One deterministic factorization and two linear corrections cover the last support, including some dependent columns. On 512 new targets in that support the construction verified 512 optima, including five declines by the previous bounded search. One uniform rule recognizes the presence of a full-rank block among $m$ designated candidates, while exact retention under future additions requires $96m$ bits. [Proof, exact counts, costs and saved witnesses](four-independent-field-pairs.md)
+
+**Next conjecture.** For intrinsic exponents $6,10,18,34$, start with $d_{34}=\lambda d_6$ and $d_6,d_{10},d_{18}$ independent over the field. For every nonzero $\lambda$, the lowest slopes supply 17 of the 18 cubic bits. After prescribing the high part and the short syndrome, can a change in the power-4 slopes or a different clean factorization set the last bit at bounded cost? Derive the missing binary functional and its restriction to the free directions. Try each value of that bit and arbitrary field mixing and pairing. A control already attains its optimum after an orientation change, so one unsuccessful orientation is insufficient for an exclusion. For the other 209 independent supports, bounding witness-extraction cost more tightly than complete high-slope enumeration remains open. Five-exponent supports and dense source recognition have separate costs.
+
+## Earlier priority after the three-pair closure
 
 Three total data pairs attain the optimum for every recognized six-selector field refinement, including three fully mixed pairs. Freeing the low slopes on both sides reduces the search to a binary linear fit for each high-slope choice. A character count covers high intrinsic rank, and the previous geometric constructions cover the remaining ranks. With only two pairs, the same count certifies 172 of the 210 four-exponent supports with four independent coefficient columns under arbitrary invertible coefficient mixing. [Proof, exact counts, physical costs and unresolved supports](three-mixed-field-pairs.md)
 

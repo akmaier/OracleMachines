@@ -16,7 +16,7 @@ def binary_rank(columns):
     return len(rows)
 
 
-def certificate(base,slots,tables,meter,*,syndrome_rank=5):
+def certificate(base,slots,tables,meter,*,syndrome_rank=5,classify_support=False):
     """Return rank counts for quadratic data on the selected pairs, or None outside the promise."""
     logs,powers,_ = tables
     axes = [side for slot in slots for side in (slot,slot^1)]
@@ -99,6 +99,17 @@ def certificate(base,slots,tables,meter,*,syndrome_rank=5):
         total = sum(Fraction(c,64**(len(slots)*k)) for k,c in enumerate((0,one,*counts[2:])) if k)
         return total/(1 << (5-syndrome_rank))
     meter.visit('rank_low_field_moments',8000+144*len(axes)*32+2400*(1 << len(slots)))
-    return dict(cubic_rank=rank,rank_without_diagonal=rank_zero,subfield_rank=rank_u,
+    profile = {}
+    if classify_support:
+        support = tuple(e for e,row in data.items() if any(row))
+        # Field independence of four columns is equivalent to binary
+        # independence of their 24 products by a polynomial basis.
+        independent = False
+        if len(support)==4:
+            multiples = [col for e in support for col in columns(((e,1),),field)]
+            independent = binary_rank(multiples)==24
+            meter.visit('classify_four_field_columns',24*(6*len(axes)+24*16))
+        profile = dict(intrinsic_support=support,four_independent=independent)
+    return dict(**profile,cubic_rank=rank,rank_without_diagonal=rank_zero,subfield_rank=rank_u,
                 counts=counts,compatible_rank_one_upper=strong_one,fixed_rank_one_upper=fixed_one,slot_flips=flips,
                 fixed_failure_bound=bound(fixed_one),joint_bias_bound=bound(strong_one))

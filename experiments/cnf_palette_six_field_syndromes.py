@@ -602,6 +602,7 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     The default also solves opposite slopes together on multiple marked axes.
     'fiber' directly completes three quadratic or four arbitrary pairs.
     'low_fiber' also tries a joint low-slope certificate with two pairs.
+    'four_columns' also certifies every four-independent-column two-pair chart.
     False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
@@ -611,8 +612,9 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     with six.pencils.sums.workspace(meter):
         meter.reserve(6200+(100+100*dirty)*(1+(12*copies+63)//64))
         direct_slots,occupied = [],0
-        if joint_slopes in ('fiber','low_fiber'):
-            prefer_three = joint_slopes=='low_fiber'
+        four_columns = joint_slopes is True or joint_slopes=='four_columns'
+        if joint_slopes in ('fiber','low_fiber','four_columns'):
+            prefer_three = joint_slopes!='fiber'
             direct_slots,occupied = fiber.select_slots(defects,copies,meter,allow_two=prefer_three,prefer_three=prefer_three)
             if not direct_slots:
                 joint_slopes = True
@@ -690,10 +692,27 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
         meter.visit('specialize_dirty_slopes',64*(100+100*dirty))
 
         tables = logs,powers,traces
-        def lift_fiber(slots,occupied):
+        def lift_fiber(slots,occupied,*,classified_only=False):
+            if four_columns and len(slots)>2:
+                # A certified subchart can keep every other pair at its
+                # syndrome assignment. If it costs too much, use all slots.
+                selected = []
+                for index,slot in enumerate(slots):
+                    pair = (occupied >> (12*(slot//2))) & 4095
+                    if (pair & 63) and (pair >> 6):
+                        selected.append(slot)
+                        if len(selected)==2:
+                            break
+                meter.visit('select_two_mixed_pairs',(index+1)*(18+(12*copies+63)//64))
+                if len(selected)==2:
+                    with six.pencils.sums.workspace(meter):
+                        fit = lift_fiber(selected,occupied,classified_only=True)
+                    if fit is not None:
+                        return fit
             base = [d^a for d,a in zip(defects,added)]
             free_low = len(slots)==2 or (len(slots)==3 and any((occupied >> (6*(s^1))) & 63 for s in slots))
-            fit = fiber.lift(word,base,slots,tables,check,meter,free_low=free_low,syndrome_rank=len(basis))
+            fit = fiber.lift(word,base,slots,tables,check,meter,free_low=free_low,syndrome_rank=len(basis),
+                             four_columns=four_columns,classified_only=classified_only)
             if fit is None:
                 return None
             selector,correction,method,attempts = fit

@@ -94,3 +94,5 @@ With two pairs and four independent columns on four distinct exponents, the four
 For 127 additive updates on supplied mixed charts, the benchmark retains the ten field coefficients on both sides and one phase bit, an upper bound of $120n+1$ bits. At 3, 8 and 32 pairs the resulting 361-, 961- and 3,841-bit roots were identical at depths 7 and 126, and the witness was checked once per distinct root. Each tree uses 126 XOR joins. The ledger charges stored inputs, live reduction values, evaluator frames, expansion of the root into field values and checking the witness. Minimality of this mixed-update state remains open.
 
 Run `python3 -m experiments.measure_cnf_palette_three_mixed_field /tmp/three-mixed.json` to reproduce the ledger.
+
+The subsequent two-pair result covers all 210 full-rank four-exponent supports. [Four-column proof and the remaining dependent case](four-independent-field-pairs.md)

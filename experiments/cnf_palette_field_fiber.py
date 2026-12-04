@@ -3,6 +3,7 @@ from fractions import Fraction
 
 from . import cnf_palette_cubic_six_selector_field as six
 from . import cnf_palette_low_field_characters as low_characters
+from . import cnf_palette_cubic_row_field as cubic_row
 
 
 def polar_character_counts(q):
@@ -77,7 +78,7 @@ def select_slots(defects,copies,meter,*,allow_two=False,prefer_three=False):
     return ((single+double)[:count] if available else []),occupied
 
 
-def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=False, syndrome_rank=5):
+def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=False, syndrome_rank=5, four_columns=False, classified_only=False):
     """Return delta slopes from a feasible syndrome assignment; word has zero syndrome.
 
     Three one-sided pairs use the core plane. For mixed quadratic defects,
@@ -117,12 +118,20 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=F
         return sy,mask
     extra_columns = []
     probe_only = False
+    independent = False
     if free_low:
         meter.reserve(800+n*100+12*(1+max(slots)//10))
-        proof = low_characters.certificate(base,slots,tables,meter,syndrome_rank=syndrome_rank)
+        proof = low_characters.certificate(base,slots,tables,meter,syndrome_rank=syndrome_rank,
+                                           classify_support=four_columns and n==2)
         if proof is None:
             return None
-        probe_only = n==2 and proof['joint_bias_bound']>=1
+        if four_columns and n==2:
+            if proof['cubic_rank']==18 and set(proof['intrinsic_support'])<={6,10,18,34}:
+                return cubic_row.lift(word,base,slots,tables,checks,meter)
+            independent = proof['four_independent']
+            if classified_only and not independent:
+                return None
+        probe_only = n==2 and not independent and proof['joint_bias_bound']>=1
         slots = list(slots)
         for i in range(n):
             if (proof['slot_flips'] >> i)&1:
@@ -273,9 +282,10 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=F
         attempt += 1
         if fit is not None:
             method = 'low_fiber_probe' if probe_only else ('low_fiber' if free_low else 'mixed_fiber')
-            return fit[0],fit[1],method,attempt
+            return fit[0],fit[1],'four_column_fiber' if independent else method,attempt
         # Keep a bounded replay on unproved two-pair profiles. The mixed
-        # (6,10,18,34) regression first reaches its optimum on trial five.
-        if probe_only and attempt==8:
+        # (6,10,18,34) historical regression reaches its optimum on trial five.
+        # A larger chart also has a fallback when a two-pair shortcut is slow.
+        if (probe_only or classified_only) and attempt==8:
             return None
     raise AssertionError('exhausted a fiber with positive certified density')

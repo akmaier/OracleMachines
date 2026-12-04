@@ -134,7 +134,7 @@ static std::vector<Element> berlekamp_massey(const Field& field, const std::vect
 // restore eliminated variables before applying the residual rows. For word
 // fields accumulate carryless products and reduce only once per row.
 template<class Scalar>
-static int border_probe(const Field& field, unsigned n) {
+static int border_probe(const Field& field, unsigned n, bool solve) {
     constexpr bool small=sizeof(Scalar)==1;
     if (field.degree>(small ? 4u : 63u)) return 2;
     unsigned pivots;
@@ -175,8 +175,7 @@ static int border_probe(const Field& field, unsigned n) {
         }
         offsets.push_back(columns.size());
     }
-    std::vector<Element> sequence(2*n);
-    for (auto& sample : sequence) {
+    auto apply = [&]() {
         for (unsigned i=0; i<pivots+n; ++i) {
             Scalar value=0;
             if constexpr (small) {
@@ -194,6 +193,27 @@ static int border_probe(const Field& field, unsigned n) {
             else if constexpr (small) next[perm[i-pivots]]=product[(scales[i-pivots]<<4)|value];
             else next[perm[i-pivots]]=reduce(carryless(scales[i-pivots],value));
         }
+    };
+    if (solve) {
+        std::vector<Scalar> rhs(work.begin(), work.begin()+n);
+        for (unsigned j=1; j<n; ++j) {
+            Word c;
+            if (!(std::cin >> c) || c >= size) return 2;
+            apply();
+            for (unsigned i=0; i<n; ++i) {
+                if constexpr (small) work[i] = next[i] ^ product[(c<<4)|rhs[i]];
+                else work[i] = next[i] ^ reduce(carryless(c,rhs[i]));
+            }
+        }
+        Word constant;
+        if (!(std::cin >> constant) || !constant || constant >= size) return 2;
+        Element inverse = field.inverse(constant);
+        for (unsigned i=0; i<n; ++i) write_element(field.multiply(work[i],inverse));
+        return 0;
+    }
+    std::vector<Element> sequence(2*n);
+    for (auto& sample : sequence) {
+        apply();
         Element sum=0;
         for (unsigned i=0; i<n; ++i) {
             work[i]=next[i];
@@ -220,8 +240,8 @@ int main() {
     unsigned tail_degree = 63-__builtin_clzll(tail);
     if (tail_degree>=degree || degree+tail_degree>127) return 2;
     Field field{degree, tail, (static_cast<Element>(1) << degree)-1};
-    if (cached==2) return border_probe<std::uint8_t>(field,n);
-    if (cached==3) return border_probe<Word>(field,n);
+    if (cached==2 || cached==4) return border_probe<std::uint8_t>(field,n,cached==4);
+    if (cached==3 || cached==5) return border_probe<Word>(field,n,cached==5);
     if (cached>1) return 2;
     Matrix matrix{field, {0}, {}, std::vector<Element>(width), std::vector<Element>(n)};
     Element root = read_element();

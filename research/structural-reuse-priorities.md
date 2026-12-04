@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after finding global dependencies
+## Current priority after reconstructing width-785 witnesses
+
+Two independently chosen trace targets at width 785 now have explicit named slopes and quadratic corrections. A private orbit with an invertible coefficient in each target lets one rule recover the two hidden Frobenius multipliers from their sum. The stored witnesses then generate every member of a 1,570-dimensional binary family without another border solve. The original field chart and its 143 marks are supplied. [Reconstruction, closure proof and replay costs](wide-cubic-witnesses.md)
+
+**Next conjecture.** A small residue-field system on the templates can keep recognition and composition cheaper than rebuilding the width-785 border even when all private invertible coefficients are removed. Compare its measured cost on the same held-out mixtures. Record the dimension of any recipe collisions. The remaining input conversion is to start with sparse binary-coordinate ANF at width 785, charge its conversion to trace coefficients and reconstruct the original low-degree terms. The width-1,864 seed question stays open.
+
+## Earlier priority after finding global dependencies
 
 The fixed edits at exponents 2 and 3 attain the 143-mark optimum at width 785. Seed 47101 passed all 17 factors and covers every cubic in the supplied chart with 784 terms. Proper-subspace ranks cannot distinguish the successful width-191 fixed-edit partition from a partition that misses one binary dimension, even under arbitrary field-linear changes of basis. All 34 independent marks are necessary to expose the failure. A global parity check recognizes the deficient image and returns physical slopes for compatible targets. At width 785 the constant-residue system has 101,530 rows. Two of eight tested partitions passed it. The other six each have one dependency that requires all 143 marks at this residue. [Support theorem, complete rank data and costs](global-cubic-dependencies.md)
 

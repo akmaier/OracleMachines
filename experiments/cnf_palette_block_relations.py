@@ -356,94 +356,170 @@ def double_root_kernel(exterior,rows,kernel,dual,solve):
     return basis
 
 
-def factor_border_probe(exterior,factor,executable,seed):
-    """Shifted Krylov lower bound on a sparse triangular border in a residue field of degree at most 63."""
-    from random import Random
-    import subprocess
-    from tempfile import TemporaryFile
-    s = exterior.layout.s
-    degree = factor.bit_length()-1
-    if not 1 <= degree <= 63:
-        raise ValueError('the native border supports degrees one through 63')
-    modulus,root = minor.residue_field(s,factor)
-    size = 1 << degree
-    powers = [1]
-    for _ in range(1,s):
-        powers.append(minor.multiply(powers[-1],root,modulus))
-    rows = []
-    for terms in residue_rows(exterior):
-        row = {}
-        for j,t in terms:
-            row[j] = row.get(j,0)^powers[t]
-        rows.append({j:v for j,v in row.items() if v})
-    columns = transpose(rows,len(exterior.products))
-    pivots,inactive,residual = peel(rows,columns)
-    n = len(inactive)
-    if n != len(residual):
-        raise ValueError('expected a square exterior minor')
-    if not n:
-        return dict(factor=hex(factor),border=0,triangular=len(pivots),full=True,complexity=0,
-                    rank_lower_bound=len(pivots),tape_terms=0,seed=seed)
-    labels = {x:i for i,x in enumerate(inactive)}
-    rng = Random(seed)
-    perm = list(range(n))
-    rng.shuffle(perm)
-    tape_terms = 0
-    with TemporaryFile(mode='w+') as stream:
-        print(n,s,degree,modulus^size,2 if degree<=4 else 3,file=stream)
-        print(len(pivots),file=stream)
-        scales,state,dual = [],[],[]
-        for i in perm:
-            scales.append(rng.randrange(1,size))
-            state.append(rng.randrange(size))
-            dual.append(rng.randrange(size))
-            print(i,scales[-1],state[-1],dual[-1],file=stream)
+class FactorBorder:
+    """One specialization of the exterior equations, reusable across target solves."""
+    def __init__(self, exterior, factor, executable, seed):
         from functools import lru_cache
+        from io import StringIO
+        from random import Random
+
+        self.s = exterior.layout.s
+        self.degree = factor.bit_length()-1
+        if not 1 <= self.degree <= 63:
+            raise ValueError('the native border supports degrees one through 63')
+        self.size = 1 << self.degree
+        self.modulus,self.root = minor.residue_field(self.s,factor)
+        self.factor,self.executable,self.seed = factor,executable,seed
+        powers = [1]
+        for _ in range(1,self.s):
+            powers.append(minor.multiply(powers[-1],self.root,self.modulus))
+        self.rows = []
+        for terms in residue_rows(exterior):
+            row = {}
+            for j,t in terms:
+                row[j] = row.get(j,0)^powers[t]
+            self.rows.append({j:v for j,v in row.items() if v})
+        self.columns = len(exterior.products)
+        self.pivots,self.inactive,self.residual = peel(self.rows,transpose(self.rows,self.columns))
+        self.n = len(self.inactive)
+        if self.n != len(self.residual):
+            raise ValueError('expected a square exterior minor')
+        rng = Random(seed)
+        self.perm = list(range(self.n))
+        rng.shuffle(self.perm)
+        self.scales,self.initial,self.dual = [],[],[]
+        for _ in self.perm:
+            self.scales.append(rng.randrange(1,self.size))
+            self.initial.append(rng.randrange(self.size))
+            self.dual.append(rng.randrange(self.size))
+
+        pivot_values = {self.rows[r][x] for r,x in self.pivots}
+        self.inverse_pivots = {c:cyclic.inverse(c,self.modulus) for c in pivot_values}
         @lru_cache(maxsize=16384)
         def normalize(c,pivot):
-            return minor.multiply(c,cyclic.inverse(pivot,modulus),modulus)
-        def equation(r,x=None):
-            pivot = rows[r][x] if x is not None else 1
-            terms = [(labels[j],normalize(c,pivot)) for j,c in rows[r].items() if j!=x]
+            return self.mul(c,self.inverse_pivots[pivot])
+        labels = {x:i for i,x in enumerate(self.inactive)}
+        self.tape_terms = 0
+        stream = StringIO()
+        for r,x in self.pivots:
+            pivot = self.rows[r][x]
+            terms = [(labels[j],normalize(c,pivot)) for j,c in self.rows[r].items() if j!=x]
             print(len(terms),*(f'{a} {b}' for a,b in terms),file=stream)
-            return len(terms)
-        for r,x in pivots:
-            tape_terms += equation(r,x)
+            self.tape_terms += len(terms)
             labels[x] = len(labels)
-        for r in residual:
-            tape_terms += equation(r)
-        stream.seek(0)
-        run = subprocess.run([str(executable)],stdin=stream,stdout=subprocess.PIPE,text=True,check=True)
-    lines = iter(run.stdout.splitlines())
-    dimension,complexity = map(int,next(lines).split())
-    values = [int(hi)<<64 | int(lo) for hi,lo in (line.split() for line in lines)]
-    recurrence,samples = values[:-2],values[-2:]
-    if (dimension!=n or not 0<=complexity<=n or len(recurrence)!=complexity+1 or
-            recurrence[0]!=1 or (complexity==n and not recurrence[-1]) or
-            any(v<0 or v>=size for v in values)):
-        raise AssertionError('invalid field border certificate')
-    # Independently recompute the first two samples in original coordinates,
-    # before pivot normalization or renumbering.
-    for expected in samples:
-        original = [0]*len(columns)
-        for i,x in enumerate(inactive):
-            original[x] = state[i]
-        def dot(row):
-            total = 0
-            for j,c in row.items():
-                total ^= minor.multiply(c,original[j],modulus)
-            return total
-        for r,x in pivots:
-            original[x] = minor.multiply(dot(rows[r]),cyclic.inverse(rows[r][x],modulus),modulus)
-        value = 0
-        for i,r in enumerate(residual):
-            j = perm[i]
-            state[j] = minor.multiply(scales[i],dot(rows[r]),modulus)
-            value ^= minor.multiply(dual[j],state[j],modulus)
-        if value != expected:
-            raise AssertionError('shifted sample failed its original-coordinate field check')
-    from hashlib import sha256
-    return dict(factor=hex(factor),field=hex(modulus),root=hex(root),border=n,triangular=len(pivots),
-                full=complexity==n,complexity=complexity,rank_lower_bound=len(pivots)+complexity,
-                recurrence_sha256=sha256(b''.join(v.to_bytes((degree+7)//8,'little') for v in recurrence)).hexdigest(),
-                first_samples=[hex(v) for v in samples],tape_terms=tape_terms,seed=seed)
+        for r in self.residual:
+            row = self.rows[r]
+            print(len(row),*(f'{labels[j]} {c}' for j,c in row.items()),file=stream)
+            self.tape_terms += len(row)
+        self.tape = stream.getvalue().encode()
+        self.recurrence = None
+
+    def mul(self,a,b):
+        return minor.multiply(a,b,self.modulus)
+
+    def _run(self,state,*,solve=False):
+        import subprocess
+        from tempfile import TemporaryFile
+        mode = (2 if self.degree<=4 else 3) + 2*solve
+        with TemporaryFile() as stream:
+            stream.write(f'{self.n} {self.s} {self.degree} {self.modulus^self.size} {mode}\n'.encode())
+            stream.write(f'{len(self.pivots)}\n'.encode())
+            for i,scale,v,d in zip(self.perm,self.scales,state,self.dual,strict=True):
+                stream.write(f'{i} {scale} {v} {d}\n'.encode())
+            stream.write(self.tape)
+            if solve:
+                stream.writelines(f'{v}\n'.encode() for v in self.recurrence[1:])
+            stream.seek(0)
+            return subprocess.run([str(self.executable)],stdin=stream,stdout=subprocess.PIPE,
+                                  check=True).stdout.splitlines()
+
+    def _dot(self,r,values):
+        total = 0
+        for j,c in self.rows[r].items():
+            total ^= self.mul(c,values[j])
+        return total
+
+    def _lift(self,inactive,rhs):
+        original = [0]*self.columns
+        for x,v in zip(self.inactive,inactive,strict=True):
+            original[x] = v
+        for r,x in self.pivots:
+            v = self._dot(r,original)
+            if rhs is not None:
+                v ^= rhs[r]
+            original[x] = self.mul(v,self.inverse_pivots[self.rows[r][x]])
+        return original
+
+    def _residual(self,original,rhs):
+        state = [0]*self.n
+        for i,r in enumerate(self.residual):
+            v = self._dot(r,original)
+            if rhs is not None:
+                v ^= rhs[r]
+            state[self.perm[i]] = self.mul(self.scales[i],v)
+        return state
+
+    def certify(self):
+        from hashlib import sha256
+        if not self.n:
+            self.recurrence = [1]
+            return dict(factor=hex(self.factor),border=0,triangular=len(self.pivots),full=True,
+                        complexity=0,rank_lower_bound=len(self.pivots),tape_terms=0,seed=self.seed)
+        header,*lines = self._run(self.initial)
+        dimension,complexity = map(int,header.split())
+        values = [int(hi)<<64 | int(lo) for hi,lo in (line.split() for line in lines)]
+        recurrence,samples = values[:-2],values[-2:]
+        if (dimension!=self.n or not 0<=complexity<=self.n or len(recurrence)!=complexity+1 or
+                recurrence[0]!=1 or (complexity==self.n and not recurrence[-1]) or
+                any(v<0 or v>=self.size for v in values)):
+            raise AssertionError('invalid field border certificate')
+        # Recompute the first two samples in unnormalized original coordinates.
+        state = self.initial
+        for expected in samples:
+            state = self._residual(self._lift(state,None),None)
+            value = 0
+            for dual,v in zip(self.dual,state):
+                value ^= self.mul(dual,v)
+            if value != expected:
+                raise AssertionError('shifted sample failed its original-coordinate field check')
+        self.recurrence = recurrence if complexity==self.n else None
+        return dict(factor=hex(self.factor),field=hex(self.modulus),root=hex(self.root),border=self.n,
+                    triangular=len(self.pivots),full=complexity==self.n,complexity=complexity,
+                    rank_lower_bound=len(self.pivots)+complexity,tape_terms=self.tape_terms,seed=self.seed,
+                    recurrence_sha256=sha256(b''.join(v.to_bytes((self.degree+7)//8,'little')
+                                                       for v in recurrence)).hexdigest(),
+                    first_samples=[hex(v) for v in samples])
+
+    def restore(self,data,expected_digest):
+        """Restore lag coefficients from a previously certified identical specialization."""
+        from hashlib import sha256
+        width = (self.degree+7)//8
+        if len(data)!=(self.n+1)*width or sha256(data).hexdigest()!=expected_digest:
+            raise ValueError('recurrence does not match the saved certificate')
+        recurrence = [int.from_bytes(data[i:i+width],'little') for i in range(0,len(data),width)]
+        if recurrence[0]!=1 or not recurrence[-1] or any(v>=self.size for v in recurrence):
+            raise ValueError('noncanonical cached recurrence')
+        self.recurrence = recurrence
+
+    def solve(self,rhs):
+        """Reduce an affine RHS, invert the homogeneous border, then lift and check."""
+        if self.recurrence is None:
+            raise minor.MinorMiss('a full border recurrence is required')
+        if len(rhs)!=len(self.rows) or any(v<0 or v>=self.size for v in rhs):
+            raise ValueError('noncanonical residue target')
+        inactive = [0]*self.n
+        reduced = self._residual(self._lift(inactive,rhs),rhs)
+        if any(reduced):
+            lines = self._run(reduced,solve=True)
+            inactive = [int(hi)<<64 | int(lo) for hi,lo in (line.split() for line in lines)]
+            if len(inactive)!=self.n or any(v<0 or v>=self.size for v in inactive):
+                raise AssertionError('invalid border inverse')
+        result = self._lift(inactive,rhs)
+        if any(self._dot(i,result)!=v for i,v in enumerate(rhs)):
+            raise AssertionError('lift failed the original field equations')
+        return result
+
+
+def factor_border_probe(exterior,factor,executable,seed):
+    """Shifted Krylov lower bound on the implicit residue-field border."""
+    return FactorBorder(exterior,factor,executable,seed).certify()

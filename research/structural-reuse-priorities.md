@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after prescribing the high trace
+## Current priority after cubic-row closure
+
+Two pairs cover every coefficient matrix on the six-selector support $\{6,10,18,34\}$ and every compatible target. Across growing widths, one marked cubic-row direction and one spare pair cover every compatible cubic sign target. Some higher-degree compatible words on the same direction require at least $\lfloor s/2\rfloor-1$ pairs. A compact polynomial-size rank test characterizes coverage for any supplied collection of one-sided marks. Covering every cubic needs $\Theta(s)$ fixed marks, and one rule generates a sufficient collection of $s-2$ coordinate profiles. [Proofs, native and compact witnesses, costs and limits](outer-cubic-row-closure.md)
+
+**Next conjecture.** Can a smaller uniformly generated set of profiles reach full cubic rank as selector width grows? Compare coordinate marks with field multiplications and Frobenius powers using the compact ANF rank test. Record target-independent profiles, rank increments, construction work and reconstruction of original witnesses. Produce a missing cubic when a candidate stalls. Seek an all-width rank identity or an explicit obstruction for the specified profile generator. Keep the bounded-degree conclusion separate from the proven growing pair cost on unrestricted target words.
+
+## Earlier priority after prescribing the high trace
 
 Two selected pairs attain every compatible target on cubic rows whenever either middle column $d_{10},d_{18}$ is nonzero. The new construction covers $d_{18}=0$, $d_{10}\ne0$ with arbitrary outer columns and uses one generated determinant-preserving map. At even selector width $s\ge4$ exactly $6s+1$ fixed images of a nonzero seed are necessary and sufficient for the isolated relative-trace requirement. The algorithm directly computes one image and also avoids a prescribed line. The full sign-fit theorem is at six selectors. All 1,536 unshifted targets passed, with seven previous declines and 34.6% less work. [Proof, exact catalog size, costs and witnesses](trace-prescribed-cubic-rows.md)
 

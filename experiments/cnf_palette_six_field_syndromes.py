@@ -606,6 +606,7 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     'cubic_quotient' completes the missing cubic bits when d_10,d_18 are independent.
     'rotated_row' also handles dependent middle columns with nonzero d_18.
     'trace_seed' also prescribes the high trace when d_18=0 and d_10 is nonzero.
+    'outer_row' completes the four-exponent support even when both middle columns vanish.
     False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
@@ -615,11 +616,12 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     with six.pencils.sums.workspace(meter):
         meter.reserve(6200+(100+100*dirty)*(1+(12*copies+63)//64))
         direct_slots,occupied = [],0
-        trace_seed = joint_slopes is True or joint_slopes=='trace_seed'
+        outer_row = joint_slopes is True or joint_slopes=='outer_row'
+        trace_seed = outer_row or joint_slopes=='trace_seed'
         rotated_row = trace_seed or joint_slopes=='rotated_row'
         cubic_quotient = rotated_row or joint_slopes=='cubic_quotient'
         four_columns = cubic_quotient or joint_slopes=='four_columns'
-        if joint_slopes in ('fiber','low_fiber','four_columns','cubic_quotient','rotated_row','trace_seed'):
+        if joint_slopes in ('fiber','low_fiber','four_columns','cubic_quotient','rotated_row','trace_seed','outer_row'):
             prefer_three = joint_slopes!='fiber'
             direct_slots,occupied = fiber.select_slots(defects,copies,meter,allow_two=prefer_three,prefer_three=prefer_three)
             if not direct_slots:
@@ -715,11 +717,19 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
                         fit = lift_fiber(selected,occupied,classified_only=True)
                     if fit is not None:
                         return fit
+                if outer_row:
+                    with six.pencils.sums.workspace(meter):
+                        other = fiber.low_characters.cubic_slots(defects,copies,tables,meter)
+                    if len(other)==2 and other!=selected:
+                        fit = lift_fiber(other,occupied,classified_only=True)
+                        if fit is None:
+                            raise AssertionError('recognized cubic pairs failed their local lift')
+                        return fit
             base = [d^a for d,a in zip(defects,added)]
             free_low = len(slots)==2 or (len(slots)==3 and any((occupied >> (6*(s^1))) & 63 for s in slots))
             fit = fiber.lift(word,base,slots,tables,check,meter,free_low=free_low,syndrome_rank=len(basis),
                              four_columns=four_columns,classified_only=classified_only,cubic_quotient=cubic_quotient,
-                             rotated_row=rotated_row,trace_seed=trace_seed)
+                             rotated_row=rotated_row,trace_seed=trace_seed,outer_row=outer_row)
             if fit is None:
                 return None
             selector,correction,method,attempts = fit

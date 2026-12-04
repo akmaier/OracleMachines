@@ -16,7 +16,55 @@ def binary_rank(columns):
     return len(rows)
 
 
-def certificate(base,slots,tables,meter,*,syndrome_rank=5,classify_support=False,include_rotation=False,include_trace=False):
+def cubic_slots(values,copies,tables,meter):
+    """Locate two support-compatible physical pairs in parallel on the packed input."""
+    logs,powers,_ = tables
+    limbs = 1+(12*copies-1)//64
+    meter.reserve(80*limbs+120)
+    anf = list(values)
+    for j in range(6):
+        for t in range(64):
+            if t & (1 << j):
+                anf[t] ^= anf[t^(1 << j)]
+    bad = 0
+    for t,col in enumerate(anf):
+        if t.bit_count()>2:
+            bad |= col
+    meter.visit('scan_pair_degrees',256*(6+limbs))
+    # All field lanes use x^6=x+1. Accumulate the six binary weight
+    # planes of each Fourier coefficient before doing five packed shifts.
+    mask = (1 << (12*copies))-1
+    units = mask//63
+    shifted = mask^units
+    for e in (12,20,24,36,40,48):
+        buckets = [0]*6
+        for t,col in enumerate(values[1:],1):
+            weight = powers[-e*logs[t]%63]
+            for j in range(6):
+                if weight & (1 << j):
+                    buckets[j] ^= col
+        moment = buckets[-1]
+        for col in reversed(buckets[:-1]):
+            carry = (moment >> 5) & units
+            moment = ((moment << 1) & shifted)^carry^(carry << 1)^col
+        bad |= moment
+    meter.visit('scan_cubic_pair_moments',6*(63*(24+6*limbs)+5*(12+6*limbs)))
+    flags = bad.to_bytes((12*copies+7)//8,'little')
+    meter.visit('unpack_cubic_pair_flags',8+len(flags))
+    slots = []
+    for i in range(copies):
+        offset = 12*i
+        j = offset//8
+        mask = (flags[j] | (flags[j+1] << 8)) >> (offset%8)
+        meter.visit('read_cubic_pair_flag',16)
+        if not mask & 4095:
+            slots.append(2*i)
+            if len(slots)==2:
+                break
+    return slots
+
+
+def certificate(base,slots,tables,meter,*,syndrome_rank=5,classify_support=False,include_rotation=False,include_trace=False,include_outer=False):
     """Return rank counts for quadratic data on the selected pairs, or None outside the promise."""
     logs,powers,_ = tables
     axes = [side for slot in slots for side in (slot,slot^1)]
@@ -116,6 +164,9 @@ def certificate(base,slots,tables,meter,*,syndrome_rank=5,classify_support=False
         if include_trace and set(support)<={6,10,34} and any(data[10]):
             profile['trace_columns'] = (tuple(data[6]),tuple(data[10]))
             meter.visit('select_trace_seed_columns',64)
+        if include_outer and set(support)<={6,34}:
+            profile['outer_columns'] = (tuple(data[6]),tuple(data[34]))
+            meter.visit('select_outer_columns',64)
     return dict(**profile,cubic_rank=rank,rank_without_diagonal=rank_zero,subfield_rank=rank_u,
                 counts=counts,compatible_rank_one_upper=strong_one,fixed_rank_one_upper=fixed_one,slot_flips=flips,
                 fixed_failure_bound=bound(fixed_one),joint_bias_bound=bound(strong_one))

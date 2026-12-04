@@ -402,15 +402,23 @@ def dependent_middle_triple(row,field):
     return [a,field[0][5][eta],eta,z]
 
 
-def joined_cases(field,*,expand=dependent_middle_triple,score=compare,seed_base=95904):
-    # Three arbitrary K-vectors A, eta, Z on the selected pairs, d10 = 5 eta.
+def joined_cases(field,*,expand=dependent_middle_triple,score=compare,seed_base=95904,
+                 selected_width=3,cancel_columns=()):
+    # The default chart stores three arbitrary K-vectors and reconstructs d10 = 5 eta.
     # All other coefficients and the phase can vary independently on each leaf.
     rows = []
     for copies in (2,8,32):
         rng = Random(seed_base+copies)
-        count = 12+(2*copies-4)*10
+        count = 4*selected_width+(2*copies-4)*10
         width = 64+6*count
         leaves = [rng.getrandbits(width) for _ in range(127)]
+        if cancel_columns:
+            # Construct a fixture with unrestricted leaves and named columns zero at its root.
+            mask = sum(63 << (64+6*(axis*selected_width+i)) for axis in range(4) for i in cancel_columns)
+            middle = 0
+            for leaf in leaves:
+                middle ^= leaf & mask
+            leaves[-1] ^= middle
         def fold(lo,hi,balanced):
             if hi-lo==1:
                 return leaves[lo],0,1
@@ -423,7 +431,7 @@ def joined_cases(field,*,expand=dependent_middle_triple,score=compare,seed_base=
         assert roots[1][0]==root
         offset,sides = 64,[]
         for axis in range(2*copies):
-            size = 3 if axis<4 else 10
+            size = selected_width if axis<4 else 10
             row = [(root >> (offset+6*i)) & 63 for i in range(size)]
             offset += 6*size
             if axis<4:
@@ -433,7 +441,7 @@ def joined_cases(field,*,expand=dependent_middle_triple,score=compare,seed_base=
         values = [sum(v[t] << (6*i) for i,v in enumerate(sides)) for t in range(64)]
         fit = score(root & ((1 << 64)-1),values,copies,field)
         words = (width+63)//64
-        expanded = count+4
+        expanded = count+4*(4-selected_width)
         decode = 64**2*6*8+count*(18+words)+expanded*64*12+4*32+64*(8+2*copies*(8+words))
         live = (127+3)*words+2*64**2+3*64+144*copies+2*expanded+128*(1+(12*copies+63)//64)+1024
         trees = []

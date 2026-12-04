@@ -3,6 +3,7 @@ from . import cnf_palette_cubic_six_selector_field as six
 from . import cnf_palette_field_products as products
 from . import cnf_palette_rotated_row as rotated
 from . import cnf_palette_trace_seed as trace_seed
+from . import cnf_palette_outer_row as outer_row
 
 
 def column_basis(columns,meter,*,allow_quadratic=False):
@@ -137,7 +138,7 @@ def complete_cubic_quotient(before,points,generators,missing,syndrome_column,tab
     return [scale(v,powers[4*j%63]) for j in range(6)],chosen
 
 
-def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column=(), rotation_columns=None, trace_columns=None):
+def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column=(), rotation_columns=None, trace_columns=None, outer_columns=None):
     """The caller has classified the intrinsic columns on the selected two pairs."""
     logs,powers,trace = tables
     axes = tuple(s for slot in slots for s in (slot,slot^1))
@@ -189,6 +190,25 @@ def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column
     normalized = word^origin^signs(stripped)
     if normalized & 1:
         normalized ^= (1 << 64)-1
+    def syndrome(v):
+        value = 0
+        for bit in six.core.set_bits(v):
+            value ^= checks[bit.bit_length()-1]
+        meter.visit('project_cubic_row_syndrome',12+12*v.bit_count())
+        return value
+
+    if outer_columns is not None:
+        geometry = rotated.SeedGeometry(tables,meter)
+        a,z = map(rotated.pack,outer_columns)
+        short = syndrome(normalized) & 63
+        meter.visit('classify_outer_span',240)
+        if not a or not z or not geometry.eliminate(z,a):
+            slopes = outer_row.line_slopes(normalized,short,a,z,tables,geometry)
+            delta = [v^w for v,w in zip(linear,slopes)]
+            selector = word^origin^signs([v^w for v,w in zip(data,expand(delta))])
+            solve_linear(selector,(),allow_quadratic=True)
+            return selector,tuple(physical(c) for c in delta),'outer_row',1
+
     # Fix the high layer (orbits 15, 31, 23 and parity) in one clean factorization.
     bottom = ((1 << 64)-2) if normalized.bit_count()%2 else 0
     for e in (15,31,23):
@@ -201,21 +221,21 @@ def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column
     seed = products.minimum_products(bottom,6,tables,meter)
     if seed is None or seed.pairs>2:
         raise AssertionError('clean high layer required more than two pairs')
-    def syndrome(v):
-        value = 0
-        for bit in six.core.set_bits(v):
-            value ^= checks[bit.bit_length()-1]
-        meter.visit('project_cubic_row_syndrome',12+12*v.bit_count())
-        return value
-
     seed_columns = seed.slope_basis
+    oriented_rank = 0
+    plane_column = syndrome_column
     if trace_columns is not None or rotation_columns is not None:
         geometry = rotated.SeedGeometry(tables,meter)
-    if trace_columns is not None:
+    if outer_columns is not None:
+        seed_columns = outer_row.orient(seed,outer_columns,short,geometry)
+        method,oriented_rank,combined = 'outer_row',12,0
+    elif trace_columns is not None:
         short = syndrome(normalized) & 63
         seed_columns,combined = trace_seed.orient(seed,*trace_columns,short,geometry)
+        method,oriented_rank,plane_column = 'trace_seed',6,trace_columns[1]
     elif rotation_columns is not None:
         seed_columns,combined = geometry.orient(seed,*rotation_columns)
+        method,oriented_rank = 'rotated_row',8
     delta = [a^b for a,b in zip(linear,seed_columns)]
     def current_points():
         return [a^b for a,b in zip(data,expand(delta))]
@@ -233,15 +253,13 @@ def lift(word, base, slots, tables, checks, meter, *, missing=0, syndrome_column
     # Against one coordinate change c*t^e, only its paired coordinate
     # contributes. Columns on different coordinates can be added modulo
     # selector quadratics when e=2.
-    if rotation_columns is not None or trace_columns is not None:
+    if oriented_rank:
         points = current_points()
         low,high = ([w for axis in range(4) for w in changes(points,e,axis)] for e in (2,4))
-        plane_column = trace_columns[1] if trace_columns is not None else syndrome_column
         extra = geometry.finish(word^origin^signs(points),points,low,high,missing,
                                 plane_column,combined,column_basis,complete_cubic_quotient,
-                                expected_rank=6 if trace_columns is not None else 8)
+                                expected_rank=oriented_rank)
         delta = [a^b for a,b in zip(delta,extra)]
-        method = 'trace_seed' if trace_columns is not None else 'rotated_row'
     else:
         method = 'cubic_quotient' if missing else 'cubic_row'
         for exponent in (4,2):

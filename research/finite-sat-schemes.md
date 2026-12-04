@@ -20,6 +20,8 @@ The finest partition of those blocks into independent linear spans is unique and
 
 Pairwise overlap of the restricted block spaces can recover groups even after a crossing equation makes the direct sum trivial. If $q$ independent equations connect the group images, one uniform counter uses $2^q(1+\sum_G s_G)$ states, where $s_G$ is each group's local counting cost. The masks determine every equation. Pairwise-overlap discovery misses groups whose first internal relation requires three blocks. The same counter succeeds on those controls with group memberships supplied. [Closure condition and recognition boundary](cubic-block-interfaces.md)
 
+Relations on three blocks recover all 18 of those missed counts. More generally, an explicit family with $g$ groups of $L$ blocks has minimum relation support $\min(g,L)$. Any fixed bound on the number of blocks a joining rule can examine through a single relation eventually misses every group. Yet one polynomial rule reading the full dependency space recovers all memberships in this family, enabling exact counting in $2(1+2g)$ states. The growth in required support and the number of distinct solution schemes are separate quantities. [Construction, proof and growing-size controls](cubic-short-relations.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

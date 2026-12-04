@@ -1,16 +1,21 @@
 """Reproduce the crossing relations and exact counts from final restricted recipes alone."""
 from argparse import ArgumentParser
-from functools import reduce
+from functools import partial, reduce
 from operator import xor
 from pathlib import Path
 from random import Random
 import json
 
-from .cnf_cubic_block_counts import count_products, count_anf
+from . import cnf_cubic_block_counts as counts
 from .cnf_palette_cyclic_minor import binary_basis, coordinates
 from .cnf_palette_subfield_witness import linear_tables, linear_image
 from .measure_cnf_cubic_block_counts import exhaustive, expand, profile
 from .measure_cnf_cubic_block_components import bridged_fixture
+
+
+# Preserve the pairwise discovery policy used for the published interface panel.
+count_products = partial(counts.count_products, three_block_relations=False)
+count_anf = partial(counts.count_anf, three_block_relations=False)
 
 
 def final_recipe(width, blocks, fixed, values):

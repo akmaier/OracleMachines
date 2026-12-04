@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering crossing equations
+## Current priority after testing bounded-support relations
+
+Searching relations on three blocks recovered all 18 missed counts. On a growing family, every relation touches at least the smaller of the group size and the number of groups. A separate polynomial rule uses the full dependency matrix to recover those same groups from the final masks. At 1,024 blocks it recovered the partition and the counter visited 130 states. [Construction, obstruction and measured costs](cubic-short-relations.md)
+
+**Next conjecture.** Test whether repeated subspaces in the dependency matrix reveal groups when each group has two independent internal relations and no block exposes a single identifying line. Withhold memberships, compare containment against the short-relation and supplied-group counters, and retain cases with ambiguous or missing matches. Measure discovery time, memory, counting states and agreement with independent signed counts as both group size and group count grow.
+
+## Earlier priority after recovering crossing equations
 
 The conditional counter now discovers groups from shared physical parities and derives the complete set of equations between their syndrome spaces. All 216 archived queries fit the 4,096-state cap. At 128 paired groups, one crossing equation costs 514 states and two cost 1,028. Eighteen controls still exceed the cap when the first relation inside each group requires three blocks. Supplying just the missing group memberships brings all 18 within budget. [Proof, rank certificates, matched costs and exclusions](cubic-block-interfaces.md)
 

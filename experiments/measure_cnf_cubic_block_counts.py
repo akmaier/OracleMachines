@@ -151,6 +151,7 @@ def main():
                           physical_labels=labels, exhaustive_ran=labels <= budget)
             record["recipe"].pop("groups")
             record["recipe"].pop("interface")
+            record["recipe"].pop("three_block_scan")
             if labels <= budget:
                 assert exhaustive(width, blocks, fixed, values) == expected
 
@@ -161,6 +162,7 @@ def main():
                 record.update(anf_terms=len(terms), from_anf=asdict(bare))
                 record["from_anf"].pop("groups")
                 record["from_anf"].pop("interface")
+                record["from_anf"].pop("three_block_scan")
                 if size == 2:
                     recovered = pairs.factor_binary_pair(width, terms)
                     assert recovered is not None

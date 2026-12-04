@@ -1,8 +1,10 @@
-from itertools import product
+from itertools import combinations, product
 from random import Random
 from unittest import TestCase
 
-from experiments.cnf_cubic_block_counts import _bias, _plan, count_anf, count_products
+from experiments.cnf_cubic_block_counts import (
+    _bias, _overlap_groups, _plan, _three_block_scan, count_anf, count_products,
+)
 from experiments.cnf_palette_cyclic_minor import binary_basis
 from experiments.cnf_palette_trace_pairs import factor_binary_pair
 
@@ -190,3 +192,51 @@ class CubicBlockCounts(TestCase):
         for bad in ([(0,)], [(0, 1), (1, 2)], [tuple(range(7))]):
             with self.assertRaises(ValueError):
                 count_products(8, blocks, partition=bad)
+
+    def test_projected_three_block_scan_against_full_span_search(self):
+        rng = Random(124510)
+        for _ in range(250):
+            spaces, rows, masks = [], [], []
+            for _ in range(rng.randrange(3, 10)):
+                dimension = rng.randrange(1, 4)
+                basis = []
+                space = {0}
+                while len(basis) < dimension:
+                    value = rng.randrange(1, 128)
+                    if value not in space:
+                        basis.append(value)
+                        space |= {v ^ value for v in space}
+                masks.append(((1 << dimension) - 1) << len(rows))
+                rows.extend(basis)
+                spaces.append(space - {0})
+            whole = _plan(rows, masks, 0, binary_basis(rows), False)
+            scan = _three_block_scan(whole, _overlap_groups(rows, masks))
+            edges = []
+            for i, j in combinations(range(len(spaces)), 2):
+                if spaces[i] & spaces[j]:
+                    edges.append({i, j})
+            for i, j, k in combinations(range(len(spaces)), 3):
+                if any(a ^ b in spaces[k] for a in spaces[i] for b in spaces[j]):
+                    edges.append({i, j, k})
+            components = [{i} for i in range(len(spaces))]
+            for edge in edges:
+                joined = set.union(edge, *(c for c in components if c & edge))
+                components = [c for c in components if not c & edge] + [joined]
+            self.assertEqual(set(map(frozenset, scan.groups)), set(map(frozenset, components)))
+
+    def test_ternary_groups_and_exact_state_boundary(self):
+        # A long relation among the four ports crosses four separate ternary circuits.
+        blocks = [((), 0)]
+        for i, port in enumerate((256, 512, 1024, 1792)):
+            a, b = 1 << (2 * i), 2 << (2 * i)
+            blocks.extend([((a, port), 2), ((b,), 0), ((a ^ b,), 1)])
+        expected = sum(truth(11, blocks, 0))
+        old = count_products(11, blocks, max_states=18, three_block_relations=False)
+        self.assertEqual((old.count, old.states_needed), (None, 32))
+        limited = count_products(11, blocks, max_states=17)
+        self.assertEqual((limited.count, limited.states_needed, limited.states_visited), (None, 18, 0))
+        fit = count_products(11, blocks, max_states=18)
+        self.assertEqual(fit.count, expected)
+        self.assertEqual(fit.interface.groups, tuple((i, i + 1, i + 2) for i in range(1, 13, 3)))
+        self.assertEqual(fit.three_block_scan.groups, fit.interface.groups)
+        self.assertEqual(fit.three_block_scan.bridging_triples, 4)

@@ -1,5 +1,6 @@
 """Exact conditional counts for XORs of indicators of at most three affine equations."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import combinations
 from math import prod
 
 from .cnf_palette_cyclic_minor import binary_basis, coordinates
@@ -10,6 +11,15 @@ class Interface:
     """Each equation lists physical parity masks, one per group, whose XOR is zero."""
     groups: tuple[tuple[int, ...], ...]
     equations: tuple[tuple[int, ...], ...]
+
+
+@dataclass(frozen=True)
+class ThreeBlockScan:
+    groups: tuple[tuple[int, ...], ...]
+    participating_occurrences: int
+    distinct_parities: int
+    pair_probes: int
+    bridging_triples: int
 
 
 @dataclass(frozen=True)
@@ -24,6 +34,7 @@ class CountResult:
     separator: int | None
     groups: tuple[tuple[int, ...], ...] | None = None
     interface: Interface | None = None
+    three_block_scan: ThreeBlockScan | None = None
 
     @property
     def coupling_rank(self):
@@ -121,6 +132,51 @@ def _overlap_groups(rows, block_masks):
             start = end
 
     return _connected_groups(len(block_masks), edges())
+
+
+def _three_block_scan(whole, overlaps):
+    """Join support-three relations after projecting the dependency space onto each block."""
+    masks = whole.block_masks
+    starts = [mask.bit_length() - mask.bit_count() for mask in masks]
+    row_owner = [j for j, mask in enumerate(masks) for _ in range(mask.bit_count())]
+    projections = [set() for _ in masks]
+    for relation in _relations(whole.rows, whole.pivots):
+        while relation:
+            j = row_owner[(relation & -relation).bit_length() - 1]
+            local = relation & masks[j]
+            projections[j].add(local >> starts[j])
+            relation ^= local
+
+    owners = {}
+    occurrences = 0
+    for group_id, group in enumerate(overlaps):
+        for j in group:
+            rows = whole.rows[starts[j]:masks[j].bit_length()]
+            basis = [v for v, _ in binary_basis(projections[j]).values()]
+            for coeff in _span(basis):
+                if coeff:
+                    owners[_combination(rows, coeff)] = group_id
+                    occurrences += 1
+
+    hits = 0
+
+    def edges():
+        nonlocal hits
+        # Sorting gives only one accepted ordering a < b < a^b per physical triple.
+        for a, b in combinations(sorted(owners), 2):
+            c = a ^ b
+            if c > b and c in owners:
+                i, j, k = owners[a], owners[b], owners[c]
+                if i != j or i != k:
+                    hits += 1
+                    yield i, j
+                    yield i, k
+
+    components = _connected_groups(len(overlaps), edges())
+    groups = tuple(sorted(tuple(sorted(j for i in component for j in overlaps[i]))
+                          for component in components))
+    size = len(owners)
+    return ThreeBlockScan(groups, occurrences, size, size * (size - 1) // 2, hits)
 
 
 def _active_partition(partition, input_count, active_indices):
@@ -261,8 +317,21 @@ def _interface_bias(plans, relations):
     return total // (1 << len(relations))
 
 
+def _price_interface(whole, groups, split_shared, current_states):
+    # There must be a crossing equation and at least one local state per group.
+    if len(groups) < 2 or 2 * (1 + len(groups)) >= current_states:
+        return None
+    pieces = [_group_plan(whole, group, split_shared) for group in groups]
+    crossing_rank = sum(len(p.pivots) for p in pieces) - len(whole.pivots)
+    cost = (1 + sum(p.states for p in pieces)) << crossing_rank
+    if crossing_rank and cost < current_states:
+        return pieces, cost, crossing_rank
+    return None
+
+
 def count_products(width, products, fixed=0, values=0, *, constant=0, max_states=None,
-                   split_shared=True, split_components=True, split_interfaces=True, partition=None):
+                   split_shared=True, split_components=True, split_interfaces=True, partition=None,
+                   three_block_relations=True):
     """Count in physical labels. Each product is (parity masks, required syndrome).
 
     Inputs may use repeated or dependent masks. A count of None means the total
@@ -330,36 +399,45 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     separator = whole.separator if plans[0] is whole else None
     interface = None
     relations = ()
+    scan = None
     hinted = None if partition is None else _active_partition(partition, input_count, active_indices)
     if split_interfaces and states > 4:
         candidates = hinted if hinted is not None else _overlap_groups(rows, block_masks)
         # The overlap partition refines the direct sum. A supplied hint can cross it.
         same_partition = hinted is None and groups is not None and len(candidates) == len(groups)
-        if len(candidates) > 1 and not same_partition and 2 * (1 + len(candidates)) < states:
-            pieces = [_group_plan(whole, group, split_shared) for group in candidates]
-            crossing_rank = sum(len(p.pivots) for p in pieces) - rank
-            cost = (1 + sum(p.states for p in pieces)) << crossing_rank
-            if crossing_rank and cost < states:
-                relations = _crossing_relations(pieces)
+        if not same_partition and len(candidates) > 1:
+            best = _price_interface(whole, candidates, split_shared, states)
+            # Only pay for the pair-XOR search when there is no affordable
+            # pairwise interface (or the estimates still exceed the caller's cap).
+            if (three_block_relations and hinted is None and len(candidates) > 2
+                    and (best is None or (max_states is not None and best[1] > max_states))):
+                scan = _three_block_scan(whole, candidates)
+                if len(scan.groups) < len(candidates):
+                    alternative = _price_interface(whole, scan.groups, split_shared, best[1] if best else states)
+                    if alternative is not None:
+                        candidates, best = scan.groups, alternative
+                scan = replace(scan, groups=tuple(tuple(active_indices[j] for j in g) for g in scan.groups))
+            if best is not None:
+                plans, states, crossing_rank = best
+                relations = _crossing_relations(plans)
                 assert len(relations) == crossing_rank
                 equations = tuple(tuple(_combination(p.rows, part)
-                                        for p, part in zip(pieces, _fragments(pieces, rel)))
+                                        for p, part in zip(plans, _fragments(plans, rel)))
                                   for rel in relations)
-                interface = Interface(tuple(tuple(active_indices[j] for j in g) for g in candidates),
-                                      equations)
-                plans, states, route, separator = pieces, cost, "interface", None
+                interface = Interface(tuple(tuple(active_indices[j] for j in g) for g in candidates), equations)
+                route, separator = "interface", None
     info = (len(block_masks), len(rows), rank, route, states)
     if max_states is not None and states > max_states:
-        return CountResult(None, *info, 0, separator, groups, interface)
+        return CountResult(None, *info, 0, separator, groups, interface, scan)
 
     bias = _interface_bias(plans, relations) if interface else prod(_bias(plan) for plan in plans)
     admitted = ((1 << rank) - (-bias if constant else bias)) // 2
     multiplicity = width - fixed.bit_count() - rank
-    return CountResult(admitted << multiplicity, *info, states, separator, groups, interface)
+    return CountResult(admitted << multiplicity, *info, states, separator, groups, interface, scan)
 
 
 def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_components=True,
-              split_interfaces=True):
+              split_interfaces=True, three_block_relations=True):
     """Count a physical cubic in square-free ANF, with no supplied factorization."""
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -382,4 +460,4 @@ def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_compone
 
     return count_products(width, monomials(), fixed, values, constant=int(0 in active),
                           max_states=max_states, split_components=split_components,
-                          split_interfaces=split_interfaces)
+                          split_interfaces=split_interfaces, three_block_relations=three_block_relations)

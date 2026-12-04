@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering three hidden factors
+## Current priority after recovering two hidden products
+
+Two degree-three affine products can now be recognized from ordinary binary ANF or from a supplied trace chart, with the original masks withheld. Shared factors yield cubic support dimensions zero, three, five or six. Lower-degree terms determine the complete predicate. At width 785 the trace decoder used 15 coefficient words for its proposal, certified all 102,312 cubic positions and counted models under restrictions. Two products cover exactly 413,200 of the 1,048,576 six-variable cubic tops. The direct sum of $k$ disjoint cubic monomials requires exactly $k$ products under any binary change of coordinates, while one rule generates the family. [Proofs, costs and independent controls](two-hidden-cubic-products.md)
+
+**Next conjecture.** Recover an unbounded number of disjoint three-dimensional summands in polynomial time from the physical cubic coefficients after an unknown invertible relabeling. Test whether solving $T(Au,v,w)=T(u,Av,w)=T(u,v,Aw)$ for linear maps $A$ exposes the projections onto the hidden blocks. Charge building the tensor, solving those equations, recovering each original-label factor and checking lower degrees. Compare with the bounded-support enumerator on identical small inputs. Measure unrestricted counting separately from counting under a partial assignment that couples the recovered blocks.
+
+## Earlier priority after recovering three hidden factors
 
 Three fixed orbit words recover the binary factor space of a promised product at every width. For all widths from 19 onward two disjoint sets of three words give the same answer, so an exact verifier of an untrusted dense table must inspect every cubic orbit on each nonzero positive input. At width 785 this separates three proposal reads from 102,312 necessary certification reads. The verified compact form also counts and lifts satisfying completions when its lower degrees identify a single affine coset. [Proof, matched costs and counterexamples](hidden-trace-factors.md)
 

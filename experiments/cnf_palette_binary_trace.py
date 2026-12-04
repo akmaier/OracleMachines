@@ -99,6 +99,11 @@ class BinaryTraceChart:
         from .cnf_palette_trace_factors import factor_cubic
         return factor_cubic(self,trace,constant)
 
+    def factor_pair(self,trace,constant=0):
+        """Recognize the XOR of up to two products of at most three affine parities."""
+        from .cnf_palette_trace_pairs import factor_pair
+        return factor_pair(self,trace,constant)
+
     def convert(self,terms,*,merge_pairs=True):
         """Return full trace coefficients (including lower degrees), constant, and work counts.
 

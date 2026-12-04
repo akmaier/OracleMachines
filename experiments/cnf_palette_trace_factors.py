@@ -45,6 +45,13 @@ def propose_duals(chart,read,*,step=1):
     # determinant is the Frobenius shift of the missing-last-row determinant.
     words = (minor.rotate(d,step,s),coefficient((0,2,3)),coefficient((0,1,3)),d)
     scalars = [witness.linear_image(w,chart.to_physical) for w in words]
+    return linearized_kernel(chart,scalars,step)
+
+
+def linearized_kernel(chart,scalars,step=1):
+    """Binary kernel of a physical-coefficient Frobenius polynomial at its full possible rank loss."""
+    s = chart.s
+    degree = len(scalars)-1
     columns = []
     for j in range(s):
         value = 0
@@ -52,7 +59,7 @@ def propose_duals(chart,read,*,step=1):
             value ^= chart.mul(c,chart.basis[(j+i*step)%s])
         columns.append(value)
     pivots = minor.binary_basis(columns)
-    if s-len(pivots)!=3:
+    if s-len(pivots)!=degree:
         return None
     independent = {tag.bit_length()-1 for _,tag in pivots.values()}
     return tuple((1<<j)^minor.coordinates(col,pivots) for j,col in enumerate(columns) if j not in independent)

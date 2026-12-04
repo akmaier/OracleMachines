@@ -50,12 +50,18 @@ def expand(v,tables):
     return out
 
 
-def evaluate_labels(s,period,field,supports,slopes,selector,target,labels):
+def evaluate_labels(s,period,field,supports,slopes,selector,target,labels,*,binary_anf=None):
+    """Compare named slopes with either trace cubics or an original physical ANF."""
+    if (target is None)==(binary_anf is None):
+        raise ValueError('supply exactly one expected function')
+    if binary_anf is not None:
+        binary_anf = tuple(binary_anf)
     modulus,mul,basis = field
     tables = byte_tables(basis)
     physical = [[expand(v,tables) if v else 0 for v in row] for row in slopes]
     selector = {j:expand(v,tables) for j,v in selector.items()}
-    target = {key:expand(v,tables) for key,v in target.items()}
+    if target is not None:
+        target = {key:expand(v,tables) for key,v in target.items()}
     digest_rows = sha256()
     for row in physical:
         digest_rows.update(witness.pack(row,s))
@@ -82,9 +88,6 @@ def evaluate_labels(s,period,field,supports,slopes,selector,target,labels):
             value ^= mul(left,cyclic.remainder(y,modulus))
         for j,c in selector.items():
             value ^= mul(c,powers[j])
-        expected = 0
-        for (a,b),c in target.items():
-            expected ^= mul(c,mul(powers[a],powers[b]))
         def trace(v):
             out = 0
             for term in cyclic.conjugate_values(mul(label,v),s,mul):
@@ -93,7 +96,14 @@ def evaluate_labels(s,period,field,supports,slopes,selector,target,labels):
                 raise AssertionError('absolute trace left the binary field')
             return out
         actual = trace(value)
-        if actual!=trace(expected):
+        if binary_anf is None:
+            expected = 0
+            for (a,b),c in target.items():
+                expected ^= mul(c,mul(powers[a],powers[b]))
+            expected_bit = trace(expected)
+        else:
+            expected_bit = sum((label&term)==term for term in binary_anf)%2
+        if actual!=expected_bit:
             raise AssertionError('physical trace disagrees on the original input')
         answers.append(actual)
     return digest_rows.hexdigest(),answers

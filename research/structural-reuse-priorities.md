@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after measuring how many saved witnesses are necessary
+## Current priority after converting ordinary binary cubics
+
+A single ordinary binary monomial now has a checked width-785 witness and a complete conversion to 102,312 cubic trace coefficients plus 393 lower-degree terms. At every polynomial-basis width coprime to three, the top-three-coordinate monomial occupies all cubic orbits. A determinant of three trace functionals can answer an individual full-orbit coefficient with nine field products. This gives a growing explicit output from one rule. [Conversion, support theorem and costs](binary-cubic-trace-input.md)
+
+**Next conjecture.** Withhold the three binary factors and supply the canonical full-period cubic coefficients instead. Test whether one nonzero three-column minor suffices to reconstruct candidate factors, certify binary descent under Frobenius and check every other coefficient. Charge the search for that minor and the verification pass. Include single-orbit corruptions and compare with the saved border route. Distinguish the cubic component from lower-degree corrections and keep arbitrary-CNF chart discovery open.
+
+## Earlier priority after measuring how many saved witnesses are necessary
 
 For Frobenius rotations and XOR, primary elimination gives the exact image dimension, recipe ambiguity and minimum number of recombined witnesses at every coefficient period. At width 785, 17 fully overlapping templates are all necessary under subset selection. Two recombined witnesses cover exactly the same 1,570-bit image. In a separate all-width family the spare mark handles every clean cubic by one uniform slope constructor, while any library of whole witnesses needs at least $s-3$ generators under the same rotation and XOR operations. Both results concern an explicitly supplied trace chart. [Proofs, negative controls and same-target costs](joint-frobenius-templates.md)
 

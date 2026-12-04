@@ -85,6 +85,21 @@ class SubfieldChart:
             fits[i] = self.finish(targets[i],w)
         return fits
 
+    def solve_binary_many(self,chart,targets,binary_executable,field_executable,seed,*,recurrences=None):
+        """Solve physical cubic ANFs in this supplied full-period field chart."""
+        from .cnf_palette_binary_trace import combine,split_trace
+        if chart.s!=self.s or self.period!=self.s:
+            raise ValueError('physical ANFs require a matching full-period field chart')
+        cubics,corrections = [],[]
+        for target in targets:
+            trace,constant,_ = chart.convert(target)
+            cubic,low = split_trace(trace,self.s)
+            cubics.append(cubic)
+            corrections.append((low,constant))
+        fits = self.solve_many(cubics,binary_executable,field_executable,seed,recurrences=recurrences)
+        return [(slopes,combine([*selector.items(),*low.items()]),constant)
+                for (slopes,selector),(low,constant) in zip(fits,corrections,strict=True)]
+
     def finish(self,target,words):
         """Restore named slopes, spare and quadratic selector from CRT coefficients."""
         residual,_ = self.coordinates(target)
@@ -301,17 +316,22 @@ class OrbitTemplates:
         return result
 
 
+def trace_orbit(s,indices):
+    """Carry repeated Frobenius powers and return the canonical orbit and origin."""
+    powers = set()
+    for i in indices:
+        while i in powers:
+            powers.remove(i)
+            i = (i+1)%s
+        powers.add(i)
+    return min((tuple(sorted((i-k)%s for i in powers)),k) for k in powers)
+
+
 def trace_polynomial(s,period,supports,slopes,quadratic):
     """Expand actual trace products, carry repeated powers, and coalesce conjugate monomials."""
     coefficients = {}
     def add(indices,v):
-        powers = set()
-        for i in indices:
-            while i in powers:
-                powers.remove(i)
-                i = (i+1)%s
-            powers.add(i)
-        canonical,h = min((tuple(sorted((i-k)%s for i in powers)),k) for k in powers)
+        canonical,h = trace_orbit(s,indices)
         coefficient = minor.rotate(v,(-h)%period,period)
         coefficients[canonical] = coefficients.get(canonical,0)^coefficient
     for support,row in zip([*supports,(1,)],slopes,strict=True):

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after cubic-row closure
+## Current priority after minimizing the cubic profile library
+
+For every selector width from 4 through 44, the exact minimum number of fixed one-sided marks attains a strengthened dimension bound. Width 44 needs eight marks plus one spare pair. A deterministic generator tries three reciprocal maps and has a proved all-width Frobenius fallback. Within the pure Frobenius class the exact minimum is known at every width. Mixed maps can save further marks. [Proofs, negative cases, original-coordinate witnesses and costs](cubic-profile-libraries.md)
+
+**Next conjecture.** Determine whether the general dimension bound is attainable at every width. Derive a criterion for the kernel of the cubic coefficient map after accounting for its forced dependencies. Start with the one-bit deficiencies at widths 11 and 22 and decide which arithmetic or basis choices remove them. Seek an all-width construction or an explicit obstruction applying to every library of the proposed size. Charge search, retained equations, specialization and checking against the direct coordinate baseline. Raw CNF chart recognition and higher-degree families remain open.
+
+## Earlier priority after cubic-row closure
 
 Two pairs cover every coefficient matrix on the six-selector support $\{6,10,18,34\}$ and every compatible target. Across growing widths, one marked cubic-row direction and one spare pair cover every compatible cubic sign target. Some higher-degree compatible words on the same direction require at least $\lfloor s/2\rfloor-1$ pairs. A compact polynomial-size rank test characterizes coverage for any supplied collection of one-sided marks. Covering every cubic needs $\Theta(s)$ fixed marks, and one rule generates a sufficient collection of $s-2$ coordinate profiles. [Proofs, native and compact witnesses, costs and limits](outer-cubic-row-closure.md)
 

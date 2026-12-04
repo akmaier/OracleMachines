@@ -6,6 +6,13 @@ from .cnf_palette_cyclic_minor import binary_basis, coordinates
 
 
 @dataclass(frozen=True)
+class Interface:
+    """Each equation lists physical parity masks, one per group, whose XOR is zero."""
+    groups: tuple[tuple[int, ...], ...]
+    equations: tuple[tuple[int, ...], ...]
+
+
+@dataclass(frozen=True)
 class CountResult:
     count: int | None
     active_blocks: int
@@ -16,6 +23,7 @@ class CountResult:
     states_visited: int
     separator: int | None
     groups: tuple[tuple[int, ...], ...] | None = None
+    interface: Interface | None = None
 
     @property
     def coupling_rank(self):
@@ -57,11 +65,8 @@ def _relations(rows, pivots):
             yield (1 << j) ^ coordinates(row, pivots)
 
 
-def _independent_groups(rows, block_masks, pivots):
-    """Find the finest direct sum that keeps each active block intact."""
-    if len(pivots) == len(rows):
-        return tuple((j,) for j in range(len(block_masks)))
-    parents = list(range(len(block_masks)))
+def _connected_groups(count, edges):
+    parents = list(range(count))
     sizes = [1] * len(parents)
 
     def root(i):
@@ -70,23 +75,71 @@ def _independent_groups(rows, block_masks, pivots):
             i = parents[i]
         return i
 
-    owners = [j for j, mask in enumerate(block_masks) for _ in range(mask.bit_count())]
-    for relation in _relations(rows, pivots):
-        representative = root(owners[relation.bit_length() - 1])
-        while relation:
-            bit = relation & -relation
-            other = root(owners[bit.bit_length() - 1])
-            if other != representative:
-                if sizes[other] > sizes[representative]:
-                    representative, other = other, representative
-                parents[other] = representative
-                sizes[representative] += sizes[other]
-            relation ^= bit
+    for left, right in edges:
+        left, right = root(left), root(right)
+        if left != right:
+            if sizes[left] < sizes[right]:
+                left, right = right, left
+            parents[right] = left
+            sizes[left] += sizes[right]
 
     groups = {}
-    for j in range(len(block_masks)):
+    for j in range(count):
         groups.setdefault(root(j), []).append(j)
     return tuple(tuple(group) for group in groups.values())
+
+
+def _independent_groups(rows, block_masks, pivots):
+    """Find the finest direct sum that keeps each active block intact."""
+    if len(pivots) == len(rows):
+        return tuple((j,) for j in range(len(block_masks)))
+    owners = [j for j, mask in enumerate(block_masks) for _ in range(mask.bit_count())]
+
+    def edges():
+        for relation in _relations(rows, pivots):
+            owner = owners[relation.bit_length() - 1]
+            while relation:
+                bit = relation & -relation
+                yield owner, owners[bit.bit_length() - 1]
+                relation ^= bit
+
+    return _connected_groups(len(block_masks), edges())
+
+
+def _overlap_groups(rows, block_masks):
+    """Join blocks sharing a nonzero parity. Each block exposes at most seven."""
+    def edges():
+        first = {}
+        start = 0
+        for j, mask in enumerate(block_masks):
+            end = mask.bit_length()
+            for parity in _span(rows[start:end]):
+                if parity:
+                    owner = first.setdefault(parity, j)
+                    if owner != j:
+                        yield owner, j
+            start = end
+
+    return _connected_groups(len(block_masks), edges())
+
+
+def _active_partition(partition, input_count, active_indices):
+    seen = set()
+    indices = {original: i for i, original in enumerate(active_indices)}
+    groups = []
+    for group in partition:
+        active = []
+        for j in group:
+            if not isinstance(j, int) or not 0 <= j < input_count or j in seen:
+                raise ValueError("partition must cover each input block exactly once")
+            seen.add(j)
+            if j in indices:
+                active.append(indices[j])
+        if active:
+            groups.append(tuple(active))
+    if len(seen) != input_count:
+        raise ValueError("partition must cover each input block exactly once")
+    return tuple(groups)
 
 
 @dataclass
@@ -126,8 +179,8 @@ def _group_plan(whole, group, split_shared):
     return _plan(rows, block_masks, target, binary_basis(rows), split_shared)
 
 
-def _bias(plan):
-    """Even minus odd on the attainable syndromes, before free physical multiplicity."""
+def _bias(plan, twist=0):
+    """Signed sum on the attainable syndromes, weighted by the given character."""
     rows, block_masks, target = plan.rows, plan.block_masks, plan.target
     pivots = plan.pivots
     if plan.route == "shared_parity":
@@ -139,11 +192,15 @@ def _bias(plan):
             weight = 1
             for j, mask in enumerate(block_masks):
                 local_size = 1 << mask.bit_count()
+                frequency = twist & mask
+                trigger_sign = -1 if (frequency & target).bit_count() & 1 else 1
                 if j in members:
-                    requirement = (members[j] & target).bit_count() & 1
-                    weight *= (local_size // 2) - 2 * (side == requirement)
+                    direction = members[j]
+                    requirement = (direction & target).bit_count() & 1
+                    uniform = int(frequency == 0) + (1 - 2 * side) * (frequency == direction)
+                    weight *= (local_size // 2) * uniform - 2 * trigger_sign * (side == requirement)
                 else:
-                    weight *= local_size - 2
+                    weight *= local_size * (frequency == 0) - 2 * trigger_sign
             bias += weight
         return bias
     if plan.route == "characters":
@@ -152,6 +209,7 @@ def _bias(plan):
         local_weights = [(mask, (1 << mask.bit_count()) - 2) for mask in block_masks]
         total = 0
         for character in _span(relations):
+            character ^= twist
             weight = -1 if (character & target).bit_count() & 1 else 1
             for mask, zero_frequency_weight in local_weights:
                 weight *= -2 if character & mask else zero_frequency_weight
@@ -163,17 +221,55 @@ def _bias(plan):
     admitted = 0
     for syndrome in _span(columns):
         difference = syndrome ^ target
-        admitted += sum(difference & mask == 0 for mask in block_masks) & 1
+        admitted += (sum(difference & mask == 0 for mask in block_masks)
+                     + (syndrome & twist).bit_count()) & 1
     return (1 << len(pivots)) - 2 * admitted
 
 
+def _combination(vectors, mask):
+    result = 0
+    while mask:
+        bit = mask & -mask
+        result ^= vectors[bit.bit_length() - 1]
+        mask ^= bit
+    return result
+
+
+def _crossing_relations(plans):
+    # Independent bases *within* groups leave exactly the cross-group relations.
+    physical, tags = [], []
+    offset = 0
+    for plan in plans:
+        for parity, tag in plan.pivots.values():
+            physical.append(parity)
+            tags.append(tag << offset)
+        offset += len(plan.rows)
+    return tuple(_combination(tags, rel) for rel in _relations(physical, binary_basis(physical)))
+
+
+def _fragments(plans, word):
+    for plan in plans:
+        width = len(plan.rows)
+        yield word & ((1 << width) - 1)
+        word >>= width
+
+
+def _interface_bias(plans, relations):
+    total = 0
+    for channel in _span(relations):
+        total += prod(_bias(p, part) for p, part in zip(plans, _fragments(plans, channel)))
+    return total // (1 << len(relations))
+
+
 def count_products(width, products, fixed=0, values=0, *, constant=0, max_states=None,
-                   split_shared=True, split_components=True):
+                   split_shared=True, split_components=True, split_interfaces=True, partition=None):
     """Count in physical labels. Each product is (parity masks, required syndrome).
 
     Inputs may use repeated or dependent masks. A count of None means the total
     number of planned states exceeds the budget. All linear preprocessing runs.
     Groups identify active blocks by their zero-based index in the supplied recipe.
+    An optional partition supplies candidate group memberships using all input
+    block indices. The counter derives any crossing equations it uses.
     """
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -184,7 +280,9 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     block_masks = []
     target = 0
     active_indices = []
+    input_count = 0
     for index, (masks, syndrome) in enumerate(products):
+        input_count += 1
         masks = tuple(masks)
         if len(masks) > 3 or syndrome < 0 or syndrome.bit_length() > len(masks):
             raise ValueError("expected at most three affine equations and a matching syndrome")
@@ -230,17 +328,38 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     states = sum(p.states for p in plans)
     route = whole.route if plans[0] is whole else "components"
     separator = whole.separator if plans[0] is whole else None
+    interface = None
+    relations = ()
+    hinted = None if partition is None else _active_partition(partition, input_count, active_indices)
+    if split_interfaces and states > 4:
+        candidates = hinted if hinted is not None else _overlap_groups(rows, block_masks)
+        # The overlap partition refines the direct sum. A supplied hint can cross it.
+        same_partition = hinted is None and groups is not None and len(candidates) == len(groups)
+        if len(candidates) > 1 and not same_partition and 2 * (1 + len(candidates)) < states:
+            pieces = [_group_plan(whole, group, split_shared) for group in candidates]
+            crossing_rank = sum(len(p.pivots) for p in pieces) - rank
+            cost = (1 + sum(p.states for p in pieces)) << crossing_rank
+            if crossing_rank and cost < states:
+                relations = _crossing_relations(pieces)
+                assert len(relations) == crossing_rank
+                equations = tuple(tuple(_combination(p.rows, part)
+                                        for p, part in zip(pieces, _fragments(pieces, rel)))
+                                  for rel in relations)
+                interface = Interface(tuple(tuple(active_indices[j] for j in g) for g in candidates),
+                                      equations)
+                plans, states, route, separator = pieces, cost, "interface", None
     info = (len(block_masks), len(rows), rank, route, states)
     if max_states is not None and states > max_states:
-        return CountResult(None, *info, 0, separator, groups)
+        return CountResult(None, *info, 0, separator, groups, interface)
 
-    bias = prod(_bias(plan) for plan in plans)
+    bias = _interface_bias(plans, relations) if interface else prod(_bias(plan) for plan in plans)
     admitted = ((1 << rank) - (-bias if constant else bias)) // 2
     multiplicity = width - fixed.bit_count() - rank
-    return CountResult(admitted << multiplicity, *info, states, separator, groups)
+    return CountResult(admitted << multiplicity, *info, states, separator, groups, interface)
 
 
-def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_components=True):
+def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_components=True,
+              split_interfaces=True):
     """Count a physical cubic in square-free ANF, with no supplied factorization."""
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -262,4 +381,5 @@ def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_compone
                 yield bits, (1 << len(bits)) - 1
 
     return count_products(width, monomials(), fixed, values, constant=int(0 in active),
-                          max_states=max_states, split_components=split_components)
+                          max_states=max_states, split_components=split_components,
+                          split_interfaces=split_interfaces)

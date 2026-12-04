@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering independent block groups
+## Current priority after recovering crossing equations
+
+The conditional counter now discovers groups from shared physical parities and derives the complete set of equations between their syndrome spaces. All 216 archived queries fit the 4,096-state cap. At 128 paired groups, one crossing equation costs 514 states and two cost 1,028. Eighteen controls still exceed the cap when the first relation inside each group requires three blocks. Supplying just the missing group memberships brings all 18 within budget. [Proof, rank certificates, matched costs and exclusions](cubic-block-interfaces.md)
+
+**Next conjecture.** Recover those hidden three-block groups from the final restricted masks using short relations among three distinct local row spaces. Charge the pair-XOR search, candidate verification, storage and counting against the supplied-group and pairwise-overlap routes. Withhold the group labels and crossing equations, vary whether the shortest crossing relation touches three or at least four groups, and retain collisions that produce an overmerged partition. The discovery and certification cost for a fully hidden recipe starting from ordinary polynomial coefficients remains a separate question.
+
+## Earlier priority after recovering independent block groups
 
 The counter recovers the finest partition of the supplied blocks into groups with independent linear spans, even after the physical coordinates and local bases change. The three archived matching misses now cost 27 states each. One extra pin touching 10 of 128 pairs costs 2,284 states. Touching 11 costs 4,330 and exceeds the same cap. A reference with the planted partition needs only two signed totals even if the pin touches every pair. [Proof, exact partitions and costs](cubic-block-components.md)
 

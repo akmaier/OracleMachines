@@ -2,7 +2,8 @@ from itertools import product
 from random import Random
 from unittest import TestCase
 
-from experiments.cnf_cubic_block_counts import count_anf, count_products
+from experiments.cnf_cubic_block_counts import _bias, _plan, count_anf, count_products
+from experiments.cnf_palette_cyclic_minor import binary_basis
 from experiments.cnf_palette_trace_pairs import factor_binary_pair
 
 
@@ -149,3 +150,43 @@ class CubicBlockCounts(TestCase):
         self.assertEqual((result.route, result.states_visited), ("components", 8))
         self.assertEqual(result.count, sum(truth(12, blocks, 0)))
         self.assertIsNone(count_products(12, blocks, max_states=8, split_components=False).count)
+
+    def test_all_twists_for_each_local_counter(self):
+        cases = [
+            ([3, 5, 6, 16], [3, 12], "characters"),
+            ([1, 2, 1, 2, 1, 2], [3, 12, 48], "image"),
+            ([1, 2, 1, 4, 1, 8, 1, 16], [3, 12, 48, 192], "shared_parity"),
+        ]
+        for rows, masks, route in cases:
+            labels = {sum(((x & m).bit_count() & 1) << j for j, m in enumerate(rows))
+                      for x in range(1 << max(m.bit_length() for m in rows))}
+            for target in (0, 3, 57 & ((1 << len(rows)) - 1)):
+                plan = _plan(rows, masks, target, binary_basis(rows), True)
+                self.assertEqual(plan.route, route)
+                signs = {x: (-1) ** sum((x ^ target) & m == 0 for m in masks) for x in labels}
+                for twist in range(1 << len(rows)):
+                    expected = sum(sign * (-1) ** ((x & twist).bit_count() & 1)
+                                   for x, sign in signs.items())
+                    self.assertEqual(_bias(plan, twist), expected)
+
+    def test_interface_budget_and_supplied_partition(self):
+        # Three private directions sum to zero. A different direction is shared inside each pair.
+        blocks = []
+        for j, linked in enumerate((1, 2, 3)):
+            shared, private = 1 << (j + 2), 1 << (j + 5)
+            blocks.extend([((shared, linked), 2), ((shared, private), 1)])
+        expected = sum(truth(8, blocks, 0))
+        low = count_products(8, blocks, max_states=13)
+        self.assertEqual((low.count, low.states_visited, low.states_needed), (None, 0, 14))
+        found = count_products(8, blocks, max_states=14)
+        self.assertEqual((found.count, found.route, found.states_visited), (expected, "interface", 14))
+        self.assertEqual(found.interface.equations, ((1, 2, 3),))
+        self.assertEqual(found.interface.groups, ((0, 1), (2, 3), (4, 5)))
+        # Constant and impossible blocks can share a supplied cell and drop out under conditioning.
+        extra = blocks + [((256,), 0), ((256,), 1)]
+        hint = [(0, 1), (2, 3), (4, 5), (6, 7)]
+        fit = count_products(9, extra, fixed=256, constant=1, partition=hint)
+        self.assertEqual(fit.count, expected)
+        for bad in ([(0,)], [(0, 1), (1, 2)], [tuple(range(7))]):
+            with self.assertRaises(ValueError):
+                count_products(8, blocks, partition=bad)

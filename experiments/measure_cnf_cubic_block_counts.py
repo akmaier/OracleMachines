@@ -14,8 +14,8 @@ from . import cnf_palette_trace_pairs as pairs
 
 
 # Freeze the original whole-system baseline for the published shared-parity panel.
-count_products = partial(counts.count_products, split_components=False)
-count_anf = partial(counts.count_anf, split_components=False)
+count_products = partial(counts.count_products, split_components=False, split_interfaces=False)
+count_anf = partial(counts.count_anf, split_components=False, split_interfaces=False)
 
 
 def fixture(block_count, coupled, shape):
@@ -150,6 +150,7 @@ def main():
                           rank_only_states=rank_only.states_visited,
                           physical_labels=labels, exhaustive_ran=labels <= budget)
             record["recipe"].pop("groups")
+            record["recipe"].pop("interface")
             if labels <= budget:
                 assert exhaustive(width, blocks, fixed, values) == expected
 
@@ -159,6 +160,7 @@ def main():
                 assert bare.count == expected
                 record.update(anf_terms=len(terms), from_anf=asdict(bare))
                 record["from_anf"].pop("groups")
+                record["from_anf"].pop("interface")
                 if size == 2:
                     recovered = pairs.factor_binary_pair(width, terms)
                     assert recovered is not None

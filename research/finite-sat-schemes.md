@@ -18,6 +18,8 @@ For conditional counts given the block masks, let $h$ be the sum of the survivin
 
 The finest partition of those blocks into independent linear spans is unique and recoverable in polynomial time. With $g$ components and maximum component exponent $w=\max_G\min(r_G,h_G)$, exact counting from the supplied recipe takes at most $g2^w$ enumeration states plus polynomial preprocessing and work per state. One additional physical pin can merge all groups. The planted family shows that a two-entry interface can still suffice when the generating partition is known. [Partition proof and withheld-group controls](cubic-block-components.md)
 
+Pairwise overlap of the restricted block spaces can recover groups even after a crossing equation makes the direct sum trivial. If $q$ independent equations connect the group images, one uniform counter uses $2^q(1+\sum_G s_G)$ states, where $s_G$ is each group's local counting cost. The masks determine every equation. Pairwise-overlap discovery misses groups whose first internal relation requires three blocks. The same counter succeeds on those controls with group memberships supplied. [Closure condition and recognition boundary](cubic-block-interfaces.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

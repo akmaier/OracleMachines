@@ -1,13 +1,19 @@
 """Verify hidden direct sums and the effect of one cross-group parity restriction."""
 from argparse import ArgumentParser
 from collections import Counter
+from functools import partial
 from itertools import product
 from pathlib import Path
 from random import Random
 import json
 
-from .cnf_cubic_block_counts import count_anf, count_products
+from . import cnf_cubic_block_counts as counts
 from .measure_cnf_cubic_block_counts import exhaustive, expand, fixture, profile
+
+
+# Reproduce the published direct-sum baseline.
+count_products = partial(counts.count_products, split_interfaces=False)
+count_anf = partial(counts.count_anf, split_interfaces=False)
 
 
 def combine(left, right):

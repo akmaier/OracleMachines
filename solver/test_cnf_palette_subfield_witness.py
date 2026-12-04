@@ -80,9 +80,9 @@ class SubfieldWitnessTests(TestCase):
                 w, = templates.compose([a,b],[[3],[5]])
                 self.assertEqual(w,templates.target([a,b]).get('c',0))
         with self.assertRaises(ValueError):
-            witness.OrbitTemplates(5,[{'a':3}])
+            witness.OrbitTemplates(5,[{'a':3}],require_private=True)
         with self.assertRaises(ValueError):
-            witness.OrbitTemplates(5,[{'a':1},{'a':2}])
+            witness.OrbitTemplates(5,[{'a':1},{'a':2}],require_private=True)
 
     def test_invalid_orbit_and_period(self):
         chart,_ = measure.setup(11,11)

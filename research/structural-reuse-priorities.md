@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after reconstructing width-785 witnesses
+## Current priority after measuring how many saved witnesses are necessary
+
+For Frobenius rotations and XOR, primary elimination gives the exact image dimension, recipe ambiguity and minimum number of recombined witnesses at every coefficient period. At width 785, 17 fully overlapping templates are all necessary under subset selection. Two recombined witnesses cover exactly the same 1,570-bit image. In a separate all-width family the spare mark handles every clean cubic by one uniform slope constructor, while any library of whole witnesses needs at least $s-3$ generators under the same rotation and XOR operations. Both results concern an explicitly supplied trace chart. [Proofs, negative controls and same-target costs](joint-frobenius-templates.md)
+
+**Next conjecture.** Test the cost of obtaining the chart's input from a sparse cubic in ordinary binary-coordinate ANF at width 785. Convert one independently specified binary monomial, account for lower-degree terms and certify the final Boolean function in its original coordinates. Compare the conversion cost with the known border cost. Keep chart discovery from arbitrary CNF and the larger width-1,864 full-library question open.
+
+## Earlier priority after reconstructing width-785 witnesses
 
 Two independently chosen trace targets at width 785 now have explicit named slopes and quadratic corrections. A private orbit with an invertible coefficient in each target lets one rule recover the two hidden Frobenius multipliers from their sum. The stored witnesses then generate every member of a 1,570-dimensional binary family without another border solve. The original field chart and its 143 marks are supplied. [Reconstruction, closure proof and replay costs](wide-cubic-witnesses.md)
 

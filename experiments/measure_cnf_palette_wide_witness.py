@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from hashlib import sha256
+from itertools import repeat
 import json
 from pathlib import Path
 from random import Random
@@ -33,11 +34,11 @@ CACHE = RESULTS/'width-785-recurrences.zip'
 WITNESSES = RESULTS/'width-785-witnesses.zip'
 
 
-def factor_job(job):
+def factor_job(job,requested=None):
     s,period,f,path,cache = job
     path = Path(path)
     chart,targets = setup(s,period)
-    rhs = [chart.coordinates(t)[1] for t in targets]
+    rhs = [chart.coordinates(t)[1] for t in (targets if requested is None else requested)]
     if f==3:
         answers = list(witness.binary_component(chart.exterior,rhs,path/'binary-border'))
         solutions,binary = zip(*answers)
@@ -77,10 +78,11 @@ def factor_job(job):
     return record
 
 
-def solve_components(s,period,path,workers,cache=None):
+def solve_components(s,period,path,workers,cache=None,*,targets=None):
     factors = cyclic.rotation_factors(period)
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        return list(pool.map(factor_job,[(s,period,f,str(path),cache) for f in factors]))
+        jobs = [(s,period,f,str(path),cache) for f in factors]
+        return list(pool.map(factor_job,jobs,repeat(targets)))
 
 
 def write_archive(path,records,destination):

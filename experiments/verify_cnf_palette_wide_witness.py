@@ -120,7 +120,7 @@ def check_fit(s,period,chart,target,words,field,labels):
 
 def composition_control(s,period,chart,targets,seeds,field,labels,*,control_keys=None):
     try:
-        templates = witness.OrbitTemplates(period,targets)
+        templates = witness.OrbitTemplates(period,targets,require_private=True)
     except ValueError as exc:
         return dict(unresolved=str(exc))
     rng = Random(54611+s)

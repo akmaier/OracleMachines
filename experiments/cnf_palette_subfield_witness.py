@@ -9,6 +9,24 @@ def pack(values,width):
     return b''.join(v.to_bytes(size,'little') for v in values)
 
 
+def clean_spare_slope(s,target,*,period=None):
+    """Construct a spare slope for canonical clean trace cubics at every width >= 5."""
+    period = s if period is None else period
+    if s<5 or period<1 or s%period:
+        raise ValueError('invalid clean target width or coefficient period')
+    slope = [0]*s
+    for (a,b),v in target.items():
+        if not (0<a<b<s and 0<=v<1<<period):
+            raise ValueError('invalid trace term')
+        if (a,b)!=min((a,b),(b-a,s-a),(s-b,s+a-b)):
+            raise ValueError('expected a canonical orbit')
+        if a==1:
+            slope[b] = v
+        elif v:
+            return None
+    return slope
+
+
 class SubfieldChart:
     """Normal-coordinate words of period d represent coefficients in GF(2^d)."""
     def __init__(self,exterior,period):
@@ -39,10 +57,18 @@ class SubfieldChart:
         for this exact library, seed and border ordering. Every solve is checked.
         """
         targets = list(targets)
-        if not targets:
-            return []
-        rhs = [self.coordinates(t)[1] for t in targets]
-        words = [[0]*len(self.exterior.products) for _ in targets]
+        fits = [None]*len(targets)
+        pending = []
+        for i,target in enumerate(targets):
+            spare = clean_spare_slope(self.s,target,period=self.period)
+            if spare is None:
+                pending.append(i)
+            else:
+                fits[i] = ([[0]*self.s for _ in self.exterior.supports]+[spare],{})
+        if not pending:
+            return fits
+        rhs = [self.coordinates(targets[i])[1] for i in pending]
+        words = [[0]*len(self.exterior.products) for _ in pending]
         for f in cyclic.rotation_factors(self.period):
             if f==3:
                 solutions = (a for a,_ in binary_component(self.exterior,rhs,binary_executable))
@@ -55,7 +81,9 @@ class SubfieldChart:
                 solutions = factor_solutions(border,rhs)
             for w,component in zip(words,solutions,strict=True):
                 add_component(w,component,f,self.period)
-        return [self.finish(t,w) for t,w in zip(targets,words)]
+        for i,w in zip(pending,words,strict=True):
+            fits[i] = self.finish(targets[i],w)
+        return fits
 
     def finish(self,target,words):
         """Restore named slopes, spare and quadratic selector from CRT coefficients."""
@@ -171,8 +199,8 @@ def normal_coordinates(generator,period,mul):
 
 
 class OrbitTemplates:
-    """Recognize combinations of Frobenius shifts using one private unit per template."""
-    def __init__(self,period,templates):
+    """Recognize and compose Frobenius mixtures; use private units when available."""
+    def __init__(self,period,templates,*,require_private=False):
         if period<1:
             raise ValueError('expected a positive coefficient period')
         self.period = period
@@ -191,7 +219,17 @@ class OrbitTemplates:
                     self.anchors.append((k,cyclic.inverse(v,self.modulus)))
                     break
             else:
-                raise ValueError('template lacks a private invertible coefficient')
+                if require_private:
+                    raise ValueError('template lacks a private invertible coefficient')
+                self.anchors = []
+                break
+        self.joint = None
+        self.image_bits = period*len(self.templates)
+        if len(self.anchors)!=len(self.templates):
+            from .cnf_palette_joint_templates import JointRecipes
+            self.joint = JointRecipes(period,self.templates)
+            self.image_bits = self.joint.image_bits
+        self.kernel_bits = period*len(self.templates)-self.image_bits
 
     def target(self,weights):
         target = {}
@@ -203,10 +241,45 @@ class OrbitTemplates:
         return {k:v for k,v in target.items() if v}
 
     def recognize(self,target):
+        state = self.encode(target)
+        return None if state is None else self.weights(state)
+
+    def encode(self,target):
+        """Minimum fixed-width target state, or None for a target outside the span."""
         if any(v<0 or v.bit_length()>self.period for v in target.values()):
             raise ValueError('invalid target coefficient')
+        if self.joint is not None:
+            return self.joint.coordinates(target)
         weights = [minor.multiply(target.get(k,0),inv,self.modulus) for k,inv in self.anchors]
-        return weights if self.target(weights)=={k:v for k,v in target.items() if v} else None
+        if self.target(weights)!={k:v for k,v in target.items() if v}:
+            return None
+        return sum(w << (i*self.period) for i,w in enumerate(weights))
+
+    def weights(self,state):
+        if state<0 or state.bit_length()>self.image_bits:
+            raise ValueError('invalid template image state')
+        if self.joint is not None:
+            return self.joint.weights(state)
+        mask = (1<<self.period)-1
+        return [(state>>(i*self.period)) & mask for i in range(len(self.templates))]
+
+    def generator_recipes(self):
+        """Generate a smallest library by recombining the supplied templates."""
+        if self.joint is None:
+            return [[int(i==j) for i in range(len(self.templates))] for j in range(len(self.templates))]
+        return self.joint.generator_recipes()
+
+    def generator_weights(self,state):
+        if self.joint is None:
+            return self.weights(state)
+        if state<0 or state.bit_length()>self.image_bits:
+            raise ValueError('invalid template image state')
+        return self.joint.generator_weights(state)
+
+    def collisions(self):
+        """Yield a recipe and number of independent consecutive shifts per kernel generator."""
+        if self.joint is not None:
+            yield from self.joint.collisions()
 
     def compose(self,weights,witnesses):
         """Apply the recovered group-ring multipliers directly to saved slope words."""

@@ -24,6 +24,8 @@ Relations on three blocks recover all 18 of those missed counts. More generally,
 
 With two internal checks per group a fixed rule recovers memberships whenever the local dual spaces are connected by shared planes inside each group and meet in at most a line across groups. On the constructed family, counting costs $2^q(1+4g)$ states after polynomial discovery. A grid gives overlapping row and column planes. Closing all plane intersections under connectivity merges both candidate partitions. At 32 rows and four columns the supplied rows allow 2,080 states while this discovery route declines at 4,096. [Proof and matched measurements](cubic-response-planes.md)
 
+On the complete $r\times c$ cubic grid the incidence sets of shared planes reveal both partitions by two-coloring. With the common character bit zero, a pair of zero counts $i,j$ determines the local weight through $ij$. All $(r+1)(c+1)$ weights can be summed in polynomial time even as both dimensions grow. Every balanced decomposition has a cut of dimension at least $1+\min(r,c)$, an exponential obstacle for explicit boundary tables on squares. The same input thus separates two precisely specified counting schemes. [Proof and independent physical counts](cubic-plane-covers.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

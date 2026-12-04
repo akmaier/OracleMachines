@@ -4,6 +4,8 @@ from dataclasses import dataclass, replace
 from itertools import combinations
 from math import prod
 
+from .cnf_cubic_complete_grid import GridPlan, grid_axes
+from .cnf_cubic_plane_covers import cheapest_cover, cover_choices
 from .cnf_palette_cyclic_minor import binary_basis, coordinates
 
 
@@ -130,16 +132,26 @@ def _response_groups(spaces):
     return tuple(tuple(g) for g in groups.values())
 
 
-def _plane_groups(spaces):
+def _plane_supports(spaces):
+    """Block indices incident to each shared plane, deduplicated by membership."""
+    members = {}
+    for j, space in enumerate(spaces):
+        for plane in _planes(space):
+            members.setdefault(plane, []).append(j)
+    return tuple(sorted({tuple(group) for group in members.values() if len(group) > 1}))
+
+
+def _plane_groups(spaces, supports=None):
     """Join blocks whose two response spaces share a plane."""
-    def edges():
-        first = {}
-        for j, space in enumerate(spaces):
-            for plane in _planes(space):
-                owner = first.setdefault(plane, j)
-                if owner != j:
-                    yield owner, j
-    return _connected_groups(len(spaces), edges())
+    if supports is None:
+        supports = _plane_supports(spaces)
+    return _connected_groups(len(spaces), ((g[0], j) for g in supports for j in g[1:]))
+
+
+def _response_partitions(spaces):
+    yield _response_groups(spaces), ()
+    supports = _plane_supports(spaces)
+    yield _plane_groups(spaces, supports), supports
 
 
 def _connected_groups(count, edges):
@@ -395,8 +407,38 @@ def _price_interface(whole, groups, split_shared, current_states):
     return None
 
 
+def _price_plane_covers(whole, spaces, supports, split_shared, current_states, compressed_grids):
+    choices = cover_choices(len(whole.block_masks), supports)
+    if choices.status != "resolved":
+        return None
+    pieces = {}
+
+    def price(group):
+        local = _group_plan(whole, group, split_shared)
+        pieces[group] = local
+        return len(local.pivots), local.states
+
+    rank = len(whole.pivots)
+    cover = cheapest_cover(choices, price, rank)
+    if compressed_grids and len(whole.rows) == 3 * len(spaces):
+        axes = grid_axes(spaces, choices, len(whole.rows) - rank)
+        if axes is not None:
+            r, c, basis = axes
+            phase = sum(((rel & whole.target).bit_count() & 1) << k
+                        for k, rel in enumerate(_relations(whole.rows, whole.pivots)))
+            grid = GridPlan(r, c, coordinates(phase, basis))
+            if grid.states < min(cover.states, current_states):
+                return (), grid
+    if cover.states < current_states:
+        plans = [pieces[group] for group in cover.groups]
+        crossing = sum(len(p.pivots) for p in plans) - rank
+        if crossing:
+            return cover.groups, (plans, cover.states, crossing)
+    return None
+
+
 def _choose_interface(whole, states, max_states, hinted, direct_groups, split_shared,
-                      three_block_relations, response_groups):
+                      three_block_relations, response_groups, plane_covers, compressed_grids):
     if hinted is not None:
         return hinted, _price_interface(whole, hinted, split_shared, states), None
     overlaps = _overlap_groups(whole.rows, whole.block_masks)
@@ -425,8 +467,7 @@ def _choose_interface(whole, states, max_states, hinted, direct_groups, split_sh
         tried = {overlaps, choice}
         if scan is not None:
             tried.add(scan.groups)
-        for discover in (_response_groups, _plane_groups):
-            proposal = discover(spaces)
+        for proposal, supports in _response_partitions(spaces):
             if proposal is None or proposal in tried:
                 continue
             tried.add(proposal)
@@ -434,13 +475,18 @@ def _choose_interface(whole, states, max_states, hinted, direct_groups, split_sh
             if plan is not None:
                 choice, best = proposal, plan
                 if max_states is None or best[1] <= max_states:
-                    break
+                    return choice, best, scan
+        if plane_covers and supports:
+            priced = _price_plane_covers(whole, spaces, supports, split_shared, best[1] if best else states,
+                                         compressed_grids)
+            if priced is not None:
+                choice, best = priced
     return choice, best, scan
 
 
 def count_products(width, products, fixed=0, values=0, *, constant=0, max_states=None,
                    split_shared=True, split_components=True, split_interfaces=True, partition=None,
-                   three_block_relations=True, response_groups=True):
+                   three_block_relations=True, response_groups=True, plane_covers=True, compressed_grids=True):
     """Count in physical labels. Each product is (parity masks, required syndrome).
 
     Inputs may use repeated or dependent masks. A count of None means the total
@@ -450,6 +496,8 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     block indices. The counter derives any crossing equations it uses.
     With response_groups enabled, the counter can also group blocks through the
     dual of their dependency space and certify when a short-relation scan is empty.
+    Plane covers can choose disjoint supports when shared planes overlap.
+    Verified complete grids can sum signed weights by the number of zero row and column bits.
     """
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -511,13 +559,16 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     interface = None
     relations = ()
     scan = None
+    grid = None
     hinted = None if partition is None else _active_partition(partition, input_count, active_indices)
     if split_interfaces and states > 4:
         candidates, best, scan = _choose_interface(whole, states, max_states, hinted, groups, split_shared,
-                                                   three_block_relations, response_groups)
+                                                   three_block_relations, response_groups, plane_covers, compressed_grids)
         if scan is not None:
             scan = replace(scan, groups=tuple(tuple(active_indices[j] for j in g) for g in scan.groups))
-        if best is not None:
+        if isinstance(best, GridPlan):
+            grid, states, route, separator = best, best.states, "grid_weights", None
+        elif best is not None:
             plans, states, crossing_rank = best
             relations = _crossing_relations(plans)
             assert len(relations) == crossing_rank
@@ -530,14 +581,18 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     if max_states is not None and states > max_states:
         return CountResult(None, *info, 0, separator, groups, interface, scan)
 
-    bias = _interface_bias(plans, relations) if interface else prod(_bias(plan) for plan in plans)
+    if grid is not None:
+        bias = grid.bias()
+    else:
+        bias = _interface_bias(plans, relations) if interface else prod(_bias(plan) for plan in plans)
     admitted = ((1 << rank) - (-bias if constant else bias)) // 2
     multiplicity = width - fixed.bit_count() - rank
     return CountResult(admitted << multiplicity, *info, states, separator, groups, interface, scan)
 
 
 def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_components=True,
-              split_interfaces=True, three_block_relations=True, response_groups=True):
+              split_interfaces=True, three_block_relations=True, response_groups=True, plane_covers=True,
+              compressed_grids=True):
     """Count a physical cubic in square-free ANF, with no supplied factorization."""
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -561,4 +616,4 @@ def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_compone
     return count_products(width, monomials(), fixed, values, constant=int(0 in active),
                           max_states=max_states, split_components=split_components,
                           split_interfaces=split_interfaces, three_block_relations=three_block_relations,
-                          response_groups=response_groups)
+                          response_groups=response_groups, plane_covers=plane_covers, compressed_grids=compressed_grids)

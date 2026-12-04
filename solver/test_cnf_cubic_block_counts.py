@@ -7,6 +7,7 @@ from experiments.cnf_cubic_block_counts import (
     _span, _three_block_scan, count_anf, count_products,
 )
 from experiments.cnf_palette_cyclic_minor import binary_basis
+from experiments.cnf_cubic_plane_covers import cheapest_cover, cover_choices
 from experiments.cnf_palette_trace_pairs import factor_binary_pair
 
 
@@ -31,6 +32,77 @@ def truth_to_anf(bits, width):
 
 
 class CubicBlockCounts(TestCase):
+    def test_complete_grid_weights_in_physical_coordinates(self):
+        from experiments.measure_cnf_cubic_plane_covers import grid_system
+        for side in range(32):
+            n, blocks, *_ = grid_system([(2, 2)], "complete", 0, side, 1741)
+            expected = sum(truth(n, blocks, 0))
+            fit = count_products(n+1, blocks)
+            self.assertEqual(fit.count, 2*expected)
+        for pattern, marked in (("holes", 0), ("complete", 3)):
+            n, blocks, *_ = grid_system([(8, 4)], pattern, marked, 9, 5119)
+            self.assertNotEqual(count_products(n, blocks, max_states=4096).route, "grid_weights")
+        n, blocks, _, _, expected, _ = grid_system([(8, 8)], "complete", 0, 9, 5119)
+        fit = count_products(n, blocks, max_states=109)
+        self.assertEqual((fit.count, fit.states_visited, fit.route), (expected, 109, "grid_weights"))
+        below = count_products(n, blocks, max_states=108)
+        self.assertEqual((below.count, below.states_needed, below.states_visited), (None, 109, 0))
+        pin = 1 << n
+        lifted = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in blocks]
+        fixed = count_products(n+1, lifted, pin, pin, constant=1, max_states=109)
+        self.assertEqual((fixed.count, fixed.route), ((1 << n) - expected, "grid_weights"))
+
+    def test_plane_cover_choices_and_pricing_against_all_subsets(self):
+        rng = Random(44417)
+        bank = list(combinations(range(6), 2)) + list(combinations(range(6), 3))
+        fixed_cases = [
+            [(0, 1, 2), (3, 4, 5), (0, 3), (1, 4), (2, 5)],
+            [(0, 1), (2, 3), (0, 2), (1, 3), (4, 5)],
+        ]
+        for supports in fixed_cases + [rng.sample(bank, rng.randrange(3, 11)) for _ in range(500)]:
+            masks = [sum(1 << j for j in g) for g in supports]
+            actual = set()
+            for idx in range(1 << len(masks)):
+                covered = 0
+                groups = []
+                for i, mask in enumerate(masks):
+                    if idx & (1 << i):
+                        if covered & mask:
+                            break
+                        groups.append(supports[i])
+                        covered |= mask
+                else:
+                    if covered == 63:
+                        actual.add(tuple(sorted(groups)))
+            fit = cover_choices(6, supports)
+            if fit.status == "unresolved":
+                self.assertIsNone(fit.cover_count)
+                continue
+            self.assertEqual(fit.cover_count, len(actual))
+            if actual:
+                options = {tuple(sorted(g for choice in orientation for g in choice))
+                           for orientation in product(*fit.alternatives)}
+                self.assertEqual(options, actual)
+                prices = {g: (rng.randrange(1, 5), rng.randrange(1, 20)) for g in supports}
+                costs = {p: (1 + sum(prices[g][1] for g in p)) << sum(prices[g][0] for g in p) for p in actual}
+                best = min(costs.values())
+                priced = cheapest_cover(fit, prices.__getitem__, 0)
+                self.assertEqual((costs[priced.groups], priced.states), (best, best))
+                self.assertEqual(priced.optimal_covers, sum(c == best for c in costs.values()))
+
+    def test_plane_cover_price_at_cap_and_under_transposition(self):
+        from experiments.measure_cnf_cubic_plane_covers import grid_system, canonical
+        from experiments.measure_cnf_cubic_short_relations import membership
+        for shape in ((8, 4), (4, 8)):
+            n, blocks, rows, cols, expected, _ = grid_system([shape], "complete", 0, 9, 5119)
+            fit = count_products(n, blocks, max_states=544, compressed_grids=False)
+            self.assertEqual((fit.count, fit.states_visited), (expected, 544))
+            self.assertEqual(canonical(fit.interface.groups), canonical(membership(rows if shape[0] == 8 else cols)))
+            below = count_products(n, blocks, max_states=543, compressed_grids=False)
+            self.assertEqual((below.count, below.states_needed, below.states_visited), (None, 544, 0))
+            old = count_products(n, blocks, max_states=544, plane_covers=False)
+            self.assertEqual((old.count, old.states_needed), (None, 8192))
+
     def test_all_partial_assignments(self):
         rng = Random(124504)
         routes = set()

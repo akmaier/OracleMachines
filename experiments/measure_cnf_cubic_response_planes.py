@@ -1,19 +1,22 @@
 """Withhold groups and compare exact conditional counts on one- and two-crossing systems."""
 from argparse import ArgumentParser
-from functools import reduce
+from functools import partial, reduce
 from operator import xor
 from pathlib import Path
 from random import Random
 import json
 
 from .cnf_cubic_block_counts import (
-    _excludes_short_relations, _plane_groups, _response_groups, _response_spaces, count_products,
+    _excludes_short_relations, _plane_groups, _response_groups, _response_spaces, count_products as current_counter,
 )
 from .cnf_palette_cyclic_minor import binary_basis, coordinates
 from .measure_cnf_cubic_block_counts import exhaustive, profile
 from .measure_cnf_cubic_block_components import bridged_fixture
 from .measure_cnf_cubic_block_interfaces import crossing_fixture, final_recipe, fold, verify_certificate
 from .measure_cnf_cubic_short_relations import circuit_fixture, membership
+
+
+count_products = partial(current_counter, plane_covers=False)
 
 
 def encode(checks, targets, side, seed):
@@ -91,13 +94,13 @@ def spaces_of(blocks):
     return _response_spaces(rows, [7 << (3*j) for j in range(len(blocks))], binary_basis(rows))
 
 
-def check_archives(cap):
+def check_archives(cap, counter=count_products):
     results = Path(__file__).parent / "results"
     prior = json.loads((results / "cnf-cubic-short-relations/build.json").read_text())
     archived = json.loads((results / "cnf-cubic-block-interfaces/build.json").read_text())["archived"]
 
     def check(n, blocks, row):
-        fit = count_products(n, blocks, max_states=cap)
+        fit = counter(n, blocks, max_states=cap)
         assert fit.count == row["expected"] and fit.states_visited <= row["states"]
 
     for row in archived:

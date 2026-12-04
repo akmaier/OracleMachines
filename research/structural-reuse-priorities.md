@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering groups from shared planes
+## Current priority after counting hidden complete grids
+
+Two-coloring recovered the missing row and column partitions. For complete rectangular grids, grouping character assignments by their row and column zero counts produced a uniform polynomial model counter. On a hidden 32-by-32 grid it used 1,189 counting steps. Every balanced cell decomposition of the same input has a cut with at least 33 independent boundary bits. [Recognition, counting identity, restricted lower bound and controls](cubic-plane-covers.md)
+
+**Next conjecture.** Extend the signed count to a grid with a growing matching or disjoint stars of missing cells. Recover the absent edges in the inferred row-column chart. Track how many missing pairs have both endpoints zero and charge the additional coefficients, transitions and storage. Compare with complete-grid sums, uncompressed interface counting and independent physical counts, including a hole pattern where two zero counts alone give different weights.
+
+## Earlier priority after recovering groups from shared planes
 
 The counter now derives all 32 groups on 1,024 blocks with two internal checks per group even when every block also participates in a crossing. It counted in 516 states. On a 32-by-4 grid, joining every shared plane instead merges all rows and columns. Supplying the rows costs just 2,080 states under the same 4,096-state cap. [All-size conditions, controls and costs](cubic-response-planes.md)
 

@@ -1,10 +1,11 @@
-"""Count complete pair-incidence grids by eliminating only exceptional pair signs."""
+"""Recover signed complete-pair grids and price exception and point-class plans."""
 from collections import Counter
 from dataclasses import dataclass
 from functools import cached_property
 from math import comb, prod
 
 from .cnf_cubic_complete_grid import _zero_weights
+from .cnf_cubic_point_classes import point_class_plan
 from .cnf_cubic_grid_boundaries import elimination_program, message_cost, message_polynomial
 
 
@@ -171,7 +172,8 @@ def _exception_plan(k, phase, background, edges, common):
                         tuple(branch_patterns), k-len(graph), (phase & ~active).bit_count(), singular, common)
 
 
-def pair_sign_plan(rows, columns, twist, missing):
+def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False):
+    """Price the two sign backgrounds and, when enabled, the coarsest point partition."""
     chart = pair_incidence(rows, columns, twist, missing)
     if chart is None:
         return None
@@ -192,4 +194,6 @@ def pair_sign_plan(rows, columns, twist, missing):
         plan = _exception_plan(k, point_phase, background, edges, common)
         if plan is not None:
             plans.append(plan)
+    if point_classes:
+        plans.append(point_class_plan(k, point_phase, pairs, pair_phase, common))
     return min(plans, key=lambda p: p.states, default=None)

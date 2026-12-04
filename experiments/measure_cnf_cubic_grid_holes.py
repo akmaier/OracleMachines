@@ -128,7 +128,7 @@ def fixture(h, w, absent, rectangles, side_kind, seed, uniform, timed, encoding_
             cells, expected, side, reference_cost)
 
 
-def inspect_incidence(blocks, original_cells, absent, axis_phases=None):
+def inspect_incidence(blocks, original_cells, absent, axis_phases=None, *, with_names=False):
     """Compare the recovered memberships and missing edges with the withheld labels."""
     spaces = spaces_of(blocks)
     choices = cover_choices(len(blocks), _plane_supports(spaces))
@@ -155,6 +155,8 @@ def inspect_incidence(blocks, original_cells, absent, axis_phases=None):
         expected = [((axis_phases[dim] >> name) & 1) for name in left_names]
         expected.extend((axis_phases[1-dim] >> name) & 1 for name in right_names)
         assert twist >> 1 == sum(bit << j for j, bit in enumerate(expected))
+    if with_names:
+        return (r, c, twist, missing), (left_names, right_names)
     return r, c, twist, missing
 
 

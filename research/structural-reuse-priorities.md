@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after counting exceptional pair signs
+## Current priority after recovering point classes
+
+Hidden pair-incidence grids now have an exact counting route based on the neighborhood diversity of the signed pair graph. One rule recovers all three previously excluded dense controls, including the 16-point count in 621 steps. A bounded number of edge flips preserves polynomial coverage for a fixed number of initial classes. A growing matching of flips can make every point distinguishable, although simultaneous permutations of the pairs still give a polynomial physical sum. [Proof, equal-input comparisons and obstruction](cubic-point-classes.md)
+
+**Next conjecture.** Infer a matching between a clique and an independent set directly from the signed graph. Group its pairs by the four joint endpoint states and account for different point phases. Test incomplete matchings and extra cross edges, compare with the existing portfolio and Gray enumeration under 4,096 steps, and charge both acquiring the pairing and evaluating its profiles.
+
+## Earlier priority after counting exceptional pair signs
 
 The counter recovers complete pair incidence from shuffled cubic masks and reuses the width-two message rule on the graph of sign exceptions. The full incidence width grows with the number of points. At 20 points the uniform-sign case takes 179 counting steps and the single-exception case takes 729. A negative clique on half the points forces growing exception width for either choice of background, yet a supplied two-class partition still gives a polynomial count. [Recognition, exact cost boundaries and controls](cubic-pair-signs.md)
 

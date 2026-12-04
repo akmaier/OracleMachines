@@ -1,6 +1,8 @@
 """Reproduce the complete-pair sign experiment from shuffled physical affine masks."""
 from argparse import ArgumentParser
 from collections import Counter
+from dataclasses import dataclass
+from functools import partial
 from hashlib import sha256
 from itertools import combinations, product
 from math import comb, prod
@@ -9,7 +11,7 @@ from random import Random
 from time import perf_counter
 import json
 
-from .cnf_cubic_block_counts import count_products
+from .cnf_cubic_block_counts import count_products as current_counter
 from .cnf_cubic_pair_signs import pair_incidence, pair_sign_plan
 from .measure_cnf_cubic_block_counts import profile
 from .measure_cnf_cubic_grid_holes import binomial_signs, inspect_incidence, physical_reference
@@ -17,6 +19,8 @@ from .measure_cnf_cubic_response_planes import encode
 
 
 CAP = 4096
+# Preserve the published baseline before point-class routing.
+count_products = partial(current_counter, point_classes=False)
 
 
 def physical_classes(k, pair_phase, point_phase, common, groups):
@@ -100,8 +104,22 @@ def enumerate_points(k, masks, point_phase, pair_phase, common, cap=None):
     return ((1 << (3*cells-1-k-len(masks))) - bias)//2, len(hist), work
 
 
-def check(k, exceptions, negative_background, point_phase, common, name, seed=5119, groups=None,
-          timed=False, mutate=False, transpose=False, zero_targets=False):
+@dataclass
+class PairFixture:
+    width: int
+    blocks: list
+    cells: list
+    absent: set
+    axis_phases: tuple
+    reference_cells: list
+    reference_targets: list
+    reference_side: int
+    pair_phase: int
+    original_masks: list
+
+
+def pair_fixture(k, exceptions, negative_background, point_phase, common, seed, transpose=False,
+                 zero_targets=False, mutate=False):
     pairs = list(combinations(range(k), 2))
     m = len(pairs)
     pair_phase = sum(1 << j for j, pair in enumerate(pairs) if pair in exceptions)
@@ -130,6 +148,26 @@ def check(k, exceptions, negative_background, point_phase, common, name, seed=51
         return checks, side
 
     checks, side = recipe(cells, (m, k), phase, targets)
+    reference_cells, reference_targets, reference_side = cells, targets, side
+    axis_phases = (pair_phase, point_phase)
+    if transpose:
+        cells = [(b, a) for a, b in cells]
+        absent = {(b, a) for a, b in absent}
+        targets = [(x & 1) | ((x & 2) << 1) | ((x & 4) >> 1) for x in targets]
+        axis_phases = (point_phase, pair_phase)
+        checks, side = recipe(cells, (k, m), common | (point_phase << 1) | (pair_phase << (1+k)), targets)
+    n, blocks, order = encode(checks, targets, side, seed)
+    return PairFixture(n, blocks, [cells[j] for j in order], absent, axis_phases,
+                       reference_cells, reference_targets, reference_side, pair_phase, original_masks)
+
+
+def check(k, exceptions, negative_background, point_phase, common, name, seed=5119, groups=None,
+          timed=False, mutate=False, transpose=False, zero_targets=False):
+    fixture = pair_fixture(k, exceptions, negative_background, point_phase, common, seed, transpose,
+                           zero_targets, mutate)
+    n, blocks = fixture.width, fixture.blocks
+    original_masks, pair_phase = fixture.original_masks, fixture.pair_phase
+    m = len(original_masks)
     timings = {}
 
     def run(label, action):
@@ -142,19 +180,12 @@ def check(k, exceptions, negative_background, point_phase, common, name, seed=51
     if groups is not None:
         expected = run("physical_classes", lambda: physical_classes(k, pair_phase, point_phase, common, groups))
     if k <= 13 or expected is None:
-        other = run("physical_subsets", lambda: physical_reference(m, k, cells, targets, side, None))
+        other = run("physical_subsets", lambda: physical_reference(
+            m, k, fixture.reference_cells, fixture.reference_targets, fixture.reference_side, None))
         assert expected is None or expected == other
         expected = other
-    axis_phases = (pair_phase, point_phase)
-    if transpose:
-        cells = [(b, a) for a, b in cells]
-        absent = {(b, a) for a, b in absent}
-        targets = [(x & 1) | ((x & 2) << 1) | ((x & 4) >> 1) for x in targets]
-        axis_phases = (point_phase, pair_phase)
-        checks, side = recipe(cells, (k, m), common | (point_phase << 1) | (pair_phase << (1+k)), targets)
-    n, blocks, order = encode(checks, targets, side, seed)
-    chart = run("recover_and_check_chart", lambda: inspect_incidence(blocks, [cells[j] for j in order],
-                                                                     absent, axis_phases))
+    chart = run("recover_and_check_chart", lambda: inspect_incidence(blocks, fixture.cells,
+                                                                     fixture.absent, fixture.axis_phases))
     assert chart is not None
     assert (pair_incidence(*chart) is None) == mutate
     plan = run("recognize_and_price_signs", lambda: pair_sign_plan(*chart))
@@ -165,7 +196,7 @@ def check(k, exceptions, negative_background, point_phase, common, name, seed=51
         assert result.count == (expected if result.states_needed <= CAP else None)
 
     record = dict(points=k, pairs=m, pattern=name, sign_background=-1 if negative_background else 1,
-                  original_exceptions=len(exceptions), encoding_seed=seed, transposed=transpose, blocks=len(cells),
+                  original_exceptions=len(exceptions), encoding_seed=seed, transposed=transpose, blocks=len(blocks),
                   physical_width=n, point_phase=point_phase, pair_phase=pair_phase, common=common,
                   earlier_states=old.states_needed, states=fit.states_needed, visited=fit.states_visited,
                   route=fit.route, expected=expected, checked_by_classes=groups is not None, timings=timings)

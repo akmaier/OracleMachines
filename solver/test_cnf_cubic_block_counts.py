@@ -34,6 +34,7 @@ def truth_to_anf(bits, width):
 class CubicBlockCounts(TestCase):
     def test_pair_signs_against_every_four_point_phase(self):
         from experiments.cnf_cubic_pair_signs import pair_sign_plan
+        from experiments.cnf_cubic_point_classes import point_class_plan
         from experiments.measure_cnf_cubic_grid_holes import physical_reference
 
         k = 4
@@ -45,7 +46,47 @@ class CubicBlockCounts(TestCase):
         for phase in range(1 << (1+k+m)):
             plan = pair_sign_plan(m, k, phase, missing)
             expected = physical_reference(m, k, cells, [0]*len(cells), phase, None)
-            self.assertEqual(((1 << n) - plan.bias()) // 2, expected)
+            common = 0 if phase >> 1 else (1-2*(phase & 1)) << (k+m)
+            classes = point_class_plan(k, phase >> (m+1), missing, (phase >> 1) & ((1 << m)-1), common)
+            for candidate in (plan, classes):
+                self.assertEqual(((1 << n) - candidate.bias()) // 2, expected)
+
+    def test_twin_classes_match_every_point_transposition(self):
+        from experiments.cnf_cubic_point_classes import twin_classes
+
+        k = 5
+        pairs = list(combinations(range(k), 2))
+        for signs in range(1 << len(pairs)):
+            rows = [0]*k
+            for j, (u, v) in enumerate(pairs):
+                if signs & (1 << j):
+                    rows[u] |= 1 << v
+                    rows[v] |= 1 << u
+            classes = twin_classes(rows)
+            self.assertEqual(sum(group.bit_count() for group in classes), k)
+            for u, v in pairs:
+                swap_preserves_edges = all(((rows[u] ^ rows[v]) & (1 << w)) == 0
+                                           for w in range(k) if w != u and w != v)
+                same = any(group & (1 << u) and group & (1 << v) for group in classes)
+                self.assertEqual(same, swap_preserves_edges)
+
+    def test_dense_point_class_route_budget_and_pins(self):
+        from experiments.measure_cnf_cubic_grid_holes import physical_reference
+        from experiments.measure_cnf_cubic_pair_signs import pair_fixture
+
+        k = 8
+        edges = set(combinations(range(4), 2))
+        f = pair_fixture(k, edges, False, 85, 1, 23, transpose=True)
+        answer = physical_reference(28, k, f.reference_cells, f.reference_targets, f.reference_side, None)
+        fit = count_products(f.width, f.blocks, max_states=237)
+        self.assertEqual((fit.route, fit.count, fit.states_visited), ("point_class_weights", answer, 237))
+        miss = count_products(f.width, f.blocks, max_states=236)
+        self.assertEqual((miss.count, miss.states_needed, miss.states_visited), (None, 237, 0))
+        self.assertIsNone(count_products(f.width, f.blocks, max_states=4096, point_classes=False).count)
+        pin = 1 << f.width
+        lifted = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in f.blocks]
+        fixed = count_products(f.width+2, lifted, pin, pin, constant=1, max_states=237)
+        self.assertEqual((fixed.count, fixed.route), (2*((1 << f.width)-answer), fit.route))
 
     def test_pair_sign_budget_pins_and_same_degree_impostor(self):
         from experiments.cnf_cubic_pair_signs import pair_incidence, pair_sign_plan
@@ -77,6 +118,7 @@ class CubicBlockCounts(TestCase):
         missing[pairs.index((0, 1))] = missing[pairs.index((0, 2))]
         missing[pairs.index((2, 3))] = missing[pairs.index((1, 3))]
         self.assertIsNone(pair_incidence(m, k, phase, missing))
+        self.assertIsNone(pair_sign_plan(m, k, phase, missing, point_classes=True))
 
     def test_missing_graph_messages_against_literal_characters(self):
         from experiments.cnf_cubic_grid_boundaries import boundary_grid_plan

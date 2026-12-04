@@ -128,6 +128,11 @@ def _price_candidates(builders, background, search, limit, audit):
         work = Work(limit, steps=search)
         try:
             plan = build(work)
+            if plan is None:
+                if audit is not None:
+                    audit.append(dict(background=background, candidate=name, search=search, setup=work.steps,
+                                      status="excluded"))
+                continue
         except _LimitReached:
             if audit is not None:
                 audit.append(dict(background=background, candidate=name, search=search, setup=work.steps,
@@ -158,7 +163,7 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
 
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
                         share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False,
-                        cycle_intervals=False, split_intervals=False):
+                        cycle_intervals=False, split_intervals=False, half_squares=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -186,16 +191,22 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                         if audit is not None:
                             audit.append(dict(background=background, status="no repeat", setup=work.steps, search=search))
                         continue
-                    if split_intervals and 5 <= span.width <= 8:
-                        forward = partial(interval_plan, word, span, background, common)
-                        choice = _price_candidates((("split interval", partial(forward, split=True)),
-                                                    ("forward interval", forward)),
-                                                   background, search, compile_limit, audit)
+                    forward = partial(interval_plan, word, span, background, common)
+                    use_split = split_intervals and 5 <= span.width <= 8
+                    builders = []
+                    # A sign flip on a whole even-sized shore preserves total sign parity.
+                    if half_squares and split_intervals and (len(word) % 8 or span.changes % 2 == 0):
+                        builders.append(("half square", partial(forward, split=use_split, square=True)))
+                    if use_split:
+                        builders.append(("split interval", partial(forward, split=True)))
+                    builders.append(("forward interval", forward))
+                    if len(builders) == 1:
+                        candidate = forward(work)
+                    else:
+                        choice = _price_candidates(builders, background, search, compile_limit, audit)
                         if choice is None:
                             continue
                         candidate, work = choice
-                    else:
-                        candidate = interval_plan(word, span, background, common, work)
                 elif shore_orbits and not template[0]:
                     choice = _compare_marked(word, template, chart, background, common, search, compile_limit, audit,
                                              cycle_windows)

@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from math import comb
 
 from .cnf_cubic_cross_components import _join, _nonzero, _segment_trace
+from .cnf_cubic_half_squares import HalfRelation, half_relation, sector_square
 from .cnf_cubic_marked_cycles import FoldStats, _fold, _variable
 from .cnf_cubic_shore_orbits import ShoreOrbitPlan, _corner_join, _finish_orbits, _members
 from .cnf_cubic_split_intervals import split_correction
@@ -172,13 +173,22 @@ class IntervalStats:
     coefficient_slots: int = 0
     right_trace_steps: int = 0
     root_join_steps: int = 0
+    half_relation: HalfRelation | None = None
+    relation_steps: int = 0
+    square_products: int = 0
 
 
-def _response(word, span, radix, work, folds, stats, recursive, short, clip, depth, split=False):
+def _response(word, span, radix, work, folds, stats, recursive, short, clip, depth, split=False, square=False):
     h = len(word)//2
     work.charge(len(word)+2)
     word = word[span.cut:]+word[:span.cut]
     left, right = word[:h], word[h:]
+    if square:
+        before = work.steps
+        stats.half_relation = half_relation(left, right, span.changes, work)
+        stats.relation_steps = work.steps-before
+        if stats.half_relation is None:
+            return None
     stats.applications += 1
     folds.applications += 1
     folds.depth = max(folds.depth, depth)
@@ -194,12 +204,16 @@ def _response(word, span, radix, work, folds, stats, recursive, short, clip, dep
         return _segment_trace(segment, radix, work)
 
     a = trace(left)
-    before_right = work.steps
-    b = trace(right)
-    if depth == 1:
-        stats.right_trace_steps = work.steps-before_right
-    before_join = work.steps
-    result = _corner_join(a, b, work, h, radix) if clip else _join(a, b, work)
+    if square:
+        before_join = work.steps
+        result, stats.square_products = sector_square(a, stats.half_relation, h, radix, work, clip=clip)
+    else:
+        before_right = work.steps
+        b = trace(right)
+        if depth == 1:
+            stats.right_trace_steps = work.steps-before_right
+        before_join = work.steps
+        result = _corner_join(a, b, work, h, radix) if clip else _join(a, b, work)
     if depth == 1:
         stats.root_join_steps = work.steps-before_join
     if short and span.width <= 4:
@@ -239,17 +253,29 @@ class IntervalCyclePlan(ShoreOrbitPlan):
     coefficient_slots: int
     right_trace_steps: int
     root_join_steps: int
+    half_relation: HalfRelation | None
+    relation_steps: int
+    square_products: int
 
 
-def interval_plan(word, span, background, common, work, *, recursive=True, short=True, split=False):
+def interval_plan(word, span, background, common, work, *, recursive=True, short=True, split=False, square=False):
     n = len(word)
     search = work.steps
-    work.charge(n+2)
-    left_sign = (-1)**sum(t == 3 for t in word)
-    right_sign = (-1)**sum(t == 1 for t in word)
+    if not square:
+        work.charge(n+2)
+        left_sign = (-1)**sum(t == 3 for t in word)
+        right_sign = (-1)**sum(t == 1 for t in word)
     radix = 1 << (2*n).bit_length()
     folds, stats = FoldStats(), IntervalStats()
-    response = _response(word, span, radix, work, folds, stats, recursive, short, True, 1, split)
+    response = _response(word, span, radix, work, folds, stats, recursive, short, True, 1, split, square)
+    if response is None:
+        return None
+    if square:
+        # The two copies' signs cancel on an unflipped shore.
+        work.charge(3)
+        q = n//4
+        left_sign = (-1)**(q*stats.half_relation.flip_x)
+        right_sign = (-1)**(q*stats.half_relation.flip_y)
     plan = _finish_orbits(response, n, radix, left_sign, right_sign, background, common, work, folds, search, True)
     return IntervalCyclePlan(**vars(plan), interval=span, interval_folds=stats.applications,
                              peak_kernel_terms=stats.kernel_terms, peak_boundary_terms=stats.boundary_terms,
@@ -257,4 +283,6 @@ def interval_plan(word, span, background, common, work, *, recursive=True, short
                              kernel_build_steps=stats.build_steps, split_products=stats.split_products,
                              peak_split_terms=stats.split_terms, split_probes=stats.split_probes,
                              split_steps=stats.split_steps, coefficient_slots=stats.coefficient_slots,
-                             right_trace_steps=stats.right_trace_steps, root_join_steps=stats.root_join_steps)
+                             right_trace_steps=stats.right_trace_steps, root_join_steps=stats.root_join_steps,
+                             half_relation=stats.half_relation, relation_steps=stats.relation_steps,
+                             square_products=stats.square_products)

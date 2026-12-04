@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-04. The investigation now studies finite, reusable
+Updated 2026-12-05. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after splitting signed cycle intervals
+## Current priority after reusing signed half-cycle traces
+
+A single closed half trace suffices when a shore-preserving motion and whole-shore sign flips relate the two halves. Reversing a word over two pair matrices extends this to infinitely many pairs beyond site symmetry. The 16-point portfolio gained 704 of 65,536 labels per background. On interval-eligible charts a single shared arithmetic budget gained 704 and lost 32, for a net gain of 672. Repeated 12-site witnesses have exactly equal traces and defeat both recognizers at every repetition count at the tested cut. [Proofs, exact scope and costs](cubic-half-squares.md)
+
+**Next conjecture.** A cheap cut choice on fully disagreeing halves can improve on the current 16 of 256 width-eight labels. An oracle that supplies the cheapest cut admits 128. Test a fixed rule that ranks cuts before expanding the polynomials, using local signs or the rank-one change in half trace between neighboring cuts. Charge scoring, any retained boundary messages, fallback and final evaluation on one meter. Compare with the canonical cut and the oracle. Repeat at larger sizes and on shuffled raw inputs.
+
+## Earlier priority after splitting signed cycle intervals
 
 The split transfer admits 208 width-six and 416 width-seven labels on the 16-point cycle. Total coverage rose from 3,140 to 4,804 per background. Four scalar channels suffice at every width, and an explicit width-six matrix has rank four, proving this interface size necessary for a bilinear join of independent segment messages. Polynomial support still grows. A dispersed width-twelve split costs more than the forward transfer. [Proof, census and cost crossover](cubic-split-intervals.md)
 

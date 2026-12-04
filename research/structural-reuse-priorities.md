@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after classifying sparse edits
+## Current priority after finding global dependencies
+
+The fixed edits at exponents 2 and 3 attain the 143-mark optimum at width 785. Seed 47101 passed all 17 factors and covers every cubic in the supplied chart with 784 terms. Proper-subspace ranks cannot distinguish the successful width-191 fixed-edit partition from a partition that misses one binary dimension, even under arbitrary field-linear changes of basis. All 34 independent marks are necessary to expose the failure. A global parity check recognizes the deficient image and returns physical slopes for compatible targets. At width 785 the constant-residue system has 101,530 rows. Two of eight tested partitions passed it. The other six each have one dependency that requires all 143 marks at this residue. [Support theorem, complete rank data and costs](global-cubic-dependencies.md)
+
+**Next conjecture.** Determine whether a fixed seed or a bounded set of seeds with edits 2 and 3 can attain full joint rank across the growing tight widths. Use global cyclic constraints to reject or certify candidates, and retain actual counterexamples to local rank tests. Charge setup, global membership and repeated witness solves separately. Before moving to width 1,864, exploit the certified width-785 borders to reconstruct compatible targets in original coordinates and measure the reuse cost against rebuilding the scalar sequences.
+
+## Earlier priority after classifying sparse edits
 
 The sum of a balanced partition after edits at positions 2 and 3 attains its full first-mark allowance at every width from eleven onward. Keeping these same two positions gives universal libraries at the four tested tight widths, with one, seven, one and three shuffle seeds tried respectively. At width 191 the single-edit question is also settled over balanced partitions. Exactly 184 positions admit a full library and four fail in every partition. At width 785 a sparse reduction checks all 305,371 two-edit directions and finds that 304,976 attain full first-slot capacity. [Proof, rank certificates, physical control and costs](sparse-trace-edits.md)
 

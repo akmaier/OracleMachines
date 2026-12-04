@@ -265,7 +265,16 @@ class MinorChart:
         layout = cyclic.OrbitLayout(s)
         self.selected, deficit = constant_minor(layout, self.supports)
         if deficit:
-            raise MinorMiss(f'constant residue misses {deficit} rows')
+            if s%2 == 0:
+                raise MinorMiss(f'repeated constant residue misses {deficit} rows')
+            from .cnf_palette_block_relations import ExteriorColumns, selected_columns
+            k, n = len(self.supports), s-3
+            if k*n-k*(k+1)//2 != len(layout.orbits):
+                raise MinorMiss('the deficient library has no exactly tight exterior minor')
+            try:
+                self.selected = selected_columns(ExteriorColumns(s,self.supports,layout))
+            except ValueError as exc:
+                raise MinorMiss('the marks do not span the tight exterior minor') from exc
         self.rows = minor_rows(layout, self.supports, self.selected)
         if not self.rows:
             raise MinorMiss('the clean chart alone is sufficient')
@@ -303,8 +312,15 @@ class MinorChart:
                     images[i] ^= value
             maps.append(tuple(images))
         self.profiles = tuple(maps)
-        self.rank = sum(comb(s, d) for d in range(4))
-        self.codimension = 0
+        self.codimension = deficit
+        self.rank = sum(comb(s, d) for d in range(4))-deficit
+        self.free_rows = [j for j in range(len(self.rows)) if j not in self.binary]
+
+    def _binary_syndrome(self,word):
+        for j in range(len(self.rows)-1,-1,-1):
+            if (word >> j)&1 and j in self.binary:
+                word ^= self.binary[j][0]
+        return sum(((word >> j)&1) << i for i,j in enumerate(self.free_rows))
 
     def _multiply_minor(self, values):
         result = []
@@ -316,10 +332,12 @@ class MinorChart:
         return result
 
     def solve_words(self, rhs):
-        """Return normal-basis slope coefficients for the nonclean orbit targets."""
+        """Return normal-basis slopes, or None for an incompatible proper-image target."""
         s, n = self.s, len(self.rows)
         if len(rhs) != n or any(v < 0 or v.bit_length()>s for v in rhs):
             raise ValueError('invalid cyclic target')
+        if self.codimension and self._binary_syndrome(sum((v.bit_count()%2) << i for i,v in enumerate(rhs))):
+            return None
         slopes = [0]*n
         for f in cyclic.rotation_factors(s):
             degree = f.bit_length()-1
@@ -356,8 +374,13 @@ class MinorChart:
         return slopes
 
     def syndrome(self, terms):
+        terms = tuple(terms)
         if any(t < 0 or t.bit_length()>self.s or t.bit_count()>3 for t in terms):
             raise ValueError('expected cubic ANF in the supplied selector coordinates')
+        if self.codimension:
+            target,_ = cubic.cubic_spectrum(terms,self.s,self.mul,self.conjugates,self.layout.orbits)
+            trace = sum(((target[r]&self.trace_mask).bit_count()%2) << i for i,r in enumerate(self.nonclean))
+            return self._binary_syndrome(trace)
         return 0
 
     def solve(self, terms):
@@ -365,6 +388,8 @@ class MinorChart:
         target, low = cubic.cubic_spectrum(terms, s, self.mul, self.conjugates, self.layout.orbits)
         residual = [coordinates(v, self.normal_coordinates) for v in target]
         words = self.solve_words([residual[i] for i in self.nonclean])
+        if words is None:
+            return None
         right = [[0]*s for _ in range(len(self.supports)+1)]
         def add_slope(slot, j, word):
             c = evaluate(word, self.normal)

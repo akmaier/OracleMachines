@@ -1,3 +1,4 @@
+#include <algorithm>
 // Scalar Wiedemann certificates for a supplied sparse square residue matrix.
 // Polynomial bits are in increasing degree. The Python driver verifies the
 // field, the chosen root, the matrix construction, and the returned solve.
@@ -129,6 +130,87 @@ static std::vector<Element> berlekamp_massey(const Field& field, const std::vect
     return current;
 }
 
+// Rank probe on an implicit Schur complement. The triangular equations
+// restore eliminated variables before applying the residual rows. For word
+// fields accumulate carryless products and reduce only once per row.
+template<class Scalar>
+static int border_probe(const Field& field, unsigned n) {
+    constexpr bool small=sizeof(Scalar)==1;
+    if (field.degree>(small ? 4u : 63u)) return 2;
+    unsigned pivots;
+    if (!(std::cin >> pivots)) return 2;
+    const Word size=Word(1)<<field.degree;
+    std::uint8_t product[256]{};
+    if constexpr (small) {
+        for (unsigned a=0; a<size; ++a) for (unsigned b=0; b<size; ++b)
+            product[(a<<4)|b]=static_cast<unsigned>(field.multiply(a,b));
+    }
+    auto reduce = [&](Element v) {
+        Word mask=size-1;
+        Element folded=carryless(static_cast<Word>(v>>field.degree),field.tail);
+        while (folded>>field.degree)
+            folded=(folded&mask)^carryless(static_cast<Word>(folded>>field.degree),field.tail);
+        return static_cast<Word>(v&mask)^static_cast<Word>(folded);
+    };
+    std::vector<unsigned> perm(n),offsets{0},columns;
+    std::vector<Scalar> scales(n),dual(n),coeffs,work(n+pivots),next(n);
+    std::vector<bool> seen(n,false);
+    for (unsigned i=0; i<n; ++i) {
+        Word scale,initial,d;
+        if (!(std::cin >> perm[i] >> scale >> initial >> d) || perm[i]>=n ||
+            seen[perm[i]] || !scale || scale>=size || initial>=size || d>=size) return 2;
+        seen[perm[i]]=true;
+        scales[i]=scale; work[i]=initial; dual[i]=d;
+    }
+    for (unsigned i=0; i<pivots+n; ++i) {
+        unsigned count;
+        if (!(std::cin >> count)) return 2;
+        for (unsigned j=0; j<count; ++j) {
+            unsigned column;
+            Word c;
+            if (!(std::cin >> column >> c) || column>=n+std::min(i,pivots) || !c || c>=size ||
+                column>(~0u>>4)) return 2;
+            if constexpr (small) columns.push_back((column<<4)|static_cast<unsigned>(c));
+            else { columns.push_back(column); coeffs.push_back(c); }
+        }
+        offsets.push_back(columns.size());
+    }
+    std::vector<Element> sequence(2*n);
+    for (auto& sample : sequence) {
+        for (unsigned i=0; i<pivots+n; ++i) {
+            Scalar value=0;
+            if constexpr (small) {
+                for (unsigned j=offsets[i]; j<offsets[i+1]; ++j) {
+                    unsigned term=columns[j];
+                    value ^= product[(work[term>>4]<<4)|(term&15)];
+                }
+            } else {
+                Element sum=0;
+                for (unsigned j=offsets[i]; j<offsets[i+1]; ++j)
+                    sum ^= carryless(work[columns[j]],coeffs[j]);
+                value=reduce(sum);
+            }
+            if (i<pivots) work[n+i]=value;
+            else if constexpr (small) next[perm[i-pivots]]=product[(scales[i-pivots]<<4)|value];
+            else next[perm[i-pivots]]=reduce(carryless(scales[i-pivots],value));
+        }
+        Element sum=0;
+        for (unsigned i=0; i<n; ++i) {
+            work[i]=next[i];
+            if constexpr (small) sum ^= product[(dual[i]<<4)|next[i]];
+            else sum ^= carryless(dual[i],next[i]);
+        }
+        if constexpr (small) sample=sum;
+        else sample=reduce(sum);
+    }
+    auto recurrence=berlekamp_massey(field,sequence);
+    std::cout << n << ' ' << recurrence.size()-1 << '\n';
+    for (auto v:recurrence) write_element(v);
+    write_element(sequence[0]);
+    write_element(sequence[1]);
+    return 0;
+}
+
 int main() {
     std::ios::sync_with_stdio(false);
     unsigned n, width, degree, cached;
@@ -138,6 +220,9 @@ int main() {
     unsigned tail_degree = 63-__builtin_clzll(tail);
     if (tail_degree>=degree || degree+tail_degree>127) return 2;
     Field field{degree, tail, (static_cast<Element>(1) << degree)-1};
+    if (cached==2) return border_probe<std::uint8_t>(field,n);
+    if (cached==3) return border_probe<Word>(field,n);
+    if (cached>1) return 2;
     Matrix matrix{field, {0}, {}, std::vector<Element>(width), std::vector<Element>(n)};
     Element root = read_element();
     matrix.powers[0] = 1;

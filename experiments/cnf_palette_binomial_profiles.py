@@ -48,7 +48,7 @@ class BinomialChart:
     """A spanning forest solves the lifted cubic equations. Trace descent returns binary slopes."""
 
     @classmethod
-    def recognize(cls, profiles, s, mul, *, unit=None, bases=None):
+    def recognize(cls, profiles, s, mul, *, unit=None, bases=None, cyclic_fallback=False):
         if s < 4:
             raise ValueError('at least four selectors are required')
         maps = tuple(tuple(row) for row in profiles)
@@ -60,7 +60,15 @@ class BinomialChart:
         bases = cubic.frobenius_basis(s, mul) if bases is None else bases
         if all(len(row) <= 2 for row in specs):
             return cls(maps, specs, bases, unit, trace_mask, conjugates, mul)
-        return TransportedChart.recognize(maps, coefficients, bases, unit, trace_mask, conjugates, mul)
+        chart = TransportedChart.recognize(maps, coefficients, bases, unit, trace_mask, conjugates, mul)
+        if chart is None and cyclic_fallback and all(c in (0, unit) for row in coefficients for c in row):
+            from .cnf_palette_cyclic_profiles import CyclicChart, IncompleteLibrary
+            supports = [[d for d, c in enumerate(row) if c] for row in coefficients]
+            try:
+                return CyclicChart(s, supports, mul, coordinates=(bases, trace_mask, conjugates))
+            except IncompleteLibrary:
+                pass
+        return chart
 
     def __init__(self, maps, specs, bases, unit, trace_mask, conjugates, mul):
         self.s = s = len(bases)
@@ -238,6 +246,9 @@ class BinomialChart:
                 raise ValueError('expected cubic ANF in the supplied selector coordinates')
             return 0
         rhs, _ = self._spectrum(terms)
+        return self._pack_rhs(rhs)
+
+    def _pack_rhs(self, rhs):
         result = offset = 0
         for component, bits in self._projections_for_syndrome():
             value = self._pair(rhs, self.components[component])
@@ -272,6 +283,11 @@ class BinomialChart:
         lifted = self._lifted_solution(rhs)
         if lifted is None:
             return None
+        rows = self._physical_slopes(lifted)
+        selector = cubic.match_selector(low, self.bases[0], self.factors, rows, self.trace_mask, self.mul)
+        return dict(selector_terms=selector, right_slopes=rows)
+
+    def _physical_slopes(self, lifted):
         s = self.s
         rows = []
         for slot in range(len(self.factors)):
@@ -289,8 +305,7 @@ class BinomialChart:
                     for i, x in enumerate(self.bases[j]):
                         images[i] ^= self._multiply(value, x)
             rows.append(images)
-        selector = cubic.match_selector(low, self.bases[0], self.factors, rows, self.trace_mask, self.mul)
-        return dict(selector_terms=selector, right_slopes=rows)
+        return rows
 
 
 def _scaled_add(target, source, scalar, mul):
@@ -303,7 +318,7 @@ def _scaled_add(target, source, scalar, mul):
 
 
 class TransportedChart:
-    """Recover a binomial basis after mark mixing, keeping its map back to physical slopes."""
+    """Recover sparse directions after mark mixing, keeping their map back to physical slopes."""
 
     @classmethod
     def recognize(cls, maps, coefficients, bases, unit, trace_mask, conjugates, mul):
@@ -329,9 +344,13 @@ class TransportedChart:
                     _scaled_add(old, row, scalar, mul)
                     _scaled_add(old_tag, tag, scalar, mul)
             pivots[p] = row, tag
-        if any(len(row) > 2 for row, _ in pivots.values()):
-            return None
         ordered = [pivots[p] for p in sorted(pivots)]
+        has_border = any(len(row) > 2 for row, _ in ordered)
+        if has_border:
+            from .cnf_palette_profile_border import one_residual_basis
+            ordered = one_residual_basis(pivots, s, mul, unit)
+            if ordered is None:
+                return None
         specs = [tuple(sorted(row.items())) for row, _ in ordered]
         reduced = []
         for terms in specs:
@@ -340,7 +359,12 @@ class TransportedChart:
                 for j, x in enumerate(bases[d]):
                     images[j] ^= mul(scalar, x)
             reduced.append(tuple(images))
-        core = BinomialChart(reduced, specs, bases, unit, trace_mask, conjugates, mul)
+        if has_border:
+            from .cnf_palette_profile_border import BorderedChart
+            base = BinomialChart(reduced[:-1], specs[:-1], bases, unit, trace_mask, conjugates, mul)
+            core = BorderedChart(base, reduced[-1], specs[-1])
+        else:
+            core = BinomialChart(reduced, specs, bases, unit, trace_mask, conjugates, mul)
         return cls(maps, coefficients, [tag for _, tag in ordered], core)
 
     def __init__(self, maps, coefficients, tags, core):

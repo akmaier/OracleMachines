@@ -391,7 +391,7 @@ def prepare_chart(profiles,s,mul):
     if pure is not None:
         return pure
     from .cnf_palette_binomial_profiles import BinomialChart
-    sparse = BinomialChart.recognize(profiles,s,mul,unit=unit,bases=bases)
+    sparse = BinomialChart.recognize(profiles,s,mul,unit=unit,bases=bases,cyclic_fallback=True)
     return sparse if sparse is not None else CubicChart(profiles,s,mul,unit=unit)
 
 

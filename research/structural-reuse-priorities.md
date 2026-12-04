@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after separating sparse and unrestricted profiles
+## Current priority after lifting cyclic profile certificates
+
+At width 22 two binomials and one trinomial attain the unrestricted three-mark minimum. Seven terms is the exact minimum over three-mark bases modulo the clean directions. A single cyclic rule certifies and decodes universal unit-coefficient libraries at arbitrary widths. The mark-count lower bound is attained at every width from 4 through 82 and at 128, 256 and 512. The 14-mark width-82 witness was independently checked at all determining inputs. [Proofs, negative controls and costs](cyclic-cubic-profiles.md)
+
+**Next conjecture.** Can a deterministic choice of supports avoid all additional dependencies at the widths where the dimension bound is exactly tight? Start with 11, 22 and 82, then test 191. Separate candidate generation from certification. Seek an all-size construction or an explicit obstruction to the proposed generator. Charge support size as well as mark count, count unsuccessful trials, and test the original-coordinate witnesses. The field chart and cubic degree remain hypotheses.
+
+## Earlier priority after separating sparse and unrestricted profiles
 
 At width 22 three unrestricted marks cover every cubic target. Every three-mark library reducible to two-term profiles misses at least 22 binary dimensions, regardless of coefficients. Four two-term marks suffice. For every even width from eight onward the exact minimum among arbitrary four-element-subfield-linear marks is $\lfloor s/4\rfloor-1$. A single spanning-tree rule attains it and transports witnesses through hidden changes of basis. [All-width proof, exhaustive width-22 obstruction and measured costs](subfield-cubic-profiles.md)
 

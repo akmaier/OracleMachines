@@ -1,17 +1,19 @@
 """Measure bounded-width elimination of missing cells from independently scrambled cubic masks."""
 from argparse import ArgumentParser
+from functools import partial
 from itertools import combinations
 from math import comb
 from pathlib import Path
 import json
 
-from .cnf_cubic_block_counts import count_products
+from .cnf_cubic_block_counts import count_products as current_counter
 from .cnf_cubic_grid_boundaries import boundary_grid_plan
 from .measure_cnf_cubic_block_counts import profile
 from .measure_cnf_cubic_grid_holes import binomial_signs, fixture, inspect_incidence, physical_reference
 from .measure_cnf_cubic_response_planes import encode
 
 
+count_products = partial(current_counter, pair_signs=False)
 CAP = 4096
 
 

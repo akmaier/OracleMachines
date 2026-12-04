@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after counting through missing-edge boundaries
+## Current priority after counting exceptional pair signs
+
+The counter recovers complete pair incidence from shuffled cubic masks and reuses the width-two message rule on the graph of sign exceptions. The full incidence width grows with the number of points. At 20 points the uniform-sign case takes 179 counting steps and the single-exception case takes 729. A negative clique on half the points forces growing exception width for either choice of background, yet a supplied two-class partition still gives a polynomial count. [Recognition, exact cost boundaries and controls](cubic-pair-signs.md)
+
+**Next conjecture.** Recover interchangeable point classes directly from signed pair neighborhoods. Test whether class-weight counting recovers the dense two-clique controls at the same cap. Compare with exception-graph messages on identical masks. Perturb signs within or between classes, and distinguish a genuine loss of interchangeability from a cheap repair through a bounded-width exception graph. Charge partition acquisition, signed coefficients, class profiles and checking.
+
+## Earlier priority after counting through missing-edge boundaries
 
 The hidden-grid counter now handles every missing forest and every missing graph of treewidth two with one polynomial rule. At 11 × 11 the path costs 3,731 steps, the branching tree 4,059 and the cycle 6,865. A subdivided clique forces growing width for explicit boundary tables, yet uniform signs on its pair vertices admit a supplied-chart count with just $k+1$ point-weight classes. [Recognition proof, exact counts, depth and width measurements](cubic-grid-boundaries.md)
 

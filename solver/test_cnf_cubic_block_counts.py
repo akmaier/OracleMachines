@@ -32,6 +32,52 @@ def truth_to_anf(bits, width):
 
 
 class CubicBlockCounts(TestCase):
+    def test_pair_signs_against_every_four_point_phase(self):
+        from experiments.cnf_cubic_pair_signs import pair_sign_plan
+        from experiments.measure_cnf_cubic_grid_holes import physical_reference
+
+        k = 4
+        pairs = list(combinations(range(k), 2))
+        missing = [(1 << a) | (1 << b) for a, b in pairs]
+        cells = [(j, v) for j, pair in enumerate(pairs) for v in range(k) if v not in pair]
+        m = len(pairs)
+        n = 3*len(cells) - m - k - 1
+        for phase in range(1 << (1+k+m)):
+            plan = pair_sign_plan(m, k, phase, missing)
+            expected = physical_reference(m, k, cells, [0]*len(cells), phase, None)
+            self.assertEqual(((1 << n) - plan.bias()) // 2, expected)
+
+    def test_pair_sign_budget_pins_and_same_degree_impostor(self):
+        from experiments.cnf_cubic_pair_signs import pair_incidence, pair_sign_plan
+        from experiments.measure_cnf_cubic_grid_holes import physical_reference
+        from experiments.measure_cnf_cubic_response_planes import encode
+
+        k = 8
+        pairs = list(combinations(range(k), 2))
+        m = len(pairs)
+        negative = sum(1 << j for j, (a, b) in enumerate(pairs) if b != a+1)
+        phase = (negative << 1) | (85 << (m+1))
+        missing = [(1 << a) | (1 << b) for a, b in pairs]
+        plan = pair_sign_plan(m, k, phase, missing)
+        self.assertEqual((plan.background, plan.exceptions), (-1, k-1))
+        cells = [(j, v) for j, pair in enumerate(pairs) for v in range(k) if v not in pair]
+        checks = [(1, 2 << j, 2 << (m+v)) for j, v in cells]
+        targets = [0]*len(cells)
+        n, blocks, _ = encode(checks, targets, phase, 5119)
+        expected = physical_reference(m, k, cells, targets, phase, None)
+        fit = count_products(n, blocks, max_states=4096)
+        self.assertEqual((fit.count, fit.route), (expected, "pair_sign_weights"))
+        cost = fit.states_visited
+        below = count_products(n, blocks, max_states=cost-1)
+        self.assertEqual((below.count, below.states_needed, below.states_visited), (None, cost, 0))
+        pin = 1 << n
+        lifted = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in blocks]
+        fixed = count_products(n+2, lifted, pin, pin, constant=1, max_states=cost)
+        self.assertEqual((fixed.count, fixed.states_visited), (2*((1 << n)-expected), cost))
+        missing[pairs.index((0, 1))] = missing[pairs.index((0, 2))]
+        missing[pairs.index((2, 3))] = missing[pairs.index((1, 3))]
+        self.assertIsNone(pair_incidence(m, k, phase, missing))
+
     def test_missing_graph_messages_against_literal_characters(self):
         from experiments.cnf_cubic_grid_boundaries import boundary_grid_plan
 

@@ -11,6 +11,7 @@ class Elimination:
     vertex: int
     boundary: tuple
     inputs: tuple
+    edge_bits: int  # original later neighbors in the local label
     # Each branch selects one label in every input and applies the original edge weights.
     branches: tuple
 
@@ -25,6 +26,11 @@ def _program(rows, missing):
             original.setdefault(i, set()).add(j)
             original.setdefault(j, set()).add(i)
             mask ^= bit
+    return elimination_program(original)
+
+
+def elimination_program(original):
+    """Compile bounded-width messages on an integer-labeled simple graph."""
     graph = {v: ns.copy() for v, ns in original.items()}
     height = dict.fromkeys(graph, 0)
     order = []
@@ -56,7 +62,7 @@ def _program(rows, missing):
             indices = tuple(sum(((label >> k) & 1) << p for p, k in enumerate(bits)) for bits in read_bits)
             both_zero = (edge_bits & label).bit_count() if label & 1 else 0
             branches.append((indices, (-3)**(edge_bits.bit_count() - both_zero)))
-        steps.append(Elimination(v, ns, inputs, tuple(branches)))
+        steps.append(Elimination(v, ns, inputs, edge_bits, tuple(branches)))
         if ns:
             pending[min(ns, key=rank.get)].append(i)
         else:
@@ -97,6 +103,48 @@ def _join_cost(degrees, limit):
     return taps
 
 
+def message_cost(steps, roots, marked, degrees, limit):
+    """Price the coefficient operations and peak live table entries at one weight."""
+    cost = peak = 0
+    live = 0
+    for j, step in enumerate(steps):
+        child_degrees = [degrees[k] for k in step.inputs]
+        before = degrees[j] - marked[j]
+        labels = 1 << len(step.boundary)
+        branch_cost = _join_cost(child_degrees, limit) + 1
+        for shift in (0, int(marked[j])):
+            if shift <= limit:
+                cost += labels * (branch_cost + min(before, limit - shift) + 1)
+        live += labels * (min(limit, degrees[j]) + 1)
+        peak = max(peak, live)
+        live -= sum((1 << len(steps[k].boundary)) * (min(limit, degrees[k]) + 1)
+                    for k in step.inputs)
+    cost += _join_cost([degrees[k] for k in roots], limit)
+    return cost, peak
+
+
+def message_polynomial(steps, roots, marked, degrees, limit, reverse, scale):
+    """Sum marked assignments using local weights on the compiled branches."""
+    live = {}
+    for j, step in enumerate(steps):
+        incoming = [live.pop(k) for k in step.inputs]
+        length = min(limit, degrees[j]) + 1
+        table = [[0] * length for _ in range(1 << len(step.boundary))]
+        for label, (indices, edge_weight) in enumerate(step.branches):
+            zero = label & 1
+            shift = int(marked[j] and zero != reverse)
+            if shift > limit:
+                continue
+            weight = scale(j, label, edge_weight)
+            factors = [block[k] for block, k in zip(incoming, indices)]
+            polynomial = _join(factors, limit)
+            out = table[label >> 1]
+            for k in range(min(len(polynomial), length - shift)):
+                out[k + shift] += weight * polynomial[k]
+        live[j] = table
+    return _join([live[k][0] for k in roots], limit)
+
+
 @dataclass(frozen=True)
 class BoundaryGridPlan:
     route = "grid_boundary_weights"
@@ -121,20 +169,9 @@ class BoundaryGridPlan:
         peak = 0
         for zeros in range(self.outer + 1):
             limit = min(zeros, self.outer - zeros)
-            live = 0
-            for j, step in enumerate(self.steps):
-                degrees = [self.degrees[k] for k in step.inputs]
-                before = self.degrees[j] - self.is_outer[j]
-                labels = 1 << len(step.boundary)
-                branch_cost = _join_cost(degrees, limit) + 1
-                for shift in (0, int(self.is_outer[j])):
-                    if shift <= limit:
-                        cost += labels * (branch_cost + min(before, limit - shift) + 1)
-                live += labels * (min(limit, self.degrees[j]) + 1)
-                peak = max(peak, live)
-                live -= sum((1 << len(self.steps[k].boundary)) * (min(limit, self.degrees[k]) + 1)
-                            for k in step.inputs)
-            cost += _join_cost([self.degrees[k] for k in self.roots], limit)
+            work, live_peak = message_cost(self.steps, self.roots, self.is_outer, self.degrees, limit)
+            cost += work
+            peak = max(peak, live_peak)
             active = self.outer - self.free_outer
             cost += 2 + min(active, limit) - max(0, limit - self.free_outer) + 1
         return cost, peak
@@ -149,28 +186,13 @@ class BoundaryGridPlan:
         for zeros in range(self.outer + 1):
             reverse = 2 * zeros > self.outer
             limit = min(zeros, self.outer - zeros)
-            live = {}
-            for j, step in enumerate(self.steps):
-                incoming = [live.pop(k) for k in step.inputs]
-                length = min(limit, self.degrees[j]) + 1
-                table = [[0] * length for _ in range(1 << len(step.boundary))]
-                for label, (indices, edge_weight) in enumerate(step.branches):
-                    zero = label & 1
-                    shift = int(self.is_outer[j] and zero != reverse)
-                    if shift > limit:
-                        continue
-                    scale = edge_weight
-                    if not zero:
-                        scale *= self.signs[j]
-                    elif not self.is_outer[j]:
-                        scale *= power
-                    factors = [block[k] for block, k in zip(incoming, indices)]
-                    polynomial = _join(factors, limit)
-                    out = table[label >> 1]
-                    for k in range(min(len(polynomial), length - shift)):
-                        out[k + shift] += scale * polynomial[k]
-                live[j] = table
-            result = _join([live[k][0] for k in self.roots], limit)
+
+            def scale(j, label, edge_weight):
+                if not label & 1:
+                    return edge_weight * self.signs[j]
+                return edge_weight if self.is_outer[j] else edge_weight * power
+
+            result = message_polynomial(self.steps, self.roots, self.is_outer, self.degrees, limit, reverse, scale)
             subtotal = 0
             for k in range(max(0, limit - self.free_outer), len(result)):
                 free_marked = limit - k

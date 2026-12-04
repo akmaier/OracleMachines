@@ -61,15 +61,15 @@ class ShoreOrbitTests(TestCase):
         edges = geometry(8, "long cycle")
         f = pair_fixture(16, edges, False, 5463, 0, 45, transpose=True)
         expected = physical_cross_walk(8, 8, edges, 5463)[0]
-        fit = count_products(f.width, f.blocks, max_states=3897)
+        fit = count_products(f.width, f.blocks, max_states=3897, cycle_windows=False)
         self.assertEqual((fit.count, fit.states_visited, fit.route),
                          (expected, 3897, "shore_orbit_weights"))
-        miss = count_products(f.width, f.blocks, max_states=3896)
+        miss = count_products(f.width, f.blocks, max_states=3896, cycle_windows=False)
         self.assertEqual((miss.count, miss.states_needed, miss.states_visited), (None, 3897, 0))
         old = count_products(f.width, f.blocks, max_states=4096, shore_orbits=False)
         self.assertIsNone(old.count)
         pin = 1 << f.width
         changed = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in f.blocks]
-        lifted = count_products(f.width+2, changed, pin, pin, constant=1, max_states=3897)
+        lifted = count_products(f.width+2, changed, pin, pin, constant=1, max_states=3897, cycle_windows=False)
         self.assertEqual((lifted.count, lifted.route, lifted.states_visited),
                          (2*((1 << f.width)-expected), fit.route, 3897))

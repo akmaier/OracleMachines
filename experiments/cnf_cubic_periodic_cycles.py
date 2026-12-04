@@ -120,7 +120,7 @@ class PeriodicCyclePlan(CrossComponentPlan):
     power_entries: int
 
 
-def _compare_marked(word, template, chart, background, common, search, limit, audit):
+def _compare_marked(word, template, chart, background, common, search, limit, audit, cycle_windows):
     # Four-vertex halves already have an elementary closed trace. At larger sizes
     # try the quotient first, so an affordable count does not build both responses.
     builders = ("orbit", "marked") if len(word)//2 > 4 else ("marked", "orbit")
@@ -129,7 +129,8 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
         work = Work(limit, steps=search)
         try:
             if name == "orbit":
-                plan = shore_orbit_plan(word, template[1], background, common, work)
+                plan = shore_orbit_plan(word, template[1], background, common, work,
+                                       local_window=cycle_windows, skip_zeros=cycle_windows)
             else:
                 plan = two_mark_plan(word, template, chart, background, common, work)
         except _LimitReached:
@@ -148,7 +149,7 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
 
 
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
-                        share_boundary=True, two_mark_cycles=False, shore_orbits=False):
+                        share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -171,7 +172,8 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                         audit.append(dict(background=background, status="no repeat", setup=work.steps, search=work.steps))
                     continue
                 if shore_orbits and not template[0]:
-                    choice = _compare_marked(word, template, chart, background, common, search, compile_limit, audit)
+                    choice = _compare_marked(word, template, chart, background, common, search, compile_limit, audit,
+                                             cycle_windows)
                     if choice is None:
                         continue
                     candidate, work = choice

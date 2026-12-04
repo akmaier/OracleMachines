@@ -44,6 +44,8 @@ Two changed signs at arbitrary positions now have a finite construction across a
 
 Complementing selections on either shore gives a single signed reconstruction rule. With exact ratios between physical terms it admitted 304 additional 16-cycle phases at the same cap, including 64 adjacent opposite-shore cases. For a uniform base with an adjacent pair of signs, one formula transforms the unsigned table at every size. Any representation storing one coefficient per nonzero complement orbit still needs cubically many entries on this family. At distance three the adjacent formula already fails on eight vertices. [Construction, growth proof and gap-by-gap census](cubic-shore-orbits.md)
 
+For two marked vertices on opposite shores of a uniform $2h$-cycle, the exact number of distinct coefficient responses is $\lceil h/2\rceil$. One finite recurrence generates all of them. Observing only selections of size at most $s$ reveals exactly $\min(\lceil h/2\rceil,1+\lfloor s/2\rfloor)$ responses. On mixed bases the positions of the marks within the period also matter. A four-row correction plus physical zero tests admits the first 64 distance-three inputs at 16 points under 4,096 steps. [All-size proof, signed counterexample and raw-input checks](cubic-cycle-windows.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

@@ -60,6 +60,46 @@ def _corner_close(result, left, gap, radix, work):
     return result
 
 
+def _window_close(result, left, gap, radix, work):
+    if gap != 3:
+        return _corner_close(result, left, gap, radix, work)
+    # The two interior vertices of the three-edge arc can each be unselected
+    # or selected. After clipping, their forward and reversed path product has
+    # just four rows. The central row also contains the ordinary determinant.
+    h = len(left)
+    work.charge(h+14)
+    half, degree = h//2, h-3
+    first, second = left[-3:-1]
+    x, y = _variable(first, radix), _variable(second, radix)
+    center = half*(x+y)
+    twice_sign = -2 if sum(t & 1 for t in left) % 2 else 2
+    four_sign = 2*twice_sign
+    sx, sy = 1-2*(first & 1), 1-2*(second & 1)
+    corner = four_sign*sx*sy
+    x_row, y_row = four_sign*sy, four_sign*sx
+    corner_key, x_key, y_key = center-x-y, center-y, center-x
+    prev, prev2, prev3 = 0, 0, 0
+    for t in range(degree+1):
+        work.charge(6)
+        coeff = comb(degree, t)
+        if (degree-t) % 2:
+            coeff = -coeff
+        key = corner_key+t
+        result[key] = result.get(key, 0)-corner*coeff
+        if t < half-1:
+            work.charge(7)
+            side = coeff+prev
+            x_slot, y_slot = x_key+t, y_key+t
+            result[x_slot] = result.get(x_slot, 0)-x_row*side
+            result[y_slot] = result.get(y_slot, 0)-y_row*side
+        if t < half:
+            work.charge(7)
+            key = center+t
+            result[key] = result.get(key, 0)-twice_sign*(coeff+prev3+3*(prev+prev2))
+        prev3, prev2, prev = prev2, prev, coeff
+    return result
+
+
 def _members(h, a, b, t, left_sign, right_sign):
     """Distinct images of one representative. A fixed row can still reflect t."""
     yield a, b, t, 1
@@ -83,7 +123,7 @@ class RowView:
     sign: int
 
 
-def _sector_program(n, reps, signs, work, *, symmetric=True):
+def _sector_program(n, reps, signs, work, *, symmetric=True, background=None):
     h = n//2
     rows = defaultdict(list)
     for (a, b, t), weight in reps.items():
@@ -109,6 +149,26 @@ def _sector_program(n, reps, signs, work, *, symmetric=True):
                 left_count = h-a if flip_a else a
                 right_count = h-b if flip_b else b
                 i = left_count+right_count
+                profiles += len(taps)
+                if i < 3:
+                    # An image reflected into the upper half has more than two
+                    # selections on that shore. These taps are already oriented.
+                    work.charge(8 if background is None else 4)
+                    if background is not None and i < 2:
+                        continue
+                    for t, ref in taps:
+                        two = triangles[a]+t
+                        if background is not None:
+                            # At i=2 the only pair with two selected ends
+                            # must have the kind whose physical factor is 2.
+                            work.charge(2)
+                            if two != int(background < 0):
+                                continue
+                        one = (h-1)*a+2*i-2*two
+                        sectors[i].append(RowView((None, one, two), ref, (), 1))
+                        work.charge(5 if background is None else 4)
+                        evaluation += 17
+                    continue
                 offset = triangles[left_count]
                 if flip_a and flip_b:
                     offset += 2*(h-a-b)
@@ -120,16 +180,6 @@ def _sector_program(n, reps, signs, work, *, symmetric=True):
                 sign = (signs[0] if flip_a else 1)*(signs[1] if flip_b else 1)
                 first_two = offset+direction*first_t
                 work.charge(8)
-                profiles += len(taps)
-                if i < 3:
-                    # At small i some factors are zero. Seed each physical term directly.
-                    for t, ref in taps:
-                        two = offset+direction*t
-                        anchor = (None, (h-1)*left_count+2*i-2*two, two)
-                        sectors[i].append(RowView(anchor, ref, (), sign))
-                    work.charge(5*len(taps))
-                    evaluation += 17*len(taps)
-                    continue
                 if i in previous:
                     last_left, last_two = previous[i]
                     anchor = left_count-last_left, first_two-last_two
@@ -258,7 +308,8 @@ class ShoreOrbitPlan:
         return normalized_pair_bias(self.points, value, self.common)
 
 
-def shore_orbit_plan(word, changes, background, common, work, *, recursive=True, clip=True):
+def shore_orbit_plan(word, changes, background, common, work, *, recursive=True, clip=True,
+                     local_window=False, skip_zeros=False):
     n = len(word)
     h = n//2
     radix = 1 << (2*n).bit_length()
@@ -268,7 +319,8 @@ def shore_orbit_plan(word, changes, background, common, work, *, recursive=True,
     left_sign = (-1)**sum(t == 3 for t in word)
     right_sign = (-1)**sum(t == 1 for t in word)
     response = _fold(word, changes, radix, work, stats, recursive,
-                     join=(lambda a, b, w: _corner_join(a, b, w, h, radix)) if clip else _join, close=_corner_close)
+                     join=(lambda a, b, w: _corner_join(a, b, w, h, radix)) if clip else _join,
+                     close=_window_close if local_window else _corner_close)
     reps = {}
     work.peak_table = max(work.peak_table, len(response))
     work.charge(len(response))
@@ -284,6 +336,7 @@ def shore_orbit_plan(word, changes, background, common, work, *, recursive=True,
             continue
         reps[a, b, t] = weight
     construction = work.steps
-    program, evaluation, profiles = _sector_program(n, reps, (left_sign, right_sign), work)
+    program, evaluation, profiles = _sector_program(n, reps, (left_sign, right_sign), work,
+                                                   background=background if skip_zeros else None)
     return ShoreOrbitPlan(n, background, common, reps, left_sign, right_sign, work.steps, evaluation, profiles,
                           len(response), search, stats.applications, stats.depth, work.peak_table, program, construction)

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after reusing shore-complement coefficients
+## Current priority after recovering three-edge windows
+
+On a uniform $2h$-cycle, two marks on opposite shores produce exactly $\lceil h/2\rceil$ coefficient tables. One recurrence generates every separation. On a mixed periodic base, two placements at the same separation can already disagree on a single selected vertex. Using the local signs brought the first 64 distance-three cases on 16 points under 4,096 steps in conjunction with recursive folds and a physical zero test. Portfolio coverage is 1,012 of 65,536 on each background. [Sharp separation count, construction and physical controls](cubic-cycle-windows.md)
+
+**Next conjecture.** Recognize a bounded interval containing all disagreements between the two half-cycles. A common prefix factors out of the adjugate correction and leaves a polynomial local to that interval. Test three or more disagreements, including the previously rejected mask 22441, on both shores with shuffled raw inputs. Vary interval width separately from cycle length and recursion depth. Charge interval discovery, local table size, reflected reconstruction and physical evaluation. Compare with the sequential transfer and preserve dispersed negative controls.
+
+## Earlier priority after reusing shore-complement coefficients
 
 The 16-cycle portfolio now admits **948 of 65,536** labeled point phases at 4,096 steps. The 304 gains include the first 64 adjacent opposite-shore cases. A uniform transformation generates the coefficient table for two adjacent signs on an unsigned cycle of every size. Even on this family, storing one entry per nonzero shore-complement orbit requires cubically many entries. [Proof, measured costs and controls](cubic-shore-orbits.md)
 

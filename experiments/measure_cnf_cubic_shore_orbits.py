@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from dataclasses import replace
 from hashlib import sha256
+from itertools import combinations
 from math import comb
 from pathlib import Path
 from random import Random
@@ -24,7 +25,7 @@ from .measure_cnf_cubic_pair_signs import CAP, pair_fixture
 from .measure_cnf_cubic_point_classes import digest
 
 
-def candidate(chart, *, recursive=True, clip=True):
+def candidate(chart, *, recursive=True, clip=True, local_window=False, skip_zeros=False, background=1):
     word = chart[2][0][0][1]
     work = Work(None)
     if repetition(word, work):
@@ -32,7 +33,8 @@ def candidate(chart, *, recursive=True, clip=True):
     template = two_mark_template(word, work)
     if not template or template[0]:
         return None
-    return shore_orbit_plan(word, template[1], 1, 0, work, recursive=recursive, clip=clip)
+    return shore_orbit_plan(word, template[1], background, 0, work, recursive=recursive, clip=clip,
+                            local_window=local_window, skip_zeros=skip_zeros)
 
 
 def resources(p):
@@ -62,19 +64,21 @@ def ablations(chart, p, expected_bias):
     assert members == p.profiles
     assert replace(p, program=tape).bias() == expected_bias
     # Give the old projection its reconstructed complete polynomial for free.
-    direct = _finish(n, chart, 1, 0, full, radix, Work(None, steps=p.construction))
+    direct = _finish(n, chart, p.background, 0, full, radix, Work(None, steps=p.construction))
     assert direct.bias() == p.bias() == expected_bias
-    flat = candidate(chart, recursive=False)
-    full_join = candidate(chart, clip=False)
+    flat = candidate(chart, recursive=False, background=p.background)
+    full_join = candidate(chart, clip=False, background=p.background)
     assert dict(flat.profiles_and_weights()) == dict(full_join.profiles_and_weights()) == direct.terms
     assert flat.bias() == full_join.bias() == expected_bias
     return dict(original_terminal_free_expansion=direct.states, terminal_moves_only=work.steps+finish,
                 full_root_join=full_join.states, one_fold_level=flat.states)
 
 
-def census(h):
+def census(h, *, cycle_windows=False, controls=ablations, inverted=False):
     n = 2*h
     edges = geometry(h, "long cycle")
+    if inverted:
+        edges = set(combinations(range(n), 2)) - edges
     masks, signs, rows = chart_input(h, edges)
     foreground = physical_spectrum(h, edges)
     shift = ((1 << n)-1) if (comb(n, 2)-n+1) % 2 else 0
@@ -85,29 +89,29 @@ def census(h):
         z = foreground[phase ^ shift]
         assert all(foreground[v ^ shift] == z for v in orbit)
         expected = physical_answer(n, z)
-        chart = component_charts(rows, phase)[0][1]
+        background, chart = component_charts(rows, phase)[int(inverted)]
         args = len(masks), n, (signs << 1) | (phase << (len(masks)+1)), masks
         opts = dict(point_classes=True, matched_pairs=True, cross_components=True, periodic_cycles=True,
                     two_mark_cycles=True, compile_limit=CAP)
-        old = pair_sign_plan(*args, **opts)
-        new = pair_sign_plan(*args, **opts, shore_orbits=True)
+        old = pair_sign_plan(*args, **opts, shore_orbits=cycle_windows)
+        new = pair_sign_plan(*args, **opts, shore_orbits=True, cycle_windows=cycle_windows)
         for plan in (old, new):
             if plan.states <= CAP:
                 assert ((1 << width)-plan.bias())//2 == expected
         assert old.states > CAP or new.states <= CAP
         totals.update(dict(verified=multiplicity, orbits=1, before=multiplicity*(old.states <= CAP),
                            after=multiplicity*(new.states <= CAP), increased=multiplicity*(old.states < new.states <= CAP)))
-        p = candidate(chart)
+        p = candidate(chart, local_window=cycle_windows, skip_zeros=cycle_windows, background=background)
         data = None
         if p:
-            direct = cross_component_plan(rows, phase, 0, charts=((1, chart),))
+            direct = cross_component_plan(rows, phase, 0, charts=((background, chart),))
             assert dict(p.profiles_and_weights()) == direct.terms
             bias = (1 << width)-2*expected
             assert p.bias() == bias == direct.bias()
             word = chart[2][0][0][1]
             a, b = [i for i in range(h) if word[i] != word[i+h]]
             gap = min(b-a, h-(b-a))
-            data = ablations(chart, p, bias)
+            data = controls(chart, p, bias)
             g = by_gap.setdefault(str(gap), Counter())
             g["eligible"] += multiplicity
             g["prior_fit"] += multiplicity*(old.states <= CAP)
@@ -125,7 +129,7 @@ def census(h):
     return dict(n=n, totals=totals, half_gaps=by_gap, gains=winners, sha256=whole.hexdigest())
 
 
-def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, traced=False):
+def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, traced=False, cycle_windows=False):
     n = 2*h
     edges = geometry(h, "long cycle")
     names = list(range(n)) if rename is None else Random(rename).sample(range(n), n)
@@ -148,8 +152,9 @@ def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, trac
             comb(n, 2), n, f.reference_cells, f.reference_targets, f.reference_side, None))
     else:
         physical = run("physical_walk", lambda: physical_cross_walk(h, h, edges, phase)[0])
-    old = run("prior_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, shore_orbits=False), traced)
-    new = run("current_raw", lambda: count_products(f.width, f.blocks, max_states=CAP), traced)
+    old = run("prior_raw", lambda: count_products(f.width, f.blocks, max_states=CAP,
+                                                   shore_orbits=cycle_windows, cycle_windows=False), traced)
+    new = run("current_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, cycle_windows=cycle_windows), traced)
     for result in (old, new):
         assert result.count == (physical if result.states_needed <= CAP else None)
     if traced:
@@ -159,14 +164,16 @@ def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, trac
         rows = [r ^ ((1 << n)-1) ^ (1 << i) for i, r in enumerate(rows)]
     charts = run("graph_to_words", lambda: component_charts(rows, mapped))
     opts = dict(charts=charts, two_mark_cycles=True)
-    prior = run("prior_setup", lambda: periodic_cycle_plan(rows, mapped, 0, **opts), traced)
+    prior = run("prior_setup", lambda: periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=cycle_windows), traced)
     if prior:
         assert ((1 << f.width)-run("prior_finish", prior.bias, traced))//2 == physical
-    p = run("current_setup", lambda: periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=True), traced)
+    p = run("current_setup", lambda: periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=True,
+                                                         cycle_windows=cycle_windows), traced)
     if p:
         assert ((1 << f.width)-run("current_finish", p.bias, traced))//2 == physical
     audit = []
-    bounded = periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=True, compile_limit=CAP, audit=audit)
+    bounded = periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=True, cycle_windows=cycle_windows,
+                                  compile_limit=CAP, audit=audit)
     if not bounded or bounded.states > CAP:
         cross_component_plan(rows, mapped, 0, charts=charts, compile_limit=CAP, audit=audit)
     return dict(points=n, phase=phase, seed=seed, rename=rename, transpose=transpose, inverted=invert,

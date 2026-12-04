@@ -48,7 +48,7 @@ class BinomialChart:
     """A spanning forest solves the lifted cubic equations. Trace descent returns binary slopes."""
 
     @classmethod
-    def recognize(cls, profiles, s, mul, *, unit=None, bases=None, cyclic_fallback=False):
+    def recognize(cls, profiles, s, mul, *, unit=None, bases=None, cyclic_fallback=False, cyclic_executable=None):
         if s < 4:
             raise ValueError('at least four selectors are required')
         maps = tuple(tuple(row) for row in profiles)
@@ -60,7 +60,8 @@ class BinomialChart:
         bases = cubic.frobenius_basis(s, mul) if bases is None else bases
         if all(len(row) <= 2 for row in specs):
             return cls(maps, specs, bases, unit, trace_mask, conjugates, mul)
-        chart = TransportedChart.recognize(maps, coefficients, bases, unit, trace_mask, conjugates, mul)
+        chart = TransportedChart.recognize(maps, coefficients, bases, unit, trace_mask, conjugates, mul,
+                                          cyclic_executable=cyclic_executable)
         if chart is None and cyclic_fallback and all(c in (0, unit) for row in coefficients for c in row):
             from .cnf_palette_cyclic_profiles import CyclicChart, IncompleteLibrary
             supports = [[d for d, c in enumerate(row) if c] for row in coefficients]
@@ -317,40 +318,53 @@ def _scaled_add(target, source, scalar, mul):
             target.pop(key, None)
 
 
+def reduced_mark_basis(coefficients, s, mul, unit):
+    """Echelon basis modulo clean directions, tagged by original input slots."""
+    pivots = {}
+    for slot, coeffs in enumerate(coefficients):
+        row = {d: coeffs[d] for d in range(2, s-1) if coeffs[d]}
+        tag = {slot: unit}
+        for p, (basis_row, basis_tag) in sorted(pivots.items()):
+            if p in row:
+                scalar = row[p]
+                _scaled_add(row, basis_row, scalar, mul)
+                _scaled_add(tag, basis_tag, scalar, mul)
+        if not row:
+            continue
+        p = min(row)
+        inverse = cubic.inverse_field(row[p], s, mul, unit)
+        row = {i: mul(inverse, x) for i, x in row.items()}
+        tag = {i: mul(inverse, x) for i, x in tag.items()}
+        for old, old_tag in pivots.values():
+            if p in old:
+                scalar = old[p]
+                _scaled_add(old, row, scalar, mul)
+                _scaled_add(old_tag, tag, scalar, mul)
+        pivots[p] = row, tag
+    return pivots
+
+
 class TransportedChart:
     """Recover sparse directions after mark mixing, keeping their map back to physical slopes."""
 
     @classmethod
-    def recognize(cls, maps, coefficients, bases, unit, trace_mask, conjugates, mul):
+    def recognize(cls, maps, coefficients, bases, unit, trace_mask, conjugates, mul, *, cyclic_executable=None):
         s = len(bases)
-        pivots = {}
-        for slot, coeffs in enumerate(coefficients):
-            row = {d: coeffs[d] for d in range(2, s-1) if coeffs[d]}
-            tag = {slot: unit}
-            for p, (basis_row, basis_tag) in sorted(pivots.items()):
-                if p in row:
-                    scalar = row[p]
-                    _scaled_add(row, basis_row, scalar, mul)
-                    _scaled_add(tag, basis_tag, scalar, mul)
-            if not row:
-                continue
-            p = min(row)
-            inverse = cubic.inverse_field(row[p], s, mul, unit)
-            row = {i: mul(inverse, x) for i, x in row.items()}
-            tag = {i: mul(inverse, x) for i, x in tag.items()}
-            for old, old_tag in pivots.values():
-                if p in old:
-                    scalar = old[p]
-                    _scaled_add(old, row, scalar, mul)
-                    _scaled_add(old_tag, tag, scalar, mul)
-            pivots[p] = row, tag
+        pivots = reduced_mark_basis(coefficients, s, mul, unit)
         ordered = [pivots[p] for p in sorted(pivots)]
         has_border = any(len(row) > 2 for row, _ in ordered)
         if has_border:
             from .cnf_palette_profile_border import one_residual_basis
-            ordered = one_residual_basis(pivots, s, mul, unit)
-            if ordered is None:
+            bordered = one_residual_basis(pivots, s, mul, unit)
+            if bordered is None:
+                if cyclic_executable is not None:
+                    from .cnf_palette_cyclic_minor import MinorChart
+                    native = MinorChart.from_echelon(ordered, s, mul, unit, cyclic_executable,
+                                                     (bases, trace_mask, conjugates))
+                    if native is not None:
+                        return cls(maps, coefficients, [tag for _, tag in ordered], native)
                 return None
+            ordered = bordered
         specs = [tuple(sorted(row.items())) for row, _ in ordered]
         reduced = []
         for terms in specs:

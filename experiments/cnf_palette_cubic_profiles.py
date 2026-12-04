@@ -380,7 +380,7 @@ class PowerChart:
         return dict(selector_terms=selector,right_slopes=rows)
 
 
-def prepare_chart(profiles,s,mul):
+def prepare_chart(profiles,s,mul,*,cyclic_executable=None):
     """Choose a decoder for the supplied maps in their original binary coordinates."""
     if s<4:
         raise ValueError('at least four selectors are required')
@@ -391,7 +391,8 @@ def prepare_chart(profiles,s,mul):
     if pure is not None:
         return pure
     from .cnf_palette_binomial_profiles import BinomialChart
-    sparse = BinomialChart.recognize(profiles,s,mul,unit=unit,bases=bases,cyclic_fallback=True)
+    sparse = BinomialChart.recognize(profiles,s,mul,unit=unit,bases=bases,cyclic_fallback=True,
+                                     cyclic_executable=cyclic_executable)
     return sparse if sparse is not None else CubicChart(profiles,s,mul,unit=unit)
 
 

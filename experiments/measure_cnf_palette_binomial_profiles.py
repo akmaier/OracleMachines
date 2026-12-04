@@ -59,6 +59,8 @@ def storage_words(chart):
         if isinstance(obj, str) or obj is None or id(obj) in seen:
             return 0
         seen.add(id(obj))
+        if isinstance(obj, range):
+            return 4+size(obj.start)+size(obj.stop)+size(obj.step)
         if isinstance(obj, dict):
             return 1+2*len(obj)+sum(size(k)+size(v) for k, v in obj.items())
         if isinstance(obj, (tuple, list, set)):

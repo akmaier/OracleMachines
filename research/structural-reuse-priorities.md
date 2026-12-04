@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after lifting cyclic profile certificates
+## Current priority after repairing tight partitions
+
+At widths 11, 22, 82 and 191, toggling one coefficient in a balanced partition attains the unrestricted minimum in the cubic field chart. Width 191 needs 34 marks. The repaired partition has 189 terms and the same-budget dense seed has 3,202. Each unedited partition contains a rank-one trace direction modulo the clean space and misses at least 17,953 dimensions at width 191. Every exactly tight optimal library must avoid all binary-rank-one and rank-two representatives. [Proof, exact rank certificates and original-coordinate witnesses](one-edit-cubic-libraries.md)
+
+**Next conjecture.** Characterize which one-coefficient repairs eliminate the extra dependencies at the constant residue of a tight balanced partition. At width 191 the common prefix reduces this question from 5,797 rows to 154. Compare the 50 survivors with the 138 failed toggles before testing other factors. Seek a proof for growing widths or a counterexample to the bounded-support rule. Width 785 is the next tight case on the two recorded branches. Preserve rank checks, acquisition costs and physical witness reconstruction.
+
+## Earlier priority after lifting cyclic profile certificates
 
 At width 22 two binomials and one trinomial attain the unrestricted three-mark minimum. Seven terms is the exact minimum over three-mark bases modulo the clean directions. A single cyclic rule certifies and decodes universal unit-coefficient libraries at arbitrary widths. The mark-count lower bound is attained at every width from 4 through 82 and at 128, 256 and 512. The 14-mark width-82 witness was independently checked at all determining inputs. [Proofs, negative controls and costs](cyclic-cubic-profiles.md)
 

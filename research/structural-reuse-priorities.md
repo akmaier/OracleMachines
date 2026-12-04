@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering signed paths and cycles
+## Current priority after reusing periodic cycle segments
+
+A repeated segment's trace and determinant give an exact count on a connected signed cycle. A marked trace handles one changed phase. This brought 308 of the 65,536 sign assignments on a single 16-cycle within the 4,096-step cap, up from zero. The balanced period-four case costs 2,138 steps and a one-phase defect costs 3,392. Two changes on the same shore already give at least a linear number of distinct responses as their separation varies. [All-size argument, exhaustive census and physical controls](cubic-periodic-cycles.md)
+
+**Next conjecture.** Recover a periodic base word with two changed phases and use the lengths of the two arcs between the changes to compose their marked transfers. Test same-shore and opposite-shore pairs, different separations, and a third-phase near miss. Compare with the sequential walk and one-defect route at the same cap, including search cost, boundary coefficients and final model-count checking.
+
+## Earlier priority after recovering signed paths and cycles
 
 The full counter now infers a clique and an independent shore joined by paths and even cycles. For three disjoint squares all 4,096 point-phase assignments fit the counting budget. On the same twelve points, only 88 assignments fit when the cross edges form one cycle. At sixteen points 12,928 of 65,536 phases fit on four squares and zero fit on the long cycle. A finite catalog of closed even-cycle responses with disjoint-union multiplication misses infinitely many cycles. One two-bit boundary recurrence covers every length. [Proof, phase census and physical checks](cubic-cross-components.md)
 

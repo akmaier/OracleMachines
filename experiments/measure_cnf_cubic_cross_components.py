@@ -1,6 +1,7 @@
 """Measure component-response reuse on signed paths and cycles with the shores withheld."""
 from argparse import ArgumentParser
 from collections import Counter
+from functools import partial
 from hashlib import sha256
 from itertools import combinations
 from math import comb
@@ -9,7 +10,7 @@ from random import Random
 from time import perf_counter
 import json
 
-from .cnf_cubic_block_counts import count_products
+from .cnf_cubic_block_counts import count_products as current_counter
 from .cnf_cubic_cross_components import cross_component_plan
 from .cnf_cubic_pair_signs import pair_incidence, pair_sign_plan
 from .cnf_cubic_point_classes import signed_neighbors
@@ -18,6 +19,10 @@ from .measure_cnf_cubic_grid_holes import inspect_incidence, physical_reference
 from .measure_cnf_cubic_matched_pairs import make_edges, physical_answer, physical_cross_walk, physical_spectrum
 from .measure_cnf_cubic_pair_signs import CAP, enumerate_points, pair_fixture
 from .measure_cnf_cubic_point_classes import digest
+
+
+# Preserve the archive for the sequential connected-cycle route.
+count_products = partial(current_counter, periodic_cycles=False)
 
 
 def geometry(h, shape):

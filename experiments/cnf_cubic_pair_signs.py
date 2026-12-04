@@ -7,7 +7,8 @@ from math import comb, prod
 from .cnf_cubic_complete_grid import _zero_weights
 from .cnf_cubic_point_classes import point_class_plan, signed_neighbors
 from .cnf_cubic_matched_pairs import matched_pair_plan
-from .cnf_cubic_cross_components import cross_component_plan
+from .cnf_cubic_cross_components import component_charts, cross_component_plan
+from .cnf_cubic_periodic_cycles import periodic_cycle_plan
 from .cnf_cubic_grid_boundaries import elimination_program, message_cost, message_polynomial
 
 
@@ -175,7 +176,7 @@ def _exception_plan(k, phase, background, edges, common):
 
 
 def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matched_pairs=False,
-                   cross_components=False, compile_limit=None):
+                   cross_components=False, periodic_cycles=False, compile_limit=None):
     """Compare exception width, interchangeable points, matched pairs and cross components."""
     chart = pair_incidence(rows, columns, twist, missing)
     if chart is None:
@@ -209,7 +210,18 @@ def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matche
             limit = min((p.states for p in plans), default=compile_limit)
             if compile_limit is not None:
                 limit = min(compile_limit, limit)
-            components = cross_component_plan(neighbors, point_phase, common, compile_limit=limit)
-            if components is not None:
-                plans.append(components)
+            charts = component_charts(neighbors, point_phase)
+            periodic = None
+            if periodic_cycles:
+                periodic = periodic_cycle_plan(neighbors, point_phase, common, compile_limit=limit, charts=charts)
+                if periodic is not None:
+                    plans.append(periodic)
+            # Once the repeat is affordable and beats the incumbent, its exact
+            # answer needs no speculative compilation of the full sequential walk.
+            if periodic is None or compile_limit is None or periodic.states > limit:
+                if periodic is not None:
+                    limit = periodic.states if limit is None else min(limit, periodic.states)
+                components = cross_component_plan(neighbors, point_phase, common, compile_limit=limit, charts=charts)
+                if components is not None:
+                    plans.append(components)
     return min(plans, key=lambda p: p.states, default=None)

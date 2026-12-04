@@ -95,13 +95,13 @@ def _nonzero(table, work):
     return {key: value for key, value in table.items() if value}
 
 
-def _local_response(cycle, word, radix, work):
+def _local_response(cycle, word, radix, work, *, split_first=False):
     # A packed monomial records clique zeros, outside zeros, selected degree sum,
     # and doubly selected cross edges, in descending radix positions.
     work.local_builds += 1
     sides = (radix**2, radix**3)
     n = len(word)
-    if n <= 3 or (cycle and n == 4):
+    if not split_first and (n <= 3 or (cycle and n == 4)):
         # These components are complete bipartite, including isolated vertices.
         weights = []
         for side in (0, 1):
@@ -127,8 +127,9 @@ def _local_response(cycle, word, radix, work):
         for (first, last), items in live.items():
             first_zero = 1 if cycle and j == 0 else first
             final = j == n-1
-            skip = boundary.setdefault((0, 0) if final else (first, 0), Counter())
-            take = boundary.setdefault((0, 0) if final else (first_zero, 1), Counter())
+            closed = (first if split_first else 0, 0)
+            skip = boundary.setdefault(closed if final else (first, 0), Counter())
+            take = boundary.setdefault(closed if final else (first_zero, 1), Counter())
             delta = base + last + (first if cycle and final else 0)
             # One offset addition, one signed addition and one ordinary addition per entry.
             work.charge(3*len(items) + 1)
@@ -137,7 +138,7 @@ def _local_response(cycle, word, radix, work):
                 take[key + delta] += count
         work.peak_table = max(work.peak_table, sum(map(len, boundary.values())))
         live = {bits: _nonzero(table, work) for bits, table in boundary.items()}
-    return live[0, 0]
+    return (live[0, 0], live[1, 0]) if split_first else live[0, 0]
 
 
 def _join(left, right, work):
@@ -188,7 +189,7 @@ class CrossComponentPlan:
 
 
 def _compile(k, chart, background, common, reuse, work):
-    clique, edges, words = chart
+    _, _, words = chart
     radix = 1 << (2*k).bit_length()  # No carry, even when every cross endpoint is selected.
     product = None
     for (cycle, word), copies in words:
@@ -203,6 +204,11 @@ def _compile(k, chart, background, common, reuse, work):
                 if exponent:
                     power = _join(power, power, work)
 
+    return _finish(k, chart, background, common, product, radix, work)
+
+
+def _finish(k, chart, background, common, product, radix, work):
+    clique, edges, words = chart
     size = clique.bit_count()
     cycles_only = all(cycle for (cycle, _), _ in words)
     work.charge(3*(size+1) + (8 if cycles_only else 9)*len(product))
@@ -229,11 +235,16 @@ def _compile(k, chart, background, common, reuse, work):
                               work.steps, evaluation, work.local_builds, work.joins, work.peak_table)
 
 
-def cross_component_plan(neighbors, point_phase, common, *, reuse=True, compile_limit=None, audit=None):
+def component_charts(neighbors, point_phase):
+    return tuple((sign, cross_components(neighbors, point_phase, sign)) for sign in (1, -1))
+
+
+def cross_component_plan(neighbors, point_phase, common, *, reuse=True, compile_limit=None, audit=None, charts=None):
     """Only materialize responses while their construction can fit the caller's allowance."""
     best = None
-    for background in (1, -1):
-        chart = cross_components(neighbors, point_phase, background)
+    if charts is None:
+        charts = component_charts(neighbors, point_phase)
+    for background, chart in charts:
         if chart is None:
             if audit is not None:
                 audit.append(dict(background=background, status="excluded", setup=0))

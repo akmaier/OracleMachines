@@ -129,7 +129,8 @@ def census(h, *, cycle_windows=False, controls=ablations, inverted=False):
     return dict(n=n, totals=totals, half_gaps=by_gap, gains=winners, sha256=whole.hexdigest())
 
 
-def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, traced=False, cycle_windows=False):
+def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, traced=False, cycle_windows=False,
+        cycle_intervals=False):
     n = 2*h
     edges = geometry(h, "long cycle")
     names = list(range(n)) if rename is None else Random(rename).sample(range(n), n)
@@ -153,8 +154,10 @@ def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, trac
     else:
         physical = run("physical_walk", lambda: physical_cross_walk(h, h, edges, phase)[0])
     old = run("prior_raw", lambda: count_products(f.width, f.blocks, max_states=CAP,
-                                                   shore_orbits=cycle_windows, cycle_windows=False), traced)
-    new = run("current_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, cycle_windows=cycle_windows), traced)
+                                                   shore_orbits=cycle_windows, cycle_windows=cycle_intervals,
+                                                   cycle_intervals=False), traced)
+    new = run("current_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, cycle_windows=cycle_windows,
+                                                     cycle_intervals=cycle_intervals), traced)
     for result in (old, new):
         assert result.count == (physical if result.states_needed <= CAP else None)
     if traced:
@@ -164,16 +167,17 @@ def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, trac
         rows = [r ^ ((1 << n)-1) ^ (1 << i) for i, r in enumerate(rows)]
     charts = run("graph_to_words", lambda: component_charts(rows, mapped))
     opts = dict(charts=charts, two_mark_cycles=True)
-    prior = run("prior_setup", lambda: periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=cycle_windows), traced)
+    prior = run("prior_setup", lambda: periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=cycle_windows,
+                                                        cycle_windows=cycle_intervals), traced)
     if prior:
         assert ((1 << f.width)-run("prior_finish", prior.bias, traced))//2 == physical
     p = run("current_setup", lambda: periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=True,
-                                                         cycle_windows=cycle_windows), traced)
+                                                         cycle_windows=cycle_windows, cycle_intervals=cycle_intervals), traced)
     if p:
         assert ((1 << f.width)-run("current_finish", p.bias, traced))//2 == physical
     audit = []
     bounded = periodic_cycle_plan(rows, mapped, 0, **opts, shore_orbits=True, cycle_windows=cycle_windows,
-                                  compile_limit=CAP, audit=audit)
+                                  cycle_intervals=cycle_intervals, compile_limit=CAP, audit=audit)
     if not bounded or bounded.states > CAP:
         cross_component_plan(rows, mapped, 0, charts=charts, compile_limit=CAP, audit=audit)
     return dict(points=n, phase=phase, seed=seed, rename=rename, transpose=transpose, inverted=invert,

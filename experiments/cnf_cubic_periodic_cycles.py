@@ -6,6 +6,7 @@ from math import comb
 from .cnf_cubic_cross_components import (
     CrossComponentPlan, Work, _LimitReached, _finish, _join, _local_response, _nonzero, _segment_trace, component_charts,
 )
+from .cnf_cubic_cycle_intervals import interval_plan, interval_template
 from .cnf_cubic_marked_cycles import two_mark_plan, two_mark_template
 from .cnf_cubic_shore_orbits import shore_orbit_plan
 
@@ -149,7 +150,8 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
 
 
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
-                        share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False):
+                        share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False,
+                        cycle_intervals=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -168,10 +170,17 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                 template = two_mark_template(word, work) if two_mark_cycles else None
                 search = work.steps
                 if template is None:
-                    if audit is not None:
-                        audit.append(dict(background=background, status="no repeat", setup=work.steps, search=work.steps))
-                    continue
-                if shore_orbits and not template[0]:
+                    span = None
+                    if cycle_windows and shore_orbits and two_mark_cycles and cycle_intervals:
+                        search = 0  # The interval scan is still part of recognition if the limit intervenes.
+                        span = interval_template(word, work)
+                    search = work.steps
+                    if span is None:
+                        if audit is not None:
+                            audit.append(dict(background=background, status="no repeat", setup=work.steps, search=search))
+                        continue
+                    candidate = interval_plan(word, span, background, common, work)
+                elif shore_orbits and not template[0]:
                     choice = _compare_marked(word, template, chart, background, common, search, compile_limit, audit,
                                              cycle_windows)
                     if choice is None:

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering three-edge windows
+## Current priority after recovering clustered half-cycle disagreements
+
+One four-entry recurrence generates the correction for arbitrarily many disagreements between same-shore halves. The normalized polynomial has infinitely many possible values, and an explicit coefficient table needs at least quadratically many shore-count rows on consecutive changes. In the 16-point census, recursive use and short exact forms raised admissions from 1,012 to 3,140 per background. Gains reach width five. The cheapest width-six fold costs 5,856 against the 4,096 cap. [Proof, exact scope and same-budget controls](cubic-cycle-intervals.md)
+
+**Next conjecture.** Split a wide interval into left and right boundary products. Contract only the shore-count rows needed for the physical answer. If generic kernel generation were free, 1,024 width-six labels would fit with the remaining charges. Test whether any fit when both half-kernels, routing, contraction and evaluation are charged from raw input. Compare width five with width six and vary the ordering of interior changes while preserving their number on each shore.
+
+## Earlier priority after recovering three-edge windows
 
 On a uniform $2h$-cycle, two marks on opposite shores produce exactly $\lceil h/2\rceil$ coefficient tables. One recurrence generates every separation. On a mixed periodic base, two placements at the same separation can already disagree on a single selected vertex. Using the local signs brought the first 64 distance-three cases on 16 points under 4,096 steps in conjunction with recursive folds and a physical zero test. Portfolio coverage is 1,012 of 65,536 on each background. [Sharp separation count, construction and physical controls](cubic-cycle-windows.md)
 

@@ -321,6 +321,11 @@ def shore_orbit_plan(word, changes, background, common, work, *, recursive=True,
     response = _fold(word, changes, radix, work, stats, recursive,
                      join=(lambda a, b, w: _corner_join(a, b, w, h, radix)) if clip else _join,
                      close=_window_close if local_window else _corner_close)
+    return _finish_orbits(response, n, radix, left_sign, right_sign, background, common, work, stats, search, skip_zeros)
+
+
+def _finish_orbits(response, n, radix, left_sign, right_sign, background, common, work, stats, search, skip_zeros):
+    h = n//2
     reps = {}
     work.peak_table = max(work.peak_table, len(response))
     work.charge(len(response))

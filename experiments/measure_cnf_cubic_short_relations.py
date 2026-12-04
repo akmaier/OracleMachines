@@ -1,17 +1,20 @@
 """Compare pairwise and support-three discovery against signed local reference counts."""
 from argparse import ArgumentParser
-from functools import reduce
+from functools import partial, reduce
 from math import comb
 from operator import xor
 from pathlib import Path
 from random import Random
 import json
 
-from .cnf_cubic_block_counts import _relations, _span, count_products
+from . import cnf_cubic_block_counts as counts
 from .cnf_palette_cyclic_minor import binary_basis
 from .measure_cnf_cubic_block_counts import exhaustive, profile
 from .measure_cnf_cubic_block_components import bridged_fixture
 from .measure_cnf_cubic_block_interfaces import crossing_fixture, final_recipe, fold, verify_certificate
+
+
+count_products = partial(counts.count_products, response_groups=False)
 
 
 def circuit_fixture(groups, length, supports, side, seed):
@@ -77,24 +80,16 @@ def membership(owners):
 def response_partition(blocks):
     """Control for the growing-circuit family on its final independent factor rows."""
     rows = [row for factors, _ in blocks for row in factors]
-    # Column j records which fundamental relations use coefficient position j.
-    columns = [0] * len(rows)
-    for k, relation in enumerate(_relations(rows, binary_basis(rows))):
-        while relation:
-            bit = relation & -relation
-            columns[bit.bit_length() - 1] |= 1 << k
-            relation ^= bit
-    spaces = []
+    masks = []
     start = 0
     for factors, _ in blocks:
-        end = start + len(factors)
-        basis = [v for v, _ in binary_basis(columns[start:end]).values()]
-        spaces.append(set(_span(basis)) - {0})
-        start = end
+        masks.append(((1 << len(factors)) - 1) << start)
+        start += len(factors)
+    spaces = counts._response_spaces(rows, masks, binary_basis(rows))
     seeds = set().union(*(s for s in spaces if len(s) == 1))
     owner = []
     for space in spaces:
-        choices = space & seeds
+        choices = seeds.intersection(space)
         if len(choices) != 1:
             return None
         owner.append(next(iter(choices)))

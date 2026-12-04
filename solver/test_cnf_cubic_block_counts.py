@@ -3,7 +3,8 @@ from random import Random
 from unittest import TestCase
 
 from experiments.cnf_cubic_block_counts import (
-    _bias, _overlap_groups, _plan, _three_block_scan, count_anf, count_products,
+    _bias, _excludes_short_relations, _overlap_groups, _plan, _plane_groups, _response_groups,
+    _span, _three_block_scan, count_anf, count_products,
 )
 from experiments.cnf_palette_cyclic_minor import binary_basis
 from experiments.cnf_palette_trace_pairs import factor_binary_pair
@@ -231,7 +232,7 @@ class CubicBlockCounts(TestCase):
             a, b = 1 << (2 * i), 2 << (2 * i)
             blocks.extend([((a, port), 2), ((b,), 0), ((a ^ b,), 1)])
         expected = sum(truth(11, blocks, 0))
-        old = count_products(11, blocks, max_states=18, three_block_relations=False)
+        old = count_products(11, blocks, max_states=18, three_block_relations=False, response_groups=False)
         self.assertEqual((old.count, old.states_needed), (None, 32))
         limited = count_products(11, blocks, max_states=17)
         self.assertEqual((limited.count, limited.states_needed, limited.states_visited), (None, 18, 0))
@@ -240,3 +241,46 @@ class CubicBlockCounts(TestCase):
         self.assertEqual(fit.interface.groups, tuple((i, i + 1, i + 2) for i in range(1, 13, 3)))
         self.assertEqual(fit.three_block_scan.groups, fit.interface.groups)
         self.assertEqual(fit.three_block_scan.bridging_triples, 4)
+
+    def test_response_spaces_against_subspace_definitions(self):
+        rng = Random(3173)
+        for _ in range(250):
+            spaces = []
+            for _ in range(rng.randrange(1, 11)):
+                basis = binary_basis(rng.randrange(16) for _ in range(rng.randrange(4)))
+                spaces.append(tuple(sorted(v for v in _span([v for v, _ in basis.values()]) if v)))
+            distinct = set(map(frozenset, spaces))
+            minimal = {s for s in distinct if s and not any(t and t < s for t in distinct)}
+            assignments = {}
+            for i, space in enumerate(spaces):
+                matches = [t for t in minimal if t.issubset(space)]
+                if len(matches) > 1:
+                    self.assertIsNone(_response_groups(spaces))
+                    break
+                assignments.setdefault(matches[0] if matches else (), []).append(i)
+            else:
+                self.assertEqual(_response_groups(spaces), tuple(map(tuple, assignments.values())))
+
+            components = [{i} for i in range(len(spaces))]
+            for i, j in combinations(range(len(spaces)), 2):
+                if len(set(spaces[i]).intersection(spaces[j])) >= 3:
+                    connected = [c for c in components if i in c or j in c]
+                    components = [c for c in components if c not in connected] + [set.union(*connected)]
+            self.assertEqual(set(map(frozenset, _plane_groups(spaces))), set(map(frozenset, components)))
+            if _excludes_short_relations(spaces, 4):
+                for dependency in range(1, 16):
+                    touched = sum(any((dependency & v).bit_count() & 1 for v in s) for s in spaces)
+                    self.assertGreaterEqual(touched, 4)
+
+    def test_hidden_planes_and_state_boundary(self):
+        from experiments.measure_cnf_cubic_response_planes import fixture
+        from experiments.measure_cnf_cubic_short_relations import membership
+        n, blocks, owners, _, expected = fixture(4, 4, "covered", 2, 2, 5119)
+        affordable = count_products(n, blocks, max_states=68)
+        self.assertEqual((affordable.count, affordable.states_visited), (expected, 68))
+        self.assertEqual(affordable.interface.groups, membership(owners))
+        self.assertIsNone(affordable.three_block_scan)
+        limited = count_products(n, blocks, max_states=67)
+        self.assertEqual((limited.count, limited.states_needed, limited.states_visited), (None, 68, 0))
+        baseline = count_products(n, blocks, max_states=68, response_groups=False)
+        self.assertEqual((baseline.count, baseline.states_needed), (None, 1024))

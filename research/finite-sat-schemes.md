@@ -22,6 +22,8 @@ Pairwise overlap of the restricted block spaces can recover groups even after a 
 
 Relations on three blocks recover all 18 of those missed counts. More generally, an explicit family with $g$ groups of $L$ blocks has minimum relation support $\min(g,L)$. Any fixed bound on the number of blocks a joining rule can examine through a single relation eventually misses every group. Yet one polynomial rule reading the full dependency space recovers all memberships in this family, enabling exact counting in $2(1+2g)$ states. The growth in required support and the number of distinct solution schemes are separate quantities. [Construction, proof and growing-size controls](cubic-short-relations.md)
 
+With two internal checks per group a fixed rule recovers memberships whenever the local dual spaces are connected by shared planes inside each group and meet in at most a line across groups. On the constructed family, counting costs $2^q(1+4g)$ states after polynomial discovery. A grid gives overlapping row and column planes. Closing all plane intersections under connectivity merges both candidate partitions. At 32 rows and four columns the supplied rows allow 2,080 states while this discovery route declines at 4,096. [Proof and matched measurements](cubic-response-planes.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

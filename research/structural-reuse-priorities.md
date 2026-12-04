@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing bounded-support relations
+## Current priority after recovering groups from shared planes
+
+The counter now derives all 32 groups on 1,024 blocks with two internal checks per group even when every block also participates in a crossing. It counted in 516 states. On a 32-by-4 grid, joining every shared plane instead merges all rows and columns. Supplying the rows costs just 2,080 states under the same 4,096-state cap. [All-size conditions, controls and costs](cubic-response-planes.md)
+
+**Next conjecture.** Recover the two candidate partitions of a complete rectangular grid from the sets of blocks incident to individual shared planes. Compare acquisition, verification and counting against the supplied-row route, selecting by total cost with row and column labels withheld. Test squares, missing cells and an extra plane crossing several rows. Determine when the incidence graph admits a polynomial selection rule and preserve cases in which several coverings compete.
+
+## Earlier priority after testing bounded-support relations
 
 Searching relations on three blocks recovered all 18 missed counts. On a growing family, every relation touches at least the smaller of the group size and the number of groups. A separate polynomial rule uses the full dependency matrix to recover those same groups from the final masks. At 1,024 blocks it recovered the partition and the counter visited 130 states. [Construction, obstruction and measured costs](cubic-short-relations.md)
 

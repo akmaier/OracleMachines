@@ -1,4 +1,5 @@
 """Exact conditional counts for XORs of indicators of at most three affine equations."""
+from collections import Counter
 from dataclasses import dataclass, replace
 from itertools import combinations
 from math import prod
@@ -74,6 +75,71 @@ def _relations(rows, pivots):
     for j, row in enumerate(rows):
         if j not in independent:
             yield (1 << j) ^ coordinates(row, pivots)
+
+
+def _response_spaces(rows, block_masks, pivots):
+    """Local column spaces in the dual of the global dependency space."""
+    columns = [0] * len(rows)
+    for k, relation in enumerate(_relations(rows, pivots)):
+        while relation:
+            bit = relation & -relation
+            columns[bit.bit_length() - 1] |= 1 << k
+            relation ^= bit
+    spaces = []
+    start = 0
+    for mask in block_masks:
+        end = mask.bit_length()
+        basis = [v for v, _ in binary_basis(columns[start:end]).values()]
+        spaces.append(tuple(sorted(v for v in _span(basis) if v)))
+        start = end
+    return spaces
+
+
+def _planes(space):
+    # Each plane is enumerated once by its two smallest nonzero vectors.
+    for a, b in combinations(space, 2):
+        c = a ^ b
+        if b < c:
+            yield (a, b, c)
+
+
+def _excludes_short_relations(spaces, dimension):
+    """A spanning set of dual vectors seen in four blocks certifies support at least four."""
+    frequency = Counter(v for space in spaces for v in space)
+    return len(binary_basis(v for v, count in frequency.items() if count >= 4)) == dimension
+
+
+def _response_groups(spaces):
+    """Group by the unique minimal observed nonzero subspace, declining ambiguity."""
+    seeds = set()
+    labels = {}
+    for space in sorted(set(spaces), key=len):
+        contained = [(v,) for v in space if (v,) in seeds]
+        if len(space) == 7:
+            contained.extend(plane for plane in _planes(space) if plane in seeds)
+        if len(contained) > 1:
+            return None
+        if contained:
+            labels[space] = contained[0]
+        else:
+            labels[space] = space
+            seeds.add(space)
+    groups = {}
+    for j, space in enumerate(spaces):
+        groups.setdefault(labels[space], []).append(j)
+    return tuple(tuple(g) for g in groups.values())
+
+
+def _plane_groups(spaces):
+    """Join blocks whose two response spaces share a plane."""
+    def edges():
+        first = {}
+        for j, space in enumerate(spaces):
+            for plane in _planes(space):
+                owner = first.setdefault(plane, j)
+                if owner != j:
+                    yield owner, j
+    return _connected_groups(len(spaces), edges())
 
 
 def _connected_groups(count, edges):
@@ -329,9 +395,52 @@ def _price_interface(whole, groups, split_shared, current_states):
     return None
 
 
+def _choose_interface(whole, states, max_states, hinted, direct_groups, split_shared,
+                      three_block_relations, response_groups):
+    if hinted is not None:
+        return hinted, _price_interface(whole, hinted, split_shared, states), None
+    overlaps = _overlap_groups(whole.rows, whole.block_masks)
+    # Overlaps refine direct sums, so equal group counts give the known independent partition.
+    same = direct_groups is not None and len(overlaps) == len(direct_groups)
+    best = None if same else _price_interface(whole, overlaps, split_shared, states)
+    choice = overlaps
+    if best is not None and (max_states is None or best[1] <= max_states):
+        return choice, best, None
+
+    coupling = len(whole.rows) - len(whole.pivots)
+    spaces = None
+    if response_groups and coupling:
+        spaces = _response_spaces(whole.rows, whole.block_masks, whole.pivots)
+    scan = None
+    if three_block_relations and not same and len(overlaps) > 2:
+        if spaces is None or not _excludes_short_relations(spaces, coupling):
+            scan = _three_block_scan(whole, overlaps)
+            if len(scan.groups) < len(overlaps):
+                plan = _price_interface(whole, scan.groups, split_shared, best[1] if best else states)
+                if plan is not None:
+                    choice, best = scan.groups, plan
+                    if max_states is None or best[1] <= max_states:
+                        return choice, best, scan
+    if spaces is not None:
+        tried = {overlaps, choice}
+        if scan is not None:
+            tried.add(scan.groups)
+        for discover in (_response_groups, _plane_groups):
+            proposal = discover(spaces)
+            if proposal is None or proposal in tried:
+                continue
+            tried.add(proposal)
+            plan = _price_interface(whole, proposal, split_shared, best[1] if best else states)
+            if plan is not None:
+                choice, best = proposal, plan
+                if max_states is None or best[1] <= max_states:
+                    break
+    return choice, best, scan
+
+
 def count_products(width, products, fixed=0, values=0, *, constant=0, max_states=None,
                    split_shared=True, split_components=True, split_interfaces=True, partition=None,
-                   three_block_relations=True):
+                   three_block_relations=True, response_groups=True):
     """Count in physical labels. Each product is (parity masks, required syndrome).
 
     Inputs may use repeated or dependent masks. A count of None means the total
@@ -339,6 +448,8 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     Groups identify active blocks by their zero-based index in the supplied recipe.
     An optional partition supplies candidate group memberships using all input
     block indices. The counter derives any crossing equations it uses.
+    With response_groups enabled, the counter can also group blocks through the
+    dual of their dependency space and certify when a short-relation scan is empty.
     """
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -402,30 +513,19 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     scan = None
     hinted = None if partition is None else _active_partition(partition, input_count, active_indices)
     if split_interfaces and states > 4:
-        candidates = hinted if hinted is not None else _overlap_groups(rows, block_masks)
-        # The overlap partition refines the direct sum. A supplied hint can cross it.
-        same_partition = hinted is None and groups is not None and len(candidates) == len(groups)
-        if not same_partition and len(candidates) > 1:
-            best = _price_interface(whole, candidates, split_shared, states)
-            # Only pay for the pair-XOR search when there is no affordable
-            # pairwise interface (or the estimates still exceed the caller's cap).
-            if (three_block_relations and hinted is None and len(candidates) > 2
-                    and (best is None or (max_states is not None and best[1] > max_states))):
-                scan = _three_block_scan(whole, candidates)
-                if len(scan.groups) < len(candidates):
-                    alternative = _price_interface(whole, scan.groups, split_shared, best[1] if best else states)
-                    if alternative is not None:
-                        candidates, best = scan.groups, alternative
-                scan = replace(scan, groups=tuple(tuple(active_indices[j] for j in g) for g in scan.groups))
-            if best is not None:
-                plans, states, crossing_rank = best
-                relations = _crossing_relations(plans)
-                assert len(relations) == crossing_rank
-                equations = tuple(tuple(_combination(p.rows, part)
-                                        for p, part in zip(plans, _fragments(plans, rel)))
-                                  for rel in relations)
-                interface = Interface(tuple(tuple(active_indices[j] for j in g) for g in candidates), equations)
-                route, separator = "interface", None
+        candidates, best, scan = _choose_interface(whole, states, max_states, hinted, groups, split_shared,
+                                                   three_block_relations, response_groups)
+        if scan is not None:
+            scan = replace(scan, groups=tuple(tuple(active_indices[j] for j in g) for g in scan.groups))
+        if best is not None:
+            plans, states, crossing_rank = best
+            relations = _crossing_relations(plans)
+            assert len(relations) == crossing_rank
+            equations = tuple(tuple(_combination(p.rows, part)
+                                    for p, part in zip(plans, _fragments(plans, rel)))
+                              for rel in relations)
+            interface = Interface(tuple(tuple(active_indices[j] for j in g) for g in candidates), equations)
+            route, separator = "interface", None
     info = (len(block_masks), len(rows), rank, route, states)
     if max_states is not None and states > max_states:
         return CountResult(None, *info, 0, separator, groups, interface, scan)
@@ -437,7 +537,7 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
 
 
 def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_components=True,
-              split_interfaces=True, three_block_relations=True):
+              split_interfaces=True, three_block_relations=True, response_groups=True):
     """Count a physical cubic in square-free ANF, with no supplied factorization."""
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -460,4 +560,5 @@ def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_compone
 
     return count_products(width, monomials(), fixed, values, constant=int(0 in active),
                           max_states=max_states, split_components=split_components,
-                          split_interfaces=split_interfaces, three_block_relations=three_block_relations)
+                          split_interfaces=split_interfaces, three_block_relations=three_block_relations,
+                          response_groups=response_groups)

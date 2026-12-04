@@ -14,8 +14,8 @@ from .measure_cnf_cubic_block_components import bridged_fixture
 
 
 # Preserve the pairwise discovery policy used for the published interface panel.
-count_products = partial(counts.count_products, three_block_relations=False)
-count_anf = partial(counts.count_anf, three_block_relations=False)
+count_products = partial(counts.count_products, three_block_relations=False, response_groups=False)
+count_anf = partial(counts.count_anf, three_block_relations=False, response_groups=False)
 
 
 def final_recipe(width, blocks, fixed, values):

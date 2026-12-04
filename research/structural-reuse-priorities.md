@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after counting grids with missing rectangles
+## Current priority after counting through missing-edge boundaries
+
+The hidden-grid counter now handles every missing forest and every missing graph of treewidth two with one polynomial rule. At 11 × 11 the path costs 3,731 steps, the branching tree 4,059 and the cycle 6,865. A subdivided clique forces growing width for explicit boundary tables, yet uniform signs on its pair vertices admit a supplied-chart count with just $k+1$ point-weight classes. [Recognition proof, exact counts, depth and width measurements](cubic-grid-boundaries.md)
+
+**Next conjecture.** Recover complete pair-incidence systems and their phase signs from shuffled masks. Use the symmetric polynomial count as the baseline and pass messages only on the graph of sign exceptions. Test whether a path or forest of exceptions remains cheap as the underlying clique width grows. Include adjacent versus disjoint exceptions with matched sign totals and a growing high-width exception graph. Check the physical count independently and charge acquisition, pricing, storage and evaluation.
+
+## Earlier priority after counting grids with missing rectangles
 
 A single polynomial recurrence counts hidden grids whose missing cells form vertex-disjoint rectangles, including growing matchings and mixed stars. A perfect matching uses at most four signed types at any size. With all four present, the recovered 33 × 33 case costs 3,919 steps and the 34 × 34 case costs 4,151 against a 4,096-step cap. Two missing graphs with the same degree sequences give different exact counts. [All-size argument, matched budgets and counterexamples](cubic-grid-holes.md)
 

@@ -1,19 +1,23 @@
 """Reproduce signed grid counts with missing rectangles and overlapping controls."""
 from argparse import ArgumentParser
+from functools import partial
 from itertools import product
 from math import comb, prod
 from pathlib import Path
 from random import Random
 import json
 
-from .cnf_cubic_block_counts import _plane_supports, _relations, count_products
-from .cnf_cubic_complete_grid import grid_chart
+from .cnf_cubic_block_counts import _plane_supports, _relations, count_products as current_counter
+from .cnf_cubic_complete_grid import grid_incidence, rectangular_holes
 from .cnf_cubic_grid_holes import hole_grid_plan
 from .cnf_cubic_plane_covers import cover_choices
 from .cnf_palette_cyclic_minor import binary_basis, coordinates
 from .measure_cnf_cubic_block_counts import exhaustive, profile
 from .measure_cnf_cubic_plane_covers import grid_system, signed_profile
 from .measure_cnf_cubic_response_planes import encode, spaces_of
+
+
+count_products = partial(current_counter, grid_boundaries=False)
 
 
 def binomial_signs(size, odd):
@@ -98,7 +102,7 @@ def physical_reference(h, w, cells, targets, side, rectangles):
     return ((1 << width) - bias) // 2
 
 
-def fixture(h, w, absent, rectangles, side_kind, seed, uniform, timed):
+def fixture(h, w, absent, rectangles, side_kind, seed, uniform, timed, encoding_seed=None):
     rng = Random(seed)
     cells = [(i,j) for i in range(h) for j in range(w) if (i,j) not in absent]
     checks = [(1, 1 << (1+i), 1 << (1+h+j)) for i, j in cells]
@@ -120,19 +124,20 @@ def fixture(h, w, absent, rectangles, side_kind, seed, uniform, timed):
         signed, _ = signed_profile(list(zip(checks, targets)), side)
         n = 3*len(cells) - h - w - 1
         assert ((1 << n) - signed[side & 1]) // 2 == expected
-    return (*encode(checks, targets, side, seed), cells, expected, side, reference_cost)
+    return (*encode(checks, targets, side, seed if encoding_seed is None else encoding_seed),
+            cells, expected, side, reference_cost)
 
 
-def inspect(blocks, original_cells, absent):
+def inspect_incidence(blocks, original_cells, absent):
     """Compare the recovered memberships and missing edges with the withheld labels."""
     spaces = spaces_of(blocks)
     choices = cover_choices(len(blocks), _plane_supports(spaces))
     rows = [v for factors, _ in blocks for v in factors]
     pivots = binary_basis(rows)
-    chart = grid_chart(spaces, choices, len(rows) - len(pivots), allow_holes=True)
+    chart = grid_incidence(spaces, choices, len(rows) - len(pivots), allow_holes=True)
     if chart is None:
         return None
-    r, c, basis, holes = chart
+    r, c, basis, missing = chart
     left, right = choices.alternatives[0]
     dim = 0 if all(len({original_cells[j][0] for j in g}) == 1 for g in left) else 1
     left_names = [original_cells[g[0]][dim] for g in left]
@@ -140,12 +145,21 @@ def inspect(blocks, original_cells, absent):
     for axis, groups, names in ((dim, left, left_names), (1-dim, right, right_names)):
         assert len(set(names)) == len(groups)
         assert all(original_cells[j][axis] == name for group, name in zip(groups, names) for j in group)
-    inferred = {(left_names[i], right_names[j]) for outer, inner in holes
-                for i in range(r) if outer >> i & 1 for j in range(c) if inner >> j & 1}
+    inferred = {(left_names[i], right_names[j]) for i, mask in enumerate(missing)
+                for j in range(c) if mask >> j & 1}
     assert (inferred if dim == 0 else {(b, a) for a, b in inferred}) == absent
     target = sum(value << (3*j) for j, (_, value) in enumerate(blocks))
     phase = sum(((rel & target).bit_count() & 1) << k for k, rel in enumerate(_relations(rows, pivots)))
-    return hole_grid_plan(r, c, coordinates(phase, basis), holes)
+    return r, c, coordinates(phase, basis), missing
+
+
+def inspect(blocks, original_cells, absent):
+    chart = inspect_incidence(blocks, original_cells, absent)
+    if chart is None:
+        return None
+    r, c, phase, missing = chart
+    holes = rectangular_holes(missing)
+    return hole_grid_plan(r, c, phase, holes) if holes is not None else None
 
 
 def check(h, w, rectangles, side, seed, name, extra=None, timed=False, uniform=False):

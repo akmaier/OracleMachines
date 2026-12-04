@@ -6,6 +6,7 @@ from .cnf_palette_cyclic_minor import binary_basis
 
 @dataclass(frozen=True)
 class GridPlan:
+    route = "grid_weights"
     rows: int
     columns: int
     twist: int
@@ -61,6 +62,16 @@ def grid_axes(spaces, choices, dimension):
 
 def grid_chart(spaces, choices, dimension, allow_holes):
     """Verify distinct cells and independent axes, returning the disjoint missing rectangles."""
+    chart = grid_incidence(spaces, choices, dimension, allow_holes)
+    if chart is None:
+        return None
+    r, c, basis, missing = chart
+    rectangles = rectangular_holes(missing)
+    return (r, c, basis, rectangles) if rectangles is not None else None
+
+
+def grid_incidence(spaces, choices, dimension, allow_holes):
+    """Recover the two shores and all absent cells in a certified character chart."""
     if choices.status != "resolved" or len(choices.alternatives) != 1 or choices.cover_count != 2:
         return None
     left, right = choices.alternatives[0]
@@ -91,21 +102,24 @@ def grid_chart(spaces, choices, dimension, allow_holes):
         return None
     # Every block contains u and both incident representatives. Independence and
     # the three-factor limit make these its entire response space.
-    holes = ()
-    if r * c != len(spaces):
-        missing = [(1 << c) - 1] * r
-        for i, j in labels:
-            missing[i] ^= 1 << j
-        by_columns = {}
-        used = 0
-        for i, columns in enumerate(missing):
-            if not columns:
-                continue
-            if columns not in by_columns:
-                if columns & used:
-                    return None
-                used |= columns
-                by_columns[columns] = 0
-            by_columns[columns] |= 1 << i
-        holes = tuple((rows, columns) for columns, rows in by_columns.items())
-    return r, c, basis, holes
+    if r * c == len(spaces):
+        return r, c, basis, ()
+    missing = [(1 << c) - 1] * r
+    for i, j in labels:
+        missing[i] ^= 1 << j
+    return r, c, basis, tuple(missing)
+
+
+def rectangular_holes(missing):
+    by_columns = {}
+    used = 0
+    for i, columns in enumerate(missing):
+        if not columns:
+            continue
+        if columns not in by_columns:
+            if columns & used:
+                return None
+            used |= columns
+            by_columns[columns] = 0
+        by_columns[columns] |= 1 << i
+    return tuple((rows, columns) for columns, rows in by_columns.items())

@@ -28,6 +28,8 @@ On the complete $r\times c$ cubic grid the incidence sets of shared planes revea
 
 The same chart also admits a polynomial count when the missing cells form vertex-disjoint rectangles. A perfect matching needs at most four signed endpoint types at any size. With all four present the recurrence costs 3,919 steps at side 33 and 4,151 at side 34. This gives an explicit family where a fixed number of types suffices while the work of applying them grows. Two missing graphs with identical degree sequences give different exact answers, which rules out using degrees alone for general grids. [Recurrence, cost formula and counterexample](cubic-grid-holes.md)
 
+A single polynomial message rule also covers every missing-edge graph of treewidth at most two on a certified grid. Arbitrarily deep forests use one boundary bit and a partial zero count. On the subdivided complete graph $K_k$, any elimination using explicit boundary-label tables reaches width $k-1$. With uniform pair signs the same inputs can be counted in $k+1$ point-weight classes from the incidence chart. The growth of boundary tables is therefore specific to the chosen representation. [All-size argument, symmetry control and measurements](cubic-grid-boundaries.md)
+
 For verified row-and-column formulas we can report a second partition using information the current solver actually records. Let $h$ be the row count, $w$ the column count and $C$ the number of connected components, including isolated rows, in the union of permitted row pairs. Every used column contains rows from just one component. The component upper bound on the number of saved columns is $h-C$ and the required saving is $h-w$.
 
 | Structural cell | Consequence | Schemes available |

@@ -18,6 +18,7 @@ def _sum_taps(orders, degree):
 
 @dataclass(frozen=True)
 class HoleGridPlan:
+    route = "grid_hole_weights"
     outer: int
     inner: int
     # Each entry is (outer size, outer negative signs, inner size, inner negative signs, copies).

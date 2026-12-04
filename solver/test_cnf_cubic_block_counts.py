@@ -32,6 +32,50 @@ def truth_to_anf(bits, width):
 
 
 class CubicBlockCounts(TestCase):
+    def test_missing_graph_messages_against_literal_characters(self):
+        from experiments.cnf_cubic_grid_boundaries import boundary_grid_plan
+
+        # A path with free vertices, a cycle, and two independent components.
+        for r, c, missing in ((4, 3, (3, 2, 0, 0)), (3, 3, (3, 6, 5)), (4, 4, (3, 2, 12, 8))):
+            cells = [(i, j) for i in range(r) for j in range(c) if not (missing[i] >> j) & 1]
+            dimension = 1 + r + c
+            weights = []
+            for label in range(1 << dimension):
+                zero = sum(label & (1 | (2 << i) | (2 << (r+j))) == 0 for i, j in cells)
+                weights.append((-3)**zero * (-2)**len(cells))
+            for phase in range(1 << dimension):
+                expected = sum((-1)**((label & phase).bit_count()) * w for label, w in enumerate(weights))
+                plan = boundary_grid_plan(r, c, phase, missing)
+                self.assertEqual(plan.bias() << dimension, expected)
+
+    def test_missing_path_budget_and_subdivided_clique(self):
+        from experiments.cnf_cubic_grid_boundaries import boundary_grid_plan
+        from experiments.measure_cnf_cubic_grid_holes import fixture
+
+        holes = {(0, 0), (0, 1), (1, 1)}
+        n, blocks, _, _, expected, _, _ = fixture(8, 8, holes, None, 2, 5119, False, False)
+        old = count_products(n, blocks, max_states=4096, grid_boundaries=False)
+        self.assertEqual((old.count, old.states_needed), (None, 8704))
+        fit = count_products(n, blocks, max_states=4096)
+        self.assertEqual((fit.count, fit.route), (expected, "grid_boundary_weights"))
+        cost = fit.states_visited
+        below = count_products(n, blocks, max_states=cost-1)
+        self.assertEqual((below.count, below.states_needed, below.states_visited), (None, cost, 0))
+        pin = 1 << n
+        lifted = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in blocks]
+        fixed = count_products(n+2, lifted, pin, pin, constant=1, max_states=cost)
+        self.assertEqual((fixed.count, fixed.states_visited), (2*((1 << n) - expected), cost))
+        subdivision = tuple((1 << i) | (1 << j) for i, j in combinations(range(4), 2))
+        self.assertIsNone(boundary_grid_plan(6, 4, 0, subdivision))
+
+    def test_truncated_convolution_prices(self):
+        from experiments.cnf_cubic_grid_boundaries import _join_cost
+        for a, b, c in product(range(5), repeat=3):
+            for limit in range(9):
+                taps = sum(i+j <= limit for i in range(a+1) for j in range(b+1))
+                taps += sum(i+j <= limit for i in range(a+b+1) for j in range(c+1))
+                self.assertEqual(_join_cost((a, b, c), limit), taps)
+
     def test_missing_rectangles_against_every_affine_phase(self):
         from experiments.cnf_cubic_grid_holes import hole_grid_plan
 

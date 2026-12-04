@@ -1,6 +1,7 @@
 """Measure hidden signed matchings, phase orbits and equal-input controls."""
 from argparse import ArgumentParser
 from collections import Counter
+from functools import partial
 from itertools import combinations
 from math import comb, prod
 from pathlib import Path
@@ -8,7 +9,7 @@ from random import Random
 from time import perf_counter
 import json
 
-from .cnf_cubic_block_counts import count_products
+from .cnf_cubic_block_counts import count_products as current_counter
 from .cnf_cubic_matched_pairs import matched_pair_plan
 from .cnf_cubic_pair_signs import pair_incidence
 from .cnf_cubic_point_classes import signed_neighbors
@@ -16,6 +17,10 @@ from .measure_cnf_cubic_block_counts import profile
 from .measure_cnf_cubic_grid_holes import binomial_signs, inspect_incidence, physical_reference
 from .measure_cnf_cubic_pair_signs import CAP, enumerate_points, pair_fixture
 from .measure_cnf_cubic_point_classes import digest, paired_reference, panel_edges
+
+
+# Freeze this archive at the portfolio that introduced matching recovery.
+count_products = partial(current_counter, cross_components=False)
 
 
 def physical_product(k, picked, negatives, one, two, weight):
@@ -240,10 +245,11 @@ def orbit_phase(h, types):
     return sum(((t & 1) << v) | ((t >> 1) << (h+v)) for v, t in enumerate(flags))
 
 
-def physical_spectrum(h):
+def physical_spectrum(h, edges=None):
     """Walsh transform of literal physical subset weights over every point phase at once."""
     k = 2*h
-    edges = make_edges(h, h, h, None)
+    if edges is None:
+        edges = make_edges(h, h, h, None)
     pairs = list(combinations(range(k), 2))
     rows = [((1 << a) | (1 << b), tuple((3**(k-2-j) + (-1)**(int((a, b) in edges)+k-2+j))//2
                                          for j in range(k-1))) for a, b in pairs]

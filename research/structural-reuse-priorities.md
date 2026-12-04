@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering matched pairs
+## Current priority after recovering signed paths and cycles
+
+The full counter now infers a clique and an independent shore joined by paths and even cycles. For three disjoint squares all 4,096 point-phase assignments fit the counting budget. On the same twelve points, only 88 assignments fit when the cross edges form one cycle. At sixteen points 12,928 of 65,536 phases fit on four squares and zero fit on the long cycle. A finite catalog of closed even-cycle responses with disjoint-union multiplication misses infinitely many cycles. One two-bit boundary recurrence covers every length. [Proof, phase census and physical checks](cubic-cross-components.md)
+
+**Next conjecture.** Reuse the two-by-two boundary response of a periodic signed segment inside a single cycle and apply the closure constraint once. Compare a periodic sixteen-cycle, a one-phase defect and an aperiodic control under the same 4,096-step cap. Charge period detection, endpoint tables, support growth during composition and the final signed pair factors. Compare with the sequential transfer on identical inputs.
+
+## Earlier priority after recovering matched pairs
 
 On signed pair-incidence grids the counter now recovers a clique, an independent shore and a matching between them. A single signed-binomial scheme covers arbitrary point phases, unequal shores and incomplete matchings. All 65,536 point phases on eight perfect pairs fit 4,096 steps. The same budget admitted 960 of 262,144 phases on nine pairs. Adding a second matching can leave every point distinct while the cross graph still has a two-bit boundary. [All-size argument, phase census and equal-degree controls](cubic-matched-pairs.md)
 

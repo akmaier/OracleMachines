@@ -7,6 +7,7 @@ from math import comb, prod
 from .cnf_cubic_complete_grid import _zero_weights
 from .cnf_cubic_point_classes import point_class_plan, signed_neighbors
 from .cnf_cubic_matched_pairs import matched_pair_plan
+from .cnf_cubic_cross_components import cross_component_plan
 from .cnf_cubic_grid_boundaries import elimination_program, message_cost, message_polynomial
 
 
@@ -173,8 +174,9 @@ def _exception_plan(k, phase, background, edges, common):
                         tuple(branch_patterns), k-len(graph), (phase & ~active).bit_count(), singular, common)
 
 
-def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matched_pairs=False):
-    """Compare exception width, interchangeable points and certified matched pairs."""
+def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matched_pairs=False,
+                   cross_components=False, compile_limit=None):
+    """Compare exception width, interchangeable points, matched pairs and cross components."""
     chart = pair_incidence(rows, columns, twist, missing)
     if chart is None:
         return None
@@ -195,7 +197,7 @@ def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matche
         plan = _exception_plan(k, point_phase, background, edges, common)
         if plan is not None:
             plans.append(plan)
-    if point_classes or matched_pairs:
+    if point_classes or matched_pairs or cross_components:
         neighbors = signed_neighbors(k, pairs, pair_phase)
         if point_classes:
             plans.append(point_class_plan(k, point_phase, pairs, pair_phase, common, neighbors=neighbors))
@@ -203,4 +205,11 @@ def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matche
             matching = matched_pair_plan(neighbors, point_phase, common)
             if matching is not None:
                 plans.append(matching)
+        if cross_components:
+            limit = min((p.states for p in plans), default=compile_limit)
+            if compile_limit is not None:
+                limit = min(compile_limit, limit)
+            components = cross_component_plan(neighbors, point_phase, common, compile_limit=limit)
+            if components is not None:
+                plans.append(components)
     return min(plans, key=lambda p: p.states, default=None)

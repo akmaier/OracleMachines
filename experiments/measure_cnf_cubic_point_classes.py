@@ -18,7 +18,7 @@ from .measure_cnf_cubic_pair_signs import CAP, enumerate_points, pair_fixture, p
 
 
 # Preserve the published portfolio before matched-pair routing.
-count_products = partial(current_counter, matched_pairs=False)
+count_products = partial(current_counter, matched_pairs=False, cross_components=False)
 
 
 def independent_partition(k, edges):

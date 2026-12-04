@@ -88,14 +88,14 @@ class TwoMarkTests(TestCase):
         phase = 24405
         f = pair_fixture(16, edges, False, phase, 0, 41, transpose=True)
         expected = physical_cross_walk(8, 8, edges, phase)[0]
-        fit = count_products(f.width, f.blocks, max_states=4095)
+        fit = count_products(f.width, f.blocks, max_states=4095, shore_orbits=False)
         self.assertEqual((fit.count, fit.states_visited, fit.route), (expected, 4095, "marked_cycle_weights"))
-        miss = count_products(f.width, f.blocks, max_states=4094)
+        miss = count_products(f.width, f.blocks, max_states=4094, shore_orbits=False)
         self.assertEqual((miss.count, miss.states_needed, miss.states_visited), (None, 4095, 0))
         self.assertIsNone(count_products(f.width, f.blocks, max_states=4096, two_mark_cycles=False).count)
         pin = 1 << f.width
         changed = [((a ^ pin, b, c), t ^ 1) for (a, b, c), t in f.blocks]
-        lifted = count_products(f.width+2, changed, pin, pin, constant=1, max_states=4095)
+        lifted = count_products(f.width+2, changed, pin, pin, constant=1, max_states=4095, shore_orbits=False)
         self.assertEqual((lifted.count, lifted.route, lifted.states_visited),
                          (2*((1 << f.width)-expected), fit.route, 4095))
 

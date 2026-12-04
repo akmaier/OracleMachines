@@ -200,7 +200,7 @@ def raw(h, phase, seed=5119, rename=None, transpose=False, invert=False, trace=F
     else:
         physical = run("physical_walk", lambda: physical_cross_walk(h, h, edges, phase)[0])
     old = run("previous_dispatch", lambda: count_products(f.width, f.blocks, max_states=CAP, two_mark_cycles=False), trace)
-    result = run("current_dispatch", lambda: count_products(f.width, f.blocks, max_states=CAP), trace)
+    result = run("current_dispatch", lambda: count_products(f.width, f.blocks, max_states=CAP, shore_orbits=False), trace)
     for answer in (old, result):
         assert answer.count == (physical if answer.states_needed <= CAP else None)
     if trace:

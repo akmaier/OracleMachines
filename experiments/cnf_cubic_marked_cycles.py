@@ -69,7 +69,7 @@ class FoldStats:
     saved_siblings: int = 0
 
 
-def _fold(word, changes, radix, work, stats, recursive, depth=1, saved=0):
+def _fold(word, changes, radix, work, stats, recursive, depth=1, saved=0, join=_join, close=None):
     half = len(word)//2
     stats.depth = max(stats.depth, depth)
     stats.applications += 1
@@ -101,9 +101,16 @@ def _fold(word, changes, radix, work, stats, recursive, depth=1, saved=0):
         b = trace(right, saved+len(a))
     else:
         b = a
-    result = _join(a, b, work)
+    result = join(a, b, work)
     if len(changes) == 1:
         return result
+    if close is not None:
+        return close(result, left, gap, radix, work)
+    _fold_correction(result, left, gap, radix, work)
+    return _nonzero(result, work)
+
+
+def _fold_correction(result, left, gap, radix, work):
     _subtract_determinant(result, left, {0: 1}, 2, 0, radix, work)
     if gap:
         interior = left[-gap:-1]
@@ -117,7 +124,6 @@ def _fold(word, changes, radix, work, stats, recursive, depth=1, saved=0):
             correction = {0: 1}
         t = left[-1]
         _subtract_determinant(result, left[:-gap], correction, 4*(1-2*(t & 1)), _variable(t, radix), radix, work)
-    return _nonzero(result, work)
 
 
 def _odd_template(word, work):

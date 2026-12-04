@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering two changed cycle phases
+## Current priority after reusing shore-complement coefficients
+
+The 16-cycle portfolio now admits **948 of 65,536** labeled point phases at 4,096 steps. The 304 gains include the first 64 adjacent opposite-shore cases. A uniform transformation generates the coefficient table for two adjacent signs on an unsigned cycle of every size. Even on this family, storing one entry per nonzero shore-complement orbit requires cubically many entries. [Proof, measured costs and controls](cubic-shore-orbits.md)
+
+**Next conjecture.** For two marks at distance three on a uniform cycle, use a short marked window to compute the joint endpoint occupancy needed to transform the unsigned table. Compare with the adjacent formula, which fails at this separation. Then test whether the same statistic works on a signed repeated base or requires more state. Price construction, signed reconstruction and exact physical evaluation on the same inputs. The cheapest distance-three case on 16 points currently costs 4,739 steps.
+
+## Earlier priority after recovering two changed cycle phases
 
 Recursive half-cycle traces brought **336 more sign assignments** on the 16-cycle within the 4,096-step cap, raising coverage to 644 of 65,536. A second recursion level accounted for 272 of those gains. For odd copy counts, at most four seed traces cover both defect positions and all separations. The exact two-change recognizer still covers a vanishing fraction of long words. [Proof, census and raw-mask checks](cubic-marked-cycles.md)
 

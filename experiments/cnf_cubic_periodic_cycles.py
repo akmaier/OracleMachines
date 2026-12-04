@@ -7,6 +7,7 @@ from .cnf_cubic_cross_components import (
     CrossComponentPlan, Work, _LimitReached, _finish, _join, _local_response, _nonzero, _segment_trace, component_charts,
 )
 from .cnf_cubic_marked_cycles import two_mark_plan, two_mark_template
+from .cnf_cubic_shore_orbits import shore_orbit_plan
 
 
 @dataclass(frozen=True)
@@ -119,8 +120,35 @@ class PeriodicCyclePlan(CrossComponentPlan):
     power_entries: int
 
 
+def _compare_marked(word, template, chart, background, common, search, limit, audit):
+    # Four-vertex halves already have an elementary closed trace. At larger sizes
+    # try the quotient first, so an affordable count does not build both responses.
+    builders = ("orbit", "marked") if len(word)//2 > 4 else ("marked", "orbit")
+    best = None
+    for name in builders:
+        work = Work(limit, steps=search)
+        try:
+            if name == "orbit":
+                plan = shore_orbit_plan(word, template[1], background, common, work)
+            else:
+                plan = two_mark_plan(word, template, chart, background, common, work)
+        except _LimitReached:
+            if audit is not None:
+                audit.append(dict(background=background, candidate=name, search=search, setup=work.steps,
+                                  status="limited"))
+            continue
+        if audit is not None:
+            audit.append(dict(background=background, candidate=name, search=search, setup=work.steps,
+                              status="priced", price=plan.states))
+        if best is None or plan.states < best[0].states:
+            best = plan, work
+        if limit is not None and plan.states <= limit:
+            break
+    return best
+
+
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
-                        share_boundary=True, two_mark_cycles=False):
+                        share_boundary=True, two_mark_cycles=False, shore_orbits=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -142,7 +170,13 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                     if audit is not None:
                         audit.append(dict(background=background, status="no repeat", setup=work.steps, search=work.steps))
                     continue
-                candidate = two_mark_plan(word, template, chart, background, common, work)
+                if shore_orbits and not template[0]:
+                    choice = _compare_marked(word, template, chart, background, common, search, compile_limit, audit)
+                    if choice is None:
+                        continue
+                    candidate, work = choice
+                else:
+                    candidate = two_mark_plan(word, template, chart, background, common, work)
             else:
                 search = work.steps
                 radix = 1 << (2*len(word)).bit_length()

@@ -1,7 +1,8 @@
-"""Lift a reachable six-selector sign target using three one-sided or four arbitrary pairs."""
+"""Lift reachable six-selector sign targets with a bounded number of physical field pairs."""
 from fractions import Fraction
 
 from . import cnf_palette_cubic_six_selector_field as six
+from . import cnf_palette_low_field_characters as low_characters
 
 
 def polar_character_counts(q):
@@ -14,7 +15,7 @@ def failure_bound(copies, syndrome_rank=5):
                for rank,count in enumerate(polar_character_counts(64)) if rank)
 
 
-def free_slopes(phase, fixed_values, slots, tables, meter):
+def free_slopes(phase, fixed_values, slots, tables, meter, extra_columns=()):
     """Solve the selector quadratic and every partner slope for fixed field values."""
     logs,powers,trace = tables
     rows,definitions = {},[]
@@ -26,6 +27,8 @@ def free_slopes(phase, fixed_values, slots, tables, meter):
     for mask in range(1,64):
         if mask.bit_count()<=2:
             add(six.truth((mask,)),('selector',mask))
+    for word,slope in extra_columns:
+        add(word,('extra',slope))
     coordinates = [six.truth((1 << j,)) for j in range(6)]
     meter.visit('build_paired_selector_columns',27*64*8)
     for slot,values in zip(slots,fixed_values):
@@ -44,13 +47,15 @@ def free_slopes(phase, fixed_values, slots, tables, meter):
         j,value = definitions[bit.bit_length()-1]
         if j=='selector':
             terms.append(value)
+        elif j=='extra':
+            slopes = [a^b for a,b in zip(slopes,value)]
         else:
             slopes[j] ^= value
     meter.visit('decode_paired_field_solution',64*(8+len(terms)*8)+24*len(definitions))
     return six.truth(terms)^constant,slopes
 
 
-def select_slots(defects,copies,meter):
+def select_slots(defects,copies,meter,*,allow_two=False,prefer_three=False):
     """Return oriented physical slots and the occupied-coordinate mask for accounting."""
     packed_words = (12*copies+63)//64
     meter.visit('locate_field_fiber_slots',(64+copies)*(12+2*packed_words))
@@ -67,20 +72,23 @@ def select_slots(defects,copies,meter):
             single.append(2*i+int(bool(y)))
             if len(single)==3:
                 return single,occupied
-    return ((single+double)[:4] if copies>=4 else []),occupied
+    available = copies>=3 or (allow_two and copies==2)
+    count = 3 if prefer_three else 4
+    return ((single+double)[:count] if available else []),occupied
 
 
-def lift(word, base, slots, tables, checks, meter, *, draw_bits=None):
+def lift(word, base, slots, tables, checks, meter, *, draw_bits=None, free_low=False, syndrome_rank=5):
     """Return delta slopes from a feasible syndrome assignment; word has zero syndrome.
 
-    Three selected pairs require structurally one-sided defects, with the marked
-    side in slots. Four accept arbitrary defects. An optional uniform draw_bits(d)
-    chooses independent candidates in the mixed fiber; replays use a permutation.
+    Three one-sided pairs use the core plane. For mixed quadratic defects,
+    free_low enables joint low slopes on three pairs or a certified two-pair
+    chart. Four pairs support arbitrary defects. Uniform draw_bits(d) selects
+    independent candidates; the default replays a permutation.
     """
     logs,powers,trace = tables
     n = len(slots)
-    if n not in (3,4):
-        raise ValueError('expected three or four selected pairs')
+    if n not in (3,4) and not (free_low and n==2):
+        raise ValueError('expected two to four selected pairs')
     meter.reserve(2600+100*n+12*(1+max(slots)//10))
     left = [[(point >> (6*s)) & 63 for point in base] for s in slots]
     right = [[(point >> (6*(s^1))) & 63 for point in base] for s in slots]
@@ -107,6 +115,27 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None):
         if sy:
             rows[sy.bit_length()-1] = sy,mask
         return sy,mask
+    extra_columns = []
+    probe_only = False
+    if free_low:
+        meter.reserve(800+n*100+12*(1+max(slots)//10))
+        proof = low_characters.certificate(base,slots,tables,meter,syndrome_rank=syndrome_rank)
+        if proof is None:
+            return None
+        probe_only = n==2 and proof['joint_bias_bound']>=1
+        slots = list(slots)
+        for i in range(n):
+            if (proof['slot_flips'] >> i)&1:
+                slots[i] ^= 1
+                left[i],right[i] = right[i],left[i]
+        # A low right increment c*t^2 times a free left slope divided by t
+        # is a selector quadratic. Restore this cross term after linearization.
+        for i,s in enumerate(slots):
+            for u in range(6):
+                values = [powers[(u+2*logs[t])%63] if t else 0 for t in range(64)]
+                packed = tuple(values[1 << j] << (6*(s^1)) for j in range(6))
+                extra_columns.append((trace_product(left[i],values),packed))
+        meter.visit('build_free_low_right_slopes',len(extra_columns)*64*20)
     def realize(coefficients,absolute):
         rhs = word
         packed = [0]*6
@@ -128,13 +157,22 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None):
             for j in range(6):
                 packed[j] |= delta[1 << j] << (6*(s^1))
         meter.visit('build_fiber_slope_values',n*(64*14+36*20))
-        fit = free_slopes(rhs,fixed_values,slots,tables,meter)
+        fit = free_slopes(rhs,fixed_values,slots,tables,meter,extra_columns)
         if fit is None:
             return None
         selector,partners = fit
+        if extra_columns:
+            points = [0]
+            for col in partners:
+                points.extend([v^col for v in points])
+            for s in slots:
+                a = [(v >> (6*s)) & 63 for v in points]
+                b = [(v >> (6*(s^1))) & 63 for v in points]
+                selector ^= trace_product(a,b)
+            meter.visit('restore_low_cross_quadratic',64*(12+16*n))
         return selector,tuple(a^b for a,b in zip(packed,partners))
 
-    if n==3:
+    if n==3 and not free_low:
         target = word
         for a,b in zip(left,right):
             target ^= trace_product(a,b)
@@ -201,6 +239,8 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None):
     # Keep the established solution on every other pair. A right perturbation
     # only has to preserve its syndrome modulo the free left syndrome image.
     left_image = {}
+    for signs,_ in extra_columns:
+        insert(left_image,project(signs),0)
     for v in right:
         for j in range(6):
             for sy in project_partner(v,j):
@@ -215,7 +255,7 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None):
                 if not rem:
                     kernel.append(comb)
     dimension = len(kernel)
-    if dimension<91:
+    if dimension<24*n-5:
         raise AssertionError('fiber lost more than five binary dimensions')
     mask = (1 << dimension)-1
     # An odd stride visits each binary index once. Uniform independent draws
@@ -227,10 +267,15 @@ def lift(word, base, slots, tables, checks, meter, *, draw_bits=None):
         encoded = 0
         for bit in six.core.set_bits(key):
             encoded ^= kernel[bit.bit_length()-1]
-        coeffs = [[0,0]+[(encoded >> (6*(4*i+j))) & 63 for j in range(4)] for i in range(4)]
+        coeffs = [[0,0]+[(encoded >> (6*(4*i+j))) & 63 for j in range(4)] for i in range(n)]
         meter.visit('specialize_fiber_kernel',180+12*dimension)
         fit = realize(coeffs,False)
         attempt += 1
         if fit is not None:
-            return fit[0],fit[1],'mixed_fiber',attempt
+            method = 'low_fiber_probe' if probe_only else ('low_fiber' if free_low else 'mixed_fiber')
+            return fit[0],fit[1],method,attempt
+        # Keep a bounded replay on unproved two-pair profiles. The mixed
+        # (6,10,18,34) regression first reaches its optimum on trial five.
+        if probe_only and attempt==8:
+            return None
     raise AssertionError('exhausted a fiber with positive certified density')

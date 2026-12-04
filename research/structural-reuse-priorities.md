@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after the four-pair closure
+## Current priority after the three-pair closure
+
+Three total data pairs attain the optimum for every recognized six-selector field refinement, including three fully mixed pairs. Freeing the low slopes on both sides reduces the search to a binary linear fit for each high-slope choice. A character count covers high intrinsic rank, and the previous geometric constructions cover the remaining ranks. With only two pairs, the same count certifies 172 of the 210 four-exponent supports with four independent coefficient columns under arbitrary invertible coefficient mixing. [Proof, exact counts, physical costs and unresolved supports](three-mixed-field-pairs.md)
+
+**Next conjecture.** Do two pairs attain every compatible target? Start with the 38 four-exponent supports of full coefficient rank that the current joint count leaves open. Enforce all six moment equations for each rank-one character, then the compatibility equations for surviving rank-two characters. Check whether the normalized absolute Fourier sum falls below one. When it stays above one, retain the actual signs or exhibit and verify a target outside the union of attainable outputs. Vary the physical pairing and coefficient mixing before generalizing a missing witness. Four-column profiles of coefficient rank two or three and dense chart recovery have separate costs and open cases.
+
+## Earlier priority after the four-pair closure
 
 Four arbitrary data pairs suffice to attain the optimum for every recognized six-selector field refinement, improving the previous sufficient count of nine. Three one-sided pairs already suffice by a deterministic construction. This settles the eight-direction case with two field dependencies. With only two pairs, a separate census closes all 5,834,430 normalized four-exponent profiles lying on two projective lines. A dense 54-bit source with all four pairs occupied on both sides yielded a verified perfect fit in 19,988,661 logical operations. [Proofs, independent checks and measurements](conditional-field-slopes.md)
 

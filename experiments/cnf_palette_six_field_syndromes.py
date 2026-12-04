@@ -600,8 +600,8 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     'enumerate' scans weights directly. 'algebraic' constructs two pairs on
     every one-direction support using the prescribed-slope rank criterion.
     The default also solves opposite slopes together on multiple marked axes.
-    'fiber' directly completes three one-sided or four arbitrary pairs and
-    uses the default strategy on smaller configurations.
+    'fiber' directly completes three quadratic or four arbitrary pairs.
+    'low_fiber' also tries a joint low-slope certificate with two pairs.
     False selects the original separate-pair encoder for historical replays.
     """
     if (copies < 2 or phase < 0 or phase.bit_length()>64 or len(defects)!=64 or defects[0]
@@ -611,8 +611,9 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
     with six.pencils.sums.workspace(meter):
         meter.reserve(6200+(100+100*dirty)*(1+(12*copies+63)//64))
         direct_slots,occupied = [],0
-        if joint_slopes=='fiber':
-            direct_slots,occupied = fiber.select_slots(defects,copies,meter)
+        if joint_slopes in ('fiber','low_fiber'):
+            prefer_three = joint_slopes=='low_fiber'
+            direct_slots,occupied = fiber.select_slots(defects,copies,meter,allow_two=prefer_three,prefer_three=prefer_three)
             if not direct_slots:
                 joint_slopes = True
         logs,powers,traces = six.field_tables(meter)
@@ -664,10 +665,12 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
         else:
             raise AssertionError('the five-bit quotient has covering radius two')
 
-        if joint_slopes and joint_slopes!='fiber':
+        def try_joint(strategy):
             with six.pencils.sums.workspace(meter):
-                joint = joint_fit(phase,defects,copies,meter,(logs,powers,traces),basis,wanted,check,size,
-                                  (missed,chosen,choices),strategy=joint_slopes)
+                return joint_fit(phase,defects,copies,meter,(logs,powers,traces),basis,wanted,check,size,
+                                 (missed,chosen,choices),strategy=strategy)
+        if joint_slopes and not direct_slots:
+            joint = try_joint(joint_slopes)
             if joint is not None:
                 return joint
 
@@ -689,7 +692,11 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
         tables = logs,powers,traces
         def lift_fiber(slots,occupied):
             base = [d^a for d,a in zip(defects,added)]
-            selector,correction,method,attempts = fiber.lift(word,base,slots,tables,check,meter)
+            free_low = len(slots)==2 or (len(slots)==3 and any((occupied >> (6*(s^1))) & 63 for s in slots))
+            fit = fiber.lift(word,base,slots,tables,check,meter,free_low=free_low,syndrome_rank=len(basis))
+            if fit is None:
+                return None
+            selector,correction,method,attempts = fit
             lifted = tuple(a^b for a,b in zip(slopes,correction))
             used = 0
             for slope in lifted:
@@ -703,7 +710,13 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
             return NativeSolution(selector ^ (((1 << 64)-1) if constant else 0),lifted,missed,len(basis),clean_pairs,
                                   templates_tried=attempts,prescribed_method=method)
         if direct_slots:
-            return lift_fiber(direct_slots,occupied)
+            direct = lift_fiber(direct_slots,occupied)
+            if direct is not None:
+                return direct
+            joint_slopes = True
+            joint = try_joint(True)
+            if joint is not None:
+                return joint
         if joint_slopes:
             clean = products.minimum_products(word,6,(logs,powers,traces),meter)
             if clean is None:
@@ -719,8 +732,8 @@ def solve_refinement(phase, defects, copies, meter, *, joint_slopes=True):
                                              initial_slopes=slopes,fiber_fallback=True)
                     if paired is not None:
                         return paired
-                    slots,occupied = fiber.select_slots(defects,copies,meter)
-                    if slots:
+                    slots,occupied = fiber.select_slots(defects,copies,meter,allow_two=True)
+                    if slots and slots!=direct_slots:
                         return lift_fiber(slots,occupied)
                 return None
             result = tuple(v ^ (w << (12*dirty)) for v,w in zip(slopes,clean.slope_basis))

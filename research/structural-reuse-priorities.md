@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering two hidden products
+## Current priority after counting across a hidden shared parity
+
+The conditional counter now measures joint rank and the number of independent relations between blocks. It recognizes when a single hidden parity accounts for all these relations and then counts in two branches at every size. It found the separator on the 128-block star with 127 independent relations. Thirteen independently coupled pairs on the same number of blocks exceeded the 4,096-state cap. [Proof, equal-rank controls and acquisition costs](cubic-block-completion-counts.md)
+
+**Next conjecture.** Recover the partition into independent groups of blocks from the linear relations between their masks. Test whether the largest component controls counting cost even when the total coupling rank grows. Use the shuffled matching controls with their group labels withheld, then add a single relation crossing components. Charge partition discovery, local counting, recombination and answer checking. The cost of certifying the entire predicate from bare cubic coefficients also remains open for unboundedly many hidden blocks.
+
+## Earlier priority after recovering two hidden products
 
 Two degree-three affine products can now be recognized from ordinary binary ANF or from a supplied trace chart, with the original masks withheld. Shared factors yield cubic support dimensions zero, three, five or six. Lower-degree terms determine the complete predicate. At width 785 the trace decoder used 15 coefficient words for its proposal, certified all 102,312 cubic positions and counted models under restrictions. Two products cover exactly 413,200 of the 1,048,576 six-variable cubic tops. The direct sum of $k$ disjoint cubic monomials requires exactly $k$ products under any binary change of coordinates, while one rule generates the family. [Proofs, costs and independent controls](two-hidden-cubic-products.md)
 

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after converting ordinary binary cubics
+## Current priority after recovering three hidden factors
+
+Three fixed orbit words recover the binary factor space of a promised product at every width. For all widths from 19 onward two disjoint sets of three words give the same answer, so an exact verifier of an untrusted dense table must inspect every cubic orbit on each nonzero positive input. At width 785 this separates three proposal reads from 102,312 necessary certification reads. The verified compact form also counts and lifts satisfying completions when its lower degrees identify a single affine coset. [Proof, matched costs and counterexamples](hidden-trace-factors.md)
+
+**Next conjecture.** Withhold both triples in a sum of two cubic products. Use contractions of the cubic tensor to distinguish a shared plane (one decomposable top), a shared line, and disjoint factor spaces. Recover and verify a description from original coefficients, allow multiple valid decompositions, and charge the full recognition and lower-degree checks. Compare with the single-product and fixed-border routes on the same inputs.
+
+## Earlier priority after converting ordinary binary cubics
 
 A single ordinary binary monomial now has a checked width-785 witness and a complete conversion to 102,312 cubic trace coefficients plus 393 lower-degree terms. At every polynomial-basis width coprime to three, the top-three-coordinate monomial occupies all cubic orbits. A determinant of three trace functionals can answer an individual full-orbit coefficient with nine field products. This gives a growing explicit output from one rule. [Conversion, support theorem and costs](binary-cubic-trace-input.md)
 

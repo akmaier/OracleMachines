@@ -70,6 +70,35 @@ class BinaryTraceChart:
                 yield key,minor.rotate(v,(-h)%s,s)
             work['coefficient_products'] += s
 
+    def _factor_terms(self,axes,duals,tables,work,merge_pairs):
+        for axis in axes:
+            if axis not in duals:
+                duals[axis] = self.dual(axis)
+        expanded = [((0,),duals[axes[0]])]
+        for j,axis in enumerate(axes[1:],1):
+            if axis not in tables:
+                factor = witness.linear_image(duals[axis],self.to_physical)
+                columns = [minor.coordinates(self.mul(factor,b),self.pivots) for b in self.basis]
+                tables[axis] = witness.linear_tables(columns)
+            expanded = self._products(expanded,tables[axis],work)
+            if j==1 and len(axes)==3:
+                expanded = list(combine(expanded).items()) if merge_pairs else list(expanded)
+                work['intermediate_pair_terms'] += len(expanded)
+        return expanded
+
+    def product_trace(self,masks):
+        """Expand a product of one to three physical binary-linear functionals."""
+        masks = tuple(masks)
+        if not 1<=len(masks)<=3:
+            raise ValueError('expected one to three parity masks')
+        work = dict(coefficient_products=0,intermediate_pair_terms=0)
+        return combine(self._factor_terms(masks,{},{},work,True))
+
+    def factor_cubic(self,trace,constant=0):
+        """Recover a product of three linear forms modulo degree two, or return None."""
+        from .cnf_palette_trace_factors import factor_cubic
+        return factor_cubic(self,trace,constant)
+
     def convert(self,terms,*,merge_pairs=True):
         """Return full trace coefficients (including lower degrees), constant, and work counts.
 
@@ -92,19 +121,7 @@ class BinaryTraceChart:
                 bit = mask & -mask
                 axes.append(bit)
                 mask ^= bit
-                if bit not in duals:
-                    duals[bit] = self.dual(bit)
-            expanded = [((0,),duals[axes[0]])]
-            for j,axis in enumerate(axes[1:],1):
-                if axis not in tables:
-                    factor = witness.linear_image(duals[axis],self.to_physical)
-                    columns = [minor.coordinates(self.mul(factor,b),self.pivots) for b in self.basis]
-                    tables[axis] = witness.linear_tables(columns)
-                expanded = self._products(expanded,tables[axis],work)
-                if j==1 and len(axes)==3:
-                    expanded = list(combine(expanded).items()) if merge_pairs else list(expanded)
-                    work['intermediate_pair_terms'] += len(expanded)
-            for key,v in expanded:
+            for key,v in self._factor_terms(axes,duals,tables,work,merge_pairs):
                 result[key] = result.get(key,0)^v
         work['multiplier_tables'] = len(tables)
         return {key:v for key,v in result.items() if v},constant,work

@@ -89,10 +89,9 @@ class ThreeSiteWindowTests(TestCase):
         for p, k in ((11, 1), (17, 3), (29, 6)):
             self.assertEqual(local_history_witness(p, k)['band_orbits'], [1, 2])
 
-    def test_displacement_transfer_and_its_spacing_boundary(self):
+    def test_displacement_transfer_and_fixed_order(self):
         self.assertEqual(len(displacement_identity()), 9)
         self.assertEqual(inventory_identity()['verified_identities_at_radices'], 78)
         self.assertEqual(ambiguous_history_witness(23, 1)['first_bits'], [87, 136])
-        for near, far in ((0, 4), (2, 3), (2, 9), (3, 3)):
-            blocks = tuple((b, b, b) for b in displaced_order(11, near, far))
-            self.assertIsNone(displaced_bit(blocks, 23, Work(None)))
+        blocks = tuple((b, b, b) for b in displaced_order(11, 3, 3))
+        self.assertIsNone(displaced_bit(blocks, 23, Work(None)))

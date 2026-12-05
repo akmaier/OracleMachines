@@ -34,8 +34,60 @@ def _certificate(marked, clean, carry, bits, n):
     return WindowCertificate(bit, min(center, modulus-center) >= n**4)
 
 
-def displaced_bit(blocks, p, work):
-    """Bit for a single displaced 111 among 000s, compared with its reflected position."""
+def displacement_coefficients(near, junction, cap):
+    """Marked, clean-sum and carry differences divided by the common low power.
+
+    Compare W(near,far) minus W(far,near). The effective junction distance is
+    max(1, half-far-1), including a displacement touching the middle seam.
+    """
+    rho = 4*cap*cap
+    triple = rho**3
+    off = triple-1
+    distance = min(near, junction)
+    left = cap-1
+    right = rho-1
+    diagonal = rho*cap
+
+    def quartic(h, cross, lower_quadratic):
+        middle_term = 2*h*distance*off**3 if distance == junction else 0
+        if distance != near:
+            return middle_term
+        # Linear off-diagonal and quadratic diagonal entries of P H P-transpose,
+        # where P is the upper flank followed by the lower inflation cap.
+        linear = 4*h*diagonal*left+cross*diagonal+h*right
+        top = 8*h*diagonal*left*right+2*cross*diagonal*right+h*right*right
+        bottom = 4*h*left*left+2*cross*left+lower_quadratic
+        mark_term = off*(top-triple*bottom-h*triple*off+(triple+1-2*near*off)*linear)
+        return mark_term+middle_term
+
+    carry = -cap*cap*rho*rho*off if near == distance else 0
+    return quartic(1, 2, 1), quartic(2, 3, 0), carry
+
+
+def displacement_bit_index(p, near, far, repeat, work):
+    """First differing bit from certified positions; the inflation can be given in binary."""
+    junction = max(1, (p-1)//2-far-1)
+    distance = min(near, junction)
+    work.charge(14+p.bit_length()+repeat.bit_length())
+    if near == 0 or near == junction:
+        valuation = 2*repeat
+    else:
+        # The interior coefficient and the mark's slope have valuation 1.
+        linear_valuation = (distance & -distance).bit_length()
+        valuation = linear_valuation
+        if near < junction:
+            valuation = min(linear_valuation, 2*repeat)
+            if linear_valuation == 2*repeat:
+                # Cancellation requires near >= 2**(2*repeat-1), so even this
+                # exact cap and coefficient have O(log p) bits.
+                work.charge(96)
+                coef = displacement_coefficients(near, junction, 1 << (repeat-1))[0]
+                valuation = (coef & -coef).bit_length()-1
+    return 2*repeat*(p*(1+distance)-3)+valuation
+
+
+def displaced_bit(blocks, p, work, repeat=1):
+    """First differing quartic bit at any odd inflation of a displaced layout."""
     half = (p-1)//2
     work.charge(6*p)
     if any(a != middle or b != middle for a, middle, b in blocks):
@@ -45,13 +97,9 @@ def displaced_bit(blocks, p, work):
     if len(left) != 1 or len(right) != 1:
         return None
     near, far = sorted((left[0], right[0]))
-    if near < 1 or far < near+2 or half-far-1 < near+2:
+    if near == far:
         return None
-    coefficient = 209412+87318*near
-    valuation = (coefficient & -coefficient).bit_length()-1
-    if 6*near+valuation >= 2*(p-3):
-        return None
-    return 2*p*(near+1)-6+valuation
+    return displacement_bit_index(p, near, far, repeat, work)
 
 
 def window_certificate(root, p, repeat, work, *, adjacent=False):
@@ -89,14 +137,15 @@ def window_certificate(root, p, repeat, work, *, adjacent=False):
         work.charge(72+bits.bit_length())
         marked, clean, carry = leading_differences(eta, imbalance, repeat)
         cert = _certificate(marked, clean, carry, bits, repeat*p*p)
-    if p == 7 and edge == len(core):
-        # All 33,808 nonfixed pairs in this chart have independent exact
-        # polynomial certificates for every odd inflation and outer width.
-        return WindowCertificate(cert.quartic_bit if cert else None, True)
-    if edge != len(core) or cert and (cert.every_outer_width or not adjacent):
+    if edge != len(core):
         return cert
+    if cert is not None:
+        if p == 7:
+            return WindowCertificate(cert.quartic_bit, True)
+        if cert.every_outer_width or not adjacent:
+            return cert
     flank = (root[-1], root[0])
-    check_displacement = cert is None and repeat == 1 and flank == (0, 1)
+    check_displacement = cert is None and flank == (0, 1)
     if adjacent or check_displacement:
         blocks = tuple(root[i-2:i+1] for i in range(p, p*p, p))
         work.charge(4*p)
@@ -105,12 +154,15 @@ def window_certificate(root, p, repeat, work, *, adjacent=False):
             blocks = tuple((1-b, 1-s, 1-a) for a, s, b in reversed(blocks))
             work.charge(5*p)
         if check_displacement:
-            bit = displaced_bit(blocks, p, work)
+            bit = displaced_bit(blocks, p, work, repeat)
             if bit is not None:
-                cert = WindowCertificate(bit, False)
-        if adjacent:
+                return WindowCertificate(bit, True)
+        if adjacent and p != 7:
             residues = adjacent_differences(flank, blocks, len(core), repeat, work)
             cert = _certificate(*residues, 2*bits, repeat*p*p) or cert
+    if p == 7:
+        # The complete homogeneous-core census covers every remaining pair here.
+        return WindowCertificate(cert.quartic_bit if cert else None, True)
     return cert
 
 

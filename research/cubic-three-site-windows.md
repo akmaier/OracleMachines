@@ -82,6 +82,8 @@ For any $k\ge1$ choose any prime $p\ge4k+17$. Set $o=k+4$ and compare the two ca
 
 ## Coverage and cost
 
+The displacement formula now covers close positions, every odd inflation and every balanced outer width. The follow-up also gives a two-exception counterexample with identical mismatch positions. [Complete single-displacement rule](cubic-inflated-displacements.md)
+
 At $p=7$ and fixed homogeneous lower core there are $\binom{14}{7}\binom63=68{,}640$ labeled orders. Exactly $2\cdot8^3=1{,}024$ are fixed under connector reflection. Every other order occurs in one pair. Of the 33,808 pairs, 15,840 have equal marked flanks, 6,720 have complementary flanks and nonzero $d$, and 11,248 tie on both leading counts. For every pair the replay constructs the mate, compares the bands, and checks the marked difference polynomial at all candidate physical roots. The latter requires 126,176 radices in total. The independent outer-width polynomial certificate starts its dominating tail at inflation one on 9,314 pairs and three on 24,494. The remaining smaller inflations passed their exact width tests. There were zero unresolved pairs. Reverse complementation covers the all-upper core as well. This census concerns a subset of the 353,364,984 ambiguous 49-pair bands. It costs 268,382,832 instrumented band, mate and transfer steps, in addition to enumeration and polynomial arithmetic. The live decoder stores the proved chart condition.
 
 | Shuffled graph, first representative | First differing bit | New steps from sites | Previous steps from sites |

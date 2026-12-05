@@ -327,9 +327,14 @@ def constructed_case(p, family):
     return flank, tuple(blocks)
 
 
-def physical_trial(p, family, factors, seed, invert, *, mixed=False, outer=()):
+def physical_trial(p, family, factors, seed, invert, *, mixed=False, outer=(), positions=None):
     work = Work(None)
-    flank, blocks = constructed_case(p, family)
+    if positions is None:
+        flank, blocks = constructed_case(p, family)
+    else:
+        assert family == 'displaced'
+        flank = (0, 1)
+        blocks = tuple((b, b, b) for b in displaced_order((p-1)//2, *positions))
     core = [1]*(p-3)
     if mixed:
         core[len(core)//2] = 0

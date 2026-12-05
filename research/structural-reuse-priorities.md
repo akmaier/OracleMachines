@@ -8,11 +8,17 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing clause overlap inside affine constraints
+## Current priority after testing trees of clause overlaps
+
+A maximum-weight spanning tree recognizes the entire family in which each assignment's failed residual clauses induce a connected subtree on the affine space. This counts growing SAT and UNSAT families with arbitrarily many simultaneous violations. Arbitrary 3-SAT still reduces into the region missed jointly by the exact tree, its positive lower bound and ordered witness path, fixed overlap caps and the seven root recognizers. The tree added zero archived source decisions. A cheaper single path using individual clause weights lifted two new SAT witnesses, bringing the selected-plan total to 59 of 87. Neither gain survived the three tested signed relabelings. [Tree criterion, hard remainder and archived results](affine-overlap-trees.md)
+
+**Next question.** Does one variable split expose different exact trees in its two slices? For each variable compare retaining a single root tree against allowing a different certified tree on each branch. Charge all candidate variables and both restrictions. Start with the 28 sources still undecided and the leaves relevant to the 14 UNSAT roots. Check any claimed refutation against the original CNF and any gained SAT witness on its original labels. Seek a growing family that requires the split or a reduction into the region still missed.
+
+## Earlier priority after testing clause overlap inside affine constraints
 
 The affine-conditioned order-two rule counts both SAT and UNSAT families with unbounded visible rank. Even when every residual pair can fail together, the true maximum overlap can stay at two as the number of clauses grows. A satisfiability-preserving encoding still puts arbitrary 3-SAT outside every fixed conditioned overlap cap and fixed first-pivot growth allowance. On the saved 87 sources and 106 distinct leaves this route adds zero direct decisions over ordinary order two. Case 1086 has a checked feasible triple. [Proof, counts, witnesses and controls](affine-clause-overlap.md)
 
-**Next question.** Can a tree on the residual clauses account for unbounded overlap? If the clauses falsified at any affine-feasible point induce a connected subtree whenever nonempty, subtracting the event sizes and adding intersections along tree edges gives an exact model count. Test whether a maximum-weight spanning tree with pair-intersection sizes as weights finds a valid tree whenever one exists. Charge both tree discovery and verification of the path condition. Try case 1086 and the other unresolved sources, preserving witnesses for each failed tree and comparing against both existing overlap routes.
+The tree test above resolves the question about unbounded overlap. In case 1086 one affine-feasible assignment separates failed clauses 0 and 26 by a satisfied clause on an optimal tree. This excludes every exact overlap tree for that source.
 
 ## Earlier priority after bounding the union of two SAT schemes
 
@@ -22,7 +28,7 @@ The two archived cases with a surviving projected equation motivated the affine-
 
 ## Parallel investigations
 
-Of the 87 sources with an open leaf, the selected plans already yield 56 checked original SAT witnesses. They yield 57 with order-three overlap. Case 1484 is the sole gain, and each of its 16 counted leaf models lifts to a distinct original model. A seven-variable truth-table terminal produces the same 57 source decisions. Case 742 already has a baseline witness on another branch. This leaves 30 sources without a decision, including all 14 archived UNSAT cases. For the UNSAT subset, determine which unresolved leaves actually need refutations to settle the roots and whether a shared refutation would settle several. [Partial-plan comparison and witnesses](claude-overlap-three-valued.md) · [Order-five replay](claude-overlap-order-five.md)
+Of the 87 sources with an open leaf, the selected plans already yield 56 checked original SAT witnesses. They yield 57 with order-three overlap. Case 1484 is the sole gain from that rule, and each of its 16 counted leaf models lifts to a distinct original model. A seven-variable truth-table terminal produces the same 57 source decisions. Case 742 already has a baseline witness on another branch. Adding indexed clause weights gives the 59 decisions reported above. For the 14 UNSAT sources, determine which unresolved leaves actually need refutations to settle the roots and whether a shared refutation would settle several. [Partial-plan comparison and witnesses](claude-overlap-three-valued.md) · [Order-five replay](claude-overlap-order-five.md)
 
 One global rule identifies the first separating quartic bit for every pair of exceptional positions, at every odd inflation and after acquisition from shuffled signed graphs. The original band and quartic also distinguish every subsequent odd repetition with a self-reverse-complement separator. At prime-square size $p^2$, even given all connector counts through length $k$, one histogram can conceal $\lfloor(p-1)/4\rfloor-k$ distinct required bit positions at any odd inflation. The decoder needs only the two coordinates once it has recognized the family. [All-size proof and measured work](cubic-inflated-displacements.md)
 

@@ -8,11 +8,17 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after locating the UNSAT frontier
+## Current priority after transporting SAT witnesses between encodings
+
+The original encodings gave three new SAT sources after one guessed bit and six after cyclic changes of variable order. Running the previous policies on the same four signed presentations and transporting the models already recovers nine. The full comparison recovers eleven, bringing coverage to 70 of 87. Six of the eleven have direct polynomial witness searches. On a growing family plain weights need exactly $n-4$ supplied bits, while one bit and binary equivalence suffice in every signed presentation. Finding independent components first lets that rule solve arbitrarily many blocks. A connected guarded construction still embeds arbitrary 3-SAT outside the bounded union of these witness and counting rules. [Threshold, remainder proof and source witnesses](hinted-clause-weights.md)
+
+**Next question.** Do unit propagation and fresh component discovery after a tentative assignment expose new independent decisions? Start with SAT cases 1337, 1371 and 1409, compare with the same candidate orders, signed presentations and witness-path budget, and count scans and model lifting. On the connected control, satisfying one redundant bridge exposes a new decomposition. Determine what happens when several such clauses share variables and whether a fixed number of rounds suffices. The parallel UNSAT investigation tests bounded nested failed-literal probing on its 15 required leaves.
+
+## Earlier priority after locating the UNSAT frontier
 
 The 14 open UNSAT sources need 15 distinct leaf refutations in the selected plans. Case 1227 needs two. Each other source needs one. Testing all 652 one-variable splits on those leaves yielded zero exact overlap trees in 1,304 branches, even with fresh affine extraction and tree discovery per branch. Other growing SAT and UNSAT families require just one split. For every fixed split depth and overlap cap, arbitrary 3-SAT still reduces outside the domain where these two terminal rules give a complete count. [Refutation sets, measured branches and fixed-depth obstruction](refutation-tree-splits.md)
 
-**Next question.** Can repeated failed-literal probing refute any of the 15 leaves at a fixed nesting depth? Compare ordinary unit propagation, failed-literal closure, and one further nesting level. Replay every forced literal and final conflict against the original leaf, charge failed attempts, and count root gains only when every required leaf is proved. For the 14 SAT sources still without a checked witness, the effect of one split on the witness routes remains to be measured.
+For the UNSAT comparison, replay every forced literal and final conflict against the original leaf, charge failed attempts, and count root gains only when every required leaf is proved. The SAT comparison above measures one split on the witness routes.
 
 ## Earlier priority after testing trees of clause overlaps
 

@@ -73,7 +73,8 @@ def clique_trials():
     return records
 
 
-def scramble(raw, seed):
+def signed_presentation(raw, seed):
+    """Return a shuffled CNF and its signed map from the original variable labels."""
     rng = random.Random(seed)
     names = sorted({abs(lit) for c in raw for lit in c})
     labels = rng.sample(range(11, 19 * len(names) + 11), len(names))
@@ -84,7 +85,11 @@ def scramble(raw, seed):
         rng.shuffle(row)
         result.append(row)
     rng.shuffle(result)
-    return result
+    return result, mapping
+
+
+def scramble(raw, seed):
+    return signed_presentation(raw, seed)[0]
 
 
 def truth(raw):

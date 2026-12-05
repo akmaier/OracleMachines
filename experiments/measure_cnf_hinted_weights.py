@@ -16,7 +16,7 @@ TREE = Path('experiments/results/cnf-affine-overlap-tree/summary.json')
 MODES = ('baseline', 'hint', 'quotient', 'rotate')
 
 
-def compare(raw, expected_root):
+def compare(raw, expected_root, *, search=first_model):
     inv = PolarityHornInventory(':memory:', **OPTIONS)
     try:
         discovery = inv.inspect(raw)
@@ -31,14 +31,14 @@ def compare(raw, expected_root):
         terminals = {}
         for mode in MODES:
             work = Counter()
-            direct = first_model(raw, mode, work)
+            direct = search(raw, mode, work)
             direct_work = dict(work)
             evaluation = Counter()
             model = direct
             before = inv.counts.copy()
             if model is None:
                 def terminal(cnf, counts):
-                    candidate = first_model(cnf, mode, work)
+                    candidate = search(cnf, mode, work)
                     if candidate is None:
                         candidate = overlap_model(cnf, 3, counts)
                     terminals[tuple(map(tuple, cnf)), mode] = candidate
@@ -58,7 +58,7 @@ def compare(raw, expected_root):
                 key = tuple(map(tuple, cnf))
                 for mode in MODES:
                     if (key, mode) not in terminals:
-                        terminals[key, mode] = first_model(cnf, mode, union_work)
+                        terminals[key, mode] = search(cnf, mode, union_work)
                     candidate = terminals[key, mode]
                     if candidate is not None:
                         return candidate

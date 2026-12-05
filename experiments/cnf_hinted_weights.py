@@ -5,14 +5,14 @@ from experiments.cnf_residual_dag import components, normalize, restrict
 from experiments.verify_partial_plan_models import checked_model
 
 
-def quotient_model(raw, work):
+def quotient_model(raw, work, *, weights=clause_weight_model):
     raw = tuple(map(tuple, raw))
     cnf, names = normalize(raw, work)
     evidence = discover_all(cnf, work)
     if not evidence:
-        return clause_weight_model(raw, work)
+        return weights(raw, work)
     target, aliases = check_blocks(cnf, evidence, work)
-    model = clause_weight_model(target, work)
+    model = weights(target, work)
     if model is None:
         return None
     result = {}
@@ -23,12 +23,12 @@ def quotient_model(raw, work):
     return checked_model(raw, result, work)
 
 
-def first_model(raw, mode, work):
+def first_model(raw, mode, work, *, weights=clause_weight_model):
     """Try the baseline, then at most two witness paths per active variable."""
     if mode not in ('baseline', 'rotate', 'hint', 'quotient'):
         raise ValueError(f'unknown witness policy {mode}')
     raw = tuple(map(tuple, raw))
-    model = clause_weight_model(raw, work)
+    model = weights(raw, work)
     if model is not None or mode == 'baseline':
         return model
     cnf, names = normalize(raw, work)
@@ -45,13 +45,13 @@ def first_model(raw, mode, work):
                 renumber = {v: j for j, v in enumerate(order, 1)}
                 renamed = [[renumber[abs(l)] if l > 0 else -renumber[-l] for l in c] for c in cnf]
                 work['order_relabel_literals'] += sum(map(len, cnf))
-                candidate = clause_weight_model(renamed, work)
+                candidate = weights(renamed, work)
                 if candidate is not None:
                     model = {v: candidate[j] for v, j in renumber.items()}
             else:
                 child = restrict(cnf, {i: bit}, work)
-                solve = quotient_model if mode == 'quotient' else clause_weight_model
-                model = solve(child, work)
+                model = (quotient_model(child, work, weights=weights) if mode == 'quotient'
+                         else weights(child, work))
                 if model is not None:
                     model[i] = bit
             if model is not None:

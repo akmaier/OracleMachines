@@ -8,11 +8,15 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after transporting SAT witnesses between encodings
+## Current priority after recovering all 73 archived SAT witnesses
+
+Unit propagation during weighted search recovered 1337, 1371 and 1409 on all four tested encodings, bringing coverage to 73 of 87. All 6,528 single-variable restrictions at the 17 remaining roots stayed connected. On constructed connected paths, recursive hints require unbounded depth, while a polynomial reduction to 2-SAT handles the same paths by certifying at most two boundary rows per block. Three unrestricted rows already encode graph 3-colorability. [Witnesses, depth proof and two-row reduction](propagated-weights-and-binary-blocks.md)
+
+**Next question.** Can we recognize a larger boundary relation given by a short 2-CNF, certify its projection and lift every chosen boundary assignment to an internal model within polynomial cost? Compare this with the two-row rule on growing connected families and on the archived remainder. All 14 outstanding archive sources are UNSAT. The separate refutation investigation targets their 15 distinct required leaves.
+
+## Earlier priority after transporting SAT witnesses between encodings
 
 The original encodings gave three new SAT sources after one guessed bit and six after cyclic changes of variable order. Running the previous policies on the same four signed presentations and transporting the models already recovers nine. The full comparison recovers eleven, bringing coverage to 70 of 87. Six of the eleven have direct polynomial witness searches. On a growing family plain weights need exactly $n-4$ supplied bits, while one bit and binary equivalence suffice in every signed presentation. Finding independent components first lets that rule solve arbitrarily many blocks. A connected guarded construction still embeds arbitrary 3-SAT outside the bounded union of these witness and counting rules. [Threshold, remainder proof and source witnesses](hinted-clause-weights.md)
-
-**Next question.** Do unit propagation and fresh component discovery after a tentative assignment expose new independent decisions? Start with SAT cases 1337, 1371 and 1409, compare with the same candidate orders, signed presentations and witness-path budget, and count scans and model lifting. On the connected control, satisfying one redundant bridge exposes a new decomposition. Determine what happens when several such clauses share variables and whether a fixed number of rounds suffices. The parallel UNSAT investigation tests bounded nested failed-literal probing on its 15 required leaves.
 
 ## Earlier priority after locating the UNSAT frontier
 

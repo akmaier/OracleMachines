@@ -142,8 +142,8 @@ def moment_orientations(depth, value, work):
     return tuple(signs) if delta == 0 else None
 
 
-def expand_orientations(signs, work):
-    word = ()
+def expand_orientations(signs, work, *, root=()):
+    word = root
     for sign in signs:
         a = int(sign < 0)
         work.charge(5*len(word)+5)

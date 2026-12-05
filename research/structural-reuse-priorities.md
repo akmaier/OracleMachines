@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after separating recursion depth from measurement precision
+## Current priority after recovering all separators over a fixed root
+
+The signed band and one fourth-order evaluation at $r=2$ determine at most one separator path per root orbit at every depth. Odd prime starting circumferences therefore have unique recovery. For 116 of the 388 tested composite root bands the same measurement also separates different roots at all depths. For all 388, two levels of prefix congruences exclude collisions through depth $2^{585}$. A 109,375-pair inverse picked one of 64 layouts within a budget that both enumerative baselines exhausted. [Proof, census and comparisons](cubic-fivefold-quartic-bits.md)
+
+**Next conjecture.** For the two 12-pair root orbits represented by `01001110000` and `01111011100`, the reachable fourth-order values stay disjoint at every positive depth. Test the depths still allowed by the power-of-two congruences against the same trace modulo powers of three. Enumerate reachable residue states for both roots under both separator choices. Check whether the reachable sets recur and whether any shared output has a depth compatible with the earlier congruences. Record the modulus, state count, work and memory. A shared residue leaves the exact question open. Verify any proposed exact collision by recomputing the two literal profiles.
+
+## Earlier priority after separating recursion depth from measurement precision
 
 For $n=5^d$ marked pairs on the pure fivefold diagonal, one coefficient with $O(\log n)$ bits recovers all $d-1$ free separator signs. A base-five decoder checks the diagonal in one pass and emits only the recovered orbit. With general roots, two distinct full profiles can share the entire diagonal and every Taylor coefficient at $r=1$ through any fixed degree, including after a further lift from distinct fine profiles. In an explicit family the first fourth-order difference has Taylor degree $k+6$ at $5(2^k+1)$ pairs for every even $k$. The evaluation at $r=2$ still separates each constructed pair. [All-size proofs, physical routes and matched budgets](cubic-fivefold-centered-moment.md)
 

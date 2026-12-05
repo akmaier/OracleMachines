@@ -6,6 +6,8 @@ The objects being distinguished are the closed signed profiles of the depth-one 
 
 ## Which inputs share the diagonal?
 
+The follow-up proves that evaluating the fourth-order row at $r=2$ recovers every separator over a fixed starting orbit, at any recursion depth. It also bounds the remaining ambiguity for composite roots. [Fourth-order inverse and cross-root bounds](cubic-fivefold-quartic-bits.md)
+
 Write $\phi_s(W)$ for five copies of the binary suffix $W$, with separators $0110$ for $s=+1$ and $1001$ for $s=-1$. Starting from the empty suffix, apply this rule $d$ times, using signs $s_0,\ldots,s_{d-1}$ from the innermost level out. The mark and suffix together contain $n=5^d$ pairs. Simultaneously negating all signs gives the reverse complement. Choosing $s_0=+1$ selects the lexicographically first representative.
 
 The five-copy variance argument forces every word with the observed diagonal to have this same decomposition. Recursing from the mark gives exactly $2^{d-1}$ orbits. The skew vanishes. At lag $0<h<n$, the directed crossing count is

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering all separators over a fixed root
+## Current priority after separating composite roots at every depth
+
+The band and one fourth-order measurement distinguish all balanced fivefold lifts over every starting circumference from 2 through 26, at every positive depth. This includes all 26,943 ambiguous root bands in that range and all 388 bands of the earlier sample. A fixed list of modular observations fails on an explicit four-switch family as the root grows, even at one lift. A bit whose position grows with the root size still distinguishes that pair. The signed-site decoder now acquires the band at the reduced root for general verified lifts. [All-depth certificates, growing-precision obstruction and matched costs](cubic-fivefold-root-residues.md)
+
+**Next conjecture.** The two ordinary four-switch roots on $6s$ pairs, $s\ge2$, have disjoint fourth-order values for every positive lift depth. The remaining cases require $2^{10s-3}\mid d$ and $s\equiv0,1,3\pmod5$. Use the polynomial in $5^{d-1}$ over a modulus chosen from the root size. For example, prime factors of $1+4^{6s}+\cdots+4^{24s}$ can make $4^{6s}$ have order five. Derive a test that works across an unbounded class in the remaining residues, including the cost of constructing the modulus and checking its factors. A second route is to show that refining the determinant congruence at successive separators forces the least admissible depth to exceed the prefix length at every level. Keep any common modular value as an open case until both exact traces can be checked.
+
+## Earlier priority after recovering all separators over a fixed root
 
 The signed band and one fourth-order evaluation at $r=2$ determine at most one separator path per root orbit at every depth. Odd prime starting circumferences therefore have unique recovery. For 116 of the 388 tested composite root bands the same measurement also separates different roots at all depths. For all 388, two levels of prefix congruences exclude collisions through depth $2^{585}$. A 109,375-pair inverse picked one of 64 layouts within a budget that both enumerative baselines exhausted. [Proof, census and comparisons](cubic-fivefold-quartic-bits.md)
 

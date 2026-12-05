@@ -7,7 +7,9 @@ from .cnf_cubic_fivefold_moment import (
     expand_orientations, fivefold_depth, is_layered_band, marked_moment,
     moment_from_slice, moment_orientations,
 )
-from .cnf_cubic_fivefold_quartic import recover_orientations
+from .cnf_cubic_fivefold_quartic import (
+    MARK, child, child_blocks, fine_matrix, recover_orientations, residue, residue_coefficients, trace_rows,
+)
 from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
 from .cnf_cubic_pair_run_lengths import marked_runs, separated_band_word
 from .cnf_cubic_pair_trace_rows import (
@@ -19,6 +21,26 @@ from .cnf_cubic_tile_words import tile_word
 
 def pair_letters(suffix):
     return (1, 1) + tuple(bit ^ offset for bit in suffix for offset in (0, 1))
+
+
+def band_from_word(word, sign, work):
+    """Build the observed signed band from oriented crossing counts using cyclic bit sets."""
+    n = len(word)+1
+    work.charge(20*n)
+    mask = (1 << n)-1
+    upper = sum((1-bit) << i for i, bit in enumerate(word, 1))
+    lower = upper ^ (mask-1)
+    crossings = [((((lower << h) & mask) | (lower >> (n-h))) & upper).bit_count() for h in range(1, n)]
+    ends = [1+b-a for a, b in zip(word, reversed(word))]
+    out = []
+    for j in range(n):
+        even = crossings[j] if j < n-1 else 0
+        if j:
+            even += crossings[j-1]+ends[j-1]
+        out.append(-4*sign*(n-int(j == 0)-even))
+        if j < n-1:
+            out.append(-4*sign*(2*crossings[j]+ends[j]))
+    return tuple(out)
 
 
 def reverse_complement(word):
@@ -456,13 +478,63 @@ def _layered_cycle_orbit(cycle, n, depth, work):
     return PairMarkOrbits(seam, (word,))
 
 
-def _prime_root_cycle_orbit(cycle, n, work):
-    """Certify a singleton quartic fiber from the layout of the actual signed sites."""
+def _four_switch_root_is_separated(fine, depth, work):
+    """Test the two 6m root orbits and their letter-exchanged band."""
+    m, remainder = divmod(len(fine)+1, 6)
+    if remainder or m < 2:
+        return False
+    work.charge(16*(len(fine)+1)+depth.bit_length())
+    roots = six_multiple_words(m)
+    if fine in roots:
+        valuation = (depth & -depth).bit_length()-1
+        return valuation < 10*m-3 or m % 5 in (2, 4)
+    # Both original endpoints are zero. The canonical representative of a
+    # letter-exchanged root is its reversal; the two-adic test always separates it.
+    return any(fine == root[::-1] for root in roots)
+
+
+def _composite_cycle_orbits(word, fine, outer_first, seam, work):
+    """Acquire the small root band and compute the exact lifted scalar only if needed."""
+    roots = recover_pair_mark_band(band_from_word(fine, seam, work), work)
+    if roots is None:
+        return None
+    depth = len(outer_first)
+    if len(roots.representatives) == 1:
+        return PairMarkOrbits(seam, (word,))
+    matrix = fine_matrix(fine, work)
+    width = 2*len(fine)
+    half = (5**depth-1)//2
+    work.charge(depth+len(fine)+3)
+    target = residue(residue_coefficients(matrix, width, work), half, width)
+    competing = []
+    # Canonicalizing the full word also canonicalizes its repeated fine
+    # prefix: the opposite orientation begins with the fine reverse complement.
+    for candidate in roots.representatives:
+        work.charge(len(fine)+8)
+        if candidate != fine:
+            coefficients = residue_coefficients(fine_matrix(candidate, work), width, work)
+            if residue(coefficients, half, width) == target:
+                competing.append(candidate)
+    if not competing:
+        return PairMarkOrbits(seam, (word,))
+    for sign in reversed(outer_first):
+        matrix = child(matrix, child_blocks(matrix, work), sign, work)
+    value = trace_rows(MARK, matrix, work)[2]
+    matches = _root_quartic_orbits(PairMarkOrbits(seam, tuple(competing)), depth, value, work)
+    if matches is None:
+        return PairMarkOrbits(seam, (word,))
+    work.charge((len(word)+1)*(len(matches.representatives)+1)*len(matches.representatives).bit_length())
+    return PairMarkOrbits(seam, tuple(sorted((word,)+matches.representatives)))
+
+
+def _lifted_cycle_orbits(cycle, n, work):
+    """Recover the complete quartic fiber when the actual signed sites expose a lift."""
     observed = _observed_cycle_word(cycle, n, work)
     if observed is None:
         return None
     seam, word = observed
     fine = word
+    outer_first = []
     while n % 5 == 0:
         m = n//5
         work.charge(3*n+8)
@@ -473,10 +545,12 @@ def _prime_root_cycle_orbit(cycle, n, work):
         if any(fine[j*m:(j+1)*m-1] != prefix for j in range(1, 5)):
             break
         n, fine = m, prefix
-    if len(fine) == len(word):
+        outer_first.append(1-2*a)
+    if not outer_first:
         return None
     if n > 2 and (n % 2 == 0 or _prime_power(n, work) != n):
-        return None
+        if not _four_switch_root_is_separated(fine, len(outer_first), work):
+            return _composite_cycle_orbits(word, fine, outer_first, seam, work)
     return PairMarkOrbits(seam, (word,))
 
 
@@ -495,7 +569,7 @@ def recover_pair_mark_cycle(cycle, work, *, centered=False):
         depth = fivefold_depth(n, work)
         observed = _layered_cycle_orbit(cycle, n, depth, work) if depth else None
     else:
-        observed = _prime_root_cycle_orbit(cycle, n, work) if n % 5 == 0 else None
+        observed = _lifted_cycle_orbits(cycle, n, work) if n % 5 == 0 else None
     if observed is not None:
         return observed
     band = band_from_cycle(cycle, work)

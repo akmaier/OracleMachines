@@ -11,31 +11,11 @@ from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
 from .cnf_cubic_tile_algebra import trace_polynomial
 from .cnf_cubic_tile_words import expand_trace
 from .cnf_cubic_pair_mark_decoder import (
-    _band_counts, _enumerate_orbits, _layer_from_table, decode_pair_measurements, next_layer_value, pair_letters, recover_pair_mark_band,
+    _band_counts, _enumerate_orbits, _layer_from_table, band_from_word, decode_pair_measurements, next_layer_value, pair_letters, recover_pair_mark_band,
     recover_pair_mark_slice, reverse_complement,
 )
 from .measure_cnf_cubic_marked_decoder import raw_profile_case
 from .measure_cnf_cubic_tile_words import matrix
-
-
-def band_from_word(word, sign, work):
-    """Independent forward calculation from oriented crossing counts using cyclic bit sets."""
-    n = len(word)+1
-    mask = (1 << n)-1
-    upper = sum((1-bit) << i for i, bit in enumerate(word, 1))
-    lower = upper ^ (mask-1)
-    crossings = [((((lower << h) & mask) | (lower >> (n-h))) & upper).bit_count() for h in range(1, n)]
-    ends = [1+b-a for a, b in zip(word, reversed(word))]
-    out = []
-    for j in range(n):
-        even = crossings[j] if j < n-1 else 0
-        if j:
-            even += crossings[j-1]+ends[j-1]
-        out.append(-4*sign*(n-int(j == 0)-even))
-        if j < n-1:
-            out.append(-4*sign*(2*crossings[j]+ends[j]))
-    work.charge(20*n)
-    return tuple(out)
 
 
 def physical_band(table, n):

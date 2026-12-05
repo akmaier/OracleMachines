@@ -6,6 +6,8 @@ For composite roots, we also certified disjoint outputs over two *different* roo
 
 ## A determinant removes all unknown outer choices from the low bits
 
+The follow-up certifies disjoint outputs at every positive depth for all 388 earlier root bands and for every root band through 26 pairs. It also proves a growing-precision obstruction on unbounded four-switch roots. [Cross-root certificates and their limits](cubic-fivefold-root-residues.md)
+
 Use $P=\left(\begin{smallmatrix}2&t\\0&1\end{smallmatrix}\right)$, $Q=P^T$, and write $M=QP$, $U=P^2$, $V=Q^2$, $z=t^2$. A fine suffix $W$ of $L$ bits has matrix $F=W(U,V)$ and determinant $x=4^L$. Its marked scalar is $[z^2]\operatorname{tr}(MF)=J_2(2)$. A lift repeats $W$ five times with separator bits $0110$ or $1001$. The full physical band recognizes that layout and forces the smaller band at every lift. [Five-copy characterization](cubic-pair-transition-rows.md)
 
 For any two-by-two matrices over the polynomial ring,

@@ -4,6 +4,8 @@ A centered odd inflation repeats each parent bit $r=2j+1$ times, prefixes $j$ ze
 
 This gives a second result about the outer balanced repetition. Take any parent with at most 24 pairs, inflate it by any positive odd factor, then interleave any odd number of copies using any self-reverse-complement separator. The child's signed band and one exact quartic identify exactly one layout, even with both factors, the separator and the root withheld. The same holds for any prime-sized root because its parent band already has one orbit. Both results concern the measured marked-cycle family. [Marked words and their observations](cubic-pair-mark-decoding.md) · [Outer repetition and carry equation](cubic-odd-copy-width-bound.md)
 
+The subsequent prime-square classification extends the complete finite root certificate through circumference 25 and gives an all-prime-square subclass with a proven first differing quartic bit. [Prime-square fibers](cubic-prime-square-fibers.md)
+
 ## Why an outside layout cannot enter the fiber
 
 On a cycle of $m$ pairs put $v_0=0$ at the mark and $v_i=+1$ for an upper letter or $-1$ for a lower letter. Write $Z_i=(v_i-v_{-i})/2$ and $S_i=(v_i+v_{-i})/2$. The band gives $Z$ and the autocorrelation of $v$. Since $Z$ is antisymmetric and $S$ symmetric, the mixed correlations cancel and the band gives the autocorrelation of $S$. It also fixes its support. Away from the mark, $|S_i|=1-|Z_i|$. [Signed-band identities](cubic-pair-mark-decoding.md#exact-ambiguity-of-the-diagonal)

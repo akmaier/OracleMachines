@@ -805,8 +805,65 @@ def _four_switch_root_is_separated(fine, depth, work):
     return fine in roots or any(fine == root[::-1] for root in roots)
 
 
+def _prime_square_band_mate(word, p, work):
+    """Other signed-band orbit of a visible word at odd prime-square circumference, if any."""
+    n = len(word)+1
+    sums = [0]*p
+    work.charge(6*n+3*p)
+    for i, bit in enumerate(word, 1):
+        sums[i % p] += 1-bit-word[-i]
+    if sums[0] or not any(sums) or any(total % p for total in sums):
+        return None
+    # Each nonzero mean is +/-1 and saturates its entire residue class.
+    # Negating the zero-mean part preserves its cyclic square and the known skew.
+    means = [total//p for total in sums]
+    work.charge(6*n)
+    mate = tuple(1-word[-i]-means[i % p] for i in range(1, n))
+    if mate == word:
+        return None
+    return min(mate, reverse_complement(mate))
+
+
+def _prime_square_cycle_orbits(seam, word, work):
+    n = len(word)+1
+    if n % 2 == 0:
+        return None
+    work.charge(2*n.bit_length()+4)
+    m = visible_root_size(word, work)
+    if m < n and (m == 1 or _prime_power(m, work) == m):
+        return PairMarkOrbits(seam, (word,))
+    p = isqrt(m)
+    if p < 3 or p*p != m or _prime_power(p, work) != p:
+        return None
+    repeat = n//m
+    work.charge(m)
+    mate = _prime_square_band_mate(word[repeat-1::repeat], p, work)
+    if mate is not None:
+        work.charge(8*(len(word)+1))
+        if repeat > 1:
+            work.charge(n)
+            mate = inflate(mate, repeat)
+        value = quartic_at_two(marked_runs(word), work)
+        if quartic_at_two(marked_runs(mate), work) == value:
+            return PairMarkOrbits(seam, tuple(sorted((word, mate))))
+    return PairMarkOrbits(seam, (word,))
+
+
+def _certified_square_seam(parent, root_size, work):
+    """Prime-square root with a balanced separator and equal end bits in both words."""
+    p = isqrt(root_size)
+    if p < 5 or p % 2 == 0 or p*p != root_size or _prime_power(p, work) != p:
+        return False
+    work.charge(5*root_size)
+    repeat = (len(parent)+1)//root_size
+    root = parent[repeat-1::repeat]
+    fine, seam = root[:p-1], root[p-1::p]
+    return (fine[0] == fine[-1] and seam[0] == seam[-1] and 2*sum(seam) == p-1
+            and all(root[i:i+p-1] == fine for i in range(p, root_size, p)))
+
+
 def _lifted_cycle_orbits(cycle, n, work):
-    """The signed sites expose the word. Check an all-size singleton family directly."""
+    """Use a visible word to recover the full measured fiber when its structure permits."""
     observed = _observed_cycle_word(cycle, n, work)
     if observed is None:
         return None
@@ -825,18 +882,20 @@ def _lifted_cycle_orbits(cycle, n, work):
             continue
         # All orders in either certified range have singleton fibers. Beyond
         # both ranges the observed separator can still certify its own period.
-        if copies == 5 or m <= 24:
+        if copies == 5 or m <= 25:
             return PairMarkOrbits(seam, (word,))
         D = 1 << (2*m)
         work.charge(7)
         if width_forces_unique_carry(D, copies) or _prime_power(m, work) == m:
             return PairMarkOrbits(seam, (word,))
         root_size = visible_root_size(parent, work)
-        if root_size < m and (root_size <= 24 or _prime_power(root_size, work) == root_size):
+        if root_size < m and (root_size <= 25 or _prime_power(root_size, work) == root_size):
+            return PairMarkOrbits(seam, (word,))
+        if _certified_square_seam(parent, root_size, work):
             return PairMarkOrbits(seam, (word,))
         if separator_period(D, sep, work) >= D//16:
             return PairMarkOrbits(seam, (word,))
-    return None
+    return _prime_square_cycle_orbits(seam, word, work)
 
 
 def recover_pair_mark_cycle(cycle, work, *, centered=False):

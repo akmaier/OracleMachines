@@ -111,6 +111,19 @@ def quartic_from_cycle(cycle, sign, work):
     return _quartic_from_weights(real, mixed, n, sign, work)
 
 
+def quartic_bit_from_cycle(cycle, sign, bit, work):
+    """Read one bit of a certified cycle's quartic, keeping residues through its division by 32."""
+    if len(cycle) < 16 or len(cycle) % 8 or sign not in (-1, 1) or type(bit) is not int or bit < 0:
+        return None
+    n = len(cycle)//8
+    if bit >= 2*n+4*(2*n).bit_length()+3:
+        return 0
+    mask = (1 << (bit+6))-1
+    real, mixed = _cycle_layer(cycle, 8, None, work, residue_mask=mask)
+    residue = _quartic_from_weights(real, mixed, n, sign, work, residue_mask=mask)
+    return None if residue is None else residue >> bit
+
+
 def moment_from_cycle(cycle, sign, work):
     """Eighth Taylor coefficient of the fourth-order row from an ordered signed cycle."""
     sites = len(cycle)
@@ -156,10 +169,10 @@ def band_from_cycle(cycle, work):
     return tuple(band)
 
 
-def _cycle_layer(cycle, zero_edges, digit_bits, work, *, taylor_bits=0):
+def _cycle_layer(cycle, zero_edges, digit_bits, work, *, taylor_bits=0, residue_mask=0):
     """Trace the two possible initial states, counting only the requested 00 edges."""
     real = mixed = 0
-    jet_mask = (1 << (6*taylor_bits))-1
+    mask = (1 << (6*taylor_bits))-1 if taylor_bits else residue_mask
     for initial in (0, 1):
         live = {(initial, 0): (1, 0)}
         for symbol in cycle:
@@ -181,9 +194,9 @@ def _cycle_layer(cycle, zero_edges, digit_bits, work, *, taylor_bits=0):
                     if symbol & 1:
                         a, b = -a, -b
                     nxt[1, zeros] = (a, b)
-            if taylor_bits:
+            if mask:
                 work.charge(4*len(nxt))
-                live = {k:(a & jet_mask,b & jet_mask) for k,(a,b) in nxt.items()}
+                live = {k:(a & mask,b & mask) for k,(a,b) in nxt.items()}
             else:
                 live = nxt
         a, b = live.get((initial, zero_edges), (0, 0))
@@ -192,8 +205,8 @@ def _cycle_layer(cycle, zero_edges, digit_bits, work, *, taylor_bits=0):
     return real, mixed
 
 
-def _quartic_from_weights(real, mixed, n, sign, work):
-    work.charge(12*n)
+def _quartic_from_weights(real, mixed, n, sign, work, *, residue_mask=0):
+    work.charge((15 if residue_mask else 12)*n)
     # P_n(a) = tr(K**n) when Delta=0 and d=-2. Keep P_n(1+u)
     # through u**2, using tr(K)=5+u and det(K)=4.
     older, current = (2, 0, 0), (5, 1, 0)
@@ -201,8 +214,13 @@ def _quartic_from_weights(real, mixed, n, sign, work):
         value, first, second = current
         older, current = current, (5*value-4*older[0], 5*first+value-4*older[1],
                                    5*second+first-4*older[2])
+        if residue_mask:
+            current = tuple(v & residue_mask for v in current)
     _, first, second = current
-    result, remainder = divmod(36*second+first-real-4*sign*mixed, 32)
+    numerator = 36*second+first-real-4*sign*mixed
+    if residue_mask:
+        numerator &= residue_mask
+    result, remainder = divmod(numerator, 32)
     return result if remainder == 0 and result >= 0 else None
 
 

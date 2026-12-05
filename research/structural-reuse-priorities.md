@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after counting complementary tile runs
+## Current priority after composing arbitrary tile words
+
+Four scalar transfer channels suffice for every switch pattern between a balanced tile and its complement. A fixed-length join table proves four necessary in the bilinear model. Even with this fixed width, $2^N$ length-$N$ prefixes give distinct continuation answers, and one rule generates exponentially many closed signed profiles. At 16 points, 16 more labels per background fit the cap. Two 12-tile words outside each other's rotation, reversal and complement classes have the same closed trace and different continuation answers. [Proofs, witnesses and budget comparisons](cubic-tile-words.md)
+
+**Next conjecture.** Recovering nested tile substitutions can reduce total work at the same four-channel width. For $A\mapsto AB,\ B\mapsto BA$, the new trace, determinant and mixed trace are $(q,d^2,p^2q-2p^2d+2d^2)$, since the last trace is $\operatorname{tr}(A^2B^2)$. Test growing words built by iterating this substitution, with block alignment and depth withheld, and a nearby word with a single changed tile. Compare recognition, seed construction, coefficient expansion and exact checking with the flat compiler. Track collisions of closed traces separately from equality under arbitrary continuation.
+
+## Earlier priority after counting complementary tile runs
 
 Both missed 16-point orbits now cost 3,577 steps against the 4,096 cap. A linear scan finds two runs of a balanced tile and its complement. At $4N$ sites one scalar recurrence generates exactly $1+2\lfloor N/2\rfloor$ distinct signed traces including the pure reference. Distinguishing adjacent run-length splits from coefficients at $z=1$ first requires Taylor order $4t-3$, where $t$ is the shorter run. [Proof, recognition costs and physical counts](cubic-block-runs.md)
 

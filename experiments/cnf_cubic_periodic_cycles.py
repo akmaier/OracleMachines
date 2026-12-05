@@ -11,6 +11,7 @@ from .cnf_cubic_cycle_intervals import interval_plan, interval_template
 from .cnf_cubic_block_runs import block_run_plan
 from .cnf_cubic_marked_cycles import two_mark_plan, two_mark_template
 from .cnf_cubic_shore_orbits import shore_orbit_plan
+from .cnf_cubic_tile_words import switched_tile_plan
 
 
 @dataclass(frozen=True)
@@ -170,7 +171,7 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
                         share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False,
                         cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False,
-                        run_powers=False):
+                        run_powers=False, tile_words=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -185,6 +186,19 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
         search = 0
         try:
             rep = repetition(word, work)
+            # Four switches on exactly four tiles force the alternating period-eight word.
+            if tile_words and len(word) % 4 == 0 and (len(word) > 16 or
+                    (len(word) == 16 and rep is not None and rep.defect is None and len(rep.segment) == 8)):
+                build = partial(switched_tile_plan, word, point_phase, chart[0], background, common)
+                choice = _price_candidates((("ordered tile word", build),), background, work.steps+1,
+                                           compile_limit, audit)
+                if choice is not None:
+                    tile_plan, _ = choice
+                    if best is None or tile_plan.states < best.states:
+                        best = tile_plan
+                    if compile_limit is not None and tile_plan.states <= compile_limit:
+                        compile_limit = best.states
+                        continue
             if rep is None:
                 run_builder = (partial(block_run_plan, word, background, common,
                                        point_phase=point_phase, clique=chart[0]) if run_powers else None)

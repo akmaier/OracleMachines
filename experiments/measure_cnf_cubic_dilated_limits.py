@@ -103,12 +103,12 @@ def promised_screen(band, tick, bits, work):
     return 0 if matches else 1
 
 
-def precision_trial(coarse, k):
+def precision_trial(coarse, k, expected_roots=4):
     expanded = tuple(int(coarse[j//k-1]) if j % k == 0 else 0 for j in range(1, (len(coarse)+1)*k))
     source, inverse, work = Work(None), Work(None), Work(None)
     band = band_from_word(expanded, -1, source)
     words = recover_pair_mark_band(band, inverse).representatives
-    assert len(words) == 4
+    assert len(words) == expected_roots
     charts = [root_interval(w, work) for w in words]
     intervals = []
     x = 4**len(expanded)

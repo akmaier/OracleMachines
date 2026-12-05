@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after ordering sparse dilations with growing precision
+## Current priority after recovering sparse roots by complementary lags
+
+The half-circumference conjecture fails. At every coarse size $23g$ an explicit pair first differs at order $14g$. Across all sparse coarse supports a pair of complementary quartic coefficients determines the two otherwise unknown bits at opposite sites modulo three. At sufficiently large spacing one inverse reads these coefficients from the root and a single fivefold lift, with every generating position and the separator withheld. On 2,898 root pairs it recovered and checked the layout in 105,448 steps. Both search baselines exhausted that budget. If both raw signed cycles are supplied, direct layout recovery wins on the shuffled control. [All-size construction, inverse, precision census and costs](cubic-complementary-lags.md)
+
+**Next conjecture.** At the smallest sparse spacing $k=2$, the root band, the root quartic, and one balanced first-lift quartic uniquely identify the coarse oriented support for all circumferences. Test both separator choices per root in the largest ambiguous fibers. Seek an exact collision or extract a carry recurrence that combines the complementary-lag residues with both separate integer observations. Start with the two 23-position pairs whose leading coefficients agree through order 13. At that spacing naive rounding already gives a wrong constant digit. Price candidate carries, intermediate integer widths and validation against an inner inverse given the identical observations. A failed rounding certificate alone leaves uniqueness unresolved.
+
+## Earlier priority after ordering sparse dilations with growing precision
 
 Two primitive roots have disjoint limiting quartic ranges at every spacing $k\ge2$ and run length $n\ge3$. Their gap is between one half and five halves of $(n-1)4^{-nk}$. A root-band scan and a compact transfer suffice with zero prefix refinement. One polynomial certificate also orders every four-root sparse dilation on coarse circumferences 21 and 24 at every spacing. Sixteen of the 172 families need $4k+O(1)$ binary fractional bits with exact rounding and $6k+O(1)$ bits of worst-case absolute accuracy. [Proofs, complete four-root census and matched budgets](cubic-dilated-limit-gaps.md)
 

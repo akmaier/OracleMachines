@@ -289,9 +289,8 @@ def _band_from_counts(sign, skew, crossings):
     return band
 
 
-def _sparse_subgroup_orbits(sign, skew, crossings, work):
-    """Compress suffix ones confined to a proper subgroup of the marked cycle."""
-    n = len(skew)
+def sparse_subgroup_stride(n, crossings, work):
+    """Find the support gcd from directed deficits of the sparse orientation."""
     ones = crossings[0]  # Lag one is outside every proper subgroup.
     work.charge(5)
     if not 0 < 2*ones <= n-1 or crossings[-1] != ones:
@@ -307,6 +306,16 @@ def _sparse_subgroup_orbits(sign, skew, crossings, work):
                 return None
     if stride == n or total != ones*(n-1-ones):
         return None
+    return stride
+
+
+def _sparse_subgroup_orbits(sign, skew, crossings, work):
+    """Compress suffix ones confined to a proper subgroup of the marked cycle."""
+    n = len(skew)
+    stride = sparse_subgroup_stride(n, crossings, work)
+    if stride is None:
+        return None
+    ones = crossings[0]
     size = n//stride
     if ones >= size:
         return ()

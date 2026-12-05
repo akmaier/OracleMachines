@@ -3,13 +3,12 @@ from argparse import ArgumentParser
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
-from itertools import groupby
 import json
 from math import factorial, gcd
 from pathlib import Path
 
 from .cnf_cubic_cross_components import Work
-from .cnf_cubic_dilated_limits import clean_score, sparse_transfer
+from .cnf_cubic_dilated_limits import clean_score, sparse_gaps, sparse_transfer
 from .cnf_cubic_fivefold_quartic import fine_matrix
 from .cnf_cubic_pair_mark_decoder import band_from_word, reverse_complement
 from .verify_cnf_cubic_fivefold_residues import small_fibers
@@ -23,12 +22,6 @@ def oriented_fibers(h):
             words = sorted(w for w in orientations if sum(w) == weight)
             if len(words) >= 4 and gcd(h, *(i for i, bit in enumerate(words[0], 1) if bit)) == 1:
                 yield words
-
-
-def sparse_gaps(word):
-    sites = [0]+[i for i, bit in enumerate(word, 1) if bit]
-    gaps = [b-a for a, b in zip(sites, sites[1:])]
-    return tuple((gap, sum(1 for _ in run)) for gap, run in groupby(gaps)), len(word)+1-sites[-1]
 
 
 def differences(values):

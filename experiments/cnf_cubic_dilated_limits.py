@@ -1,5 +1,6 @@
 """Limiting quartic ranges for two marked-cycle roots with equally spaced defects."""
 from dataclasses import dataclass
+from itertools import groupby
 
 from .cnf_cubic_fivefold_quartic import IDENTITY, LOWER, UPPER, multiply, trace_rows
 from .cnf_cubic_pair_mark_decoder import _checked_band_counts
@@ -40,6 +41,12 @@ def _power(matrix, count, work):
         if count:
             matrix = multiply(matrix, matrix, work)
     return IDENTITY if result is None else result
+
+
+def sparse_gaps(word):
+    sites = [0]+[i for i, bit in enumerate(word, 1) if bit]
+    gaps = [b-a for a, b in zip(sites, sites[1:])]
+    return tuple((gap, sum(1 for _ in run)) for gap, run in groupby(gaps)), len(word)+1-sites[-1]
 
 
 def sparse_transfer(q, gaps, tail, work):

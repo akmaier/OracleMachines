@@ -4,7 +4,8 @@ from itertools import product
 from math import isqrt
 
 from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
-from .cnf_cubic_pair_run_lengths import separated_band_word
+from .cnf_cubic_pair_run_lengths import marked_runs, separated_band_word
+from .cnf_cubic_pair_trace_rows import band_from_cycle, quartic_at_two, quartic_from_cycle, quartic_from_slice
 
 
 def pair_letters(suffix):
@@ -221,6 +222,49 @@ def _six_multiple_orbits(skew, crossings, work):
     return tuple(sorted(min(w, reverse_complement(w)) for w in words))
 
 
+def _fivefold_orbits(sign, skew, crossings, work):
+    """Invert the five-copy diagonal when the four inter-copy signs are balanced."""
+    n = len(skew)
+    m, remainder = divmod(n, 5)
+    if remainder or m < 2:
+        return None
+    work.charge(8)
+    if any(crossings[j*m-1] != 1 for j in range(1, 5)):
+        return None
+    work.charge(7*n)
+    if any(skew[h] != skew[h % m] or (h % m and crossings[h-1] != crossings[h % m-1])
+           for h in range(1, n)):
+        return None
+    inner_counts = []
+    for h in range(1, m):
+        value, residual = divmod(crossings[h-1]-2*(1+skew[h]), 5)
+        if residual or value < 0:
+            return None
+        inner_counts.append(value)
+    # Rebuild the smaller physical diagonal. Recursive decoding checks it.
+    smaller = []
+    for j in range(m):
+        even = inner_counts[j] if j < m-1 else 0
+        if j:
+            even += inner_counts[j-1]+1+skew[j]
+        smaller.append(4*sign*(even-m+int(j == 0)))
+        if j < m-1:
+            smaller.append(-4*sign*(2*inner_counts[j]+1+skew[j+1]))
+    inner = recover_pair_mark_band(smaller, work)
+    if inner is None:
+        return ()
+    words = set()
+    for fine in inner.representatives:
+        work.charge(16*n)
+        for a in (0, 1):
+            b = 1-a
+            word = (*fine, a, *fine, b, *fine, b, *fine, a, *fine)
+            words.add(min(word, reverse_complement(word)))
+    # Charge full-word comparisons even when their first letters differ.
+    work.charge(n*len(words)*(len(words)-1).bit_length())
+    return tuple(sorted(words))
+
+
 def recover_pair_mark_band(band, work):
     """List every matching orbit. Mixed and even lengths may require exponential trials."""
     if len(band) < 3 or len(band) % 2 == 0:
@@ -236,6 +280,9 @@ def recover_pair_mark_band(band, work):
     six_multiple = _six_multiple_orbits(skew, crossings, work)
     if six_multiple is not None:
         return PairMarkOrbits(sign, six_multiple)
+    fivefold = _fivefold_orbits(sign, skew, crossings, work)
+    if fivefold is not None:
+        return PairMarkOrbits(sign, fivefold) if fivefold else None
     word = separated_band_word(band, n, sign, work)
     if word is not None:
         return PairMarkOrbits(sign, (min(word, reverse_complement(word)),))
@@ -286,6 +333,43 @@ def recover_pair_mark_band(band, work):
             word = tuple(int(v < 0) for v in signs)
             words.add(min(word, reverse_complement(word)))
     return PairMarkOrbits(sign, tuple(sorted(words))) if words else None
+
+
+def recover_pair_mark_quartic(band, value, work):
+    """List the orbits sharing a signed diagonal and its quartic trace scalar at r=2."""
+    n = (len(band)+1)//2
+    if type(value) is not int or value < 0 or value.bit_length() > 2*n+4*(2*n).bit_length()+3:
+        return None
+    orbits = recover_pair_mark_band(band, work)
+    if orbits is None:
+        return None
+    words = []
+    for word in orbits.representatives:
+        work.charge(3*n)
+        if quartic_at_two(marked_runs(word), work) == value:
+            words.append(word)
+    return PairMarkOrbits(orbits.sign, tuple(words)) if words else None
+
+
+def recover_pair_mark_cycle(cycle, work):
+    """List marked orbits compatible with the two measurements on an ordered signed cycle."""
+    sites = len(cycle)
+    if sites < 16 or sites % 8:
+        return None
+    work.charge(6*sites)
+    if any(type(v) is not int or not 0 <= v < 4 for v in cycle):
+        return None
+    if any((v ^ cycle[i-1]) & 2 == 0 for i, v in enumerate(cycle)):
+        return None
+    band = band_from_cycle(cycle, work)
+    n = sites//8
+    work.charge(len(band))
+    total = sum(band)
+    if abs(total) != 4*(n*n-1):
+        return None
+    sign = -1 if total > 0 else 1
+    value = quartic_from_cycle(cycle, sign, work)
+    return recover_pair_mark_quartic(band, value, work)
 
 
 LAYER_PRIME = (1 << 61)-1
@@ -479,8 +563,19 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
             return None
         orbits = PairMarkOrbits(sign, (word,))
     matches = []
-    probe = _layer_from_table(coefficients, 4*n-4, work) if len(orbits.representatives) > 1 else None
+    probe = quartic = None
+    if len(orbits.representatives) > 1:
+        if n >= 10 and n % 5 == 0:
+            quartic = quartic_from_slice(coefficients, n, orbits.sign, work)
+            if quartic is None:
+                return None
+        else:
+            probe = _layer_from_table(coefficients, 4*n-4, work)
     for word in orbits.representatives:
+        if quartic is not None:
+            work.charge(3*n)
+            if quartic_at_two(marked_runs(word), work) != quartic:
+                continue
         if probe is not None and next_layer_value(word, orbits.sign, work) != probe:
             continue
         generated = zero_slice(pair_letters(word), orbits.sign, work)

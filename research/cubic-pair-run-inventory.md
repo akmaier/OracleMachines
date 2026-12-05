@@ -77,6 +77,7 @@ The complete divisor-fold enumeration found **exactly four** diagonal orbits in 
 
 A second search changed all occurrences of selected run lengths together. It tested 8,454 distinct primitive seeds at 43 circumferences from 15 to 84, certifying every orbit in each seed's diagonal. Some complete collisions persisted at 24 pairs. The largest complete fiber encountered was two orbits. Candidate groups that agreed on the inventory and numeric probes were checked in exact homogeneous coefficients. The maximum over unrestricted primitive inputs of growing size remains open. [Deformation bounds and witnesses](../experiments/results/cnf-cubic-pair-runs/deformations.json) · [Search implementation](../experiments/measure_cnf_cubic_pair_interleavings.py)
 
+The [transition-row census and five-copy inverse](cubic-pair-transition-rows.md) classify 1,460 whole primitive inventories and prove when one additional scalar distinguishes the two separators.
 
 ## Reproducing the measurements
 

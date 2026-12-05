@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after isolating primitive run orders
+## Current priority after recovering five-copy layouts
+
+A balanced five-copy diagonal forces the five-copy layout even when the description is withheld. A single fourth-order scalar distinguishes the two outer separator choices unless they already give the same orbit. At every odd prime inner size $m$, the same inverse distinguishes all $2^{m-1}$ resulting profiles at size $5m$. A full census of 1,460 primitive run inventories found 3,239 pairs still tied on the signed interval row. The fourth-order row separated 2,913, and every remaining pair shared the complete profile. The inventory and those first two rows suffice at arbitrary circumference for at most eight runs. [Closure proofs, census and matched budgets](cubic-pair-transition-rows.md)
+
+**Next conjecture.** A fourth-order measurement distinguishes all globally different complete profiles in a recursively fivefold diagonal. Begin with composite roots whose smaller diagonal has several fine orbits. The separator formula rules out a merger between the two expansions of a fixed fine orbit. Compare across different fine orbits, vary depth at fixed root, and record the first differing exact row whenever the scalar ties. Check whether a scalar tie already splits as a fourth-order polynomial. A pair still agreeing on the whole row but separated by a higher row would disprove the broader two-row conjecture. Search for a three-orbit complete fiber in the remaining ties. Measure the number of expanded candidates separately from the cost of the fixed-width recursion.
+
+## Earlier priority after isolating primitive run orders
 
 The full depth-one profile determines the multiset of lengths of the doubled cyclic word, whose only two odd runs meet at the mark. Dividing all run lengths by their gcd gives a unique primitive fiber of exactly the same cardinality. A fixed linear-work rule recovers the orbit from one physical diagonal when distinct lengths have isolated pair sums. At 87,666 pairs it recovered a shuffled ordering in 3,429,682 steps. Four- and sixteen-orbit diagonals produced by balanced interleaving split completely in the tested full profiles. The 8,454 primitive deformations tested had complete fibers of at most two orbits. [Run lengths, proof and measurements](cubic-pair-run-inventory.md)
 

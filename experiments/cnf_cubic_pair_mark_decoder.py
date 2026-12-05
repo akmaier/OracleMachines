@@ -19,6 +19,7 @@ from .cnf_cubic_pair_trace_rows import (
     band_from_cycle, moment_from_cycle, quartic_at_two, quartic_from_cycle, quartic_from_slice,
 )
 from .cnf_cubic_quartic_inverse import positive_parent, self_rc_parent
+from .cnf_cubic_three_site_windows import window_certificate
 from .cnf_cubic_tile_edits import first_pair_edit
 from .cnf_cubic_tile_words import tile_word
 
@@ -837,7 +838,10 @@ def _prime_square_cycle_orbits(seam, word, work):
         return None
     repeat = n//m
     work.charge(m)
-    mate = _prime_square_band_mate(word[repeat-1::repeat], p, work)
+    root = word[repeat-1::repeat]
+    if window_certificate(root, p, repeat, work) is not None:
+        return PairMarkOrbits(seam, (word,))
+    mate = _prime_square_band_mate(root, p, work)
     if mate is not None:
         work.charge(8*(len(word)+1))
         if repeat > 1:
@@ -850,7 +854,7 @@ def _prime_square_cycle_orbits(seam, word, work):
 
 
 def _certified_square_seam(parent, root_size, work):
-    """Prime-square root with a balanced separator and equal end bits in both words."""
+    """Check all-width certificates on the visible prime-square root."""
     p = isqrt(root_size)
     if p < 5 or p % 2 == 0 or p*p != root_size or _prime_power(p, work) != p:
         return False
@@ -858,8 +862,11 @@ def _certified_square_seam(parent, root_size, work):
     repeat = (len(parent)+1)//root_size
     root = parent[repeat-1::repeat]
     fine, seam = root[:p-1], root[p-1::p]
-    return (fine[0] == fine[-1] and seam[0] == seam[-1] and 2*sum(seam) == p-1
-            and all(root[i:i+p-1] == fine for i in range(p, root_size, p)))
+    if (fine[0] == fine[-1] and seam[0] == seam[-1] and 2*sum(seam) == p-1
+            and all(root[i:i+p-1] == fine for i in range(p, root_size, p))):
+        return True
+    window = window_certificate(root, p, repeat, work, adjacent=True)
+    return window is not None and window.every_outer_width
 
 
 def _lifted_cycle_orbits(cycle, n, work):

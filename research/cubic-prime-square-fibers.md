@@ -4,6 +4,8 @@ At circumference $p^2$ for any odd prime $p$, a visible marked layout has **at m
 
 For larger $p$ there is an all-size result for a particular family. Repeat a fine word of length $p-1$ with equal end bits, separating the copies by a balanced word of length $p-1$ that also has equal end bits. At any positive odd inflation $r$, the two compatible layouts agree on the lowest $r(2p-1)$ bits of their marked quartics and differ on the next bit. Any further odd repetition with a self-reverse-complement separator still has a unique measured layout. One rule therefore covers this family as size grows, even though no fixed number of low quartic bits identifies every member. Whether the exact quartic or the proposed parent statistic separates every band at larger prime squares remains open. [Definitions of the band and quartic](cubic-pair-mark-decoding.md) · [Records and exact certificates](../experiments/results/cnf-cubic-balanced-repetitions/prime-square-fibers.json)
 
+The follow-up resolves a 33,808-band family at 49 pairs and gives an explicit lower bound on the connector context needed by local counting rules. [Three-site connectors and their quartics](cubic-three-site-windows.md)
+
 ## The other orbit, if it exists
 
 Use signs $v_0=0$ at the mark and $v_i=1-2w_i$ elsewhere. Split $v=Z+S$ into its antisymmetric and symmetric parts under index negation. The band fixes $Z$, the support of $S$, and the cyclic convolution $S^2$. Reverse complementation takes $S$ to $-S$ and preserves $Z$. For two inequivalent compatible layouts define $P=(S+S')/2$ and $Q=(S-S')/2$. These are nonzero symmetric vectors with disjoint supports, zero at the mark, and $PQ=0$ in the rational cyclic polynomial ring.

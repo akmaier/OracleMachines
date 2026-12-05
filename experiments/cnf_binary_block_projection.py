@@ -1,5 +1,6 @@
 """Recover extended 2-CNF boundary relations and compose them with certified two-row blocks."""
 from experiments.cnf_binary_block_join import local_rows, partition_blocks, solve_outer
+from experiments.cnf_horn_boundary_hull import block_flips, boundary_hull, extend_horn_blocks
 from experiments.cnf_residual_dag import normalize
 from experiments.verify_partial_plan_models import checked_model
 
@@ -90,7 +91,8 @@ def project_binary(core, ports, work):
     return tuple(sorted(clauses))
 
 
-def projected_block_join(raw, work, *, materialize=False, allow_rows=True, recovery=None):
+def projected_block_join(raw, work, *, materialize=False, allow_rows=True, recovery=None,
+                         horn_hulls=False):
     """Return (SAT, model), (UNSAT, None), or (UNKNOWN, None) from the raw CNF alone."""
     raw = tuple(map(tuple, raw))
     cnf, labels = normalize(raw, work)
@@ -104,6 +106,7 @@ def projected_block_join(raw, work, *, materialize=False, allow_rows=True, recov
     row_choices = {}
     extend = []
     repairs = []
+    horn_extensions = []
     for i, block in enumerate(internal):
         core = fold_to_binary(block, work)
         if core is None and recovery is not None:
@@ -125,11 +128,20 @@ def projected_block_join(raw, work, *, materialize=False, allow_rows=True, recov
             work['relation_clauses'] += len(relation)
             work['relation_literals'] += sum(map(len, relation))
             continue
-        if not allow_rows:
-            return None, None
-        rows = local_rows(block, groups[i], ports[i], work)
+        rows = local_rows(block, groups[i], ports[i], work) if allow_rows else None
         if rows is None:
-            return None, None
+            if not horn_hulls:
+                return None, None
+            block = tuple(block)
+            flips = block_flips(block, work)
+            if flips is None:
+                return None, None
+            hull = boundary_hull(block, ports[i], flips, work)
+            if hull is None:
+                return False, None
+            links.extend(hull)
+            horn_extensions.append((block, sorted(ports[i]), flips))
+            continue
         if not rows:
             return False, None
         selector = len(labels)+i+1
@@ -162,6 +174,8 @@ def projected_block_join(raw, work, *, materialize=False, allow_rows=True, recov
         work['extension_pins'] += len(pins)
     for selector, rows in row_choices.items():
         assignment.update(rows[int(assignment.get(selector, False))])
+    if not extend_horn_blocks(horn_extensions, assignment, work):
+        return None, None
     for clause, pivot in reversed(repairs):
         work['repair_check_literals'] += len(clause)
         if not any(assignment.get(abs(l), False) == (l > 0) for l in clause):

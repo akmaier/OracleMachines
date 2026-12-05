@@ -1,6 +1,6 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-05. The investigation now studies finite, reusable
+Updated 2026-12-06. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering binary clauses and private models
+## Current priority after composing Horn and affine block methods
+
+Choosing a method per block settled all 18 mixed-cycle presentations. Both standalone routes declined them. For every fixed failed-literal probing depth there are odd mixed cycles that the combined rule refutes and the specified earlier union misses. The Horn-only rule's UNSAT answers, in contrast, are already covered by complete level-2 probing. A three-port clause admits every binary pin pattern, and a reduction from 3-SAT puts both verdicts inside the new compiler's UNKNOWN region. The 87-source archive gained no new direct decision. [Constructions, proof and measurements](horn-boundary-hulls.md)
+
+**Next question.** Can exact messages across single binary bridges solve networks of locally tractable blocks whose individual port relations are genuinely non-binary? Start with a forest of blocks, reconstruct full models on the downward pass, then close one cycle and measure the cost of the boundary information needed. Include higher-arity clauses, signed shuffles and occurrence-copy controls that defeat the binary hull.
+
+## Earlier priority after recovering binary clauses and private models
 
 The previous block rule declined all 48 cycle presentations without a complementary clause pair. Checking implied binary clauses and reconstructing private variables decided 42 of them and all 24 irregular presentations. The six remaining cycles have the same binary boundary relation as accepted cases. The new proof tests miss the contradiction that establishes it. All 12 graph-color controls also remain open under this rule. On the historical archive, direct block coverage stayed at 29 of 87. [Proofs, checks and costs](repairable-binary-interfaces.md)
 

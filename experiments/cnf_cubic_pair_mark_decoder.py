@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from itertools import product
 from math import gcd, isqrt
 
+from .cnf_cubic_balanced_repetitions import carry_candidates, parent_from_carry
 from .cnf_cubic_fivefold_moment import (
     expand_orientations, fivefold_depth, is_layered_band, marked_moment,
     moment_from_slice, moment_orientations,
@@ -613,6 +614,55 @@ def _quartic_from_chart(chart, sign, value, work):
     return PairMarkOrbits(sign, (word,))
 
 
+def _balanced_repetition_chart(counts, work, copy_counts=None):
+    sign, skew, crossings = counts
+    n = len(skew)
+    for copies in (range(3, n//2+1, 2) if copy_counts is None else copy_counts):
+        m, rem = divmod(n, copies)
+        work.charge(2)
+        if rem or m < 2:
+            continue
+        work.charge(4*copies)
+        if any(skew[h*m] == 0 for h in range(1, copies//2+1)):
+            continue
+        sep = tuple(int(skew[h*m] < 0) for h in range(1, copies))
+        if not _coarse_crossings_match(sep, crossings, m, work) or not _repeated_lags(skew, crossings, m, work):
+            continue
+        inner = []
+        work.charge(7*m)
+        for j in range(1, m):
+            t, remainder = divmod(crossings[j-1]-(copies//2)*(1+skew[j]), copies)
+            if t < 0 or remainder:
+                break
+            inner.append(t)
+        else:
+            return sep, skew[:m], inner
+    return None
+
+
+def _repetition_quartic(chart, sign, value, work):
+    sep, skew, crossings = chart
+    m = len(skew)
+    inner_band = tuple(_band_from_counts(sign, skew, crossings))
+    carries, s, y = carry_candidates(skew, crossings, value, sep, work)
+    # A range length need not fit in a machine word. Both arms are complete.
+    count = max(0, (carries.stop-carries.start+carries.step-1)//carries.step)
+    if count > 1 << (m-1):
+        parents = product((0, 1), repeat=m-1)
+    else:
+        parents = (parent_from_carry(m, h, s, y, work) for h in carries)
+    words = set()
+    for parent in parents:
+        if parent is None or band_from_word(parent, sign, work) != inner_band:
+            continue
+        word = parent+tuple(bit for v in sep for bit in (v, *parent))
+        work.charge(7*(len(word)+1))
+        if quartic_at_two(marked_runs(word), work) == value:
+            words.add(min(word, reverse_complement(word)))
+    work.charge(4*m+len(skew)*(len(sep)+1)*len(words)*len(words).bit_length())
+    return PairMarkOrbits(sign, tuple(sorted(words))) if words else None
+
+
 def recover_pair_mark_quartic(band, value, work):
     """List all orbits sharing a signed diagonal and its quartic trace scalar at r=2."""
     n = (len(band)+1)//2
@@ -624,6 +674,9 @@ def recover_pair_mark_quartic(band, value, work):
     chart = _five_copy_chart(*counts, work)
     if chart is not None:
         return _quartic_from_chart(chart, counts[0], value, work)
+    repeated = _balanced_repetition_chart(counts, work)
+    if repeated is not None:
+        return _repetition_quartic(repeated, counts[0], value, work)
     roots = _orbits_from_counts(band, counts, work, fivefold=False)
     return _root_quartic_orbits(roots, 0, value, work)
 
@@ -739,19 +792,27 @@ def _four_switch_root_is_separated(fine, depth, work):
     return fine in roots or any(fine == root[::-1] for root in roots)
 
 
+_CERTIFIED_ODD_COPIES = (5,) + tuple(q for q in range(3, 24, 2) if q != 5)
+
+
 def _lifted_cycle_orbits(cycle, n, work):
-    """The signed sites expose the word. Five repeated copies certify a singleton quartic fiber."""
+    """The signed sites expose the word. Check an all-size singleton family directly."""
     observed = _observed_cycle_word(cycle, n, work)
     if observed is None:
         return None
     seam, word = observed
-    m = n//5
-    parent = word[:m-1]
-    separator = tuple(word[j*m-1] for j in range(1, 5))
-    work.charge(2*n+3)
-    if _five_copies(parent, separator) != word:
-        return None
-    return PairMarkOrbits(seam, (word,))
+    for copies in _CERTIFIED_ODD_COPIES:
+        m, rem = divmod(n, copies)
+        if rem:
+            continue
+        parent = word[:m-1]
+        sep = tuple(word[j*m-1] for j in range(1, copies))
+        work.charge(2*n+3)
+        if copies != 5 and sep != reverse_complement(sep):
+            continue
+        if all(word[j*m:j*m+m-1] == parent for j in range(1, copies)):
+            return PairMarkOrbits(seam, (word,))
+    return None
 
 
 def recover_pair_mark_cycle(cycle, work, *, centered=False):
@@ -769,7 +830,7 @@ def recover_pair_mark_cycle(cycle, work, *, centered=False):
         depth = fivefold_depth(n, work)
         observed = _layered_cycle_orbit(cycle, n, depth, work) if depth else None
     else:
-        observed = _lifted_cycle_orbits(cycle, n, work) if n % 5 == 0 else None
+        observed = _lifted_cycle_orbits(cycle, n, work) if any(n % q == 0 for q in _CERTIFIED_ODD_COPIES) else None
     if observed is not None:
         return observed
     band = band_from_cycle(cycle, work)
@@ -969,7 +1030,14 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
             if counts is None:
                 return None
             chart = _five_copy_chart(*counts, work)
-            if chart is None:
+            repeated = _balanced_repetition_chart(counts, work) if chart is None else None
+            if repeated is not None:
+                value = quartic_from_slice(coefficients, n, counts[0], work)
+                if value is None:
+                    return None
+                orbits = _repetition_quartic(repeated, counts[0], value, work)
+                quartic_checked = True
+            elif chart is None:
                 orbits = _orbits_from_counts(band, counts, work, fivefold=False)
             elif chart.unique_child:
                 orbits = PairMarkOrbits(counts[0], (chart.unique_child,))

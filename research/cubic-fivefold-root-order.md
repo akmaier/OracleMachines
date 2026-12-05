@@ -102,6 +102,8 @@ At depth five the first-root baseline examined 32 leaves. After shared band work
 
 Two negative controls delimit the result. At $s=2,d=2$, paths $(+,+)$ and $(-,+)$ over $A$ share the same 16-bit prefix, 39,160, and differ in their exact quartics. On another common band, the 10-pair roots 000101000 and 010000010 reverse order between the all-positive paths at depths one and two. Applying the permanent-order interval criterion to every ambiguous band at circumferences 5 through 20 certified 1,966 of 2,131 pairs and left 165 inconclusive. The modular census had already established disjointness on these bands. A next question is whether each such pair admits an eventual fixed order, allowing an initial segment with reversals. Overlapping intervals alone do not witness a collision.
 
+The [eventual-order analysis](cubic-fivefold-eventual-order.md) resolves all 165 inconclusive pairs, extends the complete census through 28 pairs, and exhibits a primitive family whose first reversal can occur arbitrarily late.
+
 Reproduce the certificate, archive and focused regressions from the repository root.
 
     python3 -m experiments.measure_cnf_cubic_fivefold_order /tmp/fivefold-order.json

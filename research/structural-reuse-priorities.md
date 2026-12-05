@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after separating four-switch roots at every size and depth
+## Current priority after finding a root-size-dependent reversal depth
+
+On 136,166 root pairs through circumference 28, the quartic ranges at every positive fivefold depth are strictly ordered. Exactly 5,833 pairs reverse once. An explicit family with two root orbits on $7k$ pairs stabilizes after a depth linear in $k$. At 1,792 root pairs the reversal occurs at depth 440. A single formula predicts that switch, and a generic subgroup inverse recovers both roots from the signed band with their positions withheld. The minimum and maximum limiting quartic densities follow constant separator choices after at most two startup levels. On a five-level refinement, following the extremal paths used 10 child products in place of 62. [Proofs, census and matched-budget controls](cubic-fivefold-eventual-order.md)
+
+**Next conjecture.** Every pair of distinct fivefold-primitive roots on a common band has disjoint closed intervals between its minimum and maximum limiting quartic densities. Compare the constant-tail extrema of the closest composite roots, including sparse embeddings and bands with four or more root orbits. Seek an explicit interleaving by certifying both opposite endpoint comparisons, or derive a strict separation bound for an unbounded family of root bands. Touching enclosures are inconclusive. Record the prefix length and cost needed for a positive separation or a witness, and whether the certified depth bound grows faster than linearly in the root size when refinement is necessary.
+
+## Earlier priority after separating four-switch roots at every size and depth
 
 Every balanced fivefold lift of the second ordinary four-switch root has a larger quartic measurement than every lift of the first on the same band, at every positive depth and root size. The gap already separates the leading 23 bits in a 37,500-pair trial whose full quartic had 75,025 bits. Recovering the root used 3,282 steps after common band inversion, against 20,267 for a compact search granted the same uniqueness promise. A shallow search sometimes wins. [All-size proof, costs and negative controls](cubic-fivefold-root-order.md)
 

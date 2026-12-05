@@ -1,7 +1,7 @@
 """Decode the BB mark followed by AB/BA pairs from signed cycle profiles."""
 from dataclasses import dataclass
 from itertools import product
-from math import isqrt
+from math import gcd, isqrt
 
 from .cnf_cubic_fivefold_moment import (
     expand_orientations, fivefold_depth, is_layered_band, marked_moment,
@@ -273,16 +273,64 @@ def _fivefold_inner_band(sign, skew, crossings, work):
         if residual or value < 0:
             return None
         inner_counts.append(value)
-    # Rebuild the smaller physical diagonal. Recursive decoding checks it.
-    smaller = []
+    return _band_from_counts(sign, skew[:m], inner_counts)
+
+
+def _band_from_counts(sign, skew, crossings):
+    m = len(skew)
+    band = []
     for j in range(m):
-        even = inner_counts[j] if j < m-1 else 0
+        even = crossings[j] if j < m-1 else 0
         if j:
-            even += inner_counts[j-1]+1+skew[j]
-        smaller.append(4*sign*(even-m+int(j == 0)))
+            even += crossings[j-1]+1+skew[j]
+        band.append(4*sign*(even-m+int(j == 0)))
         if j < m-1:
-            smaller.append(-4*sign*(2*inner_counts[j]+1+skew[j+1]))
-    return smaller
+            band.append(-4*sign*(2*crossings[j]+1+skew[j+1]))
+    return band
+
+
+def _sparse_subgroup_orbits(sign, skew, crossings, work):
+    """Compress suffix ones confined to a proper subgroup of the marked cycle."""
+    n = len(skew)
+    ones = crossings[0]  # Lag one is outside every proper subgroup.
+    work.charge(5)
+    if not 0 < 2*ones <= n-1 or crossings[-1] != ones:
+        return None
+    stride = n
+    total = 0
+    for lag, value in enumerate(crossings, 1):
+        work.charge(4)
+        total += value
+        if value != ones:
+            stride = gcd(stride, lag)
+            if value > ones or stride == 1:
+                return None
+    if stride == n or total != ones*(n-1-ones):
+        return None
+    size = n//stride
+    if ones >= size:
+        return ()
+    work.charge(10*size)
+    band = _band_from_counts(sign, skew[::stride], crossings[stride-1::stride])
+    inner = recover_pair_mark_band(band, work)
+    if inner is None:
+        return ()
+    orientations = set()
+    for word in inner.representatives:
+        work.charge(5*size)
+        for orientation in (word, reverse_complement(word)):
+            if sum(orientation) == ones:
+                orientations.add(orientation)
+    work.charge(size*len(orientations)*len(orientations).bit_length())
+    words = []
+    for orientation in sorted(orientations):
+        # Inserting common zeros preserves order. Both outer end bits are zero,
+        # so the expanded word is already its orbit's first representative.
+        work.charge(2*n+size)
+        expanded = [0]*(n-1)
+        expanded[stride-1::stride] = orientation
+        words.append(tuple(expanded))
+    return tuple(words)
 
 
 def _fivefold_orbits(sign, skew, crossings, work):
@@ -336,6 +384,9 @@ def _orbits_from_counts(band, counts, work, *, fivefold):
     word = separated_band_word(band, n, sign, work)
     if word is not None:
         return PairMarkOrbits(sign, (min(word, reverse_complement(word)),))
+    subgroup = _sparse_subgroup_orbits(sign, skew, crossings, work)
+    if subgroup is not None:
+        return PairMarkOrbits(sign, subgroup) if subgroup else None
     free = skew[1:n//2+1].count(0)
     p = _prime_power(n, work) if n % 2 and free > 1 else None
     if p is None:

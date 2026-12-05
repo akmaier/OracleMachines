@@ -65,8 +65,8 @@ def root_interval(word, work):
     return RootInterval(pairs, scores[0], scores[1]+scores[2], _inverse_radius(runs, work))
 
 
-def permanent_order(left, right):
-    """Compare log-trace intervals at every positive depth. Zero is inconclusive."""
+def eventual_order(left, right):
+    """Return (order, first certified depth) for the entire tail, or (0, None)."""
     if left.pairs != right.pairs:
         raise ValueError('root circumferences differ')
     determinant = 1 << (2*(left.pairs-1))
@@ -74,11 +74,35 @@ def permanent_order(left, right):
     slope = (right.separators-left.separators)*determinant
     error = 20*(left.inverse_radius**4+right.inverse_radius**4)*left.denominator
     for orientation in (1, -1):
-        # Center difference minus the two radii is affine in copies.
-        # A nonnegative slope and a positive value at five suffice.
-        if orientation*slope >= 2*error and orientation*(mark+2*slope) > 5*error:
-            return orientation
-    return 0
+        # Twice the oriented center difference minus the two radii is affine in copies.
+        rate = orientation*slope-2*error
+        offset = orientation*(2*mark-slope)
+        if rate < 0 or (rate == 0 and offset <= 0):
+            continue
+        required = 1 if rate == 0 else (-offset)//rate+1
+        copies, depth = 5, 1
+        while copies < required:
+            copies *= 5
+            depth += 1
+        return orientation, depth
+    return 0, None
+
+
+def permanent_order(left, right):
+    """Compare log-trace intervals at every positive depth. Zero is inconclusive."""
+    orientation, depth = eventual_order(left, right)
+    return orientation if depth == 1 else 0
+
+
+def seven_block_order(scale, depth):
+    """Sign of quartic(B)-quartic(A) for supports scale*{1,2,6} and scale*{2,3,4}."""
+    if type(scale) is not int or scale < 2 or type(depth) is not int or depth < 1:
+        raise ValueError('expected integer scale >= 2 and positive integer depth')
+    z = 1 << (2*scale)
+    cutoff = (4*z*z+10*z+7)//24
+    if depth >= cutoff.bit_length():
+        return 1
+    return 1 if 5**depth > cutoff else -1
 
 
 def lifted_quadratic(root, depth, work):

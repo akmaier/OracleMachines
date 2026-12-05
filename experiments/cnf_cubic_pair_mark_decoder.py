@@ -8,8 +8,9 @@ from .cnf_cubic_fivefold_moment import (
     moment_from_slice, moment_orientations,
 )
 from .cnf_cubic_fivefold_quartic import (
-    MARK, child, child_blocks, fine_matrix, recover_orientations, residue, residue_coefficients, trace_rows,
+    MARK, child, child_blocks, recover_orientations, residue, residue_coefficients, run_matrix, trace_rows, word_runs,
 )
+from .cnf_cubic_fivefold_order import lifted_quadratic, root_interval
 from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
 from .cnf_cubic_pair_run_lengths import marked_runs, separated_band_word
 from .cnf_cubic_pair_trace_rows import (
@@ -427,6 +428,54 @@ def recover_pair_mark_quartic(band, value, work):
     return _root_quartic_orbits(roots, depth, value, work)
 
 
+@dataclass(frozen=True)
+class PairMarkRootScreen:
+    """Roots still possible at the supplied precision. An interval overlap is inconclusive."""
+    sign: int
+    depth: int
+    possible_roots: tuple
+
+
+def screen_pair_mark_quartic_prefix(band, high, omitted_bits, work):
+    """Screen roots using the signed band and floor(J2(2) / 2**omitted_bits)."""
+    n = (len(band)+1)//2
+    limit = 2*n+4*(2*n).bit_length()+3
+    if type(high) is not int or high < 0 or type(omitted_bits) is not int or omitted_bits < 0:
+        return None
+    if high and high.bit_length()+omitted_bits > limit:
+        return None
+    # Once the bin covers all possible quartics, extra omitted bits add no information.
+    omitted_bits = min(omitted_bits, limit)
+    roots, depth = _quartic_roots(band, work)
+    if roots is None:
+        return None
+    if not depth:
+        possible = []
+        for word in roots.representatives:
+            work.charge(3*n)
+            if quartic_at_two(marked_runs(word), work) >> omitted_bits == high:
+                possible.append(word)
+        return PairMarkRootScreen(roots.sign, depth, tuple(possible))
+    if len(roots.representatives[0])+1 < 5:
+        return PairMarkRootScreen(roots.sign, depth, roots.representatives)
+    quadratic = lifted_quadratic(roots.representatives[0], depth, work)
+    work.charge(13)
+    constant = (1 << (2*n))+1
+    lower = 2*constant*(high << omitted_bits)-quadratic**2
+    upper = lower+2*constant*((1 << omitted_bits)-1)
+    denominator = 2*constant**2
+    copies = 5**depth
+    possible = []
+    for word in roots.representatives:
+        chart = root_interval(word, work)
+        small, large = chart.bounds(copies)
+        scale = chart.denominator << (2*(chart.pairs-1))
+        work.charge(24)
+        if upper*scale >= small*denominator and lower*scale <= large*denominator:
+            possible.append(word)
+    return PairMarkRootScreen(roots.sign, depth, tuple(possible))
+
+
 def _moment_orbit(depth, sign, value, work):
     signs = moment_orientations(depth, value, work)
     if signs is None:
@@ -483,14 +532,11 @@ def _four_switch_root_is_separated(fine, depth, work):
     m, remainder = divmod(len(fine)+1, 6)
     if remainder or m < 2:
         return False
-    work.charge(16*(len(fine)+1)+depth.bit_length())
+    if depth < 1:
+        return False
+    work.charge(16*(len(fine)+1))
     roots = six_multiple_words(m)
-    if fine in roots:
-        valuation = (depth & -depth).bit_length()-1
-        return valuation < 10*m-3 or m % 5 in (2, 4)
-    # Both original endpoints are zero. The canonical representative of a
-    # letter-exchanged root is its reversal; the two-adic test always separates it.
-    return any(fine == root[::-1] for root in roots)
+    return fine in roots or any(fine == root[::-1] for root in roots)
 
 
 def _composite_cycle_orbits(word, fine, outer_first, seam, work):
@@ -501,7 +547,7 @@ def _composite_cycle_orbits(word, fine, outer_first, seam, work):
     depth = len(outer_first)
     if len(roots.representatives) == 1:
         return PairMarkOrbits(seam, (word,))
-    matrix = fine_matrix(fine, work)
+    matrix = run_matrix(word_runs(fine, work), work)
     width = 2*len(fine)
     half = (5**depth-1)//2
     work.charge(depth+len(fine)+3)
@@ -512,7 +558,7 @@ def _composite_cycle_orbits(word, fine, outer_first, seam, work):
     for candidate in roots.representatives:
         work.charge(len(fine)+8)
         if candidate != fine:
-            coefficients = residue_coefficients(fine_matrix(candidate, work), width, work)
+            coefficients = residue_coefficients(run_matrix(word_runs(candidate, work), work), width, work)
             if residue(coefficients, half, width) == target:
                 competing.append(candidate)
     if not competing:

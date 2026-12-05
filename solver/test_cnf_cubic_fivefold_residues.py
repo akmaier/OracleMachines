@@ -42,7 +42,7 @@ class FivefoldResidueTests(TestCase):
             for root in six_multiple_words(m):
                 self.assertTrue(_four_switch_root_is_separated(root, 1, work))
                 critical = 1 << (10*m-3)
-                self.assertEqual(_four_switch_root_is_separated(root, critical, work), m in (2, 4))
+                self.assertTrue(_four_switch_root_is_separated(root, critical, work))
                 self.assertTrue(_four_switch_root_is_separated(root[::-1], critical, work))
                 for fine in (root, root[::-1]):
                     word = interleave(fine, (1, 0, 0, 1))

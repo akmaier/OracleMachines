@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after separating composite roots at every depth
+## Current priority after separating four-switch roots at every size and depth
+
+Every balanced fivefold lift of the second ordinary four-switch root has a larger quartic measurement than every lift of the first on the same band, at every positive depth and root size. The gap already separates the leading 23 bits in a 37,500-pair trial whose full quartic had 75,025 bits. Recovering the root used 3,282 steps after common band inversion, against 20,267 for a compact search granted the same uniqueness promise. A shallow search sometimes wins. [All-size proof, costs and negative controls](cubic-fivefold-root-order.md)
+
+**Next conjecture.** For every pair of distinct roots on a common signed band, there is a depth beyond which their quartic ranges have a fixed strict order. An order independent of *all* positive depths already fails for two 10-pair roots. Start with the 165 pairs through circumference 20 that the permanent-order intervals leave unresolved. Check eventual separation by comparing the slope with the error bound, then refine by the first separator where needed. Preserve pairs with equal slopes or interleaved path ranges. Seek either a uniform depth threshold with its computation cost or a recurrent reversal for a verified pair.
+
+## Earlier priority after separating composite roots at every depth
 
 The band and one fourth-order measurement distinguish all balanced fivefold lifts over every starting circumference from 2 through 26, at every positive depth. This includes all 26,943 ambiguous root bands in that range and all 388 bands of the earlier sample. A fixed list of modular observations fails on an explicit four-switch family as the root grows, even at one lift. A bit whose position grows with the root size still distinguishes that pair. The signed-site decoder now acquires the band at the reduced root for general verified lifts. [All-depth certificates, growing-precision obstruction and matched costs](cubic-fivefold-root-residues.md)
 

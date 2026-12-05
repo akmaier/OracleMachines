@@ -1,5 +1,8 @@
 """Decode fivefold separator choices from the low bits of the fourth-order trace at r=2."""
 
+from itertools import groupby
+
+
 # Entry k stores the coefficient of tau**k in each matrix row. Even k
 # selects the diagonal entry in that row, odd k the off-diagonal entry.
 IDENTITY = ((1, 1),)
@@ -27,6 +30,25 @@ def fine_matrix(word, work):
     matrix = IDENTITY
     for bit in word:
         matrix = multiply(matrix, LOWER if bit else UPPER, work)
+    return matrix
+
+
+def word_runs(word, work):
+    work.charge(2*len(word)+1)
+    return tuple((bit, sum(1 for _ in group)) for bit, group in groupby(word))
+
+
+def run_matrix(runs, work):
+    """Multiply exact triangular powers, truncating only above degree four."""
+    matrix = IDENTITY
+    for bit, length in runs:
+        if length == 1:
+            block = LOWER if bit else UPPER
+        else:
+            work.charge(4)
+            x = 1 << (2*length)
+            block = ((x, 1), (0, x-1) if bit else (x-1, 0))
+        matrix = multiply(matrix, block, work)
     return matrix
 
 
@@ -69,7 +91,7 @@ def recover_orientations(word, depth, value, work):
     work.charge(2*len(word)+depth+5)
     before = len(word)
     first_equal = next((i for i in range((before+1)//2) if word[i] == word[-1-i]), None)
-    matrix = fine_matrix(word, work)
+    matrix = run_matrix(word_runs(word, work), work)
     count = 5**depth
     if before and depth:
         width = 2*before

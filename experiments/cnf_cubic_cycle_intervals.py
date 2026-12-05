@@ -1,10 +1,10 @@
 """Fold two signed half-cycles around their longest common arc."""
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import comb
 
 from .cnf_cubic_cross_components import _join, _nonzero, _segment_trace
-from .cnf_cubic_half_squares import HalfRelation, half_relation, sector_square
+from .cnf_cubic_half_squares import HalfRelation, balanced_quarter_cut, half_relation, sector_square
 from .cnf_cubic_marked_cycles import FoldStats, _fold, _variable
 from .cnf_cubic_shore_orbits import ShoreOrbitPlan, _corner_join, _finish_orbits, _members
 from .cnf_cubic_split_intervals import split_correction
@@ -256,11 +256,21 @@ class IntervalCyclePlan(ShoreOrbitPlan):
     half_relation: HalfRelation | None
     relation_steps: int
     square_products: int
+    cut_search_steps: int
 
 
-def interval_plan(word, span, background, common, work, *, recursive=True, short=True, split=False, square=False):
+def interval_plan(word, span, background, common, work, *, recursive=True, short=True, split=False, square=False,
+                  choose_cut=False):
     n = len(word)
     search = work.steps
+    cut_steps = 0
+    if choose_cut and square:
+        work.charge(2)
+        if span.changes == n//2 and n % 8 == 0:
+            cut = balanced_quarter_cut(word, work)
+            if cut is not None:
+                span = replace(span, cut=cut)
+        cut_steps = work.steps - search
     if not square:
         work.charge(n+2)
         left_sign = (-1)**sum(t == 3 for t in word)
@@ -285,4 +295,4 @@ def interval_plan(word, span, background, common, work, *, recursive=True, short
                              split_steps=stats.split_steps, coefficient_slots=stats.coefficient_slots,
                              right_trace_steps=stats.right_trace_steps, root_join_steps=stats.root_join_steps,
                              half_relation=stats.half_relation, relation_steps=stats.relation_steps,
-                             square_products=stats.square_products)
+                             square_products=stats.square_products, cut_search_steps=cut_steps)

@@ -15,6 +15,38 @@ class HalfRelation:
     origin: int = 0
 
 
+def balanced_quarter_cut(word, work):
+    """First near-balanced half with at most one disagreement between its quarters.
+
+    The caller has certified opposite signs at every half-column and even
+    quarter length. The two balances correspond to even and odd sites.
+    """
+    q = len(word) // 4
+    balances = [q, q]
+    changes = 0
+    work.charge(4 + 8*q)
+    for i in range(q):
+        first = word[i] & 1
+        second = word[i + q] & 1
+        changes += first ^ second
+        balances[i % 2] -= 2*(first + second)
+
+    for cut in range(2*q):
+        work.charge(1)
+        if changes <= 1:
+            work.charge(4)
+            if abs(balances[0]) + abs(balances[1]) <= 2:
+                return cut
+        if cut + 1 < 2*q:
+            work.charge(10)
+            outgoing = word[cut] & 1
+            opposite = word[cut + q] & 1
+            # The incoming comparison is the complement of the outgoing one.
+            changes += 1 - 2*(outgoing ^ opposite)
+            balances[cut % 2] += 4*outgoing - 2
+    return None
+
+
 def _derivatives(word, work):
     """Pack the change to the next site on each shore into a two-bit symbol."""
     h = len(word)

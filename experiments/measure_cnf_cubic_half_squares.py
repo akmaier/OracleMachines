@@ -27,7 +27,7 @@ def details(plan):
                 relation_steps=plan.relation_steps, square_products=plan.square_products)
 
 
-def single_pass(word, span, background, search, *, reuse):
+def single_pass(word, span, background, search, *, reuse, choose_cut=False):
     """Run one interval policy with a common meter for recognition, fallback and evaluation."""
     work = Work(CAP, steps=search)
     split = 5 <= span.width <= 8
@@ -36,7 +36,7 @@ def single_pass(word, span, background, search, *, reuse):
         if reuse:
             work.charge(2)
             if len(word) % 8 or span.changes % 2 == 0:
-                plan = interval_plan(word, span, background, 0, work, split=split, square=True)
+                plan = interval_plan(word, span, background, 0, work, split=split, square=True, choose_cut=choose_cut)
         if plan is None:
             plan = interval_plan(word, span, background, 0, work, split=split)
     except _LimitReached:

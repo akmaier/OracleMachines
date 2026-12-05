@@ -71,14 +71,15 @@ class HalfSquareTests(TestCase):
         phase = 11745
         f = pair_fixture(16,edges,False,phase,0,113,transpose=True)
         expected = physical_cross_walk(8,8,edges,phase)[0]
-        fit = count_products(f.width,f.blocks,max_states=4096)
+        # Preserve the measured canonical-cut threshold for this ablation.
+        fit = count_products(f.width, f.blocks, max_states=4096, cycle_cuts=False)
         self.assertEqual((fit.count,fit.route,fit.states_visited),(expected,'cycle_interval_weights',4072))
-        miss = count_products(f.width,f.blocks,max_states=4071)
+        miss = count_products(f.width, f.blocks, max_states=4071, cycle_cuts=False)
         self.assertEqual((miss.count,miss.states_needed,miss.states_visited),(None,4072,0))
         self.assertIsNone(count_products(f.width,f.blocks,max_states=4096,half_squares=False).count)
         pin = 1 << f.width
         changed = [((a ^ pin,b,c), t ^ 1) for (a,b,c),t in f.blocks]
-        lifted = count_products(f.width+2,changed,pin,pin,constant=1,max_states=4072)
+        lifted = count_products(f.width+2, changed, pin, pin, constant=1, max_states=4072, cycle_cuts=False)
         self.assertEqual((lifted.count,lifted.states_visited),(2*((1 << f.width)-expected),4072))
 
     def test_single_pass_charges_rejected_probe_and_parity_gate(self):

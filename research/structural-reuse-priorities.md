@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after reusing signed half-cycle traces
+## Current priority after choosing a cut on complementary halves
+
+A rolling quarter comparison raised maximum-width coverage from 16 to 96 of 256 labeled 16-point assignments per background. Across all eligible intervals it gained 80 and lost zero with routing on one meter. For quarter length $q\ge4$, exactly $2q(q-2)$ of the $2^q$ comparison strings have any cut with at most one quarter disagreement. Some force at least $\lfloor(q-1)/2\rfloor$ at every cut. This limits the cut-based recognizer as size increases. [Exact count, scaling controls and raw measurements](cubic-cycle-cuts.md)
+
+**Next conjecture.** The 32 labels missed relative to free cut selection have two equal runs of a balanced four-site block and its sign complement. For arbitrary equal powers, the common block trace and determinant plus one mixed trace suffice. Recover the runs without a supplied cut, select the correct sign of the mixed seed, and generate the physical count. Test masks 11565 and 11625, growing powers, unequal run lengths and a one-site perturbation. Charge recognition, scalar recurrence, explicit coefficients and checking against the same baselines.
+
+## Earlier priority after reusing signed half-cycle traces
 
 A single closed half trace suffices when a shore-preserving motion and whole-shore sign flips relate the two halves. Reversing a word over two pair matrices extends this to infinitely many pairs beyond site symmetry. The 16-point portfolio gained 704 of 65,536 labels per background. On interval-eligible charts a single shared arithmetic budget gained 704 and lost 32, for a net gain of 672. Repeated 12-site witnesses have exactly equal traces and defeat both recognizers at every repetition count at the tested cut. [Proofs, exact scope and costs](cubic-half-squares.md)
 

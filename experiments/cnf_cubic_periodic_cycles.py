@@ -163,7 +163,7 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
 
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
                         share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False,
-                        cycle_intervals=False, split_intervals=False, half_squares=False):
+                        cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -196,7 +196,10 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                     builders = []
                     # A sign flip on a whole even-sized shore preserves total sign parity.
                     if half_squares and split_intervals and (len(word) % 8 or span.changes % 2 == 0):
-                        builders.append(("half square", partial(forward, split=use_split, square=True)))
+                        square = partial(forward, split=use_split, square=True)
+                        if cycle_cuts and span.changes == len(word)//2 and len(word) % 8 == 0:
+                            builders.append(("selected half square", partial(square, choose_cut=True)))
+                        builders.append(("half square", square))
                     if use_split:
                         builders.append(("split interval", partial(forward, split=True)))
                     builders.append(("forward interval", forward))

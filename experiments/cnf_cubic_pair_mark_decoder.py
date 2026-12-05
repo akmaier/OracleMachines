@@ -1,0 +1,371 @@
+"""Decode the BB mark followed by AB/BA pairs from signed cycle profiles."""
+from dataclasses import dataclass
+from itertools import product
+from math import isqrt
+
+from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
+
+
+def pair_letters(suffix):
+    return (1, 1) + tuple(bit ^ offset for bit in suffix for offset in (0, 1))
+
+
+def reverse_complement(word):
+    return tuple(1-bit for bit in reversed(word))
+
+
+def _prime_power(n, work):
+    for p in range(2, isqrt(n)+1):
+        work.charge(1)
+        if n % p == 0:
+            rest = n
+            while rest % p == 0:
+                rest //= p
+                work.charge(2)
+            return p if rest == 1 else None
+    return n
+
+
+def _band_counts(band, n, work):
+    # band[k] is the coefficient of x^(2k+1) y^(4n-3-2k) on the z=0 slice.
+    work.charge(6*len(band)+3)
+    total = sum(band)
+    if abs(total) != 4*(n*n-1) or any(v % 4 for v in band):
+        return None
+    sign = -1 if total > 0 else 1
+    even = [n+sign*v//4 for v in band[::2]]
+    even[0] -= 1
+    odd = [sign*v//4 for v in band[1::2]]
+    skew = [0]
+    crossings = []
+    previous = 0
+    for j in range(n-1):
+        previous += even[j]+(odd[j-1] if j else 0)
+        crossings.append(previous)
+        skew.append(-odd[j]-2*previous-1)
+    work.charge(12*n)
+    if previous+even[-1]+odd[-1] or any(abs(z) > 1 for z in skew):
+        return None
+    if any(v != -skew[-j] for j, v in enumerate(skew)) or min(crossings) < 0:
+        return None
+    if any(a-b != -skew[h] for h, (a, b) in enumerate(zip(crossings, reversed(crossings)), 1)):
+        return None
+    return sign, skew, crossings
+
+
+def _symmetric_square(skew, crossings, work):
+    n = len(skew)
+    correlation = [n-1]+[n-2-2*(a+b) for a, b in zip(crossings, reversed(crossings))]
+    # S=(v+reverse(v))/2, Z=(v-reverse(v))/2. In the cyclic ring S²=C+Z².
+    nonzero = [(j, v) for j, v in enumerate(skew) if v]
+    work.charge(4*len(nonzero)**2)
+    for i, a in nonzero:
+        for j, b in nonzero:
+            correlation[(i+j) % n] += a*b
+    return correlation
+
+
+def _project(values, order, p, work):
+    """Fold at 'order' and reduce by Phi_order for an order that is a power of p."""
+    block = order//p
+    degree = order-block
+    folded = [0]*order
+    for i, value in enumerate(values):
+        folded[i % order] += value
+    work.charge(2*len(values)+2*degree)
+    return [v-folded[degree+j % block] for j, v in enumerate(folded[:degree])]
+
+
+def _divide_pi(values, block, p):
+    # pi=x-1. Subtract (sum/p)*Phi so the polynomial is divisible by x-1 in Z[x].
+    multiple, remainder = divmod(sum(values), p)
+    if remainder:
+        raise ArithmeticError('cyclotomic difference is not divisible by x-1')
+    carry = 0
+    quotient = []
+    for i, value in enumerate(values):
+        carry += (multiple if i % block == 0 else 0)-value
+        quotient.append(carry)
+    return quotient
+
+
+def _multiply_pi(values, block):
+    top = values[-1]
+    return [(values[i-1] if i else 0)-v-(top if i % block == 0 else 0)
+            for i, v in enumerate(values)]
+
+
+def _component_root(square, order, p, bound, work):
+    """One sign of the bounded integral square root in Z[x]/Phi_order, or None."""
+    block = order//p
+    degree = len(square)
+    if not any(square):
+        return [0]*degree
+    precision = 1
+    digits = 0
+    while precision <= 2*bound:
+        precision *= p
+        digits += 1
+    limit = degree*digits
+    unit = square
+    valuation = 0
+    while sum(unit) % p == 0:
+        work.charge(6*degree)
+        valuation += 1
+        if valuation >= 2*limit:
+            return None
+        unit = _divide_pi(unit, block, p)
+    if valuation % 2:
+        return None
+    residue = sum(unit) % p
+    lead = next((v for v in range(1, p//2+1) if v*v % p == residue), None)
+    work.charge(p+degree)
+    if lead is None:
+        return None
+    shift = valuation//2
+    root = [lead]+[0]*(degree-1)
+    error = unit.copy()
+    error[0] -= lead*lead
+    error = _divide_pi(error, block, p)
+    power = _multiply_pi([1]+[0]*(degree-1), block)
+    inverse = pow(2*lead, -1, p)
+    for _ in range(1, limit-shift):
+        work.charge(16*degree+4)
+        digit = sum(error)*inverse % p
+        error = _divide_pi([e-2*digit*r-digit*digit*v for e, r, v in zip(error, root, power)], block, p)
+        root = [r+digit*v for r, v in zip(root, power)]
+        power = _multiply_pi(power, block)
+    for _ in range(shift):
+        work.charge(4*degree)
+        root = _multiply_pi(root, block)
+    work.charge(4*degree)
+    half = precision//2
+    root = [(v+half) % precision-half for v in root]
+    if any(abs(v) > bound for v in root):
+        return None
+    # Finite precision can also give a candidate for a nonsquare. Check it in characteristic zero.
+    product = [0]*order
+    nonzero = [(i, v) for i, v in enumerate(root) if v]
+    work.charge(4*len(nonzero)**2)
+    for i, a in nonzero:
+        for j, b in nonzero:
+            product[(i+j) % order] += a*b
+    return root if _project(product, order, p, work) == square else None
+
+
+@dataclass(frozen=True)
+class PairMarkOrbits:
+    sign: int
+    # One lexicographically least representative for each orbit under reverse complementation.
+    representatives: tuple
+
+
+def _enumerate_orbits(skew, crossings, work):
+    """Use the skew to fix opposite pairs, and stop checking a trial at its first bad lag."""
+    n = len(skew)
+    mask = (1 << n)-1
+    free = [j for j in range(1, n//2+1) if skew[j] == 0]
+    found = set()
+    for tail in product((-1, 1), repeat=max(0, len(free)-1)):
+        work.charge(6*n)
+        signs = skew.copy()
+        for j, v in zip(free, (1,)+tail):
+            signs[j] = signs[-j] = v
+        upper = sum(int(v > 0) << j for j, v in enumerate(signs))
+        lower = upper ^ (mask-1)
+        for h, expected in enumerate(crossings, 1):
+            work.charge(7)
+            shifted = ((lower << h) & mask) | (lower >> (n-h))
+            if (shifted & upper).bit_count() != expected:
+                break
+        else:
+            word = tuple(int(v < 0) for v in signs[1:])
+            found.add(min(word, reverse_complement(word)))
+    return tuple(sorted(found))
+
+
+def recover_pair_mark_band(band, work):
+    """List every matching orbit. Mixed and even lengths may require exponential trials."""
+    if len(band) < 3 or len(band) % 2 == 0:
+        return None
+    n = (len(band)+1)//2
+    work.charge(len(band))
+    if any(type(v) is not int or abs(v) > 16*n*n for v in band):
+        return None
+    counts = _band_counts(band, n, work)
+    if counts is None:
+        return None
+    sign, skew, crossings = counts
+    free = skew[1:n//2+1].count(0)
+    p = _prime_power(n, work) if n % 2 and free > 1 else None
+    if p is None:
+        words = _enumerate_orbits(skew, crossings, work)
+        return PairMarkOrbits(sign, words) if words else None
+    square = _symmetric_square(skew, crossings, work)
+    total = sum(square)
+    if total < 0:
+        return None
+    mass = isqrt(total)
+    if mass*mass != total or mass >= n:
+        return None
+    folds = [[mass]] if mass == 0 else [[mass], [-mass]]
+    block = 1
+    while block < n:
+        order = block*p
+        component = _project(square, order, p, work)
+        root = _component_root(component, order, p, 2*(n//order), work)
+        if root is None:
+            return None
+        candidates = []
+        signs = (1, -1) if any(root) else (1,)
+        sums = [sum(root[j::block]) for j in range(block)]
+        for fold in folds:
+            for orientation in signs:
+                work.charge(5*order)
+                differences = [a-orientation*b for a, b in zip(fold, sums)]
+                if any(v % p for v in differences):
+                    continue
+                last = [v//p for v in differences]
+                lifted = [orientation*v+last[j % block] for j, v in enumerate(root)]+last
+                if all(abs(v) <= n//order for v in lifted):
+                    candidates.append(lifted)
+        if not candidates:
+            return None
+        folds = candidates
+        block = order
+    words = set()
+    for symmetric in folds:
+        work.charge(6*n)
+        if symmetric[0] or any(v != symmetric[-j] for j, v in enumerate(symmetric)):
+            continue
+        signs = [a+b for a, b in zip(symmetric[1:], skew[1:])]
+        if all(abs(v) == 1 for v in signs):
+            word = tuple(int(v < 0) for v in signs)
+            words.add(min(word, reverse_complement(word)))
+    return PairMarkOrbits(sign, tuple(sorted(words))) if words else None
+
+
+LAYER_PRIME = (1 << 61)-1
+
+
+def next_layer_value(word, sign, work):
+    """Evaluate the layer four below maximum at (x,y)=(2,3) modulo LAYER_PRIME."""
+    # A cyclic independent set of size j has L-2j adjacent 00 pairs. Record at most eight.
+    def step(unselected, selected, phase, weight):
+        moved = [(phase*v) % LAYER_PRIME for v in selected]
+        for j in range(1, 9):
+            moved[j] = (moved[j]+phase*unselected[j-1]) % LAYER_PRIME
+        return moved, [weight*v % LAYER_PRIME for v in unselected]
+
+    one, zero = [1]+[0]*8, [0]*9
+    a, b, c, d = one, zero, zero, one
+    seam = int(sign < 0)
+    for letter in pair_letters(word):
+        for base, weight in zip((0, seam, 1, 1-seam), (2, 3, 2, 3)):
+            phase = 1-2*(base ^ letter)
+            a, b = step(a, b, phase, weight)
+            c, d = step(c, d, phase, weight)
+        work.charge(4*(2*(4*9+3*8)+1))
+    return (a[8]+d[8]) % LAYER_PRIME
+
+
+def _layer_from_table(coefficients, degree, work):
+    x, y = [1], [1]
+    for _ in range(degree):
+        x.append(2*x[-1] % LAYER_PRIME)
+        y.append(3*y[-1] % LAYER_PRIME)
+    work.charge(4*degree+2*len(coefficients))
+    value = 0
+    for (i, j), weight in coefficients.items():
+        if i+j == degree:
+            value = (value+weight*x[i]*y[j]) % LAYER_PRIME
+            work.charge(4)
+    return value
+
+
+def decode_pair_measurements(length, plus, minus, clean, work):
+    """Recover one reverse-complement orbit given two marked traces and the unmarked suffix trace."""
+    if length < 0 or min(plus, minus, clean) < 0:
+        return None
+    work.charge(32)
+    e, remainder = divmod(plus-3*minus+8*clean, 12)
+    if remainder:
+        return None
+    a = clean-e
+    offsum, remainder = divmod(minus-4*a-2*e, 2)
+    discriminant = offsum**2-4*(a*e-(1 << (2*length)))
+    if remainder or min(a, e, offsum, discriminant) < 0:
+        return None
+    delta = isqrt(discriminant)
+    if delta*delta != discriminant or (offsum-delta) % 2:
+        return None
+    b = (offsum-delta)//2
+    c = offsum-b
+    word = []
+    for _ in range(length):
+        work.charge(15)
+        if a+b > 2*(c+e):
+            a, rem_a = divmod(a-3*c, 4)
+            b, rem_b = divmod(b-3*e, 4)
+            word.append(0)
+        else:
+            a, rem_a = divmod(a, 4)
+            b, rem_b = divmod(b, 4)
+            c, e = c-3*a, e-3*b
+            word.append(1)
+        if rem_a or rem_b or min(a, b, c, e) < 0:
+            return None
+    word = tuple(word)
+    return min(word, reverse_complement(word)) if (a, b, c, e) == (1, 0, 0, 1) else None
+
+
+def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
+    """Check the signed z=0 slice and list its depth-one reverse-complement orbits.
+
+    An optional suffix_trace supplies tr(W) at X=((4,3),(0,1)), Y=transpose(X).
+    With this independent measurement, at most one orbit matches the combined input.
+    """
+    work.charge(8*len(coefficients)+3)
+    degree = 0
+    for key, v in coefficients.items():
+        if (not isinstance(key, tuple) or len(key) != 2 or type(v) is not int or not v
+                or type(key[0]) is not int or type(key[1]) is not int or min(key) < 0):
+            return None
+        if key[1] == 0:
+            degree = max(degree, key[0])
+    if degree < 8 or degree % 4 or len(coefficients) < degree//2+1:
+        return None
+    n = degree//4
+    if any(max(i, j) > degree or (i-j) % 2 or coefficients.get((j, i)) != v
+           or abs(v).bit_length() > 8*n+1 for (i, j), v in coefficients.items()):
+        return None
+    work.charge(4*len(coefficients)+2*n)
+    band = [coefficients.get((i, degree-2-i), 0) for i in range(1, degree-2, 2)]
+    if suffix_trace is None:
+        orbits = recover_pair_mark_band(band, work)
+        if orbits is None:
+            return None
+    else:
+        if type(suffix_trace) is not int or not 0 <= suffix_trace <= 2*7**(n-1):
+            return None
+        total = sum(band)
+        if abs(total) != 4*(n*n-1):
+            return None
+        sign = -1 if total > 0 else 1
+        modulus = 5**(2*(n-1)+3)
+        probes = (SeedProbe(18, 2, 5), SeedProbe(2, -2, 5))
+        plus, minus = [probe.slice(coefficients, 2*n, sign, modulus, work) for probe in probes]
+        word = decode_pair_measurements(n-1, plus, minus, suffix_trace, work)
+        if word is None:
+            return None
+        orbits = PairMarkOrbits(sign, (word,))
+    matches = []
+    probe = _layer_from_table(coefficients, degree-4, work) if len(orbits.representatives) > 1 else None
+    for word in orbits.representatives:
+        if probe is not None and next_layer_value(word, orbits.sign, work) != probe:
+            continue
+        generated = zero_slice(pair_letters(word), orbits.sign, work)
+        work.charge(len(generated)+len(coefficients))
+        if generated == coefficients:
+            matches.append(word)
+    return PairMarkOrbits(orbits.sign, tuple(matches)) if matches else None

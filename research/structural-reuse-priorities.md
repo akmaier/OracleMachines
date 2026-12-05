@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after decoding the marked profile
+## Current priority after finding full depth-one collisions
+
+At 12 macroletters including the mark, 2,048 ordered depth-one suffixes produce 1,024 reverse-complement orbits and 1,020 complete signed profiles. Four profiles each merge two orbits. A uniform odd-length substitution preserves the first collision at arbitrarily large sizes. At odd prime circumferences a single coefficient diagonal recovers exactly one orbit. At every size an additional integer trace on the unmarked suffix suffices to recover the orbit. [Counterexample, prime-power decoder and query costs](cubic-pair-mark-decoding.md)
+
+**Next conjecture.** Determine whether the maximum number of reverse-complement orbits sharing a *complete* depth-one marked profile is bounded independently of length. Use the four exact 12-pair collision classes and the ten 18-pair classes as seeds. Try to compose independent changes while retaining one mark, or prove that the two marked measurements force a uniform bound once all homogeneous coefficients are compared. The family at circumference $5^k$ has exponentially many choices in $k$ at one diagonal, yet the next tested scalar separated its orbits through 625 pairs. Verify any full collision in the formal polynomial and charge the cost of distinguishing candidates from the strongest available partial observation.
+
+## Earlier priority after decoding the marked profile
 
 At every depth of at least two, a fixed leading change identifies all following ordered macroletters. The single slice with zero selected cross edges distinguishes exactly $2^s$ profiles on $s$ free letters. Three evaluations of that slice recover the word, and regenerating the slice verifies the result. The algebraic inverse handled 2,048 letters. Exact checking from materialized coefficients reached 512 sites. [Proof, input costs and boundaries](cubic-marked-decoding.md)
 

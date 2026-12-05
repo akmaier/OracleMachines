@@ -39,8 +39,8 @@ def grid_from_blocks(blocks):
     return r, c, coordinates(phase, basis), missing
 
 
-def raw_case(suffix, sign, seed, transpose, inverted):
-    letters = marked_letters(suffix)
+def raw_profile_case(letters, sign, seed, transpose, inverted, verify_slice):
+    """Acquire a signed cycle from shuffled raw blocks, then check a supplied slice inverse."""
     seam = int(sign < 0)
     bits = tuple(base ^ tile for tile in letters for base in (0, seam, 1, 1-seam))
     n = len(bits)
@@ -69,18 +69,25 @@ def raw_case(suffix, sign, seed, transpose, inverted):
         seen += 1
     built = perf_counter()
     work = Work(None)
-    answer = recover_marked_slice(coefficients, work)
-    assert answer is not None and (answer.sign, answer.suffix) == (sign, suffix)
+    verify_slice(coefficients, work)
     assert coefficients == zero_slice(letters, sign, Work(None))
     recovered = perf_counter()
     expected = physical_cross_walk(half, half, edges, phase, invert=inverted)[0]
     assert ((1 << fixture.width)-plan.bias())//2 == expected
-    return dict(sites=n, suffix=suffix, sign=sign, seed=seed, transpose=transpose, inverted=inverted,
+    return dict(sites=n, sign=sign, seed=seed, transpose=transpose, inverted=inverted,
                 blocks=len(fixture.blocks), variables=fixture.width, profiles_scanned=seen,
                 process_peak_rss_bytes=getrusage(RUSAGE_SELF).ru_maxrss*(1 if sys.platform == 'darwin' else 1024),
                 slice_entries=len(coefficients), decoder_steps=work.steps, count_sha256=digest(expected),
                 seconds=dict(encode=encoded-start, acquire=acquired-encoded, compile_and_slice=built-acquired,
                              recover=recovered-built, independently_count=perf_counter()-recovered))
+
+
+def raw_case(suffix, sign, seed, transpose, inverted):
+    def verify_slice(coefficients, work):
+        answer = recover_marked_slice(coefficients, work)
+        assert answer is not None and (answer.sign, answer.suffix) == (sign, suffix)
+    return dict(raw_profile_case(marked_letters(suffix), sign, seed, transpose, inverted, verify_slice),
+                suffix=suffix)
 
 
 def certificate():

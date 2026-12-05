@@ -51,18 +51,60 @@ def _probe(D, t1, s, f, lower, separator, work):
     return i[2]
 
 
+def separator_coefficients(D, separator, work):
+    """Evaluate the two directed distances of every sign pair in one pass."""
+    weight = D
+    prefix = reverse = forward_pairs = wrapped_pairs = 0
+    for bit in separator:
+        reverse *= D
+        wrapped_pairs *= D
+        if bit:
+            forward_pairs += reverse
+            wrapped_pairs += prefix
+            prefix += weight
+            reverse += 1
+        else:
+            forward_pairs -= reverse
+            wrapped_pairs -= prefix
+            prefix -= weight
+            reverse -= 1
+        weight *= D
+        work.charge(10)
+    # weight = D**q. prefix is the signed word evaluated at D with a zero seam.
+    delta = D-1
+    correlation = forward_pairs+D*wrapped_pairs
+    beta = 18*((len(separator)//2)*(weight+1)+correlation)//(delta*delta)
+    slope = delta*beta+6*prefix//delta
+    work.charge(17)
+    return beta, slope, (weight-1)//delta
+
+
+def separator_period(D, separator, work):
+    """Get the carry period from the signed separator code alone."""
+    reverse = 0
+    for bit in separator:
+        reverse = D*reverse+(2*bit-1)
+    signed = -D*reverse
+    phi = (D**(len(separator)+1)-1)//(D-1)
+    multiplier = 6*(signed//(D-1))*(1-3*signed)
+    work.charge(4*len(separator)+2*(len(separator)+1).bit_length()+2*phi.bit_length()+13)
+    return phi//gcd(phi, multiplier)
+
+
+def width_forces_unique_carry(D, copies):
+    """Uniform resultant bound for self-reverse-complement separators."""
+    return 4*D*D >= copies*(9*copies+1)
+
+
 def carry_equation(D, t1, s, separator, work):
     """Return offset, carry multiplier and modulus for twice the exact child scalar."""
-    y = (D//4*(t1-2*s-1)) % (D-1)
-    lower = (4*y-(t1-2*s-1))//(D-1)
+    r = t1-2*s-1
+    y = (D//4*r) % (D-1)
+    lower = (4*y-r)//(D-1)
     zero = _probe(D, t1, s, 0, lower, separator, work)
-    minus_one = _probe(D, t1, s, -1, lower, separator, work)
-    # At f=-1 the product fg is -(s+1). The probe is affine in fg and lower.
-    beta = (zero-minus_one)//(s+1)
-    shift = _probe(D, t1, s, 0, lower+4, separator, work)-zero
-    phi = (D**(len(separator)+1)-1)//(D-1)
-    work.charge(31+2*(len(separator)+1).bit_length())
-    return zero+beta*y, beta*(D-1)+shift, phi
+    beta, slope, phi = separator_coefficients(D, separator, work)
+    work.charge(10)
+    return zero+beta*y, slope, phi
 
 
 def carry_candidates(skew, crossings, value, separator, work):

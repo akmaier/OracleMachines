@@ -1,9 +1,11 @@
 """Decode the BB mark followed by AB/BA pairs from signed cycle profiles."""
 from dataclasses import dataclass
-from itertools import product
+from itertools import chain, product
 from math import gcd, isqrt
 
-from .cnf_cubic_balanced_repetitions import carry_candidates, parent_from_carry
+from .cnf_cubic_balanced_repetitions import (
+    carry_candidates, parent_from_carry, separator_period, width_forces_unique_carry,
+)
 from .cnf_cubic_fivefold_moment import (
     expand_orientations, fivefold_depth, is_layered_band, marked_moment,
     moment_from_slice, moment_orientations,
@@ -792,17 +794,15 @@ def _four_switch_root_is_separated(fine, depth, work):
     return fine in roots or any(fine == root[::-1] for root in roots)
 
 
-_CERTIFIED_ODD_COPIES = (5,) + tuple(q for q in range(3, 24, 2) if q != 5)
-
-
 def _lifted_cycle_orbits(cycle, n, work):
     """The signed sites expose the word. Check an all-size singleton family directly."""
     observed = _observed_cycle_word(cycle, n, work)
     if observed is None:
         return None
     seam, word = observed
-    for copies in _CERTIFIED_ODD_COPIES:
+    for copies in chain((5, 3), range(7, n+1, 2)):
         m, rem = divmod(n, copies)
+        work.charge(2)
         if rem:
             continue
         parent = word[:m-1]
@@ -810,7 +810,17 @@ def _lifted_cycle_orbits(cycle, n, work):
         work.charge(2*n+3)
         if copies != 5 and sep != reverse_complement(sep):
             continue
-        if all(word[j*m:j*m+m-1] == parent for j in range(1, copies)):
+        if not all(word[j*m:j*m+m-1] == parent for j in range(1, copies)):
+            continue
+        # All orders in either certified range have singleton fibers. Beyond
+        # both ranges the observed separator can still certify its own period.
+        if copies == 5 or m <= 22:
+            return PairMarkOrbits(seam, (word,))
+        D = 1 << (2*m)
+        work.charge(7)
+        if width_forces_unique_carry(D, copies) or _prime_power(m, work) == m:
+            return PairMarkOrbits(seam, (word,))
+        if separator_period(D, sep, work) >= D//16:
             return PairMarkOrbits(seam, (word,))
     return None
 
@@ -830,7 +840,7 @@ def recover_pair_mark_cycle(cycle, work, *, centered=False):
         depth = fivefold_depth(n, work)
         observed = _layered_cycle_orbit(cycle, n, depth, work) if depth else None
     else:
-        observed = _lifted_cycle_orbits(cycle, n, work) if any(n % q == 0 for q in _CERTIFIED_ODD_COPIES) else None
+        observed = _lifted_cycle_orbits(cycle, n, work) if n & (n-1) else None
     if observed is not None:
         return observed
     band = band_from_cycle(cycle, work)

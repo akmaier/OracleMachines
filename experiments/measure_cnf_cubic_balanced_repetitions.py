@@ -153,7 +153,7 @@ def trial(parent, chain, name):
     return dict(case=name, starting_pairs=len(parent)+1, final_pairs=len(w)+1, copies=[len(s)+1 for s in chain],
                 separators=[''.join(map(str, s)) for s in chain], acquisition=acquisition.steps,
                 inverse=direct.steps, supplied_count_inverse=known.steps, recognized_copies=recognized,
-                trace_transitions=3*(recognized-1), admissible_carries=alternatives,
+                trace_transitions=recognized-1, correlation_updates=recognized-1, admissible_carries=alternatives,
                 scalar_bits=value.bit_length(), search_steps=baseline.steps,
                 search_completed=complete, search_parents_visited=visited)
 
@@ -172,8 +172,13 @@ def build():
     rows.extend(trial(root, nested[:depth], 'vary depth') for depth in range(1, len(nested)+1))
     rows.append(trial(root, [interleave((1, 0), nested[0])], 'overlapping 7- and 21-copy descriptions'))
     graphs = []
-    for seed, invert in ((2941, False), (8051, True)):
-        w = interleave(root, nested[0])
+    half = tuple(rng.randrange(2) for _ in range(14))
+    wide = half+reverse_complement(half)
+    graph_cases = [(root, nested[0], 2941, False), (root, nested[0], 8051, True),
+                   (root, wide, 6703, False), (root, wide, 1049, True),
+                   (tuple(rng.randrange(2) for _ in range(30)), wide, 5639, False)]
+    for parent, sep, seed, invert in graph_cases:
+        w = interleave(parent, sep)
         sites = graph_observation(w, seed, invert)
         acquire, direct, raw = Work(None), Work(None), Work(None)
         band = band_from_cycle(sites, acquire)
@@ -182,7 +187,8 @@ def build():
         expected = recover_pair_mark_quartic(band, value, direct)
         assert expected.representatives == (min(w, reverse_complement(w)),)
         assert recover_pair_mark_cycle(sites, raw) == expected
-        graphs.append(dict(seed=seed, inverted=invert, vertices=len(sites), chart_acquisition=acquire.steps,
+        graphs.append(dict(seed=seed, inverted=invert, vertices=len(sites),
+                           parent_pairs=len(parent)+1, copies=len(sep)+1, chart_acquisition=acquire.steps,
                            inverse=direct.steps, direct_from_sites=raw.steps))
     return dict(width_certificates=[certify_width(q) for q in range(3, 24, 2)],
                 census=[exhaustive(7, 12, 21)], trials=rows, shuffled_graphs=graphs)

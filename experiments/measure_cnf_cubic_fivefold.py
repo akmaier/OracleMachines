@@ -44,7 +44,7 @@ def decoding_trial(word, sign, root_size, depth):
     cap = max(1200, solve.steps)
     base = Work(cap)
     # Same input, checks and scalar. Disable only the new fivefold reduction.
-    with patch('experiments.cnf_cubic_pair_mark_decoder._fivefold_inner_band', return_value=None):
+    with patch('experiments.cnf_cubic_pair_mark_decoder._five_copy_chart', return_value=None):
         try:
             assert recover_pair_mark_quartic(band, value, base) == answer
             finished = True

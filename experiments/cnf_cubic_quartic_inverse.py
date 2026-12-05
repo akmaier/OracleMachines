@@ -1,4 +1,6 @@
 """Invert the quartic of a balanced five-copy lift using its parent band counts."""
+from math import isqrt
+
 from .cnf_cubic_fivefold_quartic import MARK, child, child_blocks, run_matrix, trace_rows, word_runs
 
 
@@ -66,6 +68,17 @@ def positive_parent(skew, crossings, lifted, work):
     code = upper_code(m, quadratic, linear_sum, lifted, work)
     if code is None:
         return None
+    word = _word_from_code(code, m, work)
+    if word is None:
+        return None
+    matrix = run_matrix(word_runs(word, work), work)
+    positive = child(matrix, child_blocks(matrix, work), 1, work)
+    if trace_rows(MARK, positive, work)[2] != lifted:
+        return None
+    return word
+
+
+def _word_from_code(code, m, work):
     # An upper letter contributes 3 at its radix-four position, a lower letter contributes 0.
     word = []
     work.charge(5*m)
@@ -75,9 +88,62 @@ def positive_parent(skew, crossings, lifted, work):
             return None
         word.append(int(digit == 0))
         code >>= 2
-    word = tuple(word)
-    matrix = run_matrix(word_runs(word, work), work)
-    positive = child(matrix, child_blocks(matrix, work), 1, work)
-    if trace_rows(MARK, positive, work)[2] != lifted:
+    return tuple(word)
+
+
+
+# H(D) in ascending powers. For each separator, B(D)*H(D) = 31 modulo Phi_5(D).
+CARRY_COFACTORS = {
+    (0, 0, 1, 1): (-25, 23, -27, 7),
+    (1, 1, 0, 0): (-50, -2, -27, -34),
+    (0, 1, 0, 1): (-5, 16, 27, 18),
+    (1, 0, 1, 0): (11, 32, 27, 9),
+}
+
+
+def symmetric_offset(D, quadratic, linear_sum, product_residue, separator):
+    """Twice the child quartic at carry zero with the three parent quartics omitted."""
+    x, c = D//4, D+1
+    r = quadratic-2*linear_sum-1
+    lower_diagonal = (4*product_residue-r)//(D-1)
+    clean_sum = 2*r+3*linear_sum
+    # Degree 0, 1, 2 of the product of the two clean traces in z = tau**2.
+    e0, e1, e2 = c*c, c*clean_sum, r*(r+3*linear_sum)+9*product_residue
+    v0, v1 = e0-8*x, e1+9*x  # trace of the mixed two-letter block
+    l1, l2 = x*(8*clean_sum-4*c), -2*x*clean_sum
+    orientation = 1-2*separator[0]
+    # Twice the trace of the marked three-block product in the selected order.
+    t0 = c*(e0+v0)-16*x*c
+    t1 = c*(e1+v1)+quadratic*(e0+v0)-l1+orientation*3*x*(1-D)
+    t2 = 2*c*e2+quadratic*(e1+v1)-l2+orientation*3*x*(2*lower_diagonal-r-4*linear_sum-3)
+    if separator[0] == separator[1]:
+        return e0*t2+e1*t1+e2*t0-2*D*(c*(clean_sum**2-2*e2)+2*quadratic*e1)+2*D*l2
+    return v0*t2+v1*t1+e2*t0
+
+
+def self_rc_parent(skew, crossings, lifted, separator, work):
+    """Recover a parent up to reverse complementation for a self-reverse-complement separator."""
+    m = len(skew)
+    D = 1 << (2*m)
+    x = D//4
+    quadratic, s = band_parameters(skew, crossings, work)
+    if not 0 <= s <= 2*(x-1):
         return None
-    return word
+    y0 = (x*(quadratic-2*s-1)) % (D-1)
+    offset = symmetric_offset(D, quadratic, s, y0, separator)
+    phi = (D*D+D)*(D*D+1)+1
+    a, b, c, d = CARRY_COFACTORS[separator]
+    cofactor = ((d*D+c)*D+b)*D+a
+    carry, remainder = divmod((cofactor*(2*lifted-offset)) % phi, 372)
+    work.charge(142)
+    if remainder or carry >= D//16:
+        return None
+    discriminant = s*s-4*(y0+(D-1)*carry)
+    if discriminant < 0:
+        return None
+    root = isqrt(discriminant)
+    code, parity = divmod(s+root, 2)
+    work.charge(12+discriminant.bit_length().bit_length())
+    if root*root != discriminant or parity or code >= x or s < code:
+        return None
+    return _word_from_code(code, m, work)

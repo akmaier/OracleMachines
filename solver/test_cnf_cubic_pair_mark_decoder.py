@@ -130,6 +130,9 @@ class PairMarkDecoderTests(TestCase):
         bad[0] += 4
         bad[-1] -= 4
         self.assertIsNone(recover_pair_mark_band(bad, Work(None)))
+        five_copies = (0,)*29
+        answer = recover_pair_mark_band(band_from_word(five_copies, 1, Work(None)), Work(4096))
+        self.assertEqual(answer.representatives, (five_copies,))
         with self.assertRaises(_LimitReached):
-            recover_pair_mark_band(band_from_word((0,)*29, 1, Work(None)), Work(4096))
+            recover_pair_mark_band(band_from_word((0,)*31, 1, Work(None)), Work(4096))
         self.assertIsNone(recover_pair_mark_slice({(10**12, 0): 1}, Work(None)))

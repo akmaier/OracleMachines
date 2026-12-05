@@ -14,7 +14,7 @@ from .cnf_cubic_pair_run_lengths import marked_runs, separated_band_word
 from .cnf_cubic_pair_trace_rows import (
     band_from_cycle, moment_from_cycle, quartic_at_two, quartic_from_cycle, quartic_from_slice,
 )
-from .cnf_cubic_quartic_inverse import positive_parent
+from .cnf_cubic_quartic_inverse import positive_parent, self_rc_parent
 from .cnf_cubic_tile_edits import first_pair_edit
 from .cnf_cubic_tile_words import tile_word
 
@@ -260,11 +260,19 @@ def _fivefold_inner_band(sign, skew, crossings, work):
     if remainder or m < 2:
         return None
     work.charge(8)
-    if any(crossings[j*m-1] != 1 for j in range(1, 5)):
+    if any(crossings[j*m-1] != 1 or skew[j*m] for j in range(1, 5)):
         return None
-    work.charge(7*n)
-    if any(skew[h] != skew[h % m] or (h % m and crossings[h-1] != crossings[h % m-1])
-           for h in range(1, n)):
+    return _balanced_inner_diagonal(sign, skew, crossings, m, work)
+
+
+def _repeated_lags(skew, crossings, m, work):
+    work.charge(7*len(skew))
+    return all(skew[h] == skew[h % m] and crossings[h-1] == crossings[h % m-1]
+               for h in range(1, len(skew)) if h % m)
+
+
+def _balanced_inner_diagonal(sign, skew, crossings, m, work):
+    if not _repeated_lags(skew, crossings, m, work):
         return None
     inner_counts = []
     for h in range(1, m):
@@ -341,22 +349,114 @@ def _sparse_subgroup_orbits(sign, skew, crossings, work):
     return tuple(words)
 
 
-def _fivefold_orbits(sign, skew, crossings, work):
-    smaller = _fivefold_inner_band(sign, skew, crossings, work)
-    if smaller is None:
+_PALINDROME = (0, 1, 1, 0)
+
+
+@dataclass(frozen=True)
+class _FiveCopyChart:
+    separator: tuple
+    parent_band: tuple = ()
+    unique_child: tuple = ()
+
+
+def _five_copies(parent, separator):
+    a, b, c, d = separator
+    return (*parent, a, *parent, b, *parent, c, *parent, d, *parent)
+
+
+def _five_copy_chart(sign, skew, crossings, work):
+    m, rem = divmod(len(skew), 5)
+    if rem or m < 2:
         return None
+    if not skew[m] and not skew[2*m] and crossings[m-1] == 1:
+        smaller = _fivefold_inner_band(sign, skew, crossings, work)
+        return _FiveCopyChart(_PALINDROME, tuple(smaller)) if smaller is not None else None
+    # Each nonzero mirror difference fixes both mark-coset bits. Normalize an
+    # undetermined equal pair to zero by simultaneous reverse complementation.
+    sep = tuple(int(skew[j*m] < 0) for j in range(1, 5))
+    if not _coarse_crossings_match(sep, crossings, m, work):
+        return None
+    ones = sum(sep)
+    if ones == 2:
+        smaller = _balanced_inner_diagonal(sign, skew, crossings, m, work)
+        return _FiveCopyChart(sep, tuple(smaller)) if smaller is not None else None
+    word = _imbalanced_child(sign, skew, crossings, m, sep, work)
+    return _FiveCopyChart(sep, unique_child=word) if word is not None else None
+
+
+def _coarse_crossings_match(separator, crossings, m, work):
+    q = len(separator)+1
+    lower = sum(bit << j for j, bit in enumerate(separator, 1))
+    upper = ((1 << q)-2) ^ lower
+    work.charge(11*q)
+    for j in range(1, q):
+        shifted = (lower << j) | (lower >> (q-j))
+        if (shifted & upper).bit_count() != crossings[j*m-1]:
+            return False
+    return True
+
+
+def _imbalanced_child(sign, skew, crossings, m, sep, work):
+    # Nonmark cosets are already forced constant. Recover the binary digit at each parent lag.
+    if not _repeated_lags(skew, crossings, m, work):
+        return None
+    q, ones = len(sep)+1, sum(sep)
+    upper = q-1-ones
+    parent, inner_counts = [], []
+    work.charge(15*m)
+    for j in range(1, m):
+        count, digit = divmod(crossings[j-1]-ones-upper*skew[j], q)
+        if count < 0 or digit not in (0, upper-ones):
+            return None
+        parent.append(int(digit != 0))
+        inner_counts.append(count)
+    if band_from_word(parent, sign, work) != tuple(_band_from_counts(sign, skew[:m], inner_counts)):
+        return None
+    word = tuple(parent)+tuple(bit for v in sep for bit in (v, *parent))
+    work.charge(4*len(skew))
+    return min(word, reverse_complement(word))
+
+
+def recover_pair_mark_repetition_band(band, work):
+    """Recognize any copy count with one undetermined separator mirror class, using only the signed band."""
+    counts = _checked_band_counts(band, work)
+    if counts is None:
+        return None
+    sign, skew, crossings = counts
     n = len(skew)
-    inner = recover_pair_mark_band(smaller, work)
+    for q in range(2, n//2+1):
+        m, rem = divmod(n, q)
+        work.charge(2)
+        if rem:
+            continue
+        work.charge(q)
+        if sum(skew[j*m] == 0 for j in range(1, q//2+1)) != 1:
+            continue
+        sep = tuple(int(skew[j*m] < 0) for j in range(1, q))
+        if _coarse_crossings_match(sep, crossings, m, work):
+            word = _imbalanced_child(sign, skew, crossings, m, sep, work)
+            if word is not None:
+                return PairMarkOrbits(sign, (word,))
+    return None
+
+
+def _fivefold_orbits(sign, skew, crossings, work):
+    chart = _five_copy_chart(sign, skew, crossings, work)
+    if chart is None:
+        return None
+    if chart.unique_child:
+        return (chart.unique_child,)
+    inner = recover_pair_mark_band(chart.parent_band, work)
     if inner is None:
         return ()
+    n = len(skew)
+    patterns = (_PALINDROME, (1, 0, 0, 1)) if chart.separator == _PALINDROME else (chart.separator,)
     words = set()
     for fine in inner.representatives:
-        work.charge(16*n)
-        for a in (0, 1):
-            b = 1-a
-            word = (*fine, a, *fine, b, *fine, b, *fine, a, *fine)
+        work.charge(8*n*len(patterns))
+        for pattern in patterns:
+            word = _five_copies(fine, pattern)
             words.add(min(word, reverse_complement(word)))
-    # Charge full-word comparisons even when their first letters differ.
     work.charge(n*len(words)*(len(words)-1).bit_length())
     return tuple(sorted(words))
 
@@ -492,6 +592,27 @@ def recover_pair_mark_first_lift(parent_band, value, work):
     return PairMarkOrbits(sign, (min(word, reverse_complement(word)),))
 
 
+def _quartic_from_chart(chart, sign, value, work):
+    if chart.separator == _PALINDROME:
+        return recover_pair_mark_first_lift(chart.parent_band, value, work)
+    word = chart.unique_child
+    if not word:
+        counts = _checked_band_counts(chart.parent_band, work)
+        if counts is None:
+            return None
+        _, skew, crossings = counts
+        parent = self_rc_parent(skew, crossings, value, chart.separator, work)
+        if parent is None or band_from_word(parent, sign, work) != chart.parent_band:
+            return None
+        expanded = _five_copies(parent, chart.separator)
+        work.charge(4*len(expanded))
+        word = min(expanded, reverse_complement(expanded))
+    work.charge(3*(len(word)+1))
+    if quartic_at_two(marked_runs(word), work) != value:
+        return None
+    return PairMarkOrbits(sign, (word,))
+
+
 def recover_pair_mark_quartic(band, value, work):
     """List all orbits sharing a signed diagonal and its quartic trace scalar at r=2."""
     n = (len(band)+1)//2
@@ -500,9 +621,9 @@ def recover_pair_mark_quartic(band, value, work):
     counts = _checked_band_counts(band, work)
     if counts is None:
         return None
-    smaller = _fivefold_inner_band(*counts, work)
-    if smaller is not None:
-        return recover_pair_mark_first_lift(smaller, value, work)
+    chart = _five_copy_chart(*counts, work)
+    if chart is not None:
+        return _quartic_from_chart(chart, counts[0], value, work)
     roots = _orbits_from_counts(band, counts, work, fivefold=False)
     return _root_quartic_orbits(roots, 0, value, work)
 
@@ -619,16 +740,16 @@ def _four_switch_root_is_separated(fine, depth, work):
 
 
 def _lifted_cycle_orbits(cycle, n, work):
-    """The signed sites expose the word. One verified balanced lift certifies a singleton fiber."""
+    """The signed sites expose the word. Five repeated copies certify a singleton quartic fiber."""
     observed = _observed_cycle_word(cycle, n, work)
     if observed is None:
         return None
     seam, word = observed
     m = n//5
     parent = word[:m-1]
-    separator = 1-2*word[m-1]
-    work.charge(n+3)
-    if expand_orientations((separator,), work, root=parent) != word:
+    separator = tuple(word[j*m-1] for j in range(1, 5))
+    work.charge(2*n+3)
+    if _five_copies(parent, separator) != word:
         return None
     return PairMarkOrbits(seam, (word,))
 
@@ -847,12 +968,16 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
             counts = _checked_band_counts(band, work)
             if counts is None:
                 return None
-            smaller = _fivefold_inner_band(*counts, work)
-            if smaller is None:
+            chart = _five_copy_chart(*counts, work)
+            if chart is None:
                 orbits = _orbits_from_counts(band, counts, work, fivefold=False)
+            elif chart.unique_child:
+                orbits = PairMarkOrbits(counts[0], (chart.unique_child,))
             else:
                 value = quartic_from_slice(coefficients, n, counts[0], work)
-                orbits = recover_pair_mark_first_lift(smaller, value, work)
+                if value is None:
+                    return None
+                orbits = _quartic_from_chart(chart, counts[0], value, work)
                 quartic_checked = True
         else:
             value = moment_from_slice(coefficients, n, sign, work)

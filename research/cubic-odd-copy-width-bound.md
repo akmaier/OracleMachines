@@ -2,7 +2,9 @@
 
 **One inverse recovers the marked-cycle layout up to reverse complementation at every odd copy count from 3 through 187,649,984,473,769, for every parent circumference $m\ge2$ and every self-reverse-complement separator.** The input is the signed band and one exact child quartic. The copy count and separator can both be withheld.
 
-Three results give this range. A finite check covers unbounded width at $m\le22$. The parent band also determines one orbit at every odd prime $m$. For any $m$, a bound on a single polynomial covers every separator order when $4(4^m)^2\ge q(9q+1)$. In the degenerate one-pair parent, the mirrored differences already fix every child bit. Whether unrestricted SAT admits a polynomial-time scheme remains open. [Input, forced repetition and decoder](cubic-odd-copy-quartic.md)
+A later certificate extends the range to 750,599,937,895,081 by treating every root through circumference 24 under arbitrary odd inflation. [Inflated parent theorem and certificates](cubic-odd-inflation-fibers.md)
+
+Three results give the original range. A finite check covers unbounded width at $m\le22$. The parent band also determines one orbit at every odd prime $m$. For any $m$, a bound on a single polynomial covers every separator order when $4(4^m)^2\ge q(9q+1)$. In the degenerate one-pair parent, the mirrored differences already fix every child bit. Whether unrestricted SAT admits a polynomial-time scheme remains open. [Input, forced repetition and decoder](cubic-odd-copy-quartic.md)
 
 ## Reading the effect of a separator
 

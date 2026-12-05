@@ -13,6 +13,7 @@ from .cnf_cubic_fivefold_moment import (
 from .cnf_cubic_fivefold_quartic import recover_orientations
 from .cnf_cubic_fivefold_order import lifted_quadratic, root_interval
 from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
+from .cnf_cubic_odd_inflation import inflate, inflation_chart, visible_root_size
 from .cnf_cubic_pair_run_lengths import marked_runs, separated_band_word
 from .cnf_cubic_pair_trace_rows import (
     band_from_cycle, moment_from_cycle, quartic_at_two, quartic_from_cycle, quartic_from_slice,
@@ -498,6 +499,16 @@ def _orbits_from_counts(band, counts, work, *, fivefold):
     subgroup = _sparse_subgroup_orbits(sign, skew, crossings, work)
     if subgroup is not None:
         return PairMarkOrbits(sign, subgroup) if subgroup else None
+    chart = inflation_chart(skew, crossings, work)
+    if chart is not None:
+        repeat, inner_skew, inner_crossings = chart
+        inner = _band_from_counts(sign, inner_skew, inner_crossings)
+        work.charge(4*len(inner_skew))
+        roots = recover_pair_mark_band(inner, work)
+        if roots is None:
+            return None
+        work.charge(3*n*len(roots.representatives))
+        return PairMarkOrbits(sign, tuple(inflate(w, repeat) for w in roots.representatives))
     free = skew[1:n//2+1].count(0)
     p = _prime_power(n, work) if n % 2 and free > 1 else None
     if p is None:
@@ -814,11 +825,14 @@ def _lifted_cycle_orbits(cycle, n, work):
             continue
         # All orders in either certified range have singleton fibers. Beyond
         # both ranges the observed separator can still certify its own period.
-        if copies == 5 or m <= 22:
+        if copies == 5 or m <= 24:
             return PairMarkOrbits(seam, (word,))
         D = 1 << (2*m)
         work.charge(7)
         if width_forces_unique_carry(D, copies) or _prime_power(m, work) == m:
+            return PairMarkOrbits(seam, (word,))
+        root_size = visible_root_size(parent, work)
+        if root_size < m and (root_size <= 24 or _prime_power(root_size, work) == root_size):
             return PairMarkOrbits(seam, (word,))
         if separator_period(D, sep, work) >= D//16:
             return PairMarkOrbits(seam, (word,))

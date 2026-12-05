@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after closing every single-displacement case
+## Current priority after bounding the union of two SAT schemes
+
+For any fixed maximum overlap and additive allowance for clause growth, arbitrary 3-SAT reduces to bounded-occurrence ternary formulas outside both rules and all seven original root recognizers. Every first pivot exceeds the allowance even after full subsumption. Any fixed number of decoding passes can also be defeated by adding one more layer. A polynomial loop of checked affine projection and binary substitution recovers the seed at any depth, giving a uniform route for parity-prism seeds. On the 87 archived sources, 143 accepted clause-nonincreasing pivots added zero decisions to direct overlap. [Reduction, recursive recovery and matched comparison](overlap-elimination-remainder.md)
+
+**Next question.** Can the overlap test use the affine constraints that remain after projection? On archived cases 742 and 1086, one projected row survives. Check whether three residual clauses can be false together on the affine solution space. Pairwise compatibility alone can give a false positive there. Seek a fixed intersection-counting rule that handles arbitrarily large free dimension, and record its actual reach outside the current union.
+
+## Parallel investigations
 
 Pairwise clause-overlap counting resolves one of the Horn-renaming planner's 87 open sources and one of its 106 open leaves. The accepted leaf belongs to the accepted source. Every other original source has at least six clauses falsified by one of the two constant assignments, so raising the overlap cap to five adds zero direct source decisions. Among the 105 rejected leaves, 19 remain candidates at that cap. Check these candidates and trace any gains through the selected plans. [Archived comparison and certificates](claude-overlap-frontier.md) · [Coverage on three-variable CNFs](claude-clause-overlap.md)
 

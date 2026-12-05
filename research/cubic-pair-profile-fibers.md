@@ -105,6 +105,8 @@ Both budgeted routes received the same base table and continuation observation. 
 
 The open question is whether fibers can grow without bound as both circumference and switch count increase. The switch bound and the obstruction to independent replacements restrict where to search. These results concern reconstruction within the signed-cycle representation.
 
+The [run-length follow-up](cubic-pair-run-inventory.md) reduces this question to primitive run orders, tests correlated changes at both one and three interleaving levels, and recovers a high-switch family from one signed diagonal.
+
 To reproduce the three archives from the repository root, run the commands below. The exhaustive census uses NumPy. Both inverse measurements use the Python standard library.
 
     python3 -m experiments.cnf_cubic_pair_profile_census /tmp/pair-census.json 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 20 21 22 24 25 26 27 28 30 32

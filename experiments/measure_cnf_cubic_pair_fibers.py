@@ -35,21 +35,17 @@ def spectral_components(symmetric, work):
     return parts
 
 
-def seed_fiber(word):
+def scan_seed_diagonal(word, fold_work, visit):
+    """Visit one ordered representative of each orbit with the seed's diagonal."""
     n = len(word)+1
     v = [0]+[1-2*bit for bit in word]
     skew = [(v[j]-v[-j])//2 for j in range(n)]
     symmetric = [a-b for a, b in zip(v, skew)]
-    fold_work = Work(None)
     fold_work.charge(9*n)
     parts = spectral_components(symmetric, fold_work)
     periods = [d for d in range(1, n+1) if n % d == 0]
     free = [int(j > 0 and not skew[j]) for j in range(n)]
-    targets = three_traces(word)[:2]
-    work = Work(None)
-    seed_terms, peak_formal = trace_polynomial(pair_letters(word), work)
-    matches = []
-    diagonal = numeric = trials = peak = 0
+    diagonal = trials = peak = 0
     folds = [{}]
     for period in periods:
         fold_work.charge(n+period+2*len(parts))
@@ -76,29 +72,45 @@ def seed_fiber(word):
                     survivors.append(new)
                     continue
                 diagonal += 1
-                fold_work.charge(9*n+12)  # reconstruct, evaluate on X,Y and compare the two scalars
+                fold_work.charge(3*n)
                 candidate = tuple(int(skew[j]+values[j]//n < 0) for j in range(1, n))
-                if three_traces(candidate)[:2] == targets:
-                    numeric += 1
-                    terms, coefficient_peak = trace_polynomial(pair_letters(candidate), work)
-                    peak_formal = max(peak_formal, coefficient_peak+len(seed_terms))
-                    work.charge(len(terms)+len(seed_terms))
-                    if terms == seed_terms:
-                        fold_work.charge(4*n)
-                        canonical = min(candidate, reverse_complement(candidate))
-                        matches.append(''.join(map(str, canonical)))
+                visit(candidate)
         folds = survivors
         peak = max(peak, len(folds))
-    assert len(set(matches)) == len(matches) and ''.join(map(str, min(word, reverse_complement(word)))) in matches
     switches = sum(a != b for a, b in zip(word, word[1:]))
     orders = low_frequency_orders(n, switches)
     orbit_bound = 2**max(0, sum(d in parts for d in orders)-1)
     assert diagonal <= orbit_bound
     return dict(n=n, switches=switches, low_frequency_orders=orders, diagonal_orbit_bound=orbit_bound,
                 nonzero_orders=list(parts), fold_trials=trials, peak_sign_vectors=peak,
-                diagonal_orbits=diagonal, numeric_orbits=numeric,
-                complete_orbits=sorted(matches), projection_and_filter_steps=fold_work.steps,
-                projection_slots=sum(map(len, parts.values())), formal_steps=work.steps,
+                diagonal_orbits=diagonal, projection_slots=sum(map(len, parts.values())))
+
+
+def seed_fiber(word):
+    n = len(word)+1
+    targets = three_traces(word)[:2]
+    formal_work, fold_work = Work(None), Work(None)
+    seed_terms, peak_formal = trace_polynomial(pair_letters(word), formal_work)
+    matches = []
+    numeric = 0
+
+    def check(candidate):
+        nonlocal numeric, peak_formal
+        fold_work.charge(6*n+12)
+        if three_traces(candidate)[:2] != targets:
+            return
+        numeric += 1
+        terms, coefficient_peak = trace_polynomial(pair_letters(candidate), formal_work)
+        peak_formal = max(peak_formal, coefficient_peak+len(seed_terms))
+        formal_work.charge(len(terms)+len(seed_terms))
+        if terms == seed_terms:
+            fold_work.charge(4*n)
+            matches.append(''.join(map(str, min(candidate, reverse_complement(candidate)))))
+
+    row = scan_seed_diagonal(word, fold_work, check)
+    assert len(set(matches)) == len(matches) and ''.join(map(str, min(word, reverse_complement(word)))) in matches
+    return dict(row, numeric_orbits=numeric, complete_orbits=sorted(matches),
+                projection_and_filter_steps=fold_work.steps, formal_steps=formal_work.steps,
                 peak_formal_coefficient_slots=peak_formal)
 
 

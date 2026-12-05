@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after bounding ambiguity by the switch count
+## Current priority after isolating primitive run orders
+
+The full depth-one profile determines the multiset of lengths of the doubled cyclic word, whose only two odd runs meet at the mark. Dividing all run lengths by their gcd gives a unique primitive fiber of exactly the same cardinality. A fixed linear-work rule recovers the orbit from one physical diagonal when distinct lengths have isolated pair sums. At 87,666 pairs it recovered a shuffled ordering in 3,429,682 steps. Four- and sixteen-orbit diagonals produced by balanced interleaving split completely in the tested full profiles. The 8,454 primitive deformations tested had complete fibers of at most two orbits. [Run lengths, proof and measurements](cubic-pair-run-inventory.md)
+
+**Next conjecture.** A primitive complete profile admits three reverse-complement orbits with the same run inventory and signed cyclic interval sums. Generate competing orders of one inventory, focusing on repeated lengths or overlapping pair sums, since isolated pairs already reconstruct the cycle. Test whether the coefficient of $\tau^4$ separates all survivors after the signed interval row. Compare a recurrence over runs with full coefficient expansion and certify any remaining ties exactly. Track search coverage by inventory and circumference as well as by number of seeds. Odd inflation preserves multiplicity, so equivalent inflations can be covered at their primitive root.
+
+## Earlier priority after bounding ambiguity by the switch count
 
 At depth one, a suffix with $k$ internal switches has at most $2^{2k}$ reverse-complement orbits in its signed diagonal at every size. Two choices at each of two disjoint positions cannot vary independently within one complete profile. The exact maximum through 32 pairs is two orbits. At every circumference $6m$ with $m\ge2$, a four-switch family has exactly two orbits even from the diagonal alone. A divisor-fold search independently verified the 1,260-pair member. One independently observed scalar after any known nonempty continuation recovers the ordered word at every length. [Proofs, certificates and query costs](cubic-pair-profile-fibers.md)
 

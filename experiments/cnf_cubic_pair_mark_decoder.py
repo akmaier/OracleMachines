@@ -4,6 +4,7 @@ from itertools import product
 from math import isqrt
 
 from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
+from .cnf_cubic_pair_run_lengths import separated_band_word
 
 
 def pair_letters(suffix):
@@ -235,6 +236,9 @@ def recover_pair_mark_band(band, work):
     six_multiple = _six_multiple_orbits(skew, crossings, work)
     if six_multiple is not None:
         return PairMarkOrbits(sign, six_multiple)
+    word = separated_band_word(band, n, sign, work)
+    if word is not None:
+        return PairMarkOrbits(sign, (min(word, reverse_complement(word)),))
     free = skew[1:n//2+1].count(0)
     p = _prime_power(n, work) if n % 2 and free > 1 else None
     if p is None:

@@ -8,11 +8,15 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering all 73 archived SAT witnesses
+## Current priority after checking all 87 archive sources
+
+The 73 original SAT models and 14 original-clause refutations now replay in one standalone checker. Nested failed-literal probing closed all 15 required leaves. Applied directly to the sources, it refuted 13, with one additional split on variable 2 completing case 1227. [Certificates, procedure and costs](claude-nested-refutations.md)
+
+**Next question.** Can a short exact 2-CNF describe a block with many boundary states, and can every chosen boundary assignment be lifted at polynomial cost? Test the rule against growing families on both sides of its boundary. A separate size-matched random 3-CNF comparison can test whether the observed refutation depths generalize beyond this archive.
+
+## Earlier priority after recovering all 73 archived SAT witnesses
 
 Unit propagation during weighted search recovered 1337, 1371 and 1409 on all four tested encodings, bringing coverage to 73 of 87. All 6,528 single-variable restrictions at the 17 remaining roots stayed connected. On constructed connected paths, recursive hints require unbounded depth, while a polynomial reduction to 2-SAT handles the same paths by certifying at most two boundary rows per block. Three unrestricted rows already encode graph 3-colorability. [Witnesses, depth proof and two-row reduction](propagated-weights-and-binary-blocks.md)
-
-**Next question.** Can we recognize a larger boundary relation given by a short 2-CNF, certify its projection and lift every chosen boundary assignment to an internal model within polynomial cost? Compare this with the two-row rule on growing connected families and on the archived remainder. All 14 outstanding archive sources are UNSAT. The separate refutation investigation targets their 15 distinct required leaves.
 
 ## Earlier priority after transporting SAT witnesses between encodings
 

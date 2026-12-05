@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering one changed tile
+## Current priority after decoding the marked profile
+
+At every depth of at least two, a fixed leading change identifies all following ordered macroletters. The single slice with zero selected cross edges distinguishes exactly $2^s$ profiles on $s$ free letters. Three evaluations of that slice recover the word, and regenerating the slice verifies the result. The algebraic inverse handled 2,048 letters. Exact checking from materialized coefficients reached 512 sites. [Proof, input costs and boundaries](cubic-marked-decoding.md)
+
+**Next conjecture.** At depth one, reverse complementation accounts for every collision of marked profiles. Both integer evaluations split all length-18 suffixes into exactly the 131,328 predicted orbits. Prove an all-length characterization of the determinant and reversal ambiguity, or exhibit a pair outside those orbits with the same formal trace. Compare a constructive orbit decoder with prefix enumeration on the same input and budget. Keep the question of recovering a profile from a single physical count open.
+
+## Earlier priority after recovering one changed tile
 
 The minimum Hamming distance between distinct labeled cyclic substitutions at depth $k\ge3$ is exactly $\min(2^k,N/4)$ for $N$ tiles. The first-level decoder has at most four candidate repairs at any size. One four-channel marked product computes the observed answer even when the parent is ambiguous. At a 14,072-step budget, coverage on the 500 framed 24-site labels rose from 452 to 476 per background. A single shared budget for the tile attempt and interval fallback gained the same 24. A two-change control paid 20 extra steps for a failed probe. [All-size distance, exact ambiguity and physical counts](cubic-tile-edits.md)
 

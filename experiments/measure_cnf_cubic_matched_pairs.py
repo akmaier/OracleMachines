@@ -99,7 +99,7 @@ def make_edges(left, right, matched, control):
     return edges
 
 
-def physical_cross_walk(left, right, edges, phase):
+def physical_cross_walk(left, right, edges, phase, *, invert=False):
     """Independent physical sum on cross paths and cycles, given the two shores."""
     k = left+right
     inside = set(combinations(range(left), 2))
@@ -150,7 +150,13 @@ def physical_cross_walk(left, right, edges, phase):
     for (a, b, degree, both), w in histogram.items():
         one = a*(left-a) + degree-2*both
         two = comb(a, 2) + both
-        total += physical_product(k, a+b, len(edges), one, two, w)
+        chosen = a+b
+        edge_count = len(edges)
+        if invert:
+            edge_count = comb(k,2)-edge_count
+            one = chosen*(k-chosen)-one
+            two = comb(chosen,2)-two
+        total += physical_product(k, chosen, edge_count, one, two, w)
     return physical_answer(k, total), dict(component_lengths=lengths, boundary_bits=boundary,
                                           transitions=transitions, peak_entries=peak, evaluations=len(histogram))
 

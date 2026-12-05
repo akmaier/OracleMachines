@@ -156,10 +156,10 @@ def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, trac
         physical = run("physical_walk", lambda: physical_cross_walk(h, h, edges, phase)[0])
     prior_flags = dict(shore_orbits=cycle_windows, cycle_windows=cycle_intervals,
                        cycle_intervals=split_intervals, split_intervals=half_squares, half_squares=cycle_cuts,
-                       cycle_cuts=run_powers, run_powers=tile_words, tile_words=nested_tiles, nested_tiles=False)
+                       cycle_cuts=run_powers, run_powers=tile_words, tile_words=nested_tiles, nested_tiles=False, edited_tiles=False)
     current_flags = dict(shore_orbits=True, cycle_windows=cycle_windows,
                          cycle_intervals=cycle_intervals, split_intervals=split_intervals, half_squares=half_squares,
-                         cycle_cuts=cycle_cuts, run_powers=run_powers, tile_words=tile_words, nested_tiles=nested_tiles)
+                         cycle_cuts=cycle_cuts, run_powers=run_powers, tile_words=tile_words, nested_tiles=nested_tiles, edited_tiles=False)
     old = run("prior_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, **prior_flags), traced)
     new = run("current_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, **current_flags), traced)
     for result in (old, new):

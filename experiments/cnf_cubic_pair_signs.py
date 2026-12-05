@@ -178,7 +178,7 @@ def _exception_plan(k, phase, background, edges, common):
 def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matched_pairs=False,
                    cross_components=False, periodic_cycles=False, two_mark_cycles=False, shore_orbits=False,
                    cycle_windows=False, cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False, run_powers=False,
-                   tile_words=False, nested_tiles=False, compile_limit=None):
+                   tile_words=False, nested_tiles=False, edited_tiles=False, compile_limit=None):
     """Compare exception width, interchangeable points, matched pairs and cross components."""
     chart = pair_incidence(rows, columns, twist, missing)
     if chart is None:
@@ -219,7 +219,7 @@ def pair_sign_plan(rows, columns, twist, missing, *, point_classes=False, matche
                                                two_mark_cycles=two_mark_cycles, shore_orbits=shore_orbits,
                                                cycle_windows=cycle_windows, cycle_intervals=cycle_intervals,
                                                split_intervals=split_intervals, half_squares=half_squares, cycle_cuts=cycle_cuts,
-                                               run_powers=run_powers, tile_words=tile_words, nested_tiles=nested_tiles)
+                                               run_powers=run_powers, tile_words=tile_words, nested_tiles=nested_tiles, edited_tiles=edited_tiles)
                 if periodic is not None:
                     plans.append(periodic)
             # Once the repeat is affordable and beats the incumbent, its exact

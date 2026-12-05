@@ -171,7 +171,7 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
                         share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False,
                         cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False,
-                        run_powers=False, tile_words=False, nested_tiles=False):
+                        run_powers=False, tile_words=False, nested_tiles=False, edited_tiles=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -190,7 +190,7 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
             if tile_words and len(word) % 4 == 0 and (len(word) > 16 or
                     (len(word) == 16 and rep is not None and rep.defect is None and len(rep.segment) == 8)):
                 build = partial(switched_tile_plan, word, point_phase, chart[0], background, common,
-                                nested_tiles=nested_tiles)
+                                nested_tiles=nested_tiles, edited_tiles=edited_tiles)
                 choice = _price_candidates((("ordered tile word", build),), background, work.steps+1,
                                            compile_limit, audit)
                 if choice is not None:
@@ -202,7 +202,7 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                         # A single substitution block has complementary halves. A mixed root
                         # can expose a shorter interval that undercuts the tile construction.
                         depth = tile_plan.substitution_depth
-                        if not depth or tile_plan.tile_count == 1 << depth:
+                        if not tile_plan.edit_depth and (not depth or tile_plan.tile_count == 1 << depth):
                             continue
             if rep is None:
                 run_builder = (partial(block_run_plan, word, background, common,

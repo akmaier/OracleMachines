@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from .cnf_cubic_cross_components import _nonzero
 from .cnf_cubic_marked_cycles import FoldStats
 from .cnf_cubic_shore_orbits import ShoreOrbitPlan, _finish_orbits
+from .cnf_cubic_tile_algebra import trace_polynomial
+from .cnf_cubic_tile_edits import first_pair_edit, marked_trace, recover_tile_edits
 from .cnf_cubic_tile_substitutions import lift_nesting, recover_nesting
 
 
@@ -36,39 +38,6 @@ def tile_word(word, work):
             work.charge(len(letters))
             return TileWord(tuple(letters), 1-2*parity, offset)
     return None
-
-
-def _accumulate(target, source, move, factor, work):
-    work.charge(1 + 3*len(source))
-    for key, value in source.items():
-        target[key+move] += factor*value
-
-
-def trace_polynomial(letters, work):
-    """Return coefficients of p**(N-2*i-2*j) d**i q**j for the closed word."""
-    stride = len(letters)+1
-    # Coordinates are I, A/p, B/p, AB/p². Formal shifts are d/p² and q/p².
-    # Entries give (destination, shift, weight) for each old basis element.
-    step_a = (((1,0,1),), ((0,stride,-1),(1,0,1)),
-              ((0,1,1),(0,0,-1),(1,0,1),(2,0,1),(3,0,-1)),
-              ((0,stride,-1),(1,1,1),(2,stride,1)))
-    step_b = (((2,0,1),), ((3,0,1),), ((0,stride,-1),(2,0,1)), ((1,stride,-1),(3,0,1)))
-    channels = ({0: 1}, {}, {}, {})
-    peak = 1
-    for letter in letters:
-        output = [Counter() for _ in channels]
-        for table, moves in zip(channels, step_b if letter else step_a):
-            for dest, shift, weight in moves:
-                _accumulate(output[dest], table, shift, weight, work)
-        peak = max(peak, sum(map(len, channels)) + 2*sum(map(len, output)))
-        channels = tuple(_nonzero(table, work) for table in output)
-        del output, table
-    closed = Counter()
-    for table, shift, weight in zip(channels, (0,0,0,1), (2,1,1,1)):
-        _accumulate(closed, table, shift, weight, work)
-    peak = max(peak, sum(map(len, channels)) + 2*len(closed))
-    work.charge(len(closed))
-    return {divmod(key, stride): value for key, value in closed.items() if value}, peak
 
 
 def _seeds(radix, sign):
@@ -157,9 +126,14 @@ class TileWordPlan(ShoreOrbitPlan):
     formal_slots: int
     expansion: Expansion
     substitution_depth: int = 0
+    edit_depth: int = 0
 
 
-def tile_word_plan(word, background, common, work, *, minimum_switches=0, nested_tiles=False):
+class MarkedTilePlan(TileWordPlan):
+    route = 'marked_tile_weights'
+
+
+def tile_word_plan(word, background, common, work, *, minimum_switches=0, nested_tiles=False, edited_tiles=False):
     frame = tile_word(word, work)
     if frame is None:
         return None
@@ -169,25 +143,39 @@ def tile_word_plan(word, background, common, work, *, minimum_switches=0, nested
     if switches < minimum_switches:
         return None
     nesting = None
+    repair = None
     if nested_tiles and len(letters) >= 6 and len(letters) % 2 == 0:
         nesting = recover_nesting(letters,work)
+        if edited_tiles and not nesting.offsets:
+            if len(letters) >= 32 and len(letters) % 8 == 0:
+                repairs = recover_tile_edits(letters,work)
+                work.charge(1+len(repairs))
+                repair = max(repairs,key=lambda r: len(r.nesting.offsets),default=None)
+            else:
+                repair = first_pair_edit(letters,work)
     search = work.steps
-    terms, slots = trace_polynomial(nesting.root if nesting else letters, work)
-    if nesting is not None:
-        terms, slots = lift_nesting(nesting,terms,slots,work)
+    if repair is not None:
+        terms, slots = marked_trace(repair,work)
+    else:
+        terms, slots = trace_polynomial(nesting.root if nesting else letters, work)
+        if nesting is not None:
+            terms, slots = lift_nesting(nesting,terms,slots,work)
     formal_steps = work.steps-search
     table, radix, stats = expand_trace(terms, len(letters), frame.sign, work)
     shore_sign = (-1)**len(letters)
     plan = _finish_orbits(table, len(word), radix, shore_sign, shore_sign, background, common,
                           work, FoldStats(), search, True)
-    return TileWordPlan(**vars(plan), tile_count=len(letters), switches=switches, trace_terms=len(terms),
-                        formal_steps=formal_steps, formal_slots=slots, expansion=stats,
-                        substitution_depth=len(nesting.offsets) if nesting else 0)
+    plan_type = MarkedTilePlan if repair is not None else TileWordPlan
+    return plan_type(**vars(plan), tile_count=len(letters), switches=switches, trace_terms=len(terms),
+                     formal_steps=formal_steps, formal_slots=slots, expansion=stats,
+                     substitution_depth=len(nesting.offsets) if nesting else 0,
+                     edit_depth=len(repair.nesting.offsets) if repair is not None else 0)
 
 
-def switched_tile_plan(word, phase, clique, background, common, work, *, nested_tiles=False):
+def switched_tile_plan(word, phase, clique, background, common, work, *, nested_tiles=False, edited_tiles=False):
     n = len(word)
     work.charge(4 + 3*((n+63)//64))
     if n < 16 or n % 4 or phase.bit_count() != n//2 or (phase & clique).bit_count() != n//4:
         return None
-    return tile_word_plan(word, background, common, work, minimum_switches=4, nested_tiles=nested_tiles)
+    return tile_word_plan(word, background, common, work, minimum_switches=4,
+                          nested_tiles=nested_tiles, edited_tiles=edited_tiles)

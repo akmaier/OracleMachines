@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering recursive tile substitutions
+## Current priority after recovering one changed tile
+
+The minimum Hamming distance between distinct labeled cyclic substitutions at depth $k\ge3$ is exactly $\min(2^k,N/4)$ for $N$ tiles. The first-level decoder has at most four candidate repairs at any size. One four-channel marked product computes the observed answer even when the parent is ambiguous. At a 14,072-step budget, coverage on the 500 framed 24-site labels rose from 452 to 476 per background. A single shared budget for the tile attempt and interval fallback gained the same 24. A two-change control paid 20 extra steps for a failed probe. [All-size distance, exact ambiguity and physical counts](cubic-tile-edits.md)
+
+**Next conjecture.** One fixed leading mark identifies the entire ordered clean suffix from a single closed profile at depth two. Three independent lifts to the same macroseeds and the determinant constraint leave at most two possible words at every length. All 16,384 suffixes at length 14 were already distinct at one integer specialization. Determine whether the second algebraic solution can ever be a positive word in the two generators. Test longer lengths using independent specializations, invert the generic two-solution relation symbolically, and check any proposed collision in the full signed coefficients. Keep output identification, the cost of reconstructing a word and the cost of computing a physical model count separate. The two-change input in the report remains a boundary for the decoder.
+
+## Earlier priority after recovering recursive tile substitutions
 
 The recognizer recovers cyclic $AB/BA$ substitution depth in linear time. Each level preserves the partition into closed signed profiles. A pure root needs one numerical update per level, yet its fully expanded original-seed polynomial has quadratically many monomials. Grouping common binomial factors reduces formal compilation from 3,942,234 to 94,871 steps at 256 tiles. The two 16-point target orbits now cost 3,278 each. A mixed 24-site control still takes the cheaper 8,931-step interval route. [Proofs, measurements and controls](cubic-tile-substitutions.md)
 

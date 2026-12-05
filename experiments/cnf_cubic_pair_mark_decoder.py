@@ -7,15 +7,14 @@ from .cnf_cubic_fivefold_moment import (
     expand_orientations, fivefold_depth, is_layered_band, marked_moment,
     moment_from_slice, moment_orientations,
 )
-from .cnf_cubic_fivefold_quartic import (
-    MARK, child, child_blocks, recover_orientations, residue, residue_coefficients, run_matrix, trace_rows, word_runs,
-)
+from .cnf_cubic_fivefold_quartic import recover_orientations
 from .cnf_cubic_fivefold_order import lifted_quadratic, root_interval
 from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
 from .cnf_cubic_pair_run_lengths import marked_runs, separated_band_word
 from .cnf_cubic_pair_trace_rows import (
     band_from_cycle, moment_from_cycle, quartic_at_two, quartic_from_cycle, quartic_from_slice,
 )
+from .cnf_cubic_quartic_inverse import positive_parent
 from .cnf_cubic_tile_edits import first_pair_edit
 from .cnf_cubic_tile_words import tile_word
 
@@ -479,13 +478,33 @@ def _root_quartic_orbits(orbits, depth, value, work):
     return PairMarkOrbits(orbits.sign, tuple(words)) if words else None
 
 
+def recover_pair_mark_first_lift(parent_band, value, work):
+    """Recover the lifted layout from the parent signed band and the child's quartic."""
+    counts = _checked_band_counts(parent_band, work)
+    if counts is None:
+        return None
+    sign, skew, crossings = counts
+    parent = positive_parent(skew, crossings, value, work)
+    if parent is None or band_from_word(parent, sign, work) != tuple(parent_band):
+        return None
+    word = expand_orientations((1,), work, root=parent)
+    work.charge(3*len(word)+1)
+    return PairMarkOrbits(sign, (min(word, reverse_complement(word)),))
+
+
 def recover_pair_mark_quartic(band, value, work):
     """List all orbits sharing a signed diagonal and its quartic trace scalar at r=2."""
     n = (len(band)+1)//2
     if type(value) is not int or value < 0 or value.bit_length() > 2*n+4*(2*n).bit_length()+3:
         return None
-    roots, depth = _quartic_roots(band, work)
-    return _root_quartic_orbits(roots, depth, value, work)
+    counts = _checked_band_counts(band, work)
+    if counts is None:
+        return None
+    smaller = _fivefold_inner_band(*counts, work)
+    if smaller is not None:
+        return recover_pair_mark_first_lift(smaller, value, work)
+    roots = _orbits_from_counts(band, counts, work, fivefold=False)
+    return _root_quartic_orbits(roots, 0, value, work)
 
 
 @dataclass(frozen=True)
@@ -599,64 +618,18 @@ def _four_switch_root_is_separated(fine, depth, work):
     return fine in roots or any(fine == root[::-1] for root in roots)
 
 
-def _composite_cycle_orbits(word, fine, outer_first, seam, work):
-    """Acquire the small root band and compute the exact lifted scalar only if needed."""
-    roots = recover_pair_mark_band(band_from_word(fine, seam, work), work)
-    if roots is None:
-        return None
-    depth = len(outer_first)
-    if len(roots.representatives) == 1:
-        return PairMarkOrbits(seam, (word,))
-    matrix = run_matrix(word_runs(fine, work), work)
-    width = 2*len(fine)
-    half = (5**depth-1)//2
-    work.charge(depth+len(fine)+3)
-    target = residue(residue_coefficients(matrix, width, work), half, width)
-    competing = []
-    # Canonicalizing the full word also canonicalizes its repeated fine
-    # prefix: the opposite orientation begins with the fine reverse complement.
-    for candidate in roots.representatives:
-        work.charge(len(fine)+8)
-        if candidate != fine:
-            coefficients = residue_coefficients(run_matrix(word_runs(candidate, work), work), width, work)
-            if residue(coefficients, half, width) == target:
-                competing.append(candidate)
-    if not competing:
-        return PairMarkOrbits(seam, (word,))
-    for sign in reversed(outer_first):
-        matrix = child(matrix, child_blocks(matrix, work), sign, work)
-    value = trace_rows(MARK, matrix, work)[2]
-    matches = _root_quartic_orbits(PairMarkOrbits(seam, tuple(competing)), depth, value, work)
-    if matches is None:
-        return PairMarkOrbits(seam, (word,))
-    work.charge((len(word)+1)*(len(matches.representatives)+1)*len(matches.representatives).bit_length())
-    return PairMarkOrbits(seam, tuple(sorted((word,)+matches.representatives)))
-
-
 def _lifted_cycle_orbits(cycle, n, work):
-    """Recover the complete quartic fiber when the actual signed sites expose a lift."""
+    """The signed sites expose the word. One verified balanced lift certifies a singleton fiber."""
     observed = _observed_cycle_word(cycle, n, work)
     if observed is None:
         return None
     seam, word = observed
-    fine = word
-    outer_first = []
-    while n % 5 == 0:
-        m = n//5
-        work.charge(3*n+8)
-        a = fine[m-1]
-        if (fine[2*m-1], fine[3*m-1], fine[4*m-1]) != (1-a, 1-a, a):
-            break
-        prefix = fine[:m-1]
-        if any(fine[j*m:(j+1)*m-1] != prefix for j in range(1, 5)):
-            break
-        n, fine = m, prefix
-        outer_first.append(1-2*a)
-    if not outer_first:
+    m = n//5
+    parent = word[:m-1]
+    separator = 1-2*word[m-1]
+    work.charge(n+3)
+    if expand_orientations((separator,), work, root=parent) != word:
         return None
-    if n > 2 and (n % 2 == 0 or _prime_power(n, work) != n):
-        if not _four_switch_root_is_separated(fine, len(outer_first), work):
-            return _composite_cycle_orbits(word, fine, outer_first, seam, work)
     return PairMarkOrbits(seam, (word,))
 
 
@@ -871,12 +844,15 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
         depth = fivefold_depth(n, work)
         sign = is_layered_band(band, n, depth, work)
         if sign is None:
-            orbits, lifts = _quartic_roots(band, work)
-            if orbits is not None and lifts:
-                value = quartic_from_slice(coefficients, n, orbits.sign, work)
-                if value is None:
-                    return None
-                orbits = _root_quartic_orbits(orbits, lifts, value, work)
+            counts = _checked_band_counts(band, work)
+            if counts is None:
+                return None
+            smaller = _fivefold_inner_band(*counts, work)
+            if smaller is None:
+                orbits = _orbits_from_counts(band, counts, work, fivefold=False)
+            else:
+                value = quartic_from_slice(coefficients, n, counts[0], work)
+                orbits = recover_pair_mark_first_lift(smaller, value, work)
                 quartic_checked = True
         else:
             value = moment_from_slice(coefficients, n, sign, work)

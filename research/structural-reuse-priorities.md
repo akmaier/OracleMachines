@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering sparse roots by complementary lags
+## Current priority after inverting five-copy layouts with palindromic separators
+
+The signed band and one quartic of the **child alone** identify every five-copy marked layout with separator `0110` or `1001`, at every parent size and every positive depth. A determinant congruence and one centered residue recover the parent as a radix-four integer. This resolves the minimum-spacing conjecture, including both 23-site witness pairs and both separator choices. One decoder also recovered a dense 2,048-pair parent within a budget that the previous root inverse exhausted. A small repeated root remains cheaper through the earlier recursive route. Primitive parent profiles can still coincide exactly. [Proof, recognition costs and matched controls](cubic-fivefold-quartic-inverse.md)
+
+**Next conjecture.** For five copies separated by any balanced four-bit word, the child's signed band and quartic suffice to identify its marked orbit. The two palindromic separators are proved. Test the four remaining orders `0011`, `0101`, `1010` and `1100`, including possible competitors outside the proposed templates. The two primitive 12-pair parents that share their entire marked profile separate in each of these four orders as well. Test the larger ambiguous bands and establish which layouts the off-subgroup crossings and mark-coset skew force before claiming a complete inverse. Compare the resulting trace modulo the fifth cyclotomic factor with the carry identity, or exhibit an exact collision. Hold the input at one observed child and charge recognition, scalar acquisition and validation.
+
+## Earlier priority after recovering sparse roots by complementary lags
 
 The half-circumference conjecture fails. At every coarse size $23g$ an explicit pair first differs at order $14g$. Across all sparse coarse supports a pair of complementary quartic coefficients determines the two otherwise unknown bits at opposite sites modulo three. At sufficiently large spacing one inverse reads these coefficients from the root and a single fivefold lift, with every generating position and the separator withheld. On 2,898 root pairs it recovered and checked the layout in 105,448 steps. Both search baselines exhausted that budget. If both raw signed cycles are supplied, direct layout recovery wins on the shuffled control. [All-size construction, inverse, precision census and costs](cubic-complementary-lags.md)
 

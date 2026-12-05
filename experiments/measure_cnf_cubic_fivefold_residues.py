@@ -1,5 +1,6 @@
 """Verify the four-switch identities, finite residue cycles and signed-site costs."""
 from argparse import ArgumentParser
+from functools import partial
 from itertools import product
 import json
 from pathlib import Path
@@ -7,18 +8,82 @@ from unittest.mock import patch
 
 from .cnf_cubic_cross_components import Work, _LimitReached
 from .cnf_cubic_fivefold_quartic import (
-    LOWER, MARK, UPPER, child, child_blocks, fine_matrix, residue_coefficients, trace_rows,
+    LOWER, MARK, UPPER, child, child_blocks, fine_matrix, residue, residue_coefficients, run_matrix, trace_rows, word_runs,
 )
 from .cnf_cubic_fivefold_residues import (
     evaluate_polynomial, modular_children, modular_root, quartic_polynomials,
 )
-from .cnf_cubic_pair_mark_decoder import recover_pair_mark_band, six_multiple_words
+from .cnf_cubic_pair_mark_decoder import (
+    PairMarkOrbits, _four_switch_root_is_separated, _observed_cycle_word, _prime_power,
+    _root_quartic_orbits, recover_pair_mark_band, six_multiple_words,
+)
 from .cnf_cubic_pair_run_lengths import marked_runs
 from .cnf_cubic_pair_trace_rows import quartic_at_two
 from .measure_cnf_cubic_fivefold_quartic import ordered_trial
 from .measure_cnf_cubic_pair_interleavings import interleave
 from .measure_cnf_cubic_pair_mark_decoder import band_from_word
 from .verify_cnf_cubic_fivefold_quartic import common_depth, possible_depths
+
+
+def _composite_cycle_orbits(word, fine, outer_first, seam, work):
+    """Acquire the small root band and compute the exact lifted scalar only if needed."""
+    roots = recover_pair_mark_band(band_from_word(fine, seam, work), work)
+    if roots is None:
+        return None
+    depth = len(outer_first)
+    if len(roots.representatives) == 1:
+        return PairMarkOrbits(seam, (word,))
+    matrix = run_matrix(word_runs(fine, work), work)
+    width = 2*len(fine)
+    half = (5**depth-1)//2
+    work.charge(depth+len(fine)+3)
+    target = residue(residue_coefficients(matrix, width, work), half, width)
+    competing = []
+    # Canonicalizing the full word also canonicalizes its repeated fine
+    # prefix: the opposite orientation begins with the fine reverse complement.
+    for candidate in roots.representatives:
+        work.charge(len(fine)+8)
+        if candidate != fine:
+            coefficients = residue_coefficients(run_matrix(word_runs(candidate, work), work), width, work)
+            if residue(coefficients, half, width) == target:
+                competing.append(candidate)
+    if not competing:
+        return PairMarkOrbits(seam, (word,))
+    for sign in reversed(outer_first):
+        matrix = child(matrix, child_blocks(matrix, work), sign, work)
+    value = trace_rows(MARK, matrix, work)[2]
+    matches = _root_quartic_orbits(PairMarkOrbits(seam, tuple(competing)), depth, value, work)
+    if matches is None:
+        return PairMarkOrbits(seam, (word,))
+    work.charge((len(word)+1)*(len(matches.representatives)+1)*len(matches.representatives).bit_length())
+    return PairMarkOrbits(seam, tuple(sorted((word,)+matches.representatives)))
+
+
+def _previous_cycle_orbits(cycle, n, work, *, generic=False):
+    """Recover the complete quartic fiber when the actual signed sites expose a lift."""
+    observed = _observed_cycle_word(cycle, n, work)
+    if observed is None:
+        return None
+    seam, word = observed
+    fine = word
+    outer_first = []
+    while n % 5 == 0:
+        m = n//5
+        work.charge(3*n+8)
+        a = fine[m-1]
+        if (fine[2*m-1], fine[3*m-1], fine[4*m-1]) != (1-a, 1-a, a):
+            break
+        prefix = fine[:m-1]
+        if any(fine[j*m:(j+1)*m-1] != prefix for j in range(1, 5)):
+            break
+        n, fine = m, prefix
+        outer_first.append(1-2*a)
+    if not outer_first:
+        return None
+    if n > 2 and (n % 2 == 0 or _prime_power(n, work) != n):
+        if generic or not _four_switch_root_is_separated(fine, len(outer_first), work):
+            return _composite_cycle_orbits(word, fine, outer_first, seam, work)
+    return PairMarkOrbits(seam, (word,))
 
 
 def integer_identities():
@@ -155,8 +220,9 @@ def run():
         (six_multiple_words(127)[1], (1, -1), 5077, False),
         (other, (1,), 7199, True), (near, (), 391, True),
     ):
-        trial = ordered_trial(word, signs, seed, shuffle)
-        with patch('experiments.cnf_cubic_pair_mark_decoder._four_switch_root_is_separated', return_value=False):
+        with patch('experiments.cnf_cubic_pair_mark_decoder._lifted_cycle_orbits', _previous_cycle_orbits):
+            trial = ordered_trial(word, signs, seed, shuffle)
+        with patch('experiments.cnf_cubic_pair_mark_decoder._lifted_cycle_orbits', partial(_previous_cycle_orbits, generic=True)):
             generic = ordered_trial(word, signs, seed, shuffle)
         trial['generic_composite_root_steps'] = generic['shared_cap']
         signed.append(trial)

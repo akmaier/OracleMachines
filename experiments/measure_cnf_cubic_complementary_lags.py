@@ -8,7 +8,7 @@ from pathlib import Path
 from random import Random
 
 from .cnf_cubic_complementary_lags import (
-    lag_chart, recover_sparse_density, recover_sparse_quartics, rounded_coefficients, skew_layout,
+    lag_chart, recover_sparse_density, recover_sparse_lag_quartics, recover_sparse_quartics, rounded_coefficients, skew_layout,
 )
 from .cnf_cubic_cross_components import Work, _LimitReached, component_charts
 from .cnf_cubic_dilated_limits import clean_score, sparse_gaps, sparse_transfer
@@ -240,7 +240,7 @@ def carry_controls():
         wrong = [j for j in range(last+1) if digits[j] != expected[j]]
         result.append(dict(spacing=k, last_lag=last, incorrect_digits=wrong,
                            first_error=[digits[wrong[0]], expected[wrong[0]]] if wrong else None,
-                           certified_status=recover_sparse_quartics(band, a, b, work).status))
+                           certified_status=recover_sparse_lag_quartics(band, a, b, work).status))
     return result
 
 

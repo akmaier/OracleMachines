@@ -3,6 +3,7 @@ from random import Random
 from unittest import TestCase
 from unittest.mock import patch
 
+from experiments.measure_cnf_cubic_fivefold_residues import _previous_cycle_orbits
 from experiments.cnf_cubic_cross_components import Work
 from experiments.cnf_cubic_fivefold_quartic import MARK, trace_rows
 from experiments.cnf_cubic_fivefold_residues import (
@@ -71,7 +72,8 @@ class FivefoldResidueTests(TestCase):
             word = interleave(fine, (b, 1-b, 1-b, b))
             possibilities.append((quartic_at_two(marked_runs(word), work), min(word, reverse_complement(word))))
         # Disable only the cheap root-residue rejection so the exact branch runs on every case.
-        with patch('experiments.cnf_cubic_pair_mark_decoder.residue', return_value=0):
+        with (patch('experiments.cnf_cubic_pair_mark_decoder._lifted_cycle_orbits', _previous_cycle_orbits),
+              patch('experiments.measure_cnf_cubic_fivefold_residues.residue', return_value=0)):
             for value, word in possibilities:
                 cycle = tuple((v ^ bit) | (2*(j % 2)) for v in pair_letters(word)
                               for j, bit in enumerate((0, 1, 1, 0)))

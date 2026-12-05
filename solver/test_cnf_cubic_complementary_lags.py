@@ -3,7 +3,7 @@ from math import gcd
 from unittest import TestCase
 
 from experiments.cnf_cubic_complementary_lags import (
-    lag_chart, quadratic_pair, recover_sparse_density, recover_sparse_quartics, rounded_coefficients,
+    lag_chart, quadratic_pair, recover_sparse_density, recover_sparse_lag_quartics, recover_sparse_quartics, rounded_coefficients,
 )
 from experiments.cnf_cubic_cross_components import Work
 from experiments.cnf_cubic_fivefold_quartic import MARK, child, child_blocks, fine_matrix, trace_rows
@@ -59,7 +59,10 @@ class ComplementaryLagTests(TestCase):
         self.assertEqual(digits[0][:14], digits[1][:14])
         self.assertEqual(digits[1][14]-digits[0][14], 108)
         _, band, (a, b) = fixture(WITNESS, 2, 1)
-        self.assertEqual(recover_sparse_quartics(band, a[2], b[2], work).status, 'spacing below certificate')
+        self.assertEqual(recover_sparse_lag_quartics(band, a[2], b[2], work).status, 'spacing below certificate')
+        recovered = recover_sparse_quartics(band, a[2], b[2], work)
+        self.assertEqual((recovered.word, recovered.lift_signs, recovered.spacing), (WITNESS, (1,), 2))
+        self.assertEqual(recover_sparse_quartics(band, a[2]+1, b[2], work).status, 'incompatible')
         self.assertNotEqual(recover_sparse_quartics(band[:-1]+(band[-1]+4,), a[2], b[2], work).status, 'verified')
 
     def test_pair_inventory_against_all_words(self):

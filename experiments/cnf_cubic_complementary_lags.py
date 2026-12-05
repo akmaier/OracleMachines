@@ -3,7 +3,9 @@ from dataclasses import dataclass
 
 from .cnf_cubic_dilated_limits import clean_score, sparse_gaps, sparse_transfer
 from .cnf_cubic_fivefold_quartic import MARK, child, child_blocks, trace_rows
-from .cnf_cubic_pair_mark_decoder import _checked_band_counts, sparse_subgroup_stride
+from .cnf_cubic_pair_mark_decoder import _checked_band_counts, recover_pair_mark_first_lift, sparse_subgroup_stride
+from .cnf_cubic_pair_run_lengths import marked_runs
+from .cnf_cubic_pair_trace_rows import quartic_at_two
 
 
 @dataclass(frozen=True)
@@ -205,7 +207,7 @@ def recover_sparse_density(band, tick, bits, work):
     return LagRecovery('enclosure match', word, chart.spacing, last_lag=last)
 
 
-def recover_sparse_quartics(band, base_quartic, lift_quartic, work):
+def recover_sparse_lag_quartics(band, base_quartic, lift_quartic, work):
     """Recover the oriented coarse support and every compatible first sign, checking both scalars."""
     prepared = _prepare(band, work)
     if isinstance(prepared, LagRecovery):
@@ -227,3 +229,26 @@ def recover_sparse_quartics(band, base_quartic, lift_quartic, work):
     if not signs:
         return LagRecovery('incompatible')
     return LagRecovery('verified', word, chart.spacing, signs, last)
+
+
+def recover_sparse_quartics(band, base_quartic, lift_quartic, work):
+    """Use the exact carry inverse when the spacing is too small for complementary-lag rounding."""
+    lag_result = recover_sparse_lag_quartics(band, base_quartic, lift_quartic, work)
+    if lag_result.status != 'spacing below certificate':
+        return lag_result
+    m = (len(band)+1)//2
+    if type(base_quartic) is not int or base_quartic < 0 or base_quartic.bit_length() > 2*m+4*(2*m).bit_length()+2:
+        return LagRecovery('incompatible')
+    lifted = recover_pair_mark_first_lift(band, lift_quartic, work)
+    if lifted is None:
+        return LagRecovery('incompatible')
+    # The sparse orientation starts and ends in 0, so it is the lexicographically least parent.
+    word, = lifted.representatives
+    parent = word[:m-1]
+    k = lag_result.spacing
+    work.charge(6*m)
+    if any(bit and i % k for i, bit in enumerate(parent, 1)):
+        return LagRecovery('incompatible')
+    if quartic_at_two(marked_runs(parent), work) != base_quartic:
+        return LagRecovery('incompatible')
+    return LagRecovery('verified', parent[k-1::k], k, (1-2*word[m-1],))

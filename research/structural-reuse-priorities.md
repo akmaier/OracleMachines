@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing compact binary interfaces
+## Current priority after recovering binary clauses and private models
+
+The previous block rule declined all 48 cycle presentations without a complementary clause pair. Checking implied binary clauses and reconstructing private variables decided 42 of them and all 24 irregular presentations. The six remaining cycles have the same binary boundary relation as accepted cases. The new proof tests miss the contradiction that establishes it. All 12 graph-color controls also remain open under this rule. On the historical archive, direct block coverage stayed at 29 of 87. [Proofs, checks and costs](repairable-binary-interfaces.md)
+
+**Next question.** Can we use a polynomial solver for renamable Horn blocks to test every one- and two-bit boundary restriction? When a block has a binary projection, its forbidden restrictions determine that projection. On other blocks, the resulting relaxation can still certify an outer contradiction, or suggest an outer model whose extension must be checked in each block. Measure both verdicts, the cost of unsuccessful checks, and examples where the first suggested model has no extension.
+
+## Earlier priority after testing compact binary interfaces
 
 One private bit represented up to 131,071 valid boundary assignments per block in the measured cycles. The hybrid accepted all 36 presentations, including SAT and UNSAT cases. The earlier exact two-row rule declined all 36. A family proof covers arbitrary bank widths, cycle lengths and guard depths. The 87-source archive gained no direct decision over the earlier block rule. Protected three-color instances still fall outside the combined block and fixed-depth refutation routes. Recognizing every 2-CNF-representable projection is already coNP-complete for specified Horn blocks. [Bounds, measurements and explicit remainder](binary-boundary-projections.md)
 

@@ -4,6 +4,8 @@
 
 For the wider population, we enumerated **12,745,322 reverse-complement orbits** in 1,460 complete primitive run inventories. After reading the inventory and the entire second-order row, 3,239 pairs of orbits remained tied. The fourth-order row separated 2,913 of those pairs. All 326 surviving pairs shared the complete profile. Whether higher rows can first distinguish a primitive pair of orders remains open beyond the proved families. [Census by inventory, size and observation](../experiments/results/cnf-cubic-pair-rows/inventories.json)
 
+The follow-up proves all-depth recovery on the pure fivefold diagonal and constructs families requiring unbounded Taylor precision at one expansion point. It also checks the fixed evaluation across different fine orbits of 388 ambiguous root bands. [All-depth inverse and its boundary](cubic-fivefold-centered-moment.md)
+
 ## Recovering the five copies without a layout promise
 
 Write $W$ for any binary word of length $m-1$. Form a suffix by taking five copies of $W$, with the four separators $0110$ or $1001$. There are $n=5m$ pairs including the mark. In the signed cyclic vector $v$, the mark has value zero and the remaining positions carry $+1$ or $-1$. The physical diagonal gives the skew $Z_h=(v_h-v_{-h})/2$ and the counts $T_h$ of a minus followed by a plus at lag $h$. In particular it gives the autocorrelation $C_h=n-2-2(T_h+T_{n-h})$ for $h\ne0$, with $C_0=n-1$. [Signed-cycle diagonal identities](cubic-pair-mark-decoding.md)

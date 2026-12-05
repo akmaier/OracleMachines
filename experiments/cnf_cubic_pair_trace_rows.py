@@ -1,6 +1,8 @@
 """Exact transition-degree rows of a depth-one marked cycle, using packed integer transfers."""
 from dataclasses import dataclass
 
+from .cnf_cubic_fivefold_moment import moment_from_weights
+
 
 @dataclass(frozen=True)
 class RunTraceRows:
@@ -109,6 +111,29 @@ def quartic_from_cycle(cycle, sign, work):
     return _quartic_from_weights(real, mixed, n, sign, work)
 
 
+def moment_from_cycle(cycle, sign, work):
+    """Eighth Taylor coefficient of the fourth-order row from an ordered signed cycle."""
+    sites = len(cycle)
+    if sites < 16 or sites % 8 or sign not in (-1, 1):
+        return None
+    # A path has eight 00 edges. Its Taylor coefficient of degree <=5
+    # is bounded by sites**5 and there are at most 2*binom(sites,8) paths.
+    bits = 13*sites.bit_length()+6
+    encoded = _cycle_layer(cycle,8,None,work,taylor_bits=bits)
+    weights = []
+    radix = 1 << bits
+    for packed in encoded:
+        row = []
+        for _ in range(6):
+            value = packed % radix
+            if value >= radix//2:
+                value -= radix
+            row.append(value)
+            packed = (packed-value) >> bits
+        weights.append(row)
+    return moment_from_weights(*weights,sites//8,sign,work)
+
+
 def band_from_cycle(cycle, work):
     """Acquire the entire signed diagonal from the ordered cycle with bounded 00 edges."""
     sites = len(cycle)
@@ -131,9 +156,10 @@ def band_from_cycle(cycle, work):
     return tuple(band)
 
 
-def _cycle_layer(cycle, zero_edges, digit_bits, work):
+def _cycle_layer(cycle, zero_edges, digit_bits, work, *, taylor_bits=0):
     """Trace the two possible initial states, counting only the requested 00 edges."""
     real = mixed = 0
+    jet_mask = (1 << (6*taylor_bits))-1
     for initial in (0, 1):
         live = {(initial, 0): (1, 0)}
         for symbol in cycle:
@@ -146,14 +172,20 @@ def _cycle_layer(cycle, zero_edges, digit_bits, work):
                     nxt[0, skipped] = (ar+a, ai+b)
                 if not last:
                     if symbol & 2:
-                        if digit_bits is None:
+                        if taylor_bits:
+                            a, b = b+(b << taylor_bits), -a
+                        elif digit_bits is None:
                             a, b = 2*b, -a
                         else:
                             a <<= digit_bits
                     if symbol & 1:
                         a, b = -a, -b
                     nxt[1, zeros] = (a, b)
-            live = nxt
+            if taylor_bits:
+                work.charge(4*len(nxt))
+                live = {k:(a & jet_mask,b & jet_mask) for k,(a,b) in nxt.items()}
+            else:
+                live = nxt
         a, b = live.get((initial, zero_edges), (0, 0))
         real += a
         mixed += b

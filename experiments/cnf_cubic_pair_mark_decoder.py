@@ -3,9 +3,17 @@ from dataclasses import dataclass
 from itertools import product
 from math import isqrt
 
+from .cnf_cubic_fivefold_moment import (
+    expand_orientations, fivefold_depth, is_layered_band, marked_moment,
+    moment_from_slice, moment_orientations,
+)
 from .cnf_cubic_marked_decoder import SeedProbe, zero_slice
 from .cnf_cubic_pair_run_lengths import marked_runs, separated_band_word
-from .cnf_cubic_pair_trace_rows import band_from_cycle, quartic_at_two, quartic_from_cycle, quartic_from_slice
+from .cnf_cubic_pair_trace_rows import (
+    band_from_cycle, moment_from_cycle, quartic_at_two, quartic_from_cycle, quartic_from_slice,
+)
+from .cnf_cubic_tile_edits import first_pair_edit
+from .cnf_cubic_tile_words import tile_word
 
 
 def pair_letters(suffix):
@@ -351,7 +359,51 @@ def recover_pair_mark_quartic(band, value, work):
     return PairMarkOrbits(orbits.sign, tuple(words)) if words else None
 
 
-def recover_pair_mark_cycle(cycle, work):
+def _moment_orbit(depth, sign, value, work):
+    signs = moment_orientations(depth, value, work)
+    if signs is None:
+        return None
+    return PairMarkOrbits(sign, (expand_orientations(signs, work),))
+
+
+def recover_pair_mark_moment(band, value, work):
+    """List orbits matching the band and [u**8 tau**4] at r=1+u."""
+    n = (len(band)+1)//2
+    if type(value) is not int or value < 0 or value.bit_length() > 8*(2*n).bit_length()+10:
+        return None
+    depth = fivefold_depth(n, work)
+    sign = is_layered_band(band, n, depth, work)
+    if sign is not None:
+        return _moment_orbit(depth, sign, value, work)
+    orbits = recover_pair_mark_band(band, work)
+    if orbits is None:
+        return None
+    words = tuple(w for w in orbits.representatives if marked_moment(w, work) == value)
+    return PairMarkOrbits(orbits.sign, words) if words else None
+
+
+def _layered_cycle_orbit(cycle, n, depth, work):
+    """Recognize the marked layout directly when the ordered sites are available."""
+    frame = tile_word(cycle, work)
+    if frame is None:
+        return None
+    repair = first_pair_edit(frame.letters, work)
+    if repair is None:
+        return None
+    letters = frame.letters
+    mark = (repair.position-1) % len(letters)
+    # Normalize the exceptional pair to 11 and rotate it to the front.
+    work.charge(9*n)
+    word = tuple(letters[(mark+2*j) % (2*n)] ^ letters[mark] ^ 1 for j in range(1, n))
+    word = min(word, reverse_complement(word))
+    work.charge(3*depth+n)
+    signs = tuple(1-2*word[5**j-1] for j in range(depth))
+    if expand_orientations(signs, work) != word:
+        return None
+    return PairMarkOrbits(frame.sign, (word,))
+
+
+def recover_pair_mark_cycle(cycle, work, *, centered=False):
     """List marked orbits compatible with the two measurements on an ordered signed cycle."""
     sites = len(cycle)
     if sites < 16 or sites % 8:
@@ -361,13 +413,22 @@ def recover_pair_mark_cycle(cycle, work):
         return None
     if any((v ^ cycle[i-1]) & 2 == 0 for i, v in enumerate(cycle)):
         return None
-    band = band_from_cycle(cycle, work)
     n = sites//8
+    if centered:
+        depth = fivefold_depth(n, work)
+        if depth:
+            observed = _layered_cycle_orbit(cycle, n, depth, work)
+            if observed is not None:
+                return observed
+    band = band_from_cycle(cycle, work)
     work.charge(len(band))
     total = sum(band)
     if abs(total) != 4*(n*n-1):
         return None
     sign = -1 if total > 0 else 1
+    if centered:
+        value = moment_from_cycle(cycle, sign, work)
+        return recover_pair_mark_moment(band, value, work)
     value = quartic_from_cycle(cycle, sign, work)
     return recover_pair_mark_quartic(band, value, work)
 
@@ -548,7 +609,13 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
         return None
     n, band = parsed
     if suffix_trace is None:
-        orbits = recover_pair_mark_band(band, work)
+        depth = fivefold_depth(n, work)
+        sign = is_layered_band(band, n, depth, work)
+        if sign is None:
+            orbits = recover_pair_mark_band(band, work)
+        else:
+            value = moment_from_slice(coefficients, n, sign, work)
+            orbits = _moment_orbit(depth, sign, value, work)
         if orbits is None:
             return None
     else:

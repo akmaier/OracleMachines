@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering five-copy layouts
+## Current priority after separating recursion depth from measurement precision
+
+For $n=5^d$ marked pairs on the pure fivefold diagonal, one coefficient with $O(\log n)$ bits recovers all $d-1$ free separator signs. A base-five decoder checks the diagonal in one pass and emits only the recovered orbit. With general roots, two distinct full profiles can share the entire diagonal and every Taylor coefficient at $r=1$ through any fixed degree, including after a further lift from distinct fine profiles. In an explicit family the first fourth-order difference has Taylor degree $k+6$ at $5(2^k+1)$ pairs for every even $k$. The evaluation at $r=2$ still separates each constructed pair. [All-size proofs, physical routes and matched budgets](cubic-fivefold-centered-moment.md)
+
+**Next conjecture.** Determine whether the full signed band together with the single fourth-order evaluation $J_2(2)$ separates distinct complete profiles on every balanced fivefold lift, across *different* fine orbits. The first 388 ambiguous root bands yielded no counterexample. Compare the unordered pair of possible outer values for each fine orbit using its sum and the proved separator difference. Search for intersecting pairs from composite roots, especially palindromic pairs with many matching positional moments. Certify each putative merger against the fourth-order polynomial and the complete trace. If the scalar is sufficient on a larger class, measure the bit cost of identifying the orbit without enumerating every fine candidate.
+
+## Earlier priority after recovering five-copy layouts
 
 A balanced five-copy diagonal forces the five-copy layout even when the description is withheld. A single fourth-order scalar distinguishes the two outer separator choices unless they already give the same orbit. At every odd prime inner size $m$, the same inverse distinguishes all $2^{m-1}$ resulting profiles at size $5m$. A full census of 1,460 primitive run inventories found 3,239 pairs still tied on the signed interval row. The fourth-order row separated 2,913, and every remaining pair shared the complete profile. The inventory and those first two rows suffice at arbitrary circumference for at most eight runs. [Closure proofs, census and matched budgets](cubic-pair-transition-rows.md)
 

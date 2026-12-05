@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after choosing a cut on complementary halves
+## Current priority after counting complementary tile runs
+
+Both missed 16-point orbits now cost 3,577 steps against the 4,096 cap. A linear scan finds two runs of a balanced tile and its complement. At $4N$ sites one scalar recurrence generates exactly $1+2\lfloor N/2\rfloor$ distinct signed traces including the pure reference. Distinguishing adjacent run-length splits from coefficients at $z=1$ first requires Taylor order $4t-3$, where $t$ is the shorter run. [Proof, recognition costs and physical counts](cubic-block-runs.md)
+
+**Next conjecture.** A fixed basis of four matrix products can represent arbitrarily many switches between the recovered tiles. First test four runs whose totals agree with a known two-run case but whose trace differs. Recover tile alignment from shuffled raw inputs, including ambiguous alignments. Compare the cost of the four coefficients with the sequential transfer on equal, uneven and alternating runs. Look for an explicit rank witness for the minimum number of scalar channels in a bilinear join of independently encoded words. Charge recognition, failed attempts, polynomial support and final exact evaluation.
+
+## Earlier priority after choosing a cut on complementary halves
 
 A rolling quarter comparison raised maximum-width coverage from 16 to 96 of 256 labeled 16-point assignments per background. Across all eligible intervals it gained 80 and lost zero with routing on one meter. For quarter length $q\ge4$, exactly $2q(q-2)$ of the $2^q$ comparison strings have any cut with at most one quarter disagreement. Some force at least $\lfloor(q-1)/2\rfloor$ at every cut. This limits the cut-based recognizer as size increases. [Exact count, scaling controls and raw measurements](cubic-cycle-cuts.md)
 

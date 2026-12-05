@@ -416,7 +416,7 @@ def _price_interface(whole, groups, split_shared, current_states):
 
 def _price_grid(whole, spaces, choices, allow_holes, grid_boundaries, pair_signs, point_classes, matched_pairs,
                 cross_components, periodic_cycles, two_mark_cycles, shore_orbits, cycle_windows, cycle_intervals,
-                split_intervals, half_squares, cycle_cuts, compile_limit):
+                split_intervals, half_squares, cycle_cuts, run_powers, compile_limit):
     axes = grid_incidence(spaces, choices, len(whole.rows) - len(whole.pivots), allow_holes)
     if axes is None:
         return None
@@ -436,7 +436,7 @@ def _price_grid(whole, spaces, choices, allow_holes, grid_boundaries, pair_signs
                               cross_components=cross_components, periodic_cycles=periodic_cycles,
                               two_mark_cycles=two_mark_cycles, shore_orbits=shore_orbits, cycle_windows=cycle_windows,
                               cycle_intervals=cycle_intervals, split_intervals=split_intervals, half_squares=half_squares,
-                              cycle_cuts=cycle_cuts, compile_limit=compile_limit)
+                              cycle_cuts=cycle_cuts, run_powers=run_powers, compile_limit=compile_limit)
         if plan is not None:
             return plan
     return boundary_grid_plan(r, c, twist, missing)
@@ -445,7 +445,7 @@ def _price_grid(whole, spaces, choices, allow_holes, grid_boundaries, pair_signs
 def _price_plane_covers(whole, spaces, supports, split_shared, current_states, compressed_grids, grid_holes,
                         grid_boundaries, pair_signs, point_classes, matched_pairs, cross_components,
                         periodic_cycles, two_mark_cycles, shore_orbits, cycle_windows, cycle_intervals,
-                        split_intervals, half_squares, cycle_cuts, compile_limit):
+                        split_intervals, half_squares, cycle_cuts, run_powers, compile_limit):
     choices = cover_choices(len(whole.block_masks), supports)
     if choices.status != "resolved":
         return None
@@ -462,7 +462,7 @@ def _price_plane_covers(whole, spaces, supports, split_shared, current_states, c
         grid = _price_grid(whole, spaces, choices, grid_holes, grid_boundaries, pair_signs, point_classes,
                            matched_pairs, cross_components, periodic_cycles, two_mark_cycles,
                            shore_orbits, cycle_windows, cycle_intervals, split_intervals, half_squares,
-                           cycle_cuts, compile_limit)
+                           cycle_cuts, run_powers, compile_limit)
         if grid is not None:
             left, right = choices.alternatives[0]
             r, c = len(left), len(right)
@@ -486,7 +486,7 @@ def _choose_interface(whole, states, max_states, hinted, direct_groups, split_sh
                       three_block_relations, response_groups, plane_covers, compressed_grids, grid_holes,
                       grid_boundaries, pair_signs, point_classes, matched_pairs, cross_components,
                       periodic_cycles, two_mark_cycles, shore_orbits, cycle_windows, cycle_intervals,
-                      split_intervals, half_squares, cycle_cuts):
+                      split_intervals, half_squares, cycle_cuts, run_powers):
     if hinted is not None:
         return hinted, _price_interface(whole, hinted, split_shared, states), None
     overlaps = _overlap_groups(whole.rows, whole.block_masks)
@@ -511,7 +511,7 @@ def _choose_interface(whole, states, max_states, hinted, direct_groups, split_sh
                     grid = _price_grid(whole, local, choices, True, grid_boundaries,
                                        pair_signs, point_classes, matched_pairs, cross_components,
                                        periodic_cycles, two_mark_cycles, shore_orbits, cycle_windows, cycle_intervals,
-                                       split_intervals, half_squares, cycle_cuts, max_states)
+                                       split_intervals, half_squares, cycle_cuts, run_powers, max_states)
                     if grid is not None and grid.states < best[1]:
                         return (), grid, scan
         return choice, best, scan
@@ -549,7 +549,7 @@ def _choose_interface(whole, states, max_states, hinted, direct_groups, split_sh
                                          compressed_grids, grid_holes, grid_boundaries,
                                          pair_signs, point_classes, matched_pairs, cross_components,
                                          periodic_cycles, two_mark_cycles, shore_orbits, cycle_windows, cycle_intervals,
-                                         split_intervals, half_squares, cycle_cuts, max_states)
+                                         split_intervals, half_squares, cycle_cuts, run_powers, max_states)
             if priced is not None:
                 choice, best = priced
     return choice, best, scan
@@ -560,7 +560,7 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
                    three_block_relations=True, response_groups=True, plane_covers=True, compressed_grids=True,
                    grid_holes=True, grid_boundaries=True, pair_signs=True, point_classes=True, matched_pairs=True,
                    cross_components=True, periodic_cycles=True, two_mark_cycles=True, shore_orbits=True,
-                   cycle_windows=True, cycle_intervals=True, split_intervals=True, half_squares=True, cycle_cuts=True):
+                   cycle_windows=True, cycle_intervals=True, split_intervals=True, half_squares=True, cycle_cuts=True, run_powers=True):
     """Count in physical labels. Each product is (parity masks, required syndrome).
 
     Inputs may use repeated or dependent masks. A count of None means the total
@@ -584,6 +584,7 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
     Split intervals contract two signed path boundaries in symmetric and antisymmetric channels.
     Related closed halves need a single trace and the signed squares of its parity sectors.
     On complementary halves a rolling sign count can select a cheaper quarter fold.
+    Runs of a balanced tile and its complement share a two-term trace recurrence.
     """
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -653,7 +654,7 @@ def count_products(width, products, fixed=0, values=0, *, constant=0, max_states
                                                    grid_holes, grid_boundaries, pair_signs, point_classes, matched_pairs,
                                                    cross_components, periodic_cycles, two_mark_cycles,
                                                    shore_orbits, cycle_windows, cycle_intervals, split_intervals,
-                                                   half_squares, cycle_cuts)
+                                                   half_squares, cycle_cuts, run_powers)
         if scan is not None:
             scan = replace(scan, groups=tuple(tuple(active_indices[j] for j in g) for g in scan.groups))
         if isinstance(best, (GridPlan, HoleGridPlan, BoundaryGridPlan, PairSignPlan, PointClassPlan, MatchedPairPlan,
@@ -687,7 +688,7 @@ def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_compone
               compressed_grids=True, grid_holes=True, grid_boundaries=True, pair_signs=True,
               point_classes=True, matched_pairs=True, cross_components=True, periodic_cycles=True,
               two_mark_cycles=True, shore_orbits=True, cycle_windows=True, cycle_intervals=True,
-              split_intervals=True, half_squares=True, cycle_cuts=True):
+              split_intervals=True, half_squares=True, cycle_cuts=True, run_powers=True):
     """Count a physical cubic in square-free ANF, with no supplied factorization."""
     if width < 0 or fixed < 0 or fixed.bit_length() > width or values < 0 or values & ~fixed:
         raise ValueError("invalid width or partial assignment")
@@ -716,4 +717,5 @@ def count_anf(width, terms, fixed=0, values=0, *, max_states=None, split_compone
                           point_classes=point_classes, matched_pairs=matched_pairs, cross_components=cross_components,
                           periodic_cycles=periodic_cycles, two_mark_cycles=two_mark_cycles, shore_orbits=shore_orbits,
                           cycle_windows=cycle_windows, cycle_intervals=cycle_intervals,
-                          split_intervals=split_intervals, half_squares=half_squares, cycle_cuts=cycle_cuts)
+                          split_intervals=split_intervals, half_squares=half_squares, cycle_cuts=cycle_cuts,
+                          run_powers=run_powers)

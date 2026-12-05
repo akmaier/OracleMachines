@@ -8,6 +8,7 @@ from .cnf_cubic_cross_components import (
     CrossComponentPlan, Work, _LimitReached, _finish, _join, _local_response, _nonzero, _segment_trace, component_charts,
 )
 from .cnf_cubic_cycle_intervals import interval_plan, interval_template
+from .cnf_cubic_block_runs import block_run_plan
 from .cnf_cubic_marked_cycles import two_mark_plan, two_mark_template
 from .cnf_cubic_shore_orbits import shore_orbit_plan
 
@@ -148,7 +149,8 @@ def _price_candidates(builders, background, search, limit, audit):
     return best
 
 
-def _compare_marked(word, template, chart, background, common, search, limit, audit, cycle_windows):
+def _compare_marked(word, template, chart, background, common, search, limit, audit, cycle_windows,
+                    use_orbits, run_builder):
     def orbit(work):
         return shore_orbit_plan(word, template[1], background, common, work,
                                 local_window=cycle_windows, skip_zeros=cycle_windows)
@@ -157,13 +159,18 @@ def _compare_marked(word, template, chart, background, common, search, limit, au
         return two_mark_plan(word, template, chart, background, common, work)
 
     # Four-vertex halves already have an elementary closed trace.
-    builders = (("orbit", orbit), ("marked", marked))
-    return _price_candidates(builders if len(word)//2 > 4 else builders[::-1], background, search, limit, audit)
+    builders = [("marked", marked)]
+    if use_orbits:
+        builders.insert(0 if len(word)//2 > 4 else 1, ("orbit", orbit))
+    if run_builder is not None:
+        builders.insert(0, ("balanced block runs", run_builder))
+    return _price_candidates(builders, background, search, limit, audit)
 
 
 def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, audit=None, charts=None,
                         share_boundary=True, two_mark_cycles=False, shore_orbits=False, cycle_windows=False,
-                        cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False):
+                        cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False,
+                        run_powers=False):
     """Price a single connected cycle, keeping an optional ledger for both sign choices."""
     best = None
     if charts is None:
@@ -179,6 +186,8 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
         try:
             rep = repetition(word, work)
             if rep is None:
+                run_builder = (partial(block_run_plan, word, background, common,
+                                       point_phase=point_phase, clique=chart[0]) if run_powers else None)
                 template = two_mark_template(word, work) if two_mark_cycles else None
                 search = work.steps
                 if template is None:
@@ -187,32 +196,37 @@ def periodic_cycle_plan(neighbors, point_phase, common, *, compile_limit=None, a
                         search = 0  # The interval scan is still part of recognition if the limit intervenes.
                         span = interval_template(word, work)
                     search = work.steps
-                    if span is None:
+                    builders = []
+                    if span is not None:
+                        forward = partial(interval_plan, word, span, background, common)
+                        use_split = split_intervals and 5 <= span.width <= 8
+                        # A sign flip on a whole even-sized shore preserves total sign parity.
+                        if half_squares and split_intervals and (len(word) % 8 or span.changes % 2 == 0):
+                            square = partial(forward, split=use_split, square=True)
+                            if cycle_cuts and span.changes == len(word)//2 and len(word) % 8 == 0:
+                                builders.append(("selected half square", partial(square, choose_cut=True)))
+                            builders.append(("half square", square))
+                        if use_split:
+                            builders.append(("split interval", partial(forward, split=True)))
+                        builders.append(("forward interval", forward))
+                    if run_builder is not None and (span is None or span.width == span.changes):
+                        # Short intervals already have cheap folds. Try their existing plans first.
+                        position = 0 if span is None or span.width == len(word)//2 else len(builders)
+                        builders.insert(position, ("balanced block runs", run_builder))
+                    if not builders:
                         if audit is not None:
                             audit.append(dict(background=background, status="no repeat", setup=work.steps, search=search))
                         continue
-                    forward = partial(interval_plan, word, span, background, common)
-                    use_split = split_intervals and 5 <= span.width <= 8
-                    builders = []
-                    # A sign flip on a whole even-sized shore preserves total sign parity.
-                    if half_squares and split_intervals and (len(word) % 8 or span.changes % 2 == 0):
-                        square = partial(forward, split=use_split, square=True)
-                        if cycle_cuts and span.changes == len(word)//2 and len(word) % 8 == 0:
-                            builders.append(("selected half square", partial(square, choose_cut=True)))
-                        builders.append(("half square", square))
-                    if use_split:
-                        builders.append(("split interval", partial(forward, split=True)))
-                    builders.append(("forward interval", forward))
-                    if len(builders) == 1:
+                    if len(builders) == 1 and span is not None:
                         candidate = forward(work)
                     else:
                         choice = _price_candidates(builders, background, search, compile_limit, audit)
                         if choice is None:
                             continue
                         candidate, work = choice
-                elif shore_orbits and not template[0]:
+                elif (shore_orbits and not template[0]) or run_builder is not None:
                     choice = _compare_marked(word, template, chart, background, common, search, compile_limit, audit,
-                                             cycle_windows)
+                                             cycle_windows, shore_orbits and not template[0], run_builder)
                     if choice is None:
                         continue
                     candidate, work = choice

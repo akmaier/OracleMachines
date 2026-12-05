@@ -130,7 +130,7 @@ def census(h, *, cycle_windows=False, controls=ablations, inverted=False):
 
 
 def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, traced=False, cycle_windows=False,
-        cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False):
+        cycle_intervals=False, split_intervals=False, half_squares=False, cycle_cuts=False, run_powers=False):
     n = 2*h
     edges = geometry(h, "long cycle")
     names = list(range(n)) if rename is None else Random(rename).sample(range(n), n)
@@ -155,10 +155,10 @@ def raw(h, phase, *, seed=5119, rename=None, transpose=False, invert=False, trac
         physical = run("physical_walk", lambda: physical_cross_walk(h, h, edges, phase)[0])
     prior_flags = dict(shore_orbits=cycle_windows, cycle_windows=cycle_intervals,
                        cycle_intervals=split_intervals, split_intervals=half_squares, half_squares=cycle_cuts,
-                       cycle_cuts=False)
+                       cycle_cuts=run_powers, run_powers=False)
     current_flags = dict(shore_orbits=True, cycle_windows=cycle_windows,
                          cycle_intervals=cycle_intervals, split_intervals=split_intervals, half_squares=half_squares,
-                         cycle_cuts=cycle_cuts)
+                         cycle_cuts=cycle_cuts, run_powers=run_powers)
     old = run("prior_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, **prior_flags), traced)
     new = run("current_raw", lambda: count_products(f.width, f.blocks, max_states=CAP, **current_flags), traced)
     for result in (old, new):

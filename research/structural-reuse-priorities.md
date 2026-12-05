@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after finding a root-size-dependent reversal depth
+## Current priority after ordering sparse dilations with growing precision
+
+Two primitive roots have disjoint limiting quartic ranges at every spacing $k\ge2$ and run length $n\ge3$. Their gap is between one half and five halves of $(n-1)4^{-nk}$. A root-band scan and a compact transfer suffice with zero prefix refinement. One polynomial certificate also orders every four-root sparse dilation on coarse circumferences 21 and 24 at every spacing. Sixteen of the 172 families need $4k+O(1)$ binary fractional bits with exact rounding and $6k+O(1)$ bits of worst-case absolute accuracy. [Proofs, complete four-root census and matched budgets](cubic-dilated-limit-gaps.md)
+
+**Next conjecture.** For two distinct equal-weight oriented supports generating the same coarse circle of circumference $h$ and the same signed band, their sparse dilations have different clean density centers by order $q^{-\lfloor h/2\rfloor}$ or earlier, where $q=4^k$. The run family attains exponent $(h-1)/2$ for every odd $h\ge7$. Compare the first differing expansion coefficients over larger coarse fibers, including those with only two orientations. Seek a direct expression in directed gap counts or a pair with all coefficients through that order identical. An identically zero center difference or a first difference at order $h$ calls for the actual endpoint test. Neither event alone proves overlapping physical limits. Keep acquisition of the whole fiber and the precision of the ensuing comparison separately priced. Arbitrary primitive bands outside the sparse dilation model remain open.
+
+## Earlier priority after finding a root-size-dependent reversal depth
 
 On 136,166 root pairs through circumference 28, the quartic ranges at every positive fivefold depth are strictly ordered. Exactly 5,833 pairs reverse once. An explicit family with two root orbits on $7k$ pairs stabilizes after a depth linear in $k$. At 1,792 root pairs the reversal occurs at depth 440. A single formula predicts that switch, and a generic subgroup inverse recovers both roots from the signed band with their positions withheld. The minimum and maximum limiting quartic densities follow constant separator choices after at most two startup levels. On a five-level refinement, following the extremal paths used 10 child products in place of 62. [Proofs, census and matched-budget controls](cubic-fivefold-eventual-order.md)
 

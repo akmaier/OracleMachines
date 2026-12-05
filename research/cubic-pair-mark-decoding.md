@@ -87,6 +87,8 @@ Now $e=(m_+-3m_-+8c)/12$, $a=c-e$, $b+g=(m_--4a-2e)/2$ and $bg=ae-4^s$. The root
 
 The remaining question is whether the number of **complete-profile** orbits in one fiber can grow without bound. Inflation proves recurring collisions and the $5^k$ construction proves growing ambiguity for one diagonal. Determining the worst-case multiplicity of the complete profile requires an additional argument. [Focused regression checks](../solver/test_cnf_cubic_pair_mark_decoder.py)
 
+The [follow-up on switch counts and continuations](cubic-pair-profile-fibers.md) bounds ambiguity independently of circumference for each fixed switch count, extends the complete census through 32 pairs, and recovers the ordered suffix with one additional marked observation.
+
 Reproduce the archive and checks from the repository root with
 
 ```sh

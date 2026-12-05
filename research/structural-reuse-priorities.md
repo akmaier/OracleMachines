@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after finding full depth-one collisions
+## Current priority after bounding ambiguity by the switch count
+
+At depth one, a suffix with $k$ internal switches has at most $2^{2k}$ reverse-complement orbits in its signed diagonal at every size. Two choices at each of two disjoint positions cannot vary independently within one complete profile. The exact maximum through 32 pairs is two orbits. At every circumference $6m$ with $m\ge2$, a four-switch family has exactly two orbits even from the diagonal alone. A divisor-fold search independently verified the 1,260-pair member. One independently observed scalar after any known nonempty continuation recovers the ordered word at every length. [Proofs, certificates and query costs](cubic-pair-profile-fibers.md)
+
+**Next conjecture.** A complete depth-one profile can contain at least three reverse-complement orbits. Search correlated changes at growing switch counts, starting with the 14 colliding classes at 27 pairs and the 80 at 24 pairs. Use the divisor-fold filter to certify every candidate of a proposed seed. Prioritize diagonals with at least three nonzero primitive orders in the first $2k+1$ nonconstant Fourier samples, since fewer orders already imply at most two orbits. Check reported collisions in the homogeneous polynomial. Preserve any larger-size exclusion with its exact seed family. The augmented measurement resolves the ordered inverse and must be charged separately.
+
+## Earlier priority after finding full depth-one collisions
 
 At 12 macroletters including the mark, 2,048 ordered depth-one suffixes produce 1,024 reverse-complement orbits and 1,020 complete signed profiles. Four profiles each merge two orbits. A uniform odd-length substitution preserves the first collision at arbitrarily large sizes. At odd prime circumferences a single coefficient diagonal recovers exactly one orbit. At every size an additional integer trace on the unmarked suffix suffices to recover the orbit. [Counterexample, prime-power decoder and query costs](cubic-pair-mark-decoding.md)
 

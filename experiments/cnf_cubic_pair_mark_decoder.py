@@ -184,6 +184,42 @@ def _enumerate_orbits(skew, crossings, work):
     return tuple(sorted(found))
 
 
+def six_multiple_words(m):
+    """Two four-switch layouts on 6m pairs including the mark (distinct orbits for m >= 2)."""
+    x, y = (0,), (1,)
+    return (x*(m-1)+y+x*m+y*(2*m-1)+x*(2*m),
+            x*(m-1)+y*(2*m)+x+y*(2*m-1)+x*m)
+
+
+def _six_multiple_orbits(skew, crossings, work):
+    n = len(skew)
+    m, remainder = divmod(n, 6)
+    work.charge(5)
+    if remainder or m < 2 or crossings[0]+crossings[-1] != 4 or not skew[m]:
+        return None
+    work.charge(n)
+    if sum(map(abs, skew)) != 2:
+        return None
+    # For U the Y positions are {m} and the interval [first,last].
+    # Swapping X and Y reverses the directed crossing counts.
+    flipped = skew[m] > 0
+    observed = reversed(crossings) if flipped else crossings
+    first, last = 2*m+1, 4*m-1
+    width = last-first+1
+    for h, count in enumerate(observed, 1):
+        work.charge(22)
+        overlap = max(0, width-h)+max(0, width-(n-h))
+        overlap += int(first <= (m+h) % n <= last)+int(first <= (m-h) % n <= last)
+        hits_mark = n-h == m or first <= n-h <= last
+        if count != width+1-overlap-hits_mark:
+            return None
+    words = six_multiple_words(m)
+    if flipped:
+        words = [tuple(1-bit for bit in w) for w in words]
+    work.charge(12*n)
+    return tuple(sorted(min(w, reverse_complement(w)) for w in words))
+
+
 def recover_pair_mark_band(band, work):
     """List every matching orbit. Mixed and even lengths may require exponential trials."""
     if len(band) < 3 or len(band) % 2 == 0:
@@ -196,6 +232,9 @@ def recover_pair_mark_band(band, work):
     if counts is None:
         return None
     sign, skew, crossings = counts
+    six_multiple = _six_multiple_orbits(skew, crossings, work)
+    if six_multiple is not None:
+        return PairMarkOrbits(sign, six_multiple)
     free = skew[1:n//2+1].count(0)
     p = _prime_power(n, work) if n % 2 and free > 1 else None
     if p is None:
@@ -301,6 +340,11 @@ def decode_pair_measurements(length, plus, minus, clean, work):
         return None
     b = (offsum-delta)//2
     c = offsum-b
+    word = _peel_pair_word(a, b, c, e, length, work)
+    return min(word, reverse_complement(word)) if word is not None else None
+
+
+def _peel_pair_word(a, b, c, e, length, work):
     word = []
     for _ in range(length):
         work.charge(15)
@@ -315,16 +359,66 @@ def decode_pair_measurements(length, plus, minus, clean, work):
             word.append(1)
         if rem_a or rem_b or min(a, b, c, e) < 0:
             return None
-    word = tuple(word)
-    return min(word, reverse_complement(word)) if (a, b, c, e) == (1, 0, 0, 1) else None
+    return tuple(word) if (a, b, c, e) == (1, 0, 0, 1) else None
 
 
-def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
-    """Check the signed z=0 slice and list its depth-one reverse-complement orbits.
+def append_pair(matrix, bit):
+    a, b, c, e = matrix
+    if bit:
+        return 4*a+3*b, b, 4*c+3*e, e
+    return 4*a, 3*a+b, 4*c, 3*c+e
 
-    An optional suffix_trace supplies tr(W) at X=((4,3),(0,1)), Y=transpose(X).
-    With this independent measurement, at most one orbit matches the combined input.
-    """
+
+def decode_pair_continuation(length, plus, minus, continued_plus, work, *, continuation=(0,)):
+    """Recover ordered W from the base traces and the plus trace of WV for a known nonempty V."""
+    work.charge(64)
+    if type(length) is not int or length < 0 or not continuation:
+        return None
+    # Each entry grows at most sevenfold per letter, while a >= 4**length.
+    if any(type(m) is not int or m <= 0 or m.bit_length() > 3*length+5 for m in (plus, minus)):
+        return None
+    if (minus.bit_length() < 2*length+3 or type(continued_plus) is not int or continued_plus <= 0
+            or continued_plus.bit_length() > 3*(length+len(continuation))+5):
+        return None
+    matrix = (1, 0, 0, 1)
+    for bit in continuation:
+        work.charge(7)
+        if type(bit) is not int or bit not in (0, 1):
+            return None
+        matrix = append_pair(matrix, bit)
+    p, q, r, s = matrix
+    offsum_and_diagonal, rem_u = divmod(plus-minus, 4)  # b+c+2e
+    diagonal_difference, rem_v = divmod(minus-2*offsum_and_diagonal, 2)  # 2a-e
+    if rem_u or rem_v:
+        return None
+    offsum_intercept = offsum_and_diagonal+2*diagonal_difference  # b+c+4a
+    # V*M_plus has entries alpha, beta, gamma, delta in row order.
+    gamma, delta = 4*r+6*s, 6*r+10*s
+    scale = 6*p+10*q-gamma
+    lower_slope = 4*p+6*q-4*r-4*s
+    upper_slope = 4*scale-lower_slope
+    lower_intercept = continued_plus-gamma*offsum_intercept+delta*diagonal_difference
+    upper_intercept = scale*offsum_intercept-lower_intercept
+    # scale*c = lower_intercept-lower_slope*a, likewise for b using upper.
+    scale_squared = scale*scale
+    quadratic = 2*scale_squared-upper_slope*lower_slope
+    linear = upper_intercept*lower_slope+upper_slope*lower_intercept-diagonal_difference*scale_squared
+    constant = -upper_intercept*lower_intercept-(scale_squared << (2*length))
+    discriminant = linear*linear-4*quadratic*constant
+    if discriminant <= 0:
+        return None
+    # On a word the determinant has strictly positive derivative in a.
+    root = isqrt(discriminant)
+    a, rem_a = divmod(root-linear, 2*quadratic)
+    b, rem_b = divmod(upper_intercept-upper_slope*a, scale)
+    c, rem_c = divmod(lower_intercept-lower_slope*a, scale)
+    e = 2*a-diagonal_difference
+    if root*root != discriminant or rem_a or rem_b or rem_c or min(a, b, c, e) < 0:
+        return None
+    return _peel_pair_word(a, b, c, e, length, work)
+
+
+def _pair_slice_band(coefficients, work):
     work.charge(8*len(coefficients)+3)
     degree = 0
     for key, v in coefficients.items():
@@ -341,6 +435,30 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
         return None
     work.charge(4*len(coefficients)+2*n)
     band = [coefficients.get((i, degree-2-i), 0) for i in range(1, degree-2, 2)]
+    return n, band
+
+
+def _marked_traces(coefficients, n, band, work):
+    total = sum(band)
+    if abs(total) != 4*(n*n-1):
+        return None
+    sign = -1 if total > 0 else 1
+    modulus = 5**(2*(n-1)+3)
+    probes = (SeedProbe(18, 2, 5), SeedProbe(2, -2, 5))
+    plus, minus = [probe.slice(coefficients, 2*n, sign, modulus, work) for probe in probes]
+    return sign, plus, minus
+
+
+def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
+    """Check the signed z=0 slice and list its depth-one reverse-complement orbits.
+
+    An optional suffix_trace supplies tr(W) at X=((4,3),(0,1)), Y=transpose(X).
+    With this independent measurement, at most one orbit matches the combined input.
+    """
+    parsed = _pair_slice_band(coefficients, work)
+    if parsed is None:
+        return None
+    n, band = parsed
     if suffix_trace is None:
         orbits = recover_pair_mark_band(band, work)
         if orbits is None:
@@ -348,19 +466,16 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
     else:
         if type(suffix_trace) is not int or not 0 <= suffix_trace <= 2*7**(n-1):
             return None
-        total = sum(band)
-        if abs(total) != 4*(n*n-1):
+        values = _marked_traces(coefficients, n, band, work)
+        if values is None:
             return None
-        sign = -1 if total > 0 else 1
-        modulus = 5**(2*(n-1)+3)
-        probes = (SeedProbe(18, 2, 5), SeedProbe(2, -2, 5))
-        plus, minus = [probe.slice(coefficients, 2*n, sign, modulus, work) for probe in probes]
+        sign, plus, minus = values
         word = decode_pair_measurements(n-1, plus, minus, suffix_trace, work)
         if word is None:
             return None
         orbits = PairMarkOrbits(sign, (word,))
     matches = []
-    probe = _layer_from_table(coefficients, degree-4, work) if len(orbits.representatives) > 1 else None
+    probe = _layer_from_table(coefficients, 4*n-4, work) if len(orbits.representatives) > 1 else None
     for word in orbits.representatives:
         if probe is not None and next_layer_value(word, orbits.sign, work) != probe:
             continue
@@ -369,3 +484,27 @@ def recover_pair_mark_slice(coefficients, work, *, suffix_trace=None):
         if generated == coefficients:
             matches.append(word)
     return PairMarkOrbits(orbits.sign, tuple(matches)) if matches else None
+
+
+@dataclass(frozen=True)
+class OrderedPairSuffix:
+    sign: int
+    suffix: tuple
+
+
+def recover_ordered_pair_mark_slice(coefficients, continued_plus, work, *, continuation=(0,)):
+    """Check the base slice and recover the orientation consistent with the separate WV measurement."""
+    parsed = _pair_slice_band(coefficients, work)
+    if parsed is None:
+        return None
+    n, band = parsed
+    values = _marked_traces(coefficients, n, band, work)
+    if values is None:
+        return None
+    sign, plus, minus = values
+    word = decode_pair_continuation(n-1, plus, minus, continued_plus, work, continuation=continuation)
+    if word is None:
+        return None
+    generated = zero_slice(pair_letters(word), sign, work)
+    work.charge(len(generated)+len(coefficients))
+    return OrderedPairSuffix(sign, word) if generated == coefficients else None

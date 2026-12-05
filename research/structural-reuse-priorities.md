@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after checking all 87 archive sources
+## Current priority after testing compact binary interfaces
+
+One private bit represented up to 131,071 valid boundary assignments per block in the measured cycles. The hybrid accepted all 36 presentations, including SAT and UNSAT cases. The earlier exact two-row rule declined all 36. A family proof covers arbitrary bank widths, cycle lengths and guard depths. The 87-source archive gained no direct decision over the earlier block rule. Protected three-color instances still fall outside the combined block and fixed-depth refutation routes. Recognizing every 2-CNF-representable projection is already coNP-complete for specified Horn blocks. [Bounds, measurements and explicit remainder](binary-boundary-projections.md)
+
+**Next question.** Can a checkable reconstruction of private bits certify a binary interface even when no literal-sibling fold applies and the exact boundary has more than two rows? Compare the added domain with the present union under renaming, count extension and rejection costs, and retain the guarded three-color instances as controls. The matched random 3-CNF study separately tests the coverage of nested refutations.
+
+## Earlier priority after checking all 87 archive sources
 
 The 73 original SAT models and 14 original-clause refutations now replay in one standalone checker. Nested failed-literal probing closed all 15 required leaves. Applied directly to the sources, it refuted 13, with one additional split on variable 2 completing case 1227. [Certificates, procedure and costs](claude-nested-refutations.md)
 

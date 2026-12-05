@@ -97,14 +97,7 @@ def local_rows(cnf, variables, ports, work):
     return None
 
 
-def binary_block_join(raw, work):
-    """Partition on width >=3 and learn up to two complete port rows per block."""
-    raw = tuple(map(tuple, raw))
-    cnf, labels = normalize(raw, work)
-    if not cnf:
-        return True, checked_model(raw, {}, work)
-    if not cnf[0]:
-        return False, None
+def partition_blocks(cnf, labels, work):
     owner = {}
     groups = []
     for clauses in components([c for c in cnf if len(c) >= 3], work):
@@ -130,6 +123,35 @@ def binary_block_join(raw, work):
                 ports[owner[abs(l)]].add(abs(l))
     work['blocks'] += len(groups)
     work['binary_bridges'] += len(bridges)
+    return owner, groups, internal, ports, bridges
+
+
+def solve_outer(outer, work):
+    assignment, proof = two_cnf(outer, work)
+    if assignment is None:
+        start = proof['variable']
+        for first, last, path in ((start, -start, proof['forward']), (-start, start, proof['backward'])):
+            current = first
+            for nxt, cid in path:
+                clause = outer[cid]
+                if set(clause) != {-current, nxt}:
+                    raise ValueError('Incorrect outer implication')
+                current = nxt
+                work['checked_path_edges'] += 1
+            if current != last:
+                raise ValueError('Incomplete outer contradiction')
+    return assignment
+
+
+def binary_block_join(raw, work):
+    """Partition on width >=3 and learn up to two complete port rows per block."""
+    raw = tuple(map(tuple, raw))
+    cnf, labels = normalize(raw, work)
+    if not cnf:
+        return True, checked_model(raw, {}, work)
+    if not cnf[0]:
+        return False, None
+    owner, groups, internal, ports, bridges = partition_blocks(cnf, labels, work)
     choices = []
     outer = []
     for g, variables in enumerate(groups):
@@ -149,19 +171,8 @@ def binary_block_join(raw, work):
                 work['row_pairs'] += 1
                 if left[abs(a)] != (a > 0) and right[abs(b)] != (b > 0):
                     outer.append((-(i+1) if u else i+1, -(j+1) if v else j+1))
-    selector, proof = two_cnf(outer, work)
+    selector = solve_outer(outer, work)
     if selector is None:
-        start = proof['variable']
-        for first, last, path in ((start, -start, proof['forward']), (-start, start, proof['backward'])):
-            current = first
-            for nxt, cid in path:
-                clause = outer[cid]
-                if set(clause) != {-current, nxt}:
-                    raise ValueError('Incorrect outer implication')
-                current = nxt
-                work['checked_path_edges'] += 1
-            if current != last:
-                raise ValueError('Incomplete outer contradiction')
         return False, None
     model = {}
     for i, rows in enumerate(choices, 1):

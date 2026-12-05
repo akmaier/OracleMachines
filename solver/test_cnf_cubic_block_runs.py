@@ -40,13 +40,13 @@ class BlockRunTests(TestCase):
         fixture = pair_fixture(16, edges, False, phase, 0, 379, transpose=True)
         expected = physical_cross_walk(8, 8, edges, phase)[0]
         self.assertIsNone(count_products(fixture.width, fixture.blocks, max_states=4096, run_powers=False).count)
-        fit = count_products(fixture.width, fixture.blocks, max_states=3577)
+        fit = count_products(fixture.width, fixture.blocks, max_states=3577, nested_tiles=False)
         self.assertEqual((fit.count, fit.states_visited, fit.route), (expected, 3577, 'block_run_weights'))
-        miss = count_products(fixture.width, fixture.blocks, max_states=3576)
+        miss = count_products(fixture.width, fixture.blocks, max_states=3576, nested_tiles=False)
         self.assertEqual((miss.count, miss.states_needed), (None, 3577))
         pin = 1 << fixture.width
         changed = [((a ^ pin,b,c), t ^ 1) for (a,b,c),t in fixture.blocks]
-        lifted = count_products(fixture.width+2, changed, pin, pin, constant=1, max_states=3577)
+        lifted = count_products(fixture.width+2, changed, pin, pin, constant=1, max_states=3577, nested_tiles=False)
         self.assertEqual((lifted.count, lifted.states_visited), (2*((1 << fixture.width)-expected), 3577))
 
     def test_split_spectra_and_four_run_control(self):

@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after composing arbitrary tile words
+## Current priority after recovering recursive tile substitutions
+
+The recognizer recovers cyclic $AB/BA$ substitution depth in linear time. Each level preserves the partition into closed signed profiles. A pure root needs one numerical update per level, yet its fully expanded original-seed polynomial has quadratically many monomials. Grouping common binomial factors reduces formal compilation from 3,942,234 to 94,871 steps at 256 tiles. The two 16-point target orbits now cost 3,278 each. A mixed 24-site control still takes the cheaper 8,931-step interval route. [Proofs, measurements and controls](cubic-tile-substitutions.md)
+
+**Next conjecture.** A marked transfer can recover savings on a cyclic word with one altered tile even when its alignment and parent are unknown. Determine which depths and root lengths uniquely localize a change and which admit several parents. Compute the exact count for the altered input with the four-channel join, charging candidate generation, all retries, materialized coefficients and final evaluation. Compare with the existing portfolio and retain examples where recovery costs more.
+
+## Earlier priority after composing arbitrary tile words
 
 Four scalar transfer channels suffice for every switch pattern between a balanced tile and its complement. A fixed-length join table proves four necessary in the bilinear model. Even with this fixed width, $2^N$ length-$N$ prefixes give distinct continuation answers, and one rule generates exponentially many closed signed profiles. At 16 points, 16 more labels per background fit the cap. Two 12-tile words outside each other's rotation, reversal and complement classes have the same closed trace and different continuation answers. [Proofs, witnesses and budget comparisons](cubic-tile-words.md)
 

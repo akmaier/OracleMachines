@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from .cnf_cubic_cross_components import _nonzero
 from .cnf_cubic_marked_cycles import FoldStats
 from .cnf_cubic_shore_orbits import ShoreOrbitPlan, _finish_orbits
+from .cnf_cubic_tile_substitutions import lift_nesting, recover_nesting
 
 
 @dataclass(frozen=True)
@@ -155,9 +156,10 @@ class TileWordPlan(ShoreOrbitPlan):
     formal_steps: int
     formal_slots: int
     expansion: Expansion
+    substitution_depth: int = 0
 
 
-def tile_word_plan(word, background, common, work, *, minimum_switches=0):
+def tile_word_plan(word, background, common, work, *, minimum_switches=0, nested_tiles=False):
     frame = tile_word(word, work)
     if frame is None:
         return None
@@ -166,20 +168,26 @@ def tile_word_plan(word, background, common, work, *, minimum_switches=0):
     switches = sum(letter != letters[i-1] for i, letter in enumerate(letters))
     if switches < minimum_switches:
         return None
+    nesting = None
+    if nested_tiles and len(letters) >= 6 and len(letters) % 2 == 0:
+        nesting = recover_nesting(letters,work)
     search = work.steps
-    terms, slots = trace_polynomial(letters, work)
+    terms, slots = trace_polynomial(nesting.root if nesting else letters, work)
+    if nesting is not None:
+        terms, slots = lift_nesting(nesting,terms,slots,work)
     formal_steps = work.steps-search
     table, radix, stats = expand_trace(terms, len(letters), frame.sign, work)
     shore_sign = (-1)**len(letters)
     plan = _finish_orbits(table, len(word), radix, shore_sign, shore_sign, background, common,
                           work, FoldStats(), search, True)
     return TileWordPlan(**vars(plan), tile_count=len(letters), switches=switches, trace_terms=len(terms),
-                        formal_steps=formal_steps, formal_slots=slots, expansion=stats)
+                        formal_steps=formal_steps, formal_slots=slots, expansion=stats,
+                        substitution_depth=len(nesting.offsets) if nesting else 0)
 
 
-def switched_tile_plan(word, phase, clique, background, common, work):
+def switched_tile_plan(word, phase, clique, background, common, work, *, nested_tiles=False):
     n = len(word)
     work.charge(4 + 3*((n+63)//64))
     if n < 16 or n % 4 or phase.bit_count() != n//2 or (phase & clique).bit_count() != n//4:
         return None
-    return tile_word_plan(word, background, common, work, minimum_switches=4)
+    return tile_word_plan(word, background, common, work, minimum_switches=4, nested_tiles=nested_tiles)

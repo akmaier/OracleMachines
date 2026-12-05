@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from .cnf_cubic_cross_components import _nonzero
 from .cnf_cubic_marked_cycles import FoldStats
+from .cnf_cubic_nested_expansion import substitution_seed_plan
 from .cnf_cubic_shore_orbits import ShoreOrbitPlan, _finish_orbits
 
 
@@ -132,7 +133,7 @@ class BlockRunPlan(ShoreOrbitPlan):
     peak_recurrence_slots: int
 
 
-def block_run_plan(word, background, common, work, *, point_phase, clique):
+def block_run_plan(word, background, common, work, *, point_phase, clique, nested_tiles=False):
     n = len(word)
     # Two popcounts on the already recovered physical masks, priced in 64-bit limbs.
     work.charge(4 + 3*((n+63)//64))
@@ -141,6 +142,11 @@ def block_run_plan(word, background, common, work, *, point_phase, clique):
     runs = block_runs(word, work)
     if runs is None:
         return None
+    if nested_tiles:
+        work.charge(2)
+        if runs.first == runs.second == 2:
+            # AABB rotates to ABBA. The two recovered seams certify the second-level seed.
+            return substitution_seed_plan(2,runs.sign,background,common,work)
     search = work.steps
     table, radix, stats = run_response(runs, work)
     sign = (-1)**(runs.first+runs.second)

@@ -28,11 +28,12 @@ def describe(raw, sat):
                 two_center_groups=work['two_center_groups'], union=trial)
 
 
-def matching_copy(seed, holes, twins=10):
-    """Choose distinct half-size supports for positive ports and complements for their mates."""
-    if not 1 <= holes < twins or twins % 2:
-        raise ValueError('Need even multiplicity and fewer missing edges than copies')
-    raw = damaged_copy(seed, twins, twins+holes)
+def restricted_connector_copy(seed, twins, supports, *, width=3):
+    """Replace the last fully linked connector pairs by the specified positive/negative supports."""
+    count = len(supports)
+    if not count:
+        raise ValueError('Need at least one pair of connector supports')
+    raw = damaged_copy(seed, twins, twins+count, width=width)
     links = defaultdict(list)
     for c in raw:
         if len(c) == 2:
@@ -44,11 +45,20 @@ def matching_copy(seed, holes, twins=10):
     retained = {}
     for (_, positive), ports in full.items():
         # The last fully linked ports are connector occurrences.
-        assert len(ports) >= holes
-        for offset, s in enumerate(sorted(ports)[-holes:]):
-            retained[s] = {j for j in range(twins) if ((j-offset) % twins < twins//2) == positive}
+        assert len(ports) >= count
+        for s, (pos, neg) in zip(sorted(ports)[-count:], supports):
+            retained[s] = pos if positive else neg
     return [c for c in raw if len(c) != 2 or -c[0] not in retained
             or (abs(c[1])-1) % twins in retained[-c[0]]]
+
+
+def matching_copy(seed, holes, twins=10, *, width=3):
+    """Choose distinct half-size supports for positive ports and complements for their mates."""
+    if not 1 <= holes < twins or twins % 2:
+        raise ValueError('Need even multiplicity and fewer missing edges than copies')
+    all_bits = set(range(twins))
+    halves = [{j for j in all_bits if (j-i) % twins < twins//2} for i in range(holes)]
+    return restricted_connector_copy(seed, twins, [(half, all_bits-half) for half in halves], width=width)
 
 
 def repeat_layer(seed):

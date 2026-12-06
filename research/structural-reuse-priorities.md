@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after testing two centers
+## Current priority after separating exact projection from decision
+
+One bit per private group in each of two CNF bounds decided both three-missing-pair obstructions and all 512 guarded census presentations. On a growing staircase of conflicts the exact local representation needs one bit per diagonal edge, while the same bounds decide guarded affine seeds at every staircase size. Grouping identical demands let 121 checks certify 27,300 inner conflicts on the signed UNSAT control. Historical direct coverage remains 30 of 87. [Proof, measurements and explicit remainder](one-bit-conflict-bounds.md)
+
+**Next question.** A single reversed connector implication creates a triangle and puts both verdicts back outside the structural union. Can the router discover one demand type per group whose deletion restores bipartiteness, forbid those ports for a strong SAT witness, and relax them for a weak UNSAT proof? Start with the four saved signed and canonical controls. Test multiple disjoint odd cycles, count candidate and fallback work, and check all transferred decisions on the original input.
+
+## Earlier priority after testing two centers
 
 Two hidden bits recovered the 4,464-clause SAT and 6,920-clause UNSAT cases left open by one bit. The router decided all 512 missing-pair census presentations and both signed controls with two independently missing pairs per group. Three missing pairs still put arbitrary exact-width-three SAT into its connected remainder. Direct archive coverage stayed at 30 of 87. [Proofs, cost, controls and saved certificates](two-center-routing.md)
 

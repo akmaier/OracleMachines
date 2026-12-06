@@ -1,4 +1,4 @@
-"""Checked exact two-center selector interfaces with two polynomial CNF decision paths."""
+"""Checked selector decisions from exact two-center interfaces or one-bit graph bounds."""
 from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations
@@ -7,8 +7,8 @@ from experiments.cnf_selector_projection import physical_normalize, selector_rou
 from experiments.verify_partial_plan_models import checked_model
 
 
-def two_rectangles(graph):
-    """Find a two-biclique cover of a bipartite conflict graph; reject odd cycles."""
+def bipartition(graph):
+    """Color each nonisolated component, rejecting a loop or odd cycle."""
     color = {}
     for start in sorted(graph):
         if start in color or not graph[start]:
@@ -23,7 +23,15 @@ def two_rectangles(graph):
                     stack.append(u)
                 elif color[u] == color[v]:
                     return None
-    left = [v for v in color if not color[v]]
+    return {v for v in color if not color[v]}, {v for v in color if color[v]}
+
+
+def two_rectangles(graph):
+    """Find a two-biclique cover of a bipartite conflict graph; reject odd cycles."""
+    sides = bipartition(graph)
+    if sides is None:
+        return None
+    left, _ = sides
     types = sorted({frozenset(graph[v]) for v in left}, key=lambda t: (len(t), sorted(t)))
     # A row sees one right side, the other, or their union.
     if len(types) > 2:
@@ -33,7 +41,54 @@ def two_rectangles(graph):
     return [(sorted(v for v in left if t <= graph[v]), sorted(t)) for t in types]
 
 
-def discover(cnf, work):
+def one_bit_bounds(graph):
+    """Add every cross edge for the strong graph. Keep universal ports for the weak graph."""
+    sides = bipartition(graph)
+    if sides is None:
+        return None
+    left, right = sides
+    inner_left = sorted(v for v in left if len(graph[v]) == len(right))
+    inner_right = sorted(v for v in right if len(graph[v]) == len(left))
+    inner = (inner_left, inner_right) if inner_left and inner_right else ([], [])
+    return [(sorted(left), sorted(right)), inner]
+
+
+def bounds_from_demands(ids, ports, work):
+    """Color the conflict graph of distinct demand types, then expand its two rectangles."""
+    masks = {}
+    for j, v in enumerate(ids):
+        for side, literal in enumerate((v, -v)):
+            for s in ports[literal]:
+                masks.setdefault(s, [0, 0])[side] |= 1 << j
+    classes = defaultdict(list)
+    for s, (pos, neg) in masks.items():
+        if pos & neg:
+            return None
+        classes[pos, neg].append(s)
+    # Equal consistent demands cannot clash and have the same neighbors.
+    by_label = {min(members): members for members in classes.values()}
+    graph = {label: set() for label in by_label}
+    work['bound_demand_types'] += len(graph)
+    work['bound_peak_group_types'] = max(work['bound_peak_group_types'], len(graph))
+    work['bound_type_pairs'] += len(graph)*(len(graph)-1)//2
+    work['bound_uncompressed_port_pairs'] += len(masks)*(len(masks)-1)//2
+    for a, b in combinations(graph, 2):
+        pos, neg = masks[a]
+        plus, minus = masks[b]
+        if pos & minus or neg & plus:
+            graph[a].add(b)
+            graph[b].add(a)
+    edges = sum(map(len, graph.values()))//2
+    work['bound_type_edges'] += edges
+    work['bound_peak_group_edges'] = max(work['bound_peak_group_edges'], edges)
+    rects = one_bit_bounds(graph)
+    if rects is None:
+        return None
+    return [(sorted(s for t in left for s in by_label[t]), sorted(s for t in right for s in by_label[t]))
+            for left, right in rects]
+
+
+def discover(cnf, work, *, bounds=False):
     """Read an entire layer of disjoint full-scope tables and private binary targets."""
     scopes = defaultdict(list)
     owner = {}
@@ -89,23 +144,30 @@ def discover(cnf, work):
             v = stack.pop()
             ids.append(v)
             pos, neg = ports[v], ports[-v]
-            work['conflict_pair_visits'] += len(pos)*len(neg)
-            for s in pos:
-                graph[s].update(neg)
-            for s in neg:
-                graph[s].update(pos)
+            if not bounds:
+                work['conflict_pair_visits'] += len(pos)*len(neg)
+                for s in pos:
+                    graph[s].update(neg)
+                for s in neg:
+                    graph[s].update(pos)
             for s in (*pos, *neg):
                 for neighbor in incident.pop(s, ()):
                     if neighbor not in visited:
                         visited.add(neighbor)
                         stack.append(neighbor)
-        work['distinct_conflict_edges'] += sum(map(len, graph.values())) // 2
-        rectangles = two_rectangles(graph)
+        if bounds:
+            rectangles = bounds_from_demands(ids, ports, work)
+        else:
+            work['distinct_conflict_edges'] += sum(map(len, graph.values())) // 2
+            rectangles = two_rectangles(graph)
         if rectangles is None:
             work['cover_declines'] += 1
             return None
         groups.append((sorted(ids), rectangles))
-    return {'groups': groups, 'blocks': blocks}
+    cert = {'groups': groups, 'blocks': blocks}
+    if bounds:
+        cert['mode'] = 'one_bit_bounds'
+    return cert
 
 
 @dataclass
@@ -117,10 +179,47 @@ class Layer:
     weak: tuple
 
 
-def replay(cnf, cert, work):
+def checked_bounds(ids, rectangles, local, work):
+    """Verify inner edges are real and every original clash is in the outer graph."""
+    (left, right), (inner_left, inner_right) = rectangles
+    for a, b in rectangles:
+        if (len(set(a)) != len(a) or len(set(b)) != len(b) or set(a) & set(b)
+                or bool(a) != bool(b) or any(type(s) is not int or s not in local for s in (*a, *b))):
+            raise ValueError('Invalid bound endpoints')
+    if not set(inner_left) <= set(left) or not set(inner_right) <= set(right):
+        raise ValueError('Inner ports are outside their proposed sides')
+    # Each outer side together with the isolates must have consistent demands.
+    # This proves the supergraph inclusion, including every singleton, in two scans.
+    isolated = local.keys() - set(left) - set(right)
+    for subset in (set(left) | isolated, set(right) | isolated):
+        pos = neg = 0
+        for s in subset:
+            p, n = local[s]
+            pos |= p
+            neg |= n
+        if pos & neg:
+            raise ValueError('Outer bound omits a conflict')
+        work['outer_checked_ports'] += len(subset)
+    left_types = {tuple(local[s]) for s in inner_left}
+    right_types = {tuple(local[s]) for s in inner_right}
+    for p, n in left_types:
+        for plus, minus in right_types:
+            if not (p & minus or n & plus):
+                raise ValueError('Inner bound invents a conflict')
+    work['inner_checked_type_pairs'] += len(left_types) * len(right_types)
+    work['inner_certified_port_pairs'] += len(inner_left) * len(inner_right)
+    work['bound_groups'] += 1
+    work['bound_port_entries'] += sum(len(side) for rect in rectangles for side in rect)
+    outer = dict.fromkeys(left, ids[0]) | dict.fromkeys(right, -ids[0])
+    return outer, set(inner_left) | set(inner_right)
+
+
+def replay(cnf, cert, work, *, bounds=False):
     """Check a certificate against a physically normalized CNF."""
     if not cert['blocks'] or not cert['groups']:
         raise ValueError('Missing selector tables or private variables')
+    if cert.get('mode') != ('one_bit_bounds' if bounds else None):
+        raise ValueError('Wrong layer certificate mode')
     scopes = {}
     tables = []
     scopes_by_var = {}
@@ -136,7 +235,8 @@ def replay(cnf, cert, work):
         tables.append(set())
     membership = {}
     for i, (ids, rectangles) in enumerate(cert['groups']):
-        if not ids or len(rectangles) > min(2, len(ids)):
+        valid_count = len(rectangles) == 2 if bounds else len(rectangles) <= min(2, len(ids))
+        if not ids or not valid_count:
             raise ValueError('Invalid center count')
         for j, v in enumerate(ids):
             if type(v) is not int or v <= 0 or v in scopes_by_var or v in membership:
@@ -174,7 +274,16 @@ def replay(cnf, cert, work):
 
     terms = {s: [] for s in demands}
     diagonal = {}
+    retained = set()
     for (ids, rectangles), local in zip(cert['groups'], masks):
+        if bounds:
+            outer, inner = checked_bounds(ids, rectangles, local, work)
+            for s in local:
+                diagonal[s] = outer.get(s, 0)
+                if s in outer:
+                    terms[s].append(outer[s])
+            retained.update(inner)
+            continue
         for j, (left, right) in enumerate(rectangles):
             pos, neg = set(left), set(right)
             if (not pos or not neg or len(pos) != len(left) or len(neg) != len(right)
@@ -190,6 +299,8 @@ def replay(cnf, cert, work):
             if pos & neg or len(signs) > 1:
                 raise ValueError('Inconsistent singleton or unoriented cover')
             diagonal[s] = (ids[0] if True in signs else -ids[0]) if signs else 0
+            if diagonal[s] in terms[s]:
+                retained.add(s)
         work['checked_port_pairs'] += len(local)*(len(local)-1)//2
         for (s, (pos, neg)), (q, (plus, minus)) in combinations(local.items(), 2):
             clash = bool(pos & minus or neg & plus)
@@ -208,12 +319,11 @@ def replay(cnf, cert, work):
         work['singleton_check_literals'] += len(zero)**2
         if any(((zero - {s}) | {-s}) in table for s in enabled):
             raise ValueError('Forbidden singleton row')
-        # Equate the two bits in the strong lane. In the weak lane erase
-        # demands on the second bit, which can turn an entire clause true.
+        # A port omitted from a lane is free there and discharges its table.
         if all(diagonal[s] for s in enabled):
             clause = tuple(diagonal[s] for s in enabled)
             strong.append(clause)
-            if all(diagonal[s] in terms[s] for s in enabled):
+            if all(s in retained for s in enabled):
                 weak.append(clause)
     work['layer_recipe_entries'] += sum(len(v) for v in demands.values()) + sum(map(len, terms.values())) + len(diagonal)
     return Layer(cert, demands, terms, physical_normalize(strong, work), physical_normalize(weak, work))
@@ -242,14 +352,20 @@ def lift(layer, bits, work):
     return original
 
 
-def layer_route(raw, work):
-    """Follow at most two paths, accepting a strong SAT witness or a weak UNSAT proof."""
+def layer_route(raw, work, *, bounds=False):
+    """Follow two monotone decision paths per mode; preserve earlier decisions on a miss."""
     raw = tuple(map(tuple, raw))
     root = physical_normalize(raw, work)
-    cert = discover(root, work)
-    if cert is None:
+
+    def previous():
+        if bounds:
+            return layer_route(raw, work)
         return selector_route(raw, work, conflicts=True)
-    first = replay(root, cert, work)
+
+    cert = discover(root, work, bounds=bounds)
+    if cert is None:
+        return previous()
+    first = replay(root, cert, work, bounds=bounds)
     for direction in ('strong', 'weak'):
         layer = first
         trace = []
@@ -259,15 +375,18 @@ def layer_route(raw, work):
             exact &= layer.strong == layer.weak
             cnf = getattr(layer, direction)
             work[direction + '_layers'] += 1
-            cert = discover(cnf, work)
+            if bounds:
+                work['bound_' + direction + '_layers'] += 1
+            cert = discover(cnf, work, bounds=bounds)
             if cert is None:
                 break
-            layer = replay(cnf, cert, work)
+            layer = replay(cnf, cert, work, bounds=bounds)
         answer, model = selector_route(cnf, work, conflicts=True)
         if direction == 'strong' and answer is True:
             for layer in reversed(trace):
-                bits = {v: model.get(ids[0], False)
-                        for ids, rectangles in layer.certificate['groups'] for v in ids[:len(rectangles)]}
+                bits = model if bounds else {v: model.get(ids[0], False)
+                                             for ids, rectangles in layer.certificate['groups']
+                                             for v in ids[:len(rectangles)]}
                 model = lift(layer, bits, work)
             return True, checked_model(raw, model, work)
         if answer is False and (direction == 'weak' or exact):
@@ -275,4 +394,4 @@ def layer_route(raw, work):
         if exact and direction == 'strong':
             break
     work['previous_fallbacks'] += 1
-    return selector_route(raw, work, conflicts=True)
+    return previous()

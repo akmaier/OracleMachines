@@ -126,16 +126,20 @@ def measure_source(raw, seed, expected=None, *, probe=False):
     return row
 
 
-def occurrence_copy(seed):
-    """One wide clause per block. Each local port has a binary equality to its center."""
+def occurrence_copy(seed, *, one_way=False):
+    """Link each copied literal to its center by equality or just its forward implication."""
     n = max((abs(l) for c in seed for l in c), default=0)
     raw = []
     for c in seed:
         wide = []
         for l in c:
             n += 1
-            raw.extend(((-n, abs(l)), (n, -abs(l))))
-            wide.append(n if l > 0 else -n)
+            literal = n if l > 0 else -n
+            if one_way:
+                raw.append((-literal, l))
+            else:
+                raw.extend(((-n, abs(l)), (n, -abs(l))))
+            wide.append(literal)
         raw.append(tuple(wide))
     return raw
 
@@ -144,7 +148,12 @@ def spoiled_copy(seed):
     """Append a satisfiable disjoint clause falsified by the bridge-only assignment."""
     first = 1 + max((abs(l) for c in seed for l in c), default=0)
     extra = tuple(range(first, first+3))
-    raw = occurrence_copy([*seed, extra])
+    return spoil_last_occurrence_clause([*seed, extra])
+
+
+def spoil_last_occurrence_clause(seed, *, one_way=False):
+    """Choose the last copied clause's signs against the relaxed assignment."""
+    raw = occurrence_copy(seed, one_way=one_way)
     cnf, labels = normalize(raw)
     bridges = partition_blocks(cnf, labels, Counter())[-1]
     chosen = solve_outer(bridges, Counter())

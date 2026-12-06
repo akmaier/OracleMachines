@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after passing exact constraints between blocks
+## Current priority after finding a single conditioning variable
+
+The previous bridge portfolio declined 96 signed presentations. Unit propagation and checked global equivalence substitution decided 54. Trying one discovered variable in both directions decided the remaining 42, evenly divided between SAT and UNSAT. The 87-source archive gained no direct decisions. Checked equivalences solved all 256 small seeds in the previous hard construction. A new connected construction with one-way implications still embeds arbitrary 3-SAT in the combined router's unresolved region. [All-size argument, costs and controls](one-pin-bridge.md)
+
+**Next question.** Can the existing variable-elimination machinery find and eliminate the private occurrence bits in these connected examples at bounded growth? Compare raw routing with routing the recovered seed. Test guarded examples and signed renamings, count discovery work and model restoration, and keep unrestricted seeds in the census to locate the surviving hard region.
+
+## Earlier priority after passing exact constraints between blocks
 
 A branch attached by a single binary link sends its neighbor the set of values that extend to the whole branch. After removing branches, two distinct connecting variables per remaining block suffice for an exact 2-SAT decision, even with arbitrarily many cycles. This rule decided all 114 constructed presentations within budget. The previous mixed compiler decided 31. The 87 historical sources gained no direct decisions. With three connecting variables per block, a reduction from 3-SAT still puts both verdicts outside the union of these two methods. [Proof, measurements and hard remainder](block-forest-join.md)
 

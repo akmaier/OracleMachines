@@ -12,6 +12,8 @@ consult [implementation history](implementation-gaps.md),
 
 One pair of complementary private assignments decided all four double-flip inputs left open by the preceding structural router. The same selection rule identifies arbitrarily many changed connector types in the guarded construction, even when only one orientation is observed. Both charges of every cubic prism then reduce to the existing affine solver. Direct archive coverage stays at 30 of 87. [Proof, coverage and original-input witnesses](complementary-demand-bounds.md)
 
+Searching freely over pairs introduces a separate difficulty. Choosing a successful tuple is NP-complete even when each group has just two equally frequent observed pairs and a fixed tuple can be checked in one scan. This favors the coordinate-recovery test below, where the conflicts themselves may identify a suitable pair. [Reduction and router checks](claude-template-choice.md)
+
 **Next question.** Can we recover the same pair when one redundant private bit prevents every port from specifying a full assignment? Running signed dominance first settled all four two-link controls. In the three-link controls, two old coordinates jointly witness the redundant conflicts and dominance finds no substitution. Test checked deletion by edge coverage against that baseline. Charge misses and model lifting under the same ten-second budget, and retain the four non-selector random inputs as a separate uncovered panel.
 
 ## Earlier priority after repairing one nonbipartite demand type

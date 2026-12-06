@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after finding a single conditioning variable
+## Current priority after recovering one-way occurrence encodings
+
+Batch substitution recovered the seed of every tested implication path, including eight-layer paths, using one signed representative per eliminated variable. On all 256 previous connected controls, both batch and greedy elimination succeeded. In a new connected reduction from 3-SAT, selector triples enforce odd parity and forward implications go to groups of twins. Every possible first elimination can be made to exceed any fixed additive clause allowance. [Proof, comparison and archive result](occurrence-elimination.md)
+
+**Next question.** Can we recognize the selector triples and groups of twins from raw clauses and recover the original disjunctions? The twins can differ in a full model, so a valid quotient needs an extension and projection argument. Test both verdicts and signed shuffles. Include overlapping neighborhoods and partial parity blocks as controls, charge discovery and model lifting, and track which decoded seeds the terminal methods can decide.
+
+## Earlier priority after finding a single conditioning variable
 
 The previous bridge portfolio declined 96 signed presentations. Unit propagation and checked global equivalence substitution decided 54. Trying one discovered variable in both directions decided the remaining 42, evenly divided between SAT and UNSAT. The 87-source archive gained no direct decisions. Checked equivalences solved all 256 small seeds in the previous hard construction. A new connected construction with one-way implications still embeds arbitrary 3-SAT in the combined router's unresolved region. [All-size argument, costs and controls](one-pin-bridge.md)
 

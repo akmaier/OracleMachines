@@ -52,6 +52,6 @@ Enumeration of all 4,096 labeled three-by-four bipartite graphs checked both inc
 
 The binary groups remain separate and each parity block uses distinct groups, so one physical pin still leaves an untouched duplicated lock. The old incidence tests still fail. The same pivot counts apply after the sign flip. Independent resolution with full subsumption checked all 560 SAT and 848 UNSAT pivots in the canonical controls, with minimum increase one in each case. Increasing the even group multiplicity puts every pivot above any fixed additive allowance. This gives a polynomial reduction from arbitrary exact-width-three SAT into the connected remainder of this structural union. The result leaves global efficient coverage open.
 
-**Next test.** On the signed triangle controls, seek one demand type per affected group whose removal restores bipartiteness. Forbid that type in the strong CNF and release its requirements in the weak CNF. Check whether both verdicts transfer within budget, and include groups with disjoint odd cycles where any single deletion fails.
+**Follow-up result.** Removing one demand type per affected group decided the four triangle controls. Two disjoint triangles in the same group left both verdicts open for the extended router. [Proof, source replay and growing obstruction](one-type-conflict-repair.md)
 
 Run `python3 -m experiments.measure_cnf_one_bit_bounds --verify-examples` for direct certificate replay or omit the option to reproduce the measurements.

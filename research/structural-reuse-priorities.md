@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after separating exact projection from decision
+## Current priority after repairing one nonbipartite demand type
+
+The checked one-type repair decided the four former triangle controls in under 0.025 CPU seconds each and all 512 guarded cube presentations. It covers the single-flip guarded affine family at every size. Two reversed links in one group still defeated the full router on both verdicts. A chain of r type-disjoint triangles needs exactly r deletions to restore bipartiteness, although its verdict can be simple. Historical coverage stays at 30 of 87. [Proof, costs, and controls](one-type-conflict-repair.md)
+
+**Next question.** Can a pair of complementary assignments to each private group recover the guarded seed even when arbitrarily many connector demand types are mixed? Start with a full demand type observed in the raw clauses, forbid every incompatible port in the strong lane, and release those ports in the weak lane. Verify the edge inclusions and compare with one-type repair on the double flips and growing packings. Keep the four non-selector random cases in the comparison. If their verdicts still depend on the older portfolio, preserve them as a separate remainder.
+
+## Earlier priority after separating exact projection from decision
 
 One bit per private group in each of two CNF bounds decided both three-missing-pair obstructions and all 512 guarded census presentations. On a growing staircase of conflicts the exact local representation needs one bit per diagonal edge, while the same bounds decide guarded affine seeds at every staircase size. Grouping identical demands let 121 checks certify 27,300 inner conflicts on the signed UNSAT control. Historical direct coverage remains 30 of 87. [Proof, measurements and explicit remainder](one-bit-conflict-bounds.md)
 

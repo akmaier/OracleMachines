@@ -170,9 +170,9 @@ def separate_lanes():
     return rows
 
 
-def triangle_copy(seed):
+def triangle_copy(seed, *, width=3):
     """Reverse one demand of an ordinary negative nonhub connector port."""
-    raw = matching_copy(seed, 3)
+    raw = matching_copy(seed, 3, width=width)
     targets = defaultdict(list)
     for c in raw:
         if len(c) == 2 and -10 <= c[1] < 0:

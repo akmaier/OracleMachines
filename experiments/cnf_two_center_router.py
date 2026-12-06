@@ -53,7 +53,7 @@ def one_bit_bounds(graph):
     return [(sorted(left), sorted(right)), inner]
 
 
-def bounds_from_demands(ids, ports, work):
+def bounds_from_demands(ids, ports, work, *, excluded=None):
     """Color the conflict graph of distinct demand types, then expand its two rectangles."""
     masks = {}
     for j, v in enumerate(ids):
@@ -82,14 +82,29 @@ def bounds_from_demands(ids, ports, work):
     work['bound_type_edges'] += edges
     work['bound_peak_group_edges'] = max(work['bound_peak_group_edges'], edges)
     rects = one_bit_bounds(graph)
+    if rects is None and excluded is not None:
+        # Try one entire demand type at a time. Prefer disabling fewer ports.
+        for label in sorted(graph, key=lambda t: (len(by_label[t]), t)):
+            work['repair_candidates'] += 1
+            # Charge a full directed adjacency scan even if coloring exits early.
+            work['repair_graph_entries_scanned'] += len(graph) + 2 * edges
+            residual = {v: graph[v] - {label} for v in graph if v != label}
+            rects = one_bit_bounds(residual)
+            if rects is not None:
+                excluded.extend(by_label[label])
+                work['repaired_groups'] += 1
+                work['excluded_ports'] += len(by_label[label])
+                break
     if rects is None:
         return None
     return [(sorted(s for t in left for s in by_label[t]), sorted(s for t in right for s in by_label[t]))
             for left, right in rects]
 
 
-def discover(cnf, work, *, bounds=False):
+def discover(cnf, work, *, bounds=False, repair=False):
     """Read an entire layer of disjoint full-scope tables and private binary targets."""
+    bounds = bounds or repair
+    excluded = [] if repair else None
     scopes = defaultdict(list)
     owner = {}
     work['layer_scan_literals'] += sum(map(len, cnf))
@@ -156,7 +171,7 @@ def discover(cnf, work, *, bounds=False):
                         visited.add(neighbor)
                         stack.append(neighbor)
         if bounds:
-            rectangles = bounds_from_demands(ids, ports, work)
+            rectangles = bounds_from_demands(ids, ports, work, excluded=excluded)
         else:
             work['distinct_conflict_edges'] += sum(map(len, graph.values())) // 2
             rectangles = two_rectangles(graph)
@@ -165,7 +180,10 @@ def discover(cnf, work, *, bounds=False):
             return None
         groups.append((sorted(ids), rectangles))
     cert = {'groups': groups, 'blocks': blocks}
-    if bounds:
+    if repair:
+        cert['mode'] = 'one_type_repair'
+        cert['excluded_ports'] = sorted(excluded)
+    elif bounds:
         cert['mode'] = 'one_bit_bounds'
     return cert
 
@@ -214,11 +232,13 @@ def checked_bounds(ids, rectangles, local, work):
     return outer, set(inner_left) | set(inner_right)
 
 
-def replay(cnf, cert, work, *, bounds=False):
+def replay(cnf, cert, work, *, bounds=False, repair=False):
     """Check a certificate against a physically normalized CNF."""
     if not cert['blocks'] or not cert['groups']:
         raise ValueError('Missing selector tables or private variables')
-    if cert.get('mode') != ('one_bit_bounds' if bounds else None):
+    mode = 'one_type_repair' if repair else 'one_bit_bounds' if bounds else None
+    bounds = bounds or repair
+    if cert.get('mode') != mode or ('excluded_ports' in cert) != repair:
         raise ValueError('Wrong layer certificate mode')
     scopes = {}
     tables = []
@@ -272,12 +292,23 @@ def replay(cnf, cert, work, *, bounds=False):
     if seen != membership.keys() or len(demands) != len(scopes_by_var):
         raise ValueError('Absent private bit or selector link')
 
+    excluded = set(cert.get('excluded_ports', ()))
+    if repair and (len(excluded) != len(cert['excluded_ports'])
+                   or any(type(s) is not int or s not in demands for s in excluded)):
+        raise ValueError('Invalid excluded ports')
     terms = {s: [] for s in demands}
     diagonal = {}
     retained = set()
     for (ids, rectangles), local in zip(cert['groups'], masks):
         if bounds:
-            outer, inner = checked_bounds(ids, rectangles, local, work)
+            available = local
+            if repair and any(s in excluded for s in local):
+                types = {tuple(bits) for s, bits in local.items() if s in excluded}
+                if (len(types) != 1 or any(p & n for p, n in types)
+                        or any((tuple(bits) in types) != (s in excluded) for s, bits in local.items())):
+                    raise ValueError('Exclusion must contain exactly one complete demand type')
+                available = {s: bits for s, bits in local.items() if s not in excluded}
+            outer, inner = checked_bounds(ids, rectangles, available, work)
             for s in local:
                 diagonal[s] = outer.get(s, 0)
                 if s in outer:
@@ -319,9 +350,10 @@ def replay(cnf, cert, work, *, bounds=False):
         work['singleton_check_literals'] += len(zero)**2
         if any(((zero - {s}) | {-s}) in table for s in enabled):
             raise ValueError('Forbidden singleton row')
-        # A port omitted from a lane is free there and discharges its table.
-        if all(diagonal[s] for s in enabled):
-            clause = tuple(diagonal[s] for s in enabled)
+        # Excluded ports are forbidden in the strong lane and free in the weak lane.
+        eligible = [s for s in enabled if s not in excluded] if excluded else enabled
+        if all(diagonal[s] for s in eligible):
+            clause = tuple(diagonal[s] for s in eligible)
             strong.append(clause)
             if all(s in retained for s in enabled):
                 weak.append(clause)
@@ -335,11 +367,12 @@ def lift(layer, bits, work):
     for ids, _ in layer.certificate['groups']:
         original.update(dict.fromkeys(ids, False))
     forced = {}
+    excluded = set(layer.certificate.get('excluded_ports', ()))
     for active, enablers in layer.certificate['blocks']:
         chosen = None
         if active:
-            chosen = next((s for s in enablers if all(bits.get(abs(t), False) == (t > 0)
-                                                       for t in layer.terms[s])), None)
+            chosen = next((s for s in enablers if s not in excluded and
+                           all(bits.get(abs(t), False) == (t > 0) for t in layer.terms[s])), None)
             if chosen is None:
                 raise ValueError('No feasible singleton')
             for t in layer.demands[chosen]:
@@ -352,20 +385,23 @@ def lift(layer, bits, work):
     return original
 
 
-def layer_route(raw, work, *, bounds=False):
+def layer_route(raw, work, *, bounds=False, repair=False):
     """Follow two monotone decision paths per mode; preserve earlier decisions on a miss."""
     raw = tuple(map(tuple, raw))
     root = physical_normalize(raw, work)
+    bounds = bounds or repair
 
     def previous():
+        if repair:
+            return layer_route(raw, work, bounds=True)
         if bounds:
             return layer_route(raw, work)
         return selector_route(raw, work, conflicts=True)
 
-    cert = discover(root, work, bounds=bounds)
+    cert = discover(root, work, bounds=bounds, repair=repair)
     if cert is None:
         return previous()
-    first = replay(root, cert, work, bounds=bounds)
+    first = replay(root, cert, work, bounds=bounds, repair=repair)
     for direction in ('strong', 'weak'):
         layer = first
         trace = []
@@ -377,10 +413,10 @@ def layer_route(raw, work, *, bounds=False):
             work[direction + '_layers'] += 1
             if bounds:
                 work['bound_' + direction + '_layers'] += 1
-            cert = discover(cnf, work, bounds=bounds)
+            cert = discover(cnf, work, bounds=bounds, repair=repair)
             if cert is None:
                 break
-            layer = replay(cnf, cert, work, bounds=bounds)
+            layer = replay(cnf, cert, work, bounds=bounds, repair=repair)
         answer, model = selector_route(cnf, work, conflicts=True)
         if direction == 'strong' and answer is True:
             for layer in reversed(trace):

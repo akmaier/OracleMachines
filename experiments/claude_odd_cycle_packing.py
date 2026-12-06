@@ -179,22 +179,23 @@ def main():
                 n = len(types)
                 size, count, hits, tested = min_transversal(n, edges, r)
                 tris, triangle_count = disjoint_triangles(n, edges, r)
-                mixed = {i for i, t in enumerate(types)
-                         if not (all(l > 0 for l in t) or all(l < 0 for l in t))}
                 assert size == r and tris is not None and connected(n, edges)
+                cut_edges = sum(not connected(n, edges - {e}) for e in edges)
+                assert cut_edges == 0
+                # Translate the planted types only after the exhaustive search.
+                mixed = {frozenset(mapping[y] if y == u else -mapping[y] for y in range(1, TWINS + 1))
+                         for _, u in plan}
                 truth, _ = solve(cnf)
                 assert truth == sat_seed and count == 1
-                if shuffle is None:
-                    assert tuple(sorted(mixed)) in hits
+                assert mixed == {types[i] for i in hits[0]}
                 rows.append(dict(seed='SAT' if sat_seed else 'UNSAT', r=r, shuffle=shuffle,
                                  reversed_demands=[[p, u] for p, u in plan],
                                  types=n, conflicts=len(edges), triangles=triangle_count,
                                  min_deletion=size, minimum_sets=count,
                                  subsets_tested=tested,
                                  disjoint_triangles_found=len(tris),
-                                 mixed_types=len(mixed) if shuffle is None else None,
-                                 mixed_set_is_minimum=(tuple(sorted(mixed)) in hits) if shuffle is None else None,
-                                 connected=True, verdict_sat=truth))
+                                 mixed_types=len(mixed), mixed_set_is_minimum=True,
+                                 cut_edges=cut_edges, connected=True, verdict_sat=truth))
     print(json.dumps(rows, indent=1))
 
 

@@ -42,7 +42,8 @@ here.
 
 **Connections between triangles.** Pure-positive types conflict with the negative types of other
 triangles, and the $C_k$ conflict with each other ($+u_k$ against $-u_k$).
-The graph is connected (checked).
+Deleting each conflict edge in turn preserved connectivity in every guarded
+input. These graphs have zero cut edges.
 
 ## Theorem
 
@@ -83,9 +84,10 @@ $r=1..4$, the SAT seed `[]` and the UNSAT cube, and presentations None,
 
 The table shows each row once. All three presentations and both seeds give
 identical numbers, and the reversals keep both verdicts. The minimum
-transversal is **unique** in every case: only the $r$ mixed types work. The
-identity presentation checks this directly; the shuffled ones have the
-same count.
+transversal is **unique** in every case. After enumerating the minimum
+sets from the recovered graph, the verifier translates the planted mixed
+types through the signed renaming. They equal the unique minimum set in
+all 24 inputs.
 
 [Recorded guarded runs](../experiments/results/cnf-one-type-repair/guarded-packing.json) and a [separate unbounded chain construction with actual cut edges](one-type-conflict-repair.md#where-the-rule-stops) give complementary controls.
 

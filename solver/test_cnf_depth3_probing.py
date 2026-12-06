@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import product
 
 from experiments.claude_depth3_probing import depth3
+from experiments.claude_probe_scaling import run_depth, staged_route
 from experiments.verify_cnf_frontier_certificates import rup_check
 
 
@@ -23,3 +24,18 @@ class DepthThreeBudgetTests(unittest.TestCase):
                 expected = ('budget', None) if budget < calls else (status, proof)
                 self.assertEqual(actual, expected)
                 self.assertEqual(work['up_calls'], budget)
+
+    def test_staged_route_spends_one_shared_budget(self):
+        # Pinning at most two variables leaves every surviving four-literal
+        # clause with at least two unset literals. Depth three can refute it.
+        cnf = list(product((1, -1), (2, -2), (3, -3), (4, -4)))
+        shallow = run_depth(cnf, 2, 1000)
+        deep = run_depth(cnf, 3, 1000)
+        self.assertEqual(shallow['outcome'], 'fixed_point')
+        self.assertEqual(deep['outcome'], 'refuted')
+        total = shallow['up_calls'] + deep['up_calls']
+        self.assertEqual(staged_route(cnf, shallow, deep, budget=total),
+                         dict(outcome='refuted', up_calls=total, proof_depth=3))
+        for limit in (shallow['up_calls'], total - 1):
+            self.assertEqual(staged_route(cnf, shallow, deep, budget=limit),
+                             dict(outcome='budget', up_calls=limit))

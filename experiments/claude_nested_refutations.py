@@ -61,7 +61,7 @@ def unit_propagate(clauses, assignment, counts):
     return assignment
 
 
-def probe_loop(clauses, assumptions, level, counts, lemmas, propagate=unit_propagate):
+def probe_loop(clauses, assumptions, level, counts, lemmas, propagate=unit_propagate, *, variables=None):
     """Failed-literal probing to a fixpoint under `assumptions`.
 
     Returns the final assignment, or raises Conflict when the context is
@@ -70,7 +70,8 @@ def probe_loop(clauses, assumptions, level, counts, lemmas, propagate=unit_propa
     """
     guard = [-a for a in assumptions]
     state = propagate(clauses, set(assumptions), counts)
-    variables = sorted({abs(l) for c in clauses for l in c})
+    if variables is None:
+        variables = sorted({abs(l) for c in clauses for l in c})
     progress = True
     while progress:
         progress = False
@@ -85,7 +86,7 @@ def probe_loop(clauses, assumptions, level, counts, lemmas, propagate=unit_propa
                         propagate(clauses, state | {lit}, counts)
                     else:
                         probe_loop(clauses, sorted(state | {lit}, key=abs),
-                                   level - 1, counts, sub_lemmas, propagate)
+                                   level - 1, counts, sub_lemmas, propagate, variables=variables)
                 except Conflict:
                     counts[f'failed_level{level}'] += 1
                     # Retain the full outer-state guards for the independent replay.

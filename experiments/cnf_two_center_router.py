@@ -102,7 +102,50 @@ def covering_supports(classes, work):
     return {s for s in supports if all(s & witnesses for witnesses in clashes)}
 
 
-def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, covered=False):
+def complete_template(classes, anchor, size, work):
+    """Extend a nonempty observed anchor while retaining every type that fits either orientation."""
+    graph = [[] for _ in range(size)]
+    for pos, neg in classes:
+        if misses_both((pos, neg), anchor):
+            continue
+        support = pos | neg
+        first = support & -support
+        first_index = first.bit_length() - 1
+        rest = support ^ first
+        while rest:
+            bit = rest & -rest
+            rest ^= bit
+            index = bit.bit_length() - 1
+            opposite = bool(pos & first) != bool(pos & bit)
+            graph[first_index].append((index, opposite))
+            graph[index].append((first_index, opposite))
+            work['completion_equations'] += 1
+
+    positive, negative = anchor
+    values = [None] * size
+    # Visit a pinned coordinate first. The anchor's own star reaches all other pins.
+    anchor_support = positive | negative
+    pinned = (anchor_support & -anchor_support).bit_length() - 1
+    for start in (pinned, *range(size)):
+        if values[start] is not None:
+            continue
+        values[start] = bool(positive & (1 << start))
+        stack = [start]
+        while stack:
+            v = stack.pop()
+            for other, opposite in graph[v]:
+                work['completion_edge_visits'] += 1
+                target = values[v] ^ opposite
+                if values[other] is None:
+                    values[other] = target
+                    stack.append(other)
+                elif values[other] != target:
+                    work['completion_contradictions'] += 1
+                    return None
+    return sum(1 << v for v, value in enumerate(values) if value)
+
+
+def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, covered=False, completions=None):
     """Color the conflict graph of distinct demand types, then expand its two rectangles."""
     masks = {}
     for j, v in enumerate(ids):
@@ -133,10 +176,13 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
     rects = one_bit_bounds(graph)
     if templates is not None:
         port = None
+        assignment = None
         if rects is None:
             full = (1 << len(ids)) - 1
             supports = {full}
-            if covered and all((p | n) != full for p, n in classes):
+            if completions is not None:
+                supports = {p | n for p, n in classes}
+            elif covered and all((p | n) != full for p, n in classes):
                 supports = covering_supports(classes, work)
                 if not supports:
                     work['cover_no_support'] += 1
@@ -144,10 +190,18 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
             port = preferred_template(classes, full, work, supports=supports)
             if port is None:
                 return None
-            if supports != {full}:
+            template = masks[port]
+            if completions is not None:
+                positive = complete_template(classes, template, len(ids), work)
+                if positive is None:
+                    return None
+                assignment = sorted((v if positive & (1 << j) else -v for j, v in enumerate(ids)), key=abs)
+                work['completed_coordinates'] += len(ids) - (template[0] | template[1]).bit_count()
+                template = positive, full ^ positive
+            elif supports != {full}:
                 work['covered_groups'] += 1
                 work['covered_omitted_coordinates'] += len(ids) - (masks[port][0] | masks[port][1]).bit_count()
-            outside = {v for v in graph if misses_both(masks[v], masks[port])}
+            outside = {v for v in graph if misses_both(masks[v], template)}
             work['template_types_checked'] += len(graph)
             work['template_types_excluded'] += len(outside)
             work['template_graph_entries_scanned'] += len(graph) + 2 * edges
@@ -158,6 +212,8 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
                 work['excluded_ports'] += len(by_label[v])
             work['template_groups'] += 1
         templates.append(port)
+        if completions is not None:
+            completions.append(assignment)
     elif rects is None and excluded is not None:
         # Try one entire demand type at a time. Prefer disabling fewer ports.
         for label in sorted(graph, key=lambda t: (len(by_label[t]), t)):
@@ -177,12 +233,13 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
             for left, right in rects]
 
 
-def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=False):
+def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False):
     """Read an entire layer of disjoint full-scope tables and private binary targets."""
-    templates = templates or covered
+    templates = templates or covered or completion
     bounds = bounds or repair or templates
     excluded = [] if repair or templates else None
     witnesses = [] if templates else None
+    completions = [] if completion else None
     scopes = defaultdict(list)
     owner = {}
     work['layer_scan_literals'] += sum(map(len, cnf))
@@ -249,7 +306,8 @@ def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=
                         visited.add(neighbor)
                         stack.append(neighbor)
         if bounds:
-            rectangles = bounds_from_demands(ids, ports, work, excluded=excluded, templates=witnesses, covered=covered)
+            rectangles = bounds_from_demands(ids, ports, work, excluded=excluded, templates=witnesses,
+                                             covered=covered, completions=completions)
         else:
             work['distinct_conflict_edges'] += sum(map(len, graph.values())) // 2
             rectangles = two_rectangles(graph)
@@ -265,6 +323,9 @@ def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=
             cert['template_ports'] = witnesses
             if covered:
                 cert['mode'] = 'covered_templates'
+            if completion:
+                cert['mode'] = 'completed_templates'
+                cert['completed_assignments'] = completions
     elif bounds:
         cert['mode'] = 'one_bit_bounds'
     return cert
@@ -314,22 +375,45 @@ def checked_bounds(ids, rectangles, local, work):
     return outer, set(inner_left) | set(inner_right)
 
 
-def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, covered=False):
+def check_completion(signed, ids, local, port, work):
+    """Verify a total source assignment directly against the anchor and original demand types."""
+    if (not isinstance(signed, (tuple, list)) or len(signed) != len(ids)
+            or any(type(v) is not int for v in signed) or {abs(v) for v in signed} != set(ids)):
+        raise ValueError('Completion must cover the original private variables')
+    literals = set(signed)
+    positive = sum(1 << j for j, v in enumerate(ids) if v in literals)
+    negative = ((1 << len(ids)) - 1) ^ positive
+    p, n = local[port]
+    if (p & negative) or (n & positive):
+        raise ValueError('Completion disagrees with the anchor')
+    for bits in set(map(tuple, local.values())):
+        work['completion_replay_types'] += 1
+        if bits[0] & bits[1] or misses_both(bits, (positive, negative)) != misses_both(bits, (p, n)):
+            raise ValueError('Completion changes a source demand type')
+
+
+def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False):
     """Check a certificate against a physically normalized CNF."""
     if not cert['blocks'] or not cert['groups']:
         raise ValueError('Missing selector tables or private variables')
     mode = 'one_type_repair' if repair else 'one_bit_bounds' if bounds else None
-    templates = templates or covered
+    templates = templates or covered or completion
     if templates:
         mode = 'covered_templates' if covered else 'complementary_bounds'
+    if completion:
+        mode = 'completed_templates'
     bounds = bounds or repair or templates
     if (cert.get('mode') != mode or ('excluded_ports' in cert) != (repair or templates)
-            or ('template_ports' in cert) != templates):
+            or ('template_ports' in cert) != templates or ('completed_assignments' in cert) != completion):
         raise ValueError('Wrong layer certificate mode')
     if templates:
         witnesses = cert['template_ports']
         if not isinstance(witnesses, (list, tuple)) or len(witnesses) != len(cert['groups']):
             raise ValueError('Missing group template')
+    if completion:
+        assignments = cert['completed_assignments']
+        if not isinstance(assignments, (list, tuple)) or len(assignments) != len(witnesses):
+            raise ValueError('Missing group completion')
     scopes = {}
     tables = []
     scopes_by_var = {}
@@ -396,6 +480,8 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, cove
             if templates:
                 port = witnesses[index]
                 outside = set()
+                if completion and (assignments[index] is None) != (port is None):
+                    raise ValueError('Completion requires a template port')
                 if port is not None:
                     if type(port) is not int or port not in local:
                         raise ValueError('Invalid template port')
@@ -403,7 +489,9 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, cove
                     support = p | n
                     if p & n:
                         raise ValueError('Inconsistent template demand')
-                    if support != (1 << len(ids)) - 1:
+                    if completion:
+                        check_completion(assignments[index], ids, local, port, work)
+                    elif support != (1 << len(ids)) - 1:
                         if not covered:
                             raise ValueError('Template port must specify a consistent full assignment')
                         types = set(map(tuple, local.values()))
@@ -518,15 +606,17 @@ def dominance_template_route(raw, work):
     return layer_route(raw, work, templates=True)
 
 
-def layer_route(raw, work, *, bounds=False, repair=False, templates=False, covered=False):
+def layer_route(raw, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False):
     """Follow two monotone decision paths per mode; preserve earlier decisions on a miss."""
     raw = tuple(map(tuple, raw))
     root = physical_normalize(raw, work)
-    templates = templates or covered
+    templates = templates or covered or completion
     bounds = bounds or repair or templates
-    options = dict(bounds=bounds, repair=repair, templates=templates, covered=covered)
+    options = dict(bounds=bounds, repair=repair, templates=templates, covered=covered, completion=completion)
 
     def previous():
+        if completion:
+            return layer_route(raw, work, covered=True)
         if covered:
             return dominance_template_route(raw, work)
         if templates:

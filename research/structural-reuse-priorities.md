@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after composing Horn and affine block methods
+## Current priority after passing exact constraints between blocks
+
+A branch attached by a single binary link sends its neighbor the set of values that extend to the whole branch. After removing branches, two distinct connecting variables per remaining block suffice for an exact 2-SAT decision, even with arbitrarily many cycles. This rule decided all 114 constructed presentations within budget. The previous mixed compiler decided 31. The 87 historical sources gained no direct decisions. With three connecting variables per block, a reduction from 3-SAT still puts both verdicts outside the union of these two methods. [Proof, measurements and hard remainder](block-forest-join.md)
+
+**Next question.** Can the router discover a shared variable whose two restrictions both reduce a three-port core to forests or two-port blocks? Start with one variable, simplify each restriction, and rediscover the blocks from raw clauses. Count candidate tests, work on both branches, rejected inputs and original-model recovery. Compare signed presentations of the same network with occurrence-copy controls that keep a hard core after restriction.
+
+## Earlier priority after composing Horn and affine block methods
 
 Choosing a method per block settled all 18 mixed-cycle presentations. Both standalone routes declined them. For every fixed failed-literal probing depth there are odd mixed cycles that the combined rule refutes and the specified earlier union misses. The Horn-only rule's UNSAT answers, in contrast, are already covered by complete level-2 probing. A three-port clause admits every binary pin pattern, and a reduction from 3-SAT puts both verdicts inside the new compiler's UNKNOWN region. The 87-source archive gained no new direct decision. [Constructions, proof and measurements](horn-boundary-hulls.md)
 

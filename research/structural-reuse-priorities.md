@@ -12,7 +12,9 @@ consult [implementation history](implementation-gaps.md),
 
 The checked one-type repair decided the four former triangle controls in under 0.025 CPU seconds each and all 512 guarded cube presentations. It covers the single-flip guarded affine family at every size. Two reversed links in one group still defeated the full router on both verdicts. A chain of r type-disjoint triangles needs exactly r deletions to restore bipartiteness, although its verdict can be simple. Historical coverage stays at 30 of 87. [Proof, costs, and controls](one-type-conflict-repair.md)
 
-**Next question.** Can a pair of complementary assignments to each private group recover the guarded seed even when arbitrarily many connector demand types are mixed? Start with a full demand type observed in the raw clauses, forbid every incompatible port in the strong lane, and release those ports in the weak lane. Verify the edge inclusions and compare with one-type repair on the double flips and growing packings. Keep the four non-selector random cases in the comparison. If their verdicts still depend on the older portfolio, preserve them as a separate remainder.
+The growing guarded construction now supplies a single group requiring exactly $r$ deletions for every $r$. Its two complementary full assignments are identifiable directly from the raw clauses on the empty and cube seeds. A negative-only seed removes one full type and gives a control for the recognition step. [All-size argument and signed source witnesses](claude-growing-guarded-packing.md)
+
+**Next question.** Can the recovered complementary assignments decide the original guarded formulas even when arbitrarily many connector types are mixed? Forbid incompatible ports in the strong lane and release them in the weak lane. Verify the edge inclusions and compare with one-type repair on the double flips and the growing family. Include the missing-positive control and the four non-selector random cases.
 
 ## Earlier priority after separating exact projection from decision
 

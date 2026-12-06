@@ -72,6 +72,20 @@ multiplicity, which drives the first-pivot growth (`twins - 4` per selector
 in `protected_panel`), is removed completely. The shuffled presentations give
 the same clause counts and width profile.
 
+### Can the previous router solve one copy?
+
+Yes on both seeds. We ran the one-copy formula directly, then tested the actual result of merging the five- and seven-copy inputs with their original signed labels. The latter experiment ran a single equality batch, independently replayed it, and passed the reduced clauses to the previous elimination router. All arms returned within the original ten-CPU-second allowance per input. Z3 classified every input independently. Every SAT witness satisfied all clauses in the original presentation, including the clauses removed by merging.
+
+| Input to the comparison | Presentations | Previous elimination router | Router with selector decoding |
+|---|---:|---:|---:|
+| One copy, empty seed, 280 clauses | 4 | 4 SAT | 4 SAT |
+| One copy, complete cube, 462 clauses | 4 | 4 UNSAT | 4 UNSAT |
+| Five or seven copies, one equality batch before elimination | 16 | 8 SAT and 8 UNSAT | — |
+
+On the one-copy SAT inputs the previous router retained 39,419–39,682 literal occurrences across its greedy elimination trace. On the UNSAT inputs it retained 110,810–111,799. Selector decoding projected 40 and 66 blocks respectively, leaving zero clauses for SAT and the eight cube clauses for UNSAT. It recorded 126 and 204 reconstruction entries respectively. These counters describe different objects and do not measure bytes. For these two seeds, equality merging alone gives the previous router sufficient structure to finish. The additional decoder avoids building the greedy trace.
+
+Reproduce with `python3 -m experiments.measure_cnf_selector_projection --section one_copy`. The `one_copy` section records the verdict, budget outcome and operation counts of every arm. [Measurements](../experiments/results/cnf-selector-projection/summary.json)
+
 ## Controls
 
 Both controls use the SAT seed with 5 twins and a twin pair $(x, y)$, where

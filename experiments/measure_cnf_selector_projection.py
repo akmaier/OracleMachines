@@ -10,7 +10,7 @@ from experiments.claude_probe_scaling import RESULT as SCALING, run_depth, sourc
 from experiments.cnf_affine_boundary_panel import parity
 from experiments.cnf_occurrence_elimination import elimination_route, physical_normalize
 from experiments.cnf_residual_dag import components, holds
-from experiments.cnf_selector_projection import lift_model, project_kernel, replay_step, selector_route
+from experiments.cnf_selector_projection import binary_twins, lift_model, project_kernel, replay_step, selector_route
 from experiments.measure_cnf_binary_block_join import presentation
 from experiments.measure_cnf_binary_block_projection import CPU_BUDGET
 from experiments.measure_cnf_horn_boundary_hull import oracle
@@ -24,6 +24,37 @@ PREVIOUS = Path('experiments/results/cnf-occurrence-elimination/summary.json')
 def compare(raw, truth):
     return {name: timed(raw, truth, solver)
             for name, solver in (('previous', elimination_route), ('union', selector_route))}
+
+
+def equal_twins_then_previous(raw, work):
+    """Isolate one equality batch before the previous elimination router."""
+    cnf = physical_normalize(raw, work)
+    target, step = binary_twins(cnf, work, dominance=False)
+    assert replay_step(cnf, step, work) == target
+    work['clauses_after_twin_merge'] = len(target)
+    answer, model = elimination_route(target, work)
+    return answer, lift_model(raw, model, [step], work) if answer else None
+
+
+def one_copy():
+    """Test the one-copy image directly and after merging each original presentation."""
+    cube = list(product((1, -1), (2, -2), (3, -3)))
+    rows = []
+    for sat, seed in ((True, []), (False, cube)):
+        one_copy_size = len(protected_selectors(seed, 1))
+        for twins in (1, 5, 7):
+            for shuffle in (None, 42, 7, 2026):
+                raw, _ = presentation(protected_selectors(seed, twins), shuffle)
+                assert oracle(raw) == sat
+                if twins == 1:
+                    arms = compare(raw, sat)
+                else:
+                    run = timed(raw, sat, equal_twins_then_previous)
+                    assert run['work']['clauses_after_twin_merge'] == one_copy_size
+                    arms = {'merge_then_previous': run}
+                assert all(arm['answer'] == sat for arm in arms.values())
+                rows.append(dict(sat=sat, twins=twins, shuffle=shuffle, clauses=len(raw), arms=arms))
+    return rows
 
 
 def archive():
@@ -275,7 +306,9 @@ def examples():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    sections = dict(archive=archive, panel=panel, scaling=scaling, census=census, interfaces=interfaces, obstruction=obstruction, probing=probing, examples=examples, random_controls=random_controls)
+    sections = dict(archive=archive, panel=panel, scaling=scaling, census=census, interfaces=interfaces,
+                    obstruction=obstruction, probing=probing, examples=examples,
+                    random_controls=random_controls, one_copy=one_copy)
     parser.add_argument('--section', choices=sections)
     parser.add_argument('--verify-examples', action='store_true', help='Check the two saved certificates without search')
     args = parser.parse_args()

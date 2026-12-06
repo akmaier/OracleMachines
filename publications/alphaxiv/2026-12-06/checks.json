@@ -1,0 +1,108 @@
+{
+  "added_proof_blocks": 1,
+  "added_subsections": 4,
+  "additional_experiment_contributor": "Claude (Anthropic), Claude Code",
+  "authors": [
+    "Andreas Maier",
+    "GPT Astra (OpenAI AI research assistant)"
+  ],
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "committed_evidence": [
+    {
+      "path": "experiments/results/cnf-one-type-repair/summary.json",
+      "sha256": "40871aa81b46d33108c74d57845767ddceb9d0c81f4af1b63045937774fe8e52"
+    },
+    {
+      "path": "experiments/results/cnf-one-type-repair/guarded-packing.json",
+      "sha256": "6b7643859aba06d54dd16f017d795407970f2436754729dbd051e502c36bd92c"
+    },
+    {
+      "path": "experiments/results/cnf-one-bit-bounds/summary.json",
+      "sha256": "5a3ce6f7dc267bc4bc8dbb9b2159f7522cb6ed4a0c046557b81edeabaf974f24"
+    },
+    {
+      "path": "experiments/results/cnf-matching-cover/summary.json",
+      "sha256": "ed9ca650ba4b6dcde93616dcf1d1abeb9cd5416bf7113afe324ef26a3f6a0544"
+    },
+    {
+      "path": "experiments/results/cnf-nested-refutations/sources.json",
+      "sha256": "a66806910f8d3301f6ea065637502e4dcc8190d7fe1a83eac763257f58d28cfc"
+    },
+    {
+      "path": "experiments/results/cnf-probe-scaling/summary.json",
+      "sha256": "e974efc35ca526524abd576c479b9ac3f6c3d19749e3be47cdb293bc0b16082c"
+    },
+    {
+      "path": "experiments/results/cnf-depth4-budget/summary.json",
+      "sha256": "823aa028d840c64b4e7b10c4f90f60abef4a0b3c4511e87246991345aadb4fa8"
+    },
+    {
+      "path": "experiments/results/cnf-depth4-budget/followup.json",
+      "sha256": "f9c43664bb664f0cf620adc9dcf9451abebaa5440dc7891014fae1da25d4303c"
+    },
+    {
+      "path": "experiments/results/cnf-palette-trace-factors/build.json",
+      "sha256": "d9e781df75f452313d369a10379d1a286ec8bb0a79215b6fd5e813ce3d0c21b7"
+    },
+    {
+      "path": "experiments/results/cnf-cubic-tile-words/build.json",
+      "sha256": "8448215d4b09c6f3efa5dd2a224ad49d658a504d7918c51dfbff80c45101d72d"
+    }
+  ],
+  "exact_cover_and_guarded_packing_match_saved_runs": true,
+  "final_latex_warnings_or_bad_boxes": 0,
+  "focused_research_tests": 15,
+  "focused_test_log_sha256": "7a8f519464804158eb2100d5478adf3a0a360266800c620bac5b383755fb49b7",
+  "full_research_tests": 3706,
+  "full_test_log_sha256": "321db8ae551fbe009df88e8344fa1eabca0d6c3594351a831ed20557ec41a07f",
+  "limitations": "Polynomial family closure is specific to the guarded encoding and terminal. The deletion lower bound is for restoring bipartiteness. Individual archive certificates and finite random trials do not give uniform efficient SAT coverage.",
+  "pages": 444,
+  "passed": true,
+  "previous_proof_blocks_preserved": 107,
+  "previous_snapshot": {
+    "path": "publications/alphaxiv/2026-12-04/oraclemachines.pdf",
+    "sha256": "d35184209da1e7fcda36e7fd23ce50a25f8f88a147adbea0a81a063fbe7c0041"
+  },
+  "previous_version": 8,
+  "prior_ai_disclosure_preserved": true,
+  "probing_proof_replay": [
+    "Verified 112 refuted runs using 73 distinct draw/depth proofs, plus 3 distinct follow-up proofs on 8 runs."
+  ],
+  "proof_review": "Compatible port choices lift to private assignments. An inner conflict is genuine, and every eligible clash is a strong edge. Disjoint triangles require separate deletions. The prism closure uses a verified affine terminal.",
+  "publication_source_matches_canonical_manuscript": true,
+  "replayed_original_sources": {
+    "SAT": 73,
+    "UNSAT": 14
+  },
+  "repository_url": "https://github.com/akmaier/OracleMachines",
+  "research_checkpoint": "ed2346d01588268b85eaa5dc7a29e79d262aa520",
+  "research_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "f93559573b76c07e710616875ee8c8d0bccc66c5da5ffc9a2f71e4e040f96341"
+  },
+  "selector_replay": [
+    "Replayed both source models and both weak-kernel refutations.",
+    "Replayed both original inputs, checked the SAT witness and exhausted the weak UNSAT kernel. [(14, 14), (28, 28)]"
+  ],
+  "submitted_pdf": {
+    "path": "publications/alphaxiv/2026-12-06/oraclemachines.pdf",
+    "sha256": "6ffb002a3eaf0bdc09b8826448f3c4205ee7f24617d8fed5b5341c675dfc3769"
+  },
+  "submitted_source": {
+    "path": "publications/alphaxiv/2026-12-06/oraclemachines.tex",
+    "sha256": "f93559573b76c07e710616875ee8c8d0bccc66c5da5ffc9a2f71e4e040f96341"
+  },
+  "total_proof_blocks": 108,
+  "verified_pdf_repository_links": 8,
+  "visually_reviewed_pages": [
+    1,
+    2,
+    432,
+    433,
+    434,
+    435,
+    436,
+    443,
+    444
+  ]
+}

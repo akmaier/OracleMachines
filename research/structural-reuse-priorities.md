@@ -8,7 +8,11 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after completing partial templates
+## Current priority after the first Opus batch
+
+A contradiction witness now lets the experimental router decide all four previous same-side controls. Disjoint pairs compose through 32 added coordinates. On stars, greedy can delete seven types where one suffices while still deciding the source. The direct gain outside selectors was zero. Test whether a required table can make a locally optimal deletion lose a source decision, and look for small separators among the 61 non-selector misses. [Checked batch and limitations](opus-results/2026-12-06-batch-review.md) · [Live work queue](../todo.md)
+
+## Earlier priority after completing partial templates
 
 Solving parity equations within one private group decided all four saved essential-coordinate sources under the ten-second cap. The same rule recovers arbitrarily many indispensable bits on the guarded prism family. A new conflict between two retained ports on the same side defeats completion. Disjoint copies of this conflict require exactly one additional exclusion per pair for the selected anchor. Direct historical coverage stays at 30 of 87. [Proof, original-source certificates and measured union](completed-selector-templates.md)
 

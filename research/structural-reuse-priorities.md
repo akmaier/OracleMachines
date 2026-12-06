@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after repairing one nonbipartite demand type
+## Current priority after deciding the growing guarded family
+
+One pair of complementary private assignments decided all four double-flip inputs left open by the preceding structural router. The same selection rule identifies arbitrarily many changed connector types in the guarded construction, even when only one orientation is observed. Both charges of every cubic prism then reduce to the existing affine solver. Direct archive coverage stays at 30 of 87. [Proof, coverage and original-input witnesses](complementary-demand-bounds.md)
+
+**Next question.** Can we recover the same pair when one redundant private bit prevents every port from specifying a full assignment? Running signed dominance first settled all four two-link controls. In the three-link controls, two old coordinates jointly witness the redundant conflicts and dominance finds no substitution. Test checked deletion by edge coverage against that baseline. Charge misses and model lifting under the same ten-second budget, and retain the four non-selector random inputs as a separate uncovered panel.
+
+## Earlier priority after repairing one nonbipartite demand type
 
 The checked one-type repair decided the four former triangle controls in under 0.025 CPU seconds each and all 512 guarded cube presentations. It covers the single-flip guarded affine family at every size. Two reversed links in one group still defeated the full router on both verdicts. A chain of r type-disjoint triangles needs exactly r deletions to restore bipartiteness, although its verdict can be simple. Historical coverage stays at 30 of 87. [Proof, costs, and controls](one-type-conflict-repair.md)
 

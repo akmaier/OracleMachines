@@ -51,9 +51,9 @@ CUBE = list(product((1, -1), (2, -2), (3, -3)))
 HELD_OUT = 20261206
 
 
-def growing_copy(seed, r):
+def growing_copy(seed, r, *, width=3):
     twins = 2 * r + 2
-    raw = [tuple(c) for c in matching_copy(seed, r, twins)]
+    raw = [tuple(c) for c in matching_copy(seed, r, twins, width=width)]
     d = defaultdict(set)
     for c in raw:
         if len(c) == 2 and abs(c[1]) <= twins:

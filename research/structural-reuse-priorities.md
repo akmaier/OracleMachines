@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering one hidden center from conflicts
+## Current priority after testing two centers
+
+Two hidden bits recovered the 4,464-clause SAT and 6,920-clause UNSAT cases left open by one bit. The router decided all 512 missing-pair census presentations and both signed controls with two independently missing pairs per group. Three missing pairs still put arbitrary exact-width-three SAT into its connected remainder. Direct archive coverage stayed at 30 of 87. [Proofs, cost, controls and saved certificates](two-center-routing.md)
+
+**Next question.** Can a strong and a weak one-bit relation decide guarded inputs even when exact representation needs more bits? Use the bipartition to add all cross conflicts for the strong test and an actual contained biclique to retain conflicts for the weak test. Start with the three-pair counterexamples, then grow the number of exceptions. Check both verdicts, the restored source model, the weak refutation and cases where the bounds disagree. Compare total union coverage at the same budget.
+
+## Earlier priority after recovering one hidden center from conflicts
 
 The conflict rule decided all 512 damaged seed presentations and recovered a 24-clause parity kernel through three layers. Its exact coverage criterion is a complete bipartite graph on the nonisolated enabling literals. Losing one conflict per group leaves a connected NP-hard remainder for the measured union. The historical count stays at 30 direct structural decisions out of 87. [Proofs, measurements and scope](conflict-centers.md)
 

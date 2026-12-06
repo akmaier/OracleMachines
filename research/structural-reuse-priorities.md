@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering selector blocks
+## Current priority after recovering one hidden center from conflicts
+
+The conflict rule decided all 512 damaged seed presentations and recovered a 24-clause parity kernel through three layers. Its exact coverage criterion is a complete bipartite graph on the nonisolated enabling literals. Losing one conflict per group leaves a connected NP-hard remainder for the measured union. The historical count stays at 30 direct structural decisions out of 87. [Proofs, measurements and scope](conflict-centers.md)
+
+**Next question.** A complete bipartite graph missing one edge has an exact cover by two bicliques. Can the router recover two bits from the raw links and then decode a selector table whose active ports may require both bits? Start with the one-missing-edge remainder and the saved feasible pair. Compare exact projections, both verdicts and model restoration. Scale the number of independent missing pairs to distinguish the cost of constructing the interface from the cost of deciding the recovered constraints.
+
+## Earlier priority after recovering selector blocks
 
 A selector block becomes a disjunction when the all-disabled assignment is forbidden and each singleton-enabled assignment extends. Signed neighborhood containment supplies one target per selector in the preceding protected family. The combined solver decided both verdicts under signed shuffles and retained the previous 30 direct archive decisions. Distinct omissions in every twin leave a connected NP-hard remainder, even in union with any fixed depth of raw failed-literal refutation. [Certificates, all-size argument and resource bounds](selector-projection.md)
 

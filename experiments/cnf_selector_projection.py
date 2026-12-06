@@ -1,6 +1,7 @@
 """Non-growing projections for signed binary twins, selector blocks and paired columns."""
 from collections import defaultdict
 
+from experiments.cnf_conflict_centers import discover_centers, replay_centers, restore_centers
 from experiments.cnf_occurrence_elimination import elimination_route, physical_normalize
 from experiments.cnf_probe_equivalence import substitute_block
 from experiments.cnf_residual_dag import restrict
@@ -154,6 +155,8 @@ def replay_step(cnf, step, work):
     kind, recipe = step
     kept = []
     work['replay_source_literals'] += sum(map(len, cnf))
+    if kind == 'centers':
+        return replay_centers(cnf, recipe, work)
     if kind == 'twins':
         if any(type(v) is not int or v <= 0 or type(t) is not int or not t or abs(t) in recipe
                for v, t in recipe.items()):
@@ -226,11 +229,15 @@ def replay_step(cnf, step, work):
     return physical_normalize(kept, work)
 
 
-def project_kernel(cnf, work, *, dominance=True):
+def project_kernel(cnf, work, *, dominance=True, conflicts=False):
     steps = []
+    passes = [(binary_twins, {'dominance': dominance})]
+    if conflicts:
+        passes.append((discover_centers, {}))
+    passes.extend(((selector_blocks, {}), (paired_columns, {})))
     while cnf and cnf != ((),):
         start = len(steps)
-        for project, options in ((binary_twins, {'dominance': dominance}), (selector_blocks, {}), (paired_columns, {})):
+        for project, options in passes:
             result = project(cnf, work, **options)
             if result is None:
                 continue
@@ -241,6 +248,9 @@ def project_kernel(cnf, work, *, dominance=True):
             steps.append(step)
             kind, recipe = step
             entries = sum(len(wiring) for _, wiring in recipe) if kind == 'selectors' else len(recipe)
+            if kind == 'centers':
+                entries = sum(len(ids) + len(left) + len(right) + 2 * len(links)
+                              for ids, left, right, links in recipe)
             work[kind + '_applications'] += 1
             work['saved_entries'] += entries
         if len(steps) == start:
@@ -256,7 +266,9 @@ def lift_model(raw, model, steps, work):
         return lifted.get(abs(lit), False) == (lit > 0)
 
     for kind, recipe in reversed(steps):
-        if kind == 'twins':
+        if kind == 'centers':
+            restore_centers(lifted, recipe, work)
+        elif kind == 'twins':
             lifted.update((v, true(rep)) for v, rep in recipe.items())
             work['lift_entries'] += len(recipe)
         elif kind == 'columns':
@@ -273,14 +285,17 @@ def lift_model(raw, model, steps, work):
     return checked_model(raw, lifted, work)
 
 
-def selector_route(raw, work, *, fallback=True, dominance=True):
+def selector_route(raw, work, *, fallback=True, dominance=True, conflicts=False):
+    """Route the checked kernel; enable conflicts to also try complete bipartite components."""
     raw = tuple(map(tuple, raw))
-    kernel, steps = project_kernel(physical_normalize(raw, work), work, dominance=dominance)
+    kernel, steps = project_kernel(physical_normalize(raw, work), work, dominance=dominance, conflicts=conflicts)
     work['selector_kernel_clauses'] += len(kernel)
     answer, model = elimination_route(kernel if steps else raw, work)
     if answer is not None:
         return answer, lift_model(raw, model, steps, work) if steps and answer else model
     if steps and fallback:
         work['original_fallbacks'] += 1
+        if any(kind == 'centers' for kind, _ in steps):
+            return selector_route(raw, work, dominance=dominance)
         return elimination_route(raw, work)
     return None, None

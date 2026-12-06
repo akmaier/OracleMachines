@@ -270,7 +270,7 @@ def verify_example(raw, item):
     if digest != item['source_sha256']:
         raise ValueError('Different source clauses')
     for kind, data in item['steps']:
-        recipe = data if kind == 'selectors' else dict(data)
+        recipe = dict(data) if kind in ('twins', 'columns') else data
         cnf = replay_step(cnf, (kind, recipe), Counter())
     if cnf != tuple(tuple(c) for c in item['kernel']):
         raise ValueError('Different replayed kernel')

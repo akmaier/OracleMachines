@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after recovering one-way occurrence encodings
+## Current priority after recovering selector blocks
+
+A selector block becomes a disjunction when the all-disabled assignment is forbidden and each singleton-enabled assignment extends. Signed neighborhood containment supplies one target per selector in the preceding protected family. The combined solver decided both verdicts under signed shuffles and retained the previous 30 direct archive decisions. Distinct omissions in every twin leave a connected NP-hard remainder, even in union with any fixed depth of raw failed-literal refutation. [Certificates, all-size argument and resource bounds](selector-projection.md)
+
+**Next question.** Can the observed conflicts between opposite selectors identify a single center even when no signed neighborhood contains another? Start with the distinct-omission construction and a control where an opposite pair can coexist. Compare the exact set of extendible selector assignments before and after the replacement. Account for the cost of constructing the conflict graph, solving the recovered seed and restoring the original center bits.
+
+## Earlier priority after recovering one-way occurrence encodings
 
 Batch substitution recovered the seed of every tested implication path, including eight-layer paths, using one signed representative per eliminated variable. On all 256 previous connected controls, both batch and greedy elimination succeeded. In a new connected reduction from 3-SAT, selector triples enforce odd parity and forward implications go to groups of twins. Every possible first elimination can be made to exceed any fixed additive clause allowance. [Proof, comparison and archive result](occurrence-elimination.md)
 

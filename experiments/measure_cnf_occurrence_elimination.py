@@ -54,22 +54,29 @@ def archive():
     return dict(archive_sha256=base['archive_sha256'], previous_sha256=sha256(base_bytes).hexdigest(), rows=rows)
 
 
-def protected_selectors(seed, twins=5, repetitions=3):
+def protected_selectors(seed, twins=5, repetitions=3, *, width=3):
     """Odd parity chooses a nonempty subset of eligible literals in each seed clause."""
+    if width < 3 or any(len(c) != width or len({abs(l) for l in c}) != width for c in seed):
+        raise ValueError('Each seed clause needs the specified width and distinct variables')
     names = {abs(l) for c in seed for l in c}
     first = max(names, default=0) + 1
-    locks = [tuple(range(first + 3*i, first + 3*i + 3)) for i in range(2)]
-    names.update(range(first, first + 6))
-    h, p = first + 6, first + 7
-    connectors = [c for v in sorted(names) for c in ((h, p, v), (-h, -p, -v))]
+    locks = [tuple(range(first + width*i, first + width*(i+1))) for i in range(2)]
+    names.update(range(first, first + 2*width))
+    h, p = first + 2*width, first + 2*width + 1
+    guards = tuple(range(p+1, p+width-2))
+    connectors = []
+    for v in sorted(names):
+        c = (h, p, v, *guards)
+        connectors.extend((c, tuple(-l for l in c)))
     clauses = [*seed, *locks, *locks, *(connectors * repetitions)]
+    center_names = names | {h, p, *guards}
     centers = {v: tuple(range(1 + j*twins, 1 + (j+1)*twins))
-               for j, v in enumerate(sorted(names | {h, p}))}
+               for j, v in enumerate(sorted(center_names))}
     last = len(centers)*twins
     raw = []
     for c in clauses:
-        selectors = tuple(range(last + 1, last + 4))
-        last += 3
+        selectors = tuple(range(last + 1, last + width + 1))
+        last += width
         raw.extend(parity(selectors, 1))
         for s, lit in zip(selectors, c):
             raw.extend((-s, t if lit > 0 else -t) for t in centers[abs(lit)])

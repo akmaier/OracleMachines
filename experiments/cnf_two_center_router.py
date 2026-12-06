@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 
-from experiments.cnf_selector_projection import physical_normalize, selector_route
+from experiments.cnf_selector_projection import binary_twins, lift_model, physical_normalize, replay_step, selector_route
 from experiments.verify_partial_plan_models import checked_model
 
 
@@ -53,13 +53,16 @@ def one_bit_bounds(graph):
     return [(sorted(left), sorted(right)), inner]
 
 
-def preferred_template(classes, full, work):
-    """Return a full-demand port for the unique most frequent complementary pair."""
+def preferred_template(classes, full, work, *, supports=None):
+    """Choose the unique most frequent demand/complement pair on the eligible supports."""
+    if supports is None:
+        supports = {full}
     scores = defaultdict(int)
     witness = {}
     for (pos, neg), members in classes.items():
-        if (pos | neg) == full:
-            pair = min(pos, neg)
+        support = pos | neg
+        if support in supports:
+            pair = (support, min(pos, neg))
             scores[pair] += len(members)
             label = min(members)
             witness[pair] = min(label, witness.get(pair, label))
@@ -83,7 +86,23 @@ def misses_both(bits, template):
     return bool(clashes and clashes_with_complement)
 
 
-def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None):
+def covering_supports(classes, work):
+    """An observed support must intersect the witness mask of every actual conflict."""
+    clashes = set()
+    for (p, n), (q, m) in combinations(classes, 2):
+        witnesses = (p & m) | (n & q)
+        if witnesses:
+            clashes.add(witnesses)
+    work['cover_type_pairs'] += len(classes)*(len(classes)-1)//2
+    work['cover_distinct_masks'] += len(clashes)
+    supports = {p | n for p, n in classes}
+    work['cover_candidate_supports'] += len(supports)
+    # Charge the full product as an upper bound even when a support fails early.
+    work['cover_mask_test_bound'] += len(supports)*len(clashes)
+    return {s for s in supports if all(s & witnesses for witnesses in clashes)}
+
+
+def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, covered=False):
     """Color the conflict graph of distinct demand types, then expand its two rectangles."""
     masks = {}
     for j, v in enumerate(ids):
@@ -115,9 +134,19 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None):
     if templates is not None:
         port = None
         if rects is None:
-            port = preferred_template(classes, (1 << len(ids)) - 1, work)
+            full = (1 << len(ids)) - 1
+            supports = {full}
+            if covered and all((p | n) != full for p, n in classes):
+                supports = covering_supports(classes, work)
+                if not supports:
+                    work['cover_no_support'] += 1
+                    return None
+            port = preferred_template(classes, full, work, supports=supports)
             if port is None:
                 return None
+            if supports != {full}:
+                work['covered_groups'] += 1
+                work['covered_omitted_coordinates'] += len(ids) - (masks[port][0] | masks[port][1]).bit_count()
             outside = {v for v in graph if misses_both(masks[v], masks[port])}
             work['template_types_checked'] += len(graph)
             work['template_types_excluded'] += len(outside)
@@ -148,8 +177,9 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None):
             for left, right in rects]
 
 
-def discover(cnf, work, *, bounds=False, repair=False, templates=False):
+def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=False):
     """Read an entire layer of disjoint full-scope tables and private binary targets."""
+    templates = templates or covered
     bounds = bounds or repair or templates
     excluded = [] if repair or templates else None
     witnesses = [] if templates else None
@@ -219,7 +249,7 @@ def discover(cnf, work, *, bounds=False, repair=False, templates=False):
                         visited.add(neighbor)
                         stack.append(neighbor)
         if bounds:
-            rectangles = bounds_from_demands(ids, ports, work, excluded=excluded, templates=witnesses)
+            rectangles = bounds_from_demands(ids, ports, work, excluded=excluded, templates=witnesses, covered=covered)
         else:
             work['distinct_conflict_edges'] += sum(map(len, graph.values())) // 2
             rectangles = two_rectangles(graph)
@@ -233,6 +263,8 @@ def discover(cnf, work, *, bounds=False, repair=False, templates=False):
         cert['excluded_ports'] = sorted(excluded)
         if templates:
             cert['template_ports'] = witnesses
+            if covered:
+                cert['mode'] = 'covered_templates'
     elif bounds:
         cert['mode'] = 'one_bit_bounds'
     return cert
@@ -282,13 +314,14 @@ def checked_bounds(ids, rectangles, local, work):
     return outer, set(inner_left) | set(inner_right)
 
 
-def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False):
+def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, covered=False):
     """Check a certificate against a physically normalized CNF."""
     if not cert['blocks'] or not cert['groups']:
         raise ValueError('Missing selector tables or private variables')
     mode = 'one_type_repair' if repair else 'one_bit_bounds' if bounds else None
+    templates = templates or covered
     if templates:
-        mode = 'complementary_bounds'
+        mode = 'covered_templates' if covered else 'complementary_bounds'
     bounds = bounds or repair or templates
     if (cert.get('mode') != mode or ('excluded_ports' in cert) != (repair or templates)
             or ('template_ports' in cert) != templates):
@@ -367,8 +400,20 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False):
                     if type(port) is not int or port not in local:
                         raise ValueError('Invalid template port')
                     p, n = local[port]
-                    if p & n or (p | n) != (1 << len(ids)) - 1:
-                        raise ValueError('Template port must specify a consistent full assignment')
+                    support = p | n
+                    if p & n:
+                        raise ValueError('Inconsistent template demand')
+                    if support != (1 << len(ids)) - 1:
+                        if not covered:
+                            raise ValueError('Template port must specify a consistent full assignment')
+                        types = set(map(tuple, local.values()))
+                        if any(a & b for a, b in types):
+                            raise ValueError('Inconsistent private demand')
+                        work['cover_replay_type_pairs'] += len(types)*(len(types)-1)//2
+                        for (a, b), (c, d) in combinations(types, 2):
+                            clash = (a & d) | (b & c)
+                            if clash and not (clash & support):
+                                raise ValueError('Template support hides a source conflict')
                     outside = {s for s, bits in local.items() if misses_both(bits, (p, n))}
                     work['template_replay_ports'] += len(local)
                 if outside != local.keys() & excluded:
@@ -458,14 +503,32 @@ def lift(layer, bits, work):
     return original
 
 
-def layer_route(raw, work, *, bounds=False, repair=False, templates=False):
+def dominance_template_route(raw, work):
+    """Run the previously checked dominance-first composition and retain the template portfolio."""
+    raw = tuple(map(tuple, raw))
+    root = physical_normalize(raw, work)
+    reduction = binary_twins(root, work)
+    if reduction is not None:
+        kernel, step = reduction
+        if replay_step(root, step, work) != kernel:
+            raise ValueError('Dominance replay changes the proposed kernel')
+        answer, model = layer_route(kernel, work, templates=True)
+        if answer is not None:
+            return answer, lift_model(raw, model, [step], work) if answer else None
+    return layer_route(raw, work, templates=True)
+
+
+def layer_route(raw, work, *, bounds=False, repair=False, templates=False, covered=False):
     """Follow two monotone decision paths per mode; preserve earlier decisions on a miss."""
     raw = tuple(map(tuple, raw))
     root = physical_normalize(raw, work)
+    templates = templates or covered
     bounds = bounds or repair or templates
-    options = dict(bounds=bounds, repair=repair, templates=templates)
+    options = dict(bounds=bounds, repair=repair, templates=templates, covered=covered)
 
     def previous():
+        if covered:
+            return dominance_template_route(raw, work)
         if templates:
             return layer_route(raw, work, repair=True)
         if repair:

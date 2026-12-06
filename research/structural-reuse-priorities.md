@@ -8,7 +8,13 @@ consult [implementation history](implementation-gaps.md),
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
 
-## Current priority after deciding the growing guarded family
+## Current priority after recovering templates on fewer coordinates
+
+The new pass decided all four three-link sources that had defeated full templates and signed dominance. A port's specified coordinates suffice whenever they witness every conflict in its group. On a growing family this discards arbitrarily many jointly redundant private bits with one checked choice. Both verdicts remain outside the combined router when two disjoint pairs create separate indispensable conflicts seen by no single port. [Criterion, source witnesses and remaining cases](covered-template-coordinates.md)
+
+**Next question.** Can a partial port identify two consistent shores without witnessing every cross-shore conflict? Start from the four saved essential-coordinate sources. Extend the candidate orientation using the original signed demands, verify every within-shore compatibility and both original-input bounds, and compare with the current portfolio at ten CPU seconds. Keep the four non-selector random cases and the all-tied template-choice family visible.
+
+## Earlier priority after deciding the growing guarded family
 
 One pair of complementary private assignments decided all four double-flip inputs left open by the preceding structural router. The same selection rule identifies arbitrarily many changed connector types in the guarded construction, even when only one orientation is observed. Both charges of every cubic prism then reduce to the existing affine solver. Direct archive coverage stays at 30 of 87. [Proof, coverage and original-input witnesses](complementary-demand-bounds.md)
 

@@ -40,11 +40,11 @@ from experiments.measure_cnf_two_centers import matching_copy
 CUBE = list(product((1, -1), (2, -2), (3, -3)))
 
 
-def formula(d):
+def formula(d, p=1, q=1):
     if d == 0:
-        return 1
+        return int(p > 0 and q > 0)
     if d == 1:
-        return 2
+        return int(p > 0) + int(q > 0)
     t = 1
     while comb(t, t // 2) < d:
         t += 1
@@ -84,8 +84,12 @@ def bc(L, R, edges):
 def explicit(L_match, R_match, L_univ, R_univ, t):
     """Half-size supports: a_i in A_j iff j in S_i; b_i in B_j iff j not in S_i."""
     d = len(L_match)
+    if not t:
+        return []
     if d == 0:
         return [(set(L_univ), set(R_univ))]
+    if d == 1 and not R_univ:
+        return [(set(L_univ), set(R_match))]
     k = max(1, t // 2)
     supports = list(combinations(range(t), k))[:d]
     assert len(supports) == d
@@ -100,22 +104,28 @@ def covers_exactly(bicliques, edges):
 
 
 def shape(edges):
-    """Recognize K(L,R) minus a matching; return (L_match, R_match, L_univ, R_univ) or None."""
+    """Recognize a biclique minus a matching on the vertices incident to an edge."""
     adj = defaultdict(set)
     for e in edges:
-        u, v = tuple(e)
+        if len(set(e)) != 2 or len(e) != 2:
+            return None
+        u, v = e
         adj[u].add(v)
         adj[v].add(u)
-    start = min(adj, key=abs)
-    side, stack = {start: 0}, [start]
-    while stack:
-        u = stack.pop()
-        for v in adj[u]:
-            if v not in side:
-                side[v] = 1 - side[u]
-                stack.append(v)
-            elif side[v] == side[u]:
-                return None
+    side = {}
+    for start in sorted(adj, key=abs):
+        if start in side:
+            continue
+        side[start] = 0
+        stack = [start]
+        while stack:
+            u = stack.pop()
+            for v in adj[u]:
+                if v not in side:
+                    side[v] = 1 - side[u]
+                    stack.append(v)
+                elif side[v] == side[u]:
+                    return None
     L = sorted((v for v in side if side[v] == 0), key=abs)
     R = sorted((v for v in side if side[v] == 1), key=abs)
     missing = [(l, r) for l in L for r in R if r not in adj[l]]
@@ -158,16 +168,16 @@ def construction_rows():
                 cnf = normalize(raw)
                 prof, reduced, ok = Counter(), cnf, True
                 for group, nbhd in groups(cnf):
-                    edges = {tuple(sorted(e, key=abs)) for e in conflict_graph(nbhd)}
-                    sh = shape(conflict_graph(nbhd))
+                    edges = conflict_graph(nbhd)
+                    sh = shape(edges)
                     assert sh is not None, 'not a biclique minus a matching'
                     ls, rs, lu, ru, L, R = sh
                     d = len(ls)
                     assert d == holes and lu and ru
-                    oriented = {(l, r) for l in L for r in R
-                                if tuple(sorted((l, r), key=abs)) in edges}
+                    oriented = {(l, r) for l in L for r in R if frozenset((l, r)) in edges}
+                    assert len(oriented) == len(edges)
                     t_solver = bc(L, R, oriented)
-                    t_formula = formula(d)
+                    t_formula = formula(d, len(lu), len(ru))
                     cover = explicit(ls, rs, lu, ru, t_formula)
                     assert covers_exactly(cover, oriented)
                     same, reduced = local_equal(reduced, group, cover)
@@ -185,18 +195,53 @@ def construction_rows():
     return rows
 
 
+def abstract_row(d, p, q):
+    L, R, E = abstract(d, p, q)
+    t = bc(L, R, E)
+    expected = formula(d, p, q)
+    cover = explicit(L[:d], R[:d], L[d:], R[d:], expected)
+    assert len(cover) == t == expected and covers_exactly(cover, E)
+    return dict(d=d, ports=f'{p}x{q}', bc_solver=t, formula=expected, explicit_cover_exact=True)
+
+
+def recognition_control():
+    # Generate every allowed graph independently from every bipartition and
+    # every partial matching on five labels, including unused isolated labels.
+    vertices = tuple(range(1, 6))
+    pairs = list(combinations(vertices, 2))
+    allowed = set()
+    for roles in product(('unused', 'left', 'right'), repeat=len(vertices)):
+        left = [v for v, role in zip(vertices, roles) if role == 'left']
+        right = [v for v, role in zip(vertices, roles) if role == 'right']
+        cross = {tuple(sorted((l, r))) for l, r in product(left, right)}
+        for size in range(min(len(left), len(right)) + 1):
+            for removed in combinations(cross, size):
+                if len({v for edge in removed for v in edge}) == 2 * size:
+                    allowed.add(frozenset(cross.difference(removed)))
+    accepted = 0
+    for mask in range(1 << len(pairs)):
+        edges = {e for i, e in enumerate(pairs) if mask & (1 << i)}
+        found = shape(edges)
+        assert (found is not None) == (frozenset(edges) in allowed)
+        if found is not None:
+            ls, rs, lu, ru, left, right = found
+            cover = explicit(ls, rs, lu, ru, formula(len(ls), len(lu), len(ru)))
+            assert {tuple(sorted(e)) for a, b in cover for e in product(a, b)} == edges
+            assert set(left + right) == {v for e in edges for v in e}
+            accepted += 1
+    assert shape({(1, 2), (3, 4)}) is not None
+    assert shape({(1, 2), (3, 4), (5, 6)}) is None
+    return dict(graphs=1 << len(pairs), accepted=accepted, three_disjoint_edges_rejected=True)
+
+
 def main():
     table = []
     for d in range(0, 11):
         for p, q in ((1, 1), (2, 1), (2, 3)) + (((0, 0),) if d >= 2 else ()):
-            L, R, E = abstract(d, p, q)
-            t = bc(L, R, E)
-            cover = explicit([('a', i) for i in range(d)], [('b', i) for i in range(d)],
-                             [('u', i) for i in range(p)], [('w', i) for i in range(q)], formula(d))
-            table.append(dict(d=d, ports=f'{p}x{q}', bc_solver=t, formula=formula(d),
-                              explicit_cover_exact=covers_exactly(cover, E)))
-            assert t == formula(d) and covers_exactly(cover, E)
-    print(json.dumps(dict(abstract=table, construction=construction_rows()), indent=1))
+            table.append(abstract_row(d, p, q))
+    boundary = [abstract_row(d, p, q) for d in (0, 1) for p, q in ((0, 0), (0, 2), (2, 0))]
+    print(json.dumps(dict(abstract=table, construction=construction_rows(), boundary=boundary,
+                          recognition=recognition_control()), indent=1))
 
 
 if __name__ == '__main__':

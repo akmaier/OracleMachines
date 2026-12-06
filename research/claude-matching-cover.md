@@ -79,7 +79,23 @@ every edge covered. The script reports the least SAT value and checks that
 $t-1$ is UNSAT. It covers $d=0..10$ with ports $1\times1$, $2\times1$ and
 $2\times3$, and also $0\times0$ for $d\ge2$: 42 graphs. **The solver minimum
 equals the formula in all 42**, and the explicit half-size cover is exact
-in all 42. This includes the requested $d=0..4$.
+in all 42. Six additional checks cover $d=0,1$ with $0\times0$, $0\times2$
+and $2\times0$ universal ports. The computed cover has minimum size zero
+in all three $d=0$ cases. The three $d=1$ minima are zero, one and one.
+
+**Recognition on disconnected inputs.** The checker colors every component
+of the graph on vertices incident to an edge. It tests the missing pairs
+across the entire bipartition. If there are multiple nonisolated components,
+each vertex misses every opposite-side vertex in the other components.
+For these missing pairs to be a matching there can only be two components,
+each a single edge. Either orientation then works. Isolated labels impose
+no conflict and the edge list alone cannot specify their intended side.
+
+An independent generator enumerated bipartitions and partial matchings on
+five labels, allowing unused labels. The recognizer agreed on all 1,024
+simple graphs and reconstructed every edge of the 286 it accepted. An
+additional six-label control rejects three disjoint edges. The earlier
+recognizer accepted that input after visiting just its first component.
 
 **Construction.** The script runs `matching_copy(seed, holes)` from
 [`measure_cnf_two_centers.py`](../experiments/measure_cnf_two_centers.py)

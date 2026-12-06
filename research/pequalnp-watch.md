@@ -1,10 +1,6 @@
 # External research watch
 
-The daily `review-external-sat-research` automation reviews
-[alphaXiv](https://www.alphaxiv.org/) and [pequalnp.com](https://pequalnp.com/),
-scheduled around noon Europe/Berlin. The half-hourly OracleMachines investigation
-remains guided by our own gap analysis. External results are leads, not imported
-axioms or a replacement research agenda.
+Codex checks alphaXiv and pequalnp.com during the combined OracleMachines review around noon Europe/Berlin. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
 ## 5 December 2026 noon — which histories can share a state?
 

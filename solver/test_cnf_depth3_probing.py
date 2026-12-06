@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import product
 
 from experiments.claude_depth3_probing import depth3
+from experiments.claude_depth4_budget import summarize as summarize_budgets
 from experiments.claude_probe_scaling import run_depth, staged_route
 from experiments.verify_cnf_frontier_certificates import rup_check
 
@@ -39,3 +40,13 @@ class DepthThreeBudgetTests(unittest.TestCase):
         for limit in (shallow['up_calls'], total - 1):
             self.assertEqual(staged_route(cnf, shallow, deep, budget=limit),
                              dict(outcome='budget', up_calls=limit))
+
+    def test_even_success_median_and_cost_of_budget_misses(self):
+        rows = []
+        for calls, outcome in ((10, 'refuted'), (22, 'refuted'), (100_000, 'budget')):
+            run = dict(up_calls=calls, clause_visits=2 * calls, outcome=outcome)
+            rows.append(dict(n=80, draw=len(rows), d3_100k=run, d3_1000k=run,
+                             d4_100k=run, d4_1000k=run, **{'class': 'test'}))
+        group = summarize_budgets(rows)['80']['d3_100k']
+        self.assertEqual(group['refuted_up_calls_median'], 16)
+        self.assertEqual(group['total_up_calls'], 100_032)

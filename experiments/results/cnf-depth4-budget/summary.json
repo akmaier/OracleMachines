@@ -1,0 +1,1483 @@
+{
+ "design": {
+  "sizes": [
+   80,
+   100
+  ],
+  "budgets": [
+   100000,
+   1000000
+  ],
+  "depths": [
+   3,
+   4
+  ],
+  "scaling_sha256": "e974efc35ca526524abd576c479b9ac3f6c3d19749e3be47cdb293bc0b16082c"
+ },
+ "summary": {
+  "80": {
+   "unsat": 28,
+   "classes": {
+    "d3_100k": 15,
+    "more_budget_same_depth": 13
+   },
+   "d3_100k": {
+    "outcomes": {
+     "refuted": 15,
+     "budget": 13
+    },
+    "total_up_calls": 2151259,
+    "total_clause_visits": 56200741,
+    "refuted_up_calls_median": 58230,
+    "refuted_up_calls_max": 96895,
+    "proof_lemmas_max": 681
+   },
+   "d3_1000k": {
+    "outcomes": {
+     "refuted": 28
+    },
+    "total_up_calls": 4108980,
+    "total_clause_visits": 109500274,
+    "refuted_up_calls_median": 94888.5,
+    "refuted_up_calls_max": 572041,
+    "proof_lemmas_max": 681
+   },
+   "d4_100k": {
+    "outcomes": {
+     "refuted": 24,
+     "budget": 4
+    },
+    "total_up_calls": 1146083,
+    "total_clause_visits": 48922633,
+    "refuted_up_calls_median": 28133.5,
+    "refuted_up_calls_max": 82618,
+    "proof_lemmas_max": 2329
+   },
+   "d4_1000k": {
+    "outcomes": {
+     "refuted": 28
+    },
+    "total_up_calls": 1194760,
+    "total_clause_visits": 52219126,
+    "refuted_up_calls_median": 29605.0,
+    "refuted_up_calls_max": 126459,
+    "proof_lemmas_max": 2329
+   },
+   "d4_cheaper_than_d3_when_both_refute_at_1M": 28,
+   "both_refute_at_1M": 28
+  },
+  "100": {
+   "unsat": 15,
+   "classes": {
+    "d4_only_within_cap": 9,
+    "open": 2,
+    "more_budget_same_depth": 4
+   },
+   "d3_100k": {
+    "outcomes": {
+     "budget": 15
+    },
+    "total_up_calls": 1500000,
+    "total_clause_visits": 28927823,
+    "refuted_up_calls_median": null,
+    "refuted_up_calls_max": null,
+    "proof_lemmas_max": 0
+   },
+   "d3_1000k": {
+    "outcomes": {
+     "budget": 11,
+     "refuted": 4
+    },
+    "total_up_calls": 14134921,
+    "total_clause_visits": 306129664,
+    "refuted_up_calls_median": 815411.5,
+    "refuted_up_calls_max": 962470,
+    "proof_lemmas_max": 724
+   },
+   "d4_100k": {
+    "outcomes": {
+     "budget": 15
+    },
+    "total_up_calls": 1500000,
+    "total_clause_visits": 45694574,
+    "refuted_up_calls_median": null,
+    "refuted_up_calls_max": null,
+    "proof_lemmas_max": 0
+   },
+   "d4_1000k": {
+    "outcomes": {
+     "refuted": 13,
+     "budget": 2
+    },
+    "total_up_calls": 8277214,
+    "total_clause_visits": 296648280,
+    "refuted_up_calls_median": 431177,
+    "refuted_up_calls_max": 828655,
+    "proof_lemmas_max": 3855
+   },
+   "d4_cheaper_than_d3_when_both_refute_at_1M": 3,
+   "both_refute_at_1M": 4
+  }
+ },
+ "rows": [
+  {
+   "n": 80,
+   "draw": 10,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 59844,
+    "clause_visits": 2012536,
+    "probes": 59108,
+    "proof_lemmas": 681
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 59844,
+    "clause_visits": 2012536,
+    "probes": 59108,
+    "proof_lemmas": 681
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 31180,
+    "clause_visits": 1806887,
+    "probes": 28834,
+    "proof_lemmas": 2329
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 31180,
+    "clause_visits": 1806887,
+    "probes": 28834,
+    "proof_lemmas": 2329
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 15,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2116024,
+    "probes": 99966
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 572041,
+    "clause_visits": 12814227,
+    "probes": 571484,
+    "proof_lemmas": 335
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 10675,
+    "clause_visits": 712017,
+    "probes": 9583,
+    "proof_lemmas": 1083
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 10675,
+    "clause_visits": 712017,
+    "probes": 9583,
+    "proof_lemmas": 1083
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 20,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2000479,
+    "probes": 99993
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 164395,
+    "clause_visits": 4649261,
+    "probes": 163901,
+    "proof_lemmas": 449
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 3299157,
+    "probes": 99794
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 108795,
+    "clause_visits": 3953805,
+    "probes": 107902,
+    "proof_lemmas": 825
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 29,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1815401,
+    "probes": 99971
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 159579,
+    "clause_visits": 3358703,
+    "probes": 159222,
+    "proof_lemmas": 296
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2729940,
+    "probes": 99548
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 103180,
+    "clause_visits": 3006817,
+    "probes": 102282,
+    "proof_lemmas": 822
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 30,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 20191,
+    "clause_visits": 797279,
+    "probes": 19779,
+    "proof_lemmas": 390
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 20191,
+    "clause_visits": 797279,
+    "probes": 19779,
+    "proof_lemmas": 390
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 11463,
+    "clause_visits": 775607,
+    "probes": 10395,
+    "proof_lemmas": 1044
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 11463,
+    "clause_visits": 775607,
+    "probes": 10395,
+    "proof_lemmas": 1044
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 32,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2012880,
+    "probes": 99986
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 133665,
+    "clause_visits": 3375337,
+    "probes": 133197,
+    "proof_lemmas": 423
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 42444,
+    "clause_visits": 1846911,
+    "probes": 41456,
+    "proof_lemmas": 938
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 42444,
+    "clause_visits": 1846911,
+    "probes": 41456,
+    "proof_lemmas": 938
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 43,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2205428,
+    "probes": 99954
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 162549,
+    "clause_visits": 4420353,
+    "probes": 162051,
+    "proof_lemmas": 408
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 46696,
+    "clause_visits": 2189895,
+    "probes": 45706,
+    "proof_lemmas": 914
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 46696,
+    "clause_visits": 2189895,
+    "probes": 45706,
+    "proof_lemmas": 914
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 67,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2055418,
+    "probes": 99973
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 236804,
+    "clause_visits": 6199371,
+    "probes": 236187,
+    "proof_lemmas": 452
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 28182,
+    "clause_visits": 1709227,
+    "probes": 26825,
+    "proof_lemmas": 1304
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 28182,
+    "clause_visits": 1709227,
+    "probes": 26825,
+    "proof_lemmas": 1304
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 77,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 75836,
+    "clause_visits": 2631483,
+    "probes": 75255,
+    "proof_lemmas": 543
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 75836,
+    "clause_visits": 2631483,
+    "probes": 75255,
+    "proof_lemmas": 543
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 33640,
+    "clause_visits": 2112878,
+    "probes": 31338,
+    "proof_lemmas": 2274
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 33640,
+    "clause_visits": 2112878,
+    "probes": 31338,
+    "proof_lemmas": 2274
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 78,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 67075,
+    "clause_visits": 2291759,
+    "probes": 66634,
+    "proof_lemmas": 414
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 67075,
+    "clause_visits": 2291759,
+    "probes": 66634,
+    "proof_lemmas": 414
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 36627,
+    "clause_visits": 1530017,
+    "probes": 35860,
+    "proof_lemmas": 749
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 36627,
+    "clause_visits": 1530017,
+    "probes": 35860,
+    "proof_lemmas": 749
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 94,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1825351,
+    "probes": 99944
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 116667,
+    "clause_visits": 2351210,
+    "probes": 116373,
+    "proof_lemmas": 207
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 23401,
+    "clause_visits": 1139022,
+    "probes": 22565,
+    "proof_lemmas": 777
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 23401,
+    "clause_visits": 1139022,
+    "probes": 22565,
+    "proof_lemmas": 777
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 96,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2073502,
+    "probes": 99972
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 453256,
+    "clause_visits": 11693192,
+    "probes": 452461,
+    "proof_lemmas": 558
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 81293,
+    "clause_visits": 3408280,
+    "probes": 79893,
+    "proof_lemmas": 1263
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 81293,
+    "clause_visits": 3408280,
+    "probes": 79893,
+    "proof_lemmas": 1263
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 104,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2220684,
+    "probes": 99972
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 293541,
+    "clause_visits": 6798665,
+    "probes": 293142,
+    "proof_lemmas": 310
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 14068,
+    "clause_visits": 740139,
+    "probes": 13457,
+    "proof_lemmas": 596
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 14068,
+    "clause_visits": 740139,
+    "probes": 13457,
+    "proof_lemmas": 596
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 106,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 37156,
+    "clause_visits": 1377216,
+    "probes": 36649,
+    "proof_lemmas": 455
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 37156,
+    "clause_visits": 1377216,
+    "probes": 36649,
+    "proof_lemmas": 455
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 28554,
+    "clause_visits": 1424349,
+    "probes": 27351,
+    "proof_lemmas": 1152
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 28554,
+    "clause_visits": 1424349,
+    "probes": 27351,
+    "proof_lemmas": 1152
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 108,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1985476,
+    "probes": 99980
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 136703,
+    "clause_visits": 3711341,
+    "probes": 136252,
+    "proof_lemmas": 407
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 78858,
+    "clause_visits": 3197004,
+    "probes": 77864,
+    "proof_lemmas": 932
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 78858,
+    "clause_visits": 3197004,
+    "probes": 77864,
+    "proof_lemmas": 932
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 110,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 71697,
+    "clause_visits": 2204750,
+    "probes": 71207,
+    "proof_lemmas": 443
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 71697,
+    "clause_visits": 2204750,
+    "probes": 71207,
+    "proof_lemmas": 443
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 11194,
+    "clause_visits": 732024,
+    "probes": 10507,
+    "proof_lemmas": 671
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 11194,
+    "clause_visits": 732024,
+    "probes": 10507,
+    "proof_lemmas": 671
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 112,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 92882,
+    "clause_visits": 2470537,
+    "probes": 92534,
+    "proof_lemmas": 299
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 92882,
+    "clause_visits": 2470537,
+    "probes": 92534,
+    "proof_lemmas": 299
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 35747,
+    "clause_visits": 1570821,
+    "probes": 34974,
+    "proof_lemmas": 733
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 35747,
+    "clause_visits": 1570821,
+    "probes": 34974,
+    "proof_lemmas": 733
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 125,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2042855,
+    "probes": 99990
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 537117,
+    "clause_visits": 13373432,
+    "probes": 536318,
+    "proof_lemmas": 605
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 3911563,
+    "probes": 99341
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 110243,
+    "clause_visits": 4633391,
+    "probes": 108810,
+    "proof_lemmas": 1349
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 128,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2921169,
+    "probes": 99790
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 186838,
+    "clause_visits": 5569169,
+    "probes": 186062,
+    "proof_lemmas": 659
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2605954,
+    "probes": 99824
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 126459,
+    "clause_visits": 4249094,
+    "probes": 124750,
+    "proof_lemmas": 1632
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 130,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2609803,
+    "probes": 99734
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 104566,
+    "clause_visits": 2869742,
+    "probes": 104121,
+    "proof_lemmas": 395
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 82618,
+    "clause_visits": 2652505,
+    "probes": 81872,
+    "proof_lemmas": 694
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 82618,
+    "clause_visits": 2652505,
+    "probes": 81872,
+    "proof_lemmas": 694
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 80,
+   "draw": 133,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 96895,
+    "clause_visits": 2807407,
+    "probes": 96304,
+    "proof_lemmas": 445
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 96895,
+    "clause_visits": 2807407,
+    "probes": 96304,
+    "proof_lemmas": 445
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 18156,
+    "clause_visits": 1085551,
+    "probes": 17069,
+    "proof_lemmas": 1042
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 18156,
+    "clause_visits": 1085551,
+    "probes": 17069,
+    "proof_lemmas": 1042
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 155,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 49660,
+    "clause_visits": 2106470,
+    "probes": 49153,
+    "proof_lemmas": 452
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 49660,
+    "clause_visits": 2106470,
+    "probes": 49153,
+    "proof_lemmas": 452
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 14994,
+    "clause_visits": 1083179,
+    "probes": 13894,
+    "proof_lemmas": 1075
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 14994,
+    "clause_visits": 1083179,
+    "probes": 13894,
+    "proof_lemmas": 1075
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 164,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 56458,
+    "clause_visits": 2012928,
+    "probes": 55818,
+    "proof_lemmas": 591
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 56458,
+    "clause_visits": 2012928,
+    "probes": 55818,
+    "proof_lemmas": 591
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 19375,
+    "clause_visits": 1417473,
+    "probes": 17550,
+    "proof_lemmas": 1795
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 19375,
+    "clause_visits": 1417473,
+    "probes": 17550,
+    "proof_lemmas": 1795
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 166,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 28202,
+    "clause_visits": 1007064,
+    "probes": 27772,
+    "proof_lemmas": 402
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 28202,
+    "clause_visits": 1007064,
+    "probes": 27772,
+    "proof_lemmas": 402
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 15311,
+    "clause_visits": 935335,
+    "probes": 14300,
+    "proof_lemmas": 991
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 15311,
+    "clause_visits": 935335,
+    "probes": 14300,
+    "proof_lemmas": 991
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 181,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 10023,
+    "clause_visits": 477003,
+    "probes": 9658,
+    "proof_lemmas": 354
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 10023,
+    "clause_visits": 477003,
+    "probes": 9658,
+    "proof_lemmas": 354
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 5946,
+    "clause_visits": 456765,
+    "probes": 5183,
+    "proof_lemmas": 760
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 5946,
+    "clause_visits": 456765,
+    "probes": 5183,
+    "proof_lemmas": 760
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 185,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 48296,
+    "clause_visits": 1515487,
+    "probes": 47916,
+    "proof_lemmas": 357
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 48296,
+    "clause_visits": 1515487,
+    "probes": 47916,
+    "proof_lemmas": 357
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 16920,
+    "clause_visits": 885236,
+    "probes": 16123,
+    "proof_lemmas": 784
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 16920,
+    "clause_visits": 885236,
+    "probes": 16123,
+    "proof_lemmas": 784
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 190,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 58230,
+    "clause_visits": 2046420,
+    "probes": 57757,
+    "proof_lemmas": 412
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 58230,
+    "clause_visits": 2046420,
+    "probes": 57757,
+    "proof_lemmas": 412
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 28085,
+    "clause_visits": 1258550,
+    "probes": 27598,
+    "proof_lemmas": 454
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 28085,
+    "clause_visits": 1258550,
+    "probes": 27598,
+    "proof_lemmas": 454
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 80,
+   "draw": 197,
+   "d3_100k": {
+    "outcome": "refuted",
+    "up_calls": 78814,
+    "clause_visits": 2557932,
+    "probes": 78166,
+    "proof_lemmas": 587
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 78814,
+    "clause_visits": 2557932,
+    "probes": 78166,
+    "proof_lemmas": 587
+   },
+   "d4_100k": {
+    "outcome": "refuted",
+    "up_calls": 30656,
+    "clause_visits": 1706347,
+    "probes": 29386,
+    "proof_lemmas": 1220
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 30656,
+    "clause_visits": 1706347,
+    "probes": 29386,
+    "proof_lemmas": 1220
+   },
+   "class": "d3_100k"
+  },
+  {
+   "n": 100,
+   "draw": 27,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1871899,
+    "probes": 100000
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 25425652,
+    "probes": 999721
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 3039572,
+    "probes": 99883
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 384171,
+    "clause_visits": 15191614,
+    "probes": 380101,
+    "proof_lemmas": 3855
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 28,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1847152,
+    "probes": 99991
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 24543940,
+    "probes": 999731
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 4259515,
+    "probes": 99243
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 223116,
+    "clause_visits": 10587195,
+    "probes": 220043,
+    "proof_lemmas": 2933
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 32,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1921069,
+    "probes": 99996
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 19703316,
+    "probes": 999942
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2745150,
+    "probes": 99981
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 743627,
+    "clause_visits": 27788664,
+    "probes": 741325,
+    "proof_lemmas": 2033
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 36,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1945369,
+    "probes": 99996
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 23129674,
+    "probes": 999646
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2775015,
+    "probes": 99979
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 566575,
+    "clause_visits": 22873817,
+    "probes": 564490,
+    "proof_lemmas": 1909
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 38,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1773665,
+    "probes": 99997
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 20098028,
+    "probes": 999884
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2262274,
+    "probes": 99987
+   },
+   "d4_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 25823544,
+    "probes": 999677
+   },
+   "class": "open"
+  },
+  {
+   "n": 100,
+   "draw": 45,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2004848,
+    "probes": 99993
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 962470,
+    "clause_visits": 21863880,
+    "probes": 961573,
+    "proof_lemmas": 724
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1945109,
+    "probes": 99994
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 428333,
+    "clause_visits": 14997686,
+    "probes": 426199,
+    "proof_lemmas": 1963
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 100,
+   "draw": 70,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2133595,
+    "probes": 99997
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 20012336,
+    "probes": 999956
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 3255356,
+    "probes": 99975
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 642272,
+    "clause_visits": 25476456,
+    "probes": 640119,
+    "proof_lemmas": 1931
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 75,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2002780,
+    "probes": 99991
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 708571,
+    "clause_visits": 15181991,
+    "probes": 707861,
+    "proof_lemmas": 595
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 3584001,
+    "probes": 99913
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 226333,
+    "clause_visits": 9513904,
+    "probes": 224313,
+    "proof_lemmas": 1856
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 100,
+   "draw": 109,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1761754,
+    "probes": 99988
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 21843446,
+    "probes": 999726
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1917252,
+    "probes": 99983
+   },
+   "d4_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 25320204,
+    "probes": 999531
+   },
+   "class": "open"
+  },
+  {
+   "n": 100,
+   "draw": 120,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1967276,
+    "probes": 99994
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 922252,
+    "clause_visits": 20867161,
+    "probes": 921356,
+    "proof_lemmas": 659
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 3451086,
+    "probes": 99821
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 431177,
+    "clause_visits": 19177096,
+    "probes": 428364,
+    "proof_lemmas": 2521
+   },
+   "class": "more_budget_same_depth"
+  },
+  {
+   "n": 100,
+   "draw": 139,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1978286,
+    "probes": 99992
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 20290686,
+    "probes": 999811
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 4327843,
+    "probes": 99949
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 312542,
+    "clause_visits": 16177403,
+    "probes": 309789,
+    "proof_lemmas": 2557
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 145,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1913476,
+    "probes": 99988
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 20698866,
+    "probes": 999909
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 3395414,
+    "probes": 99937
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 466023,
+    "clause_visits": 17945220,
+    "probes": 464140,
+    "proof_lemmas": 1531
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 146,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1734802,
+    "probes": 99999
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 19582070,
+    "probes": 999952
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2437430,
+    "probes": 99998
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 828655,
+    "clause_visits": 30140383,
+    "probes": 826476,
+    "proof_lemmas": 1821
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 150,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2368579,
+    "probes": 99993
+   },
+   "d3_1000k": {
+    "outcome": "budget",
+    "up_calls": 1000000,
+    "clause_visits": 20549511,
+    "probes": 999884
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 4094409,
+    "probes": 99574
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 203339,
+    "clause_visits": 9934315,
+    "probes": 200497,
+    "proof_lemmas": 2716
+   },
+   "class": "d4_only_within_cap"
+  },
+  {
+   "n": 100,
+   "draw": 192,
+   "d3_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 1703273,
+    "probes": 99993
+   },
+   "d3_1000k": {
+    "outcome": "refuted",
+    "up_calls": 541628,
+    "clause_visits": 12339107,
+    "probes": 540800,
+    "proof_lemmas": 654
+   },
+   "d4_100k": {
+    "outcome": "budget",
+    "up_calls": 100000,
+    "clause_visits": 2205148,
+    "probes": 99989
+   },
+   "d4_1000k": {
+    "outcome": "refuted",
+    "up_calls": 821051,
+    "clause_visits": 25700779,
+    "probes": 818709,
+    "proof_lemmas": 2018
+   },
+   "class": "more_budget_same_depth"
+  }
+ ]
+}

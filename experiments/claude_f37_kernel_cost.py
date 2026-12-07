@@ -86,7 +86,7 @@ def factorization(raw, ranges):
         for combo, k in kern.items():
             by[combo[g]].add(frozenset(tuple(c) for c in k if {grp(abs(l)) for l in c} == {g}))
         distinct.append([len(by[c]) for c in sorted(by)])
-    return dict(kernels=len(kern), kernel_sizes=sorted({len(k) for k in kern.values()}), distinct_parts=distinct,
+    return dict(rebuilt_kernels=len(kern), kernel_sizes=sorted({len(k) for k in kern.values()}), distinct_parts=distinct,
                 factorizes=all(n == 1 for d in distinct for n in d))
 
 

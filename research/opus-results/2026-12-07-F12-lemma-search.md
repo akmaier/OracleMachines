@@ -68,3 +68,10 @@ anchor support. This premise is stated here, not derived from raw clauses.
      orientation.
 * **F10's refutations** of the 32 two-group sources remain conditional on
   step 1, which is supported here by measurement only.
+
+**Update (F13):** Orientation forcing, step 1 above, is **false** on the
+family: 22/26 SAT members have models fitting neither the anchor nor its
+complement. The lemma does not need it, though. The weaker
+single-orientation-enabling premise holds on all 72 checked members and
+suffices for a proof. See
+[F13](2026-12-07-F13-orientation-forcing.md).

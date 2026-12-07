@@ -46,7 +46,7 @@ There is no fallback-only input in any freeze since U1.
 | R1 separator | 158 | 27 | SAT: checked model. UNSAT: saved refutation table, replayed from the original clauses (R1 doc). |
 | joint state + router | 229 | 26 | SAT: checked model. UNSAT: router verdict under one forced joint state, on the repair panel only. Agrees with Z3, **but no independent replay in this series** (F35). |
 | clash-certified split | 0 | 91 | **79 of 91 replayed** by F17's checker (F28), with an independent DPLL on every strong kernel. The 12 g = 6 refutations (F29) are not yet replayed. |
-| cycle-repair router | 53 | 4 | SAT: checked model. UNSAT: router weak-kernel refutation (cycle-repair doc). |
+| cycle-repair router | 53 | 4 | SAT: checked model. UNSAT: **corrected by F38**: no layer is built. The fallback `selector_route` refutes by conflicts with no saved certificate, so these are backed by an independent source DPLL only. |
 
 Every SAT verdict carries a model that `trial()` checks on every original
 clause. Every verdict is also compared with Z3.

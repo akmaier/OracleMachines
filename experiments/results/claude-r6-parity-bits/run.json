@@ -1,0 +1,88 @@
+{
+ "remainder": {
+  "canonical|SAT:direct_lift": 420,
+  "canonical|UNSAT:parity_contradiction": 14,
+  "canonical|declined:mixed_group": 2389,
+  "canonical|inputs": 2823,
+  "canonical|sat": 2751,
+  "canonical|unsat": 72,
+  "signed|SAT:direct_lift": 420,
+  "signed|UNSAT:parity_contradiction": 14,
+  "signed|declined:mixed_group": 2389,
+  "signed|inputs": 2823,
+  "signed|sat": 2751,
+  "signed|unsat": 72
+ },
+ "costs": {
+  "canonical|charged": 408099,
+  "canonical|max_charged": 272,
+  "canonical|recognition_literals": 359262,
+  "signed|charged": 408099,
+  "signed|max_charged": 272,
+  "signed|recognition_literals": 359262
+ },
+ "named": [
+  {
+   "control": "complementary_side_remainder",
+   "shuffle": null,
+   "z3": true,
+   "verdict": "SAT",
+   "reason": "direct_lift",
+   "model": {
+    "1": false,
+    "2": false,
+    "3": true,
+    "4": false
+   }
+  },
+  {
+   "control": "complementary_side_remainder",
+   "shuffle": 909,
+   "z3": true,
+   "verdict": "SAT",
+   "reason": "direct_lift",
+   "model": {
+    "13": false,
+    "63": false,
+    "65": true,
+    "71": true,
+    "85": false
+   }
+  }
+ ],
+ "mixed_chain": [
+  {
+   "groups": 3,
+   "tables": 4,
+   "clauses": 40,
+   "z3": true,
+   "verdict": "declined",
+   "reason": "mixed_group"
+  },
+  {
+   "groups": 4,
+   "tables": 6,
+   "clauses": 60,
+   "z3": true,
+   "verdict": "declined",
+   "reason": "mixed_group"
+  },
+  {
+   "groups": 6,
+   "tables": 10,
+   "clauses": 100,
+   "z3": true,
+   "verdict": "declined",
+   "reason": "mixed_group"
+  },
+  {
+   "groups": 8,
+   "tables": 14,
+   "clauses": 140,
+   "z3": true,
+   "verdict": "declined",
+   "reason": "mixed_group"
+  }
+ ],
+ "cpu_seconds": 29.7
+}

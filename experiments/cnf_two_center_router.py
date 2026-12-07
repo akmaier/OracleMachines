@@ -145,7 +145,204 @@ def complete_template(classes, anchor, size, work):
     return sum(1 << v for v, value in enumerate(values) if value)
 
 
-def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, covered=False, completions=None):
+# ---------------------------------------------------------------------------
+# Opt-in cycle repair (cycle_repair=True). Purely additive: every default and
+# earlier mode follows the unchanged code paths above and below.
+
+def _repair_literals(mask_pair, ids):
+    pos, neg = mask_pair
+    return sorted([v for j, v in enumerate(ids) if pos >> j & 1] +
+                  [-v for j, v in enumerate(ids) if neg >> j & 1], key=abs)
+
+
+def _repair_masks(literals, ids):
+    index = {v: j for j, v in enumerate(ids)}
+    if any(abs(l) not in index for l in literals):
+        raise ValueError('Repair literal outside the group')
+    return (sum(1 << index[l] for l in literals if l > 0),
+            sum(1 << index[-l] for l in literals if l < 0))
+
+
+def _parity_adjacency(classes, anchor, size, skip):
+    """Labelled parity edges: anchor pins via a root vertex, then type stars."""
+    root = size
+    adj = [[] for _ in range(size + 1)]
+    positive, negative = anchor
+    for j in range(size):
+        if (positive | negative) >> j & 1:
+            edge = (root, j, bool(positive >> j & 1), None)
+            adj[root].append((j, edge))
+            adj[j].append((root, edge))
+    for key in classes:
+        pos, neg = key
+        if misses_both(key, anchor) or key in skip:
+            continue
+        support = pos | neg
+        first = (support & -support).bit_length() - 1
+        rest = support ^ (1 << first)
+        while rest:
+            bit = rest & -rest
+            rest ^= bit
+            j = bit.bit_length() - 1
+            edge = (first, j, bool(pos >> first & 1) != bool(pos >> j & 1), key)
+            adj[first].append((j, edge))
+            adj[j].append((first, edge))
+    return adj
+
+
+def _solve_parity(adj, size, work):
+    values, parent = [None] * (size + 1), [None] * (size + 1)
+    for start in (size, *range(size)):
+        if values[start] is not None:
+            continue
+        values[start] = False
+        stack = [start]
+        while stack:
+            v = stack.pop()
+            for other, edge in adj[v]:
+                work['repair_edge_visits'] += 1
+                target = values[v] ^ edge[2]
+                if values[other] is None:
+                    values[other], parent[other] = target, (v, edge)
+                    stack.append(other)
+                elif values[other] != target:
+                    def path(x):
+                        out = []
+                        while parent[x] is not None:
+                            x, e = parent[x][0], parent[x][1]
+                            out.append((x, e))
+                        return out
+                    up_v, up_o = path(v), path(other)
+                    seen = {v} | {x for x, _ in up_v}
+                    lca = other if other in seen else next(x for x, _ in up_o if x in seen)
+                    walk = []
+                    x = v
+                    while x != lca:
+                        x, e = parent[x][0], parent[x][1]
+                        walk.append(e)
+                    tail = []
+                    x = other
+                    while x != lca:
+                        x, e = parent[x][0], parent[x][1]
+                        tail.append(e)
+                    return None, walk + tail[::-1] + [edge]
+    return values, None
+
+
+def repair_template(classes, anchor, size, ids, work):
+    """Iterated one-type repair on contradictory walks, then reverse-delete.
+
+    Returns (positive mask, steps) or None. Each step records the set-aside
+    type and its odd closed walk in source literals (0 denotes the root).
+    """
+    anchor_key = tuple(anchor)
+    node = lambda x: 0 if x == size else ids[x]
+    skip, steps = [], []
+    while True:
+        values, walk = _solve_parity(_parity_adjacency(classes, anchor, size, set(skip)), size, work)
+        if values is not None:
+            break
+        work['completion_contradictions'] += 1
+        labels = []
+        for edge in walk:
+            if edge[3] is not None and edge[3] != anchor_key and edge[3] not in labels:
+                labels.append(edge[3])
+        if not labels or len(skip) >= len(classes):
+            work['repair_declines'] += 1
+            return None
+        labels.sort(key=lambda t: (len(classes[t]), _repair_literals(t, ids)))
+        work['repair_candidates_tried'] += 1
+        skip.append(labels[0])
+        steps.append(dict(set_aside=_repair_literals(labels[0], ids),
+                          cycle=[[node(u), node(v), o, 'anchor' if t is None else _repair_literals(t, ids)]
+                                 for u, v, o, t in walk]))
+    for k in range(len(skip) - 1, -1, -1):
+        work['repair_readmission_tests'] += 1
+        trial, _ = _solve_parity(_parity_adjacency(classes, anchor, size, set(skip[:k] + skip[k + 1:])), size, work)
+        if trial is not None:
+            skip.pop(k)
+            steps.pop(k)
+            values = trial
+    positive = sum(1 << j for j in range(size) if values[j])
+    full = (1 << size) - 1
+    if any(not misses_both(t, (positive, full ^ positive)) for t in skip):
+        work['repair_declines'] += 1
+        return None
+    work['repair_set_asides'] += len(skip)
+    return positive, steps or None
+
+
+def _check_repair_walk(step, ids, retained_types, anchor, work):
+    """Odd closed walk generated by retained types or anchor pins, set-aside on an odd component."""
+    edges = step['cycle']
+    if not isinstance(edges, list) or not edges:
+        raise ValueError('Empty repair walk')
+    index = {v: j for j, v in enumerate(ids)}
+    degree, parent, labels = {}, {}, []
+
+    def find(a):
+        parent.setdefault(a, a)
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for u, v, o, label in edges:
+        work['repair_replay_edges'] += 1
+        degree[u] = degree.get(u, 0) + 1
+        degree[v] = degree.get(v, 0) + 1
+        parent[find(u)] = find(v)
+        if label == 'anchor':
+            j = index.get(v)
+            if u != 0 or j is None or not ((anchor[0] | anchor[1]) >> j & 1) or o != bool(anchor[0] >> j & 1):
+                raise ValueError('Invalid anchor pin in repair walk')
+            labels.append(None)
+            continue
+        key = _repair_masks(label, ids)
+        if key not in retained_types or misses_both(key, anchor) or u not in index or v not in index:
+            raise ValueError('Repair walk edge from a type that is not retained')
+        support = key[0] | key[1]
+        ju, jv = index[u], index[v]
+        if not (support >> ju & 1 and support >> jv & 1) or o != (bool(key[0] >> ju & 1) != bool(key[0] >> jv & 1)):
+            raise ValueError('Repair walk edge not generated by its type')
+        labels.append(key)
+    if any(d % 2 for d in degree.values()):
+        raise ValueError('Repair walk is not closed')
+    parity = {}
+    for u, v, o, label in edges:
+        r = find(u)
+        parity[r] = parity.get(r, False) ^ bool(o)
+    aside = _repair_masks(step['set_aside'], ids)
+    if not any(parity[find(u)] for (u, v, o, label), key in zip(edges, labels) if key == aside):
+        raise ValueError('Set-aside type is not on an odd component of its walk')
+    return aside
+
+
+def check_repaired_completion(signed, ids, local, port, steps, work):
+    """Replay the repair steps in order; return the set-aside demand types."""
+    if steps is not None and not isinstance(steps, list):
+        raise ValueError('Malformed repair record')
+    literals = set(signed) if isinstance(signed, (tuple, list)) else set()
+    positive = sum(1 << j for j, v in enumerate(ids) if v in literals)
+    full = (1 << len(ids)) - 1
+    anchor = tuple(local[port])
+    observed = {tuple(bits) for bits in local.values()}
+    removed = []
+    for step in steps or []:
+        if not isinstance(step, dict) or set(step) != {'set_aside', 'cycle'}:
+            raise ValueError('Malformed repair step')
+        aside = _repair_masks(step['set_aside'], ids)
+        if aside not in observed or aside in removed:
+            raise ValueError('Set-aside type is not observed or repeated')
+        if misses_both(aside, anchor) or not misses_both(aside, (positive, full ^ positive)):
+            raise ValueError('Set-aside type must fit the anchor and miss the completion')
+        _check_repair_walk(step, ids, observed - set(removed), anchor, work)
+        removed.append(aside)
+    check_completion(signed, ids, {s: b for s, b in local.items() if tuple(b) not in removed}, port, work)
+    return set(removed)
+
+
+def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, covered=False, completions=None,
+                        repairs=None):
     """Color the conflict graph of distinct demand types, then expand its two rectangles."""
     masks = {}
     for j, v in enumerate(ids):
@@ -177,6 +374,7 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
     if templates is not None:
         port = None
         assignment = None
+        steps = None
         if rects is None:
             full = (1 << len(ids)) - 1
             supports = {full}
@@ -192,7 +390,13 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
                 return None
             template = masks[port]
             if completions is not None:
-                positive = complete_template(classes, template, len(ids), work)
+                if repairs is not None:
+                    found = repair_template(classes, template, len(ids), ids, work)
+                    if found is None:
+                        return None
+                    positive, steps = found
+                else:
+                    positive = complete_template(classes, template, len(ids), work)
                 if positive is None:
                     return None
                 assignment = sorted((v if positive & (1 << j) else -v for j, v in enumerate(ids)), key=abs)
@@ -214,6 +418,8 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
         templates.append(port)
         if completions is not None:
             completions.append(assignment)
+        if repairs is not None:
+            repairs.append(steps)
     elif rects is None and excluded is not None:
         # Try one entire demand type at a time. Prefer disabling fewer ports.
         for label in sorted(graph, key=lambda t: (len(by_label[t]), t)):
@@ -233,13 +439,16 @@ def bounds_from_demands(ids, ports, work, *, excluded=None, templates=None, cove
             for left, right in rects]
 
 
-def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False):
+def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False,
+             cycle_repair=False):
     """Read an entire layer of disjoint full-scope tables and private binary targets."""
+    completion = completion or cycle_repair
     templates = templates or covered or completion
     bounds = bounds or repair or templates
     excluded = [] if repair or templates else None
     witnesses = [] if templates else None
     completions = [] if completion else None
+    repairs = [] if cycle_repair else None
     scopes = defaultdict(list)
     owner = {}
     work['layer_scan_literals'] += sum(map(len, cnf))
@@ -307,7 +516,7 @@ def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=
                         stack.append(neighbor)
         if bounds:
             rectangles = bounds_from_demands(ids, ports, work, excluded=excluded, templates=witnesses,
-                                             covered=covered, completions=completions)
+                                             covered=covered, completions=completions, repairs=repairs)
         else:
             work['distinct_conflict_edges'] += sum(map(len, graph.values())) // 2
             rectangles = two_rectangles(graph)
@@ -326,6 +535,9 @@ def discover(cnf, work, *, bounds=False, repair=False, templates=False, covered=
             if completion:
                 cert['mode'] = 'completed_templates'
                 cert['completed_assignments'] = completions
+            if cycle_repair:
+                cert['mode'] = 'repaired_templates'
+                cert['cycle_repairs'] = repairs
     elif bounds:
         cert['mode'] = 'one_bit_bounds'
     return cert
@@ -392,8 +604,10 @@ def check_completion(signed, ids, local, port, work):
             raise ValueError('Completion changes a source demand type')
 
 
-def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False):
+def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False,
+           cycle_repair=False):
     """Check a certificate against a physically normalized CNF."""
+    completion = completion or cycle_repair
     if not cert['blocks'] or not cert['groups']:
         raise ValueError('Missing selector tables or private variables')
     mode = 'one_type_repair' if repair else 'one_bit_bounds' if bounds else None
@@ -402,9 +616,12 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, cove
         mode = 'covered_templates' if covered else 'complementary_bounds'
     if completion:
         mode = 'completed_templates'
+    if cycle_repair:
+        mode = 'repaired_templates'
     bounds = bounds or repair or templates
     if (cert.get('mode') != mode or ('excluded_ports' in cert) != (repair or templates)
-            or ('template_ports' in cert) != templates or ('completed_assignments' in cert) != completion):
+            or ('template_ports' in cert) != templates or ('completed_assignments' in cert) != completion
+            or ('cycle_repairs' in cert) != cycle_repair):
         raise ValueError('Wrong layer certificate mode')
     if templates:
         witnesses = cert['template_ports']
@@ -414,6 +631,8 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, cove
         assignments = cert['completed_assignments']
         if not isinstance(assignments, (list, tuple)) or len(assignments) != len(witnesses):
             raise ValueError('Missing group completion')
+    if cycle_repair and (not isinstance(cert['cycle_repairs'], (list, tuple)) or len(cert['cycle_repairs']) != len(witnesses)):
+        raise ValueError('Missing group repair record')
     scopes = {}
     tables = []
     scopes_by_var = {}
@@ -480,6 +699,8 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, cove
             if templates:
                 port = witnesses[index]
                 outside = set()
+                if cycle_repair and port is None and cert['cycle_repairs'][index] is not None:
+                    raise ValueError('Repair record without a template port')
                 if completion and (assignments[index] is None) != (port is None):
                     raise ValueError('Completion requires a template port')
                 if port is not None:
@@ -489,7 +710,11 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, cove
                     support = p | n
                     if p & n:
                         raise ValueError('Inconsistent template demand')
-                    if completion:
+                    aside = set()
+                    if cycle_repair:
+                        aside = check_repaired_completion(assignments[index], ids, local, port,
+                                                          cert['cycle_repairs'][index], work)
+                    elif completion:
                         check_completion(assignments[index], ids, local, port, work)
                     elif support != (1 << len(ids)) - 1:
                         if not covered:
@@ -502,7 +727,7 @@ def replay(cnf, cert, work, *, bounds=False, repair=False, templates=False, cove
                             clash = (a & d) | (b & c)
                             if clash and not (clash & support):
                                 raise ValueError('Template support hides a source conflict')
-                    outside = {s for s, bits in local.items() if misses_both(bits, (p, n))}
+                    outside = {s for s, bits in local.items() if misses_both(bits, (p, n)) or tuple(bits) in aside}
                     work['template_replay_ports'] += len(local)
                 if outside != local.keys() & excluded:
                     raise ValueError('Excluded ports disagree with source template')
@@ -606,15 +831,20 @@ def dominance_template_route(raw, work):
     return layer_route(raw, work, templates=True)
 
 
-def layer_route(raw, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False):
+def layer_route(raw, work, *, bounds=False, repair=False, templates=False, covered=False, completion=False,
+                cycle_repair=False):
     """Follow two monotone decision paths per mode; preserve earlier decisions on a miss."""
     raw = tuple(map(tuple, raw))
     root = physical_normalize(raw, work)
+    completion = completion or cycle_repair
     templates = templates or covered or completion
     bounds = bounds or repair or templates
-    options = dict(bounds=bounds, repair=repair, templates=templates, covered=covered, completion=completion)
+    options = dict(bounds=bounds, repair=repair, templates=templates, covered=covered, completion=completion,
+                   cycle_repair=cycle_repair)
 
     def previous():
+        if cycle_repair:
+            return layer_route(raw, work, completion=True)
         if completion:
             return layer_route(raw, work, covered=True)
         if covered:

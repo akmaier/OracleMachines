@@ -92,13 +92,16 @@ def build_cached_replay():
     src = inspect.getsource(ORIGINAL_REPLAY)
     a = src.index(START)
     b = src.index(END) + len(END)
-    call = ('    demands, masks, tables = __import__("experiments.claude_f48_replay_reuse", fromlist=["scan"]).scan(\n'
-            '        cnf, cert, scopes, scopes_by_var, membership, len(tables), work)\n')
+    call = ('    demands, masks, tables = _f48_scan(cnf, cert, scopes, scopes_by_var, membership, len(tables), work)\n')
     new = src[:a] + call + src[b:]
     new = new.replace('def replay(', 'def cached_replay(', 1)
+    assert new.count('cycle_repair=False):') >= 1
+    new = new.replace('cycle_repair=False):', 'cycle_repair=False, _f48_scan=None):', 1)
     ns = {}
     exec(compile(new, '<f48 cached_replay>', 'exec'), R.__dict__, ns)
-    return ns['cached_replay'], src[a:b]
+    fn = ns['cached_replay']
+    fn.__kwdefaults__['_f48_scan'] = scan
+    return fn, src[a:b]
 
 
 CACHED_REPLAY, REPLACED = build_cached_replay()

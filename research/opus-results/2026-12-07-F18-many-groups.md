@@ -44,7 +44,10 @@ comes from the split.
 
 ### Two SAT declines (one at g = 3, one at g = 5)
 
-* **Cause.** No joint state passed the state search. The split then found a
+* **Correction (F20):** the guess below is wrong. Discovery aborted with no
+  certificate before all groups were captured, so neither the joint-state
+  search nor the split ran. See [F20](2026-12-07-F20-split-lift.md).
+* **Original guess — cause.** No joint state passed the state search. The split then found a
   strong kernel that is **not** UNSAT, so it correctly made no claim.
 * **Why the state search missed it.** Its `kept_ok` test is coarser than the
   strong kernel. It asks each table for a kept eligible type of the right

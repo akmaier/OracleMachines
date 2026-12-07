@@ -37,8 +37,9 @@ admissions, exclusions and bounds for any template.
 * **6 gained and 0 lost.** The gains are g6_45 and F32's hit_2, hit_3,
   hit_11, hit_12 and hit_15. Under F23 all six hit the budget. Now each is
   refuted by the split at 64 covers, in 6.8–7.3 s.
-* **hit_0 is decided by both arms.** F23's router fallback decided it;
-  under the variant it stays decided.
+* **hit_0 is decided by both arms.** Under F23 the router fallback
+  decides it in 3.12 s. Under the variant the split refutes it in 6.84 s,
+  which is slower but still within budget.
 * **Every group has 2 minimal covers** (840 groups). This agrees with F44:
   the anchor changes only on hit groups.
 

@@ -43,5 +43,5 @@ F23 uses. The certificate cannot influence it.
   rejected with "cover list differs from all joint minimal covers".
 * **Consequence.** Every UNSAT verdict that F23's split step contributes
   has an independently replayable certificate. Two sources need 48 = 3 × 2⁴
-  covers: the coupled group with 3 covers, as F18 saw. Per-group cover
-  counts vary with the cross tables (see F25 and F30).
+  covers. In each, one **free** group has 3 covers. F30 shows the coupled
+  group always has 2, and when a free group has more.

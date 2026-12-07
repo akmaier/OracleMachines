@@ -43,12 +43,14 @@ profiler).
 
 * **Cover-independent work that can still be cached.** The singleton-row
   check is the next piece, about 2 % of total.
-* **Per-group work that repeats.** Each joint cover changes the forced
-  ports of every group, but a given group's bounds and checks depend only
-  on **its own** forced ports. Across 64 covers each group sees only 2
+* **Per-group work that repeats (hypothesis).** Each joint cover changes
+  the forced ports of every group. If each discovery component lies inside
+  one repaired group, a component's bounds and checks depend only on that
+  group's forced ports. Across 64 covers each group then sees only 2
   distinct forcings, so per-group memoization of `bounds_from_demands` and
   of the per-group replay checks could remove most of the remaining
-  `discover` and `replay` time. This differs from F37's failed kernel
+  `discover` and `replay` time. F52 must first verify that components do
+  not span groups. This differs from F37's failed kernel
   factorization: it memoizes per-group discovery and checking results, not
   kernel clauses.
 * **It is not needed for g = 7** (projected 5.3 s), only for g = 8 and

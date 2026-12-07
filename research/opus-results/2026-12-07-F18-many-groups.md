@@ -55,3 +55,9 @@ comes from the split.
 * **Fix and conjecture.** When the split finds a satisfiable strong kernel,
   force that cover and let the router lift a model. Prediction: this decides
   both declines with checked models and loses nothing.
+
+**Correction (F25).** The g = 6 extrapolation above assumed 3 minimal
+covers for the coupled group. At g = 6, 12 of 13 UNSAT inputs have 2 covers
+in every group, so 64 joint covers, decided in at most 6.24 s. One input
+has 128 and takes 12.6 s. The bound is the product of the per-group cover
+counts, not g. See [F25](2026-12-07-F25-six-groups.md).

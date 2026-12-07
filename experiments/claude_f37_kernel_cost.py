@@ -23,6 +23,7 @@ from time import process_time
 
 import experiments.claude_f17_split_certificates as C
 import experiments.claude_f22_union as F22
+import experiments.claude_cycle_repair as CR
 import experiments.claude_f29_union as F29
 import experiments.cnf_two_center_router as R
 from experiments.claude_a3_optimal_repair import graph_family
@@ -55,10 +56,16 @@ def timed(name, fn, acc):
 
 
 def phases(raw):
+    # The repair patch (claude_repair_compose.patched) calls the router through
+    # claude_cycle_repair.ORIGINAL and restores R from it on exit, so the timers
+    # wrap those entries; R's attributes are restored explicitly afterwards.
     acc = Counter()
-    saved = R.discover, R.replay, R.selector_route
-    R.discover, R.replay, R.selector_route = (timed('discover', saved[0], acc), timed('replay', saved[1], acc),
-                                              timed('selector_route', saved[2], acc))
+    saved_r = R.discover, R.replay, R.selector_route
+    saved_c = dict(CR.ORIGINAL)
+    CR.ORIGINAL['discover'] = timed('discover', saved_c['discover'], acc)
+    CR.ORIGINAL['replay'] = timed('replay', saved_c['replay'], acc)
+    R.discover, R.replay = CR.ORIGINAL['discover'], CR.ORIGINAL['replay']
+    R.selector_route = timed('selector_route', saved_r[2], acc)
     try:
         t0 = process_time()
         w = Counter()
@@ -66,7 +73,9 @@ def phases(raw):
         acc['total_cpu'] = process_time() - t0
         acc['kernels'] = w['split_kernels_solved']
     finally:
-        R.discover, R.replay, R.selector_route = saved
+        CR.ORIGINAL.clear()
+        CR.ORIGINAL.update(saved_c)
+        R.discover, R.replay, R.selector_route = saved_r
     assert answer is False
     return {k: round(v, 3) for k, v in acc.items()}
 

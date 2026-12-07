@@ -58,9 +58,12 @@ def inputs():
     return xs
 
 
+ORIGINAL_GROUPS_STEP = F16.groups_step
+
+
 def groups_step(raw, work):
     with tie_break():
-        return F16.groups_step(raw, work)
+        return ORIGINAL_GROUPS_STEP(raw, work)
 
 
 def new_route(raw, work):

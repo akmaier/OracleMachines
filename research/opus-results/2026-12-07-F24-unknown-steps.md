@@ -62,4 +62,4 @@ every step returned within budget. All 132 verdicts match F22's.
   budget-bound inputs.
 * **The 84 in-budget declines need a new recognizer, not more budget.**
   None of the existing steps finds a structure on them: there is no group,
-  and the separator split is undecisive.
+  and R1 does not decide them.

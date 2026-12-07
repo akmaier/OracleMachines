@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 6 December 2026}
+\date{8 November 2026; publication revision 7 December 2026}
 
 \begin{document}
 \maketitle
@@ -94,10 +94,10 @@ priorities and oversight.  GPT Astra denotes the OpenAI AI research collaborator
 used through Codex for literature work, implementation, automated experiments,
 analysis and manuscript drafting.  This is an AI-assisted research manuscript,
 submitted to the alphaXiv AI Track. The Claude Code assistant contributed
-probing controls, selector-graph experiments and research notes for this revision.  Exact historical model versions are not
+probing controls, guarded repair and two-bit selector experiments, separator benchmarks and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ed2346d0}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{8bd1645e}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23587,6 +23587,31 @@ Two other developments clarify the price of acquiring a representation. In the s
 On recovered signed cycles that decompose into a four-site tile and its complement, one transfer can process any word over the two tiles. Cayley--Hamilton reduces products of their two matrices $A,B$ to four basis elements $I,A,B,AB$. Nevertheless all $2^N$ length-$N$ prefixes can be distinguished by suitable continuations in the stated symbolic response model. For the SAT decision portfolio, a different composition occurs when blocks exchange feasible values on one-variable interfaces in a tree. Each branch sends a subset of the two Boolean values, and the algorithm charges the pinned extension queries to the block solver. Such results explain how a finite repertoire can describe arbitrarily many specializations. An efficient routing proof covering the entire universe of finite CNFs remains open.
 \href{https://github.com/akmaier/OracleMachines/blob/ed2346d0/research/cubic-tile-words.md}{Tile recurrence and distinguishability proof.}
 \href{https://github.com/akmaier/OracleMachines/blob/ed2346d0/research/block-forest-join.md}{Recognizing blocks and checking their boundary messages.}
+
+\subsection{Minimum local repair and original-source coverage}
+
+A guarded selector group admits an especially simple repair test when the anchor fixes an orientation for each retained demand. A demand specifies truth values on a subset of private variables. A port can use a total assignment or its bitwise complement. Fix an observed partial assignment $A$ as the anchor. Start with demands that agree with $A$ or its complement on their common support.
+
+\begin{proposition}[Pinned demands]
+Suppose every retained demand has a variable in common with $A$. Orient each demand to agree with $A$ on their common support, complementing its values if necessary. Join two demands by an edge if their oriented values disagree on a shared variable. Deleting a set $D$ of demands permits a simultaneous total completion of the remaining demands extending $A$ if and only if $D$ is a vertex cover.
+\end{proposition}
+\begin{proof}
+A shared anchor coordinate fixes each orientation. If two undeleted demands are adjacent, a completion would have to give their shared variable opposite values. Conversely, if $D$ covers every edge, the union of the undeleted partial assignments is consistent, including on the support of $A$. Extend this union together with $A$ arbitrarily to the other variables.
+\end{proof}
+
+All 452,292 tested deletion sets satisfying the overlap premise agreed with exhaustive completion. The graph can realize an arbitrary simple graph without isolated vertices. Give each vertex a demand agreeing on one common anchor bit. For each edge introduce a fresh private bit, with opposite demands at its endpoints. This realizes precisely the edges of the graph with linear encoding size. In the archived CNF construction the anchor table is required and all vertex tables are optional. Disabling the optional ports gives a source model even though minimizing local deletions computes minimum vertex cover.
+
+A required table can instead make the larger deletion essential to a decision. On the smallest tested guarded SAT star, with two leaves and 3,587 clauses, deleting the centre is the unique minimum cover. It leaves no eligible port in a required table. The strong kernel is UNSAT and the weak kernel is SAT, so neither bound decides the source. Deleting both leaves gives a strong model that lifts to the original CNF. A signed renaming preserves the result. The surviving-port condition is necessary for the strong lane; its sufficiency beyond the tested guards remains open.
+\href{https://github.com/akmaier/OracleMachines/blob/8bd1645e/research/opus-results/2026-12-07-noon-review.md}{Source-level checks and counterexamples.}
+
+\subsection{Two-bit tables and small separators}
+
+For generated selector tables whose active ports specify both private bits of a group, a one-group required table can exclude each forbidden two-bit value by one binary clause. For a table on two groups, let the two sets of eligible values each be definable by a conjunction of literals. The table requires at least one of these conjunctions. Distributing their disjunction yields binary clauses across the groups. An implication contradiction then refutes the reduced problem; a consistent assignment selects an eligible port in each required table and lifts to a checked source model. In 10,260 generated presentations the joint-orientation route decided 7,080 SAT and 357 UNSAT inputs. It declined the 2,823 with an unsupported complementary side. The current parser presupposes the selector representation and can raise an exception on an ordinary ternary clause.
+
+A separate holdout tested decomposition across at most two separator variables. Each boundary assignment gives a local SAT question for every component. A satisfying row must satisfy every separator-only clause and admit a model in every component. A refutation must exclude each row. The prototype uses complete DPLL for components and checks failed rows by re-solving with Z3. On the measured inputs every clause touches a component. An added unit on the separator exposes an omitted boundary check and can abort the prototype.
+
+On 32 fresh, signed, separator-bearing CNFs the previous two arms together decided ten. The separator arm decided all 32, adding 19 SAT and three UNSAT decisions. Adding three crossing clauses to each construction removed every gain. The separator arm also declined all 24 fresh random inputs and all 61 misses from the earlier historical and random panels. These charges allowed ten CPU seconds per arm per input. The holdout establishes a finite increase in original-source coverage. It gives neither a polynomial cost bound for the complete component solver nor a single-budget decision for the entire portfolio.
+\href{https://github.com/akmaier/OracleMachines/blob/8bd1645e/experiments/results/cnf-opus-dec07-review/replay.json}{Per-source decisions, independently replayed budgets and unresolved cases.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

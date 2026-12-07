@@ -2,7 +2,7 @@
 
 Written by Opus (Claude Opus 5.5), 2026-12-07. This follow-up was added after F34.
 
-* **Base revision:** `af6803eb` lineage (started on `af6803eb`).
+* **Base revision:** `af6803eb`.
 * **Command (381 s wall, mostly input generation):** `python3 -m experiments.claude_f38_replay_front`
 * **Code:** [`experiments/claude_f38_replay_front.py`](../../experiments/claude_f38_replay_front.py).
 * **Output:** [`experiments/results/claude-f38-replay-front/run.json`](../../experiments/results/claude-f38-replay-front/run.json).

@@ -33,7 +33,7 @@ to the assembler.
 | certified within 10 s | 1 | **4** (f3_g6_10, f3_g6_34, f3d_g6_1, f3d_g6_11) |
 | timeout in emit | 24 | 2 (f3d_g8_33, f2_g7_29) |
 | timeout in check | 8 | 27 |
-| emit CPU, median (sources that finished emitting) | ≈ 6.8 s (most did not finish) | **3.4 s** (2.2–5.4 s) |
+| emit CPU, median (sources that finished emitting) | – (only 9 of 33 finished) | **3.4 s** (2.2–5.4 s) |
 | emit CPU without a deadline, total over 33 | 1,165.0 s | **122.9 s (9.5×)** |
 | certificates byte-identical to F85.make's compact form | – | **33 / 33** |
 

@@ -8,10 +8,13 @@ component) -> cycle-repair router, F110 split at cap 3,072) under trial()'s
   declined  -- every step returned None before the budget: non-recognition;
   budget    -- the budget fired inside a step: a timeout, not a proof of
                non-recognition.
+Truth: Z3 on the original clauses, except Tseitin and PHP, which are UNSAT by
+construction (Z3 does not finish Tseitin at 100 vertices).
 Families (size parameter in brackets; width is the structural parameter):
   * php[n]        -- pigeonhole PHP(n+1, n), n = 2..9: width grows with size;
   * tseitin[v]    -- Tseitin parity on a random 3-regular graph with odd
-                     total charge, v = 6..40 vertices (UNSAT);
+                     total charge, v = 6..40 vertices, then 60..300 from a
+                     second seed stream (UNSAT);
   * chain_len[k]  -- V3's separator chain, blocks of 10 private variables,
                      separator width 2, ratio 4.4, k = 2..64 blocks: width
                      fixed, size grows;
@@ -79,6 +82,8 @@ def inputs():
     out += [('chain_wide', w, s, chain(rng, 4, w)) for w in (2, 3, 4, 6, 8, 10) for s in range(3)]
     out += [('random', n, s, [clause(rng, list(range(1, n + 1))) for _ in range(round(4.26 * n))])
             for n in (20, 40, 60, 80, 100, 140) for s in range(3)]
+    rng2 = random.Random(SEED + 1)             # extension; separate stream keeps the inputs above unchanged
+    out += [('tseitin', v, 0, tseitin(rng2, v)) for v in (60, 80, 100, 140, 200, 300)]
     return out
 
 
@@ -89,7 +94,9 @@ def main():
         for fam, size, seed, raw in inputs():
             raw = [tuple(c) for c in raw]
             cnf = R.physical_normalize(raw, Counter())
-            truth = oracle(cnf)
+            # Tseitin with odd total charge and PHP(n+1, n) are UNSAT by construction (summing all parity
+            # constraints gives 0 = 1; n+1 pigeons in n holes); Z3 is exponential on large Tseitin.
+            truth = False if fam in ('tseitin', 'php') else oracle(cnf)
             t = trial(raw, truth, F114.route, cutoff=True)
             step = next((k[5:] for k in t['work'] if k.startswith('step_') and not k.startswith('step_detail')), None)
             row = dict(family=fam, size=size, seed=seed, variables=len({abs(l) for c in raw for l in c}),
@@ -101,6 +108,7 @@ def main():
     summary = {}
     for fam in dict.fromkeys(r['family'] for r in rows):
         g = [r for r in rows if r['family'] == fam]
+        g.sort(key=lambda r: (r['size'], r['seed']))
         first = next((r for r in g if r['status'] != 'decided'), None)
         summary[fam] = dict(inputs=len(g), statuses=dict(Counter(r['status'] for r in g)),
                             steps=dict(Counter(r['step'] for r in g if r['status'] == 'decided')),

@@ -85,7 +85,9 @@ step:**
 | c3 / r6 | 17 | implication-cycle certificates plus DPLL: [F38](2026-12-07-F38-replay-front.md) |
 | cycle-repair router | 4 | RUP proofs: [F45](2026-12-07-F45-rup-proofs.md) |
 
-All SAT verdicts carry checked models.
+All SAT verdicts carry checked models. **One command replays all 227:**
+`python3 -m experiments.claude_f82_certificate_replay`
+([F82](2026-12-08-F82-certificate-replay.md), about 20 min).
 
 ## 5. Timing margins
 

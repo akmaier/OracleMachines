@@ -3,7 +3,7 @@
 As F82 (twelfth union), plus family 2: its split refutations use F85's
 class-representative certificates (F85's checker).
 
-Loads the saved certificates and checks each against F75's source with the
+Loads the saved certificates and checks each against F84's source with the
 same hash, printing one line per step:
   * split, g = 2-6 / 7 / 8: F49 / F53 / F57 certificates.json, F17's check
     under F42.both_sides();
@@ -14,7 +14,7 @@ same hash, printing one line per step:
     source refuted by the independent DPLL);
   * f7_states: F35's check re-run (forced weak lane rebuilt and refuted by
     the independent DPLL).
-Every UNSAT verdict of F75 must be matched by an accepted check. Verdicts are
+Every UNSAT verdict of F84 must be matched by an accepted check. Verdicts are
 keyed by (panel, name): two pairs of selector inputs have identical sources
 (same hash), and a check of a source covers every verdict with that hash and
 step.
@@ -31,7 +31,7 @@ import experiments.claude_f17_split_certificates as C17
 import experiments.claude_f42_pinned_anchor as F42
 import experiments.claude_f45_rup_proofs as F45
 import experiments.claude_f74_collapse_certificates as F74
-import experiments.claude_f84_union as F75
+import experiments.claude_f84_union as F75          # the union replayed here is F84 (name kept from F82)
 import experiments.claude_f85_class_certificates as F85
 import experiments.cnf_two_center_router as R
 

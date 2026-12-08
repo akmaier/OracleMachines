@@ -1,0 +1,1043 @@
+{
+ "summary": {
+  "split": {
+   "sources": 33,
+   "outcomes": {
+    "certified": 1,
+    "timeout:emit": 24,
+    "timeout:check": 8
+   },
+   "certified": [
+    "f3_g6_10"
+   ],
+   "max_peak_rss_mb": 367.7,
+   "max_proof_bytes": 40041
+  },
+  "rup": {
+   "sources": 33,
+   "outcomes": {
+    "timeout:emit": 33
+   },
+   "certified": [],
+   "max_peak_rss_mb": 366.8,
+   "max_proof_bytes": 0
+  },
+  "either_certified": [
+   "f3_g6_10"
+  ]
+ },
+ "order": [
+  "f3_g6_10",
+  "f3d_g6_38",
+  "f3d_g8_33",
+  "f2_g7_29",
+  "f3_g6_34",
+  "f3d_g6_1",
+  "f3d_g6_11",
+  "f3_g8_8",
+  "f3d_g6_10",
+  "f3d_g6_25",
+  "f3d_g6_23",
+  "f3_g8_1",
+  "f3_g8_19",
+  "f3d_g6_14",
+  "f3_g8_7",
+  "f3d_g6_33",
+  "f3d_g6_15",
+  "f3d_g6_18",
+  "f3d_g6_35",
+  "f3d_g8_14",
+  "f3d_g6_16",
+  "f3d_g8_18",
+  "f3d_g6_26",
+  "f3d_g8_39",
+  "f3d_g6_32",
+  "f3d_g8_38",
+  "f3d_g8_36",
+  "f3d_g8_22",
+  "f3d_g6_28",
+  "f3d_g8_9",
+  "f3d_g8_4",
+  "f3d_g8_29",
+  "f3d_g8_31"
+ ],
+ "rows": [
+  {
+   "outcome": "certified",
+   "proof_bytes": 40041,
+   "check_command": "python3 -m experiments.claude_v2_charged_proofs --check split f3_g6_10",
+   "cpu_by_stage": {
+    "import": 0.37,
+    "load": 1.022,
+    "route": 1.135,
+    "emit": 1.818,
+    "write": 0.001,
+    "check": 1.896
+   },
+   "cpu_total": 6.278,
+   "peak_rss_bytes": 384606208,
+   "name": "f3_g6_10",
+   "arm": "split",
+   "wall": 6.42,
+   "f111_check_cpu": 1.713
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.356,
+    "load": 1.001,
+    "emit": 8.668
+   },
+   "cpu_total": 10.056,
+   "peak_rss_bytes": 381718528,
+   "name": "f3_g6_10",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 1.713
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.362,
+    "load": 0.995,
+    "route": 1.298,
+    "emit": 7.37
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 382283776,
+   "name": "f3d_g6_38",
+   "arm": "split",
+   "wall": 10.2,
+   "f111_check_cpu": 23.394
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.371,
+    "load": 1.001,
+    "emit": 8.657
+   },
+   "cpu_total": 10.063,
+   "peak_rss_bytes": 383885312,
+   "name": "f3d_g6_38",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 23.394
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.369,
+    "load": 1.032,
+    "route": 2.999,
+    "emit": 5.632
+   },
+   "cpu_total": 10.064,
+   "peak_rss_bytes": 382844928,
+   "name": "f3d_g8_33",
+   "arm": "split",
+   "wall": 10.2,
+   "f111_check_cpu": 172.96
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.373,
+    "load": 1.02,
+    "emit": 8.631
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 382902272,
+   "name": "f3d_g8_33",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 172.96
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.379,
+    "load": 1.023,
+    "route": 3.109,
+    "emit": 5.52
+   },
+   "cpu_total": 10.066,
+   "peak_rss_bytes": 383156224,
+   "name": "f2_g7_29",
+   "arm": "split",
+   "wall": 10.22,
+   "f111_check_cpu": 201.262
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.366,
+    "load": 1.018,
+    "emit": 8.64
+   },
+   "cpu_total": 10.056,
+   "peak_rss_bytes": 381980672,
+   "name": "f2_g7_29",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 201.262
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.382,
+    "load": 0.988,
+    "route": 1.005,
+    "emit": 3.802,
+    "write": 0.001,
+    "check": 3.852
+   },
+   "cpu_total": 10.065,
+   "peak_rss_bytes": 382337024,
+   "name": "f3_g6_34",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 4.015
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.376,
+    "load": 0.954,
+    "emit": 8.689
+   },
+   "cpu_total": 10.053,
+   "peak_rss_bytes": 382402560,
+   "name": "f3_g6_34",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 4.015
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.361,
+    "load": 0.989,
+    "route": 1.125,
+    "emit": 4.972,
+    "write": 0.001,
+    "check": 2.58
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 381607936,
+   "name": "f3d_g6_1",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 4.831
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.367,
+    "load": 1.0,
+    "emit": 8.652
+   },
+   "cpu_total": 10.053,
+   "peak_rss_bytes": 382124032,
+   "name": "f3d_g6_1",
+   "arm": "rup",
+   "wall": 10.21,
+   "f111_check_cpu": 4.831
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.367,
+    "load": 0.965,
+    "route": 1.031,
+    "emit": 5.142,
+    "write": 0.001,
+    "check": 2.511
+   },
+   "cpu_total": 10.058,
+   "peak_rss_bytes": 382799872,
+   "name": "f3d_g6_11",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 5.231
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.376,
+    "load": 0.974,
+    "emit": 8.678
+   },
+   "cpu_total": 10.062,
+   "peak_rss_bytes": 382787584,
+   "name": "f3d_g6_11",
+   "arm": "rup",
+   "wall": 10.21,
+   "f111_check_cpu": 5.231
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.383,
+    "load": 1.087,
+    "route": 1.594,
+    "emit": 5.894,
+    "write": 0.001,
+    "check": 1.075
+   },
+   "cpu_total": 10.067,
+   "peak_rss_bytes": 382390272,
+   "name": "f3_g8_8",
+   "arm": "split",
+   "wall": 10.27,
+   "f111_check_cpu": 5.808
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.37,
+    "load": 1.088,
+    "emit": 8.559
+   },
+   "cpu_total": 10.054,
+   "peak_rss_bytes": 382226432,
+   "name": "f3_g8_8",
+   "arm": "rup",
+   "wall": 10.21,
+   "f111_check_cpu": 5.808
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.363,
+    "load": 0.982,
+    "route": 1.086,
+    "emit": 5.655,
+    "write": 0.002,
+    "check": 1.934
+   },
+   "cpu_total": 10.058,
+   "peak_rss_bytes": 381845504,
+   "name": "f3d_g6_10",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 6.264
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.428,
+    "load": 0.987,
+    "emit": 8.604
+   },
+   "cpu_total": 10.056,
+   "peak_rss_bytes": 382328832,
+   "name": "f3d_g6_10",
+   "arm": "rup",
+   "wall": 10.28,
+   "f111_check_cpu": 6.264
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.419,
+    "load": 1.006,
+    "route": 1.194,
+    "emit": 5.79,
+    "write": 0.001,
+    "check": 1.612
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 382988288,
+   "name": "f3d_g6_25",
+   "arm": "split",
+   "wall": 10.28,
+   "f111_check_cpu": 6.3
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.372,
+    "load": 0.985,
+    "emit": 8.666
+   },
+   "cpu_total": 10.056,
+   "peak_rss_bytes": 381673472,
+   "name": "f3d_g6_25",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 6.3
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.365,
+    "load": 0.991,
+    "route": 1.024,
+    "emit": 5.435,
+    "write": 0.001,
+    "check": 2.217
+   },
+   "cpu_total": 10.065,
+   "peak_rss_bytes": 380772352,
+   "name": "f3d_g6_23",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 6.457
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.386,
+    "load": 0.957,
+    "emit": 8.677
+   },
+   "cpu_total": 10.055,
+   "peak_rss_bytes": 382414848,
+   "name": "f3d_g6_23",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 6.457
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.369,
+    "load": 1.08,
+    "route": 1.56,
+    "emit": 7.024
+   },
+   "cpu_total": 10.066,
+   "peak_rss_bytes": 380776448,
+   "name": "f3_g8_1",
+   "arm": "split",
+   "wall": 10.23,
+   "f111_check_cpu": 7.371
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.368,
+    "load": 1.056,
+    "emit": 8.604
+   },
+   "cpu_total": 10.061,
+   "peak_rss_bytes": 384004096,
+   "name": "f3_g8_1",
+   "arm": "rup",
+   "wall": 10.21,
+   "f111_check_cpu": 7.371
+  },
+  {
+   "outcome": "timeout:check",
+   "cpu_by_stage": {
+    "import": 0.376,
+    "load": 1.042,
+    "route": 1.495,
+    "emit": 6.901,
+    "write": 0.002,
+    "check": 0.217
+   },
+   "cpu_total": 10.066,
+   "peak_rss_bytes": 382562304,
+   "name": "f3_g8_19",
+   "arm": "split",
+   "wall": 10.25,
+   "f111_check_cpu": 7.682
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.369,
+    "load": 1.053,
+    "emit": 8.609
+   },
+   "cpu_total": 10.064,
+   "peak_rss_bytes": 382050304,
+   "name": "f3_g8_19",
+   "arm": "rup",
+   "wall": 10.23,
+   "f111_check_cpu": 7.682
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.362,
+    "load": 0.992,
+    "route": 1.273,
+    "emit": 7.392
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 381874176,
+   "name": "f3d_g6_14",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 9.731
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.372,
+    "load": 0.982,
+    "emit": 8.667
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 384126976,
+   "name": "f3d_g6_14",
+   "arm": "rup",
+   "wall": 10.21,
+   "f111_check_cpu": 9.731
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.363,
+    "load": 1.057,
+    "route": 1.552,
+    "emit": 7.058
+   },
+   "cpu_total": 10.063,
+   "peak_rss_bytes": 381181952,
+   "name": "f3_g8_7",
+   "arm": "split",
+   "wall": 10.22,
+   "f111_check_cpu": 11.624
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.367,
+    "load": 1.048,
+    "emit": 8.608
+   },
+   "cpu_total": 10.055,
+   "peak_rss_bytes": 384610304,
+   "name": "f3_g8_7",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 11.624
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.369,
+    "load": 0.991,
+    "route": 1.181,
+    "emit": 7.484
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 381304832,
+   "name": "f3d_g6_33",
+   "arm": "split",
+   "wall": 10.2,
+   "f111_check_cpu": 14.484
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.365,
+    "load": 0.984,
+    "emit": 8.676
+   },
+   "cpu_total": 10.06,
+   "peak_rss_bytes": 380932096,
+   "name": "f3d_g6_33",
+   "arm": "rup",
+   "wall": 10.31,
+   "f111_check_cpu": 14.484
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.381,
+    "load": 0.982,
+    "route": 1.222,
+    "emit": 7.441
+   },
+   "cpu_total": 10.06,
+   "peak_rss_bytes": 385576960,
+   "name": "f3d_g6_15",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 15.706
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.362,
+    "load": 0.988,
+    "emit": 8.674
+   },
+   "cpu_total": 10.056,
+   "peak_rss_bytes": 382316544,
+   "name": "f3d_g6_15",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 15.706
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.368,
+    "load": 0.998,
+    "route": 1.284,
+    "emit": 7.376
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 382152704,
+   "name": "f3d_g6_18",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 18.28
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.371,
+    "load": 1.007,
+    "emit": 8.649
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 382877696,
+   "name": "f3d_g6_18",
+   "arm": "rup",
+   "wall": 10.19,
+   "f111_check_cpu": 18.28
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.382,
+    "load": 1.028,
+    "route": 1.364,
+    "emit": 7.251
+   },
+   "cpu_total": 10.06,
+   "peak_rss_bytes": 382922752,
+   "name": "f3d_g6_35",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 19.274
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.367,
+    "load": 1.035,
+    "emit": 8.613
+   },
+   "cpu_total": 10.055,
+   "peak_rss_bytes": 380706816,
+   "name": "f3d_g6_35",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 19.274
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.384,
+    "load": 1.056,
+    "route": 1.584,
+    "emit": 7.003
+   },
+   "cpu_total": 10.06,
+   "peak_rss_bytes": 383160320,
+   "name": "f3d_g8_14",
+   "arm": "split",
+   "wall": 10.2,
+   "f111_check_cpu": 28.861
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.358,
+    "load": 1.067,
+    "emit": 8.597
+   },
+   "cpu_total": 10.053,
+   "peak_rss_bytes": 382459904,
+   "name": "f3d_g8_14",
+   "arm": "rup",
+   "wall": 10.21,
+   "f111_check_cpu": 28.861
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.364,
+    "load": 1.001,
+    "route": 1.393,
+    "emit": 7.267
+   },
+   "cpu_total": 10.061,
+   "peak_rss_bytes": 382050304,
+   "name": "f3d_g6_16",
+   "arm": "split",
+   "wall": 10.2,
+   "f111_check_cpu": 32.867
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.361,
+    "load": 0.993,
+    "emit": 8.67
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 384053248,
+   "name": "f3d_g6_16",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 32.867
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.37,
+    "load": 1.073,
+    "route": 1.765,
+    "emit": 6.821
+   },
+   "cpu_total": 10.063,
+   "peak_rss_bytes": 381353984,
+   "name": "f3d_g8_18",
+   "arm": "split",
+   "wall": 10.22,
+   "f111_check_cpu": 36.008
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.373,
+    "load": 1.056,
+    "emit": 8.598
+   },
+   "cpu_total": 10.058,
+   "peak_rss_bytes": 382824448,
+   "name": "f3d_g8_18",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 36.008
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.352,
+    "load": 1.013,
+    "route": 1.529,
+    "emit": 7.137
+   },
+   "cpu_total": 10.062,
+   "peak_rss_bytes": 381599744,
+   "name": "f3d_g6_26",
+   "arm": "split",
+   "wall": 10.2,
+   "f111_check_cpu": 43.337
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.369,
+    "load": 0.991,
+    "emit": 8.668
+   },
+   "cpu_total": 10.063,
+   "peak_rss_bytes": 382816256,
+   "name": "f3d_g6_26",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 43.337
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.382,
+    "load": 1.024,
+    "route": 1.755,
+    "emit": 6.873
+   },
+   "cpu_total": 10.066,
+   "peak_rss_bytes": 382799872,
+   "name": "f3d_g8_39",
+   "arm": "split",
+   "wall": 10.22,
+   "f111_check_cpu": 50.868
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.353,
+    "load": 1.033,
+    "emit": 8.635
+   },
+   "cpu_total": 10.055,
+   "peak_rss_bytes": 380764160,
+   "name": "f3d_g8_39",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 50.868
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.367,
+    "load": 0.99,
+    "route": 1.644,
+    "emit": 7.029
+   },
+   "cpu_total": 10.066,
+   "peak_rss_bytes": 382824448,
+   "name": "f3d_g6_32",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 58.275
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.377,
+    "load": 0.986,
+    "emit": 8.664
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 382693376,
+   "name": "f3d_g6_32",
+   "arm": "rup",
+   "wall": 10.21,
+   "f111_check_cpu": 58.275
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.359,
+    "load": 1.049,
+    "route": 1.858,
+    "emit": 6.761
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 381620224,
+   "name": "f3d_g8_38",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 61.23
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.36,
+    "load": 1.04,
+    "emit": 8.622
+   },
+   "cpu_total": 10.053,
+   "peak_rss_bytes": 382562304,
+   "name": "f3d_g8_38",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 61.23
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.362,
+    "load": 1.085,
+    "route": 2.036,
+    "emit": 6.545
+   },
+   "cpu_total": 10.061,
+   "peak_rss_bytes": 381722624,
+   "name": "f3d_g8_36",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 63.931
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.359,
+    "load": 1.095,
+    "emit": 8.564
+   },
+   "cpu_total": 10.053,
+   "peak_rss_bytes": 383422464,
+   "name": "f3d_g8_36",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 63.931
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.369,
+    "load": 1.058,
+    "route": 2.065,
+    "emit": 6.541
+   },
+   "cpu_total": 10.068,
+   "peak_rss_bytes": 382222336,
+   "name": "f3d_g8_22",
+   "arm": "split",
+   "wall": 10.23,
+   "f111_check_cpu": 68.221
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.369,
+    "load": 1.062,
+    "emit": 8.589
+   },
+   "cpu_total": 10.053,
+   "peak_rss_bytes": 382164992,
+   "name": "f3d_g8_22",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 68.221
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.363,
+    "load": 0.994,
+    "route": 1.67,
+    "emit": 7.001
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 382640128,
+   "name": "f3d_g6_28",
+   "arm": "split",
+   "wall": 10.21,
+   "f111_check_cpu": 71.167
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.374,
+    "load": 0.994,
+    "emit": 8.654
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 380710912,
+   "name": "f3d_g6_28",
+   "arm": "rup",
+   "wall": 10.23,
+   "f111_check_cpu": 71.167
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.366,
+    "load": 1.067,
+    "route": 2.256,
+    "emit": 6.349
+   },
+   "cpu_total": 10.07,
+   "peak_rss_bytes": 383242240,
+   "name": "f3d_g8_9",
+   "arm": "split",
+   "wall": 10.25,
+   "f111_check_cpu": 72.072
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.385,
+    "load": 1.056,
+    "emit": 8.583
+   },
+   "cpu_total": 10.057,
+   "peak_rss_bytes": 383426560,
+   "name": "f3d_g8_9",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 72.072
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.367,
+    "load": 1.033,
+    "route": 2.061,
+    "emit": 6.566
+   },
+   "cpu_total": 10.061,
+   "peak_rss_bytes": 381546496,
+   "name": "f3d_g8_4",
+   "arm": "split",
+   "wall": 10.23,
+   "f111_check_cpu": 76.065
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.393,
+    "load": 1.031,
+    "emit": 8.596
+   },
+   "cpu_total": 10.054,
+   "peak_rss_bytes": 383803392,
+   "name": "f3d_g8_4",
+   "arm": "rup",
+   "wall": 10.42,
+   "f111_check_cpu": 76.065
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.381,
+    "load": 1.111,
+    "route": 2.275,
+    "emit": 6.263
+   },
+   "cpu_total": 10.063,
+   "peak_rss_bytes": 382885888,
+   "name": "f3d_g8_29",
+   "arm": "split",
+   "wall": 10.3,
+   "f111_check_cpu": 85.552
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.404,
+    "load": 1.102,
+    "emit": 8.52
+   },
+   "cpu_total": 10.059,
+   "peak_rss_bytes": 384380928,
+   "name": "f3d_g8_29",
+   "arm": "rup",
+   "wall": 10.23,
+   "f111_check_cpu": 85.552
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.367,
+    "load": 1.043,
+    "route": 2.338,
+    "emit": 6.283
+   },
+   "cpu_total": 10.066,
+   "peak_rss_bytes": 380968960,
+   "name": "f3d_g8_31",
+   "arm": "split",
+   "wall": 10.23,
+   "f111_check_cpu": 106.123
+  },
+  {
+   "outcome": "timeout:emit",
+   "cpu_by_stage": {
+    "import": 0.376,
+    "load": 1.034,
+    "emit": 8.612
+   },
+   "cpu_total": 10.055,
+   "peak_rss_bytes": 382152704,
+   "name": "f3d_g8_31",
+   "arm": "rup",
+   "wall": 10.2,
+   "f111_check_cpu": 106.123
+  }
+ ]
+}

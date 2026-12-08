@@ -11,7 +11,10 @@ same hash, printing one line per step:
     source refuted by the independent DPLL);
   * f7_states: F35's check re-run (forced weak lane rebuilt and refuted by
     the independent DPLL).
-Every UNSAT verdict of F75 must be matched by exactly one accepted check.
+Every UNSAT verdict of F75 must be matched by an accepted check. Verdicts are
+keyed by (panel, name): two pairs of selector inputs have identical sources
+(same hash), and a check of a source covers every verdict with that hash and
+step.
 
 Run from the repository root: python3 -m experiments.claude_f82_certificate_replay
 Written by Opus (Claude Opus 5.5) for todo.md task F82.
@@ -38,21 +41,26 @@ def read_rup(path):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    rows = {}
+    verdicts = {}
     for line in (F75.OUT / 'run.jsonl').read_text().splitlines():
         if line.startswith('{"panel"'):
             r = json.loads(line)
             if r['new'] and not r['truth']:
-                rows[r['sha256']] = r
-    assert len(rows) == 227
+                verdicts[(r['panel'], r['name'])] = r
+    assert len(verdicts) == 227
+    rows = {}                                   # sha -> one representative row (steps agree per sha)
+    for r in verdicts.values():
+        assert rows.setdefault(r['sha256'], r)['new_step'] == r['new_step']
     src = {x['sha256']: x for x in F75.inputs() if x['sha256'] in rows}
     done, lines = {}, Counter()
 
     def record(step, label, sha, ok, cpu):
-        assert sha in rows and rows[sha]['new_step'] == step, (label, sha)
-        assert sha not in done, ('duplicate', sha)
-        done[sha] = (label, ok)
-        lines[f'{label}|{"accepted" if ok else "REJECTED"}'] += 1
+        keys = [k for k, r in verdicts.items() if r['sha256'] == sha and r['new_step'] == step]
+        assert keys, (label, sha)
+        for k in keys:
+            assert k not in done, ('duplicate', k)
+            done[k] = (label, ok)
+            lines[f'{label}|{"accepted" if ok else "REJECTED"}'] += 1
         lines[f'{label}|cpu'] += cpu
 
     cnf_of = lambda sha: R.physical_normalize(src[sha]['raw'], Counter())
@@ -72,13 +80,13 @@ def main():
         with F42.both_sides():
             ok, _ = F74.check(cnf_of(c['sha256']), c['certificate'])
         record('f16_split', 'F74', c['sha256'], ok, process_time() - t0)
-    by_key = {(r['panel'], r['name']): sha for sha, r in rows.items()}
+    by_key = {k: r['sha256'] for k, r in verdicts.items()}
     for label, path, step in (('F45', 'claude-f45-rup-proofs', 'cycle_repair_router'),
                               ('F77', 'claude-f77-certification-audit', 'r1_separator')):
         for f in sorted((RES / path).glob('*.rup')):
             panel, name = f.stem.split('__', 1)
             sha = by_key.get((panel, name))
-            if sha is None or rows[sha]['new_step'] != step:
+            if sha is None or rows[sha]['new_step'] != step or (panel, name) in done:
                 continue
             t0 = process_time()
             cnf = [tuple(c) for c in cnf_of(sha)]
@@ -123,8 +131,8 @@ def main():
                 verdict, _, _ = F35.weak_replay(x['raw'], captured[0]) if captured else ('no_capture', 0, 0)
             record('f7_states', 'F35', sha, t['status'] == 'decided' and verdict in ('refuted', 'refuted_empty_clause'),
                    process_time() - t0)
-    missing = [rows[s]['name'] for s in rows if s not in done]
-    summary = dict(unsat_verdicts=len(rows), checked=len(done), accepted=sum(ok for _, ok in done.values()),
+    missing = [k for k in verdicts if k not in done]
+    summary = dict(unsat_verdicts=len(verdicts), checked=len(done), accepted=sum(ok for _, ok in done.values()),
                    missing=missing, by_label={k: (round(v, 1) if k.endswith('|cpu') else v)
                                               for k, v in sorted(lines.items())})
     (OUT / 'run.json').write_text(json.dumps(summary, indent=1))

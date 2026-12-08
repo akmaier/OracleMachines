@@ -73,12 +73,9 @@ def signed(raw, rng):
 
 
 def regular_graph(rng, v, d):
-    while True:
-        stubs = [x for x in range(v) for _ in range(d)]
-        rng.shuffle(stubs)
-        edges = [tuple(sorted(stubs[i:i + 2])) for i in range(0, len(stubs), 2)]
-        if all(a != b for a, b in edges) and len(set(edges)) == len(edges):
-            return edges
+    import networkx as nx
+    g = nx.random_regular_graph(d, v, seed=rng.randrange(10 ** 9))
+    return sorted(tuple(sorted(e)) for e in g.edges)
 
 
 def xor_clauses(vs, parity):

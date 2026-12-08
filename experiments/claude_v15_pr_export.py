@@ -24,8 +24,9 @@ o in {+,-}^g, a pure RUP proof from the ORIGINAL clauses follows:
   root:   L(empty) = the empty clause.
 Checked by F45's independent RUP checker on the original clauses only -- no
 router code, no kernels, no covers. Run on V2's 33 sources. Forgeries on the
-first: one leaf dropped; one merge lemma dropped; the root's last merge
-replaced by an unjustified empty clause -- each must be rejected.
+first: a leaf shortened by one port; the empty clause alone; an empty clause
+after an unjustified unit (a minus port asserted on) -- each must be rejected. Leaves whose O(o) is not
+UP-refuted are closed by a cover split of one group (orientation_proof).
 
 Run from the repository root: python3 -m experiments.claude_v15_pr_export
 Written by Opus (Claude Opus 5.5) for todo.md task V15.
@@ -130,16 +131,45 @@ def orientation_lists(cnf):
     return plus, minus
 
 
-def orientation_proof(cnf, plus, minus):
-    """RUP lines (tuples) ending with (), or None if some leaf is not UP-refuted."""
+def orientation_proof(cnf, plus, minus, covs=None):
+    """RUP lines (tuples) ending with (), or (None, leaf) if a leaf cannot be closed.
+
+    A leaf o whose O(o) is not UP-refuted is closed, if possible, by splitting one
+    group gi on its minimal covers X: lines L(o) v ports(X) (RUP), the group's port
+    clauses UP-derivable from the source (RUP), and F45's RUP proof of the covering
+    formula with every line widened by L(o); its last line is L(o).
+    """
+    from itertools import combinations
     src = [tuple(c) for c in cnf]
     g = len(plus)
     off = lambda o: [q for gi, x in enumerate(o) for q in (minus[gi] if x == '+' else plus[gi])]
-    lines = []
+    lines, closed = [], []
     for o in product('+-', repeat=g):
-        if up(src, {q: False for q in off(o)}) is not None:
+        L = tuple(sorted(set(off(o))))
+        base = {q: False for q in L}
+        if up(src, base) is None:
+            lines.append(L)
+            continue
+        done = False
+        for gi in range(len(covs or [])):
+            if not all(up(src, {**base, **{p: False for p in X}}) is None for X in covs[gi]):
+                continue
+            gp = sorted({p for X in covs[gi] for p in X})
+            derived = [(-a, -b) for a, b in combinations(gp, 2) if up(src, {a: True, b: True}) is None]
+            derived += [(-a,) for a in gp if up(src, {a: True}) is None]
+            cover_cls = [tuple(sorted(X)) for X in covs[gi]]
+            sub = F45.prove(derived + cover_cls)
+            if sub is None:
+                continue
+            for X in cover_cls:
+                lines.append(tuple(sorted(set(L) | set(X))))
+            lines.extend(derived)
+            lines.extend(tuple(sorted(set(c) | set(L), key=abs)) for c in sub)
+            closed.append((''.join(o), gi))
+            done = True
+            break
+        if not done:
             return None, ''.join(o)
-        lines.append(tuple(sorted(set(off(o)))))
     for j in range(g - 1, -1, -1):
         for o in product('+-', repeat=j):
             L = tuple(sorted(set(off(o))))
@@ -147,6 +177,7 @@ def orientation_proof(cnf, plus, minus):
                 lines.append(tuple(sorted(set(L) | {-m}, key=abs)))
             lines.append(L)
     assert lines[-1] == ()
+    orientation_proof.closed = closed
     return lines, None
 
 
@@ -163,8 +194,11 @@ def main():
         raw, cnf = V2.load(name)
         t0 = time.process_time()
         plus, minus = orientation_lists(cnf)
+        with F42.both_sides():
+            covs = F67.structure(cnf)[2]
         t1 = time.process_time()
-        proof, bad_leaf = orientation_proof(cnf, plus, minus)
+        orientation_proof.closed = []
+        proof, bad_leaf = orientation_proof(cnf, plus, minus, covs)
         t2 = time.process_time()
         row = dict(name=name, groups=len(plus), plus=[len(p) for p in plus], minus=[len(m) for m in minus],
                    lists_cpu=round(t1 - t0, 2), build_cpu=round(t2 - t1, 2))
@@ -178,13 +212,16 @@ def main():
             ok, why = F45.check(src, proof)
             t3 = time.process_time()
             row.update(outcome='accepted' if ok else f'rejected: {why}', lines=len(proof),
+                       leaves_closed_by_cover_split=orientation_proof.closed,
                        bytes=path.stat().st_size, check_cpu=round(t3 - t2, 2))
             if forged is None and ok:
-                leaves = 2 ** len(plus)
+                leaf = proof[0]
+                weaker = leaf[1:]                        # a stronger (shorter) leaf: must not be RUP
+                m0 = minus[g0][0] if (g0 := len(plus) - 1) >= 0 else None
                 forged = dict(
-                    leaf_dropped=F45.check(src, proof[1:])[0] is False,
-                    merge_lemma_dropped=F45.check(src, proof[:leaves] + proof[leaves + 1:])[0] is False,
-                    early_empty_clause=F45.check(src, proof[:leaves] + [()])[0] is False)
+                    shortened_leaf_rejected=F45.check(src, [weaker] + proof[1:])[0] is False,
+                    empty_clause_alone_rejected=F45.check(src, [()])[0] is False,
+                    unjustified_unit_rejected=F45.check(src, [(m0,), ()])[0] is False)
                 row['forgeries_rejected'] = forged
         rows.append(row)
         print(json.dumps(row), flush=True)

@@ -42,8 +42,8 @@ three-group tables.
   * **The cap is checked before F66's probes,** so pruning and collapse
     never run. The step declines, and the router then hits the budget.
   * On F18's family (2 covers per group) the cap first binds at g = 10
-    (1,024). Here it binds at g = 5 (512 joint covers would be reached by
-    2 · 4^4).
+    (1,024). Here it binds at g = 6. At g = 5, 2 · 4^4 = 512 equals the cap,
+    which the step still allows.
 * **The cap was never the real cost limit.** The real limit is the number
   of kernels built after pruning and collapse:
   * at g = 10 on F18's family, 32–480 of 1,024 (F76);

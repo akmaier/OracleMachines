@@ -74,8 +74,9 @@ those 15 pairs every lookup hit.
 * **Warm caching does not pay here.**
   * Warm and cold are within ±2 % in every order. Break-even ranges from
     2 queries to never, depending on order.
-  * The components are small (12–16 variables, boundary ≤ 2), so a table
-    costs about as much as building and verifying a key.
+  * Each boundary table has at most 4 entries (boundary ≤ 2), and DPLL
+    solves each entry quickly. A table therefore costs about as much as
+    building and verifying a key: about 0.3 s per source in both arms.
   * Different random bases share no components, so reuse is possible only
     between mates.
 * **Memory.**

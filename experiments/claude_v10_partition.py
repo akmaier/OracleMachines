@@ -10,8 +10,10 @@ and read the step counter it records; the cells are disjoint by
 construction because the route returns at the first decision.
 
 Census: every set of k distinct non-tautological clauses of width 1-3 over
-n variables, n = 1..3 with k <= 4 and n = 4 with k <= 3 (the empty clause
-set included; every variable need not occur). Truth by truth table. The
+n variables (k >= 1; every variable need not occur): n = 1..4 with k <= 4
+and n = 5 with k <= 3. Truth by truth table. Beyond the census, a seeded sample of 100
+uniform random 3-CNF per (n, ratio), n = 5..20, ratio 3.5 / 4.26 / 5.0, looks
+for the smallest complement member (truth by truth table). The
 census answers "does the union decide every CNF within these bounds?"
 exhaustively; outside the bounds the evidence is V3/V8's samples.
 
@@ -28,7 +30,8 @@ import experiments.claude_f114_union as F114
 from experiments.measure_cnf_one_type_repair import trial
 
 OUT = Path('experiments/results/claude-v10-partition')
-BOUNDS = ((1, 4), (2, 4), (3, 4), (4, 3))
+BOUNDS = ((1, 4), (2, 4), (3, 4), (4, 4), (5, 3))
+SAMPLE = [(n, ratio) for n in range(5, 21) for ratio in (3.5, 4.26, 5.0)]   # 100 random 3-CNF each
 
 
 def clauses(n):
@@ -66,6 +69,21 @@ def main():
         per_bound[f'n{n}_k<={kmax}'] = dict(b)
         cells.update(b)
         print(json.dumps({f'n{n}_k<={kmax}': dict(b)}), flush=True)
+    import random
+    rng = random.Random(20261208)
+    for n, ratio in SAMPLE:
+        b = Counter()
+        for _ in range(100):
+            F = [tuple(v if rng.random() < 0.5 else -v for v in rng.sample(range(1, n + 1), 3))
+                 for _ in range(round(ratio * n))]
+            truth = sat(F, n)
+            t = trial(F, truth, F114.route, cutoff=True)
+            b['decided' if t['answer'] is not None else t['status']] += 1
+            if t['answer'] is None:
+                complement.append(dict(n=n, clauses=[list(c) for c in F], truth=truth, status=t['status'],
+                                       cpu=round(t['cpu_seconds'], 4), sample=f'random_{ratio}'))
+        per_bound[f'sample_n{n}_r{ratio}'] = dict(b)
+        print(json.dumps({f'sample_n{n}_r{ratio}': dict(b)}), flush=True)
     complement.sort(key=lambda r: (sum(map(len, r['clauses'])), r['n'], r['clauses']))
     out = dict(bounds=BOUNDS, per_bound=per_bound, cells=dict(cells), complement_count=len(complement),
                cheapest_complement=complement[:10], cpu=round(time.process_time() - t0, 1))

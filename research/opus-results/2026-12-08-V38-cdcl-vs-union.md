@@ -23,7 +23,7 @@ Written by Opus (Claude Opus 5.5), 2026-12-08, for todo.md task V38.
 | V31 | best of F114, V16 and V21 |
 | V8's families | F114's route |
 
-## Results (2,174 inputs, 0 wrong)
+## Results (2,178 inputs, 0 wrong)
 
 | panel | both | CDCL only | union only | neither | CDCL faster / union faster (where both decide) |
 |---|---:|---:|---:|---:|---|
@@ -32,7 +32,7 @@ Written by Opus (Claude Opus 5.5), 2026-12-08, for todo.md task V38.
 | V16's chains (36) | 34 | 2 | 0 | 0 | 34 / 0 |
 | V3 (232) | 191 | **41** | 0 | 0 | 191 / 0 |
 | V31 (96) | 70 | **26** | 0 | 0 | 70 / 0 |
-| V8 (71) | 48 | 21 | **6** | 2 | 47 / 1 |
+| V8 (77) | 48 | 21 | **6** | 2 | 47 / 1 |
 | **all** | **1,890** | **280** | **6** | **2** | 1,836 / 45 |
 
 **Median CPU where both decide:** union 0.79 s, CDCL 0.006 s.

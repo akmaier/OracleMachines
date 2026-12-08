@@ -114,7 +114,9 @@ All SAT verdicts carry checked models.
   * **Locality.** A group's exclusions and diagonals depend only on its own
     forced cover. Checked per cover on 2,199 covers (F52). F66 confirmed
     2,706 / 2,706 pruned covers, and F73 found 0 mismatches across all
-    sibling covers on 33 inputs.
+    sibling covers on 33 inputs. Checked directly by
+    [F81](2026-12-08-F81-locality-check.md): 12,272 sampled (cover, group)
+    checks over all 153 split refutations, 0 mismatches.
   * **Certificates rely on it too.** The F67/F74 checkers re-verify the
     probes and the precondition, but rely on locality for the covers they
     prune and skip.

@@ -27,6 +27,7 @@ separator families (sepchain / portstar, unperturbed and perturbed).
 Comparator: F114's route alone (V8 / V13 rows, fresh runs for new sizes).
 
 Run from the repository root: python3 -m experiments.claude_v16_recursive_separators
+(--summarize rebuilds run.json from run.jsonl)
 Written by Opus (Claude Opus 5.5) for todo.md task V16.
 """
 from collections import Counter
@@ -252,18 +253,25 @@ def main():
             log.write(json.dumps(row) + '\n')
             log.flush()
             print(json.dumps(row), flush=True)
-            s[f'{x["family"]}|inputs'] += 1
-            s[f'{x["family"]}|f114_decided'] += base['decided']
-            s[f'{x["family"]}|new_decided'] += row['new']
-            s[f'{x["family"]}|gained'] += row['new'] and not base['decided']
-            s[f'{x["family"]}|lost'] += base['decided'] and not row['new']
-            if 'v1_check' in row:
-                s['v1_tables'] += 1
-                s['v1_accepted'] += row['v1_check'] == 'accepted'
+    summarize(rows)
+
+
+def summarize(rows):
+    s = Counter()
+    for row in rows:
+        base = row['f114']
+        s[f'{row["family"]}|inputs'] += 1
+        s[f'{row["family"]}|f114_decided'] += base['decided']
+        s[f'{row["family"]}|new_decided'] += row['new']
+        s[f'{row["family"]}|gained'] += row['new'] and not base['decided']
+        s[f'{row["family"]}|lost'] += base['decided'] and not row['new']
+        if 'v1_check' in row:
+            s['v1_tables'] += 1
+            s['v1_accepted'] += row['v1_check'] == 'accepted'
     firsts = {}
     for fam in ('chain_r4.4', 'chain_r3.2'):
         for tag, key in (('f114', lambda r: r['f114']['decided']), ('new', lambda r: r['new'])):
-            bad = sorted((r['size'] for r in rows if r['family'] == fam and not key(r)), default=None)
+            bad = sorted(r['size'] for r in rows if r['family'] == fam and not key(r))
             firsts[f'{fam}|{tag}_first_not_decided'] = bad[0] if bad else None
     out = dict(summary=dict(sorted(s.items())), first_not_decided=firsts)
     (OUT / 'run.json').write_text(json.dumps(dict(out, rows=rows), indent=1))
@@ -271,4 +279,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if '--summarize' in sys.argv:
+        summarize([json.loads(l) for l in (OUT / 'run.jsonl').read_text().splitlines()])
+    else:
+        main()

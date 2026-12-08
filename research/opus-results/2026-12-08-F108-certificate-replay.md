@@ -37,7 +37,8 @@ Written by Opus (Claude Opus 5.5), 2026-12-08. This follow-up was added after F1
 * **289 checked, 289 accepted, 0 missing.**
 * **Separator refutations.** None of these sources uses R1's
   `replay_refutation`, the checker V1 found to accept a forged separator
-  proof. R1's UNSAT verdicts in the union are covered here by F35 / F38 /
-  RUP certificates checked on the original clauses.
+  proof. R1's 27 UNSAT verdicts in F106 are covered by F77's saved RUP
+  proofs, checked on the original clauses with F45's checker (the F77 row
+  above).
 * **Next.** F115 extends this to F114's 292 verdicts with F113's compact
   certificates for f3d_g8_7, 23 and 25.

@@ -88,6 +88,9 @@ step:**
 All SAT verdicts carry checked models. **One command replays all 227:**
 `python3 -m experiments.claude_f82_certificate_replay`
 ([F82](2026-12-08-F82-certificate-replay.md), about 20 min).
+It reproduces in a 51 MB sparse clone with a fresh venv (networkx +
+z3-solver): 227 / 227. F75's union reproduces all 1,169 rows exactly
+([F86](2026-12-08-F86-clean-reproduction.md)).
 
 ## 5. Timing margins
 

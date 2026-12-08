@@ -1,12 +1,16 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-06. The investigation now studies finite, reusable
+Updated 2026-12-08. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
 [resource bounds](resource-bounds.md) and the measurements below.
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
+
+## December 8 priority after replaying the two frozen dispatchers
+
+Original-source proof cost and transfer beyond selectors now determine the next experiments. Shrinking 33 refutations from 22.1 MB to 2.7 MB left their exhaustive checker expensive. A five-clause SAT input exposes a boundary-domain error in the standalone separator proof checker. Opus will repair that path, measure generation and checking on one clock, and test fresh families and explicit complements. [Independent evidence](opus-results/2026-12-08-noon-review.md) · [Ten assignments and replenishment rule](../todo.md)
 
 ## December 7 priority after the separator holdout
 

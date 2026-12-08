@@ -1,0 +1,789 @@
+{
+  "selectors": [
+    [
+      "c1_route",
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "declined",
+        "port_without_demand"
+      ],
+      {
+        "recognition_literals": 3
+      }
+    ],
+    [
+      "c1_route",
+      [
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      [
+        "declined",
+        "port_without_demand"
+      ],
+      {
+        "recognition_literals": 3
+      }
+    ],
+    [
+      "c1_route",
+      [
+        [
+          7,
+          -12,
+          91
+        ]
+      ],
+      [
+        "declined",
+        "port_without_demand"
+      ],
+      {
+        "recognition_literals": 3
+      }
+    ],
+    [
+      "c3_route",
+      [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "declined",
+        "port_without_demand"
+      ],
+      {
+        "recognition_literals": 3
+      }
+    ],
+    [
+      "c3_route",
+      [
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      [
+        "declined",
+        "port_without_demand"
+      ],
+      {
+        "recognition_literals": 3
+      }
+    ],
+    [
+      "c3_route",
+      [
+        [
+          7,
+          -12,
+          91
+        ]
+      ],
+      [
+        "declined",
+        "port_without_demand"
+      ],
+      {
+        "recognition_literals": 3
+      }
+    ]
+  ],
+  "separator": [
+    {
+      "answer": true,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": {
+        "1": true,
+        "2": false,
+        "3": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        1
+      ],
+      "separator_clauses": 1,
+      "shuffle": null,
+      "table_rows": 3,
+      "truth": true,
+      "witness": "codex_unit_sat"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": {
+        "13": false,
+        "21": false,
+        "42": true
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        42
+      ],
+      "separator_clauses": 1,
+      "shuffle": 612383,
+      "table_rows": 3,
+      "truth": true,
+      "witness": "codex_unit_sat"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        true,
+        "separator_sat"
+      ],
+      "model": {
+        "22": false,
+        "23": false,
+        "34": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        23
+      ],
+      "separator_clauses": 1,
+      "shuffle": 1201,
+      "table_rows": 3,
+      "truth": true,
+      "witness": "codex_unit_sat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "1": false
+          },
+          "clause": [
+            1
+          ],
+          "kind": "separator_clause"
+        },
+        {
+          "boundary": {
+            "1": true
+          },
+          "clause": [
+            -1
+          ],
+          "kind": "separator_clause"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        1
+      ],
+      "separator_clauses": 2,
+      "shuffle": null,
+      "table_rows": 2,
+      "truth": false,
+      "witness": "codex_unit_unsat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "42": false
+          },
+          "clause": [
+            42
+          ],
+          "kind": "separator_clause"
+        },
+        {
+          "boundary": {
+            "42": true
+          },
+          "clause": [
+            -42
+          ],
+          "kind": "separator_clause"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        42
+      ],
+      "separator_clauses": 2,
+      "shuffle": 612383,
+      "table_rows": 2,
+      "truth": false,
+      "witness": "codex_unit_unsat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "23": false
+          },
+          "clause": [
+            23
+          ],
+          "kind": "separator_clause"
+        },
+        {
+          "boundary": {
+            "23": true
+          },
+          "clause": [
+            -23
+          ],
+          "kind": "separator_clause"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        23
+      ],
+      "separator_clauses": 2,
+      "shuffle": 1201,
+      "table_rows": 2,
+      "truth": false,
+      "witness": "codex_unit_unsat"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        true,
+        "separator_sat"
+      ],
+      "model": {
+        "1": true,
+        "2": true,
+        "3": false,
+        "4": false,
+        "5": false,
+        "6": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        2,
+        1
+      ],
+      "separator_clauses": 0,
+      "shuffle": null,
+      "table_rows": 8,
+      "truth": true,
+      "witness": "binary_cut_sat"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        true,
+        "separator_sat"
+      ],
+      "model": {
+        "15": false,
+        "28": false,
+        "31": false,
+        "51": false,
+        "58": false,
+        "74": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        74,
+        31
+      ],
+      "separator_clauses": 0,
+      "shuffle": 612383,
+      "table_rows": 8,
+      "truth": true,
+      "witness": "binary_cut_sat"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        true,
+        "separator_sat"
+      ],
+      "model": {
+        "28": false,
+        "34": true,
+        "35": false,
+        "58": false,
+        "60": false,
+        "68": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        34,
+        35
+      ],
+      "separator_clauses": 0,
+      "shuffle": 1201,
+      "table_rows": 8,
+      "truth": true,
+      "witness": "binary_cut_sat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "1": false,
+            "2": false
+          },
+          "component_variables": [
+            5,
+            6
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "1": true,
+            "2": false
+          },
+          "component_variables": [
+            5,
+            6
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "1": false,
+            "2": true
+          },
+          "component_variables": [
+            3,
+            4
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "1": true,
+            "2": true
+          },
+          "clause": [
+            -2,
+            -1
+          ],
+          "kind": "separator_clause"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        2,
+        1
+      ],
+      "separator_clauses": 1,
+      "shuffle": null,
+      "table_rows": 7,
+      "truth": false,
+      "witness": "binary_cut_unsat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "31": false,
+            "74": false
+          },
+          "clause": [
+            31,
+            74
+          ],
+          "kind": "separator_clause"
+        },
+        {
+          "boundary": {
+            "31": true,
+            "74": false
+          },
+          "component_variables": [
+            28,
+            58
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "31": false,
+            "74": true
+          },
+          "component_variables": [
+            15,
+            51
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "31": true,
+            "74": true
+          },
+          "component_variables": [
+            28,
+            58
+          ],
+          "kind": "component"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        74,
+        31
+      ],
+      "separator_clauses": 1,
+      "shuffle": 612383,
+      "table_rows": 7,
+      "truth": false,
+      "witness": "binary_cut_unsat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        "assertion",
+        "lifted model fails"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "34": false,
+            "35": false
+          },
+          "component_variables": [
+            60,
+            68
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "34": false,
+            "35": true
+          },
+          "component_variables": [
+            60,
+            68
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "34": true,
+            "35": false
+          },
+          "clause": [
+            -34,
+            35
+          ],
+          "kind": "separator_clause"
+        },
+        {
+          "boundary": {
+            "34": true,
+            "35": true
+          },
+          "component_variables": [
+            28,
+            58
+          ],
+          "kind": "component"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        34,
+        35
+      ],
+      "separator_clauses": 1,
+      "shuffle": 1201,
+      "table_rows": 7,
+      "truth": false,
+      "witness": "binary_cut_unsat"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        true,
+        "separator_sat"
+      ],
+      "model": {
+        "1": false,
+        "2": true,
+        "3": false,
+        "4": false,
+        "5": true,
+        "6": false,
+        "7": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        1
+      ],
+      "separator_clauses": 0,
+      "shuffle": null,
+      "table_rows": 4,
+      "truth": true,
+      "witness": "two_k4_one_vertex"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        true,
+        "separator_sat"
+      ],
+      "model": {
+        "105": false,
+        "137": false,
+        "17": false,
+        "19": true,
+        "46": false,
+        "52": false,
+        "91": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        137
+      ],
+      "separator_clauses": 0,
+      "shuffle": 612383,
+      "table_rows": 4,
+      "truth": true,
+      "witness": "two_k4_one_vertex"
+    },
+    {
+      "answer": true,
+      "frozen": [
+        true,
+        "separator_sat"
+      ],
+      "model": {
+        "105": true,
+        "110": true,
+        "125": true,
+        "21": false,
+        "45": false,
+        "58": false,
+        "60": false
+      },
+      "reason": "separator_sat",
+      "refutation": null,
+      "replayed": null,
+      "separator": [
+        60
+      ],
+      "separator_clauses": 0,
+      "shuffle": 1201,
+      "table_rows": 4,
+      "truth": true,
+      "witness": "two_k4_one_vertex"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        false,
+        "separator_unsat"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "1": false
+          },
+          "component_variables": [
+            2,
+            3,
+            4
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "1": true
+          },
+          "clause": [
+            -1
+          ],
+          "kind": "separator_clause"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        1
+      ],
+      "separator_clauses": 1,
+      "shuffle": null,
+      "table_rows": 3,
+      "truth": false,
+      "witness": "two_k4_one_vertex_unsat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        false,
+        "separator_unsat"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "137": false
+          },
+          "clause": [
+            137
+          ],
+          "kind": "separator_clause"
+        },
+        {
+          "boundary": {
+            "137": true
+          },
+          "component_variables": [
+            19,
+            52,
+            91
+          ],
+          "kind": "component"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        137
+      ],
+      "separator_clauses": 1,
+      "shuffle": 612383,
+      "table_rows": 3,
+      "truth": false,
+      "witness": "two_k4_one_vertex_unsat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        false,
+        "separator_unsat"
+      ],
+      "model": null,
+      "reason": "separator_unsat",
+      "refutation": [
+        {
+          "boundary": {
+            "60": false
+          },
+          "component_variables": [
+            45,
+            58,
+            105
+          ],
+          "kind": "component"
+        },
+        {
+          "boundary": {
+            "60": true
+          },
+          "clause": [
+            -60
+          ],
+          "kind": "separator_clause"
+        }
+      ],
+      "replayed": true,
+      "separator": [
+        60
+      ],
+      "separator_clauses": 1,
+      "shuffle": 1201,
+      "table_rows": 3,
+      "truth": false,
+      "witness": "two_k4_one_vertex_unsat"
+    },
+    {
+      "answer": false,
+      "frozen": [
+        null,
+        "no_separator"
+      ],
+      "model": null,
+      "reason": "empty_clause",
+      "refutation": [
+        {
+          "kind": "empty_clause"
+        }
+      ],
+      "replayed": true,
+      "separator": null,
+      "separator_clauses": 0,
+      "shuffle": null,
+      "table_rows": 0,
+      "truth": false,
+      "witness": "empty_clause"
+    }
+  ]
+}

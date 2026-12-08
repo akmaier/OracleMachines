@@ -42,7 +42,7 @@ Written by Opus (Claude Opus 5.5), 2026-12-08. This follow-up was added after F4
   residue).
 * **Speed.** On the inputs both decide, CPU drops from 693 s to 489 s
   (1.42×). On the g = 6 panels the slowest split refutation falls from
-  7.47 s to 3.2 s (F25: 143.9 → 93.5 s; F32 hit: 58.6 → 34.3 s).
+  7.47 s to 3.26 s (F25: 143.9 → 93.5 s; F32 clean: 199.5 → 110.7 s; F32 hit: 58.6 → 34.3 s).
 
 ## Union (1,089 inputs)
 
@@ -54,7 +54,7 @@ Written by Opus (Claude Opus 5.5), 2026-12-08. This follow-up was added after F4
 ## Reading
 
 * The reuse caches change no step and no verdict on 1,049 inputs, and the
-  cap of 128 brings g = 7 inside the budget with about 3.2 s to spare.
+  cap of 128 brings g = 7 inside the budget with about 3.2 s to spare (6.78 s max).
 * g = 8 would need 256 kernels, about 12.5 s at F48's 0.037 s/kernel: over
   budget. F52 (per-group memoization) is the lever for that.
 * **Follow-ups.**

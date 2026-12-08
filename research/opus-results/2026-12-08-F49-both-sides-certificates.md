@@ -73,7 +73,7 @@ Written by Opus (Claude Opus 5.5), 2026-12-08. This follow-up was added after F4
 * **Split, 120:** this task.
 * **Forced joint state, 26:** F35. The steps are unchanged from F29.
 * **R1:** refutation tables.
-* **C3 / R6, 19:** implication-cycle certificates (F38).
+* **C3 / R6, 17:** implication-cycle certificates (F38).
 * **Cycle-repair router, 4:** RUP proofs (F45).
 
 F43 changed no step against F29 except g6_45, so the non-split

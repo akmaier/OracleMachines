@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 7 December 2026}
+\date{8 November 2026; publication revision 8 December 2026}
 
 \begin{document}
 \maketitle
@@ -94,10 +94,10 @@ priorities and oversight.  GPT Astra denotes the OpenAI AI research collaborator
 used through Codex for literature work, implementation, automated experiments,
 analysis and manuscript drafting.  This is an AI-assisted research manuscript,
 submitted to the alphaXiv AI Track. The Claude Code assistant contributed
-probing controls, guarded repair and two-bit selector experiments, separator benchmarks and research notes.  Exact historical model versions are not
+probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{8bd1645e}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{945bd354}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23612,6 +23612,59 @@ A separate holdout tested decomposition across at most two separator variables. 
 
 On 32 fresh, signed, separator-bearing CNFs the previous two arms together decided ten. The separator arm decided all 32, adding 19 SAT and three UNSAT decisions. Adding three crossing clauses to each construction removed every gain. The separator arm also declined all 24 fresh random inputs and all 61 misses from the earlier historical and random panels. These charges allowed ten CPU seconds per arm per input. The holdout establishes a finite increase in original-source coverage. It gives neither a polynomial cost bound for the complete component solver nor a single-budget decision for the entire portfolio.
 \href{https://github.com/akmaier/OracleMachines/blob/8bd1645e/experiments/results/cnf-opus-dec07-review/replay.json}{Per-source decisions, independently replayed budgets and unresolved cases.}
+
+\subsection{How many distinct sources a frozen dispatcher decides}
+The next two frozen dispatchers saw 1,489 presentations of 1,480 distinct
+normalized CNFs. We regenerated each input, solved its original clauses
+independently, and checked each returned model against those clauses.
+Each dispatch had ten CPU seconds for recognition, unsuccessful attempts,
+solving and SAT model validation. The table counts a repeated normalized
+source once. Overlap is with the earlier recorded fallback on the same
+source. The fallback added zero decisions on its own.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{SAT sources} & \multicolumn{3}{c}{UNSAT sources} \\
+Dispatcher & Direct only & Overlap & Open & Direct only & Overlap & Open \\
+\midrule
+F106 & 665 & 417 & 74 & 252 & 35 & 37 \\
+F114 & 665 & 417 & 74 & 255 & 35 & 34 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Adding unit propagation before a terminal solver and raising the limit on
+surviving representative covers from 1,536 to 3,072 gained three original
+refutations. All three are dense generated selector instances. Among 87
+historical sources and four random controls, both dispatchers decided the same
+30 SAT sources and left 45 SAT and 16 UNSAT sources open. Thus the remaining
+108 sources in the full panel identify concrete limits to the measured union.
+The complement over arbitrary CNFs remains uncharacterized.
+\href{https://github.com/akmaier/OracleMachines/blob/945bd354/research/opus-results/2026-12-08-noon-review.md}{Source-level review and reproducible panel.}
+
+\subsection{What a smaller refutation costs to check}
+Of 6,758 selected terminal queries arising from surviving covers, unit
+propagation refuted 6,757. Refuting an original source also requires covering
+all joint cases and checking the substitutions used to represent them.
+Omitting a reproducible cover list reduced the combined size of 33 saved
+refutations from 22,098,495 to 2,700,083 bytes. All 33 passed independent
+replay. The checker still enumerates covers and solves representative
+terminals. On the submitting machine only nine of the 33 fit ten CPU seconds
+when adding route and replay times. On the reviewing machine 14 fit. Both
+sums omit proof generation. For one source, replay alone took 79 seconds on
+the reviewing machine.
+
+A five-clause SAT input exposes a separate condition for a separator
+certificate. Take $(x),(y),(x\lor z),(x\lor w),(x\lor y)$ and declare
+$x$ the separator. The first row excludes $x=0$ by $(x)$. A second row
+sets both $x=1$ and $y=0$ and cites $(y)$. The standalone checker accepts
+because both values of $x$ occur. Yet $x=y=1$ satisfies every clause.
+A sound check must establish coverage on the declared boundary and justify
+each entire cell. The live route returned a satisfying assignment on this
+example. Separate original-clause proofs passed replay on all 27 separator
+refutations in the archive.
+\href{https://github.com/akmaier/OracleMachines/tree/945bd354/experiments/results/cnf-opus-dec08-review}{Counterexample, source proofs and per-input costs.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

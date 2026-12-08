@@ -6,9 +6,10 @@ and diagonals depend only on its own cover (F81: 0 / 12,272 mismatches on
 the generators). Here that premise is attacked directly: each of F102's 40
 dense family-3 sources at g = 6 gets one coupling clause between a port p0
 of group 0 and a port p1 of group 1 (both from each group's first minimal
-cover), in two kinds:
-  neg  -- (-p0 v -p1): the two ports may not both be enabled;
-  pos  -- ( p0 v  p1): at least one is enabled.
+cover), or between demand (bit) variables x0, x1 of the two groups (x with
+an original row (-p v x) for a port p of the group), in four kinds:
+  neg / pos           -- (-p0 v -p1) / (p0 v p1) on the ports;
+  bits_neg / bits_pos -- (-x0 v -x1) / (x0 v x1) on the demand variables.
 Per input:
   * truth by Z3 on the original clauses;
   * locality: F81's check (probe references vs 16 random joint covers,
@@ -98,7 +99,15 @@ def main():
                 s['skipped_no_two_groups'] += 1
                 continue
             p0, p1 = covs[0][0][0], covs[1][0][0]
-            for kind, clause in (('neg', (-p0, -p1)), ('pos', (p0, p1))):
+            # demand (bit) variables of each group: x with an original row (-p v x) for a port p of the group
+            gp = [{p for c in covs[g] for p in c} for g in (0, 1)]
+            dem = [sorted({l for c in cnf0 if len(c) == 2 for a, l in ((c[0], c[1]), (c[1], c[0]))
+                           if -a in gp[g] and abs(l) not in gp[0] | gp[1]}, key=abs) for g in (0, 1)]
+            kinds = [('neg', (-p0, -p1)), ('pos', (p0, p1))]
+            if dem[0] and dem[1]:
+                x0, x1 = abs(dem[0][0]), abs(dem[1][0])
+                kinds += [('bits_neg', (-x0, -x1)), ('bits_pos', (x0, x1))]
+            for kind, clause in kinds:
                 raw = [tuple(c) for c in x['raw']] + [clause]
                 cnf = R.physical_normalize(raw, Counter())
                 truth = oracle(cnf)

@@ -65,7 +65,7 @@ Written by Opus (Claude Opus 5.5), 2026-12-08, for todo.md task V13.
   truths.
 * **The separator rule transfers up to 8 blocks or groups, in both
   presentations and on both truths.** Unperturbed sepchain k ≤ 8 and
-  portstar g ≤ 12 are decided in 54 of 56 sources, all by `r1_separator`.
+  portstar g ≤ 12 are decided in both presentations in 39 of 40 sources, all by `r1_separator`. The exception is one portstar_g12 UNSAT source, decided in one presentation only.
 * **It breaks at 16 blocks.** Near the threshold, sepchain_k16 (190
   variables) is decided in only 2 of 16 presentations, and k = 32 (382
   variables) in none. Almost all of these stop on the budget, not by
@@ -78,6 +78,6 @@ Written by Opus (Claude Opus 5.5), 2026-12-08, for todo.md task V13.
     would keep each component at one block.
 * **Perturbation.** With the separator invariant destroyed, the cycle
   router keeps most UNSAT decided at small sizes. **SAT is decided in both
-  presentations for only 2 of 22 perturbed SAT sources.**
+  presentations for only 2 of 24 perturbed SAT sources.**
 * **Presentation sensitivity persists** (9 SAT and 4 UNSAT sources decided
   in one presentation only), mostly in the cycle router, as in V3.

@@ -107,8 +107,9 @@ All SAT verdicts carry checked models.
   uniform random 3-CNF at clause ratio 3.9–4.6. The route declines them
   rather than timing out; a 60 s budget decides 0 / 20
   ([F65](2026-12-08-F65-residue-sixty.md); also F24, F26, F31).
-* **g ≥ 10.** F76 is measuring this now. The joint-cover count doubles per
-  group, and per-kernel cost grows about linearly in g (F62).
+* **g ≥ 10.** [F76](2026-12-08-F76-ten-groups.md) decides all 40 g = 10
+  inputs at cap 1024 (UNSAT 1.82–8.27 s). The worst case has under 2 s of
+  margin, so g = 10 is not frozen.
 * **Assumptions behind pruning and collapse:**
   * **Locality.** A group's exclusions and diagonals depend only on its own
     forced cover. Checked per cover on 2,199 covers (F52). F66 confirmed

@@ -72,7 +72,7 @@ def component_ports(ports, ids):
 def cached_bounds(ids, ports, work, *, excluded=None, templates=None, covered=False, completions=None,
                   repairs=None):
     mine = component_ports(ports, ids)
-    forced = frozenset(FORCE.get('ports', ())) & mine
+    forced = frozenset(FORCE.get('ports') or ()) & mine
     rule = (R.complete_template, R.preferred_template, R.misses_both)
     key = (id(ports), tuple(ids), forced, *map(id, rule), X.MINIMIZE['on'], covered,
            excluded is None, templates is None, completions is None, repairs is None)

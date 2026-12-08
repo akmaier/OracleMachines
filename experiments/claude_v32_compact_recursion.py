@@ -20,7 +20,9 @@ Lemmas are memoized by (component clauses, support): a repeated sub-problem
 emits nothing. Proof mode recurses down to components of <= 32 variables
 (swept 16 / 32 / 64 on 16-, 64- and 256-block chains: 32 and 16 give the
 same proofs, 64 gives 6x more lines at 64 blocks). At the root the support is empty and the lemma is ().
-Checked by V18's checker (and F45's on small cases).
+Checked by V18's checker. If the restricted-support proof is rejected, it is
+rebuilt with every path decision in each support (always sound: UP from all
+decisions regenerates the search's assignment) and checked again.
 Inputs: V16's 36 chains, V13's sepchain_k16 / k32 (unperturbed UNSAT).
 Comparator: V30.rprove (lines, CPU) where it finishes.
 
@@ -45,7 +47,8 @@ OUT = Path('experiments/results/claude-v32-compact-recursion')
 
 
 class Prover:
-    def __init__(self, src, max_cut=2):
+    def __init__(self, src, max_cut=2, restrict=True):
+        self.restrict = restrict
         self.src = [tuple(c) for c in src]
         self.by_var = {}
         for i, c in enumerate(self.src):
@@ -54,6 +57,8 @@ class Prover:
         self.lines, self.memo, self.meter, self.max_cut = [], {}, Counter(), max_cut
 
     def support(self, vars_c, assign):
+        if not self.restrict:                       # every decision on the path: always sound
+            return frozenset((v if b else -v) for v, b in assign.items())
         touched = {abs(l) for v in vars_c for i in self.by_var.get(v, ()) for l in self.src[i]}
         return frozenset((v if assign[v] else -v) for v in touched if v in assign)
 
@@ -128,9 +133,9 @@ class Prover:
         return U
 
 
-def prove(src, max_cut=2, small=32):
+def prove(src, max_cut=2, small=32, restrict=True):
     """Proof mode recurses down to components of <= `small` variables (V16 decides at 128)."""
-    p = Prover(src, max_cut)
+    p = Prover(src, max_cut, restrict)
     saved = V16.SMALL
     V16.SMALL = small
     try:
@@ -160,18 +165,26 @@ def main():
                 continue
             t0 = time.process_time()
             lines, meter = prove(src)
-            t1 = time.process_time()
             ok = V18.check(src, lines)[0] if lines else None
-            t2 = time.process_time()
+            mode = 'restricted'
+            if not ok:
+                lines, meter = prove(src, restrict=False)
+                ok = V18.check(src, lines)[0] if lines else None
+                mode = 'all_decisions'
+            t1 = time.process_time()
+            t2 = t1
             row = dict(name=x['name'], family=x['family'], variables=len({abs(l) for c in src for l in c}),
-                       lines=len(lines) if lines else None, build=round(t1 - t0, 2), check=round(t2 - t1, 2),
-                       accepted=ok, **dict(meter))
+                       lines=len(lines) if lines else None, build_and_check=round(t1 - t0, 2),
+                       mode=mode, accepted=ok, **dict(meter))
             rows.append(row)
             log.write(json.dumps(row) + '\n')
             log.flush()
             print(json.dumps(row), flush=True)
     s = Counter(accepted=sum(r['accepted'] is True for r in rows), inputs=len(rows))
-    s['within_10s_build_plus_check'] = sum(r['accepted'] is True and r['build'] + r['check'] <= 8 for r in rows)
+    s['restricted'] = sum(r['mode'] == 'restricted' and r['accepted'] is True for r in rows)
+    s['all_decisions_fallback'] = sum(r['mode'] == 'all_decisions' and r['accepted'] is True for r in rows)
+    s['build_and_check_max'] = max(r['build_and_check'] for r in rows)
+    s['within_8s'] = sum(r['accepted'] is True and r['build_and_check'] <= 8 for r in rows)
     (OUT / 'run.json').write_text(json.dumps(dict(summary=dict(s), rows=rows), indent=1))
     print(json.dumps(dict(s), indent=1))
 

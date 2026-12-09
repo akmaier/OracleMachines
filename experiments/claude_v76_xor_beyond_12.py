@@ -9,7 +9,7 @@ MAX_CLAUSES; split encodings (V45: chains of 3-XORs through auxiliaries) are
 covered by width 3 at any degree.
 Inputs: Tseitin on random d-regular graphs (networkx via V45.tseitin_d),
 odd total charge (UNSAT), d = 12, 13, 14, 15, 16 direct (v = 20, 40 while
-<= MAX_CLAUSES) and d = 16, 20, 24 split (v = 20, 40, 60); V38's 2,178
+<= MAX_CLAUSES) and d = 16, 20, 24 split (v = 20, 40, 60 where d < v); V38's 2,178
 inputs as false-positive controls (KMAX = 16). Comparator: V47 (KMAX = 12).
 
 Run from the repository root: python3 -m experiments.claude_v76_xor_beyond_12
@@ -53,7 +53,8 @@ def instances():
             out.append((f'direct_d{d}', v, V45.tseitin_d(rng, v, d, False)))
     for d in (16, 20, 24):
         for v in (20, 40, 60):
-            out.append((f'split_d{d}', v, V45.tseitin_d(rng, v, d, True)))
+            if d < v and (v * d) % 2 == 0:
+                out.append((f'split_d{d}', v, V45.tseitin_d(rng, v, d, True)))
     return out
 
 

@@ -57,9 +57,14 @@ copies.** Renamed + shuffled UNSAT goes 8 → 12. All 4 extra are bubble
 * On originals, V67's capacity step (V68's search) already decides what
   these sizes allow.
 
-**The remaining losses on originals** are 1 UNSAT (totalizer) and 1 SAT
-under both. They are near-limit inputs that the guard's 2 s V67 slice
-pushes over, as in W10.
+**Remaining losses: 4 inputs under both, against V67.**
+
+* 1 totalizer UNSAT original;
+* 1 SAT original;
+* 2 commander SAT inputs, renamed and renamed + shuffled.
+
+The likely cause is the guard's 2 s V67 slice pushing near-limit inputs
+over, as in W10. That was not verified per input.
 
 ## Consequence
 

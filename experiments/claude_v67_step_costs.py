@@ -90,6 +90,52 @@ def walk_route(raw, work):
     return True, {abs(l): val.get(abs(l), False) for c in raw for l in c}
 
 
+GATE = 0.8
+CAP_BUDGET = 2.0
+
+
+class Budget(Exception):
+    pass
+
+
+def capacity_shaped(cnf):
+    """Search gate (soundness-neutral): the fraction of pigeon variables (variables of all-positive clauses)
+    that occur positively in some other clause made only of pigeon variables. Capacity families with an
+    encoding have 0, with noise up to 0.64; F114's group sources have 1.0."""
+    pig = [c for c in cnf if len(c) >= 2 and all(l > 0 for l in c)]
+    pv = {l for c in pig for l in c}
+    if not pv:
+        return False
+    pos = {l for c in cnf if not (len(c) >= 2 and all(x > 0 for x in c)) and all(abs(x) in pv for x in c)
+           for l in c if l > 0}
+    return len(pos) / len(pv) <= GATE
+
+
+def capacity_route(raw, work):
+    """V74's capacity step behind the gate and a CPU budget (checked before every proof attempt)."""
+    import experiments.claude_v68_direct_proofs as V68
+    import experiments.claude_v74_single_clause_holes as V74
+    cnf = [tuple(c) for c in raw]
+    if not capacity_shaped(cnf):
+        work['v67_capacity_gated'] += 1
+        return None, None
+    deadline = time.process_time() + CAP_BUDGET
+    orig = V68.direct_proof
+
+    def bounded(*a, **k):
+        if time.process_time() > deadline:
+            raise Budget
+        return orig(*a, **k)
+    V68.direct_proof = bounded
+    try:
+        return V74.route(raw, work)
+    except Budget:
+        work['v67_capacity_budget'] += 1
+        return None, None
+    finally:
+        V68.direct_proof = orig
+
+
 def hall_route(raw, work):
     saved = V59.ROUNDS
     V59.ROUNDS = ROUNDS
@@ -108,11 +154,11 @@ def main():
     import experiments.claude_v54_shaped_hall as V54
     import experiments.claude_v70_robust_holes as V70
     OUT.mkdir(parents=True, exist_ok=True)
-    steps = (('hall', hall_route), ('capacity', V70.route))
+    steps = (('capacity', capacity_route),)
     items = [('v38', g, p, n, raw, t) for g, p, n, raw, t, *_ in V38.items()]
     items += [('v54', 'v54', f, f'{f}_{a}_{r}_{s}', raw, t) for f, a, r, s, raw, t in V54.instances() if t]
     rows = []
-    with open(OUT / 'step_costs.jsonl', 'w') as log:
+    with open(OUT / 'step_costs_gated.jsonl', 'w') as log:
         for src, g, p, n, raw, truth in items:
             row = dict(source=src, group=g, panel=p, name=n, truth=truth)
             for tag, r in steps:
@@ -131,7 +177,7 @@ def main():
                                      decided_sat=sum(r[tag] and r['truth'] for r in g),
                                      over_0_5s=sum(c > 0.5 for c in cpus), over_1s=sum(c > 1 for c in cpus),
                                      max=cpus[-1], median=cpus[len(cpus) // 2], total=round(sum(cpus), 1))
-    (OUT / 'step_costs.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
+    (OUT / 'step_costs_gated.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
     print(json.dumps(s, indent=1))
 
 

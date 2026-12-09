@@ -55,12 +55,13 @@ Each variant computes the group set, capped at 10 CPU s.
 
 **memo and closure+ do not help.**
 
-* Pairs rarely repeat across clauses, so caching saves nothing.
+* Caching saves nothing. The likely reason, not measured, is that pairs
+  rarely repeat across clauses.
 * closure+ falls back to the expensive test exactly where closure leaves
   pairs open, so its cost matches full.
 
-**short loses decisions (76 / 122).** V109's long element groups exceed 12
-literals.
+**short loses decisions (76 / 122).** Presumably groups longer than 12
+literals are needed; which ones was not examined.
 
 The "same as full" counts are taken only where both runs finished, which is
 why memo reads 206 rather than 212.

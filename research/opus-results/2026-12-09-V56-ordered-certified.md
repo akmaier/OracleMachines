@@ -61,14 +61,21 @@ The slowest decided input took 9.76 s.
 | inputs | count | cause |
 |---|---|---|
 | random 3-CNF, n = 200 / 250 (V42's four misses) and random 5-CNF, n = 50 | 5 | CDCL speed, as in V42 and V49 |
-| V54 SAT controls: a = 400 at every noise rate, a = 200 at 2–4 noise clauses per row | 13 | the Hall step spends its time on large satisfiable matching inputs before CDCL runs |
+| V54 SAT controls: a = 400 at every noise rate, a = 200 at 2–4 noise clauses per row | 13 | CDCL speed on large satisfiable matching instances; Hall declines them in ≤ 0.03 s (see the correction below) |
 
-The 13 SAT controls repeat V63's finding. Declining a large satisfiable
-matching instance costs the Hall search seconds. In V56 this is the
-two-order search: shaping, then keep-hubs, each followed by a full `find`.
-CDCL alone decides these instances: V54's controls were all decided by
-CDCL in V48's comparison runs. **V67 must bound the Hall step's work on
-inputs it declines.**
+**Correction, measured after a first draft blamed the Hall step.** I
+re-ran the 13 SAT controls outside the dispatch:
+
+* the two-order Hall step declines each of them in **0.01–0.03 s**;
+* **V36's CDCL alone decides only 1 of the 13** (`sat_200_4_0`, in 5.8 s)
+  within 10 s.
+
+So these are large satisfiable matching instances that pure-Python CDCL
+does not finish, the same speed limit as the random frontier. The Hall
+step is not the cause. V34 found that local search (WalkSAT, probSAT)
+solves SAT instances that the dispatch starved within milliseconds. V67
+therefore adds a short local-search slice before CDCL, with the model
+checked by `trial()`.
 
 ## Coverage notes
 
@@ -87,5 +94,5 @@ V56 is adopted as the **dispatch of record**, replacing V42:
 * it decides the families added since (Tseitin to width 12, Hall
   structures, literal counting) with certificates.
 
-Next is V67: V63's union Hall step, with the colouring part and a work
-bound, plus capacity Hall (V70).
+Next is V67: V63's union Hall step with the colouring part and a work
+bound, capacity Hall (V70), and a local-search slice for SAT.

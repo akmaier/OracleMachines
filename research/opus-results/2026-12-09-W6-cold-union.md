@@ -126,9 +126,14 @@ The extra end-to-end cost moves them over 10 s:
 * **standalone verification:** `wphp_sinz_3_32`, `wphp_adder_4_16`;
 * **cold route:** `a240_k3_n0_1_0`.
 
-All 12 V67 timeouts at the emit and verify stages are capacity or RUP
-certificates of large weak-PHP inputs. In every listed case, CDCL alone
-also timed out.
+There are 12 V67 timeouts at the emit and verify stages in all.
+
+* 6 are the weak-PHP and pigeonhole sources listed above.
+* 4 are `g10_*` verify timeouts.
+* 2 are V109's `q3_ladder_noise1_31` and its renamed copy, at emit.
+
+The last 6 were then certified by CDCL alone. For the 6 that stay open,
+CDCL alone also timed out.
 
 ## Scope
 

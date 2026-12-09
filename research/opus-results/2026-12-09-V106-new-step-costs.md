@@ -46,8 +46,8 @@ The decisions come from:
 
 ## Findings
 
-* **The RUP pre-pass is the most expensive recognizer by far.** It costs
-  about 10× the other three steps combined, with 959 inputs over 1 s and a
+* **The RUP pre-pass is the most expensive recognizer by far.** On V67's inputs it costs
+  about 3.8× the other three steps combined (6,005 s against 1,596 s), with 959 inputs over 1 s and a
   10.4 s maximum. It must be budgeted; V85 caps it, and W8 / W8b run it
   last in a 1 s slice. W16 measures cheaper variants.
 * **Ordering detection is not free.** 390 inputs take over 1 s, up to 4.0 s.

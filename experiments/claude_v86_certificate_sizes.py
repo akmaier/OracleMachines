@@ -48,11 +48,11 @@ def capacity_cert(cnf):
     saved = V74.capacity
     V74.capacity = V81.fast_capacity
     try:
-        cert = V74.find(cnf)
+        cert = V74.find(cnf, Counter())
     finally:
         V74.capacity = saved
     if cert is None:
-        cert = V74.find(cnf)
+        cert = V74.find(cnf, Counter())
     return cert
 
 

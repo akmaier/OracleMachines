@@ -66,7 +66,8 @@ Files, per source NAME (in one directory):
                     sum(+x for x, -x for -x) = 1 - #negated literals. With
                     coefficients c, all variable coefficients must vanish mod q
                     while the constant does not (sound for any q: the equations
-                    hold over the integers).
+                    hold over the integers). "rup_exclusions": true allows
+                    exclusions that are RUP with respect to the source.
     "linear_modq"   "q", "groups": [[lits], ...] (exactly-one groups, present
                     with all pairwise exclusions), "vertices": [[[group
                     indices], [[clause], ...]], ...] (listed clauses must be
@@ -438,10 +439,11 @@ def check_ek_xor(cset, groups):
     return True, None
 
 
-def check_eo_modq(cset, q, groups):
+def check_eo_modq(cnf, cset, q, groups, rup_exclusions=False):
     if not isinstance(q, int) or q < 2:
         return False, 'q must be an integer >= 2'
     acc, const = Counter(), 0
+    engine = None
     for g, c in groups:
         if not g or len({abs(l) for l in g}) != len(g) or not isinstance(c, int):
             return False, 'malformed group'
@@ -449,7 +451,11 @@ def check_eo_modq(cset, q, groups):
             return False, f'missing group clause {g[:8]}'
         for a, b in combinations(g, 2):
             if tuple(sorted((-a, -b))) not in cset:
-                return False, f'missing exclusion ({-a} {-b})'
+                if not rup_exclusions:
+                    return False, f'missing exclusion ({-a} {-b})'
+                engine = engine or RUP(cnf)
+                if not engine.implied((-a, -b)):
+                    return False, f'exclusion ({-a} {-b}) not RUP'
         for l in g:
             acc[abs(l)] = (acc[abs(l)] + c * (1 if l > 0 else -1)) % q
         const = (const + c * (1 - sum(l < 0 for l in g))) % q
@@ -538,7 +544,7 @@ def verify(cert_path):
     if kind == 'eo_xor':
         return check_eo_xor(cnf, cset, cert['groups'], bool(cert.get('rup_exclusions')))
     if kind == 'eo_modq':
-        return check_eo_modq(cset, cert.get('q'), cert['groups'])
+        return check_eo_modq(cnf, cset, cert.get('q'), cert['groups'], bool(cert.get('rup_exclusions')))
     if kind == 'linear_modq':
         return check_linear_modq(cset, cert)
     if kind == 'ek_xor':

@@ -28,6 +28,26 @@ Files, per source NAME (in one directory):
                     of pigeons into holes, impossible.) "counting" further
                     requires positive pigeons and holes partitioning them,
                     as in V41.
+    "capacity_hall"
+                    "pigeons": [[lits], ...], "holes": [{"lits": [...], "c": c,
+                    and one of: "subsets": true | "local": [[clause], ...] +
+                    "proof": [[lemma], ...] | "local": [...] + "ref": i}, ...],
+                    a hole may be marked "carrier": true. Pigeons as for
+                    "hall". A hole holds at most c true literals, justified
+                    by: (subsets) every (c+1)-subset of its literals has its
+                    negation clause in the source; (proof) every "local"
+                    clause is in the source and "proof" is a RUP refutation
+                    of local + an at-least-(c+1) counter over the hole's
+                    literals that THIS verifier builds on fresh variables
+                    (t[i][j] = at least j+1 of the first i+1 literals true;
+                    any assignment with c+1 true literals extends to it); or
+                    (ref) hole i carries a proof and both holes have the same
+                    canonical form (hole literals numbered in order, other
+                    variables by first occurrence in "local"), so their
+                    refutation problems are isomorphic. Every pigeon literal
+                    lies in a non-carrier hole and the non-carrier
+                    capacities sum to less than #pigeons. Carriers only hold
+                    proofs for "ref".
 Source clauses are compared after the router's normalization: literals
 deduplicated, tautologies dropped.
 
@@ -226,6 +246,79 @@ def check_pigeons(cnf, cset, kind, pigeons, holes):
     return True, None
 
 
+def at_least(lits, c, top):
+    """Verifier-built at-least-c over lits on fresh variables above top."""
+    n = len(lits)
+    t = [[top + i * c + j + 1 for j in range(c)] for i in range(n)]
+    out = [[t[n - 1][c - 1]], [-t[0][0], lits[0]]] + [[-t[0][j]] for j in range(1, c)]
+    for i in range(1, n):
+        out.append([-t[i][0], t[i - 1][0], lits[i]])
+        for j in range(1, c):
+            out += [[-t[i][j], t[i - 1][j], lits[i]], [-t[i][j], t[i - 1][j], t[i - 1][j - 1]]]
+    return out
+
+
+def canon(lits, local):
+    idx = {abs(l): i + 1 for i, l in enumerate(lits)}
+    sign = {abs(l): (1 if l > 0 else -1) for l in lits}
+    out = []
+    for c in local:
+        row = []
+        for l in c:
+            v = abs(l)
+            if v not in idx:
+                idx[v], sign[v] = len(idx) + 1, 1
+            row.append(idx[v] * sign[v] * (1 if l > 0 else -1))
+        out.append(tuple(row))
+    return len(lits), tuple(out)
+
+
+def check_capacity(cnf, cset, pigeons, holes):
+    seen = set()
+    for p in pigeons:
+        vs = {abs(l) for l in p}
+        if tuple(sorted(set(p))) not in cset or len(vs) != len(p) or vs & seen:
+            return False, f'bad pigeon {p[:8]}'
+        seen |= vs
+    covered, total = set(), 0
+    for i, h in enumerate(holes):
+        lits, c = h.get('lits'), h.get('c')
+        if not isinstance(c, int) or c < 1 or not lits or len({abs(l) for l in lits}) != len(lits):
+            return False, f'hole {i}: malformed'
+        if h.get('subsets'):
+            for s in combinations(lits, c + 1):
+                if tuple(sorted(-l for l in s)) not in cset:
+                    return False, f'hole {i}: missing subset clause'
+        elif 'proof' in h or 'ref' in h:
+            local = h.get('local') or []
+            if any(tuple(sorted(set(cl))) not in cset for cl in local):
+                return False, f'hole {i}: local clause not in source'
+            if 'proof' in h:
+                top = max([abs(l) for cl in local for l in cl] + [abs(l) for l in lits])
+                prob = normalize(local + at_least(list(lits), c + 1, top))
+                ok, why = check_rup(prob, h['proof'])
+                if not ok:
+                    return False, f'hole {i}: {why}'
+            else:
+                r = h['ref']
+                if not isinstance(r, int) or not 0 <= r < len(holes) or 'proof' not in holes[r] \
+                        or holes[r].get('c') != c or canon(holes[r]['lits'], holes[r].get('local') or []) != canon(lits, local):
+                    return False, f'hole {i}: bad reference'
+        else:
+            return False, f'hole {i}: no justification'
+        if h.get('carrier'):
+            if 'proof' not in h:
+                return False, f'hole {i}: carrier without proof'
+            continue
+        covered |= set(lits)
+        total += c
+    if any(l not in covered for p in pigeons for l in p):
+        return False, 'pigeon literal outside every hole'
+    if total >= len(pigeons):
+        return False, 'capacities not below #pigeons'
+    return True, None
+
+
 def verify(cert_path):
     cert_path = Path(cert_path)
     cert = json.loads(cert_path.read_text())
@@ -247,6 +340,8 @@ def verify(cert_path):
         return check_xor(cset, cert['equations'])
     if kind in ('counting', 'hall', 'lit_counting'):
         return check_pigeons(cnf, cset, kind, cert['pigeons'], cert['holes'])
+    if kind == 'capacity_hall':
+        return check_capacity(cnf, cset, cert['pigeons'], cert['holes'])
     return False, f'unknown kind {kind}'
 
 

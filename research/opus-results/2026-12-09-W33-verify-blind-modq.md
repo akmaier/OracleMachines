@@ -29,8 +29,10 @@ Each is written as `eo_modq` with `"rup_exclusions": true` and checked by
 * **228 / 228 reproduced, emitted and verified**, with 0 disagreements with
   the in-run check. Total standalone verification CPU: 9.6 s.
 * **Moduli:** q = 2 (91), 3 (54), 4 (14), 5 (47), 7 (22).
-  * The q = 2 certificates come from controls and parity-like inputs,
-    where the most common occurrence count is 2.
+  * The 91 q = 2 certificates come from V98 parity (30), controls (17),
+    V109 (16), fresh (16) and W21 (12).
+  * On the mod-q families, the first candidate modulus by occurrence
+    count was 2, and a mod-2 combination already refutes the input.
 
 ### Tamper suite: 813 mutated certificates, 792 rejected
 

@@ -76,6 +76,9 @@ def route_for(policy):
         W8b.modq_blind = make_step(policy)
         try:
             return W8b.route(raw, work)
+        except V93.Slice:                         # timer race: an inner slice expired inside an outer slice's
+            work['w39_slice_race'] += 1           # cleanup (the 'sequential' policy makes them coincide)
+            return None, None
         finally:
             W8b.modq_blind = saved
     return route
@@ -86,9 +89,12 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     xs = [('w35_fresh', n, raw, t) for g, f, n, raw, t in W35.items() if g == 'fresh']
     xs += [(g, n, raw, t) for g, p, n, raw, t in W8b.items() if g in ('v104', 'v109', 'fresh', 'control')]
-    rows = []
-    with open(OUT / 'run.jsonl', 'w') as log:
+    rows = [json.loads(l) for l in open(OUT / 'run.jsonl')] if (OUT / 'run.jsonl').exists() else []
+    done = {(r['group'], r['name']) for r in rows}
+    with open(OUT / 'run.jsonl', 'a') as log:
         for g, n, raw, t in xs:
+            if (g, n) in done:
+                continue
             cnf = [tuple(c) for c in raw]
             row = dict(group=g, name=n, truth=t)
             for pol in POLICIES:

@@ -157,5 +157,46 @@ def main():
     print(json.dumps(s, indent=1))
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and __import__('sys').argv[1:] != ['--decoys']:
     main()
+
+
+def decoy_main():
+    """Decoys: fresh exactly-one groups of sizes 2, 5, 7 over new variables, more numerous than the
+    real groups, so the blind policy scans wrong moduli first (appended after the main run)."""
+    from itertools import combinations
+    import experiments.claude_v117_tseitin_modq as V117
+    rng = random.Random(4005)
+    saved = V105.allowed_tuples
+    V105.allowed_tuples = V118.fast_allowed
+    rows = []
+    try:
+        for q, d in ((3, 5), (5, 3)):
+            for sat in (False, True):
+                raw = V117.tseitin_q(rng, 20, d, q, sat)
+                top = max(abs(l) for c in raw for l in c)
+                ngroups = sum(1 for g in V96.groups([tuple(c) for c in raw]))
+                for size in (2, 5, 7):
+                    for _ in range(ngroups + 5):
+                        vs = list(range(top + 1, top + size + 1))
+                        top += size
+                        raw.append(tuple(vs))
+                        raw += [(-a, -b) for a, b in combinations(vs, 2)]
+                for ren in (False, True):
+                    inp = V88.rename([tuple(c) for c in raw], f'w4d:{q}:{d}:{sat}') if ren else [tuple(c) for c in raw]
+                    row = dict(q=q, d=d, truth=sat, renamed=ren, candidates=candidates(inp))
+                    for tag, r in (('blind', blind_route), ('given', given_route(q))):
+                        t = V89.safe_trial(inp, sat, r)
+                        row[tag] = t['answer'] is not None
+                        row[f'{tag}_cpu'] = round(t['cpu_seconds'], 3)
+                        if tag == 'blind':
+                            row['tried'] = t['work'].get('w4_tried', 0)
+                    rows.append(row)
+                    print(json.dumps(row), flush=True)
+    finally:
+        V105.allowed_tuples = saved
+    (OUT / 'decoys.json').write_text(json.dumps(rows, indent=1))
+
+
+if __name__ == '__main__' and __import__('sys').argv[1:] == ['--decoys']:
+    decoy_main()

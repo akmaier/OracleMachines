@@ -1,0 +1,214 @@
+{
+ "summary": {
+  "negative_controls": {
+   "n": 15,
+   "old_accepted": 8,
+   "new_accepted": 0
+  },
+  "replay": {
+   "experiments/results/claude-v51-certificates/certs": {
+    "certificates": 752,
+    "old_verified": 752,
+    "new_verified": 752,
+    "lost": [],
+    "gained": [],
+    "old_cpu": 23.42,
+    "new_cpu": 22.88,
+    "kinds": [
+     "counting",
+     "hall",
+     "lit_counting",
+     "rup",
+     "xor"
+    ]
+   },
+   "experiments/results/claude-v79-v67-certificates/certs": {
+    "certificates": 1243,
+    "old_verified": 1243,
+    "new_verified": 1243,
+    "lost": [],
+    "gained": [],
+    "old_cpu": 79.07,
+    "new_cpu": 80.72,
+    "kinds": [
+     "capacity_hall",
+     "counting",
+     "hall",
+     "lit_counting",
+     "rup",
+     "xor"
+    ]
+   },
+   "experiments/results/claude-v97-eo-xor-certificates/certs": {
+    "certificates": 34,
+    "old_verified": 34,
+    "new_verified": 34,
+    "lost": [],
+    "gained": [],
+    "old_cpu": 0.1,
+    "new_cpu": 0.1,
+    "kinds": [
+     "eo_xor"
+    ]
+   },
+   "experiments/results/claude-v100-parity-certificates/certs": {
+    "certificates": 62,
+    "old_verified": 62,
+    "new_verified": 62,
+    "lost": [],
+    "gained": [],
+    "old_cpu": 1.99,
+    "new_cpu": 1.98,
+    "kinds": [
+     "ek_xor",
+     "eo_xor"
+    ]
+   },
+   "experiments/results/claude-v103-modq-certificates/certs": {
+    "certificates": 22,
+    "old_verified": 22,
+    "new_verified": 22,
+    "lost": [],
+    "gained": [],
+    "old_cpu": 1.23,
+    "new_cpu": 1.23,
+    "kinds": [
+     "eo_modq"
+    ]
+   },
+   "experiments/results/claude-v107-linear-certificates/certs": {
+    "certificates": 16,
+    "old_verified": 16,
+    "new_verified": 16,
+    "lost": [],
+    "gained": [],
+    "old_cpu": 0.58,
+    "new_cpu": 0.58,
+    "kinds": [
+     "linear_modq"
+    ]
+   },
+   "experiments/results/claude-v115-more-certificates/certs": {
+    "certificates": 92,
+    "old_verified": 92,
+    "new_verified": 92,
+    "lost": [],
+    "gained": [],
+    "old_cpu": 10.46,
+    "new_cpu": 10.23,
+    "kinds": [
+     "eo_modq",
+     "linear_modq",
+     "rup"
+    ]
+   }
+  }
+ },
+ "controls": [
+  {
+   "name": "lin_negated_overlap.cert.json",
+   "kind": "crafted forgery",
+   "old": false,
+   "new": false,
+   "new_reason": "groups must have pairwise disjoint variables"
+  },
+  {
+   "name": "lin_repeated_group.cert.json",
+   "kind": "crafted forgery",
+   "old": true,
+   "new": false,
+   "new_reason": "repeated group in a vertex"
+  },
+  {
+   "name": "lin_repeated_var.cert.json",
+   "kind": "crafted forgery",
+   "old": false,
+   "new": false,
+   "new_reason": "repeated variable inside a group"
+  },
+  {
+   "name": "nonbinary-rhs.cert.json",
+   "kind": "review counterexample",
+   "old": true,
+   "new": false,
+   "new_reason": "right-hand side 2 is not a bit"
+  },
+  {
+   "name": "nonbinary-rhs__renamed0.cert.json",
+   "kind": "signed renaming + shuffle",
+   "old": false,
+   "new": false,
+   "new_reason": "right-hand side 3 is not a bit"
+  },
+  {
+   "name": "nonbinary-rhs__renamed1.cert.json",
+   "kind": "signed renaming + shuffle",
+   "old": true,
+   "new": false,
+   "new_reason": "right-hand side 2 is not a bit"
+  },
+  {
+   "name": "nonbinary-rhs__renamed2.cert.json",
+   "kind": "signed renaming + shuffle",
+   "old": true,
+   "new": false,
+   "new_reason": "right-hand side 2 is not a bit"
+  },
+  {
+   "name": "shared-literal.cert.json",
+   "kind": "review counterexample",
+   "old": true,
+   "new": false,
+   "new_reason": "groups must have pairwise disjoint variables"
+  },
+  {
+   "name": "shared-literal__renamed0.cert.json",
+   "kind": "signed renaming + shuffle",
+   "old": true,
+   "new": false,
+   "new_reason": "groups must have pairwise disjoint variables"
+  },
+  {
+   "name": "shared-literal__renamed1.cert.json",
+   "kind": "signed renaming + shuffle",
+   "old": true,
+   "new": false,
+   "new_reason": "groups must have pairwise disjoint variables"
+  },
+  {
+   "name": "shared-literal__renamed2.cert.json",
+   "kind": "signed renaming + shuffle",
+   "old": true,
+   "new": false,
+   "new_reason": "groups must have pairwise disjoint variables"
+  },
+  {
+   "name": "xor_repeated_var.cert.json",
+   "kind": "crafted forgery",
+   "old": false,
+   "new": false,
+   "new_reason": "repeated variable"
+  },
+  {
+   "name": "xor_rhs_bool.cert.json",
+   "kind": "crafted forgery",
+   "old": false,
+   "new": false,
+   "new_reason": "right-hand side True is not a bit"
+  },
+  {
+   "name": "xor_rhs_minus1.cert.json",
+   "kind": "crafted forgery",
+   "old": false,
+   "new": false,
+   "new_reason": "right-hand side -1 is not a bit"
+  },
+  {
+   "name": "xor_var_zero.cert.json",
+   "kind": "crafted forgery",
+   "old": false,
+   "new": false,
+   "new_reason": "equation variables must be positive integers"
+  }
+ ]
+}

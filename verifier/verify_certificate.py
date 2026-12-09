@@ -14,7 +14,9 @@ Files, per source NAME (in one directory):
     "xor"           "equations": [[[v1, ..., vk], b], ...]. Each equation
                     x_v1 + ... + x_vk = b (mod 2) must be present in the
                     source as all 2^(k-1) clauses forbidding the wrong
-                    parity; the equations must sum to 0 = 1.
+                    parity; b must be 0 or 1 and the v_i positive and
+                    distinct (W1: with b = 2 no clause was required); the
+                    equations must sum to 0 = 1.
     "counting", "hall", "lit_counting"
                     "pigeons": [[lits], ...], "holes": [[lits], ...].
                     Pigeons are source clauses with pairwise disjoint
@@ -69,7 +71,9 @@ Files, per source NAME (in one directory):
                     hold over the integers). "rup_exclusions": true allows
                     exclusions that are RUP with respect to the source.
     "linear_modq"   "q", "groups": [[lits], ...] (exactly-one groups, present
-                    with all pairwise exclusions), "vertices": [[[group
+                    with all pairwise exclusions, with PAIRWISE DISJOINT
+                    variables -- W1: with a shared variable, one literal per
+                    group is not a Boolean assignment), "vertices": [[[group
                     indices], [[clause], ...]], ...] (listed clauses must be
                     source clauses), "terms": [{"kind": "edge"|"vertex",
                     "index", "coef": {lit: a}, "c", "mult"}, ...]. An edge term
@@ -239,6 +243,10 @@ def check_rup(cnf, proof):
 def check_xor(cset, equations):
     acc, rhs = set(), 0
     for vs, b in equations:
+        if b not in (0, 1) or isinstance(b, bool):
+            return False, f'right-hand side {b!r} is not a bit'
+        if any(not isinstance(v, int) or isinstance(v, bool) or v <= 0 for v in vs):
+            return False, 'equation variables must be positive integers'
         if len(set(vs)) != len(vs):
             return False, 'repeated variable'
         for mask in range(1 << len(vs)):
@@ -470,8 +478,17 @@ def check_linear_modq(cset, cert):
     if not isinstance(q, int) or q < 2:
         return False, 'q must be an integer >= 2'
     groups = [tuple(g) for g in cert['groups']]
+    seen_vars = set()
     for g in groups:
-        if tuple(sorted(set(g))) not in cset or len({abs(l) for l in g}) != len(g):
+        if any(not isinstance(l, int) or isinstance(l, bool) or l == 0 for l in g):
+            return False, 'malformed literal'
+        vs = {abs(l) for l in g}
+        if len(vs) != len(g):
+            return False, 'repeated variable inside a group'
+        if vs & seen_vars:
+            return False, 'groups must have pairwise disjoint variables'
+        seen_vars |= vs
+        if tuple(sorted(set(g))) not in cset:
             return False, f'missing group clause {list(g)[:8]}'
         for a, b in combinations(g, 2):
             if tuple(sorted((-a, -b))) not in cset:
@@ -485,6 +502,8 @@ def check_linear_modq(cset, cert):
                 return False, 'bad edge term'
         elif t['kind'] == 'vertex':
             gidx, local = cert['vertices'][t['index']]
+            if len(set(gidx)) != len(gidx):
+                return False, 'repeated group in a vertex'
             gs = [groups[i] for i in gidx]
             if 3 ** len(gs) > 6561 and max(len(g) for g in gs) ** len(gs) > 6561:
                 return False, 'vertex too large'

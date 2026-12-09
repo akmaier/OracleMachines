@@ -188,7 +188,12 @@ def find(cnf):
 def check(cnf, cert):
     cs = {frozenset(c) for c in cnf}
     groups = [tuple(g) for g in cert['groups']]
+    seen = set()                                   # W1: groups must have pairwise disjoint variables
     for g in groups:
+        vs = {abs(l) for l in g}
+        if len(vs) != len(g) or vs & seen:
+            return False
+        seen |= vs
         if frozenset(g) not in cs or any(frozenset((-a, -b)) not in cs for a, b in combinations(g, 2)):
             return False
     acc, const = Counter(), 0
@@ -201,6 +206,8 @@ def check(cnf, cert):
         else:
             gs, local = cert['vertices'][t['index']]
             gs = [tuple(g) for g in gs]
+            if len(set(gs)) != len(gs):
+                return False
             if any(tuple(g) not in groups for g in gs) or any(frozenset(c) not in cs for c in local):
                 return False
             if any(l not in {x for g in gs for x in g} for l in coef):

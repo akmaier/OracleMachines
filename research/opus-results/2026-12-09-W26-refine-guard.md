@@ -40,8 +40,8 @@ The inputs are W13's.
   * On shuffles it decides as many as W13 or more (717 against 709).
 * **The guard's decisions are exact on this panel:** 0 of 99 originals
   refined, 774 of 774 shuffles refined.
-* **Against W13:** W26 decides 13 inputs W13 does not and misses 4 that W13
-  decides, all among shuffles. The guard's dry pass costs time, and those
-  4 are near the limit.
+* **Against W13:** W26 decides 13 inputs W13 does not, 11 shuffles and 2
+  originals. It misses 4 that W13 decides, all shuffles near the limit,
+  where the dry pass costs time.
 * **Recommendation:** use W26, the guarded refinement, in the next freeze's
   capacity step. It pairs with V81's routine, as V93 / V85 already do.

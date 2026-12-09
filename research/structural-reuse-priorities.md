@@ -1,12 +1,16 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-08. The investigation now studies finite, reusable
+Updated 2026-12-09. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
 [resource bounds](resource-bounds.md) and the measurements below.
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
+
+## December 9 priority after the modular proof audit
+
+The strongest candidate for structural reuse is the local vertex equation on modular graph instances. Derivation enumerates local tuples, and many vertices have the same relation under a verified relabeling. V118 and W3 should charge discovery, verification, and lookup and try a deliberately different relation. W1 first addresses an invalid coefficient sum when two local groups share an indicator. Compare both the structural arm and the union with CDCL alone under one deadline, and charge discovering the modulus. [Reviewed cases](opus-results/2026-12-09-noon-review.md) · [Work queue](../todo.md)
 
 ## December 8 priority after replaying the two frozen dispatchers
 

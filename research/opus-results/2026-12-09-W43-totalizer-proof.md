@@ -15,7 +15,8 @@ accepts.**
 
 * One hole carries a RUP proof of O(k²m) = O(k³n) lines.
 * The other n − 1 holes cite it by `ref`.
-* The total size is O(k²n² + k³n).
+* The total size is O(k³n²), which is O(|F|): every hole's local clauses
+  are listed once, as they are in F.
 
 ## Setup
 
@@ -87,11 +88,11 @@ contradicts the encoder unit. R_root has k + 1 registers because m > k.
   encoder call in the same order, so `ref` is accepted.
 * **Size.**
   * There are m − 1 inner nodes.
-  * Each needs Σ_{l ≤ |R|} (min(l, |RA|) + 1) ≤ (k+1)(k+2) lines.
-  * So the proof has O(k²m) lines.
-  * The `ref` holes' local clauses total O(k²m · n) literals in the worst
-    case. O(k·m·n) holds when the per-node clause count is O(k), since a
-    node has at most (k+1)² clauses.
+  * Each needs Σ_{l ≤ |R|} (min(l, |RA|) + 1) ≤ (k+1)(k+2) lines, so the
+    proof has O(k²m) lines.
+  * Each node has at most (k+1)² encoder clauses, so a hole's local
+    clauses total O(k²m) literals, and n holes give O(k²mn) = O(k³n²).
+  * Those are exactly F's encoder clauses, so the certificate is O(|F|).
 
 ∎
 

@@ -132,6 +132,7 @@ def tamper(d):
 
 
 def main():
+    V62.PER_HOLE = 30.0                     # outside trial(): V66 found these holes within 10 s there
     d = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     d.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)

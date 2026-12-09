@@ -29,6 +29,7 @@ import experiments.claude_v72_heldout_encodings as V72
 import experiments.claude_v100_emit_parity as V100
 
 OUT = Path('experiments/results/w44-bubble-proof')
+STRUCTURAL = True      # part 2: exact structural wire map (part 1's sampled matching: run_sampled.json)
 
 
 def bubble_with_wires(vs, k, fresh):
@@ -80,6 +81,24 @@ def wire_map(vs, gates, k, rng):
     return W
 
 
+def structural_map(vs, gates, k):
+    """Exact wire map: gates are in creation order, pass p has n-1-p comparators.
+    W(j, p) = mx of pass p at step j-p-1 (j >= p+1); W(p, p) = mn of pass p-1 at step 0 (p >= 1); W(0, 0) = x_0."""
+    n = len(vs)
+    start, by = 0, {}
+    for p in range(k + 1):
+        cnt = n - 1 - p
+        by[p] = gates[start:start + cnt]
+        start += cnt
+    W = {(0, 0): vs[0]}
+    for p in range(k):
+        for j in range(p + 1, n):
+            W[(j, p)] = by[p][j - p - 1][2]
+        if p >= 1:
+            W[(p, p)] = by[p - 1][0][3]
+    return W
+
+
 def lemma_proof(vs, local, W, k):
     m = len(vs)
     top = max([abs(l) for c in local for l in c] + [abs(l) for l in vs])
@@ -88,8 +107,9 @@ def lemma_proof(vs, local, W, k):
     lines = []
     for i in range(m):
         for l in range(k):
-            if (i, l) in W and i >= l:
-                lines.append([-t[i][l], W[(i, l)]])
+            for l2 in range(l + 1):                 # monotone links: >= l+1 implies every lower pass's wire
+                if (i, l2) in W and i >= l:
+                    lines.append([-t[i][l], W[(i, l2)]])
         lines.append([-t[i][k]])
     lines.append([])
     return lines
@@ -108,7 +128,7 @@ def certificate(k, n, rng):
     raw = [tuple(p) for p in pigeons] + [tuple(c) for _, local, _ in holes for c in local]
     assert raw == [tuple(c) for c in V72.wphp(k, n, False, 'bubble')]
     vs0, local0, gates0 = holes[0]
-    W = wire_map(vs0, gates0, k, rng)
+    W = structural_map(vs0, gates0, k) if STRUCTURAL else wire_map(vs0, gates0, k, rng)
     proof = lemma_proof(vs0, local0, W, k)
     hs = [dict(lits=vs0, c=k, local=local0, counter='sequential', proof=proof)]
     hs += [dict(lits=vs, c=k, local=local, counter='sequential', ref=0) for vs, local, _ in holes[1:]]

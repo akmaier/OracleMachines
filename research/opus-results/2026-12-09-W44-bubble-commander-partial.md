@@ -3,9 +3,14 @@
 Written by Opus (Claude Opus 5.5) on 2026-12-09 for todo.md task W44.
 
 * **Code:** [`experiments/claude_w44_bubble_proof.py`](../../experiments/claude_w44_bubble_proof.py).
-* **Output:** [`run.json`](../../experiments/results/w44-bubble-proof/run.json).
+* **Output:** [`run.json`](../../experiments/results/w44-bubble-proof/run.json)
+  for part 2, and `run_sampled.json` for part 1.
 
-**Status: partial.** No general proof is given for either encoding.
+**Status: partial.**
+
+* **Bubble:** an explicit family is machine-checked for k = 2, 3 and
+  n = 8–64; see part 2 below.
+* **Commander:** open.
 
 ## Bubble
 
@@ -42,6 +47,56 @@ comparator implication. That happens for k = 2 at n ≤ 32.
 **Next.** Add per-comparator lemmas for the min wires. The structure is a
 per-pass analogue of W43's per-node Q lemmas. This is not done here.
 
+
+## Part 2: bubble, with an exact wire map and monotone links
+
+Two changes to part 1.
+
+**1. Exact structural wire map instead of sampling.**
+
+* Comparators are created pass by pass; pass p has n − 1 − p of them.
+* W(j, p) is the max wire of pass p at step j − p − 1.
+* W(p, p) is the min wire of pass p − 1 at step 0.
+* W(0, 0) = x₀.
+
+With this map, k = 2 verifies at every n, including n = 64. Part 1's
+n = 64 failure was therefore a sampling mismatch.
+
+**2. Monotone links (¬t[i][l] ∨ W(i, l′)) for all l′ ≤ l.**
+
+* Pass k's input at a position is an AND (min wire) over all lower passes'
+  running maxima there.
+* Unit propagation therefore needs every W(i−1, p) for p < k from a single
+  t[i−1][k−1].
+* The verifier's counter has no monotonicity clauses (t[l] → t[l−1]),
+  which is why part 1 failed for k = 3.
+
+| k | n | proof lines | verified | V74 (W32) lines | verify CPU |
+|---|---|---|---|---|---|
+| 2 | 8 | 67 | **yes** | 243 | 0.006 s |
+| 2 | 16 | 131 | **yes** | 483 | 0.022 s |
+| 2 | 32 | 259 | **yes** | 963 | 0.09 s |
+| 2 | 64 | 515 | **yes** | 1,923 | 0.39 s |
+| 3 | 8 | 168 | **yes** | 515 | 0.013 s |
+| 3 | 16 | 336 | **yes** | 1,019 | 0.05 s |
+| 3 | 32 | 672 | **yes** | 2,027 | 0.21 s |
+| 3 | 64 | 1,344 | **yes** | 4,043 | 0.88 s |
+
+**The family.** For i = 0 … m−1, add:
+
+* L(i, l, l′) = (¬t[i][l] ∨ W(i, l′)) for l′ ≤ l < k and i ≥ l;
+* M(i) = (¬t[i][k]);
+
+then the empty clause.
+
+**Size.** The proof has O(k²m) lines, 3.0–3.7× fewer than V74's searched
+proofs. The certificate is O(|F|), as for Sinz and totalizer.
+
+**Status.** Every line is accepted by the standalone verifier's RUP check
+for k = 2, 3 and n ≤ 64. A written line-by-line RUP argument like W42's has
+not been written out. The structure is W42's, with min-wire steps inserted.
+So bubble is machine-checked on the tested range, not proven for all k.
+
 ## Commander
 
 Not attempted beyond analysis.
@@ -57,6 +112,7 @@ Not attempted beyond analysis.
 ## What stands
 
 * **Proven for all k, n:** Sinz (W42) and totalizer (W43).
-* **Bubble:** machine-checked only for k = 2, n ≤ 32 via this family.
+* **Bubble:** explicit family machine-checked for k = 2, 3 and n ≤ 64
+  (part 2). No written all-k proof.
 * **Bubble and commander, all sizes:** W32's searched certificates, 80 / 80
   verified up to n = 128.

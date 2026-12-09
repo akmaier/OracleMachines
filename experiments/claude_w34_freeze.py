@@ -21,6 +21,9 @@ presentations (its generator); W27's 234 held-out presentations. Comparator: V85
 Run from the repository root:
   python3 -m experiments.claude_w34_freeze --freeze   (once; commit)
   python3 -m experiments.claude_w34_freeze
+Refrozen after W37's state leak: module-level patches (V74.find_pass via W13,
+V77.orientation, V105.allowed_tuples) now go through claude_safe_patch, which
+blocks SIGPROF while setting and restoring.
 Written by Opus (Claude Opus 5.5) for todo.md task W34.
 """
 from collections import Counter
@@ -39,7 +42,7 @@ from experiments.measure_cnf_one_bit_bounds import source_hash
 
 OUT = Path('experiments/results/w34-freeze')
 MANIFEST = OUT / 'manifest.json'
-ROUTE_FILES = list(json.loads(V85.MANIFEST.read_text())['route_files']) + [
+ROUTE_FILES = list(json.loads(V85.MANIFEST.read_text())['route_files']) + ['experiments/claude_safe_patch.py',
     'experiments/claude_w34_freeze.py', 'experiments/claude_w13_invariant_holes.py', 'experiments/claude_w26_refine_guard.py',
     'experiments/claude_w16_bounded_prepass.py', 'experiments/claude_w39_candidate_budget.py',
     'experiments/claude_w52_combined_rule.py', 'experiments/claude_w25_candidate_rule.py',
@@ -66,14 +69,11 @@ def oriented_capacity(raw, work):
     import experiments.claude_v94_canonical_orientation as V94
     import experiments.claude_w52_combined_rule as W52
     cnf = [tuple(c) for c in raw]
-    V77.orientation = W52.combined
-    try:
+    from experiments.claude_safe_patch import patched
+    with patched(V77, 'orientation', W52.combined):
         if V94.canonical(cnf):
             return None, None
         flip = W52.combined(cnf, True, False)
-    finally:
-        import experiments.claude_w25_candidate_rule as W25
-        V77.orientation = W25.ORIG
     if not flip:
         return None, None
     work['w34_oriented'] += 1
@@ -99,9 +99,10 @@ def steps():
 def route(raw, work):
     import experiments.claude_v105_tseitin_mod3 as V105
     import experiments.claude_v118_fast_local as V118
+    from experiments.claude_safe_patch import patched
     V85.V67.V41.SEEDS = V85.V67.SEEDS
-    saved = V105.allowed_tuples
-    V105.allowed_tuples = V118.fast_allowed
+    cm = patched(V105, 'allowed_tuples', V118.fast_allowed)
+    cm.__enter__()
     try:
         for name, r, budget in steps():
             if budget is None:
@@ -117,7 +118,7 @@ def route(raw, work):
         work['w34_slice_race'] += 1
         return None, None
     finally:
-        V105.allowed_tuples = saved
+        cm.__exit__(None, None, None)
 
 
 def items():

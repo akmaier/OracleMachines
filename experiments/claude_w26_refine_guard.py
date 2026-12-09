@@ -31,8 +31,9 @@ OUT = Path('experiments/results/w26-refine-guard')
 
 
 def recording_find_pass():
-    src = inspect.getsource(V74.find_pass)
+    src = inspect.getsource(W13.ORIGINAL_FIND_PASS)   # never the (possibly patched) current V74.find_pass
     old = "        vs, local = sorted(comp_vars[r]), comp_clauses.get(r)\n"
+    assert old in src
     src = src.replace(old, "        vs, local = sorted(comp_vars[r]), comp_clauses.get(r)\n"
                            "        _w26_record(vs, local)\n")
     return src

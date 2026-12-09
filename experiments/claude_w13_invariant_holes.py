@@ -80,8 +80,14 @@ def canonical_local(vs, local):
     return sorted(local, key=lambda c: tuple(sorted((col[abs(l)], l > 0) for l in c)))
 
 
+ORIGINAL_FIND_PASS = V74.find_pass          # captured at import: the patch is always built from V74's own source
+_PATCHED = []
+
+
 def patched_find_pass():
-    src = inspect.getsource(V74.find_pass)
+    if _PATCHED:
+        return _PATCHED[0]
+    src = inspect.getsource(ORIGINAL_FIND_PASS)
     old = "        vs, local = sorted(comp_vars[r]), comp_clauses.get(r)\n"
     assert old in src
     src = src.replace(old, "        vs = sorted(comp_vars[r])\n"
@@ -89,16 +95,19 @@ def patched_find_pass():
     ns = dict(V74.__dict__)
     ns['_w13_canonical_local'] = canonical_local
     exec(compile(src, V74.__file__, 'exec'), ns)
-    return ns['find_pass']
+    _PATCHED.append(ns['find_pass'])
+    return _PATCHED[0]
 
 
 class installed:
+    """Timer-safe (claude_safe_patch): a timeout inside the block cannot leave V74.find_pass patched."""
     def __enter__(self):
-        self.saved = V74.find_pass
-        V74.find_pass = patched_find_pass()
+        from experiments.claude_safe_patch import patched
+        self.cm = patched(V74, 'find_pass', patched_find_pass())
+        self.cm.__enter__()
 
     def __exit__(self, *a):
-        V74.find_pass = self.saved
+        return self.cm.__exit__(*a)
 
 
 def main():

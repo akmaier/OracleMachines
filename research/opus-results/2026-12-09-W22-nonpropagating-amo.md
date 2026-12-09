@@ -41,8 +41,10 @@ of a group's pair exclusions unit propagation derives.
 **The premise is necessary, and the adder encoding breaks it.**
 
 * The RUP pre-pass still finds 674–1,218 groups per adder input, but they
-  are groups among auxiliaries. No element group survives, because no pair
-  exclusion between block variables follows by unit propagation.
+  are mostly groups among auxiliaries. On the q = 3 UNSAT input, only 1 of
+  the 674 groups consists of block variables alone, against 41 element
+  groups. Pair exclusions between block variables do not follow by unit
+  propagation.
 * Even with q given, the modular certificate cannot be built.
 * Soundness is unaffected: the step declines.
 

@@ -274,9 +274,9 @@ def summarize():
              by_truth={str(t): dict(Counter(r['status'] for r in rows if r['truth'] == t)) for t in (True, False, None)},
              wrong=[r['id'] for r in rows if r['status'] == 'wrong'],
              rejected_attempts=sum(a['result'] == 'rejected' for r in rows for a in r['attempts']),
-             timeouts_by_stage=dict(Counter((a['route'], a.get('stage')) for r in rows for a in r['attempts']
+             timeouts_by_stage=dict(Counter(f"{a['route']}|{a.get('stage')}" for r in rows for a in r['attempts']
                                             if a['result'] == 'timeout')),
-             not_reproduced=dict(Counter((a['route'], a.get('step')) for r in rows for a in r['attempts']
+             not_reproduced=dict(Counter(f"{a['route']}|{a.get('step')}" for r in rows for a in r['attempts']
                                          if a['result'] == 'not_reproduced')))
     inf = [r for r in rows if r['sha256'] in f114]
     s['f114_overlap'] = dict(

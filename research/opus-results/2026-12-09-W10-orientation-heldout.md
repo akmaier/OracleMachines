@@ -58,10 +58,12 @@ pigeon-candidate rule misreads commander's implication clauses.
 **The guard did not prevent all losses on originals.**
 
 * UNSAT 24 → 21 and SAT 23 → 19.
-* 7 of the 9 losses against V67 are commander, and 2 are Sinz SAT.
-* These are inputs that V67 decides after its 2 s slice. The guard judged
-  them non-canonical (5 UNSAT and 6 SAT originals were oriented), and the
-  oriented route did not decide them in the remaining time.
+* 7 of the 9 losses against V67 are commander, all on the oriented
+  path. They were judged non-canonical, which W15 explains, and the oriented
+  route did not finish. V67 decides them in 3.5–7.7 s.
+* The other 2 are Sinz SAT originals on the canonical path. V67 needs
+  9.4–9.5 s for them, and the guard's 2 s slice overhead pushes them past
+  10 s.
 
 **Capacity alone decides 36 of 36 UNSAT originals, against V67's 24.** This
 confirms V93: in the dispatch, V67's capacity step should be V81's routine.

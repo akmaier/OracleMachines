@@ -58,6 +58,14 @@ Files, per source NAME (in one directory):
                     equations must sum to 0 = 1 (every variable an even number
                     of times, right-hand sides odd). Sound: a model satisfies
                     each group's equation, hence their sum.
+                    With "rup_exclusions": true, an exclusion may instead be
+                    RUP with respect to the source (encoded at-most-one).
+    "ek_xor"        "groups": [[[lits], k], ...]. Every group must be present
+                    as all (d-k+1)-subsets of its literals (at least k true)
+                    and all (k+1)-subsets of their negations (at most k
+                    true), so it implies XOR(lits) = k mod 2; negated
+                    literals move into the right-hand side; the equations
+                    must sum to 0 = 1.
 Source clauses are compared after the router's normalization: literals
 deduplicated, tautologies dropped.
 
@@ -368,8 +376,9 @@ def check_capacity(cnf, cset, pigeons, holes):
 
 
 
-def check_eo_xor(cset, groups):
+def check_eo_xor(cnf, cset, groups, rup_exclusions=False):
     acc, rhs = Counter(), 0
+    engine = None
     for g in groups:
         if len({abs(l) for l in g}) != len(g) or len(g) < 2:
             return False, 'malformed group'
@@ -377,10 +386,35 @@ def check_eo_xor(cset, groups):
             return False, f'missing at-least-one clause {g[:8]}'
         for a, b in combinations(g, 2):
             if tuple(sorted((-a, -b))) not in cset:
-                return False, f'missing exclusion ({-a} {-b})'
+                if not rup_exclusions:
+                    return False, f'missing exclusion ({-a} {-b})'
+                engine = engine or RUP(cnf)
+                if not engine.implied((-a, -b)):
+                    return False, f'exclusion ({-a} {-b}) not RUP'
         for l in g:
             acc[abs(l)] ^= 1
         rhs ^= 1 ^ (sum(l < 0 for l in g) & 1)
+    if any(acc.values()) or rhs != 1:
+        return False, 'equations do not sum to 0 = 1'
+    return True, None
+
+
+def check_ek_xor(cset, groups):
+    acc, rhs = Counter(), 0
+    for lits, k in groups:
+        d = len(lits)
+        if len({abs(l) for l in lits}) != d or not isinstance(k, int) or not 0 <= k <= d:
+            return False, 'malformed group'
+        for S in combinations(lits, d - k + 1):
+            if tuple(sorted(set(S))) not in cset:
+                return False, f'missing at-least clause {list(S)[:8]}'
+        if k + 1 <= d:
+            for S in combinations(lits, k + 1):
+                if tuple(sorted(-x for x in S)) not in cset:
+                    return False, f'missing at-most clause {[-x for x in S][:8]}'
+        for l in lits:
+            acc[abs(l)] ^= 1
+        rhs ^= (k + sum(l < 0 for l in lits)) & 1
     if any(acc.values()) or rhs != 1:
         return False, 'equations do not sum to 0 = 1'
     return True, None
@@ -408,7 +442,9 @@ def verify(cert_path):
     if kind in ('counting', 'hall', 'lit_counting'):
         return check_pigeons(cnf, cset, kind, cert['pigeons'], cert['holes'])
     if kind == 'eo_xor':
-        return check_eo_xor(cset, cert['groups'])
+        return check_eo_xor(cnf, cset, cert['groups'], bool(cert.get('rup_exclusions')))
+    if kind == 'ek_xor':
+        return check_ek_xor(cset, cert['groups'])
     if kind == 'capacity_hall':
         return check_capacity(cnf, cset, cert['pigeons'], cert['holes'])
     return False, f'unknown kind {kind}'

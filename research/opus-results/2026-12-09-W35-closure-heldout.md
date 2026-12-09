@@ -46,10 +46,15 @@ eo_modq step using W16's closure pre-pass (W19's "closure" arm). Each gets
 
 * By family, q = 7 Sinz and ladder are 0 / 4 in both arms. That is W8b's
   known residual, now also at larger n.
-* The misses at n = 201 are **quick declines** (0.6–0.9 s), not timeouts.
-  The blind step finds no candidate modulus whose certificate passes. Why
-  was not examined here; the candidate rule (at most 4 occurrence counts)
-  at this size is a plausible suspect.
+* **Correction (after W39's first measurement).** An earlier version of this
+  note called the misses quick declines (0.6–0.9 s), not timeouts. That was
+  read off the five smallest CPU values only.
+  * Of the 28 fresh UNSAT misses under closure, only **6 end within 0.9 s**.
+  * **22 take 2.2–4.1 s**, consistent with the blind step's equal per-candidate
+    slices expiring. The step's 4 s is shared among up to 4 candidate moduli.
+  * On `q7_sinz_101_0`, the elimination with the true q alone succeeds in
+    0.9 s and passes the in-run check. The blind step, called with its
+    default 2 s budget split four ways, declines. W39 follows this up.
 
 ## Conclusion
 
@@ -57,5 +62,5 @@ The closure pre-pass transfers to held-out encodings and sizes with no
 change in decisions and a 10–30 % CPU saving. Together with W19's control
 results, that supports it for the next freeze.
 
-The n = 201 declines are a separate gap of the blind modulus rule. W20's
-dummy-pair defeat is the same kind of gap.
+The n = 201 misses are a budget gap in the blind step's candidate
+slicing (W39), not a defect of closure.

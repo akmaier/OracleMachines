@@ -39,7 +39,9 @@ refinement always (W13), and with the guard (W26), at 10 CPU s each.
 ## Findings
 
 **The premise is false in general.** On the alternating originals the guard
-fires on all 6, and the refinement cannot reduce the classes. The overhead
+fires on all 6. By construction, the refinement cannot reduce the classes;
+the run's hole counter counts holes, not classes, so this was not measured
+directly. The overhead
 is about 1.7× V81's CPU, 2.8 → 4.8 s, the same order as W13's
 unconditional cost.
 
@@ -54,4 +56,5 @@ refinement would cost decisions as in W13 / W27.
 
 **Possible tightening (not tested).** Fire only if some pair of components
 with equal profiles also has equal hole-literal occurrence signatures after
-sorting. Reversed-order Sinz differs in where the register chain starts.
+sorting. The hypothesis is that reversed-order Sinz differs in where the register
+chain starts.

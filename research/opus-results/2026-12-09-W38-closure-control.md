@@ -42,8 +42,9 @@ per input that only joint propagation excludes. That is about 7 % of the
 pre-pass finds every element group, and only the full pre-pass decides.
 Soundness is unaffected, since closure only declines.
 
-**The same mechanism explains W19's control losses.** Those inputs carry
-exclusions that need both literals assumed together.
+**W19's control losses are consistent with the same mechanism.** Those
+inputs carry exclusions that need both literals assumed together. That these
+pairs are the ones the lost decisions needed was not checked.
 
 **Consequence.** In the next freeze, closure should not replace the full
 pre-pass outright.

@@ -48,8 +48,8 @@ Each cell gives inputs decided, then total CPU.
 
 **The other caps fail one way or the other.**
 
-* **cap2s** loses 6 controls: decisions that need the third or fourth
-  component.
+* **cap2s** loses 6 controls. Presumably those decisions need a third or
+  fourth component; this was not checked per input.
 * **cap2l**, largest first, loses W51's decoys again, because the decoy is
   the largest component.
 

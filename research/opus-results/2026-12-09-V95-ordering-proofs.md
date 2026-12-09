@@ -48,11 +48,11 @@ lemmas plus the empty clause, and V18 checks it.
 | 15 | 2,955 | 106, 0.03 s | 0.03 s | 5.4 s | declined |
 | 20 | 7,240 | 191, 0.10 s | 0.12 s | **budget** | declined |
 | 30 | 25,260 | 436, 0.59 s | 0.60 s | budget | declined |
-| 40 | 59,320 | 781, 1.79 s | 2.06 s | budget | declined |
-| 60 | 205,380 | 1,771, 9.03 s | **budget** | budget | declined (CDCL budget too) |
+| 40 | 60,880 | 781, 1.79 s | 2.06 s | budget | declined |
+| 60 | 208,920 | 1,771, 9.03 s | **budget** | budget | declined (CDCL budget too) |
 
 * **The direct proof decides every instance up to n = 60.** The one
-  exception is the renamed n = 60 copy, where V18's check of a 205k-clause
+  exception is the renamed n = 60 copy, where V18's check of a 209k-clause
   input under a fresh renaming pushes it past 10 s. CDCL stops at n = 15.
 * **Renaming does not matter**: CPU and proof size are the same.
 * **No false positives.** The detector matches **0** of V38's 2,178

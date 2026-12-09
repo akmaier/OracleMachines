@@ -63,8 +63,8 @@ Sinz 8, ladder 8, commander 12, binary 12, product 12.
   more, 62 / 90, at about 30 % more CPU.
   * q = 7 at n ≥ 251 stays 0 in every arm.
   * q = 5 at n = 301 needs the larger slice.
-  * Elimination mod q over thousands of groups is the cost that grows
-    with n and q.
+  * The likely cost driver is elimination mod q over thousands of groups.
+    That was not profiled.
 * **Recommendation:** sequential budgeting in the next freeze. Raise the
   step's slice to 6 s only if the route's total budget allows it. In V85,
-  the slices before the final CDCL step already add up to 9.5 s.
+  the slices before the final CDCL step already add up to 8.5 s.

@@ -60,12 +60,13 @@ Files, per source NAME (in one directory):
                     each group's equation, hence their sum.
                     With "rup_exclusions": true, an exclusion may instead be
                     RUP with respect to the source (encoded at-most-one).
-    "eo_modq"       "q": prime q, "groups": [[[lits], c], ...]. Every group is
+    "eo_modq"       "q": an integer q >= 2, "groups": [[[lits], c], ...]. Every group is
                     a unit clause or an at-least-one clause with all pairwise
                     exclusions, so every model satisfies the integer equation
                     sum(+x for x, -x for -x) = 1 - #negated literals. With
                     coefficients c, all variable coefficients must vanish mod q
-                    while the constant does not.
+                    while the constant does not (sound for any q: the equations
+                    hold over the integers).
     "ek_xor"        "groups": [[[lits], k], ...]. Every group must be present
                     as all (d-k+1)-subsets of its literals (at least k true)
                     and all (k+1)-subsets of their negations (at most k
@@ -427,8 +428,8 @@ def check_ek_xor(cset, groups):
 
 
 def check_eo_modq(cset, q, groups):
-    if not isinstance(q, int) or q < 2 or any(q % p == 0 for p in range(2, int(q ** 0.5) + 1)):
-        return False, 'q must be prime'
+    if not isinstance(q, int) or q < 2:
+        return False, 'q must be an integer >= 2'
     acc, const = Counter(), 0
     for g, c in groups:
         if not g or len({abs(l) for l in g}) != len(g) or not isinstance(c, int):

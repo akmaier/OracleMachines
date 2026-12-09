@@ -43,8 +43,9 @@ representative per isomorphism class (W12).
   * two V69 timetabling inputs, H ≈ 240.
 
   Each was decided at 2.2–7.1 s by the fixed arm.
-* With H counted correctly, over all recognized hole components, the
-  budgets would have been 2–8 s. The idea was not tested.
+* With H counted over all recognized hole components, the budgets would
+  have been larger; how much was not measured. The idea itself was not
+  tested.
 
 **W5's comparison was also not like for like.** Its "capacity alone"
 decides 32 of 47 UNSAT misses, but that arm was V81: greedy start plus

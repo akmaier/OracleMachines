@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 8 December 2026}
+\date{8 November 2026; publication revision 9 December 2026}
 
 \begin{document}
 \maketitle
@@ -94,10 +94,10 @@ priorities and oversight.  GPT Astra denotes the OpenAI AI research collaborator
 used through Codex for literature work, implementation, automated experiments,
 analysis and manuscript drafting.  This is an AI-assisted research manuscript,
 submitted to the alphaXiv AI Track. The Claude Code assistant contributed
-probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions and research notes.  Exact historical model versions are not
+probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{945bd354}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{bdb99cff}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23665,6 +23665,67 @@ each entire cell. The live route returned a satisfying assignment on this
 example. Separate original-clause proofs passed replay on all 27 separator
 refutations in the archive.
 \href{https://github.com/akmaier/OracleMachines/tree/945bd354/experiments/results/cnf-opus-dec08-review}{Counterexample, source proofs and per-input costs.}
+
+\subsection{Which rule closed the preceding frontier?}
+A later frozen dispatcher combines structural counting and parity tests
+with conflict-driven clause learning (CDCL). The recorded run on 3,023
+presentations contains 2,984 distinct normalized sources. It decided
+1,658 of 1,716 SAT sources and 1,221 of 1,268 UNSAT sources. Repeated
+hashes agree on both truth and decision status. The remaining 105 sources
+comprise 58 SAT and 47 UNSAT instances. These are counts on the measured
+panel. They leave the coverage of unrestricted inputs open.
+
+The earlier 1,480 distinct sources occur inside this panel. On a fresh
+ten-CPU-second replay, the dispatcher closed all 108 formerly open sources.
+Every one reached CDCL. It returned models on 74 and refutations on 34.
+We checked the models on the original clauses and independently replayed
+the returned refutations. Closing this particular frontier therefore
+measures what a general solver adds to the portfolio. It yields no new
+structural recognition claim for those 108 sources.
+\href{https://github.com/akmaier/OracleMachines/blob/bdb99cff/research/opus-results/2026-12-09-noon-review.md}{Matched source replays and remaining cases.}
+
+The 33 compact cover proofs of the preceding revision also received a
+cold end-to-end test. Including process startup, routing, emission,
+writing, reloading and proof checking under ten CPU seconds, eight sources
+finished on the review machine and one on the submitting machine.
+The original-clause tree-search prover finished none in either run.
+In the review, the other 25 compact attempts timed out during emission
+(20) or checking (five). A proof's size alone predicts neither the cost
+of obtaining it nor the number of sources that can be certified.
+
+\subsection{Where modular structure gives a separate gain}
+Consider a connected graph with an edge value in $\mathbb Z_q$ and a
+specified net charge at each vertex. Interpret each edge with opposite
+signs at its two endpoints. Summing the vertex equations gives zero on
+the left. A nonzero total charge is therefore an UNSAT certificate.
+If the charges sum to zero, setting the non-tree flows to zero and
+balancing the vertices from the leaves of a spanning tree constructs a
+solution. The CNF uses exactly one indicator per selected edge value
+and clauses excluding forbidden local tuples.
+
+We replayed all four 20-vertex settings in the higher-degree panel:
+$(q,d)=(3,5),(3,6),(5,3),(5,4)$, with one source of each verdict
+per setting. The modular arm received $q$. It refuted all four
+unbalanced sources within two CPU seconds each on the review machine.
+The comparison CDCL arm exhausted its ten CPU seconds on each.
+For each balanced control we constructed a tree-flow model and checked
+every original clause. CDCL also found four models, and the modular
+refutation arm declined all four. This establishes a structural advantage
+with the supplied modulus on these inputs. Inferring the modulus and
+comparing the complete dispatch under one deadline remain open.
+
+A local equation must count each true Boolean indicator with its declared
+coefficient. Consider the exactly-one groups $(x,a)$ and $(x,b)$ with the
+source unit $(x)$. Their joint solution selects $x$ twice in the tuple but
+sets only one Boolean variable $x$ to true. A tuple sum can therefore
+validate the spurious equation $x=2\pmod 3$. Together with $x=1$ it
+gives a false contradiction. The standalone checker accepted this input
+even though $x=1,a=b=0$ satisfies its source. For the 34 regenerated
+random linear certificates, a separate check established disjoint
+variable domains within every local term, evaluated 16,770 admissible
+tuples using their Boolean assignments, and verified the final modular
+contradictions. The four graph refutations above also passed that check.
+\href{https://github.com/akmaier/OracleMachines/tree/bdb99cff/experiments/results/cnf-opus-dec09-review}{Counterexamples, proof audits and timing evidence.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

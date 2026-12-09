@@ -23,7 +23,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-09 for todo.md task W12.
   * The shuffles are **5–10× slower** than the original. Examples: Sinz
     k = 3, n = 32 takes 0.30 s against 7.2–7.8 s; bubble k = 4, n = 16
     takes 0.31 s against 4.7–4.8 s.
-  * **25 of 75 originals that are decided** become **0 of 10 decided** on
+  * **18 of the 73 originals that are decided** become **0 of 10 decided** on
     every shuffle. These are the larger sizes: n = 32 for most encodings,
     n = 16 for subset k = 2, adder k ≥ 3 and commander k = 4, and n = 8
     for subset k = 3.

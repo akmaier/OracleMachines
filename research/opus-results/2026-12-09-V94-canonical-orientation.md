@@ -54,9 +54,11 @@ presentation.
   * Sinz, 6;
   * subset, 4;
   * SAT siblings, 8.
-* **Originals: −14 decided.** All are originals judged *non-canonical* and
-  then oriented into a timeout. V67 decides them in 0.2–3.4 s.
-  * `wphp_commander`, 9 losses, plus 1 SAT sibling;
+* **Originals: −14 net.** 15 are lost and 1 is gained (`wphp_sinz_sat_3_32`).
+  Every loss is an original judged *non-canonical* and then oriented into a
+  timeout. V67 decides them in 0.2–3.4 s.
+  * `wphp_commander`, 9 UNSAT losses, plus the SAT sibling
+    `wphp_commander_sat_3_32`;
   * `sched_sinz` (2), `sched_commander` (2) and `sched_subset` (1).
   * The commander encoding's group clauses, and the scheduling families'
     job clauses mixed with auxiliaries, still produce candidates whose

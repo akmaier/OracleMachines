@@ -31,8 +31,8 @@ Each is written as `eo_modq` with `"rup_exclusions": true` and checked by
 * **Moduli:** q = 2 (91), 3 (54), 4 (14), 5 (47), 7 (22).
   * The 91 q = 2 certificates come from V98 parity (30), controls (17),
     V109 (16), fresh (16) and W21 (12).
-  * On the mod-q families, the first candidate modulus by occurrence
-    count was 2, and a mod-2 combination already refutes the input.
+  * On the mod-q families, the first candidate whose certificate passed
+    was 2: a mod-2 combination already refutes those inputs.
 
 ### Tamper suite: 813 mutated certificates, 792 rejected
 

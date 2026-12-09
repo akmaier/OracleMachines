@@ -56,8 +56,8 @@ Each cell gives inputs judged canonical, then decided by V67, then by V94.
     binary implication clauses between auxiliaries, such as (−37 ∨ 44) in
     commander or the decoy pairs.
 * **False "canonical".** Pigeon-negated order and adder inputs are judged
-  canonical. No candidate is found, because their encoders use pigeon
-  variables in both signs more than once. So the orientation that would be
+  canonical. V77's step flips nothing on them: pigeon_flips = 0 for both encodings.
+  Why no candidate qualifies there was not examined. So the orientation that would be
   needed is never applied, and they stay at 3 / 8 and 2 / 8.
 * **Where the test fires correctly, orientation works.** On pigeon-negated
   Sinz, totalizer and bubble inputs, V94 decides 24 of 24, against 11 for

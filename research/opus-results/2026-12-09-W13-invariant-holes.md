@@ -46,7 +46,7 @@ and checked by `verifier/verify_certificate.py`: 71 emitted, **71 verified**,
 ## Findings
 
 * **Clause order no longer matters for hole classes.** Shuffled
-  presentations gain 172 of the 213 inputs W12 lost, and total CPU halves.
+  presentations gain 172 of the 213 shuffles that V81 misses, and total CPU halves.
 * The 41 shuffles still missed are 4 sources × 10 shuffles, plus one Sinz
   shuffle:
   * `wphp_subset_5_4`, also undecided in its original;

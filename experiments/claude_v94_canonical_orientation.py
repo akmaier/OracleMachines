@@ -28,9 +28,9 @@ OUT = Path('experiments/results/claude-v94-canonical-orientation')
 
 
 def canonical(cnf):
-    occ = Counter(l for c in cnf for l in c)
-    cands = [c for c in cnf if len(c) >= 2 and all(occ[l] == 1 and occ[-l] >= 1 for l in c)]
-    return bool(cands) and all(l > 0 for c in cands for l in c)
+    """Part 2: canonical iff V77's length-ordered pigeon-candidate step (no votes) flips nothing. Part 1 required every pigeon
+    candidate to be all-positive, which Sinz's first-column clauses (-x v s) violate (run_part1.json)."""
+    return not V77.orientation(cnf, False, False)       # step 1 only: do the pigeon candidates need a flip?
 
 
 def route(raw, work):

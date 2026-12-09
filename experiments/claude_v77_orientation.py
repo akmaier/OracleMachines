@@ -47,8 +47,10 @@ def orientation(cnf, votes_on=True, pure_negative=True):
     """Return the set of variables to flip."""
     occ = Counter(l for c in cnf for l in c)
     flip, oriented = set(), set()
-    for c in cnf:                                # pigeon candidates: every literal is the only occurrence of its sign
-        if len(c) >= 2 and all(occ[l] == 1 and occ[-l] >= 1 for l in c):
+    for c in sorted(cnf, key=len, reverse=True):  # pigeon candidates, longest first (V94: Sinz's binary (-x v s)
+        if len(c) >= 2 and all(occ[l] == 1 and occ[-l] >= 1 for l in c):   # also qualifies; the ALO clause wins)
+            if any(abs(l) in oriented and (l < 0) != (abs(l) in flip) for l in c):
+                continue                         # contradicts a longer candidate's orientation: not a pigeon clause
             for l in c:
                 if abs(l) not in oriented:
                     oriented.add(abs(l))

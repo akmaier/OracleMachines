@@ -10,7 +10,9 @@ can be set true one by one without a unit-propagation conflict on the hole's
 local clauses (m <= the true capacity is not guaranteed -- UP may miss
 conflicts -- but any proved c is sound, and for UP-complete encodings m is
 the capacity). Try the direct proof at c = m (both counters); on failure fall
-back to V68's upward search. Minimality is not needed for soundness; a loose
+back to V68's upward search. If the whole route finds no certificate (greedy
+capacities can be loose, so the counting fails), V74's route runs again with
+the upward search. First run without that retry: run_first.json. Minimality is not needed for soundness; a loose
 capacity only weakens the counting, and the certificate is checked as before.
 Inputs: V62's and V72's frozen panels (hashes checked). Comparator: V74's
 capacity route on the same inputs. 10 CPU s each via trial().
@@ -59,9 +61,13 @@ def route(raw, work):
     saved = V74.capacity
     V74.capacity = fast_capacity
     try:
-        return V74.route(raw, work)
+        a, m = V74.route(raw, work)
     finally:
         V74.capacity = saved
+    if a is None:                               # greedy capacities may be loose (UP-incomplete encodings, e.g.
+        work['v81_fallback'] += 1               # the adder's XOR bits): retry with V68's upward search
+        return V74.route(raw, work)
+    return a, m
 
 
 def main():

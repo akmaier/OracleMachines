@@ -264,7 +264,7 @@ def main():
             row[f'{mode}_cpu'] = round(t['cpu_seconds'], 3)
             row[f'{mode}_stats'] = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in stats.items()}
         row['cross_cache_entries'] = len(cross_cache)
-        row['cross_cache_bytes'] = len(json.dumps([[str(k), v] for k, v in cross_cache.items()]))
+        row['cross_cache_bytes'] = len(repr(cross_cache))
         rows.append(row)
         print(json.dumps(row), flush=True)
     s = {}

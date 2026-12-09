@@ -67,6 +67,17 @@ Files, per source NAME (in one directory):
                     coefficients c, all variable coefficients must vanish mod q
                     while the constant does not (sound for any q: the equations
                     hold over the integers).
+    "linear_modq"   "q", "groups": [[lits], ...] (exactly-one groups, present
+                    with all pairwise exclusions), "vertices": [[[group
+                    indices], [[clause], ...]], ...] (listed clauses must be
+                    source clauses), "terms": [{"kind": "edge"|"vertex",
+                    "index", "coef": {lit: a}, "c", "mult"}, ...]. An edge term
+                    is a group's literals summing to 1. A vertex term's
+                    equation sum a*[lit] = c (mod q) must hold on every
+                    allowed local tuple: one literal per group true, the
+                    others false, no listed clause falsified (brute force,
+                    at most 6561 tuples). The terms times their multipliers
+                    must sum (over variables, [-x] = 1 - x) to 0 = nonzero.
     "ek_xor"        "groups": [[[lits], k], ...]. Every group must be present
                     as all (d-k+1)-subsets of its literals (at least k true)
                     and all (k+1)-subsets of their negations (at most k
@@ -447,6 +458,62 @@ def check_eo_modq(cset, q, groups):
     return True, None
 
 
+def check_linear_modq(cset, cert):
+    from itertools import product
+    q = cert.get('q')
+    if not isinstance(q, int) or q < 2:
+        return False, 'q must be an integer >= 2'
+    groups = [tuple(g) for g in cert['groups']]
+    for g in groups:
+        if tuple(sorted(set(g))) not in cset or len({abs(l) for l in g}) != len(g):
+            return False, f'missing group clause {list(g)[:8]}'
+        for a, b in combinations(g, 2):
+            if tuple(sorted((-a, -b))) not in cset:
+                return False, f'missing exclusion ({-a} {-b})'
+    acc, const = Counter(), 0
+    for t in cert['terms']:
+        coef = {int(l): a for l, a in t['coef'].items()}
+        c, mult = t['c'], t['mult']
+        if t['kind'] == 'edge':
+            if coef != {l: 1 for l in groups[t['index']]} or c != 1:
+                return False, 'bad edge term'
+        elif t['kind'] == 'vertex':
+            gidx, local = cert['vertices'][t['index']]
+            gs = [groups[i] for i in gidx]
+            if 3 ** len(gs) > 6561 and max(len(g) for g in gs) ** len(gs) > 6561:
+                return False, 'vertex too large'
+            local = [tuple(x) for x in local]
+            if any(tuple(sorted(set(x))) not in cset for x in local):
+                return False, 'local clause not in source'
+            lits = {l for g in gs for l in g}
+            if any(l not in lits for l in coef):
+                return False, 'coefficient outside the vertex'
+            for choice in product(*gs):
+                true = set(choice)
+                def holds(l):
+                    if l in lits:
+                        return l in true
+                    if -l in lits:
+                        return -l not in true
+                    return None
+                if any(all(holds(l) is False for l in x) for x in local):
+                    continue                          # tuple not allowed
+                if sum(coef.get(l, 0) for l in choice) % q != c % q:
+                    return False, 'vertex equation fails on an allowed tuple'
+        else:
+            return False, 'unknown term kind'
+        for l, a in coef.items():
+            if l > 0:
+                acc[l] = (acc[l] + mult * a) % q
+            else:
+                acc[-l] = (acc[-l] - mult * a) % q
+                const = (const - mult * a) % q
+        const = (const + mult * c) % q
+    if any(acc.values()) or const == 0:
+        return False, 'terms do not sum to 0 = nonzero'
+    return True, None
+
+
 def verify(cert_path):
     cert_path = Path(cert_path)
     cert = json.loads(cert_path.read_text())
@@ -472,6 +539,8 @@ def verify(cert_path):
         return check_eo_xor(cnf, cset, cert['groups'], bool(cert.get('rup_exclusions')))
     if kind == 'eo_modq':
         return check_eo_modq(cset, cert.get('q'), cert['groups'])
+    if kind == 'linear_modq':
+        return check_linear_modq(cset, cert)
     if kind == 'ek_xor':
         return check_ek_xor(cset, cert['groups'])
     if kind == 'capacity_hall':

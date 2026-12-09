@@ -64,3 +64,10 @@ By encoding, on the renamed weak PHP:
 Majority-polarity initial phases cost one counting pass. They are a
 sign-invariant drop-in for V89's default and should be used in the CDCL
 step of the next freeze. This does not change the hard frontier.
+
+## Addendum after W14
+
+The held-out test, W14, does not confirm the gain. Majority phases decide 86
+of 94 SAT inputs, against 87 for the default. They lose on renamed random
+3-SAT. The recommendation above to use them in the next freeze is
+withdrawn.

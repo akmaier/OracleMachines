@@ -60,6 +60,12 @@ Files, per source NAME (in one directory):
                     each group's equation, hence their sum.
                     With "rup_exclusions": true, an exclusion may instead be
                     RUP with respect to the source (encoded at-most-one).
+    "eo_modq"       "q": prime q, "groups": [[[lits], c], ...]. Every group is
+                    a unit clause or an at-least-one clause with all pairwise
+                    exclusions, so every model satisfies the integer equation
+                    sum(+x for x, -x for -x) = 1 - #negated literals. With
+                    coefficients c, all variable coefficients must vanish mod q
+                    while the constant does not.
     "ek_xor"        "groups": [[[lits], k], ...]. Every group must be present
                     as all (d-k+1)-subsets of its literals (at least k true)
                     and all (k+1)-subsets of their negations (at most k
@@ -420,6 +426,26 @@ def check_ek_xor(cset, groups):
     return True, None
 
 
+def check_eo_modq(cset, q, groups):
+    if not isinstance(q, int) or q < 2 or any(q % p == 0 for p in range(2, int(q ** 0.5) + 1)):
+        return False, 'q must be prime'
+    acc, const = Counter(), 0
+    for g, c in groups:
+        if not g or len({abs(l) for l in g}) != len(g) or not isinstance(c, int):
+            return False, 'malformed group'
+        if tuple(sorted(set(g))) not in cset:
+            return False, f'missing group clause {g[:8]}'
+        for a, b in combinations(g, 2):
+            if tuple(sorted((-a, -b))) not in cset:
+                return False, f'missing exclusion ({-a} {-b})'
+        for l in g:
+            acc[abs(l)] = (acc[abs(l)] + c * (1 if l > 0 else -1)) % q
+        const = (const + c * (1 - sum(l < 0 for l in g))) % q
+    if any(acc.values()) or const == 0:
+        return False, 'combination does not vanish to a nonzero constant'
+    return True, None
+
+
 def verify(cert_path):
     cert_path = Path(cert_path)
     cert = json.loads(cert_path.read_text())
@@ -443,6 +469,8 @@ def verify(cert_path):
         return check_pigeons(cnf, cset, kind, cert['pigeons'], cert['holes'])
     if kind == 'eo_xor':
         return check_eo_xor(cnf, cset, cert['groups'], bool(cert.get('rup_exclusions')))
+    if kind == 'eo_modq':
+        return check_eo_modq(cset, cert.get('q'), cert['groups'])
     if kind == 'ek_xor':
         return check_ek_xor(cset, cert['groups'])
     if kind == 'capacity_hall':

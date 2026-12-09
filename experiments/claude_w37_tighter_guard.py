@@ -14,7 +14,8 @@ Arms (V81's capacity step alone, 10 CPU s, trial()): w26 (W26's guard),
 w37 (this guard). Inputs: W36's 24 constructions; W12's 75 originals +
 750 shuffles (W13 / W26 panel); W27's 234 held-out presentations.
 
-Run from the repository root: python3 -m experiments.claude_w37_tighter_guard
+Run from the repository root: python3 -m experiments.claude_w37_tighter_guard [--b]
+  (--b: W37b, the rerun under claude_safe_patch, with a per-row leak detector)
 Written by Opus (Claude Opus 5.5) for todo.md task W37.
 """
 from collections import Counter
@@ -28,7 +29,8 @@ import experiments.claude_v89_fast_cdcl as V89
 import experiments.claude_w13_invariant_holes as W13
 import experiments.claude_w26_refine_guard as W26
 
-OUT = Path('experiments/results/w37-tighter-guard')
+import sys
+OUT = Path('experiments/results/w37b-tighter-guard' if '--b' in sys.argv else 'experiments/results/w37-tighter-guard')
 
 
 def needs_refinement_tight(cnf):
@@ -92,7 +94,8 @@ def main():
     rows = []
     with open(OUT / 'run.jsonl', 'w') as log:
         for g, n, p, cnf in inputs():
-            row = dict(set=g, name=n, presentation=p, w26_refines=W26.needs_refinement(cnf),
+            row = dict(set=g, name=n, presentation=p, find_pass_original=V74.find_pass is W13.ORIGINAL_FIND_PASS,
+                       w26_refines=W26.needs_refinement(cnf),
                        w37_refines=needs_refinement_tight(cnf))
             for tag, r in (('w26', W26.guarded), ('w37', guarded_tight)):
                 t = V89.safe_trial(cnf, False, r)
@@ -108,6 +111,7 @@ def main():
             s[f'{g}|{p}'] = dict(n=len(x), w26_refines=sum(r['w26_refines'] for r in x), w37_refines=sum(r['w37_refines'] for r in x),
                                  w26=sum(r['w26'] for r in x), w37=sum(r['w37'] for r in x),
                                  cpu=dict(w26=round(sum(r['w26_cpu'] for r in x), 1), w37=round(sum(r['w37_cpu'] for r in x), 1)))
+    s['leak_rows'] = sum(not r['find_pass_original'] for r in rows)
     s['alternating_originals'] = [(r['name'], r['w26_refines'], r['w37_refines']) for r in rows
                                   if r['set'] == 'w36' and r['name'].startswith('alternating') and r['presentation'] == 'original']
     (OUT / 'run.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))

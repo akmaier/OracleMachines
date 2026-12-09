@@ -1,0 +1,125 @@
+[
+  {
+    "name": "shared-literal",
+    "raw": [
+      [
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        -1,
+        -2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        -1,
+        -3
+      ]
+    ],
+    "model": [
+      true,
+      false,
+      false
+    ],
+    "certificate": {
+      "format": "oracle-cert-1",
+      "cnf_sha256": "cfd6cbc2c528a0e29ce434518163a229f2449e56da50554745e937eaa36d1100",
+      "kind": "linear_modq",
+      "q": 3,
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "vertices": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            [
+              1
+            ],
+            [
+              -1,
+              -2
+            ],
+            [
+              -1,
+              -3
+            ]
+          ]
+        ]
+      ],
+      "terms": [
+        {
+          "kind": "vertex",
+          "index": 0,
+          "coef": {
+            "1": 1
+          },
+          "c": 2,
+          "mult": 1
+        },
+        {
+          "kind": "edge",
+          "index": 2,
+          "coef": {
+            "1": 1
+          },
+          "c": 1,
+          "mult": 2
+        }
+      ]
+    },
+    "accepts": true,
+    "cli_exit": 0
+  },
+  {
+    "name": "nonbinary-rhs",
+    "raw": [
+      [
+        1
+      ]
+    ],
+    "model": [
+      true
+    ],
+    "certificate": {
+      "format": "oracle-cert-1",
+      "cnf_sha256": "6642f3ff4fae6f869a53f303bc768802cec0a16af731686c6bf03f342cf0489e",
+      "kind": "xor",
+      "equations": [
+        [
+          [
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1
+          ],
+          3
+        ]
+      ]
+    },
+    "accepts": true,
+    "cli_exit": 0
+  }
+]

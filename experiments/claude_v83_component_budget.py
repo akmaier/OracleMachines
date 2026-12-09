@@ -68,6 +68,14 @@ def make_route(per_component):
     return route
 
 
+def safe_trial(raw, truth, r):
+    """trial() whose CPU timer can fire during its own cleanup when a route returns at the limit."""
+    try:
+        return trial(raw, truth, r, cutoff=True)
+    except TimeoutError:
+        return dict(answer=None, status='budget', cpu_seconds=10.0, work=Counter())
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     routes = [(f'b{b}', make_route(b)) for b in BUDGETS] + [('gated', C.capacity_route)]
@@ -81,7 +89,7 @@ def main():
     for src, name, raw, truth in V82.panels():
         row = dict(set=src, name=name, truth=truth)
         for tag, r in routes:
-            t = trial([tuple(c) for c in raw], truth, r, cutoff=True)
+            t = safe_trial([tuple(c) for c in raw], truth, r)
             row[tag] = t['answer'] is not None
             row[f'{tag}_cpu'] = round(t['cpu_seconds'], 3)
         emit(row)
@@ -93,7 +101,7 @@ def main():
     for panel, name, raw, truth in ctl:
         row = dict(set='control', panel=panel, name=name, truth=truth)
         for tag, r in routes[:-1]:
-            t = trial([tuple(c) for c in raw], truth, r, cutoff=True)
+            t = safe_trial([tuple(c) for c in raw], truth, r)
             row[tag] = t['answer'] is not None
             row[f'{tag}_cpu'] = round(t['cpu_seconds'], 3)
         emit(row)

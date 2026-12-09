@@ -70,6 +70,14 @@ def route(raw, work):
     return a, m
 
 
+def safe_trial(raw, truth, r):
+    """trial() whose CPU timer can fire during its own cleanup when a route returns at the limit."""
+    try:
+        return trial(raw, truth, r, cutoff=True)
+    except TimeoutError:
+        return dict(answer=None, status='budget', cpu_seconds=10.0, work=Counter())
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     panels = [('v62', f, k, n, raw, t, m) for (f, k, n, raw, t), m in
@@ -82,7 +90,7 @@ def main():
             assert source_hash(R.physical_normalize([tuple(c) for c in raw], Counter())) == m['sha256']
             row = dict(panel=src, family=f, k=k, size=n, truth=truth, clauses=len(raw))
             for tag, r in (('v74', V74.route), ('v81', route)):
-                t = trial([tuple(c) for c in raw], truth, r, cutoff=True)
+                t = safe_trial([tuple(c) for c in raw], truth, r)
                 row[tag] = t['answer'] is not None
                 row[f'{tag}_cpu'] = round(t['cpu_seconds'], 3)
             rows.append(row)

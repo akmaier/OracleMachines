@@ -40,7 +40,10 @@ Files, per source NAME (in one directory):
                     of local + an at-least-(c+1) counter over the hole's
                     literals that THIS verifier builds on fresh variables
                     (t[i][j] = at least j+1 of the first i+1 literals true;
-                    any assignment with c+1 true literals extends to it); or
+                    any assignment with c+1 true literals extends to it;
+                    "counter": "tree" selects a verifier-built at-least
+                    totalizer over the literals instead, balanced split in
+                    the given order, with the same property); or
                     (ref) hole i carries a proof and both holes have the same
                     canonical form (hole literals numbered in order, other
                     variables by first occurrence in "local"), so their
@@ -258,6 +261,36 @@ def at_least(lits, c, top):
     return out
 
 
+def tree_at_least(lits, c, top):
+    """Verifier-built at-least-c totalizer over lits (balanced split, in order) on fresh variables above top:
+    node register r_j means at least j of the node's leaves; clauses (-r_{i+j+1} a_{i+1} b_{j+1})."""
+    nxt = [top]
+    out = []
+
+    def build(xs):
+        if len(xs) == 1:
+            return [xs[0]]
+        a, b = build(xs[:len(xs) // 2]), build(xs[len(xs) // 2:])
+        r = []
+        for _ in range(min(len(a) + len(b), c)):
+            nxt[0] += 1
+            r.append(nxt[0])
+        for i in range(len(a) + 1):
+            for j in range(len(b) + 1):
+                n = i + j + 1
+                if n > len(r):
+                    continue
+                cl = [-r[n - 1]] + ([a[i]] if i < len(a) else []) + ([b[j]] if j < len(b) else [])
+                if len(cl) > 1:
+                    out.append(cl)
+        return r
+    root = build(list(lits))
+    if len(root) < c:
+        return [[]]
+    out.append([root[c - 1]])
+    return out
+
+
 def canon(lits, local):
     idx = {abs(l): i + 1 for i, l in enumerate(lits)}
     sign = {abs(l): (1 if l > 0 else -1) for l in lits}
@@ -295,14 +328,22 @@ def check_capacity(cnf, cset, pigeons, holes):
                 return False, f'hole {i}: local clause not in source'
             if 'proof' in h:
                 top = max([abs(l) for cl in local for l in cl] + [abs(l) for l in lits])
-                prob = normalize(local + at_least(list(lits), c + 1, top))
+                counter = h.get('counter', 'sequential')
+                if counter == 'tree':
+                    prob = normalize(local + tree_at_least(list(lits), c + 1, top))
+                elif counter == 'sequential':
+                    prob = normalize(local + at_least(list(lits), c + 1, top))
+                else:
+                    return False, f'hole {i}: unknown counter'
                 ok, why = check_rup(prob, h['proof'])
                 if not ok:
                     return False, f'hole {i}: {why}'
             else:
                 r = h['ref']
                 if not isinstance(r, int) or not 0 <= r < len(holes) or 'proof' not in holes[r] \
-                        or holes[r].get('c') != c or canon(holes[r]['lits'], holes[r].get('local') or []) != canon(lits, local):
+                        or holes[r].get('c') != c \
+                        or holes[r].get('counter', 'sequential') != h.get('counter', 'sequential') \
+                        or canon(holes[r]['lits'], holes[r].get('local') or []) != canon(lits, local):
                     return False, f'hole {i}: bad reference'
         else:
             return False, f'hole {i}: no justification'

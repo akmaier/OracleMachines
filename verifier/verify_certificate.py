@@ -51,6 +51,13 @@ Files, per source NAME (in one directory):
                     lies in a non-carrier hole and the non-carrier
                     capacities sum to less than #pigeons. Carriers only hold
                     proofs for "ref".
+    "eo_xor"        "groups": [[lits], ...]. Every group must be present as
+                    an at-least-one clause plus all pairwise exclusions
+                    (-a -b), so it implies XOR(group) = 1; a negated literal
+                    -v contributes v and flips the right-hand side. The groups'
+                    equations must sum to 0 = 1 (every variable an even number
+                    of times, right-hand sides odd). Sound: a model satisfies
+                    each group's equation, hence their sum.
 Source clauses are compared after the router's normalization: literals
 deduplicated, tautologies dropped.
 
@@ -360,6 +367,25 @@ def check_capacity(cnf, cset, pigeons, holes):
     return True, None
 
 
+
+def check_eo_xor(cset, groups):
+    acc, rhs = Counter(), 0
+    for g in groups:
+        if len({abs(l) for l in g}) != len(g) or len(g) < 2:
+            return False, 'malformed group'
+        if tuple(sorted(set(g))) not in cset:
+            return False, f'missing at-least-one clause {g[:8]}'
+        for a, b in combinations(g, 2):
+            if tuple(sorted((-a, -b))) not in cset:
+                return False, f'missing exclusion ({-a} {-b})'
+        for l in g:
+            acc[abs(l)] ^= 1
+        rhs ^= 1 ^ (sum(l < 0 for l in g) & 1)
+    if any(acc.values()) or rhs != 1:
+        return False, 'equations do not sum to 0 = 1'
+    return True, None
+
+
 def verify(cert_path):
     cert_path = Path(cert_path)
     cert = json.loads(cert_path.read_text())
@@ -381,6 +407,8 @@ def verify(cert_path):
         return check_xor(cset, cert['equations'])
     if kind in ('counting', 'hall', 'lit_counting'):
         return check_pigeons(cnf, cset, kind, cert['pigeons'], cert['holes'])
+    if kind == 'eo_xor':
+        return check_eo_xor(cset, cert['groups'])
     if kind == 'capacity_hall':
         return check_capacity(cnf, cset, cert['pigeons'], cert['holes'])
     return False, f'unknown kind {kind}'

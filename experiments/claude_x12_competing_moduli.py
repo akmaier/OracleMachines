@@ -10,9 +10,10 @@ modular components (generator seeds frozen in this file: 12012, 12013):
   shared_constraint the same groups on fresh variables only, each tied to a
                     genuine indicator by a binary clause (-f v x)
   two_moduli        disjoint Tseitin mod 3 (v = 20, d = 5) and mod 5 (v = 12,
-                    d = 3) components, every (SAT, UNSAT) combination; the mod 5
-                    component has more groups, so the blind order tries q = 5
-                    first
+                    d = 3) components, every (SAT, UNSAT) combination; the mod 3
+                    component has more groups (50 vs 18), so the blind order
+                    tries q = 3 first -- the wrong modulus when mod 3 is the
+                    satisfiable component
 Each instance also signed-renamed (V88). Planted groups keep the truth
 (either the shared indicator is true and the fresh variables false, or one
 fresh variable is true); truth is recorded by construction and cross-checked

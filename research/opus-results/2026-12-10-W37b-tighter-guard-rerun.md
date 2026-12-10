@@ -75,3 +75,16 @@ There is no input where W37 refines and W26 does not.
 * A signature built from a per-variable clause index would be linear in
   the local clause count. Whether that removes the overhead is now W58.
 * **W41** (negative control for the two-hop premise) is unblocked.
+
+## Correction (2026-12-10, after W58)
+
+**The explanation of W37's 26 losses above is not supported.**
+
+* W58 has W37's refinement decisions at half the guard cost, yet decides
+  the same number of inputs: 967 against W37's 966.
+* A paired, interleaved rerun of the loss rows gives W26 itself only 5,
+  then 2, wins in two passes.
+* These rows sit at the 10 s budget and flip with machine load and timing.
+* What stands from this doc: the guards differ on the 7 inputs listed,
+  W37's guard costs more, and there are 0 leaks.
+* See the [W58 doc](2026-12-10-W58-linear-signature.md).

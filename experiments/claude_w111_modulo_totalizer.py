@@ -42,8 +42,9 @@ import verify_certificate as VC   # noqa: E402
 OUT = Path('experiments/results/w111-modulo-totalizer')
 
 
-def mto(vs, k, p, fresh):
-    """Modulo totalizer at-most-k over vs; returns clauses and per-range (r, q, c)."""
+def mto(vs, k, p, fresh, ceil=False):
+    """Modulo totalizer at-most-k over vs; returns clauses and per-range (r, q, c). ceil: the left child gets
+    the larger half (W113's misaligned split; the verifier's tree gives it the smaller)."""
     a_cap = (k + 1) // p + 1
     out, regs = [], {}
 
@@ -54,7 +55,7 @@ def mto(vs, k, p, fresh):
         if hi - lo == 1:
             regs[(lo, hi)] = ([vs[lo]], [], None)
             return regs[(lo, hi)]
-        mid = lo + (hi - lo) // 2
+        mid = lo + (hi - lo + ceil) // 2
         (ra, qa, _), (rb, qb, _) = build(lo, mid), build(mid, hi)
         r = [fresh() for _ in range(min(p - 1, hi - lo))]
         c = fresh() if len(ra) + len(rb) >= p else None

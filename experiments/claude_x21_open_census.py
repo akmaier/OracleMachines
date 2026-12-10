@@ -12,13 +12,13 @@ generator's bytes must equal the source's bytes (else 'bytes differ'):
   wphp_adder_k_n       W112.certificate (V72; linear, solver-free)
   wphp_{bubble,commander,order,subset}_k_n
                        W78.certificate (generic UP-k-exclusive proof) when its
-                       predicted size is at most 2,000,000 lines
+                       predicted size is at most 200,000 lines (W78_CAP)
   wphp_adder_sat_k_n   X6's matching model (SAT)
 each certificate / model checked by the standalone verifier on the source's
 bytes (in-process, CPU recorded). Sources still uncertified get V89 CDCL with a
 60 CPU s slice. Output: one obstruction label per source with its evidence.
 
-Run from the repository root (scratchpad venv's Python): python3 -m experiments.claude_x21_open_census W6DIR
+Run from the repository root (scratchpad venv's Python): python3 -m experiments.claude_x21_open_census W6DIR [PREVIOUS_LOG]
 Written by Opus (Claude Opus 5.5) for todo.md task X21.
 """
 from collections import Counter
@@ -38,6 +38,7 @@ import verify_certificate as VC   # noqa: E402
 import verify_model as VM   # noqa: E402
 
 OUT = Path('experiments/results/x21-open-census')
+W78_CAP = 200_000         # v2: 2,000,000 made one verification take hours (W72: 309k lines ~ 3 h)
 
 
 def explicit(name, text, d, sid):
@@ -68,7 +69,7 @@ def explicit(name, text, d, sid):
     elif enc in ('bubble', 'commander', 'order', 'subset') and not sat:
         import experiments.claude_w78_short_up_k as W78
         m = k * n + 1
-        if W78.predicted(k, m) > 2_000_000:
+        if W78.predicted(k, m) > W78_CAP:
             return f'W78 too large ({W78.predicted(k, m):,} lines)'
         raw, cert = W78.certificate(k, n, enc)
     else:
@@ -89,8 +90,10 @@ def main(w6dir):
     x1 = [json.loads(l) for l in open('experiments/results/x1-one-clock/run.jsonl')]
     w6 = {json.loads(l)['id']: json.loads(l) for l in open('experiments/results/w6-cold-union/run.jsonl')}
     ids = [r['id'] for r in x1 if r['policy'] == 'w6order' and r['result'] != 'certified' and r['w6_status'] == 'open']
-    rows = []
-    for sid in ids:
+    prev = Path(sys.argv[2]) if len(sys.argv) > 2 else None   # resume: rows already printed by an earlier run
+    rows = [json.loads(l) for l in prev.read_text().splitlines() if l.startswith('{"id"')] if prev else []
+    done = {r['id'] for r in rows}
+    for sid in [i for i in ids if i not in done]:
         src = w6[sid]
         al = src['aliases'][0]
         text = (Path(w6dir) / 'src' / f'{sid}.cnf').read_bytes()

@@ -34,7 +34,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X3.
 "Structural-only" means certified by lift or match, and by neither cdcl nor dispatch.
 
 * **Structural-only witnesses: 21, all certified by the matching model (X6).** Lift alone adds none.
-  * w24 (10): **signed renamings** of encoded weak-PHP SAT siblings at n = 48. Six encodings appear: Sinz, totalizer, bubble, commander (k = 3, 4) and order. Example: `sinz_3_48_1_renamed`.
+  * w24 (10): **signed renamings** of encoded weak-PHP SAT siblings at n = 24–48. Four encodings appear: Sinz, totalizer, bubble and commander, with k = 2–4. Example: `sinz_3_48_1_renamed`.
   * w5_open (6): the adder SAT siblings `wphp_adder_sat_{2,3}_{32,64}`, `_4_16` and `_4_32`.
   * w5_near (5): renamed Sinz / totalizer / bubble at n = 32–64.
   * In every case CDCL and the dispatch time out at 10 s, while the matching model finishes within the clock (at most 9.05 s, including the check).
@@ -53,7 +53,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X3.
 ## Answer
 
 * **Structure pays on the SAT side exactly where CDCL meets a counting structure under a renaming or a large adder:**
-  * renamed encoded PHP siblings at n ≥ 32 (16 sources);
+  * renamed encoded PHP siblings at n ≥ 24 (15 sources);
   * adder SAT siblings (6 sources).
   * Each of these 21 witnesses comes from the matching model.
 * **Elsewhere, structure costs.**

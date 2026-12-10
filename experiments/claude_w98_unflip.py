@@ -37,6 +37,7 @@ LIMIT = 10
 PIGEON_FIRST = False
 PLAIN_FIRST = False
 AUTO = False
+ONLY = None          # W106: one orientation candidate per process ('plain', 'w52', 'pigeon'); default: all
 
 
 def stage(s):
@@ -135,11 +136,11 @@ def worker(cnf_path, outdir, name):
         _, comps = W102.dry(cnf)
         print(json.dumps(dict(dry_components=comps)), flush=True)
         globals()['PLAIN_FIRST'] = comps >= 3
-    canonical, flip, ocnf = W83.oriented(cnf) if not PLAIN_FIRST else (None, None, None)
+    canonical, flip, ocnf = W83.oriented(cnf) if not PLAIN_FIRST and ONLY not in ('plain', 'pigeon') else (None, None, None)
     candidates = []
     if flip:
         candidates.append(('w52', set(flip), ocnf))
-    fam = W84.pigeon_family(cnf)
+    fam = W84.pigeon_family(cnf) if ONLY in (None, 'pigeon') else []
     aux = W84.aux_signs(cnf, fam, Counter()) if len(fam) >= 3 else None
     if aux is not None:
         F = {abs(l) for c in fam for l in c if l < 0} | aux
@@ -148,6 +149,8 @@ def worker(cnf_path, outdir, name):
         candidates.sort(key=lambda t: t[0] != 'pigeon')
     if PLAIN_FIRST:                                   # W103: the unoriented CNF first (capacity route, fast emission)
         candidates.insert(0, ('plain', set(), cnf))
+    if ONLY:
+        candidates = [t for t in candidates if t[0] == ONLY]
     for tag, F, oc in candidates:
         stage(f'find_{tag}')
         c = find_on(oc)
@@ -217,6 +220,9 @@ if __name__ == '__main__':
         PIGEON_FIRST = '--pigeon-first' in sys.argv
         PLAIN_FIRST = '--plain-first' in sys.argv
         AUTO = '--auto' in sys.argv
+        ONLY = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--only=')), None)
+        if ONLY == 'plain':
+            PLAIN_FIRST = True
         worker(*sys.argv[2:5])
     else:
         run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 4)

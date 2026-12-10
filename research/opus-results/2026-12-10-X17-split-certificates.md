@@ -62,7 +62,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X17 (measured a
 ## Findings
 
 * **Splitting removes the lifting overhead.**
-  * It is 20–26 % cheaper than X15's lifted closure on reusable streams, and about 10 % cheaper on fresh streams.
+  * It is 20–26 % cheaper than X15's lifted closure on reusable streams, and 6–10 % cheaper on fresh streams.
   * Its checking costs 1.2–3.5 s over 40 queries.
 * **First crossing against direct CDCL.** At v = 8 on the reusable stream, compiled-plus-split is cheaper than CDCL on F (1.93 vs 2.17 s), which X15's lifted closure never achieved.
   * At v = 12 it still trails (4.19 vs 3.55 s). The cost is now dominated by checking the cached per-σ RUP proofs, whose total length exceeds CDCL's own trace on F.

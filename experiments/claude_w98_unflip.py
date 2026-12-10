@@ -35,6 +35,7 @@ import time
 OUT = Path('experiments/results/w98-unflip')
 LIMIT = 10
 PIGEON_FIRST = False
+PLAIN_FIRST = False
 
 
 def stage(s):
@@ -56,7 +57,25 @@ def find_on(cnf):
         c = V74.find(cnf, Counter())
         if c is None or not V68.check(cnf, c):
             return None
-    return dict(pigeons=c['pigeons'], holes=V71.holes_out(c))
+    return dict(pigeons=c['pigeons'], holes=dedupe(V71.holes_out(c)))
+
+
+def dedupe(holes):
+    """Replace a hole's proof by a ref to an earlier proof-carrying hole with the verifier's same canonical form,
+    capacity and counter (W103: V74 emitted a proof on every one of 64 identical Sinz holes, 262k lines, 18 s)."""
+    sys.path.insert(0, 'verifier')
+    import verify_certificate as VC
+    seen, out = {}, []
+    for h in holes:
+        if 'proof' in h and not h.get('carrier'):
+            key = (VC.canon(h['lits'], h['local']), h['c'], h.get('counter', 'sequential'))
+            if key in seen:
+                h = {k: v for k, v in h.items() if k != 'proof'}
+                h['ref'] = seen[key]
+            else:
+                seen[key] = len(out)
+        out.append(h)
+    return out
 
 
 def expand_refs(cert):
@@ -110,7 +129,7 @@ def worker(cnf_path, outdir, name):
     stage('orient')
     tried = []
     cert = None
-    canonical, flip, ocnf = W83.oriented(cnf)
+    canonical, flip, ocnf = W83.oriented(cnf) if not PLAIN_FIRST else (None, None, None)
     candidates = []
     if flip:
         candidates.append(('w52', set(flip), ocnf))
@@ -121,6 +140,8 @@ def worker(cnf_path, outdir, name):
         candidates.append(('pigeon', F, [tuple(-l if abs(l) in F else l for l in c) for c in cnf]))
     if PIGEON_FIRST:                                  # W99: try pigeon-first orientation before W52's
         candidates.sort(key=lambda t: t[0] != 'pigeon')
+    if PLAIN_FIRST:                                   # W103: the unoriented CNF first (capacity route, fast emission)
+        candidates.insert(0, ('plain', set(), cnf))
     for tag, F, oc in candidates:
         stage(f'find_{tag}')
         c = find_on(oc)
@@ -135,7 +156,9 @@ def worker(cnf_path, outdir, name):
     out = Path(outdir)
     (out / f'{name}.cnf').write_bytes(raw_bytes)
     h = hashlib.sha256(raw_bytes).hexdigest()
-    (out / f'{name}.cert.json').write_text(json.dumps(dict(format='oracle-cert-1', cnf_sha256=h, **unflip(cert, Fu))))
+    final = unflip(cert, Fu)
+    final['holes'] = dedupe(final['holes'])          # re-share proofs among holes that are sign-identical after un-flipping
+    (out / f'{name}.cert.json').write_text(json.dumps(dict(format='oracle-cert-1', cnf_sha256=h, **final)))
     stage('verify')
     ok, why = VC.verify(out / f'{name}.cert.json')
     print(json.dumps(dict(result='certified' if ok else 'rejected', orientation=used, reason=why,
@@ -186,6 +209,7 @@ def run(wd, jobs):
 if __name__ == '__main__':
     if sys.argv[1] == 'one':
         PIGEON_FIRST = '--pigeon-first' in sys.argv
+        PLAIN_FIRST = '--plain-first' in sys.argv
         worker(*sys.argv[2:5])
     else:
         run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 4)

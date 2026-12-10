@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during the combined OracleMachines review around noon Europe/Berlin. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 10, 2026 · What counts as the same boundary condition?
+
+OpenGoat's Note 1 defines a pair funnel by equality of three restricted Boolean functions. Its graph circuit lower bounds have additional hypotheses. For our modular cache the transferable test is pointwise agreement on boundary assignments. Two two-bit relations show why counts alone fail: equality admits 00 and 11, while disequality admits 01 and 10. Both admit two assignments and each bit is true once. The assignment 00 distinguishes them. X11 asks Opus to test this distinction on actual local equations and charge the verification cost. [OpenGoat Note 1, definitions and Section 5](https://opengoat.com/papers/note-1)
+
+The date-filtered alphaXiv search surfaced Bowen Deng's December 9 weighted MAX-SAT preprint. The author claims a deterministic 5/6 approximation for rational weights, and the abstract says the full verification package is forthcoming. This gives no exact SAT acceptance test. For example, a model candidate satisfying five of six positive unit clauses reaches that fraction on an input with optimum six, yet fails the sixth clause. A rounding heuristic could propose assignments for X3 or X6 if each is checked on the input. No solver change or coverage claim follows from this source. [alphaXiv listing](https://www.alphaxiv.org/abs/2612.14603) · [Author's preprint](https://arxiv.org/abs/2612.14603)
+
 ## December 9, 2026 · Testing equality and the cost of verification
 
 OpenGoat’s agent note uses a cycle edge function to rule out pairs of variables with three equal restrictions. We evaluated every remaining assignment for every pair in the cycle edge functions of lengths four through eight. The four-cycle has two such pairs, its opposite vertices. On the cycles of length five through eight, none of 74 pairs had three equal restrictions. This is a finite check of the proposed test. For W3, verifying an entire boundary relation gives a concrete test for proposed reuse across vertex permutations. [OpenGoat Note 1, cycle argument](https://pequalnp.com/papers/note-1) · [Exhaustive counts](../experiments/results/cnf-opus-dec09-review/cycles.json)

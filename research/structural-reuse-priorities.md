@@ -1,12 +1,16 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-09. The investigation now studies finite, reusable
+Updated 2026-12-10. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
 [resource bounds](resource-bounds.md) and the measurements below.
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
+
+## December 10 priority after checking the cold ledger
+
+Measure discovery, solving, proof or model lifting, and checking under a single CPU budget per original source. All 109 W6 rescues by CDCL followed a timed-out earlier attempt. A different ordering might rescue the same sources within ten seconds. X1 tests that prospect directly. Alongside it, test discovery and transport of the tree proofs that already work when the encoding is supplied, and seek structural gains on SAT witnesses as well as refutations. [Daily review](opus-results/2026-12-10-noon-review.md) · [Ready assignments](../todo.md)
 
 ## December 9 priority after the modular proof audit
 

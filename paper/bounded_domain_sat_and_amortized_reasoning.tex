@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 9 December 2026}
+\date{8 November 2026; publication revision 10 December 2026}
 
 \begin{document}
 \maketitle
@@ -94,10 +94,10 @@ priorities and oversight.  GPT Astra denotes the OpenAI AI research collaborator
 used through Codex for literature work, implementation, automated experiments,
 analysis and manuscript drafting.  This is an AI-assisted research manuscript,
 submitted to the alphaXiv AI Track. The Claude Code assistant contributed
-probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules and research notes.  Exact historical model versions are not
+probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{bdb99cff}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{37166439}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23726,6 +23726,55 @@ variable domains within every local term, evaluated 16,770 admissible
 tuples using their Boolean assignments, and verified the final modular
 contradictions. The four graph refutations above also passed that check.
 \href{https://github.com/akmaier/OracleMachines/tree/bdb99cff/experiments/results/cnf-opus-dec09-review}{Counterexamples, proof audits and timing evidence.}
+
+\subsection{Presentation choice and time spent on unsuccessful attempts}
+The next frozen comparison has 4,682 presentations of 4,008 normalized
+sources. Taking the first recorded presentation of each source, the later
+dispatcher decides 3,688, comprising 2,053 SAT and 1,635 UNSAT. Relative to
+its predecessor, it gains 30 decisions and loses 26. If any recorded
+presentation can count as success, the later dispatcher decides 3,696.
+Requiring success on every tested presentation gives 3,674. Selecting a
+successful presentation after seeing the results grants the solver
+information whose acquisition a deployed algorithm would have to pay for.
+The historical part of this comparison used recorded timings. The two
+held-out panels used interleaved runs.
+\href{https://github.com/akmaier/OracleMachines/blob/37166439/research/opus-results/2026-12-10-noon-review.md}{Source intersections and comparison protocol.}
+
+A separate cold portfolio certified 3,416 of 3,500 normalized sources by
+trying up to three routes, with a fresh allowance of ten CPU seconds for
+each attempt. All 109 certificates produced by the final CDCL route
+followed an earlier timeout on the same source. Thus at most 3,307 of the
+recorded successes could fit a single ten-second allowance in that order.
+The logs omit CPU time for completed declines, so they give only an upper
+bound. Starting CDCL sooner changes the experiment.
+
+\subsection{Discovery and reuse of a checked proof}
+After correcting the Boolean-domain checks on two proof rules, the
+standalone verifier rejected all 15 malformed proofs in the regression
+panel and accepted 92 genuine proofs on replay. Every negative control
+has a checked satisfying assignment. A separate modular route infers
+candidate primes from exactly-one group sizes. Across 150 presentations
+it refuted the same 38 instances as the supplied-modulus route and
+declined on all 90 labelled SAT presentations. The remaining 22 UNSAT
+presentations were outside its observed coverage.
+
+For a balanced binary adder with a fixed capacity bound $k$, a reusable
+derivation first proves that all subtree bits above the low
+$\lfloor\log_2 k\rfloor+1$ bits are zero. Subsequent local value lemmas
+branch on those low bits. On the tested aligned constructions, we
+regenerated 15 compact pigeonhole refutations and checked each against
+its original clauses. At $k=3$ and 128 holes the one-hole derivation fell
+from 40,962 lines to 9,549. The other holes reference that proof. The
+full input still has 1,131,265 clauses.
+
+On a different encoding, the modulo totalizer, explicit tree
+decompositions gave checked proofs on all 15 originals. In a matched
+replay of three originals and their three signed renamings, the frozen
+dispatcher refuted the three originals and exhausted its budget on each
+renaming. CDCL exhausted the same per-arm budget on all six. The trees
+offer reusable proofs when supplied. Finding them from the raw clauses
+is a separate requirement for extending the efficient union.
+\href{https://github.com/akmaier/OracleMachines/tree/37166439/experiments/results/cnf-opus-dec10-review}{Regenerated proofs, original-input hashes and costs.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

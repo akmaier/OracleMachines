@@ -132,18 +132,23 @@ def step(raw, work):
 
 
 def instances():
+    saved = dict(W21.ENC)                             # W107: restore the shared encoder table afterwards
     W21.ENC.clear()
     W21.ENC.update(adder=lambda vs, fresh: V72.enc_adder(vs, 1, fresh), order=lambda vs, fresh: V72.enc_order(vs, 1, fresh))
-    rng = random.Random(20261223)
-    out = []
-    for q in (3, 5):
-        for n in (41, 101, 201):
-            for enc in ('adder', 'order'):
-                for sat in (False, True):
-                    m = n if not sat else n - n % q
-                    raw = W21.instance(rng, m, q, enc, 0, sat)
-                    out.append((enc, q, m, sat, raw))
-                    out.append((enc + '_renamed', q, m, sat, V88.rename([tuple(c) for c in raw], f'w23:{enc}:{q}:{m}:{sat}')))
+    try:
+        rng = random.Random(20261223)
+        out = []
+        for q in (3, 5):
+            for n in (41, 101, 201):
+                for enc in ('adder', 'order'):
+                    for sat in (False, True):
+                        m = n if not sat else n - n % q
+                        raw = W21.instance(rng, m, q, enc, 0, sat)
+                        out.append((enc, q, m, sat, raw))
+                        out.append((enc + '_renamed', q, m, sat, V88.rename([tuple(c) for c in raw], f'w23:{enc}:{q}:{m}:{sat}')))
+    finally:
+        W21.ENC.clear()
+        W21.ENC.update(saved)
     return out
 
 

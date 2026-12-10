@@ -32,6 +32,7 @@ def presentations():
     import experiments.claude_w14_phase_heldout as W14
     import experiments.claude_w21_heldout_amo as W21
     import experiments.claude_w23_local_exclusions as W23
+    saved = dict(W21.ENC)                             # W107: W23.instances and the W22 part below clear W21.ENC
     out = [('w10', f'{e}_{k}_{n}_{int(s)}_{p}', cnf, s) for e, k, n, s, p, cnf in W10.items()]
     out += [('w14', f'{f}:{n}:{p}', raw, t) for f, n, p, raw, t in
             W14.items(json.loads(W14.MANIFEST.read_text())['truths'])]
@@ -39,14 +40,18 @@ def presentations():
     out += [('w23', f'{e}_{q}_{n}_{int(s)}', raw, s) for e, q, n, s, raw in W23.instances()]
     W21.ENC.clear()
     W21.ENC.update(adder=lambda vs, fresh: V72.enc_adder(vs, 1, fresh), order=lambda vs, fresh: V72.enc_order(vs, 1, fresh))
-    rng = random.Random(20261222)                     # W22's instances, regenerated as in its module
-    for q, n in ((3, 41), (5, 61)):
-        for enc in ('adder', 'order'):
-            for sat in (False, True):
-                m = n if not sat else n - n % q
-                raw = W21.instance(rng, m, q, enc, 0, sat)
-                out.append(('w22', f'{enc}_{q}_{m}_{int(sat)}', raw, sat))
-                out.append(('w22', f'{enc}_renamed_{q}_{m}_{int(sat)}', V88.rename([tuple(c) for c in raw], f'w22:{enc}:{q}:{sat}'), sat))
+    try:
+        rng = random.Random(20261222)                 # W22's instances, regenerated as in its module
+        for q, n in ((3, 41), (5, 61)):
+            for enc in ('adder', 'order'):
+                for sat in (False, True):
+                    m = n if not sat else n - n % q
+                    raw = W21.instance(rng, m, q, enc, 0, sat)
+                    out.append(('w22', f'{enc}_{q}_{m}_{int(sat)}', raw, sat))
+                    out.append(('w22', f'{enc}_renamed_{q}_{m}_{int(sat)}', V88.rename([tuple(c) for c in raw], f'w22:{enc}:{q}:{sat}'), sat))
+    finally:
+        W21.ENC.clear()
+        W21.ENC.update(saved)
     return out
 
 

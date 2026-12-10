@@ -37,7 +37,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X9.
 | relabel_signs (harmless) | W98's un-flip on a random 30 % sign set (CNF and certificate) | **36** | 0 | — |
 
 * **Incorrectly accepted refutations: 0.**
-  * Of 216 CNF-only and reference edits, none was accepted, including 173 that made the CNF satisfiable (each with a checked model).
+  * Of 216 CNF-only and reference edits, none was accepted, including 115 that made the CNF satisfiable (each with a checked model).
   * Of 144 consistent CNF + certificate edits, none was accepted, including 94 that made the CNF satisfiable.
 * **Harmless changes: 144 / 144 accepted.** These are shuffles, duplicates, nonidentity row relabelings and sign relabelings.
 * **Which rule rejects what:**

@@ -121,8 +121,12 @@ def route_with(cap_slice=None):
 
 
 def items():
+    import experiments.claude_w21_heldout_amo as W21
     import experiments.claude_w59_cap4s_heldout as W59
-    out = [(s, p, n, raw, t) for s, p, n, raw, t in W34.items()]
+    saved = dict(W21.ENC)                       # W24's generator (inside W34.items) clears W21.ENC and keeps only
+    out = [(s, p, n, raw, t) for s, p, n, raw, t in W34.items()]   # adder / order; W59 needs the original table
+    W21.ENC.clear()
+    W21.ENC.update(saved)
     out += [('w59', f'{f}|{k}', f'{f}_{m}_{sat}_{k}_{pres}', [tuple(c) for c in raw], sat)
             for f, q, m, sat, k, sz, pres, raw in W59.items()]
     return out

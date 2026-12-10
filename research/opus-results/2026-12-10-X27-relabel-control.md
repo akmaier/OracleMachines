@@ -26,7 +26,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X27.
 ## Findings
 
 * **Sound merges exist and are found exactly.** The canonical key with an explicit map merges exactly the pairs that are equal under some map of G (148 / 616 / 268 / 1,112), with no false merges and no misses, and every merge is confirmed pointwise by its map.
-* **Identical relations.** (s, c) and (−s, −c) are literally the same constraint (Σ −s_i k_i ≡ −c ⟺ Σ s_i k_i ≡ c), so they merge even under the identity map. That gives d·q / … pairs in total: 12, 24, 20 and 40.
+* **Identical relations.** (s, c) and (−s, −c) are literally the same constraint (Σ −s_i k_i ≡ −c ⟺ Σ s_i k_i ≡ c), so they merge even under the identity map. Each relation is built twice this way, so the identity-map merges equal the number of distinct relations: 12, 24, 20 and 40.
 * **Classes.** Under G, the classes are exactly the charges up to sign: {0} and {c, −c}. Value negation on all blocks maps charge c to −c, and per-block negation flips individual signs.
 * **"Wrong" maps are rejected unless they are in fact valid.**
   * At q = 5, every map that swaps two nonzero values of one block is rejected (1,380 / 1,380).

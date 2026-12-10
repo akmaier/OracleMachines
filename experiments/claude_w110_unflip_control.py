@@ -13,6 +13,10 @@ standalone verifier, unchanged:
            rejected
   single   the certificate with one pigeon variable re-flipped, against
            the unflipped CNF: must be rejected
+  aux      one auxiliary variable of one hole (in its local clauses, in no
+           pigeon) re-flipped in that hole only, against the unflipped
+           CNF: must be rejected (exercises the hole checks, not the
+           pigeon check that rejects stale / single)
   naive    pos's certificate but with every variable of G flipped in proof
            lines too (W98's first, rejected version): reported, since it
            is wrong only where counter ids meet G
@@ -95,15 +99,28 @@ def main(wd):
         one = W98.unflip(body, {v})
         one['holes'] = W98.dedupe(one['holes'])
         row['single_ok'], row['single_why'], _ = check(d, 'x' + name, text, one)
+        pv = {abs(l) for q in body['pigeons'] for l in q}
+        cand = [(i, sorted({abs(l) for c in h['local'] for l in c} - pv)) for i, h in enumerate(body['holes'])]
+        cand = [(i, vs) for i, vs in cand if vs]
+        if cand:
+            i, vs = rng.choice(cand)
+            a = rng.choice(vs)
+            hs = W98.expand_refs(body)['holes']
+            hs[i] = W98.unflip(dict(body, holes=[hs[i]]), {a})['holes'][0]
+            row['aux_ok'], row['aux_why'], _ = check(d, 'a' + name, text, dict(body, holes=W98.dedupe(hs)))
+        else:
+            row['aux_ok'], row['aux_why'] = None, 'no aux variable'
         row['naive_ok'], row['naive_why'], _ = check(d, 'n' + name, ftext, naive(body, G))
         rows.append(row)
         print(json.dumps(row), flush=True)
     s = dict(n=len(rows), orig_accepted=sum(r['orig_ok'] for r in rows), pos_accepted=sum(r['pos_ok'] for r in rows),
              stale_accepted=sum(r['stale_ok'] for r in rows), single_accepted=sum(r['single_ok'] for r in rows),
+             aux_tested=sum(r['aux_ok'] is not None for r in rows), aux_accepted=sum(bool(r['aux_ok']) for r in rows),
              naive_accepted=sum(r['naive_ok'] for r in rows),
-             reasons=dict(stale=dict(Counter(r['stale_why'] for r in rows)), single=dict(Counter(r['single_why'] for r in rows)),
-                          naive=dict(Counter(r['naive_why'] for r in rows if not r['naive_ok']))),
-             premise_holds=all(r['pos_ok'] and not r['stale_ok'] and not r['single_ok'] for r in rows if r['orig_ok']))
+             reasons=dict(stale=dict(Counter(r['stale_why'].split(' [')[0] for r in rows)), single=dict(Counter(r['single_why'].split(' [')[0] for r in rows)),
+                          aux=dict(Counter((r['aux_why'] or 'accepted').split(':')[1 if ':' in (r['aux_why'] or '') else 0].strip()[:40] for r in rows)),
+                          naive=dict(Counter(r['naive_why'].split(': [')[0] for r in rows if not r['naive_ok']))),
+             premise_holds=all(r['pos_ok'] and not r['stale_ok'] and not r['single_ok'] and not r['aux_ok'] for r in rows if r['orig_ok']))
     (OUT / 'run.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
     print(json.dumps(s, indent=1))
 

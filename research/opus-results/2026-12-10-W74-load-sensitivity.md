@@ -35,7 +35,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task W74.
   * At 12 jobs, 19 of 180 edge runs are lost, and 5 edge inputs are never decided in any of the three repeats.
 * **W34's own recorded CPU was itself taken under load.** At 1 job, the edge rows now need only 0.58× their recorded CPU, which explains why W67's rerun of W34 decided 32 more rows (86 flips).
 * **Rule for comparisons across runs.**
-  1. Decisions whose recorded CPU is below about 10 s / 1.4 ≈ **7 s** are load-stable on this machine up to 12 jobs: 0 flips among fast rows, 0 losses below 7 s.
+  1. Decisions whose recorded CPU is below about 10 s / 1.4 ≈ **7 s** should be load-stable on this machine up to 12 jobs. This is measured only for rows below 2 s (0 flips in 540 runs). For rows between 2 and 7 s it is inferred from the 1.4× inflation, not measured.
   2. Decisions at 7–10 s are **load-sensitive**. A comparison involving them is valid only when the arms are **paired and interleaved in the same process** (as in W67 / X17), or rerun under the same recorded load.
   3. Cross-run totals (W37b vs W58, W34 vs W67's w34 arm, X1's ledger against W6's) should report the number of edge decisions. They should treat differences smaller than that number as noise.
 * **Earlier comparisons that need paired reruns.** Any reported cross-run gain or loss that is not larger than the edge population:

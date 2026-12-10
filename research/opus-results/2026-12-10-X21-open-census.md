@@ -37,7 +37,7 @@ Every one of the 36 explicit results was generated with bytes identical to the s
 * **The ordering principle at n = 60 (2 UNSAT, original and renamed; 208,920 clauses).** V95's ordering proof exists, but it does not fit the clock at this size (W6 / X1 timeouts), and CDCL at 60 s fails.
 * **Random 3-SAT / 5-SAT UNSAT (3):** random_250 (2) and rand5_50. Unstructured.
 * **Unstructured SAT (16):**
-  * `sat_200_2` (2) and `sat_400_*` (10, at ratios 0.5–4), from V54;
+  * `sat_200_2` (2) and `sat_400_*` (8, at ratios 0.5–4), from V54;
   * `exact4_sat` 164 and its renaming;
   * `random_sat` 120 / 198 and their renamings (4).
   * These have many exactly-one groups (84–198) but no counting structure. CDCL at 60 s fails, which points to X28's local search.

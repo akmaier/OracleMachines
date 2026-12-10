@@ -133,7 +133,11 @@ def worker(policy, cnf_path, truth, outdir, name):
             if step == 'v36_cdcl_unsat':
                 step = 'cdcl_unsat'
             try:
-                cert = W31.unsat_cert(route, step, cnf, trace)
+                if route == 'w8' and step not in ('cdcl_unsat',):    # W6's own emitter for W8's steps (v2: W31's
+                    import experiments.claude_w6_cold_union as W6     # raised ValueError on eo_modq)
+                    cert = W6.unsat_certificate_w8(step, cnf)
+                else:
+                    cert = W31.unsat_cert(route, step, cnf, trace)
             except KeyError:                        # a CDCL step without a recorded trace
                 cert = None
             if not cert:

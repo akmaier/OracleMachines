@@ -8,13 +8,19 @@ load): cap4s (W54), nodiv (W65), nodiv_signed (this). W8b's route, 4 s
 blind step slice, 10 CPU s, trial(). Inputs: W59's 240 (hashes checked)
 and W60's 40.
 
-Run from the repository root: python3 -m experiments.claude_w77_signed_nodiv
+W77b (--b): the count restricted to groups of length >= 3 that are source
+clauses (nodiv_src3); the length-2 groups added by the closure pre-pass
+inflated nodiv_signed's count (Sinz Count_5, n = 51: 153 instead of 51).
+Arms nodiv and nodiv_src3, interleaved.
+
+Run from the repository root: python3 -m experiments.claude_w77_signed_nodiv [--b]
 Written by Opus (Claude Opus 5.5) for todo.md task W77.
 """
 from collections import Counter
 import json
 from pathlib import Path
 import signal
+import sys
 
 import experiments.claude_v89_fast_cdcl as V89
 import experiments.claude_v93_cdcl_slice as V93
@@ -33,7 +39,7 @@ OUT = Path('experiments/results/w77-signed-nodiv')
 ARMS = ('cap4s', 'nodiv', 'nodiv_signed')
 
 
-def step_signed(raw, work):
+def step_signed(raw, work, min_len=2):
     cnf = [tuple(c) for c in raw]
     gs = list(dict.fromkeys([tuple(g) for g in V101.groups(cnf)] + W16.closure_groups(cnf) +
                             [c for c in cnf if len(c) == 1]))
@@ -43,7 +49,8 @@ def step_signed(raw, work):
         qs = W8b.modq_candidates([g for g in comp if len(g) >= 2])
         if qs:
             comps.append((comp, qs))
-    comps.sort(key=lambda cq: (sum(len(g) >= 2 and frozenset(g) in source for g in cq[0]) % cq[1][0] == 0, len(cq[0])))
+    comps.sort(key=lambda cq: (sum(len(g) >= min_len and frozenset(g) in source for g in cq[0]) % cq[1][0] == 0,
+                               len(cq[0])))
     for i, (comp, qs) in enumerate(comps[:4]):
         for q in qs:
             left = signal.getitimer(signal.ITIMER_PROF)[0] or 4.0
@@ -53,9 +60,9 @@ def step_signed(raw, work):
     return None, None
 
 
-def route_signed(raw, work):
+def route_signed(raw, work, min_len=2):
     saved = W8b.modq_blind
-    W8b.modq_blind = step_signed
+    W8b.modq_blind = lambda r, w: step_signed(r, w, min_len)
     try:
         return W8b.route(raw, work)
     except V93.Slice:
@@ -64,7 +71,12 @@ def route_signed(raw, work):
         W8b.modq_blind = saved
 
 
-ROUTES = dict(cap4s=W54.route_for(4, False), nodiv=W65.route_for('nodiv'), nodiv_signed=route_signed)
+ROUTES = dict(cap4s=W54.route_for(4, False), nodiv=W65.route_for('nodiv'), nodiv_signed=route_signed,
+              nodiv_src3=lambda r, w: route_signed(r, w, 3))
+B = '--b' in sys.argv          # W77b: nodiv vs nodiv_src3 only, interleaved
+if B:
+    OUT = Path('experiments/results/w77b-src3-nodiv')
+    ARMS = ('nodiv', 'nodiv_src3')
 
 
 def main():

@@ -36,6 +36,7 @@ OUT = Path('experiments/results/w98-unflip')
 LIMIT = 10
 PIGEON_FIRST = False
 PLAIN_FIRST = False
+AUTO = False
 
 
 def stage(s):
@@ -129,6 +130,11 @@ def worker(cnf_path, outdir, name):
     stage('orient')
     tried = []
     cert = None
+    if AUTO:                                          # W105: plain first iff V74's dry pass finds >= 3 holes
+        import experiments.claude_w102_v62_open as W102
+        _, comps = W102.dry(cnf)
+        print(json.dumps(dict(dry_components=comps)), flush=True)
+        globals()['PLAIN_FIRST'] = comps >= 3
     canonical, flip, ocnf = W83.oriented(cnf) if not PLAIN_FIRST else (None, None, None)
     candidates = []
     if flip:
@@ -210,6 +216,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'one':
         PIGEON_FIRST = '--pigeon-first' in sys.argv
         PLAIN_FIRST = '--plain-first' in sys.argv
+        AUTO = '--auto' in sys.argv
         worker(*sys.argv[2:5])
     else:
         run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 4)

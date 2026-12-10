@@ -202,7 +202,7 @@ def main():
                 fin = next((e for e in ev if 'result' in e), None)
                 ph = next((e for e in ev if 'phases' in e), None)
                 row.update(cold=fin['result'] if fin else ('timeout' if pr.returncode in (-24, -9, 152, 137) else 'error'),
-                           cold_cpu=fin['cpu'] if fin else None, cold_phases=ph['phases'] if ph else None,
+                           cold_cpu=(fin.get('cpu') or (ph or {}).get('cpu')) if fin else None, cold_reason=fin.get('reason') if fin else None, cold_phases=ph['phases'] if ph else None,
                            cold_check=fin.get('check') if fin else None)
                 rows.append(row)
                 print(json.dumps(row), flush=True)

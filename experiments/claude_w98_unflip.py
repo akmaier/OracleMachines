@@ -34,6 +34,7 @@ import time
 
 OUT = Path('experiments/results/w98-unflip')
 LIMIT = 10
+PIGEON_FIRST = False
 
 
 def stage(s):
@@ -118,6 +119,8 @@ def worker(cnf_path, outdir, name):
     if aux is not None:
         F = {abs(l) for c in fam for l in c if l < 0} | aux
         candidates.append(('pigeon', F, [tuple(-l if abs(l) in F else l for l in c) for c in cnf]))
+    if PIGEON_FIRST:                                  # W99: try pigeon-first orientation before W52's
+        candidates.sort(key=lambda t: t[0] != 'pigeon')
     for tag, F, oc in candidates:
         stage(f'find_{tag}')
         c = find_on(oc)
@@ -182,6 +185,7 @@ def run(wd, jobs):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'one':
+        PIGEON_FIRST = '--pigeon-first' in sys.argv
         worker(*sys.argv[2:5])
     else:
         run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 4)

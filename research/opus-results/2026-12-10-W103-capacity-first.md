@@ -22,18 +22,20 @@ protocol.
 
 ## A fix found on the way: reference deduplication
 
-V74 emitted a full proof on **every** hole. On `wphp_sinz_4_64` that was
-64 holes and 262,528 lines, and verification took 18 s.
+The first certificate for `wphp_sinz_4_64` carried a full proof on all 64
+holes: 262,528 lines, which took 18 s to verify.
 
-* **The fix:** before writing, any hole whose verifier canonical form,
-  capacity and counter match an earlier proof-carrying hole gets a `ref`
-  to it in place of its proof.
-* **The step is repeated after un-flipping,** because W98's un-flip
-  expands references for renamed holes.
+* **Cause (corrected by W108):** not V74. V74 shares correctly, with 1
+  proof and 63 references. The duplication came from **W98's own
+  `expand_refs` step**. It turns references into per-hole proofs, which is
+  needed only when a renaming flips holes differently, but it also ran
+  when nothing was flipped.
+* **Fix:** after un-flipping, holes with the same verifier canonical form,
+  capacity and counter share one proof again through `ref`.
 * **Soundness:** the verifier checks every `ref` as usual, so this cannot
   cause a false accept.
-* **Effect:** verification on that instance falls below 10 s, and the
-  source certifies at 5.5 s in all.
+* **Effect:** verification falls below 10 s, and the source certifies at
+  5.5 s in all.
 
 ## Results
 
@@ -67,8 +69,9 @@ W101: 49 on W6's panel and 34 on W24's.
 * **The cold losses on capacity families were mostly the route, not the
   problem.** V85 puts the capacity step fifth with a 2 s slice, and V79
   emits with V74's slow capacity.
-* **An emitter fix applies to every capacity certificate:** share proofs
-  among holes with equal canonical forms.
+* **Proof sharing must survive un-flipping.** W98 now shares proofs again
+  after expanding references. V79's own emitter already shared them
+  (W108).
 * **For W67:**
   * W67's route already includes capacity; its slice (2 vs 3 s) is being
     measured in-process.

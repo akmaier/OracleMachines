@@ -44,7 +44,9 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X33 (a negative
 * **Repeating does not help either.** 2-of-3 majority leaves 7 edge inputs flipping across load levels (against 6 for a single run) at 3× the CPU.
   * Within one load level, repeats rarely disagree: 0–2 inputs in W74. The variance is between load conditions, not within them.
 * **Recommended rule for future freeze comparisons.**
-  1. Compare arms **paired and interleaved in one process** (W67, X17). Then both arms see the same load, and only the arms' own differences remain: W67's w34 / w67 / w67cap3 differed by at most 2 on the 4,682 inputs, against 86 between runs.
+  1. Compare arms **paired and interleaved in one process** (W67, X17). Then both arms see the same load, and the systematic shift cancels in the totals: W67's w34 / w67 / w67cap3 totals agree within 2 on the 4,682 inputs, against a net +32 between two runs of one route.
+     * This does **not** remove row-level edge noise. Inside W67, w34 and w67 still differ on 65 inputs (30 / 35), all of them budget stops at 8–10 s, and code differences and noise cannot be separated there.
+     * So per-row claims in the load-sensitive band remain unreliable even when paired.
   2. When totals from separate runs must be compared, report the number of decisions in the **load-sensitive band** (recorded CPU above about 7 s, W74) as the uncertainty of the difference.
   3. Record the load average with every run.
   4. Not tested here: normalizing the CPU budget by a fixed calibration workload measured at the start of each run.

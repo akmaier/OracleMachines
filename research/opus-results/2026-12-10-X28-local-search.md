@@ -42,7 +42,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X28 (SAT witnes
 
 ## Findings
 
-* **Local search certifies all six planted 3-SAT instances and the n = 300 random one in under 0.7 s.** Every other arm had timed out on these, including CDCL at 60 s for some. These are the SAT witnesses that X3's union lacked.
+* **Local search certifies all six planted 3-SAT instances and the n = 300 random one in under 0.7 s.** Every X3 arm (lift, match, CDCL, dispatch at 10 s each) had timed out on these. These are the SAT witnesses that X3's union lacked.
 * **CDCL for 1 s first adds nothing here.** Outcomes are identical, and only random_200_1 is decided by CDCL itself. The extra second just delays walksat.
 * **Combined with X3's union (330 / 356) and X6 / X21's matching**, the SAT side splits cleanly:
   * CDCL handles small and structured-but-easy instances;

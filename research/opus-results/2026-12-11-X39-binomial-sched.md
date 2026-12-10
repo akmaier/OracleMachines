@@ -41,7 +41,11 @@ X21 labelled these one-clock-open W6 sources "no construction": their alias name
 ## X21 tally after X31 and X39
 
 * Of the 81 sources open under one clock, **52** are now certified by explicit constructions on identical bytes. 49 of them fit within 10 s; the 3 over 10 s are W78's at k = 3 from X21.
-* Remaining: the ordering principle at n = 60 (2), random UNSAT (3) and unstructured SAT (16). X34 has since certified 2 of the 16 SAT (random_sat_120 and its renaming) by exact cover, which brings the uncertified total to **27**.
+* Of the other 29, CDCL with 60 s decided 8 (X21), and X34's exact cover certified 2 (random_sat_120 and its renaming).
+* So **19** remain uncertified by any method:
+  * the ordering principle at n = 60 (2);
+  * random UNSAT (3);
+  * unstructured SAT (14).
 
 ## Files
 

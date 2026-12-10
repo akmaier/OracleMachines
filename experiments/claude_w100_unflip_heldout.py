@@ -9,6 +9,7 @@ first and once with pigeon-first first. SAT sources are skipped (a model
 is not a capacity certificate); their count is reported.
 
 Run from the repository root: python3 -m experiments.claude_w100_unflip_heldout W24WORKDIR [JOBS]
+  (W101: ... W6WORKDIR 4 w6 -- W31's open sources of W6's panel)
 Written by Opus (Claude Opus 5.5) for todo.md task W100.
 """
 from collections import Counter
@@ -34,10 +35,11 @@ def attempt(wd, sid, flag):
     return r, (res or {}).get('orientation'), round(time.time() - t0, 2)
 
 
-def main(wd, jobs):
-    OUT.mkdir(parents=True, exist_ok=True)
+def main(wd, jobs, panel='w24'):
+    out = OUT if panel == 'w24' else Path('experiments/results/w101-unflip-w6')
+    out.mkdir(parents=True, exist_ok=True)
     w31 = [json.loads(l) for l in open('experiments/results/w31-v85-cold-union/run.jsonl')]
-    open_ = [r for r in w31 if r['panel'] == 'w24' and r['status'] != 'certified']
+    open_ = [r for r in w31 if r['panel'] == panel and r['status'] != 'certified']
     unsat = [r for r in open_ if r['truth'] in (False, 'False')]
 
     def one(r):
@@ -46,7 +48,7 @@ def main(wd, jobs):
             row[tag], row[f'{tag}_orientation'], row[f'{tag}_wall'] = attempt(wd, r['id'], flag)
         return row
     rows = []
-    with ThreadPoolExecutor(jobs) as ex, open(OUT / 'run.jsonl', 'w') as f:
+    with ThreadPoolExecutor(jobs) as ex, open(out / 'run.jsonl', 'w') as f:
         for row in ex.map(one, unsat):
             rows.append(row)
             f.write(json.dumps(row) + '\n')
@@ -58,9 +60,9 @@ def main(wd, jobs):
              rejected=sum('rejected' in (r['w52_first'], r['pigeon_first']) for r in rows),
              by_group={g: f"{sum('certified' in (r['w52_first'], r['pigeon_first']) for r in rows if r['group'] == g)} / "
                           f"{sum(r['group'] == g for r in rows)}" for g in dict.fromkeys(r['group'] for r in rows)})
-    (OUT / 'run.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
+    (out / 'run.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
     print(json.dumps(s, indent=1))
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 4, sys.argv[3] if len(sys.argv) > 3 else 'w24')

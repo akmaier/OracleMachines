@@ -23,6 +23,7 @@ still open against W6, split by SAT / UNSAT.
 Run from the repository root (scratchpad venv's Python):
   python3 -m experiments.claude_x1_one_clock freeze
   python3 -m experiments.claude_x1_one_clock run W6DIR [JOBS]
+  python3 -m experiments.claude_x1_one_clock x18x22 W6DIR [JOBS]   (X18 struct2 and X22 interleave, W6's 3,500; v4)
   python3 -m experiments.claude_x1_one_clock full W6DIR [JOBS]   (W6's 3,500; resumes the replay's log; groups
                                                                     keep the replay's names: w8_sample = all w8, ...)
   python3 -m experiments.claude_x1_one_clock one POLICY CNF TRUTH OUTDIR NAME   (worker)
@@ -44,7 +45,10 @@ MANIFEST = OUT / 'manifest.json'
 LIMIT = 10
 PLANS = {'struct': [('w8b', 1.5), ('v85', 4.5), ('cdcl', None)],
          'w6order': [('w8', 1.5), ('v67', 4.5), ('cdcl', None)],
-         'cdcl': [('cdcl', None)]}
+         'cdcl': [('cdcl', None)],
+         'struct2': [('v85', 6.0), ('w8b', 1.5), ('cdcl', None)],                # X18 (v4 freeze)
+         'interleave': [('cdcl', 1.0), ('w8', 1.5), ('v67', 4.5), ('cdcl', None)]}   # X22 (v4 freeze)
+BATCHES = {'x1': ('struct', 'w6order', 'cdcl'), 'x18x22': ('struct2', 'interleave')}
 SAMPLE = 60
 FILES = ['experiments/claude_x1_one_clock.py', 'experiments/claude_w31_v85_cold_union.py',
          'experiments/claude_w6_cold_union.py', 'experiments/claude_v93_cdcl_slice.py',
@@ -211,13 +215,14 @@ def one(w6dir, grp, row, policy):
     return out
 
 
-def run(w6dir, jobs, full=False):
+def run(w6dir, jobs, full=False, batch='x1'):
     import experiments.claude_u1_union as U
     man = json.loads(MANIFEST.read_text())
     for f, h in man['files'].items():
         assert U.file_hash(f) == h, f'{f} changed after freezing'
-    items = [(g, r, p) for g, r in inputs(w6dir, full) for p in PLANS]
-    log = OUT / 'run.jsonl'
+    pols = BATCHES[batch]
+    items = [(g, r, p) for g, r in inputs(w6dir, full) for p in pols]
+    log = OUT / ('run.jsonl' if batch == 'x1' else f'run_{batch}.jsonl')
     done = {(json.loads(l)['id'], json.loads(l)['policy']) for l in log.open()} if log.exists() else set()
     with ThreadPoolExecutor(jobs) as ex, log.open('a') as f:
         for row in ex.map(lambda t: one(w6dir, *t), [t for t in items if (t[1]['id'], t[2]) not in done]):
@@ -226,7 +231,7 @@ def run(w6dir, jobs, full=False):
             print(json.dumps({k: row.get(k) for k in ('id', 'group', 'policy', 'result', 'route', 'cpu')}), flush=True)
     rows = [json.loads(l) for l in log.open()]
     s = {}
-    for pol in PLANS:
+    for pol in pols:
         g = [r for r in rows if r['policy'] == pol]
         s[pol] = {grp: dict(n=sum(r['group'] == grp for r in g),
                             certified=sum(r['group'] == grp and r['result'] == 'certified' for r in g),
@@ -239,7 +244,7 @@ def run(w6dir, jobs, full=False):
         s[pol]['still_open'] = dict(Counter(str(r['truth']) for r in g if r['w6_status'] == 'open' and r['result'] != 'certified'))
         s[pol]['wrong'] = sum(r['result'] == 'wrong' for r in g)
         s[pol]['cpu_total'] = round(sum(r['cpu'] or 0 for r in g), 1)
-    (OUT / 'run.json').write_text(json.dumps(dict(summary=s), indent=1))
+    (OUT / ('run.json' if batch == 'x1' else f'run_{batch}.json')).write_text(json.dumps(dict(summary=s), indent=1))
     print(json.dumps(s, indent=1))
 
 
@@ -249,4 +254,5 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'freeze':
         freeze()
     else:
-        run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 3, full=sys.argv[1] == 'full')
+        run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 3, full=sys.argv[1] in ('full', 'x18x22'),
+            batch='x18x22' if sys.argv[1] == 'x18x22' else 'x1')

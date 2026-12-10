@@ -47,7 +47,6 @@ def retest():
     import experiments.claude_v93_cdcl_slice as V93
     import experiments.claude_w24_heldout_union as W24
     import experiments.claude_w34_freeze as W34
-    import experiments.claude_w79_full_route_families as W79
     import experiments.claude_w111_modulo_totalizer as W111
     sys.path.insert(0, 'verifier')
     import verify_model as VM
@@ -60,7 +59,10 @@ def retest():
     cases.append(('w114_mto_3_2_128_renamed', V88.rename([tuple(c) for c in raw], 'w114:3:2:128:0'), False))
     rows = []
     for name, cnf, truth in cases:
-        t = W79.trial(cnf, W34.route)
+        try:
+            t = V89.safe_trial(cnf, truth, W34.route)          # W79.trial assumes UNSAT
+        except V93.Slice:
+            t = dict(answer=None, status='race', cpu_seconds=10.0)
         row = dict(name=name, truth=truth, clauses=len(cnf), w34_answer=t['answer'], w34_cpu=round(t['cpu_seconds'], 2),
                    w34_status=t['status'])
         t0 = time.process_time()

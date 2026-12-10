@@ -30,9 +30,9 @@ Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X24 (the SAT ne
 | mto 64 | 41 | **41** | 39 | 41 | 0 | 41 | 128 | 0.51 s |
 
 * **X20's 9 adder n = 32 near-misses: 7 found by the oracle.** These had been found by no arm in 10 s. The other 2 (perturbed7, perturbed28) stay open at 10 s, with one pigeon unplaced.
-* **The oracle is at least as good as X6's matching in every cell, and strictly better in five** (33 more sources in total). It finds **11 SAT instances no other arm finds in 10 s**: 7 adder at n = 32, 4 adder at n = 64.
+* **The oracle is strictly better than X6's matching in all six cells** (20 more sources in total). It finds **11 SAT instances no other arm finds in 10 s**: 7 adder at n = 32, 4 adder at n = 64.
 * **Cost.** About one oracle call per pigeon (calls ≈ 1.3·m at n = 64). No timeout occurred: at most 1.3 s mean at n = 64.
-  * Trying the least-loaded hole first matters. The first version, which tried holes in fixed order, needed about 8× more calls.
+  * Trying the least-loaded hole first matters. In smoke tests, the first version (fixed hole order) needed 512 calls against 42 at adder n = 16, and about 2,060 against 72 at n = 32.
 * **The augmentation is incomplete.** 13 SAT instances end with an unplaced pigeon, all at n ≤ 32, and CDCL decides 11 of them. The greedy augmenting paths miss solutions that need longer reassignment chains across asymmetric holes.
   * At n = 64 the oracle placed every pigeon on all 77 SAT instances.
 * **Remaining open:**

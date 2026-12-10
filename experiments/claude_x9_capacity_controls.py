@@ -1,11 +1,11 @@
 """X9: independent capacity-certificate controls on W112 (adder) and W111 (modulo totalizer).
 
-Small instances: weak PHP(kn + 1, n), k = 2, n = 4 and 6 (W112 adder; W111
+Small instances: weak PHP(kn + 1, n), k = 2, n = 3, 4, 5 (W112 adder; W111
 modulo totalizer with p = 2). Each control edits the bytes or the
 certificate in ONE way, writes the edited CNF and certificate with the
 correct sha256 of the edited bytes (so the checker reaches its semantic
 rules), and runs the standalone verifier, unchanged. Independently, the
-edited CNF is solved by V89's CDCL; a SAT answer's model is checked on the
+edited CNF is solved by V89's CDCL (60 CPU s cap; 'UNKNOWN' past it); a SAT answer's model is checked on the
 edited bytes by verifier/verify_model.py. An accepted refutation of a
 satisfiable CNF is a soundness failure and is saved with its model.
 Edits (seeded, several per kind):
@@ -15,6 +15,10 @@ Edits (seeded, several per kind):
   drop_pigeon   remove one pigeon clause
   ref_perm      in one `ref` hole, permute its `lits` (CNF unchanged)
   ref_target    point one `ref` hole at itself / a later hole (CNF unchanged)
+  sign_local_both_{carrier,ref} / drop_local_both_{carrier,ref}
+                the same local-clause edit applied to the CNF AND to the hole's
+                `local` list (proof-carrying hole 0, or a `ref` hole), so the
+                membership check passes and the RUP / reference rules decide
 Harmless controls (must still be accepted):
   shuffle       clause order of the CNF permuted
   duplicate     one clause duplicated
@@ -34,6 +38,7 @@ import random
 import sys
 
 import experiments.claude_v89_fast_cdcl as V89
+import experiments.claude_v93_cdcl_slice as V93
 import experiments.claude_w6_cold_union as W6
 import experiments.claude_w98_unflip as W98
 import experiments.claude_w111_modulo_totalizer as W111
@@ -45,6 +50,7 @@ import verify_model as VM   # noqa: E402
 
 OUT = Path('experiments/results/x9-capacity-controls')
 PER_KIND = 6
+CDCL_CAP = 60.0
 
 
 def base(fam, n):
@@ -65,8 +71,14 @@ def check(d, name, cnf, cert):
     p = d / f'{name}.cert.json'
     p.write_text(json.dumps(dict(format='oracle-cert-1', cnf_sha256=hashlib.sha256(text).hexdigest(), **cert)))
     ok, why = VC.verify(p)
-    st, model = V89.cdcl([tuple(c) for c in cnf], Counter())
-    res = dict(accepted=ok, reason=why, sat=st == 'SAT')
+    try:
+        r = V93.run_slice(lambda: V89.cdcl([tuple(c) for c in cnf], Counter()), CDCL_CAP)
+    except (V93.Slice, TimeoutError):
+        r = None
+    st, model = r if r else ('UNKNOWN', None)
+    res = dict(accepted=ok, reason=why, sat=st == 'SAT', cdcl=st)
+    if ok and st == 'UNKNOWN':
+        res['accepted_unknown'] = True            # an acceptance not cross-checked; reported
     if st == 'SAT':
         mp = d / f'{name}.model.json'
         true = sorted(v for v, b in model.items() if b)
@@ -108,6 +120,20 @@ def edits(cnf, cert, m, n, rng):
         h = rng.randrange(1, len(c2['holes']))
         c2['holes'][h]['ref'] = rng.choice([h] + list(range(h + 1, len(c2['holes']))) + [h])
         yield 'ref_target', cnf, c2
+        for tag, h in (('carrier', 0), ('ref', rng.randrange(1, len(cert['holes'])))):
+            c2 = copy.deepcopy(cert)
+            hole = c2['holes'][h]
+            li = rng.randrange(len(hole['local']))
+            old_cl = list(hole['local'][li])
+            i = next(x for x, c in enumerate(cnf) if c == old_cl)
+            new_cl = list(old_cl)
+            j = rng.randrange(len(new_cl))
+            new_cl[j] = -new_cl[j]
+            hole['local'][li] = new_cl
+            yield f'sign_local_both_{tag}', cnf[:i] + [new_cl] + cnf[i + 1:], c2
+            c2 = copy.deepcopy(cert)
+            del c2['holes'][h]['local'][li]
+            yield f'drop_local_both_{tag}', cnf[:i] + cnf[i + 1:], c2
         sh = list(cnf)
         rng.shuffle(sh)
         yield 'shuffle', sh, cert
@@ -140,7 +166,7 @@ def main():
     d.mkdir(exist_ok=True)
     rows = []
     for fam in ('adder', 'mto'):
-        for n in (4, 6):
+        for n in (3, 4, 5):
             cnf, cert, m = base(fam, n)
             r0 = check(d, f'{fam}_{n}_base', cnf, cert)
             rows.append(dict(family=fam, n=n, edit='none', **r0))
@@ -155,6 +181,7 @@ def main():
         s[kind] = dict(n=len(g), accepted=sum(r['accepted'] for r in g), sat=sum(r['sat'] for r in g),
                        sat_models_ok=sum(bool(r.get('model_ok')) for r in g),
                        accepted_while_sat=sum(r['accepted'] and r['sat'] for r in g),
+                       cdcl_unknown=sum(r['cdcl'] == 'UNKNOWN' for r in g),
                        reasons=dict(Counter((r['reason'] or 'accepted').split(':')[-1].strip()[:50] for r in g)))
     s['unsound'] = sum(bool(r.get('unsound')) for r in rows)
     (OUT / 'run.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))

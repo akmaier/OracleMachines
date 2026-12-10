@@ -23,6 +23,8 @@ still open against W6, split by SAT / UNSAT.
 Run from the repository root (scratchpad venv's Python):
   python3 -m experiments.claude_x1_one_clock freeze
   python3 -m experiments.claude_x1_one_clock run W6DIR [JOBS]
+  python3 -m experiments.claude_x1_one_clock full W6DIR [JOBS]   (W6's 3,500; resumes the replay's log; groups
+                                                                    keep the replay's names: w8_sample = all w8, ...)
   python3 -m experiments.claude_x1_one_clock one POLICY CNF TRUTH OUTDIR NAME   (worker)
 Written by Opus (Claude Opus 5.5) for todo.md task X1.
 """
@@ -162,8 +164,11 @@ def worker(policy, cnf_path, truth, outdir, name):
     say(final='open', sha256=h)
 
 
-def inputs(w6dir):
+def inputs(w6dir, full=False):
     rows = [json.loads(l) for l in open('experiments/results/w6-cold-union/run.jsonl')]
+    if full:                                          # W6's whole panel, grouped by W6's outcome
+        g = {'cdcl': 'late_cdcl', None: 'open', 'w8': 'w8_sample', 'v67': 'v67_sample'}
+        return [(g[r['certified_by']], r) for r in rows]
     key = lambda r: zlib.crc32(f'x1:{r["id"]}'.encode())
     late = [r for r in rows if r['certified_by'] == 'cdcl']
     opn = [r for r in rows if r['status'] == 'open']
@@ -206,12 +211,12 @@ def one(w6dir, grp, row, policy):
     return out
 
 
-def run(w6dir, jobs):
+def run(w6dir, jobs, full=False):
     import experiments.claude_u1_union as U
     man = json.loads(MANIFEST.read_text())
     for f, h in man['files'].items():
         assert U.file_hash(f) == h, f'{f} changed after freezing'
-    items = [(g, r, p) for g, r in inputs(w6dir) for p in PLANS]
+    items = [(g, r, p) for g, r in inputs(w6dir, full) for p in PLANS]
     log = OUT / 'run.jsonl'
     done = {(json.loads(l)['id'], json.loads(l)['policy']) for l in log.open()} if log.exists() else set()
     with ThreadPoolExecutor(jobs) as ex, log.open('a') as f:
@@ -244,4 +249,4 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'freeze':
         freeze()
     else:
-        run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 3)
+        run(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 3, full=sys.argv[1] == 'full')

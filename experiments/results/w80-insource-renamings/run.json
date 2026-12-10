@@ -1,0 +1,58 @@
+{
+ "summary": {
+  "n": 7,
+  "as_expected": 7,
+  "false_accepts": []
+ },
+ "rows": [
+  {
+   "mutant": "subset_control",
+   "expected": "accept",
+   "verified": true,
+   "reason": null,
+   "images_in_source": true
+  },
+  {
+   "mutant": "binary_control",
+   "expected": "accept",
+   "verified": true,
+   "reason": null,
+   "images_in_source": true
+  },
+  {
+   "mutant": "M1_swap",
+   "expected": "reject (conservative)",
+   "verified": false,
+   "reason": "hole 1: bad reference",
+   "images_in_source": true
+  },
+  {
+   "mutant": "M2_swap_reordered",
+   "expected": "accept",
+   "verified": true,
+   "reason": null,
+   "images_in_source": true
+  },
+  {
+   "mutant": "M3_other_hole",
+   "expected": "reject",
+   "verified": false,
+   "reason": "hole 1: bad reference",
+   "images_in_source": true
+  },
+  {
+   "mutant": "M4_merge",
+   "expected": "reject",
+   "verified": false,
+   "reason": "hole 1: local clause not in source",
+   "images_in_source": false
+  },
+  {
+   "mutant": "M5_binary_swap",
+   "expected": "reject",
+   "verified": false,
+   "reason": "hole 1: local clause not in source",
+   "images_in_source": false
+  }
+ ]
+}

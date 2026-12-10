@@ -1,0 +1,118 @@
+{
+ "tamper": {
+  "valid": [
+   true,
+   null
+  ],
+  "drop_case": {
+   "accepted": false,
+   "reason": "sigmas cover 3 of 4 assignments"
+  },
+  "duplicate_case": {
+   "accepted": false,
+   "reason": "case 1: repeated sigma"
+  },
+  "swap_subs": {
+   "accepted": false,
+   "reason": "case 0: lemma not RUP: (-3,)"
+  },
+  "drop_half_clauses": {
+   "accepted": false,
+   "reason": "case 0: lemma not RUP: (-15, -3, -12, -9, -6)"
+  },
+  "index_out_of_range": {
+   "accepted": false,
+   "reason": "case 0: clause index out of range"
+  },
+  "sigma_out_of_order": {
+   "accepted": false,
+   "reason": "case 0: sigma does not assign sep in order"
+  },
+  "nested_split": {
+   "accepted": false,
+   "reason": "case 0: nested split"
+  },
+  "sep_not_in_source": {
+   "accepted": false,
+   "reason": "sep variable not in source"
+  },
+  "corrupt_line": {
+   "accepted": false,
+   "reason": "case 0: lemma not RUP: (15, -3, -12, -9, -6)"
+  },
+  "reorder_cases (harmless)": {
+   "accepted": true,
+   "reason": null
+  },
+  "all_clauses (harmless)": {
+   "accepted": true,
+   "reason": null
+  }
+ },
+ "streams": {
+  "v8_n4": {
+   "reusable": {
+    "queries": 40,
+    "all_checked_and_agree": true,
+    "total_cpu": {
+     "split": 1.926,
+     "compiled": 2.415,
+     "direct": 2.171
+    },
+    "split_check_cpu": 1.239,
+    "per_query": {
+     "split": 0.0481,
+     "compiled": 0.0604,
+     "direct": 0.0543
+    }
+   },
+   "fresh": {
+    "queries": 40,
+    "all_checked_and_agree": true,
+    "total_cpu": {
+     "split": 11.909,
+     "compiled": 12.717,
+     "direct": 4.409
+    },
+    "split_check_cpu": 2.035,
+    "per_query": {
+     "split": 0.2977,
+     "compiled": 0.3179,
+     "direct": 0.1102
+    }
+   }
+  },
+  "v12_n4": {
+   "reusable": {
+    "queries": 40,
+    "all_checked_and_agree": true,
+    "total_cpu": {
+     "split": 4.193,
+     "compiled": 5.687,
+     "direct": 3.546
+    },
+    "split_check_cpu": 3.321,
+    "per_query": {
+     "split": 0.1048,
+     "compiled": 0.1422,
+     "direct": 0.0887
+    }
+   },
+   "fresh": {
+    "queries": 40,
+    "all_checked_and_agree": true,
+    "total_cpu": {
+     "split": 14.804,
+     "compiled": 16.494,
+     "direct": 5.13
+    },
+    "split_check_cpu": 3.534,
+    "per_query": {
+     "split": 0.3701,
+     "compiled": 0.4123,
+     "direct": 0.1283
+    }
+   }
+  }
+ }
+}

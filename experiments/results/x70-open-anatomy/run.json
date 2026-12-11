@@ -1,0 +1,1534 @@
+{
+ "summary": {
+  "n": 44,
+  "by_truth": {
+   "True": 23,
+   "False": 21
+  },
+  "by_blocker": {
+   "decided:cdcl <=30s": 8,
+   "none in 120 s": 29,
+   "decided:shape 30-120s": 4,
+   "decided:shape <=30s": 2,
+   "decided:pair <=30s": 1
+  },
+  "families": {
+   "random_200|True|decided:cdcl <=30s": 1,
+   "random_200|False|none in 120 s": 1,
+   "random_250|False|none in 120 s": 1,
+   "rand5|False|none in 120 s": 1,
+   "sat_200_2|True|none in 120 s": 1,
+   "sat_400_0.25|True|decided:cdcl <=30s": 1,
+   "sat_400_0.5|True|none in 120 s": 1,
+   "sat_400_1|True|none in 120 s": 1,
+   "sat_400_2|True|none in 120 s": 1,
+   "sat_400_4|True|none in 120 s": 1,
+   "wphp_4|False|decided:shape 30-120s": 1,
+   "sched_4|False|none in 120 s": 1,
+   "wphp_subset_4|False|none in 120 s": 1,
+   "wphp_subset_5|False|none in 120 s": 1,
+   "sched_subset_4|False|none in 120 s": 1,
+   "wphp_totalizer_5|False|decided:shape 30-120s": 1,
+   "wphp_bubble_4|False|decided:shape 30-120s": 1,
+   "wphp_bubble_sat_4|True|decided:cdcl <=30s": 1,
+   "wphp_commander_4|False|decided:shape <=30s": 1,
+   "wphp_adder_3|False|decided:shape <=30s": 1,
+   "wphp_adder_4|False|decided:shape 30-120s": 1,
+   "wphp_adder_sat_4|True|decided:pair <=30s": 1,
+   "ordering|False|none in 120 s": 1,
+   "ordering_renamed|False|none in 120 s": 1,
+   "ordering_drop_pred|True|decided:cdcl <=30s": 1,
+   "exact4_sat|True|none in 120 s": 1,
+   "exact4_sat_renamed|True|decided:cdcl <=30s": 1,
+   "exact4_sat_renamed|True|none in 120 s": 1,
+   "random_sat|True|none in 120 s": 1,
+   "random_sat_renamed|True|none in 120 s": 1,
+   "complete_q5|False|decided:cdcl <=30s": 1,
+   "complete_q5_renamed|False|decided:cdcl <=30s": 1
+  },
+  "wrong": 0
+ },
+ "rows": [
+  {
+   "id": "02185",
+   "name": "random_200_1",
+   "truth": true,
+   "structure": {
+    "clauses": 852,
+    "variables": 200,
+    "lengths": {
+     "3": 852
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 53,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 0.69
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    0.69
+   ]
+  },
+  {
+   "id": "02186",
+   "name": "random_200_2",
+   "truth": false,
+   "structure": {
+    "clauses": 852,
+    "variables": 200,
+    "lengths": {
+     "3": 852
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 49,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02188",
+   "name": "random_250_1",
+   "truth": false,
+   "structure": {
+    "clauses": 1065,
+    "variables": 250,
+    "lengths": {
+     "3": 1065
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 68,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02189",
+   "name": "random_250_2",
+   "truth": false,
+   "structure": {
+    "clauses": 1065,
+    "variables": 250,
+    "lengths": {
+     "3": 1065
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 69,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02235",
+   "name": "rand5_50",
+   "truth": false,
+   "structure": {
+    "clauses": 1050,
+    "variables": 50,
+    "lengths": {
+     "5": 1050
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 7,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02379",
+   "name": "sat_200_2_0",
+   "truth": true,
+   "structure": {
+    "clauses": 1401,
+    "variables": 598,
+    "lengths": {
+     "2": 803,
+     "3": 598
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 198,
+    "holes": 9,
+    "shape_classes": 4
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02381",
+   "name": "sat_200_2_1",
+   "truth": true,
+   "structure": {
+    "clauses": 1365,
+    "variables": 596,
+    "lengths": {
+     "2": 769,
+     "3": 596
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 196,
+    "holes": 4,
+    "shape_classes": 2
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02387",
+   "name": "sat_400_0.25_0",
+   "truth": true,
+   "structure": {
+    "clauses": 2087,
+    "variables": 1195,
+    "lengths": {
+     "2": 1592,
+     "3": 495
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 395,
+    "holes": 211,
+    "shape_classes": 21
+   },
+   "routes": {
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 1.98
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    1.98
+   ]
+  },
+  {
+   "id": "02389",
+   "name": "sat_400_0.25_1",
+   "truth": true,
+   "structure": {
+    "clauses": 2075,
+    "variables": 1198,
+    "lengths": {
+     "2": 1577,
+     "3": 498
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 398,
+    "holes": 208,
+    "shape_classes": 16
+   },
+   "routes": {
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 2.03
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    2.03
+   ]
+  },
+  {
+   "id": "02391",
+   "name": "sat_400_0.5_0",
+   "truth": true,
+   "structure": {
+    "clauses": 2221,
+    "variables": 1199,
+    "lengths": {
+     "2": 1622,
+     "3": 599
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 399,
+    "holes": 126,
+    "shape_classes": 8
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02393",
+   "name": "sat_400_0.5_1",
+   "truth": true,
+   "structure": {
+    "clauses": 2171,
+    "variables": 1200,
+    "lengths": {
+     "2": 1571,
+     "3": 600
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 400,
+    "holes": 103,
+    "shape_classes": 11
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02395",
+   "name": "sat_400_1_0",
+   "truth": true,
+   "structure": {
+    "clauses": 2389,
+    "variables": 1199,
+    "lengths": {
+     "2": 1590,
+     "3": 799
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 399,
+    "holes": 45,
+    "shape_classes": 5
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02397",
+   "name": "sat_400_1_1",
+   "truth": true,
+   "structure": {
+    "clauses": 2391,
+    "variables": 1197,
+    "lengths": {
+     "2": 1594,
+     "3": 797
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 397,
+    "holes": 39,
+    "shape_classes": 5
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02399",
+   "name": "sat_400_2_0",
+   "truth": true,
+   "structure": {
+    "clauses": 2790,
+    "variables": 1198,
+    "lengths": {
+     "2": 1592,
+     "3": 1198
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 398,
+    "holes": 12,
+    "shape_classes": 3
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02401",
+   "name": "sat_400_2_1",
+   "truth": true,
+   "structure": {
+    "clauses": 2774,
+    "variables": 1199,
+    "lengths": {
+     "2": 1575,
+     "3": 1199
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 399,
+    "holes": 9,
+    "shape_classes": 4
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02403",
+   "name": "sat_400_4_0",
+   "truth": true,
+   "structure": {
+    "clauses": 3659,
+    "variables": 1198,
+    "lengths": {
+     "2": 1661,
+     "3": 1998
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 398,
+    "holes": 4,
+    "shape_classes": 2
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02405",
+   "name": "sat_400_4_1",
+   "truth": true,
+   "structure": {
+    "clauses": 3566,
+    "variables": 1198,
+    "lengths": {
+     "2": 1568,
+     "3": 1998
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 398,
+    "holes": 2,
+    "shape_classes": 2
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02502",
+   "name": "wphp_4_5",
+   "truth": false,
+   "structure": {
+    "clauses": 101766,
+    "variables": 105,
+    "lengths": {
+     "5": 101766
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     true,
+     null
+    ],
+    "m": 21,
+    "holes": 5,
+    "shape_classes": 1
+   },
+   "routes": {
+    "shape": {
+     "route": "shape",
+     "info": {
+      "classes": 1,
+      "proof_lines": 6034
+     },
+     "answer": "UNSAT",
+     "checked": true,
+     "cpu": 31.55
+    },
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": [
+    "shape",
+    31.55
+   ]
+  },
+  {
+   "id": "02524",
+   "name": "sched_4_200",
+   "truth": false,
+   "structure": {
+    "clauses": 49109,
+    "variables": 600,
+    "lengths": {
+     "3": 200,
+     "5": 48909
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 39,
+    "holes": 46,
+    "shape_classes": 8
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02526",
+   "name": "sched_4_400",
+   "truth": false,
+   "structure": {
+    "clauses": 44561,
+    "variables": 1200,
+    "lengths": {
+     "3": 400,
+     "5": 44161
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 81,
+    "holes": 93,
+    "shape_classes": 9
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02532",
+   "name": "wphp_subset_4_4",
+   "truth": false,
+   "structure": {
+    "clauses": 24769,
+    "variables": 68,
+    "lengths": {
+     "4": 17,
+     "5": 24752
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 12,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02534",
+   "name": "wphp_subset_5_4",
+   "truth": false,
+   "structure": {
+    "clauses": 217077,
+    "variables": 84,
+    "lengths": {
+     "4": 21,
+     "6": 217056
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 12,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02542",
+   "name": "sched_subset_4_400",
+   "truth": false,
+   "structure": {
+    "clauses": 48553,
+    "variables": 1200,
+    "lengths": {
+     "3": 400,
+     "5": 48153
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 83,
+    "holes": 124,
+    "shape_classes": 13
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02630",
+   "name": "wphp_totalizer_5_64",
+   "truth": false,
+   "structure": {
+    "clauses": 195905,
+    "variables": 94144,
+    "lengths": {
+     "1": 64,
+     "2": 93760,
+     "3": 101760,
+     "64": 321
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     true,
+     null
+    ],
+    "m": 321,
+    "holes": 64,
+    "shape_classes": 1
+   },
+   "routes": {
+    "shape": {
+     "route": "shape",
+     "info": {
+      "classes": 1,
+      "proof_lines": 2606
+     },
+     "answer": "UNSAT",
+     "checked": true,
+     "cpu": 41.86
+    },
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": [
+    "shape",
+    41.86
+   ]
+  },
+  {
+   "id": "02806",
+   "name": "wphp_bubble_4_64",
+   "truth": false,
+   "structure": {
+    "clauses": 244161,
+    "variables": 179008,
+    "lengths": {
+     "1": 64,
+     "2": 162560,
+     "3": 81280,
+     "64": 257
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     true,
+     null
+    ],
+    "m": 257,
+    "holes": 64,
+    "shape_classes": 1
+   },
+   "routes": {
+    "shape": {
+     "route": "shape",
+     "info": {
+      "classes": 1,
+      "proof_lines": 10575
+     },
+     "answer": "UNSAT",
+     "checked": true,
+     "cpu": 112.1
+    },
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": [
+    "shape",
+    112.1
+   ]
+  },
+  {
+   "id": "02807",
+   "name": "wphp_bubble_sat_4_64",
+   "truth": true,
+   "structure": {
+    "clauses": 243200,
+    "variables": 178304,
+    "lengths": {
+     "1": 64,
+     "2": 161920,
+     "3": 80960,
+     "64": 256
+    },
+    "sat_shape": true,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 256,
+    "holes": 64,
+    "shape_classes": 1
+   },
+   "routes": {
+    "pair": {
+     "route": "pair",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 6.97
+    },
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 1.7
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    1.7
+   ]
+  },
+  {
+   "id": "02838",
+   "name": "wphp_commander_4_64",
+   "truth": false,
+   "structure": {
+    "clauses": 223041,
+    "variables": 43968,
+    "lengths": {
+     "1": 64,
+     "2": 43648,
+     "3": 67840,
+     "4": 54400,
+     "5": 40640,
+     "6": 16192,
+     "64": 257
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     true,
+     null
+    ],
+    "m": 257,
+    "holes": 64,
+    "shape_classes": 1
+   },
+   "routes": {
+    "shape": {
+     "route": "shape",
+     "info": {
+      "classes": 1,
+      "proof_lines": 8065
+     },
+     "answer": "UNSAT",
+     "checked": true,
+     "cpu": 22.2
+    },
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": [
+    "shape",
+    22.2
+   ]
+  },
+  {
+   "id": "02894",
+   "name": "wphp_adder_3_64",
+   "truth": false,
+   "structure": {
+    "clauses": 279745,
+    "variables": 68544,
+    "lengths": {
+     "1": 64,
+     "2": 32704,
+     "3": 152320,
+     "4": 94272,
+     "5": 64,
+     "6": 64,
+     "7": 64,
+     "64": 193
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     true,
+     null
+    ],
+    "m": 193,
+    "holes": 64,
+    "shape_classes": 1
+   },
+   "routes": {
+    "shape": {
+     "route": "shape",
+     "info": {
+      "classes": 1,
+      "proof_lines": 2327
+     },
+     "answer": "UNSAT",
+     "checked": true,
+     "cpu": 10.72
+    },
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": [
+    "shape",
+    10.72
+   ]
+  },
+  {
+   "id": "02902",
+   "name": "wphp_adder_4_64",
+   "truth": false,
+   "structure": {
+    "clauses": 340417,
+    "variables": 81856,
+    "lengths": {
+     "1": 64,
+     "2": 33856,
+     "3": 179392,
+     "4": 126528,
+     "5": 64,
+     "6": 64,
+     "7": 64,
+     "9": 64
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     true,
+     null
+    ],
+    "m": 257,
+    "holes": 64,
+    "shape_classes": 1
+   },
+   "routes": {
+    "shape": {
+     "route": "shape",
+     "info": {
+      "classes": 1,
+      "proof_lines": 4522
+     },
+     "answer": "UNSAT",
+     "checked": true,
+     "cpu": 32.49
+    },
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": [
+    "shape",
+    32.49
+   ]
+  },
+  {
+   "id": "02903",
+   "name": "wphp_adder_sat_4_64",
+   "truth": true,
+   "structure": {
+    "clauses": 336320,
+    "variables": 80640,
+    "lengths": {
+     "1": 64,
+     "2": 32704,
+     "3": 176512,
+     "4": 126528,
+     "5": 64,
+     "6": 64,
+     "8": 64,
+     "9": 64
+    },
+    "sat_shape": true,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 256,
+    "holes": 64,
+    "shape_classes": 1
+   },
+   "routes": {
+    "pair": {
+     "route": "pair",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 7.78
+    },
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": [
+    "pair",
+    7.78
+   ]
+  },
+  {
+   "id": "02995",
+   "name": "ordering_40",
+   "truth": false,
+   "structure": {
+    "clauses": 60880,
+    "variables": 1560,
+    "lengths": {
+     "2": 1560,
+     "3": 59280,
+     "39": 40
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 40,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02996",
+   "name": "ordering_renamed_40",
+   "truth": false,
+   "structure": {
+    "clauses": 60880,
+    "variables": 1560,
+    "lengths": {
+     "2": 1560,
+     "3": 59280,
+     "39": 40
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 40,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02998",
+   "name": "ordering_60",
+   "truth": false,
+   "structure": {
+    "clauses": 208920,
+    "variables": 3540,
+    "lengths": {
+     "2": 3540,
+     "3": 205320,
+     "59": 60
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 60,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "02999",
+   "name": "ordering_renamed_60",
+   "truth": false,
+   "structure": {
+    "clauses": 208920,
+    "variables": 3540,
+    "lengths": {
+     "2": 3540,
+     "3": 205320,
+     "59": 60
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 60,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "03000",
+   "name": "ordering_drop_pred_60",
+   "truth": true,
+   "structure": {
+    "clauses": 208919,
+    "variables": 3540,
+    "lengths": {
+     "2": 3540,
+     "3": 205320,
+     "59": 59
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 59,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 7.24
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    7.24
+   ]
+  },
+  {
+   "id": "03080",
+   "name": "exact4_sat_164",
+   "truth": true,
+   "structure": {
+    "clauses": 11818,
+    "variables": 492,
+    "lengths": {
+     "2": 11654,
+     "4": 1,
+     "5": 2,
+     "6": 3,
+     "7": 4,
+     "8": 12,
+     "9": 18,
+     "10": 15
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "03116",
+   "name": "exact4_sat_renamed_84",
+   "truth": true,
+   "structure": {
+    "clauses": 6100,
+    "variables": 252,
+    "lengths": {
+     "2": 6016,
+     "4": 1,
+     "6": 1,
+     "7": 4,
+     "8": 6,
+     "9": 11,
+     "10": 8,
+     "11": 5
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "SAT",
+     "checked": true,
+     "cpu": 6.96
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    6.96
+   ]
+  },
+  {
+   "id": "03118",
+   "name": "exact4_sat_renamed_164",
+   "truth": true,
+   "structure": {
+    "clauses": 11818,
+    "variables": 492,
+    "lengths": {
+     "2": 11654,
+     "4": 1,
+     "5": 2,
+     "6": 3,
+     "7": 4,
+     "8": 12,
+     "9": 18,
+     "10": 15
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "03171",
+   "name": "random_sat_120",
+   "truth": true,
+   "structure": {
+    "clauses": 4904,
+    "variables": 360,
+    "lengths": {
+     "2": 4784,
+     "3": 2,
+     "5": 8,
+     "6": 15,
+     "7": 12,
+     "8": 16,
+     "9": 21,
+     "10": 11
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "03172",
+   "name": "random_sat_198",
+   "truth": true,
+   "structure": {
+    "clauses": 8020,
+    "variables": 594,
+    "lengths": {
+     "2": 7822,
+     "3": 3,
+     "4": 5,
+     "5": 13,
+     "6": 15,
+     "7": 20,
+     "8": 26,
+     "9": 31
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "03189",
+   "name": "random_sat_renamed_120",
+   "truth": true,
+   "structure": {
+    "clauses": 4904,
+    "variables": 360,
+    "lengths": {
+     "2": 4784,
+     "3": 2,
+     "5": 8,
+     "6": 15,
+     "7": 12,
+     "8": 16,
+     "9": 21,
+     "10": 11
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "03190",
+   "name": "random_sat_renamed_198",
+   "truth": true,
+   "structure": {
+    "clauses": 8020,
+    "variables": 594,
+    "lengths": {
+     "2": 7822,
+     "3": 3,
+     "4": 5,
+     "5": 13,
+     "6": 15,
+     "7": 20,
+     "8": 26,
+     "9": 31
+    },
+    "sat_shape": false,
+    "p0": false,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "result": "timeout",
+     "stderr": ""
+    }
+   },
+   "decided_by": null
+  },
+  {
+   "id": "03201",
+   "name": "complete_q5_11",
+   "truth": false,
+   "structure": {
+    "clauses": 241406,
+    "variables": 462,
+    "lengths": {
+     "2": 241395,
+     "210": 11
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "UNSAT",
+     "checked": true,
+     "lines": 2539,
+     "cpu": 19.35
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    19.35
+   ]
+  },
+  {
+   "id": "03231",
+   "name": "complete_q5_renamed_11",
+   "truth": false,
+   "structure": {
+    "clauses": 241406,
+    "variables": 462,
+    "lengths": {
+     "2": 241395,
+     "210": 11
+    },
+    "sat_shape": false,
+    "p0": true,
+    "prefilter": [
+     false,
+     "P1"
+    ],
+    "m": 1,
+    "holes": 1,
+    "shape_classes": 1
+   },
+   "routes": {
+    "cdcl": {
+     "route": "cdcl",
+     "answer": "UNSAT",
+     "checked": true,
+     "lines": 2725,
+     "cpu": 17.63
+    }
+   },
+   "decided_by": [
+    "cdcl",
+    17.63
+   ]
+  }
+ ]
+}

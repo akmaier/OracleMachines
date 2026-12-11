@@ -32,14 +32,16 @@ def main(x3dir):
         x3[r['id']][r['arm']] = r['result']
 
     def one(s):
+        cnf = d / f'{s["id"]}.cnf'                     # the model checker reads the source next to the model
+        cnf.write_bytes((Path(x3dir) / 'src' / f'{s["id"]}.cnf').read_bytes())
         pr = subprocess.run([sys.executable, '-W', 'ignore', '-c',
                              'import sys, experiments.claude_x63_pair_first_silent as X; X.stage(*sys.argv[1:])',
-                             str(Path(x3dir) / 'src' / f'{s["id"]}.cnf'), str(d)], capture_output=True, text=True)
+                             str(cnf), str(d)], capture_output=True, text=True)
         ev = [json.loads(l) for l in pr.stdout.splitlines() if l.startswith('{')]
         shape = next((e['result'] for e in ev if e.get('attempt') == 'sat_shape'), None)
         res = next((e for e in ev if e.get('result') in ('model_checked', 'model_rejected')), None)
         row = dict(id=s['id'], group=s.get('group'), name=s.get('name'), sat_shape=shape,
-                   result=res['result'] if res else ('timeout' if pr.returncode in (-24, -9) else 'none'),
+                   result=res['result'] if res else ('timeout' if pr.returncode in (-24, -9) else 'error' if pr.returncode else 'none'),
                    mode=res['attempt'] if res else None, cpu=ev[-1]['cpu'] if ev else None,
                    x3_any=any(v == 'certified' for v in x3[s['id']].values()), x3=x3[s['id']])
         return row
@@ -51,7 +53,7 @@ def main(x3dir):
     ok = lambda r: r['result'] == 'model_checked'
     shaped = [r for r in rows if r['sat_shape'] == 'passed']
     s = dict(n=len(rows), sat_shaped=len(shaped), models_checked=sum(ok(r) for r in rows),
-             models_rejected=sum(r['result'] == 'model_rejected' for r in rows),
+             models_rejected=sum(r['result'] == 'model_rejected' for r in rows), errors=sum(r['result'] == 'error' for r in rows),
              by_mode=dict(Counter(r['mode'] for r in rows if ok(r))),
              new_vs_x3=[r['name'] for r in rows if ok(r) and not r['x3_any']],
              x3_certified_shaped_missed=sum(1 for r in shaped if r['x3_any'] and not ok(r)),

@@ -1,7 +1,8 @@
 """X50: paired rerun of X44's cheap-decline losses.
 
 X44 lost 23 sources that X1 w6order had certified although X44's construct
-step declined them in < 0.1 s. Here each of them is run 5 times per arm,
+step declined them (12 in < 0.1 s, the rest in up to 1.5 s; the decline
+CPU is reported per source). Here each of them is run 5 times per arm,
 X1 w6order (X1.one) and X44 (X44.one), interleaved (arm order alternates by
 repeat), 3 sources in parallel; both arms are the unchanged frozen workers
 (cold, RLIMIT_CPU 10 s). Per source: certify rate per arm; overall: an
@@ -21,19 +22,20 @@ import experiments.claude_x44_construct_policy as X44
 
 OUT = Path('experiments/results/x50-paired-rerun')
 REPS = 5
+DECL = {}
 
 
 def targets(w6dir):
     x1 = {r['id']: r for r in map(json.loads, open('experiments/results/x1-one-clock/run.jsonl')) if r['policy'] == 'w6order'}
     x44 = [json.loads(l) for l in open('experiments/results/x44-construct-policy/run.jsonl')]
     ids = {r['id'] for r in x44 if r['result'] != 'certified' and x1[r['id']]['result'] == 'certified'
-           and r['attempts'] and r['attempts'][0]['attempt'] == 'construct' and r['attempts'][0]['result'] == 'declined'
-           and r['attempts'][0]['route_cpu'] < 0.1}
+           and r['attempts'] and r['attempts'][0]['attempt'] == 'construct' and r['attempts'][0]['result'] == 'declined'}
+    DECL.update({r['id']: r['attempts'][0]['route_cpu'] for r in x44 if r['id'] in ids})
     return [(g, r) for g, r in X1.inputs(w6dir, full=True) if r['id'] in ids]
 
 
 def per_source(w6dir, g, r):
-    out = dict(id=r['id'], group=g, x1=[], x44=[])
+    out = dict(id=r['id'], group=g, x1=[], x44=[], x44_decline_cpu=DECL.get(r['id']))
     for i in range(REPS):
         arms = ('x1', 'x44') if i % 2 == 0 else ('x44', 'x1')
         for a in arms:

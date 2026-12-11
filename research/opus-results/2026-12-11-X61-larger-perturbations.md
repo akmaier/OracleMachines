@@ -22,7 +22,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-11 for todo.md task X61 (SAT witnes
 | adder 96 | **16 / 20** | 6.8 s | 3 (forced holes) | 1 (forced) |
 | adder 128 | **0 / 20** | — | 0 | 20 (15 symmetric, 3 near-closed, 2 forced) |
 
-* **0 invalid models.** The pair seed solves every instance it solves; the `any` seed solved none here.
+* **0 invalid models.** All 56 solved instances were solved by the `pair` seed; the `any` seed solved none here.
 * **mto scales:** 40 / 40 at n = 96 and 128 within 4.8 s.
 * **adder 96:** 16 / 20 at 6.4–6.8 s.
   * 3 of the 4 others are **UNSAT** (CDCL), each with a forced hole whose component is itself unsatisfiable. That is a fourth case beyond X53's taxonomy: the perturbation kills the hole, so no seed can help.

@@ -127,7 +127,8 @@ def main():
         text = W6.dimacs([list(c) for c in cnf]).encode()
         t0 = time.process_time()
         cert, info = construct(cnf)
-        row = dict(family=fam, k=k, n=n, renamed=ren, clauses=len(cnf), build_cpu=round(time.process_time() - t0, 2), **info)
+        row = dict(family=fam, k=k, n=n, renamed=ren, clauses=len(cnf), build_cpu=round(time.process_time() - t0, 2),
+                   **{('found_' + a if a in ('k', 'n') else a): v for a, v in info.items()})
         if cert is None:
             row['result'] = 'declined'
         else:

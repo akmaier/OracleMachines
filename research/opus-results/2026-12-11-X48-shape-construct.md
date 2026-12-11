@@ -40,7 +40,8 @@ No generator, regeneration or family list is used.
 * **Explicit constructions are 5–8× shorter where they exist.** Examples: X43's order 4_64 at 1,286 lines (here 10,304), and Sinz 4_64 at 1,282 (here 11,416). Adder 4_64 is the exception: 12,821 (W112) against 16,541 here, similar in length.
   * The generator-free proof needs no family knowledge.
   * Its cost is a CDCL-found refutation of length O(m) per instance, instead of a hand-made one.
-* **Under the 10 s clock.** Build plus verify fits 10 s up to k = 3, n = 64 for most families. Exceptions: bubble 3_64 at 19.7 s; adder 3_64 at 14.2 s; Sinz 3_64 at 11.3 s and order 3_64 at 9.7 s, at the edge.
+* **Under the 10 s clock.** Build plus verify fits 10 s for every family at n = 16 (all k) and k = 2, n = 64.
+  * At k = 3, n = 64 only three of six fit: commander 5.7 s, totalizer 8.3 s, order 9.7 s. Sinz takes 11.3 s, adder 14.2 s and bubble 19.7 s.
   * k = 4, n = 64 and every n = 256 case does not fit.
 
 ## Consequence

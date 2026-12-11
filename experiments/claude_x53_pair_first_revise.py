@@ -16,7 +16,13 @@ seeded holes locked). Models checked by verifier/verify_model.py.
 Inputs: X24's 246 (4 UNSAT, 3 formerly unknown) and X49's 23 (main panel),
 each cold with RLIMIT_CPU = 10 s. Comparator: X49 (238 / 246; 23 / 23).
 
-Run from the repository root (scratchpad venv's Python): python3 -m experiments.claude_x53_pair_first_revise
+Run from the repository root (scratchpad venv's Python): python3 -m experiments.claude_x53_pair_first_revise [any]
+v2 ('any', after run 1): the 3 remaining misses have a perturbed hole that admits
+no set of size 0-3 (a forced gate makes it need a larger occupying set; a
+free model of the component has 8 true occupying literals), so an
+'at least 2' pair seed can never fit. Seed mode 'any' drops the cardinality
+clauses and locks the whole occupying set of the component's CDCL model
+(still blocked and revised per round). Results in run_any.json.
 Written by Opus (Claude Opus 5.5) for todo.md task X53.
 """
 from collections import Counter, defaultdict
@@ -34,6 +40,7 @@ OUT = Path('experiments/results/x53-pair-first-revise')
 LIMIT = 10
 PROBES = 3
 SEEDS = 8
+SEED_MODE = 'pair'     # 'pair' (X49's at-least-2 pair) or 'any' (v2: lock the hole model's whole occupying set)
 
 
 def solve(cnf, stats, rng):
@@ -79,13 +86,16 @@ def solve(cnf, stats, rng):
         S, owner, models, locked = defaultdict(set), {}, {}, set()
         for h in asym:
             stats['oracle_calls'] += 1
-            atl2 = [tuple(x for x in occ[h] if x != l) for l in occ[h]]
+            atl2 = [tuple(x for x in occ[h] if x != l) for l in occ[h]] if SEED_MODE == 'pair' else []
             st, m = X6.cdcl(comp[h] + atl2 + blocked[h])
             if st != 'SAT':
                 stats['seed_exhausted'] += 1
                 continue
-            pair = [l for l in occ[h] if m.get(abs(l), False) == (l > 0)][:2]
-            if len(pair) < 2 or {pig_of[l] for l in pair} & set(owner.values()):
+            true = [l for l in occ[h] if m.get(abs(l), False) == (l > 0)]
+            pair = true[:2] if SEED_MODE == 'pair' else true
+            stats['seed_size_max'] = max(stats['seed_size_max'], len(pair))
+            if len(pair) < (2 if SEED_MODE == 'pair' else 1) or len({pig_of[l] for l in pair}) < len(pair) \
+                    or {pig_of[l] for l in pair} & set(owner.values()):
                 blocked[h].append(tuple(-l for l in pair))
                 stats['seed_conflict'] += 1
                 continue
@@ -148,7 +158,9 @@ def solve(cnf, stats, rng):
     return None
 
 
-def worker(cnf_path, outdir):
+def worker(cnf_path, outdir, mode='pair'):
+    global SEED_MODE
+    SEED_MODE = mode
     resource.setrlimit(resource.RLIMIT_CPU, (LIMIT, LIMIT + 1))
     sys.path.insert(0, 'verifier')
     import verify_model as VM
@@ -166,14 +178,20 @@ def worker(cnf_path, outdir):
     print(json.dumps(out), flush=True)
 
 
-def call(path, d):
-    pr = subprocess.run([sys.executable, '-W', 'ignore', '-m', 'experiments.claude_x53_pair_first_revise', 'one', str(path), str(d)],
+def call(path, d, mode='pair'):
+    pr = subprocess.run([sys.executable, '-W', 'ignore', '-m', 'experiments.claude_x53_pair_first_revise', 'one', str(path), str(d), mode],
                         capture_output=True, text=True)
     ev = [json.loads(l) for l in pr.stdout.splitlines() if l.startswith('{')]
     return ev[-1] if ev else dict(answer=None, result='timeout' if pr.returncode in (-24, -9) else 'error', stderr=pr.stderr[-200:])
 
 
-def main():
+MODE = 'pair'
+
+
+def main(mode='pair'):
+    global MODE
+    MODE = mode
+    out_name = 'run.json' if mode == 'pair' else f'run_{mode}.json'
     import experiments.claude_w6_cold_union as W6
     import experiments.claude_x24_oracle_matching as X24
     import experiments.claude_x49_pair_first as X49
@@ -189,7 +207,7 @@ def main():
         panel, name, cnf, old = t
         stem = f'{panel}__{name}'.replace(':', '_')
         (d / f'{stem}.cnf').write_bytes(W6.dimacs([list(c) for c in cnf]).encode())
-        r = call(d / f'{stem}.cnf', d)
+        r = call(d / f'{stem}.cnf', d, MODE)
         x49ok = (old.get('answer') == 'SAT' and old.get('checked')) if panel == 'x24' else \
             (old['pair_first'].get('answer') == 'SAT' and old['pair_first'].get('checked'))
         return dict(panel=panel, instance=name, truth=old.get('truth', 'SAT'), x49=bool(x49ok), **r)
@@ -206,12 +224,12 @@ def main():
                         unsat_with_model=sum(bool(ok(r)) and r['truth'] == 'UNSAT' for r in g),
                         invalid=sum(r.get('answer') == 'SAT' and not r.get('checked') for r in g),
                         cpu_max=max((r.get('cpu') or 0) for r in g), rounds_max=max((r.get('rounds') or 0) for r in g))
-    (OUT / 'run.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
+    (OUT / out_name).write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
     print(json.dumps(s, indent=1))
 
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'one':
-        worker(*sys.argv[2:4])
+        worker(*sys.argv[2:5])
     else:
-        main()
+        main(sys.argv[1] if len(sys.argv) > 1 else 'pair')

@@ -97,7 +97,7 @@ def construct(cnf):
         if V4.canon_signed(h['lits'], h['local']) != c0:
             return None, dict(stage='shape', m=m, n=n, k=k, first_mismatch=i)
     h0 = holes[0]
-    top = max([abs(l) for c in cnf for l in c])
+    top = max([abs(l) for c in h0['local'] for l in c] + [abs(l) for l in h0['lits']])   # as the verifier numbers the counter
     prob = [tuple(c) for c in V1.normalize(h0['local'] + V1.at_least(list(h0['lits']), k + 1, top))]
     st, proof = V89.cdcl(prob, Counter())
     if st != 'UNSAT':

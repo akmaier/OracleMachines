@@ -121,7 +121,7 @@ def resolve(inp, orig, flip):
     return True, choices
 
 
-def recover(inp):
+def recover(inp, want_g=False):
     m, n = X32.structure(inp)
     if n < 2 or (m - 1) % n:
         return None, dict(stage='structure', m=m, n=n)
@@ -158,6 +158,9 @@ def recover(inp):
         body = dict(kind=cert['kind'], pigeons=cert['pigeons'], holes=cert['holes'])
         out = W98.unflip(body, G)
         out['holes'] = W98.dedupe(out['holes'])
+        if want_g:                                    # X41 / X43: the caller builds a signed (oracle-cert-4) certificate
+            return (body, G), dict(family=fam, k=k, n=n, flipped=len(G), undetermined_by_unique_keys=n_undet,
+                                   free_choices=choices if n_undet else 0)
         return out, dict(family=fam, k=k, n=n, flipped=len(G), undetermined_by_unique_keys=n_undet,
                          free_choices=choices if n_undet else 0)
     return None, dict(stage='recognize', k=k, n=n)

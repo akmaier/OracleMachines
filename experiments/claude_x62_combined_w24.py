@@ -35,7 +35,7 @@ def main(w24dir):
 
     def pair(t):
         i, s = t
-        row = dict(id=s['id'], truth=str(s['truth']), status=w106.get(s['id'], {}).get('status'))
+        row = dict(id=s['id'], truth=str(s['truth']), status=w106.get(s['id'], {}).get('status'), certified_by=None)
         grp = s['aliases'][0]['group']
         res = {}
         for a in (('x59', 'x1') if i % 2 == 0 else ('x1', 'x59')):

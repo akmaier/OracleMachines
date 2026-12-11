@@ -25,9 +25,9 @@ Written by Opus (Claude Opus 5.5) on 2026-12-11 for todo.md task X58 (negative c
 | SAT siblings | 6 | structure: 6 (m − 1 not divisible by n) | 0 | SAT 6 |
 
 * **0 unsound and 0 certificates on all 47 inputs.** Every one is declined before any proof is built: 41 at the shape-equality test and 6 at the structure test.
-* **13 of them are SAT.** These are 12 perturbed inputs and the capacity case, all declined at shape, plus the 6 SAT siblings declined at structure.
+* **19 inputs are SAT, and all 19 are declined.** These are 12 perturbed inputs and the capacity case (13, declined at shape), plus the 6 SAT siblings (declined at structure).
 * **The refusal is conservative.** Duplicating a clause does not change the instance (still UNSAT, like the base), but it breaks exact shape equality, so X48 declines it.
-  * Most of the 12 unknown-truth flip / drop edits are probably still UNSAT, since CDCL hits the PHP lower bound within 60 s.
+  * The 12 flip / drop edits of unknown truth are probably still UNSAT. CDCL does not decide them in 60 s, which is typical of PHP refutations, though this is not proved.
   * X48 does not try to certify them. Their holes differ, and the certificate would need per-hole proofs, which X48 does not attempt.
 * **Soundness rests on v4,** not on X48. Even if shape equality were mis-checked, v4 compares signed canonical forms itself. X48's declines only save the work of building certificates that v4 would reject.
 

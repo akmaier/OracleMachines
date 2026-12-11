@@ -25,7 +25,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-11 for todo.md task X40 (SAT witnes
 
 ## Findings
 
-* **Restarts help only at the margin.** They solved the one n = 120 instance that the deterministic order had missed within 10 s. They solve none of the 18 instances at n = 164 / 198: 8 of X34's open plus 10 fresh pure exact-cover instances.
+* **Restarts help only at the margin.** They solved the one n = 120 instance that the deterministic order had missed within 10 s. They solve none of the 19 instances at n = 164 / 198: 9 of X34's open plus 10 fresh pure exact-cover instances.
 * **At these sizes the planted exact cover is beyond a Python Algorithm X in 10 s**, with or without randomization. These instances have 164–198 groups, each variable lies in 3–4 groups, and the sets have size 3–4. The search tree grows too fast for a node budget that resets on every restart.
 * **2 of the 6 fresh random_sat_198 instances are not pure exact cover** (some clause lies outside every group). Both arms decline them; X34 saw the same with one instance.
 * **The SAT residual stays open:** exact4 at n = 164 and random_sat at n = 198. A stronger exact-cover engine (dancing links in a compiled language, or a SAT solver on the exact-cover encoding with good branching) would be the next attempt. It is not done here.

@@ -23,7 +23,8 @@ not exist) at n = 32, 64, 5 each. Each in a cold process with RLIMIT_CPU =
 10 s. Fresh instances not solved by pair-first get V89 CDCL with a 120 s
 slice (truth where reachable); UNSAT ones must never yield a model.
 
-Run from the repository root (scratchpad venv's Python): python3 -m experiments.claude_x49_pair_first
+Run from the repository root (scratchpad venv's Python): python3 -m experiments.claude_x49_pair_first [panel]
+('panel': addendum on X24's whole panel, 246 instances incl. its 4 UNSAT, vs X24's oracle.)
 Written by Opus (Claude Opus 5.5) for todo.md task X49.
 """
 from collections import Counter, defaultdict
@@ -228,8 +229,47 @@ def main():
     print(json.dumps(s, indent=1))
 
 
+def panel_addendum():
+    """Addendum: pair-first on X24's whole panel (246 instances, 4 UNSAT), against X24's oracle (cold 10 s each)."""
+    import experiments.claude_w6_cold_union as W6
+    import experiments.claude_x24_oracle_matching as X24
+    from concurrent.futures import ThreadPoolExecutor
+    x24 = {(r['family'], r['n'], r['instance']): r for r in json.load(open('experiments/results/x24-oracle-matching/run.json'))['rows']}
+    d = OUT / 'files_panel'
+    d.mkdir(parents=True, exist_ok=True)
+
+    def one(t):
+        fam, n, name, cnf = t
+        stem = f'{fam}_{n}_{name}'
+        (d / f'{stem}.cnf').write_bytes(W6.dimacs([list(c) for c in cnf]).encode())
+        r = call(d / f'{stem}.cnf', d, 'pair')
+        old = x24[(fam, n, name)]
+        return dict(family=fam, n=n, instance=name, truth=old['truth'], x24_oracle=old['oracle'],
+                    answer=r.get('answer'), checked=r.get('checked'), cpu=r.get('cpu'), asymmetric=r.get('asymmetric', 0),
+                    unplaced=r.get('unplaced', 0), result=r.get('result'))
+    with ThreadPoolExecutor(3) as ex:
+        rows = list(ex.map(one, X24.panel()))
+    ok = lambda r: r['answer'] == 'SAT' and r['checked']
+    s = {}
+    for fam in ('adder', 'mto'):
+        for n in (16, 32, 64):
+            g = [r for r in rows if r['family'] == fam and r['n'] == n]
+            s[f'{fam}_{n}'] = dict(n=len(g), truth=dict(Counter(r['truth'] for r in g)), x24_oracle=sum(bool(r['x24_oracle']) for r in g),
+                                   pair_first=sum(ok(r) for r in g), only_pair_first=sum(ok(r) and not r['x24_oracle'] for r in g),
+                                   only_x24=sum(bool(r['x24_oracle']) and not ok(r) for r in g),
+                                   cpu_max=max((r['cpu'] or 0) for r in g))
+    s['invalid_models'] = sum(r['answer'] == 'SAT' and not r['checked'] for r in rows)
+    s['unsat_with_model'] = sum(ok(r) and r['truth'] == 'UNSAT' for r in rows)
+    s['unknown_now_sat'] = sum(ok(r) and r['truth'] == 'unknown' for r in rows)
+    s['sat_missed'] = [f"{r['family']}_{r['n']}_{r['instance']}" for r in rows if r['truth'] == 'SAT' and not ok(r)]
+    (OUT / 'panel.json').write_text(json.dumps(dict(summary=s, rows=rows), indent=1))
+    print(json.dumps(s, indent=1))
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'one':
         worker(*sys.argv[2:5])
+    elif len(sys.argv) > 1 and sys.argv[1] == 'panel':
+        panel_addendum()
     else:
         main()

@@ -1,0 +1,273 @@
+{
+ "summary": {
+  "base_verified": true,
+  "n": 18,
+  "by_kind": {
+   "drop_up": {
+    "('budget', 'complete', False, False)": 2,
+    "('SAT', 'failed: ', False, None)": 3,
+    "('budget', 'failed: ', False, None)": 1
+   },
+   "drop_down": {
+    "('budget', 'complete', False, False)": 4,
+    "('SAT', 'failed: ', False, None)": 2
+   },
+   "swap_regs": {
+    "('budget', 'failed: ', False, None)": 6
+   }
+  },
+  "unsound": 0
+ },
+ "rows": [
+  {
+   "kind": "none",
+   "stale": true
+  },
+  {
+   "kind": "drop_up",
+   "mutation": [
+    -945,
+    641,
+    941
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 1: bad reference",
+   "emit": "complete",
+   "fresh": false,
+   "fresh_reason": "hole 1: bad reference",
+   "unsound": false
+  },
+  {
+   "kind": "drop_up",
+   "mutation": [
+    -975,
+    753,
+    971
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 1: bad reference",
+   "emit": "complete",
+   "fresh": false,
+   "fresh_reason": "hole 1: bad reference",
+   "unsound": false
+  },
+  {
+   "kind": "drop_up",
+   "mutation": [
+    -837,
+    841
+   ],
+   "truth": "SAT",
+   "model_ok": true,
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1037, 841]",
+   "emit": "failed: branch not closed by UP: [-1037, 841, 225, -1033, -1034, 1035, 1036, -837, -838,",
+   "unsound": false
+  },
+  {
+   "kind": "drop_up",
+   "mutation": [
+    -904,
+    908
+   ],
+   "truth": "SAT",
+   "model_ok": true,
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1104, 908]",
+   "emit": "failed: branch not closed by UP: [-1104, 908, 481, -1097, -1098, -1099, -1100, -901, -90",
+   "unsound": false
+  },
+  {
+   "kind": "drop_up",
+   "mutation": [
+    -321,
+    -861,
+    866
+   ],
+   "truth": "SAT",
+   "model_ok": true,
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1062, 866]",
+   "emit": "failed: branch not closed by UP: [-1062, 866, -321, -1057, 1058, 1059, 1060, -861, 862, ",
+   "unsound": false
+  },
+  {
+   "kind": "drop_up",
+   "mutation": [
+    -824,
+    828
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1024, 828]",
+   "emit": "failed: branch not closed by UP: [-1024, 828, 161, -1017, -1018, -1019, -1020, -821, -82",
+   "unsound": false
+  },
+  {
+   "kind": "drop_down",
+   "mutation": [
+    -939,
+    935,
+    934
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 1: bad reference",
+   "emit": "complete",
+   "fresh": false,
+   "fresh_reason": "hole 1: bad reference",
+   "unsound": false
+  },
+  {
+   "kind": "drop_down",
+   "mutation": [
+    -979,
+    975,
+    974
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 1: bad reference",
+   "emit": "complete",
+   "fresh": false,
+   "fresh_reason": "hole 1: bad reference",
+   "unsound": false
+  },
+  {
+   "kind": "drop_down",
+   "mutation": [
+    -923,
+    927
+   ],
+   "truth": "SAT",
+   "model_ok": true,
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1123, 927]",
+   "emit": "failed: branch not closed by UP: [-1123, 927, 561, -1117, -1118, -1119, 1120, -921, -922",
+   "unsound": false
+  },
+  {
+   "kind": "drop_down",
+   "mutation": [
+    -801,
+    65,
+    797
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 1: bad reference",
+   "emit": "complete",
+   "fresh": false,
+   "fresh_reason": "hole 1: bad reference",
+   "unsound": false
+  },
+  {
+   "kind": "drop_down",
+   "mutation": [
+    -865,
+    869
+   ],
+   "truth": "SAT",
+   "model_ok": true,
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1065, 869]",
+   "emit": "failed: branch not closed by UP: [-1065, 869, 337, -1061, -1062, 1063, 1064, -865, -866,",
+   "unsound": false
+  },
+  {
+   "kind": "drop_down",
+   "mutation": [
+    -892,
+    417,
+    888
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 1: bad reference",
+   "emit": "complete",
+   "fresh": false,
+   "fresh_reason": "hole 1: bad reference",
+   "unsound": false
+  },
+  {
+   "kind": "swap_regs",
+   "mutation": [
+    1,
+    1,
+    3
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-986, 790]",
+   "emit": "failed: branch not closed by UP: [-986, 790, -17, -981, 982, 983, 984, -785, 786, 787]",
+   "unsound": false
+  },
+  {
+   "kind": "swap_regs",
+   "mutation": [
+    18,
+    1,
+    3
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1054, 858]",
+   "emit": "failed: branch not closed by UP: [-1054, 858, -289, -1049, 1050, 1051, 1052, -853, 854, ",
+   "unsound": false
+  },
+  {
+   "kind": "swap_regs",
+   "mutation": [
+    36,
+    2,
+    1
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1126, 930]",
+   "emit": "failed: branch not closed by UP: [-1126, 930, -577, -1121, 1122, 1123, 1124, -925, 926, ",
+   "unsound": false
+  },
+  {
+   "kind": "swap_regs",
+   "mutation": [
+    44,
+    2,
+    1
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1158, 962]",
+   "emit": "failed: branch not closed by UP: [-1158, 962, -705, -1153, 1154, 1155, 1156, -957, 958, ",
+   "unsound": false
+  },
+  {
+   "kind": "swap_regs",
+   "mutation": [
+    17,
+    2,
+    1
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1050, 854]",
+   "emit": "failed: branch not closed by UP: [-1050, 854, -273, -1045, 1046, 1047, 1048, -849, 850, ",
+   "unsound": false
+  },
+  {
+   "kind": "swap_regs",
+   "mutation": [
+    12,
+    0,
+    1
+   ],
+   "truth": "budget",
+   "stale": false,
+   "stale_reason": "hole 0: lemma not RUP: [-1029, 833]",
+   "emit": "failed: branch not closed by UP: [-1029, 833, -193, 1025, 1026, 1027, 1028, 829, 830, 83",
+   "unsound": false
+  }
+ ]
+}

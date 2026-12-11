@@ -95,7 +95,7 @@ def main():
             row.update(certificate=True, verified=ok, reason=why)
         try:
             r = V93.run_slice(lambda: V89.cdcl(cnf, Counter()), 60.0)
-            row['truth'] = r[0]
+            row['truth'] = r[0] if r else 'unknown'
         except (V93.Slice, TimeoutError):
             row['truth'] = 'unknown'
         row['unsound'] = bool(row.get('verified')) and row['truth'] == 'SAT'

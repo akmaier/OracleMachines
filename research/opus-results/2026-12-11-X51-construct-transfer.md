@@ -24,8 +24,8 @@ Written by Opus (Claude Opus 5.5) on 2026-12-11 for todo.md task X51 (test on he
   * **11 of the 80 were open after W106 (cold v3).** These are X41's 10, plus one non-renamed W10 source.
 * **The 74 UNSAT declines are all outside the six families**, so recognition correctly refuses them.
   * W21's q3 / q5 / q7 modular sources (36).
-  * W22 / W23's adder and order sources at k = 3, n = 41 … 201, plain and renamed (24). The structure test declines these; they are not weak-PHP.
-  * W14's random 3-SAT (6) and W22 adder / order (8).
+  * W23's adder and order sources at k = 3, n = 41 … 201, plain and renamed (24), and W22's adder / order (8). The structure test declines all of these; they are not weak-PHP.
+  * W14's random 3-SAT (6).
 * **Cost.**
   * Declines: median 0.017 s, 90th percentile 0.052 s, maximum 0.49 s.
   * Certified: maximum 7.2 s for recovery plus the v4 check. 76 of 80 finish within 3.6 s; the 4 largest are 4_48 instances at 5.4–7.2 s.

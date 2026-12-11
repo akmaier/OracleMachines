@@ -23,7 +23,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-11 for todo.md task X53 (SAT witnes
 
 * **Repeated probes fix X49's probe miss** (mto_32_perturbed10).
 * **Seed revision alone does not fix the other 3** (adder_16_p9, adder_32_p5, adder_32_p28), even after 8 rounds.
-* **Diagnosis.** In those 3, the perturbed hole admits no occupying set of size 0, 1, 2 or 3:
+* **Diagnosis** (enumerated on adder_16_p9 and adder_32_p5; adder_32_p28 behaves the same under seed mode `any`). The perturbed hole admits no occupying set of size 0, 1, 2 or 3:
   * there are 0 feasible pairs of 496 and 2,016;
   * 0 of 200 random triples are feasible;
   * the empty set is infeasible.

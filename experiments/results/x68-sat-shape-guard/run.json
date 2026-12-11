@@ -1,0 +1,231 @@
+{
+ "summary": {
+  "scan": {
+   "w6": {
+    "sat_shaped": 246,
+    "declined": [
+     "sched_adder_4_400"
+    ]
+   },
+   "w24": {
+    "sat_shaped": 82,
+    "declined": []
+   },
+   "w94": {
+    "sat_shaped": 0,
+    "declined": []
+   },
+   "x26": {
+    "sat_shaped": 36,
+    "declined": [
+     "net_sorting_3_32_original",
+     "net_sorting_3_32_renamed"
+    ]
+   },
+   "w114": {
+    "sat_shaped": 0,
+    "declined": []
+   }
+  },
+  "paired": {
+   "sched_adder_4_400": {
+    "x59": 0,
+    "guarded": 5,
+    "reps": 5
+   },
+   "net_sorting_3_32_original": {
+    "x59": 5,
+    "guarded": 5,
+    "reps": 5
+   },
+   "net_sorting_3_32_renamed": {
+    "x59": 5,
+    "guarded": 0,
+    "reps": 5
+   }
+  },
+  "wrong": 0
+ },
+ "rows": [
+  {
+   "panel": "w6",
+   "id": "02910",
+   "name": "sched_adder_4_400",
+   "truth": false,
+   "x59": [
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    }
+   ],
+   "guarded": [
+    {
+     "result": "certified",
+     "route": "v67",
+     "cpu": 3.603
+    },
+    {
+     "result": "certified",
+     "route": "v67",
+     "cpu": 3.614
+    },
+    {
+     "result": "certified",
+     "route": "v67",
+     "cpu": 3.57
+    },
+    {
+     "result": "certified",
+     "route": "v67",
+     "cpu": 3.567
+    },
+    {
+     "result": "certified",
+     "route": "v67",
+     "cpu": 3.573
+    }
+   ]
+  },
+  {
+   "panel": "x26",
+   "id": "00052",
+   "name": "net_sorting_3_32_original",
+   "truth": null,
+   "x59": [
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.455
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.464
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.452
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.465
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.462
+    }
+   ],
+   "guarded": [
+    {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 7.98
+    },
+    {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 7.993
+    },
+    {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 7.994
+    },
+    {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 7.978
+    },
+    {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 7.98
+    }
+   ]
+  },
+  {
+   "panel": "x26",
+   "id": "00053",
+   "name": "net_sorting_3_32_renamed",
+   "truth": null,
+   "x59": [
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.494
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.472
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.468
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.465
+    },
+    {
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 2.473
+    }
+   ],
+   "guarded": [
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    },
+    {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0
+    }
+   ]
+  }
+ ]
+}

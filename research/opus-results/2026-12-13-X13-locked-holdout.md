@@ -53,7 +53,7 @@ The sign test is p ≈ 0.002 (13 : 1), and the union of the two arms is 82 / 96.
   * the k = 3, n = 32 transforms of all three families (9);
   * F2 k = 2, n = 32 transforms (3);
   * two of F2 k = 3, n = 16 transforms.
-  * These are above v7's 1,200-clause ordering cap, or adder-containing mixes whose ordered shape build exceeds the slice.
+  * Likely causes (not split per step): holes above v7's 1,200-clause ordering cap, or adder-containing mixes whose ordered shape build exceeds the slice.
 
 ## Consequence
 

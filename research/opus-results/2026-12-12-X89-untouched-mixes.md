@@ -40,7 +40,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-12 for todo.md task X89 (test on un
 * **Exact invariance carries over to untouched mixes.** Every transform keeps its base's 2 or 3 classes.
   * X87 and X81 agree on all 100 shared transforms.
   * No hole hit the leaf budget. The maximum was 78 leaves per hole (commander/adder and sinz/commander/adder, k = 3, n = 32).
-* **Speed at n = 16:** X87 is 1.1–7.9× faster than X81 (the median over all transforms is 6.9 s for X87 vs 7.6 s for X81). The smallest gain is sinz/bubble k = 3, where the search needs only 2 leaves and the time is X66's construct.
+* **Speed at n = 16:** X87 is 1.1–7.9× faster than X81. The smallest gain is sinz/bubble k = 3, where the search needs only 2 leaves and the time is X66's construct.
 * **k = 3 is expensive at n = 32 (34–118 s median), and most of it is probably not the ordering.**
   * sinz/bubble k = 3, n = 32 takes 47–92 s with only 2 leaves per hole.
   * X87's ordering of n = 64 Sinz-like holes cost 2–3 s.

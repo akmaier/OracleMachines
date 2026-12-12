@@ -36,7 +36,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-12 for todo.md task X104 (SAT witne
 * **The method survives renamings:** matching, completion and the verify step do not depend on names, signs or clause order.
   * The 25 misses are timeouts on every transform of the five largest sources: `wphp_sinz_sat_4_64`, `_5_64`, `wphp_totalizer_sat_5_64`, `wphp_bubble_sat_4_64` and `wphp_commander_sat_4_64`.
   * Untransformed, these take 2.0–2.8 s.
-* **The cost is the capacity probe.** X88 groups holes by `canon_signed`, which splits into one class per hole under a shuffle. The UP capacity probe then runs 64 times instead of once, at a median CPU ratio of 1.57 transformed to untransformed (max 5.3).
+* **The likely cost is the capacity probe (inferred from the class counts; per-step CPU was not split here).** X88 groups holes by `canon_signed`, which splits into one class per hole under a shuffle. The UP capacity probe then runs 64 times instead of once, at a median CPU ratio of 1.57 transformed to untransformed (max 5.3).
 * **Soundness.** All 90 transformed UNSAT siblings still end in `no placement` (total capacity kn below kn + 1 pigeons).
 
 ## Consequence

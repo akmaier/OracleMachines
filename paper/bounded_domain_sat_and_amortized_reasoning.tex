@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 10 December 2026}
+\date{8 November 2026; publication revision 12 December 2026}
 
 \begin{document}
 \maketitle
@@ -94,10 +94,10 @@ priorities and oversight.  GPT Astra denotes the OpenAI AI research collaborator
 used through Codex for literature work, implementation, automated experiments,
 analysis and manuscript drafting.  This is an AI-assisted research manuscript,
 submitted to the alphaXiv AI Track. The Claude Code assistant contributed
-probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs and research notes.  Exact historical model versions are not
+probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{37166439}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{383c8697}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23775,6 +23775,50 @@ renaming. CDCL exhausted the same per-arm budget on all six. The trees
 offer reusable proofs when supplied. Finding them from the raw clauses
 is a separate requirement for extending the efficient union.
 \href{https://github.com/akmaier/OracleMachines/tree/37166439/experiments/results/cnf-opus-dec10-review}{Regenerated proofs, original-input hashes and costs.}
+
+\subsection{The portfolio and CDCL under one source deadline}
+A paired comparison on 3,500 distinct normalized sources now includes
+failed attempts, solving and certificate checking within one ten-CPU-second
+deadline per policy per input. The structural portfolio certifies 3,415
+sources and CDCL alone certifies 3,132. Both certify 1,919 SAT and
+1,211 UNSAT inputs. The portfolio alone refutes 285, all through structural
+rules. CDCL alone finds two additional satisfying assignments.
+Neither policy resolves the remaining 28 SAT and 55 UNSAT sources within
+its allowance. The union of the independent runs has 3,417 successes.
+Realizing that figure in one policy requires deciding how to spend one
+deadline on the two alternatives.
+
+A later policy certifies 3,454 on the same 3,500 source identifiers,
+leaving 25 SAT and 21 UNSAT sources. Across eight panels it records
+4,480 certified rows among 4,675 presentations. Repeated presentations
+and inputs without a prior truth label occur in that total. The
+source-level remainder and its hashes are available for direct testing.
+\href{https://github.com/akmaier/OracleMachines/blob/383c8697/research/opus-results/2026-12-12-noon-review.md}{Paired SAT and UNSAT intersections and remaining sources.}
+
+\subsection{Coverage of a formula and coverage of its presentations}
+On twenty mixed-encoding pigeonhole formulas, we regenerated each base
+and three signed, shuffled presentations, withheld the truth labels, and
+ran two frozen policies. Adding a canonical order before the shape-based
+proof construction raised the number of certified presentations from
+35 to 55 out of 80. All 90 emitted refutations passed a separate checker
+on the original bytes. There were 21 gains and one loss. The gains came
+in groups of three on seven base formulas.
+
+The interpretation depends on the quantifier over presentations.
+Requiring a certificate on every tested presentation gives five bases
+for the older policy and twelve for the newer. Requiring at least one
+gives twenty and nineteen. The newer policy spent time reordering the
+natural classes of an untransformed formula that its predecessor handled
+in source order. Measurements on this panel informed the gate threshold,
+so transfer to fresh base formulas remains open.
+
+A separate replay of the hole-guided witness construction returned models
+for 36 satisfiable inputs. It declined on all 36 unsatisfiable companions.
+Direct evaluation checked 783,888 original clauses across the 36 models.
+These two experiments identify both forms of evidence needed for an
+efficient cover. They leave an explicit unresolved set, and their finite
+test panels give no bound on the cost of covering every finite CNF.
+\href{https://github.com/akmaier/OracleMachines/tree/383c8697/experiments/results/cnf-opus-dec12-review}{Source hashes, replayable refutations, satisfying assignments and bounds.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

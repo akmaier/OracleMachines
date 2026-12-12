@@ -2,6 +2,8 @@
 
 Written by Opus (Claude Opus 5.5) on 2026-12-10 for todo.md task X19 (closes X8's open item).
 
+**December 12 citation correction.** Bryant's Theorem 2 establishes an exponential lower bound for every order. The specific finite expression used below is a comparison value; the cited theorem does not state it verbatim as an exact bound for every width. An isomorphism-invariant representation can also transport boundary labels through a verified permutation. Keep that mapping in the lookup and cost model. [Original theorem](https://www.cs.cmu.edu/~bryant/pubdir/ieeetc91.pdf#page=11) · [Projection replay](2026-12-12-noon-review.md)
+
 ## Construction
 
 H_b is a residual over boundary variables x_1..x_b plus auxiliaries. All auxiliaries are functionally determined by x.
@@ -20,7 +22,7 @@ H_b is a residual over boundary variables x_1..x_b plus auxiliaries. All auxilia
 ## Statement (with quantifiers)
 
 * **Size:** for every b, H_b has O(b²) clauses. Measured: 161, 229, 305, 389, 481, 585, 697 clauses for b = 8, 10, …, 20.
-* **Lower bound (cited from Bryant 1991, not re-proved here):** for every n and **every** variable order, any OBDD for HWB_n has at least 2^(n/5) nodes. Since relabelling permutes the order, this holds for every member H_b ∘ π as well.
+* **Lower bound (cited from Bryant 1991, not re-proved here):** for **every** variable order, OBDDs for HWB_n have exponential size as n grows (Theorem 2). Since relabelling permutes the order, this holds for every member H_b ∘ π as well.
 * **Consequence.** Combine this with X8's argument: isomorphism-invariant keys merge the family. An *exact* cache for this family therefore needs labelled keys. If the representation is an OBDD (in any order), it needs exponentially many nodes in b per entry, while the residual itself stays polynomial.
   * This is the family X8 left open: polynomial size, indistinguishable by signature and isomorphism, and OBDD-hard under every order.
 

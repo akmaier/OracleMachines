@@ -1,12 +1,16 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-10. The investigation now studies finite, reusable
+Updated 2026-12-12. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
 [resource bounds](resource-bounds.md) and the measurements below.
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
+
+## December 12 priority after the matched replay
+
+Run the two-role correspondence task and lock a new-base holdout before tuning the gate again. Its 21 extra presentations came from seven bases used in selecting the threshold, while one natural mixed source lost its certificate within budget. For the 46 remaining W6 inputs, keep SAT and UNSAT separate and identify the first stage that cannot return checked evidence in time. Continue the bounded-family proof work in parallel. [Review and controls](opus-results/2026-12-12-noon-review.md) · [Assignments](../todo.md)
 
 ## December 10 priority after checking the cold ledger
 

@@ -33,7 +33,7 @@ Run from the repository root (scratchpad venv2's Python):
 Written by Opus (Claude Opus 5.5) for todo.md task W116.
 """
 from collections import defaultdict
-from itertools import combinations
+from itertools import combinations, product
 import json
 from pathlib import Path
 import sys
@@ -85,10 +85,11 @@ def recover(lits, local):
     def place_own():
         """A variable no claim took goes to node g when one of its clauses has every other variable assigned, in g or
         g's children, with at least one in a child (g's own clause, e.g. (-leaf, c_N, r_N[1])); all such
-        clauses must agree on g."""
+        clauses must agree on g. Clauses with children only (e.g. the totalizer's (-a_1, r_N[1])) count when
+        together they mention both of g's children."""
         placed = 0
         for v in sorted(unassigned):
-            homes = set()
+            homes, cover = set(), defaultdict(set)
             for i in occ[v]:
                 others = [u for u in cvars[i] if u != v]
                 if not others or any(u not in node_of for u in others):
@@ -97,6 +98,9 @@ def recover(lits, local):
                 for g in {nodes[x]['parent'] for x in gs} - {None}:
                     if g in gs and all(x == g or nodes[x]['parent'] == g for x in gs):
                         homes.add(g)
+                    elif all(nodes[x]['parent'] == g for x in gs):
+                        cover[g] |= gs
+            homes |= {g for g, ks in cover.items() if ks == kids(g)}
             homes = {g for g in homes if fits(v, g)}
             if len(homes) == 1:
                 g = homes.pop()
@@ -235,7 +239,7 @@ def shape_key(nodes, local, g, S, inner, kidsout):
     return (len(kidsout), len(S), len(inner), tuple(rows)), sgn
 
 
-def proof(lits, local, k):
+def proof(lits, local, k, mode='monotone'):
     """Node lemmas found and emitted on each node's gadget: its own clauses, its children's lemmas and the
     verifier's tree clauses linking R_N to R_A, R_B (plus the root unit). Every gadget clause is in the
     verifier's hole problem or an earlier line, so each line is RUP there too."""
@@ -326,14 +330,28 @@ def proof(lits, local, k):
         tgt = lambda v, cb: [-r[v - 1]] + [-lit(i, s) for i, s in cb]
         found = []
         for v in range(1, len(r) + 1):
-            cubes = []                                    # monotone lemmas: (-R_N[v] v some heads of S), minimal sets
-            for size in range(len(S) + 1):
-                for T in combinations(range(len(S)), size):
-                    if any(set(cb) <= set(T) for cb in cubes):
-                        continue
-                    if closes(rup, tgt(v, [(i, -1) for i in T]), bits):
-                        cubes.append(T)
-            found += [tgt(v, [(i, -1) for i in T]) for T in cubes]
+            if mode == 'monotone':                        # (-R_N[v] v some heads of S), minimal sets
+                cubes = []
+                for size in range(len(S) + 1):
+                    for T in combinations(range(len(S)), size):
+                        if any(set(cb) <= set(T) for cb in cubes):
+                            continue
+                        if closes(rup, tgt(v, [(i, -1) for i in T]), bits):
+                            cubes.append(T)
+                found += [tgt(v, [(i, -1) for i in T]) for T in cubes]
+                continue
+            cubes = []                                    # full: every output state excluded under R_N[v], shrunk
+            for signs in product((1, -1), repeat=len(S)):
+                full = list(enumerate(signs))
+                if any(all(x in full for x in cb) for cb in cubes) or not closes(rup, tgt(v, full), bits):
+                    continue
+                cb = list(full)
+                for x in list(cb):
+                    rest = [y for y in cb if y != x]
+                    if closes(rup, tgt(v, rest), bits):
+                        cb = rest
+                cubes.append(cb)
+            found += [tgt(v, cb) for cb in cubes]
         body = []
         for t_ in found:
             emit(rup, t_, bits, body)
@@ -370,7 +388,11 @@ def construct(cnf):
     for members in cls.values():
         h0 = holes[members[0]]
         try:
-            leaves, pr, st = proof(h0['lits'], h0['local'], k)
+            try:
+                leaves, pr, st = proof(h0['lits'], h0['local'], k)
+            except AssertionError:
+                leaves, pr, st = proof(h0['lits'], h0['local'], k, mode='full')   # e.g. XOR sum bits: not monotone
+                st['mode'] = 'full'
         except Decline as e:
             return None, dict(info, stage='recognition', reason=str(e))
         except AssertionError as e:

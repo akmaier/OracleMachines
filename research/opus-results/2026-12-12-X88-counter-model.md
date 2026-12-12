@@ -51,8 +51,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-12 for todo.md task X88 (SAT witnes
 * **82 / 226 SAT sources get a checked model,** all faster than v3, which certifies all 82 as well. The covered families are sinz, totalizer, bubble and commander (18 each), the `wphp_*` variants (8), and `q5_bimander_noise0` (2).
 * **Not covered:**
   * **No hole structure (capacity −1 or 0, `no placement`):** random3, planted3 and v54 (78 in all), every noise1 `q*` source, and the remaining `q*` bimander / product noise0 sources.
-  * **adder and order (`complete failed` or `timeout`):** their local clauses are not UP-complete for the bound, so the UP probe over-estimates the capacity. The matching then uses too many slots and the completion is UNSAT.
-  * **`q3` / `q5` / `q7` binary and product, noise0 (`complete failed`):** the same probe limit applies to their non-tree encodings.
+  * **W23 adder / order and W21 `q*` binary / product noise0 (`complete failed` or `timeout`, 39):** these are not pigeonhole instances. `holes_of` finds one "pigeon" clause and one "hole" holding 99.9–100 % of the clauses, and the model needs one specific literal of that clause, not "any one". (Corrected after X95. An earlier version of this doc blamed an over-estimating UP capacity probe; X95's check found the UP capacity of 1 formally right and no assignment of the probed form satisfiable.)
 * **UNSAT sources: 0 / 154 models.**
   * no placement 118;
   * complete failed 34;
@@ -61,9 +60,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-12 for todo.md task X88 (SAT witnes
 ## Consequence
 
 * **For tree-like counters (totalizer, Sinz, bubble, commander), a hole-guided model is the cheapest SAT witness measured on W24.** It costs about Python start-up plus 0.1–0.8 s, about 2× faster than pair-first at n = 48. It needs no CDCL search, because unit propagation completes the registers.
-* **The capacity probe is the weak point.** For encodings that UP does not close (adder, order, binary / product AMO), it should be replaced by:
-  * a per-class capacity search with W92's lemmas or a small CDCL;
-  * or a pair-first fallback, which v3 already has.
+* **The method needs a genuine pigeon family.** A guard of at least 2 pigeons and 2 holes would decline the degenerate one-pigeon, one-hole structures at once; they fall through to pair-first or CDCL (X95).
 * **As a policy step** it would only save time (≤ 1.6 s per source), not add certifications. It is safe as a pre-step on sat-shape inputs, since a `no placement` or a failed completion falls through.
 
 ## Files

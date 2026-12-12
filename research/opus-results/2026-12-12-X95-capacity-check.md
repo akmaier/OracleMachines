@@ -25,7 +25,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-12 for todo.md task X95 (SAT witnes
 | W23 adder_3_39 / 99, order_3_39 / 99 (8) | 1 | 1 | 99.9–100 % | 1 | −1 | SAT (≤ 2.5 s) |
 | W23 adder_3_201 (1) | 1 | 1 | 100 % | 1 | −1 | SAT (703 s) |
 
-* **These are not pigeonhole instances.** They are single cardinality constraints with side conditions (W21's planted at-most-one over q groups; W23's at-most-k with one extra clause). X60's `holes_of` turns the single long clause into one "pigeon" and the rest of the formula into one "hole".
+* **These are not pigeonhole instances.** X60's `holes_of` turns the single long clause into one "pigeon" and the rest of the formula into one "hole".
 * **The UP probe says 1, which is formally right:** one literal of the long clause true, the rest false, gives no UP conflict. CDCL shows that no assignment of that form (first c literals true, c ≤ 4) is satisfiable. The model needs a specific literal of the long clause, not "any c of them".
 * **A searched capacity would therefore turn `complete failed` into `no placement`,** gaining 0 models on these sources. The arm was not built.
 

@@ -1,0 +1,49 @@
+{
+ "task": "AA10",
+ "module": "experiments/claude_aa10_exact_cover.py",
+ "module_sha256": "6900f2e9833e71b7571355f8d312c9f3a22db502cda1f70bd1f75f3d9e223316",
+ "arms": {
+  "v7j": {
+   "module": "experiments/claude_x125_policy_v7i.py",
+   "manifest_sha256": "484fc80d991301cc8cb693f92c750289d307a1bc20319defc8035d832eb7d3f1"
+  },
+  "v7": {
+   "module": "experiments/claude_x105_policy_v7.py",
+   "manifest_sha256": "11c77bfbdeb42e8c8a219ed1fdc7ecf22407164f384360a84532183a02c38edf"
+  },
+  "cdcl": "experiments/claude_x109_local_search.py worker cdcl"
+ },
+ "families": {
+  "ec_planted": [
+   24,
+   30,
+   36,
+   42,
+   48
+  ],
+  "ec_parity": [
+   25,
+   31,
+   37,
+   43,
+   49
+  ],
+  "col_planted": [
+   40,
+   50,
+   60,
+   70,
+   80
+  ],
+  "col_dense": [
+   40,
+   50,
+   60,
+   70,
+   80
+  ]
+ },
+ "seeds": "'aa10:family:size'",
+ "budget": "one cold process per arm per base, RLIMIT_CPU = 10 s, truth withheld",
+ "truth": "planted families SAT by construction; ec_parity UNSAT by counting; col_dense from a 300 s CDCL run (unknown if unfinished)"
+}

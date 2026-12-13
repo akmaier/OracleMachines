@@ -1,0 +1,120 @@
+{
+ "sources": 3500,
+ "accepted": {
+  "sat_shape": 324,
+  "pigeon": 3229,
+  "xor": 1253,
+  "split": 36,
+  "random": 859
+ },
+ "pairs": {
+  "sat_shape&pigeon": {
+   "n": 207,
+   "example": "archive_1008"
+  },
+  "sat_shape&xor": {
+   "n": 94,
+   "example": "c3_forced_chain_unsat_None"
+  },
+  "sat_shape&split": {
+   "n": 0,
+   "example": null
+  },
+  "sat_shape&random": {
+   "n": 0,
+   "example": null
+  },
+  "pigeon&xor": {
+   "n": 1253,
+   "example": "guarded_star_k7_sat_None"
+  },
+  "pigeon&split": {
+   "n": 36,
+   "example": "c3_exhaustive_1150"
+  },
+  "pigeon&random": {
+   "n": 859,
+   "example": "archive_890"
+  },
+  "xor&split": {
+   "n": 3,
+   "example": "c3_exhaustive_1150"
+  },
+  "xor&random": {
+   "n": 0,
+   "example": null
+  },
+  "split&random": {
+   "n": 0,
+   "example": null
+  }
+ },
+ "exactly_one": 1088,
+ "multiple": 2258,
+ "residual": {
+  "n": 154,
+  "certified_by": {
+   "v67": 95,
+   "w8": 39,
+   "uncertified": 8,
+   "cdcl": 12
+  },
+  "uncertified_examples": [
+   "exact4_sat_164",
+   "exact4_sat_renamed_164",
+   "exact4_sat_renamed_84",
+   "random_sat_120",
+   "random_sat_198",
+   "random_sat_renamed_120",
+   "random_sat_renamed_198",
+   "wphp_subset_5_4"
+  ]
+ },
+ "route_by_first_recognizer": {
+  "sat_shape": {
+   "v67": 117,
+   "pair_first_pair": 122,
+   "pair_first_any": 30,
+   "w8": 43,
+   "uncertified": 5,
+   "cdcl": 7
+  },
+  "pigeon": {
+   "v67": 2322,
+   "w8": 315,
+   "cdcl": 228,
+   "shape": 31,
+   "shape+canon": 2,
+   "probsat": 3,
+   "uncertified": 32,
+   "construct": 58,
+   "tree": 20,
+   "tree_binary": 11
+  },
+  "xor": {},
+  "split": {},
+  "random": {}
+ },
+ "recognition_cpu": {
+  "sat_shape": {
+   "total": 3.93,
+   "max": 0.0253
+  },
+  "pigeon": {
+   "total": 12.43,
+   "max": 0.2376
+  },
+  "xor": {
+   "total": 18.78,
+   "max": 0.6975
+  },
+  "split": {
+   "total": 143.25,
+   "max": 1.2014
+  },
+  "random": {
+   "total": 3.13,
+   "max": 0.0502
+  }
+ }
+}

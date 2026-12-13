@@ -51,7 +51,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-13 for todo.md task Y10 (December 1
 * **Reuse certifies nothing the other arms miss.**
   * At n = 4 it is slower than CDCL: 1.4–2.7 s against 0.9–1.1 s on UNSAT joins. It solves both parts under all 2^s separator assignments, even when one part is UNSAT on its own.
   * At n = 5 every UNSAT reuse attempt times out: an UNSAT PHP(11, 5) part re-solved by CDCL 2–8 times does not fit.
-* **The decomposition is recognised from the clauses alone in 44 / 54 joins.** The cut equals the glued variables in the inspected cases. The other **10 decline with "3 parts"**: the cut is found, but removing it leaves three components (for example a SAT part split further by its own structure). The accept rule (exactly two parts) is too strict for those.
+* **The decomposition is recognised from the clauses alone in 44 / 54 joins.** In the smoke case the cut equalled the 2 glued variables (other joins were not inspected individually). The other **10 decline with "3 parts"**: the cut is found, but removing it leaves three components (for example a SAT part split further by its own structure). The accept rule (exactly two parts) is too strict for those.
 * **v7b is the strongest arm,** through its v67 / capacity routes on SAT and on two n = 5 UNSAT joins. Its median CPU is higher because its structural steps run first.
 * **The remainder (16) is every n = 5 UNSAT join** except the two v7b certifies. They are mixed-encoding PHP(11, 5) components joined through a separator: hard for CDCL in 10 s, and outside v7b's structural routes when joined.
 

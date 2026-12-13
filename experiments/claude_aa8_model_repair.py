@@ -4,7 +4,8 @@ Misses: the 24 W6 SAT sources v7j (X125 v7i) did not certify in AA1. Solved pool
 AA1 with a verified model on disk (oracle-model-1, re-checked by verify_model before use).
 Per miss, one cold process with RLIMIT_CPU = 10 s for the whole route (search included):
   features   (variables, clauses, clause-width histogram, name family = alias with trailing numbers removed); the pool's
-             features are computed in the same process (charged)
+             features are an index built once over the solved pool (its CPU reported separately, amortized over misses);
+             the miss's own features, the ranking and everything after are inside the miss's clock
   neighbours the 16 pool sources nearest by feature distance (same family first)
   edit map   per neighbour, in order:
                identity   same variable count: the map is the identity, the edit is the symmetric difference of the
@@ -165,11 +166,10 @@ def worker(miss_id, w6, certs, outdir):
     raw = (Path(w6) / 'src' / f'{miss_id}.cnf').read_bytes()
     miss = [tuple(c) for c in VM.read_dimacs(raw)]
     fm = features(miss)
+    fm['w'] = {str(k): v for k, v in fm['w'].items()}
     fam = family((srcs[miss_id].get('aliases') or [{}])[0].get('name'))
     cands = []
-    for pid in pool:
-        cn = read(pid)
-        fp = features(cn)
+    for pid, fp in pool.items():
         cands.append((family((srcs[pid].get('aliases') or [{}])[0].get('name')) != fam, fdist(fm, fp), pid, fp))
     cands.sort()
     say(step='features', pool=len(pool))
@@ -230,12 +230,16 @@ def main(w6, certs, work):
     work.mkdir(parents=True, exist_ok=True)
     R = [json.loads(l) for l in open('experiments/results/aa1-w6-transfer/run.jsonl')]
     misses = [r for r in R if r['truth'] is True and r['v7j']['result'] != 'certified']
-    pool = []
+    pool = {}
+    t0 = time.process_time()
     for r in R:
         if r['truth'] is True and r['v7j']['result'] == 'certified' and (Path(certs) / f"{r['id']}__v7j.model.json").exists():
             ok, _ = VM.verify(Path(certs) / f"{r['id']}__v7j.model.json")
             if ok:
-                pool.append(r['id'])
+                fp = features([tuple(c) for c in VM.read_dimacs((Path(w6) / 'src' / f"{r['id']}.cnf").read_bytes())])
+                fp['w'] = {str(k): v for k, v in fp['w'].items()}
+                pool[r['id']] = fp
+    index_cpu = time.process_time() - t0
     (work / 'pool.json').write_text(json.dumps(pool))
 
     def one(r):
@@ -253,7 +257,7 @@ def main(w6, certs, work):
             print(json.dumps(dict(name=row['name'], repair=(row['repair']['result'], row['repair']['cpu'], fin.get('neighbour'), fin.get('map'), fin.get('edit')),
                                   maps=[(t.get('map'), t.get('edit'), t.get('start_unsat')) for t in row['repair']['tries']][:4],
                                   cdcl=(row['cdcl']['result'], row['cdcl']['cpu']), probsat=(row['probsat']['result'], row['probsat']['cpu']))), flush=True)
-    s = dict(misses=len(rows), pool=len(pool), repaired=sum(r['repair']['result'] == 'model' for r in rows),
+    s = dict(misses=len(rows), pool=len(pool), index_cpu=round(index_cpu, 2), repaired=sum(r['repair']['result'] == 'model' for r in rows),
              cdcl=sum(r['cdcl']['result'] == 'model' for r in rows), probsat=sum(r['probsat']['result'] == 'model' for r in rows),
              repair_only=[r['name'] for r in rows if r['repair']['result'] == 'model' and r['cdcl']['result'] != 'model' and r['probsat']['result'] != 'model'],
              rejected=sum(r['repair']['result'] == 'rejected' for r in rows))

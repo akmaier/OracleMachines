@@ -16,6 +16,10 @@ Classification per source (from the arms' last reported step):
   certificate cost   a structural arm built a certificate but the clock ran out in writing / checking it
   recognition        every structural arm (tree, binary, shape, hole) declined at its structure / recognition step
   search timeout     otherwise (a structural or the CDCL arm ran out of clock inside its search)
+  standalone arm certifies in 10 s   checked first: some single arm certifies within its own 10 s, so v7 missed it
+                     only by splitting one clock across its steps (added after the run, recomputed from run.jsonl)
+X53's pair-first raises on inputs without a pigeon family (random.sample on a too-small population; v7 only calls it
+behind its sat-shape gate), so the pair arm's 'error' is counted as a precondition decline.
 
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_y4_complement W6DIR WORKDIR
@@ -158,6 +162,8 @@ def call(arm, cnf_path, d):
 
 
 def classify(r):
+    if any(r[a]['result'] == 'certified' for a in ARMS):
+        return 'standalone arm certifies in 10 s'     # v7 missed it by splitting its one clock across steps
     if any(r[a]['result'] == 'timeout' and r[a]['last_step'] in ('built', 'check') for a in STRUCT):
         return 'certificate cost'
     if all(r[a]['result'] == 'declined' for a in STRUCT):
@@ -189,11 +195,17 @@ def main(w6, work):
             rows.append(row)
             f.write(json.dumps(row) + '\n')
             f.flush()
+    summarize(rows)
+
+
+def summarize(rows):
+    for r in rows:
+        r['class'] = classify(r)
     ok = lambda r, a: r[a]['result'] == 'certified'
     s = dict(n=len(rows), by_truth=dict(Counter(r['truth'] for r in rows)),
              certified_by_arm={a: sum(ok(r, a) for r in rows) for a in ARMS + ('ref',)},
              union_10s=sum(any(ok(r, a) for a in ARMS) for r in rows),
-             classes=dict(Counter((r['truth'], r['class']) for r in rows)),
+             classes={f"{'SAT' if t else 'UNSAT'} | {c}": n for (t, c), n in Counter((r['truth'], r['class']) for r in rows).items()},
              wrong=sum(bool(r['wrong']) for r in rows),
              ref_witnesses=[(r['name'], r['ref']['answer'], r['ref']['cpu']) for r in rows if ok(r, 'ref')],
              arm_certified_names={a: [r['name'] for r in rows if ok(r, a)] for a in ARMS})
@@ -204,5 +216,7 @@ def main(w6, work):
 if __name__ == '__main__':
     if sys.argv[1] == 'one':
         worker(*sys.argv[2:5])
+    elif sys.argv[1] == 'summarize':
+        summarize([json.loads(l) for l in open(OUT / 'run.jsonl')])
     else:
         main(*sys.argv[1:3])

@@ -22,7 +22,10 @@ H_b is a residual over boundary variables x_1..x_b plus auxiliaries. All auxilia
 ## Statement (with quantifiers)
 
 * **Size:** for every b, H_b has O(b²) clauses. Measured: 161, 229, 305, 389, 481, 585, 697 clauses for b = 8, 10, …, 20.
-* **Lower bound (cited from Bryant 1991, not re-proved here):** for **every** variable order, OBDDs for HWB_n have exponential size as n grows (Theorem 2). Since relabelling permutes the order, this holds for every member H_b ∘ π as well.
+* **Lower bound (cited from Bryant 1991, not re-proved here; corrected 2026-12-13, Y7):** Theorem 2 reads "Any OBDD representation of HWB requires Ω(1.14ⁿ) vertices" (IEEE Trans. Computers 40(2), p. 11).
+  * Its proof, for every variable order and n divisible by 10, gives a fooling set of size C(n/5, n/10), hence at least C(n/5, n/10) − 2 vertices: 0 at n = 10 and 4 at n = 20.
+  * Since relabelling permutes the order, this holds for every member H_b ∘ π as well.
+  * The 2^(b/5) column below is only a comparison value, not the theorem's bound. [Y7](2026-12-13-Y7-hwb-map.md)
 * **Consequence.** Combine this with X8's argument: isomorphism-invariant keys merge the family. An *exact* cache for this family therefore needs labelled keys. If the representation is an OBDD (in any order), it needs exponentially many nodes in b per entry, while the residual itself stays polynomial.
   * This is the family X8 left open: polynomial size, indistinguishable by signature and isomorphism, and OBDD-hard under every order.
 
@@ -39,7 +42,9 @@ H_b is a residual over boundary variables x_1..x_b plus auxiliaries. All auxilia
 | 20 | 697 | 149 | — | 2,819 | 2,202 | 1,773 | 10 | 16.0 | 110.8 |
 
 * The best sampled order grows by about 1.6–2.2× per two added variables, roughly 2^(0.4 b), while the residual grows roughly quadratically.
-* **Caution.** A minimum over *sampled* orders is only an upper bound on the true minimum OBDD size. The every-order statement rests on the cited bound, and the measurements are consistent with it (always above 2^(b/5), by 15–110×).
+* **Caution.** A minimum over *sampled* orders is only an upper bound on the true minimum OBDD size. The every-order statement rests on the cited bound.
+  * The measurements are consistent with it: always above the theorem's concrete bound C(b/5, b/10) − 2 (0 at b = 10, 4 at b = 20).
+  * The 2^(b/5) column is a comparison value only (corrected 2026-12-13, Y7).
 
 ## What still solves it
 

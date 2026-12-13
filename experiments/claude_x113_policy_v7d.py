@@ -277,7 +277,7 @@ def run(work, x107):
                     p.write_bytes(text)
                     items.append(dict(id=sid, set='fresh', family=fam, k=k, n=n, truth=False, path=str(p), sha256=hashlib.sha256(text).hexdigest()))
     x107 = Path(x107)
-    res107 = json.loads(Path('experiments/results/x107-second-holdout/run.json').read_text())['residual']
+    res107 = json.loads(Path('experiments/results/x107-second-holdout/run.json').read_text())['summary']['residual']
     src107 = {s['id']: s for s in json.loads((x107 / 'sources.json').read_text())}
     for sid in res107:
         p = x107 / 'src' / f'{sid}.cnf'

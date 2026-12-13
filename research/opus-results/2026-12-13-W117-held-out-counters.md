@@ -61,7 +61,7 @@ All lines are checked by the verifier's RUP engine as they are emitted (W92's Em
   * The zero-unit prefix therefore stops at the first trimmed position. That is the failing step.
 * **Step 2 aligns exactly where a verifier counter matches the encoding's partial sums.** The chain matches the sequential counter (12 / 12 verified). The carry-save network matches neither the sequential nor the balanced counter, so no value lemma exists without a verifier counter built over the network's own columns, which would be a new verifier version.
 * **Lines vs n.**
-  * The width-complete chain's proof is dominated by its (m − 1)² zero units, because the encoding itself is quadratic. It exceeds CDCL's hole proof by 2–10×, and v4 verification reaches 39–93 s at n = 64.
+  * The width-complete chain's proof is dominated by its (m − 1)² zero units, because the encoding itself is quadratic. It exceeds CDCL's hole proof by 2–3× (e.g. 1,309 vs 465 lines at k = 1, n = 32; 11,868 vs 5,347 at k = 3, n = 32), and v4 verification reaches 39–93 s at n = 64.
   * The certificate exists and is solver-free, but it is not the linear bound W112 gave for balanced adders.
 * **W78's generic proof is not RUP on any of these counters.** Adders are not UP-k-exclusive, so the comparator does not apply, as W78's own scope states.
 

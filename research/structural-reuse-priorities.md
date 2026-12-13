@@ -1,12 +1,16 @@
 # Structural reuse: cost map and investigation priorities
 
-Updated 2026-12-12. The investigation now studies finite, reusable
+Updated 2026-12-13. The investigation now studies finite, reusable
 solution schemes on growing SAT families. Start with the
 [scheme definitions, partition and scaling question](finite-sat-schemes.md), then
 consult [implementation history](implementation-gaps.md),
 [resource bounds](resource-bounds.md) and the measurements below.
 
 **Primary objective.** Identify which uniform, possibly recursive solution schemes cover an unbounded family, at what cost, and which explicit obstructions defeat a stated scheme. Keep arbitrary-CNF recognition outcomes, overlapping certificates and unresolved regions visible. Count recognition, rule applications, recursion depth, distinct states, checking, storage and model lifting.
+
+## December 13 priority after the weekly review
+
+Measure the full W6 portfolio before adopting the new routing order there. On the locked third holdout, the ordering advantage reproduced but the particular cases finishing inside ten CPU seconds changed. Run the six affected mixed refutations across environments and use the nine random remainder hashes to distinguish search from checking cost. For the all-size question, priority goes to recognizing a bounded-interface chain from anonymous clauses and accounting for its table in terms of actual input bytes. [Weekly review](opus-results/2026-12-13-weekly-review.md) · [Assignments](../todo.md)
 
 ## December 12 priority after the matched replay
 

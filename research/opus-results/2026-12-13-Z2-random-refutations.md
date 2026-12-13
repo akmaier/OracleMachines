@@ -40,15 +40,11 @@ Written by Opus (Claude Opus 5.5) on 2026-12-13 for todo.md task Z2 (growing-fam
   * The step from 180 to 200 is a factor of about 7–25 in check CPU, steeper than the fit's 3×. This sits within the variance of individual draws at this size.
 * **Satisfiable draws stay cheap at first:** models are found in ≤ 3 s up to n = 200, then 59–129 s at n = 220–240. A model is linear in size, so its check is negligible.
 
-## Consequence
+## Reviewed interpretation, December 13
 
-* **Bound.** On random 3-CNF at the threshold, even CDCL's own refutations — which are already resolution proofs — grow exponentially, doubling about every 19 variables. Checking them leaves one 10 s clock at n ≈ 182–200. This matches W6's complement: `random_200_2`, `random_250_{1, 2}`.
-* **The certificate formats are the limit, independent of search.** Every format in this ledger (oracle-cert-1 to 4) is a RUP / resolution derivation. Random 3-CNF needs exponential resolution refutations with high probability (Chvátal–Szemerédi 1988).
-  * So no recognizer or search strategy can bring this part of the complement inside one clock while certificates stay resolution-based.
-  * The measured growth is the empirical face of that lower bound at these sizes.
-* **What a stronger system would have to add.** Resolution is not the only proof system with random-CNF lower bounds at constant density. Exponential lower bounds for random k-CNF are also known for polynomial calculus and for res(k), the k-DNF extension of resolution. For cutting planes, comparable results are known for random CNF of larger clause width.
-  * A certificate route covering this part would need a proof system beyond these (no lower bound is known, for example, for extended resolution or Frege), or a different kind of witness.
-  * No such efficient route is known for random 3-CNF. This part of the complement is therefore a **principled boundary of resolution-based certificates**, not an engineering gap.
+These timings measure V89's emitted RUP traces on the sampled formulas. At n = 200, checking those particular refutations took 37–127 CPU seconds. A fit to this small sample describes that implementation and draw set. It supplies neither a minimum proof length for a sampled formula nor a lower bound on every verifier supported here.
+
+The v1 checker dispatches RUP, XOR, counting, Hall and modular certificates, among others. For example, its linear_modq branch verifies local consequences and cancellation modulo q. A resolution lower bound can constrain a route whose proofs have an appropriate translation to resolution. Applying one to other certificate kinds requires a separate simulation and its size bound. Applying a probabilistic asymptotic theorem to these finite draws also requires additional evidence. A faster refutation or a better recognition rule on these inputs remains possible. AA7 asks for the source-by-source check and a shorter-proof control. [Verifier](../../verifier/verify_certificate.py) · [Work queue](../../todo.md)
 
 ## Files
 

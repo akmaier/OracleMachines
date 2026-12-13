@@ -1,4 +1,4 @@
-# X117: lexicographic bound clauses replace X112's quadratic range lemmas: 15 / 15 verified up to n = 128, range lines 2.5–6.8× fewer
+# X117: lexicographic bound clauses replace X112's quadratic range lemmas: 15 / 15 verified up to n = 128, bound lines 1.6–6.8× fewer
 
 Written by Opus (Claude Opus 5.5) on 2026-12-13 for todo.md task X117 (growing-family bound, after X112).
 

@@ -1,0 +1,519 @@
+{
+ "summary": {
+  "inputs": 10,
+  "discovered": 10,
+  "all_groupings_separated": 10,
+  "verdicts_agree_across_bipartitions": 10,
+  "forged_rejected": 10,
+  "decisions_checked": 10,
+  "decisions_correct": 10,
+  "new_vs_v7b_and_cdcl": [
+   "F1u_F2s_n5_s3",
+   "F2u_F3u_n5_s3",
+   "F2u_F3s_n5_s3"
+  ],
+  "smallest": "F1s_F3s_n4_s2"
+ },
+ "rows": [
+  {
+   "id": "F1u_F2s_n5_s3",
+   "truth": false,
+   "clauses": 1029,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "timeout",
+    "cdcl": "timeout"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.028,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 3,
+     "composed_sat": false
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 3,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 3,
+     "composed_sat": false
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 0,
+     "composed_sat": false
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "UNSAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 91.299,
+   "decision_correct": true
+  },
+  {
+   "id": "F1s_F2s_n4_s2",
+   "truth": true,
+   "clauses": 635,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "certified",
+    "cdcl": "certified"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.015,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 4,
+     "composed_sat": true
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "SAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 0.154,
+   "decision_correct": true
+  },
+  {
+   "id": "F1u_F3s_n4_s2",
+   "truth": false,
+   "clauses": 484,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "certified",
+    "cdcl": "certified"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.014,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 0,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 0,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 0,
+     "composed_sat": false
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "UNSAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 3.32,
+   "decision_correct": true
+  },
+  {
+   "id": "F1s_F3s_n4_s2",
+   "truth": true,
+   "clauses": 483,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "certified",
+    "cdcl": "certified"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.014,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 4,
+     "composed_sat": true
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "SAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 0.047,
+   "decision_correct": true
+  },
+  {
+   "id": "F1s_F3s_n5_s3",
+   "truth": true,
+   "clauses": 769,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "certified",
+    "cdcl": "certified"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.024,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 4,
+     "composed_sat": true
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "SAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 0.086,
+   "decision_correct": true
+  },
+  {
+   "id": "F2u_F3u_n4_s3",
+   "truth": false,
+   "clauses": 680,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "certified",
+    "cdcl": "certified"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.015,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 0,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 0,
+     "composed_sat": false
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "UNSAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 2.738,
+   "decision_correct": true
+  },
+  {
+   "id": "F2u_F3u_n5_s3",
+   "truth": false,
+   "clauses": 1071,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "timeout",
+    "cdcl": "timeout"
+   },
+   "discovered": true,
+   "cut": 3,
+   "components": 3,
+   "discovery_cpu": 0.031,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 0,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 0,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 8,
+     "P_B": 0,
+     "composed_sat": false
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "UNSAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 786.94,
+   "decision_correct": true
+  },
+  {
+   "id": "F2u_F3s_n4_s3",
+   "truth": false,
+   "clauses": 679,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "certified",
+    "cdcl": "certified"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.014,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 0,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 0,
+     "composed_sat": false
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "UNSAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 2.629,
+   "decision_correct": true
+  },
+  {
+   "id": "F2u_F3s_n5_s3",
+   "truth": false,
+   "clauses": 1070,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "timeout",
+    "cdcl": "timeout"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.025,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 0,
+     "P_B": 1,
+     "composed_sat": false
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 0,
+     "composed_sat": false
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 0,
+     "composed_sat": false
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "UNSAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 231.378,
+   "decision_correct": true
+  },
+  {
+   "id": "F2s_F3s_n4_s3",
+   "truth": true,
+   "clauses": 678,
+   "y10": {
+    "reuse": "declined",
+    "v7b": "certified",
+    "cdcl": "certified"
+   },
+   "discovered": true,
+   "cut": 2,
+   "components": 3,
+   "discovery_cpu": 0.014,
+   "groupings": {
+    "x110": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 4,
+     "composed_sat": true
+    },
+    "bip0": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    },
+    "bip1": {
+     "separated": true,
+     "P_A": 1,
+     "P_B": 4,
+     "composed_sat": true
+    },
+    "bip2": {
+     "separated": true,
+     "P_A": 4,
+     "P_B": 1,
+     "composed_sat": true
+    }
+   },
+   "forged": {
+    "components": 1,
+    "separated": false,
+    "note": "graph stays connected without the dropped variable"
+   },
+   "decision": "SAT",
+   "decision_checked": true,
+   "decision_reason": null,
+   "cpu": 0.114,
+   "decision_correct": true
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "task": "Y10",
+ "families": {
+  "F1": [
+   "bubble",
+   "totalizer"
+  ],
+  "F2": [
+   "adder",
+   "order",
+   "sinz"
+  ],
+  "F3": [
+   "commander",
+   "bubble",
+   "order"
+  ]
+ },
+ "k": 2,
+ "n": [
+  4,
+  5
+ ],
+ "separators": [
+  1,
+  2,
+  3
+ ],
+ "truth_pairs": [
+  [
+   "unsat",
+   "unsat"
+  ],
+  [
+   "unsat",
+   "sat"
+  ],
+  [
+   "sat",
+   "sat"
+  ]
+ ],
+ "seed_rule": "'y10:<A>:<B>:<s>:<truths>:<n>' for the separator choice and signs",
+ "arms": {
+  "reuse": "split at the recognised separator, per-sigma part solving with a cache, X7 closure",
+  "v7b": {
+   "module": "experiments/claude_y2_policy_v7b.py",
+   "manifest_sha256": "0c4f3f6d22227ffce421f80a072ffcb842b1583bbeac6d236367d42589c60b3f"
+  },
+  "cdcl": "V89 on the join"
+ },
+ "budget": "one cold process per arm per join, RLIMIT_CPU = 10 s, truth withheld",
+ "success_rule": "an answer counts only if its model or certificate is verified on the join bytes within the clock",
+ "module_sha256": "983b9d06a123a808e12feaafc839547a2a9ec035076885875adcddb0c943b75f"
+}

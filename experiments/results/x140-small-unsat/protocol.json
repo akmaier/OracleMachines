@@ -1,0 +1,12 @@
+{
+ "task": "X140",
+ "candidate": "v7k (AA17)",
+ "comparator": "v7j (X125 v7i)",
+ "manifests": {
+  "experiments/results/aa17-cost-gate/manifest.json": "620b83c18fc077293684b0104d03f38c377e626b036b33ed1a101ded8d649742",
+  "experiments/results/x125-policy-v7i/manifest.json": "484fc80d991301cc8cb693f92c750289d307a1bc20319defc8035d832eb7d3f1"
+ },
+ "module_sha256": "b30735c19d328d1f6d39cf1f3d3047052d9fa58e4b01dfecd3b55b3d1f052e58",
+ "budget": "one cold process per arm per input, RLIMIT_CPU = 10 s",
+ "acceptance_rule": "v7k keeps AA17's adoption case only if v7j-only = 0 here (no UNSAT or SAT lost to the slice); every loss is named with its m and v7j CPU. Nothing is changed after generation."
+}

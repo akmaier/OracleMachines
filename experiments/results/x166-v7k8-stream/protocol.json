@@ -1,0 +1,36 @@
+{
+ "task": "X166",
+ "candidate": "v7k8 = v7k7 with v6 check_rup",
+ "comparator": "v7k7 (X158)",
+ "files": {
+  "experiments/claude_x166_v7k8_stream.py": "acc5c6dcd7259581eda6b3ac88092acba114460754d4de5da009eaceba02cfdd",
+  "experiments/claude_x158_v7k7_stream.py": "4c868f11adabc76ef2e37db4912a3eb5fff2e1fb9988ac7aef23f6e13c5ce1f0",
+  "verifier/verify_certificate_v6.py": "40ff024d32c656b8927a844882c52180fffb4c86b828196a84552ac671f28477",
+  "verifier/verify_certificate_v4.py": "b01d51eba0d477ff42b8f36e87ee9dc6912a14c61033127d8f2beb39cd3a4e09",
+  "verifier/verify_certificate.py": "59104349a42e05c7c2a4e1c7b8086c9dc56c22b19737d7e66752cc3272abfa86"
+ },
+ "mixes": {
+  "Q1": [
+   "commander",
+   "adder",
+   "sinz",
+   "totalizer"
+  ],
+  "Q2": [
+   "totalizer",
+   "order",
+   "bubble",
+   "sinz",
+   "adder"
+  ]
+ },
+ "k": 3,
+ "n": [
+  32,
+  40,
+  48,
+  56
+ ],
+ "stream": "per (mix, n): base + 5 renamings, then 1 W6 source; 56 queries; each arm sequential with its own cache",
+ "acceptance_rule": "Adopt v7k8 over v7k7 iff 0 wrong / rejected in both arms and v7k8-only >= v7k7-only with v7k7-only = 0. Nothing is changed after generation."
+}

@@ -3,12 +3,16 @@
 W112's strongest step: at-most-k bounds every subterm, so all bits of weight >= t = bit_length(k) are 0 by units and
 the counter reduces to t bits. Held-out counters (W87's gate style: xor2 / and2 half adders, xor3 / maj full adders;
 V72's comparator on the root bits, at most k):
-  chain   a left-deep adder chain: acc_1 = x_1, acc_j = acc_(j-1) + x_j (the unbalanced extreme of X5's skewed trees)
+  chain   a left-deep adder chain: acc_1 = x_1, acc_j = acc_(j-1) + x_j, kept to bit_length(j) bits (the unbalanced
+          extreme of X5's skewed trees; a first run without trimming carried every final carry upward, so widths grew
+          linearly and holes quadratically: run-untrimmed.json)
   csa     a carry-save counter: the hole's bits are reduced column by column with full adders (3:2) and, when two bits
           remain in a column, a half adder, until one bit per weight is left (a Dadda / Wallace-style network)
 Steps (W92's Emitter: every line is checked by the verifier's RUP engine while it is emitted):
-  1  zero units: every variable of weight >= t, newest first, as a unit line (-x); RUP from the comparator and the
-     gates' clauses because in a weight-preserving counter a live bit of weight w >= t would make the total > k
+  1  zero units: every live variable (a gate input or a root bit) of weight >= t, newest first, as a unit line (-x);
+     RUP from the comparator and the gates' clauses because in a weight-preserving counter a live bit of weight
+     w >= t would make the total > k (dangling outputs, e.g. a trimmed top carry, are true zeros but feed nothing,
+     so they are not derivable top-down and are skipped: a first trimmed run that included them failed at once)
   2  value lemmas on the low t bits over the recovered partial sums, where a verifier counter aligns:
        chain: the verifier's sequential counter (at_least) has registers t[i][v - 1] = "at least v among the first
               i + 1 literals", exactly the chain's prefix sums acc_(i+1): lemmas (-t[i][v-1] v acc_(i+1)[:t] != u),
@@ -44,7 +48,7 @@ OUT = Path('experiments/results/w117-held-out-counters')
 class Net:
     """Gate builder that records every variable's weight and its creation order."""
     def __init__(self, fresh):
-        self.fresh, self.out, self.weight, self.order = fresh, [], {}, []
+        self.fresh, self.out, self.weight, self.order, self.inputs = fresh, [], {}, [], set()
 
     def new(self, w):
         z = self.fresh()
@@ -53,16 +57,19 @@ class Net:
         return z
 
     def xor2(self, a, b, w):
+        self.inputs.update((a, b))
         z = self.new(w)
         self.out.extend([(-a, -b, -z), (a, b, -z), (a, -b, z), (-a, b, z)])
         return z
 
     def and2(self, a, b, w):
+        self.inputs.update((a, b))
         z = self.new(w + 1)
         self.out.extend([(-a, -b, z), (a, -z), (b, -z)])
         return z
 
     def xor3(self, a, b, c, w):
+        self.inputs.update((a, b, c))
         z = self.new(w)
         for sa, sb, sc in product((1, -1), repeat=3):
             zval = ((sa > 0) + (sb > 0) + (sc > 0)) % 2
@@ -70,6 +77,7 @@ class Net:
         return z
 
     def maj(self, a, b, c, w):
+        self.inputs.update((a, b, c))
         z = self.new(w + 1)
         self.out.extend([(-a, -b, z), (-a, -c, z), (-b, -c, z), (a, b, -z), (a, c, -z), (b, c, -z)])
         return z
@@ -111,9 +119,10 @@ def chain(vs, k, fresh):
     for v in vs:
         net.weight[v] = 0
     acc, prefixes = [vs[0]], [[vs[0]]]
-    for x in vs[1:]:
+    for j, x in enumerate(vs[1:], start=2):
         acc = net.add(acc, [x])
-        prefixes.append(list(acc))
+        acc = acc[:j.bit_length()]                   # a sum of j bits fits in bit_length(j) bits: the top carry stays
+        prefixes.append(list(acc))                   # defined by its gate but is not carried upward (trimmed width)
     return net.out + comparator(acc, k), acc, net, prefixes
 
 
@@ -144,8 +153,9 @@ def proof(vs, local, k, enc, S, net, prefixes):
     em = W92.Emitter(VC.normalize([list(x) for x in local] + VC.at_least(list(vs), c, top)))
     t0 = time.process_time()
     try:
-        for x in reversed(net.order):                 # step 1: zero units, newest first
-            if net.weight[x] >= t:
+        live = net.inputs | set(S)                    # dangling outputs (a trimmed top carry) feed nothing: skipped
+        for x in reversed(net.order):                 # step 1: zero units on live bits, newest first
+            if net.weight[x] >= t and x in live:
                 em.tree([-x], [])
     except AssertionError as e:
         return None, dict(failed_step='zero units', reason=str(e)[:80], units=len(em.lines))

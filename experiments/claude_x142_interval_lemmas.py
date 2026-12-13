@@ -15,8 +15,9 @@ Certificate (all lines RUP, checked by verify_certificate.check_rup on the input
              root   not P(x_j)
   final      the same post-order over x_t's tree restricted to [t, 2t] with the end clauses as leaves; root = empty clause
 Size: per level <= 2s targets x O(j + s) tree nodes -> O(s t (t + s)) lines, each of width <= 2s: polynomial in N.
-Grid: s = 4, 6, 8, 10, 12, 16; t = 4, 8, 16, 32, 64 with 2t < 2^s. Controls: one derivation line removed (must be
-rejected), and R missing 2t (SAT: no certificate is produced since the final root is not reached; model by AA5.direct).
+Grid: s = 4, 6, 8, 10, 12, 16; t = 4, 8, 16, 32, 64 with 2t < 2^s. Controls: the same certificate checked on the SAT
+sibling (R without 2t; must be rejected; the sibling's model comes from AA5.direct), one literal flipped in a random
+line, the final (empty) line removed; one random line removed is reported (leaves are redundant under RUP, so it may pass).
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_x142_interval_lemmas
 Written by Opus (Claude Opus 5.5) for todo.md task X142.
 """
@@ -105,13 +106,20 @@ def main():
             chk = time.process_time() - t1
             rng = random.Random(f'x142:{s}:{t}')
             k = rng.randrange(len(lines) - 1)
-            bad_ok, bad_why = VC.check_rup(norm, lines[:k] + lines[k + 1:])
-            Rs = R[:-1]                                     # SAT control: 2t allowed
+            drop_ok, _ = VC.check_rup(norm, lines[:k] + lines[k + 1:])          # redundant lines: may still pass
+            flipped = [list(l) for l in lines]
+            k2 = rng.choice([i for i, l in enumerate(flipped) if l])
+            flipped[k2][rng.randrange(len(flipped[k2]))] *= -1
+            flip_ok, _ = VC.check_rup(norm, flipped)
+            trunc_ok, _ = VC.check_rup(norm, lines[:-1])
+            Rs = R[:-1]                                     # SAT sibling: 2t allowed
             cnf2, *_ = AA5.adder_build(s, t, Rs)
+            sat_ok, _ = VC.check_rup(VC.normalize([list(c) for c in cnf2]), lines)
             _, x, c, S, links, props, _ = AA5.direct('adder', s, t, Rs)
             sat = not S[-1] <= set(Rs)
             row = dict(s=s, t=t, clauses=len(cnf), bytes=nbytes, lines=len(lines), literals=sum(len(l) for l in lines), accepted=ok, reason=why,
-                       build_cpu=round(build, 3), check_cpu=round(chk, 3), drop_one_rejected=not bad_ok, drop_reason=bad_why,
+                       build_cpu=round(build, 3), check_cpu=round(chk, 3), drop_one_accepted=drop_ok, flip_one_rejected=not flip_ok,
+                       truncated_rejected=not trunc_ok, on_sat_sibling_rejected=not sat_ok,
                        sat_control_sat=sat, y11_chain_lines_formula=t * (2 ** s) * (2 ** s + 2 ** s - 1))
             rows.append(row)
             print(json.dumps(row), flush=True)
@@ -121,7 +129,9 @@ def main():
         mx = sum(a for a, _ in pts) / len(pts)
         my = sum(b for _, b in pts) / len(pts)
         fit[key] = round(sum((a - mx) * (b - my) for a, b in pts) / sum((a - mx) ** 2 for a, _ in pts), 2)
-    s = dict(inputs=len(rows), accepted=sum(r['accepted'] for r in rows), drop_one_rejected=sum(r['drop_one_rejected'] for r in rows),
+    s = dict(inputs=len(rows), accepted=sum(r['accepted'] for r in rows), drop_one_accepted=sum(r['drop_one_accepted'] for r in rows),
+             flip_one_rejected=sum(r['flip_one_rejected'] for r in rows), truncated_rejected=sum(r['truncated_rejected'] for r in rows),
+             on_sat_sibling_rejected=sum(r['on_sat_sibling_rejected'] for r in rows),
              sat_controls_sat=sum(r['sat_control_sat'] for r in rows), loglog_slope_vs_input_bytes=fit,
              largest=max(rows, key=lambda r: r['bytes']))
     (OUT / 'run.json').write_text(json.dumps(dict(rows=rows, summary=s), indent=1))

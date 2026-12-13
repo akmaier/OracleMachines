@@ -6,7 +6,11 @@ and the gap recorded:
   family    planted 3-SAT at clause ratio 4.2: a hidden assignment drawn uniformly, then m = round(4.2 n) clauses of
             3 distinct variables with uniform signs, each kept only if the hidden assignment satisfies it (naive
             planting, so every instance is SAT; known to bias literal frequencies toward the hidden assignment)
-  sizes     n = 50, 100, 200, 400, 800; 5 instances each, seeds 'x120:<n>:<i>' (fresh)
+  qhidden   added after the naive run (every naive instance solved by probSAT in <= 0.16 s, so no near-miss): balanced
+            q-hidden planting (Jia, Moore and Strain 2005): a candidate clause with t true literals under the hidden
+            assignment is kept with probability w_t / w_1, w = (0, 1, 0.6, 0.4) for t = 0..3; w_1 = w_2 + w_3 makes every
+            literal's expected sign frequency independent of the hidden assignment, so local search gets no bias
+  sizes     n = 50, 100, 200, 400, 800; 5 instances each per family, seeds 'x120:<n>:<i>' / 'x120q:<n>:<i>' (fresh)
   arms      X109's probSAT (unchanged parameters cb = 2.3, eps = 1, seeded 'x109:<id>' as in X109, here with the
             minimum number of unsatisfied clauses tracked exactly at every flip) and V89 CDCL; one cold process each,
             RLIMIT_CPU = 10 s; every model checked by verify_model on the bytes
@@ -30,14 +34,18 @@ OUT = Path('experiments/results/x120-planted-nearmiss')
 NS, PER, RATIO = (50, 100, 200, 400, 800), 5, 4.2
 
 
-def planted(n, seed):
+W = (0.0, 1.0, 0.6, 0.4)
+
+
+def planted(n, seed, q=False):
     rng = random.Random(seed)
     hidden = [None] + [rng.random() < 0.5 for _ in range(n)]
     cnf = []
     while len(cnf) < round(RATIO * n):
         vs = rng.sample(range(1, n + 1), 3)
         c = [v if rng.random() < 0.5 else -v for v in vs]
-        if any(hidden[abs(l)] == (l > 0) for l in c):
+        t = sum(hidden[abs(l)] == (l > 0) for l in c)
+        if (t > 0 and not q) or (q and rng.random() < W[t] / W[1]):
             cnf.append(c)
     return cnf
 
@@ -149,12 +157,13 @@ def main(work):
     (work / 'out').mkdir(exist_ok=True)
     import experiments.claude_w6_cold_union as W6
     items = []
-    for n in NS:
-        for i in range(PER):
-            text = W6.dimacs(planted(n, f'x120:{n}:{i}')).encode()
-            p = work / 'src' / f'planted_{n}_{i}.cnf'
-            p.write_bytes(text)
-            items.append(dict(id=p.stem, n=n, m=round(RATIO * n), sha256=hashlib.sha256(text).hexdigest(), path=str(p)))
+    for fam, q in (('naive', False), ('qhidden', True)):
+        for n in NS:
+            for i in range(PER):
+                text = W6.dimacs(planted(n, f'x120q:{n}:{i}' if q else f'x120:{n}:{i}', q)).encode()
+                p = work / 'src' / f'{fam}_{n}_{i}.cnf'
+                p.write_bytes(text)
+                items.append(dict(id=p.stem, family=fam, n=n, m=round(RATIO * n), sha256=hashlib.sha256(text).hexdigest(), path=str(p)))
     rows = []
     with ThreadPoolExecutor(3) as ex, (OUT / 'run.jsonl').open('w') as f:
         for it, r in zip(items, ex.map(lambda it: dict(probsat=call('probsat', it['path'], work / 'out'), cdcl=call('cdcl', it['path'], work / 'out')), items)):
@@ -163,11 +172,12 @@ def main(work):
             f.write(json.dumps(row) + '\n')
             f.flush()
             print(json.dumps(dict(id=row['id'], ps=(row['probsat']['result'], row['probsat']['cpu'], row['probsat']['min_unsat']), cdcl=(row['cdcl']['result'], row['cdcl']['cpu']))), flush=True)
-    s = {str(n): dict(probsat_models=sum(r['probsat']['result'] == 'model' for r in rows if r['n'] == n),
-                      cdcl_models=sum(r['cdcl']['result'] == 'model' for r in rows if r['n'] == n),
-                      probsat_min_unsat_when_missed=sorted(r['probsat']['min_unsat'] for r in rows if r['n'] == n and r['probsat']['result'] != 'model'),
-                      probsat_cpu=sorted(r['probsat']['cpu'] for r in rows if r['n'] == n), cdcl_cpu=sorted(r['cdcl']['cpu'] for r in rows if r['n'] == n))
-         for n in NS}
+    s = {f'{fam}_{n}': dict(probsat_models=sum(r['probsat']['result'] == 'model' for r in rows if (r['family'], r['n']) == (fam, n)),
+                            cdcl_models=sum(r['cdcl']['result'] == 'model' for r in rows if (r['family'], r['n']) == (fam, n)),
+                            probsat_min_unsat_when_missed=sorted(r['probsat']['min_unsat'] for r in rows if (r['family'], r['n']) == (fam, n) and r['probsat']['result'] != 'model'),
+                            probsat_cpu=sorted(r['probsat']['cpu'] for r in rows if (r['family'], r['n']) == (fam, n)),
+                            cdcl_cpu=sorted(r['cdcl']['cpu'] for r in rows if (r['family'], r['n']) == (fam, n)))
+         for fam in ('naive', 'qhidden') for n in NS}
     s['rejected'] = sum(r[a]['result'] == 'rejected' for r in rows for a in ('probsat', 'cdcl'))
     (OUT / 'run.json').write_text(json.dumps(s, indent=1))
     print(json.dumps(s, indent=1))

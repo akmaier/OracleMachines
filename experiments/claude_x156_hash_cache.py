@@ -10,7 +10,8 @@ collision resistance of SHA-256 on the query bytes, and (3) the integrity of the
 is re-verified on the repeat itself (X141's lazy arm re-verifies every time).
 Streams: X141's (AA15's shared F1-F3, shared4 F1-F3, unrelated), plus a forced-mismatch stream: shared F1 where every
 other repeat appends one extra clause to the component (same key, different bytes), which must be solved anew.
-Arms per stream in one process: cold, lazy (X141), hash. CPU by process_time.
+Arms per stream in one process, all without tracemalloc: cold, lazy (X141's logic, untraced: X141 and AA15 measured
+under tracemalloc, which inflates absolute CPU about 3x but applied to every arm), hash. CPU by process_time.
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_x156_hash_cache
 Written by Opus (Claude Opus 5.5) for todo.md task X156.
 """
@@ -51,6 +52,26 @@ def hashed(queries):
     return dict(cpu=round(cpu, 3), solves=solves, hits=hits, mismatches=mism, all_checked=all(a[1] for a in answers)), [a[0] for a in answers]
 
 
+def lazy(queries):
+    """X141's lazy arm without tracemalloc (X141 traces memory, which inflates its CPU about 3x)."""
+    memo, cur, cpu, verdicts = {}, None, 0.0, []
+    for key, A, sep, sig in queries:
+        t = time.process_time()
+        if key != cur:
+            memo, cur = {}, key
+        q = [tuple(c) for c in A] + [(v if b else -v,) for v, b in zip(sep, sig)]
+        if sig in memo:
+            st, res = memo[sig]
+            assert AA15.check_cached(q, st, res)
+        else:
+            st, res, ok = AA15.solve_checked(q)
+            assert ok
+            memo[sig] = (st, res)
+        cpu += time.process_time() - t
+        verdicts.append(st)
+    return dict(cpu=round(cpu, 3), all_checked=True), verdicts
+
+
 def cold(queries):
     cpu, verdicts = 0.0, []
     for key, A, sep, sig in queries:
@@ -78,7 +99,7 @@ def main():
     res = {}
     for name, queries in S.items():
         c, cv = cold(queries)
-        lz, lv = X141.lazy(queries)
+        lz, lv = lazy(queries)
         hs, hv = hashed(queries)
         r = dict(queries=len(queries), cold_cpu=c, lazy_cpu=lz['cpu'], hash_cpu=hs['cpu'], hash_hits=hs['hits'], hash_solves=hs['solves'],
                  hash_mismatches=hs['mismatches'], hash_vs_lazy=round(hs['cpu'] / lz['cpu'], 3), hash_vs_cold=round(hs['cpu'] / c, 3),

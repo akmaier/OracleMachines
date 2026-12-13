@@ -1,0 +1,34 @@
+{
+ "task": "X153",
+ "candidate": "v7k6 = v7k + X139 ordering (X145 wrapper)",
+ "comparator": "v7j (X125 v7i)",
+ "manifests": {
+  "experiments/results/aa17-cost-gate/manifest.json": "620b83c18fc077293684b0104d03f38c377e626b036b33ed1a101ded8d649742",
+  "experiments/results/x125-policy-v7i/manifest.json": "484fc80d991301cc8cb693f92c750289d307a1bc20319defc8035d832eb7d3f1"
+ },
+ "files": {
+  "experiments/claude_x153_v7k6_portfolio.py": "680e446fca28cdcd6a3c955e8cf4fc00eef3bb76a00622809e11b6c223e6ce2b",
+  "experiments/claude_x145_v7j6.py": "aee82630813243b3bc62913c909241440026c3c3242dbf378652d3fda19d3e32",
+  "experiments/claude_x103_target_cells.py": "d290ea19f8dfbb56bb51757fedf03769e8b89189d7a7fc8ab1a3e1dcb62cc6d2"
+ },
+ "families": {
+  "mixes": {
+   "M1": [
+    "sinz",
+    "bubble",
+    "totalizer"
+   ],
+   "M2": [
+    "adder",
+    "sinz",
+    "order",
+    "commander"
+   ]
+  },
+  "hall": "V54 a = 100/200/400 x rates 0.25/1/4, SAT + UNSAT",
+  "random": "10 x n = 200 ratio 4.26",
+  "tseitin": "AA9 verbatim n = 16-28 x 2 seeds"
+ },
+ "budget": "one cold process per arm per input, RLIMIT_CPU = 10 s, truth withheld",
+ "acceptance_rule": "Adopt v7k6 as the portfolio baseline iff 0 wrong and 0 rejected in both arms and, after replays, stable v7k6-only >= stable v7j-only, reported for SAT and UNSAT separately. Nothing is changed after generation."
+}

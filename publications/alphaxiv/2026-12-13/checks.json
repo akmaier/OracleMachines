@@ -1,0 +1,109 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 2,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec13-review/summary.json",
+      "sha256": "b80e1b6c4e25836b8f94bd1d2994c4ec0ebda81a91a9886dc14b5ae93a94a3f8"
+    },
+    {
+      "path": "research/opus-results/2026-12-13-weekly-review.md",
+      "sha256": "5cbec1a47d626b12f50f415b8bafa8bab65f8bcc80586f24f27e42160859be9f"
+    }
+  ],
+  "experiment_counts": {
+    "family_controls": {
+      "biclique_assignments": 112,
+      "checked_models": 714,
+      "checked_refutations": 114,
+      "deleted_edge_counterexamples": 3
+    },
+    "paired_holdout": {
+      "all_presentations": {
+        "v7": 37,
+        "v7j": 47
+      },
+      "bases": 56,
+      "by_truth": {
+        "False": {
+          "n": 72,
+          "v7": 47,
+          "v7j": 72
+        },
+        "None": {
+          "n": 20,
+          "v7": 9,
+          "v7j": 11
+        },
+        "True": {
+          "n": 72,
+          "v7": 72,
+          "v7j": 72
+        }
+      },
+      "first_presentation": {
+        "v7": 44,
+        "v7j": 47
+      },
+      "n": 164,
+      "residual": [
+        "R_n200_3_base",
+        "R_n200_4_base",
+        "R_n200_5_base",
+        "R_n200_7_base",
+        "R_n200_8_base",
+        "R_n200_11_base",
+        "R_n200_12_base",
+        "R_n200_13_base",
+        "R_n200_14_base"
+      ],
+      "timeouts": {
+        "v7": 36,
+        "v7j": 9
+      },
+      "v7": 128,
+      "v7_only": 0,
+      "v7j": 155,
+      "v7j_only": 27
+    },
+    "shuffled_correspondence": {
+      "blind_by_outcome": {
+        "certified": 27,
+        "declined": 27
+      },
+      "blind_proofs": 27,
+      "inputs": 54,
+      "map_checks": 54,
+      "v7_by_truth": {
+        "False": 27,
+        "True": 27
+      }
+    },
+    "verified_artifacts": {
+      "v7": {
+        "capacity_hall": 47,
+        "model": 80,
+        "rup": 1
+      },
+      "v7j": {
+        "capacity_hall": 72,
+        "model": 82,
+        "rup": 1
+      }
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Original locked holdout 148 versus 116. Independent replay 155 versus 128, including nine remaining random sources. Coverage beyond these families and the cause of timing variation remain open.",
+  "pages": 448,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "fc4acc3de63a83efce075572cb3ac2fd3cb39150",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    440,
+    441
+  ],
+  "w6_v7_unresolved": 46
+}

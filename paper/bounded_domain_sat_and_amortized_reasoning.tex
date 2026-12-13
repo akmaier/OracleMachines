@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 12 December 2026}
+\date{8 November 2026; publication revision 13 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{383c8697}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fc4acc3d}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23819,6 +23819,60 @@ These two experiments identify both forms of evidence needed for an
 efficient cover. They leave an explicit unresolved set, and their finite
 test panels give no bound on the cost of covering every finite CNF.
 \href{https://github.com/akmaier/OracleMachines/tree/383c8697/experiments/results/cnf-opus-dec12-review}{Source hashes, replayable refutations, satisfying assignments and bounds.}
+
+\subsection{A locked holdout and its nine remaining sources}
+A new holdout contains 36 mixed-counter bases with four presentations
+each and 20 random bases with one presentation each. Two previously
+frozen policies received identical DIMACS bytes, a withheld truth label
+and ten CPU seconds each for discovery, solving and checking.
+On the original run the candidate certified 148 of 164 presentations
+and the comparator certified 116. In an independent run with all source
+hashes reproduced, the corresponding counts were 155 and 128. The
+candidate alone gained 27 presentations on replay, and the comparator
+alone gained zero. Counting bases on which every presentation passed
+gives 47 versus 37 of 56 on replay and 44 versus 32 in the original run.
+
+The candidate certified all 72 mixed SAT presentations and all 72 mixed
+UNSAT presentations on replay. Six renamed UNSAT inputs that exceeded
+the original deadline finished in 5.26 to 6.09 CPU seconds. It also
+solved 11 of 20 random instances. Independent checking accepted all
+162 models and 121 refutations across both policies on the original
+bytes. The nine remaining inputs have 200 variables and 852 clauses
+each. Their byte hashes match UNSAT results in a separate run with a
+longer budget. The full 3,500-source portfolio comparison and the cause
+of the timing variation remain open. The evidence includes the exact
+input identities for both runs.
+\href{https://github.com/akmaier/OracleMachines/blob/fc4acc3d/research/opus-results/2026-12-13-weekly-review.md}{Weekly coverage, comparisons and unresolved sources.}
+
+\subsection{Correspondence and one recursive family}
+A blind recognizer refuted all 27 signed, shuffled modulo-totalizer
+presentations on a separate panel. Its proof checker required only the
+presented clauses. A frozen portfolio also produced 27 models for the
+satisfiable siblings. An independent check transported every original
+clause through the generator's signed bijection on all 54 inputs.
+The transformation permutes two families of auxiliary registers per
+hole and globally relabels the variables. Successful transport certifies
+a valid correspondence. Symmetric registers can admit more than one.
+
+One fixed rule handles a chain with an explicitly supplied decomposition.
+Its boundary is an $s$-bit value, initially zero. Each gadget adds one or
+two modulo $2^s$. After $t$ gadgets the reachable values are the residues
+of $t,t+1,\ldots,2t$, since each of the $t$ steps independently chooses
+whether to add an extra one. An allowed reachable endpoint gives a path
+and a model. If every reachable endpoint is forbidden, the rule derives
+clauses excluding the other values at each layer and then refutes the
+endpoint constraint. For widths 1, 2 and 3 and lengths 1, 2 and 4, all
+828 forbidden endpoint sets across these cases were checked against
+the generated formulas. This gave 714 models and 114 RUP refutations.
+
+At fixed width the same finite table serves every chain length. The
+explicit encoding with forbidden set $R$ writes
+$s+2ts\,2^s+|R|$ clauses. Its $4^s$ table queries grow exponentially
+in width but at most quadratically in that clause count. Finding this
+decomposition in an anonymous CNF, bounding the cost of each query for
+other gadgets, and covering every input left by the union are separate
+obligations.
+\href{https://github.com/akmaier/OracleMachines/tree/fc4acc3d/experiments/results/cnf-opus-dec13-review}{Reproduction scripts, source-bound evidence and boundary checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

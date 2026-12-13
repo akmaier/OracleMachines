@@ -29,7 +29,7 @@ import sys
 import time
 
 OUT = Path('experiments/results/z2-random-refutations')
-NS = (40, 60, 80, 100, 120, 140, 160)
+NS = (40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240)   # extended after a first run to n <= 160 predicted 10 s check CPU at n ~ 188
 S = 4
 CAP = 600
 

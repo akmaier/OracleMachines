@@ -1,0 +1,57 @@
+{
+ "task": "X127",
+ "candidate": {
+  "policy": "v7j (= X125 v7i: v7g + gated probSAT)",
+  "module": "experiments/claude_x125_policy_v7i.py",
+  "manifest": "experiments/results/x125-policy-v7i/manifest.json",
+  "manifest_sha256": "484fc80d991301cc8cb693f92c750289d307a1bc20319defc8035d832eb7d3f1"
+ },
+ "comparator": {
+  "policy": "v7",
+  "module": "experiments/claude_x105_policy_v7.py",
+  "manifest": "experiments/results/x105-policy-v7/manifest.json",
+  "manifest_sha256": "11c77bfbdeb42e8c8a219ed1fdc7ecf22407164f384360a84532183a02c38edf"
+ },
+ "training_panels": {
+  "x102": 80,
+  "x96_transformed": 180,
+  "x13": 96,
+  "x107": 144,
+  "count": 500,
+  "sha256_of_sorted_hashes": "2a020507ef7ce09ff04acde3d3c28d637b0fda9a101c0d56b65120265369c54c"
+ },
+ "holdout": {
+  "generator": "X58.php (W69 encodings)",
+  "families": {
+   "H1": [
+    "totalizer",
+    "commander"
+   ],
+   "H2": [
+    "adder",
+    "bubble",
+    "totalizer"
+   ],
+   "H3": [
+    "order",
+    "adder",
+    "commander"
+   ]
+  },
+  "k": [
+   2,
+   3
+  ],
+  "n": [
+   16,
+   24,
+   32
+  ],
+  "truth": "UNSAT (kn + 1 pigeons) and SAT sibling (last pigeon clause dropped); random 3-SAT n = 200 ratio 4.26: unknown, not scored for wrong",
+  "presentations": "base bytes + X75.transform seeds 127127 + 10 b + t, t < 3 (random: base bytes only)",
+  "module": "experiments/claude_x127_third_holdout.py",
+  "module_sha256": "20345d21ba67f28a1fbcc942257f89a30fe4952eae9bcd0fb7d29b87c8fc74b5"
+ },
+ "budget": "one cold process per arm per input, RLIMIT_CPU = 10 s, truth withheld from workers",
+ "acceptance_rule": "Keep v7j over v7 on this holdout iff (a) 0 wrong answers in both arms and 0 rejected certificates, and (b) v7j-only certified presentations >= v7-only certified presentations. Report the paired sign test, first-presentation (base bytes) coverage per base, all-presentation coverage per base, timeouts and the residual list; significance is reported, not required. No threshold, gate or route is changed after generation."
+}

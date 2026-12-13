@@ -1,0 +1,221 @@
+{
+ "x102_in_sample": {
+  "bytes": {
+   "n": 80,
+   "v7": 55,
+   "v6": 35,
+   "gains": [
+    "05_102102",
+    "05_102103",
+    "05_102104",
+    "07_102102",
+    "07_102103",
+    "07_102104",
+    "10_102102",
+    "10_102103",
+    "10_102104",
+    "11_102102",
+    "11_102103",
+    "11_102104",
+    "12_102102",
+    "12_102103",
+    "12_102104",
+    "13_102102",
+    "13_102103",
+    "13_102104",
+    "14_102102",
+    "14_102103",
+    "14_102104"
+   ],
+   "losses": [
+    "15_base"
+   ],
+   "sign_p": 1.0967254638671875e-05
+  },
+  "base": {
+   "first": {
+    "bases": 20,
+    "v7": 19,
+    "v6": 20,
+    "gains": [],
+    "losses": [
+     "sinz/bubble k=3 n=32"
+    ],
+    "sign_p": 1.0,
+    "share_v7_ahead": 0.0,
+    "share_ci95": [
+     0.0,
+     0.1684334709830853
+    ]
+   },
+   "any": {
+    "bases": 20,
+    "v7": 19,
+    "v6": 20,
+    "gains": [],
+    "losses": [
+     "sinz/bubble k=3 n=32"
+    ],
+    "sign_p": 1.0,
+    "share_v7_ahead": 0.0,
+    "share_ci95": [
+     0.0,
+     0.1684334709830853
+    ]
+   },
+   "all": {
+    "bases": 20,
+    "v7": 12,
+    "v6": 5,
+    "gains": [
+     "commander/adder k=3 n=16",
+     "one adder among totalizer k=3 n=16",
+     "order/totalizer k=2 n=32",
+     "order/totalizer k=3 n=16",
+     "sinz/bubble k=2 n=32",
+     "sinz/bubble k=3 n=16",
+     "sinz/commander/adder k=3 n=16"
+    ],
+    "losses": [],
+    "sign_p": 0.015625,
+    "share_v7_ahead": 0.35,
+    "share_ci95": [
+     0.15390920478454118,
+     0.5921885345328282
+    ]
+   },
+   "count": {
+    "bases": 20,
+    "v7": 55,
+    "v6": 35,
+    "gains": [
+     "commander/adder k=3 n=16",
+     "one adder among totalizer k=3 n=16",
+     "order/totalizer k=2 n=32",
+     "order/totalizer k=3 n=16",
+     "sinz/bubble k=2 n=32",
+     "sinz/bubble k=3 n=16",
+     "sinz/commander/adder k=3 n=16"
+    ],
+    "losses": [
+     "sinz/bubble k=3 n=32"
+    ],
+    "sign_p": 0.0703125,
+    "share_v7_ahead": 0.35,
+    "share_ci95": [
+     0.15390920478454118,
+     0.5921885345328282
+    ]
+   }
+  }
+ },
+ "x13_unsat_out_of_sample": {
+  "bytes": {
+   "n": 48,
+   "v7": 33,
+   "v6": 21,
+   "gains": [
+    "F1_k2_n32_unsat_0",
+    "F1_k2_n32_unsat_1",
+    "F1_k2_n32_unsat_2",
+    "F1_k3_n16_unsat_0",
+    "F1_k3_n16_unsat_1",
+    "F1_k3_n16_unsat_2",
+    "F2_k3_n16_unsat_0",
+    "F3_k2_n32_unsat_0",
+    "F3_k2_n32_unsat_1",
+    "F3_k2_n32_unsat_2",
+    "F3_k3_n16_unsat_0",
+    "F3_k3_n16_unsat_1",
+    "F3_k3_n16_unsat_2"
+   ],
+   "losses": [
+    "F1_k3_n32_unsat_base"
+   ],
+   "sign_p": 0.0018310546875
+  },
+  "base": {
+   "first": {
+    "bases": 12,
+    "v7": 11,
+    "v6": 12,
+    "gains": [],
+    "losses": [
+     "F1_k3_n32_unsat"
+    ],
+    "sign_p": 1.0,
+    "share_v7_ahead": 0.0,
+    "share_ci95": [
+     0.0,
+     0.26464846939705133
+    ]
+   },
+   "any": {
+    "bases": 12,
+    "v7": 11,
+    "v6": 12,
+    "gains": [],
+    "losses": [
+     "F1_k3_n32_unsat"
+    ],
+    "sign_p": 1.0,
+    "share_v7_ahead": 0.0,
+    "share_ci95": [
+     0.0,
+     0.26464846939705133
+    ]
+   },
+   "all": {
+    "bases": 12,
+    "v7": 7,
+    "v6": 3,
+    "gains": [
+     "F1_k2_n32_unsat",
+     "F1_k3_n16_unsat",
+     "F3_k2_n32_unsat",
+     "F3_k3_n16_unsat"
+    ],
+    "losses": [],
+    "sign_p": 0.125,
+    "share_v7_ahead": 0.3333333333333333,
+    "share_ci95": [
+     0.09924609114958327,
+     0.651124493581186
+    ]
+   },
+   "count": {
+    "bases": 12,
+    "v7": 33,
+    "v6": 21,
+    "gains": [
+     "F1_k2_n32_unsat",
+     "F1_k3_n16_unsat",
+     "F2_k3_n16_unsat",
+     "F3_k2_n32_unsat",
+     "F3_k3_n16_unsat"
+    ],
+    "losses": [
+     "F1_k3_n32_unsat"
+    ],
+    "sign_p": 0.21875,
+    "share_v7_ahead": 0.4166666666666667,
+    "share_ci95": [
+     0.15165222980843007,
+     0.7233303143178942
+    ]
+   }
+  }
+ },
+ "x13_sat_negative_control": {
+  "n": 48,
+  "v7": {
+   "certified": 48,
+   "wrong": 0
+  },
+  "v6": {
+   "certified": 48,
+   "wrong": 0
+  }
+ },
+ "gate_set_on": "X102 (X105 used X102 ordering costs for its 1,200-clause cap and X102 / X96 for the design)"
+}

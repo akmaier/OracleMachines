@@ -37,7 +37,7 @@ The sign test is p = 0.375 (4 : 1), and the union of the two arms is 116.
   * v7's "classes > 1" gate ordered these genuinely mixed holes and timed out.
   * v7b's artificial-split gate leaves them in source order and certifies them by `shape`, for example `G3_k3_n32` at 8.4 s.
   * This repeats Y2's fix on unseen mixes.
-* **The one loss is a clock-edge transform.** On `G1_k3_n16_unsat_0` both arms order the holes, since the split is artificial there. v7 certifies at 9.07 s, and v7b, which also computes its invariant key per hole, times out.
+* **The one loss is a clock-edge transform.** On `G1_k3_n16_unsat_0` v7 certifies by `shape+canon` at 9.07 s and v7b times out. The likely cause (not split per step) is v7b's extra per-hole invariant key before the same ordering.
 * **SAT:** all 72 SAT presentations are certified by both arms through pair-first.
 * **Residual (neither arm, 28, all UNSAT transforms):**
   * 25 of the 27 k = 3 transforms (n = 16–32, G1–G3); one transform each of G1 and G2 at n = 16 is certified by one arm;

@@ -1,0 +1,35 @@
+{
+ "task": "X168",
+ "candidate": "v7k10 (forms after ordering, raw proofs before trimming)",
+ "comparator": "v7k9 (X167)",
+ "files": {
+  "experiments/claude_x168_v7k10_seed.py": "80ffaf63e3c9556fd68a3efff4c0095ff399ef6d6ba9343dd194d971ac5cd4e9",
+  "experiments/claude_x167_v7k9_fill.py": "d51c07e8d0ee29e0aad38089b95ad24e64eaa8d194fc457b7d72db932c67b3b8",
+  "experiments/claude_x164_disk_cache_eager.py": "5faefe2ab2dbc71a287a6ea5adbeaa20403e6302d9c918a163969501c4c29e7e",
+  "experiments/claude_x152_class_proof_transport.py": "cb6379a00c181de711a8e86949aa591ee5697c78862d15388909e228ea3bc317",
+  "verifier/verify_certificate_v6.py": "40ff024d32c656b8927a844882c52180fffb4c86b828196a84552ac671f28477",
+  "verifier/verify_certificate_v4.py": "b01d51eba0d477ff42b8f36e87ee9dc6912a14c61033127d8f2beb39cd3a4e09"
+ },
+ "mixes": {
+  "S1": [
+   "bubble",
+   "totalizer",
+   "sinz",
+   "commander"
+  ],
+  "S2": [
+   "adder",
+   "order",
+   "commander",
+   "sinz",
+   "bubble"
+  ]
+ },
+ "k": 3,
+ "n": [
+  48,
+  56
+ ],
+ "stream": "per (mix, n): base + 9 renamings, then 1 W6 source; 44 queries; each arm sequential with its own cache",
+ "acceptance_rule": "Adopt v7k10 over v7k9 iff 0 wrong / rejected in both arms, v7k9-only = 0 and v7k10-only >= 0. Nothing is changed after generation."
+}

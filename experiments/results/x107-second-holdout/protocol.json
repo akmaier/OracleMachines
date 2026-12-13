@@ -1,0 +1,56 @@
+{
+ "task": "X107",
+ "candidate": {
+  "policy": "v7b",
+  "module": "experiments/claude_y2_policy_v7b.py",
+  "manifest": "experiments/results/y2-policy-v7b/manifest.json",
+  "manifest_sha256": "0c4f3f6d22227ffce421f80a072ffcb842b1583bbeac6d236367d42589c60b3f"
+ },
+ "comparator": {
+  "policy": "v7",
+  "module": "experiments/claude_x105_policy_v7.py",
+  "manifest": "experiments/results/x105-policy-v7/manifest.json",
+  "manifest_sha256": "11c77bfbdeb42e8c8a219ed1fdc7ecf22407164f384360a84532183a02c38edf"
+ },
+ "training_panels": {
+  "x102": 80,
+  "x96_transformed": 180,
+  "x13": 96,
+  "count": 356,
+  "sha256_of_sorted_hashes": "3395b87a97b5c8779bf140748f587babcbe3bea4454355b0f0dc153169fd8933"
+ },
+ "holdout": {
+  "generator": "X58.php (W69 encodings)",
+  "families": {
+   "G1": [
+    "sinz",
+    "adder"
+   ],
+   "G2": [
+    "order",
+    "commander",
+    "totalizer"
+   ],
+   "G3": [
+    "bubble",
+    "sinz",
+    "commander"
+   ]
+  },
+  "k": [
+   2,
+   3
+  ],
+  "n": [
+   16,
+   24,
+   32
+  ],
+  "truth": "UNSAT (kn + 1 pigeons) and SAT sibling (last pigeon clause dropped)",
+  "presentations": "base bytes + X75.transform seeds 107107 + 10 b + t, t < 3",
+  "module": "experiments/claude_x107_second_holdout.py",
+  "module_sha256": "b2a98a4b5cc1dea939d128c4a197f7d61ce2996fade37ffd7c1e319ba27f7093"
+ },
+ "budget": "one cold process per arm per input, RLIMIT_CPU = 10 s, truth withheld from workers",
+ "acceptance_rule": "Keep v7b over v7 on this holdout iff (a) 0 wrong answers in both arms and 0 rejected certificates, and (b) v7b-only certified presentations >= v7-only certified presentations. Report the paired sign test, first-presentation (base bytes) coverage per base, all-presentation coverage per base, timeouts and the residual list; significance is reported, not required. No threshold, gate or route is changed after generation."
+}

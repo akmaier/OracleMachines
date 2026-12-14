@@ -41,7 +41,7 @@ def check_transcript_modq(cset, cert):
     q = cert.get('q')
     if not _int(q) or not 2 <= q <= 64:
         return False, 'q must be an integer in 2..64'
-    cells, seen = [], set()
+    cells, seen, pats_of = [], set(), []
     for ci, cell in enumerate(cert.get('cells', [])):
         kind, pats = cell.get('kind'), cell.get('patterns')
         if not isinstance(pats, list) or len(pats) != q:
@@ -83,6 +83,7 @@ def check_transcript_modq(cset, cert):
             return False, 'cells must use pairwise disjoint variables'
         seen |= vs
         cells.append(assign)
+        pats_of.append(pats)
     total, const = {}, 0
     for gi, g in enumerate(cert.get('groups', [])):
         idx, coefs, c, m = g.get('cells'), g.get('coefs'), g.get('const'), g.get('mult')
@@ -99,8 +100,12 @@ def check_transcript_modq(cset, cert):
             return False, f'group {gi}: malformed clause'
         if any(not _has(cset, x) for x in clauses):
             return False, f'group {gi}: cited clause not in source'
+        cited = {frozenset(x) for x in clauses}
         for vals in product(range(q), repeat=len(idx)):
             if sum(a * v for a, v in zip(coefs, vals)) % q == c % q:
+                continue
+            # fast path: the clause negating the tuple's defining literals is cited (it is falsified by the tuple)
+            if frozenset(-l for i, v in zip(idx, vals) for l in pats_of[i][v]) in cited:
                 continue
             A = {}
             for i, v in zip(idx, vals):

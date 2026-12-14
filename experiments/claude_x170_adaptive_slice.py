@@ -11,6 +11,7 @@ shaped-Hall sources generated here (seed 'x170:test'; V54's generator, a = 200, 
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_x170_adaptive_slice gen NEWDIR
   python3 -m experiments.claude_x170_adaptive_slice run AA17DIR X148WORK NEWDIR WORK
+  python3 -m experiments.claude_x170_adaptive_slice replay WORK
   python3 -m experiments.claude_x170_adaptive_slice one CNF TRUTH OUTDIR NAME   (worker)
 Written by Opus (Claude Opus 5.5) for todo.md task X170.
 """
@@ -102,10 +103,33 @@ def run(aa17dir, x148work, newdir, work):
     print(json.dumps(s, indent=1))
 
 
+def replay(work):
+    """Every changed SAT verdict of run.jsonl: both arms twice more, sequentially, alternating order."""
+    import experiments.claude_x125_policy_v7i as V7J
+    rows = [json.loads(l) for l in open(OUT / 'run.jsonl')]
+    ok = lambda r, a: r[a]['result'] == 'certified'
+    changed = [r for r in rows if ok(r, 'v7k6a') != ok(r, 'v7k6')]
+    out = []
+    for r in changed:
+        rep = {'v7k6a': [], 'v7k6': []}
+        for k in range(2):
+            for a in (('v7k6a', 'v7k6') if k == 0 else ('v7k6', 'v7k6a')):
+                mod = 'experiments.claude_x170_adaptive_slice' if a == 'v7k6a' else 'experiments.claude_x153_v7k6_portfolio'
+                x = V7J.call_full(mod, Path(r['path']), str(r['truth']), Path(work) / 'certs', f"{r['set']}_{r['id']}__{a}__rep{k}")
+                rep[a].append((x['result'], x['route'], x['cpu']))
+        e = dict(id=f"{r['set']}:{r['id']}", first=('v7k6a' if ok(r, 'v7k6a') else 'v7k6'), replays=rep,
+                 v7k6a_certified=sum(x[0] == 'certified' for x in rep['v7k6a']), v7k6_certified=sum(x[0] == 'certified' for x in rep['v7k6']))
+        out.append(e)
+        print(json.dumps(e), flush=True)
+    (OUT / 'replay.jsonl').write_text(''.join(json.dumps(e) + '\n' for e in out))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'gen':
         gen(sys.argv[2])
+    elif cmd == 'replay':
+        replay(sys.argv[2])
     elif cmd == 'run':
         run(*sys.argv[2:6])
     else:

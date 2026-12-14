@@ -1,0 +1,154 @@
+{
+ "w6": {
+  "n": 3500,
+  "counts": {
+   "sat_shape": 324,
+   "pigeon": 3229,
+   "xor": 1253,
+   "split": 36,
+   "random": 859
+  },
+  "implications": [
+   [
+    "xor",
+    "pigeon",
+    1253
+   ],
+   [
+    "split",
+    "pigeon",
+    36
+   ],
+   [
+    "random",
+    "pigeon",
+    859
+   ]
+  ],
+  "exclusions": [
+   [
+    "sat_shape",
+    "split",
+    324,
+    36
+   ],
+   [
+    "random",
+    "sat_shape",
+    859,
+    324
+   ],
+   [
+    "random",
+    "xor",
+    859,
+    1253
+   ],
+   [
+    "random",
+    "split",
+    859,
+    36
+   ]
+  ]
+ },
+ "fuzz": {
+  "n": 2000,
+  "violations": {
+   "xor=>pigeon": 0,
+   "split=>pigeon": 0,
+   "random&xor": 0
+  },
+  "predicate_counts": {
+   "sat_shape": 244,
+   "pigeon": 1421,
+   "xor": 255,
+   "split": 4,
+   "random": 135,
+   "xor_triples_raw": 544
+  }
+ },
+ "counterexamples": {
+  "random_without_pigeon": {
+   "found": true,
+   "tries": 0,
+   "predicates": {
+    "sat_shape": false,
+    "pigeon": false,
+    "xor": false,
+    "split": false,
+    "random": true,
+    "xor_triples_raw": false
+   },
+   "clauses": 1084,
+   "variables": 25,
+   "truth_sat": false,
+   "v7j": {
+    "result": "certified",
+    "route": "v67",
+    "cpu": 4.245,
+    "artifact": [
+     "UNSAT",
+     true
+    ]
+   },
+   "answer_ok": true
+  },
+  "sat_shape_and_random": {
+   "found": true,
+   "tries": 1,
+   "predicates": {
+    "sat_shape": true,
+    "pigeon": true,
+    "xor": false,
+    "split": false,
+    "random": true,
+    "xor_triples_raw": false
+   },
+   "clauses": 24,
+   "variables": 6,
+   "truth_sat": true,
+   "v7j": {
+    "result": "certified",
+    "route": "v67",
+    "cpu": 0.44,
+    "artifact": [
+     "SAT",
+     true
+    ]
+   },
+   "answer_ok": true
+  },
+  "sat_shape_and_split": {
+   "found": false,
+   "tries": 200
+  },
+  "random_and_split": {
+   "found": false,
+   "tries": 300
+  },
+  "xor_triples_without_pigeon": {
+   "found": true,
+   "predicates": {
+    "sat_shape": false,
+    "pigeon": false,
+    "xor": false,
+    "split": false,
+    "random": false,
+    "xor_triples_raw": true
+   },
+   "clauses": 88,
+   "truth_sat": false,
+   "v7j": {
+    "result": "certified",
+    "route": "v67",
+    "cpu": 0.417,
+    "artifact": [
+     "UNSAT",
+     true
+    ]
+   },
+   "answer_ok": true
+  }
+ }
+}

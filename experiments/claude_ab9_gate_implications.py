@@ -10,13 +10,17 @@ Classification:
     xor => pigeon and split => pigeon: AA11 evaluates xor / split only when pigeon holds
     random x xor: X125.random_cnf ends with 'not xor_triples', and xor requires xor_triples
   accidental (a counterexample is constructed and every predicate value is recomputed on it)
-    random => pigeon        a uniform 3-CNF at the random gate's ratio on which W84 finds no pigeon family
+    random => pigeon        by construction for widths 3-5 (any clause with distinct variables starts W84's family and X56.p0
+                            passes every longest length L <= 5); accidental for widths 6-7: a uniform 6-CNF at the gate's
+                            ratio with (m - 1) % 6 != 0 makes p0 decline
     sat_shape x random      a tiny uniform 3-CNF (m divisible by 3, m / 3 <= 8, ratio inside the gate's band)
-    sat_shape x split       a satisfiable mixed-encoding pigeonhole formula with exactly k n pigeons (W6's split
-                            sources all have k n + 1 pigeons, so their widest-clause count is 1 mod n)
+    sat_shape x split       by construction when the shared longest length L > 5 (sat_shape needs c = 0 mod L, p0 needs
+                            c = 1 mod L); accidental for L <= 5: a mixed-encoding pigeonhole formula with exactly k n
+                            pigeons over n <= 5 holes
     random x split          searched among uniform-width pigeonhole constructions (all clauses of one width): reported
                             as found or, if none is found, as unrefuted with the reason
-  invalid generalization of a by-construction rule: 'xor_triples => pigeon' for the raw predicate (Tseitin parity)
+  invalid generalization of a by-construction rule: 'xor_triples => pigeon' for the raw predicate (Tseitin parity
+  plus eight width-6 clauses on fresh variables, so p0 declines)
 Decisions are kept separate from coverage: every counterexample is decided by the frozen v7j worker (10 s) and its
 artifact checked by the standalone verifiers (v4 / verify_model), against truth from brute force or V89 CDCL.
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ab9_gate_implications WORK
@@ -88,10 +92,13 @@ def fuzz(n=2000):
 
 
 def ce_random_without_pigeon(rng):
+    # for widths 3-5 random => pigeon holds by construction (p0's 'ambiguous' branch); width 6: p0 needs (m - 1) % 6 == 0
     for t in range(400):
-        n = rng.randrange(20, 120)
-        m = round(4.27 * n)
-        cnf = [tuple(v if rng.random() < 0.5 else -v for v in rng.sample(range(1, n + 1), 3)) for _ in range(m)]
+        n = rng.randrange(14, 30)
+        m = round(43.37 * n)
+        if (m - 1) % 6 == 0:
+            m += 1
+        cnf = [tuple(v if rng.random() < 0.5 else -v for v in rng.sample(range(1, n + 1), 6)) for _ in range(m)]
         p = preds(cnf)
         if p['random'] and not p['pigeon']:
             return cnf, p, t
@@ -115,7 +122,7 @@ def ce_shape_and_split(rng):
     import experiments.claude_x58_shape_refusal as X58
     encs = ('sinz', 'totalizer', 'commander', 'order', 'bubble', 'adder')
     for t in range(200):
-        k, n = rng.choice(((2, 8), (2, 12), (3, 8), (2, 16)))
+        k, n = rng.choice(((2, 4), (2, 5), (3, 4), (3, 5), (2, 3)))      # p0 passes unconditionally only for L <= 5
         pat = [rng.choice(encs) for _ in range(n)]
         cnf = [tuple(c) for c in X58.php(k, n, pat)]
         cnf = cnf[1:]                                       # drop pigeon 0's at-least-one clause: k n pigeons remain
@@ -147,9 +154,15 @@ def ce_random_and_split(rng):
 
 
 def ce_xor_raw():
+    """Tseitin parity (xor_triples) plus eight width-6 clauses on fresh variables: the longest length L = 6 > 5 with
+    (8 - 1) % 6 != 0, so X56.p0 declines and pigeon is false while xor_triples holds."""
     import experiments.claude_aa9_row_transcript as AA9
     cnf, truth = AA9.instance(20, 'ab9:parity', 'verbatim')
-    return [tuple(c) for c in cnf], preds(cnf), truth
+    cnf = [tuple(c) for c in cnf]
+    n = max(abs(l) for c in cnf for l in c)
+    rng = random.Random('ab9:xor6')
+    extra = [tuple(n + 1 + v if rng.random() < 0.5 else -(n + 1 + v) for v in rng.sample(range(12), 6)) for _ in range(8)]
+    return cnf + extra, preds(cnf + extra), truth
 
 
 def truth_of(cnf):

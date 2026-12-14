@@ -1,0 +1,266 @@
+{
+ "verifier_sha256": "a3b8e613633f5819fb1f40014efad96eddedd0e3efe7a1e722f7123afc8e0bb6",
+ "genuine": {
+  "instances": {
+   "aa9": 8,
+   "x144": 8,
+   "x155": 8,
+   "x147": 8,
+   "x161": 8,
+   "tseitin4": 3,
+   "tseitin6": 3
+  },
+  "genuine_accepted": 46,
+  "genuine_unsat": 46
+ },
+ "exhaustive": {
+  "cpu": 36.9,
+  "counts": {
+   "2|1|accepted|bits1": 128,
+   "2|1|accepted|bits1+bits2": 1156,
+   "2|1|accepted|bits12": 596,
+   "2|1|accepted|bits2": 128,
+   "2|1|accepted|onehot": 392,
+   "2|1|checked": 57120,
+   "2|2|accepted|bits1": 512,
+   "2|2|accepted|bits1+bits2": 15024,
+   "2|2|accepted|bits12": 2384,
+   "2|2|accepted|bits2": 512,
+   "2|2|accepted|onehot": 1568,
+   "2|2|checked": 620160,
+   "3|1|accepted|bits12": 8544,
+   "3|1|checked": 110160,
+   "4|1|accepted|bits12": 38640,
+   "4|1|checked": 293760
+  },
+  "accepted_but_sat": [],
+  "n_accepted_but_sat": 0
+ },
+ "malformed": {
+  "cases": 35,
+  "rejected": 30,
+  "accepted": [
+   "composite_q4_valid",
+   "composite_q4_mult_2",
+   "mult_huge",
+   "mult_negative",
+   "const_shifted_by_q"
+  ],
+  "accepted_but_sat": [],
+  "rows": [
+   {
+    "case": "onehot_repeated_literal",
+    "accepted": false,
+    "reason": "cell 2: one-hot literals must be on distinct variables"
+   },
+   {
+    "case": "onehot_v_and_not_v",
+    "accepted": false,
+    "reason": "cell 2: one-hot literals must be on distinct variables"
+   },
+   {
+    "case": "onehot_pattern_two_literals",
+    "accepted": false,
+    "reason": "cell 2: one-hot patterns are single literals"
+   },
+   {
+    "case": "onehot_as_bits",
+    "accepted": false,
+    "reason": "cell 2: every pattern must assign each cell variable once"
+   },
+   {
+    "case": "bits_repeated_variable",
+    "accepted": false,
+    "reason": "cell 1: every pattern must assign each cell variable once"
+   },
+   {
+    "case": "bits_other_variable_set",
+    "accepted": false,
+    "reason": "cell 1: every pattern must assign each cell variable once"
+   },
+   {
+    "case": "bits_duplicate_pattern",
+    "accepted": false,
+    "reason": "cell 1: patterns must be distinct"
+   },
+   {
+    "case": "bits_as_onehot",
+    "accepted": false,
+    "reason": "cell 1: one-hot patterns are single literals"
+   },
+   {
+    "case": "shared_interface_cell",
+    "accepted": false,
+    "reason": "cells must use pairwise disjoint variables"
+   },
+   {
+    "case": "shared_interface_overlap",
+    "accepted": false,
+    "reason": "cell 1: every pattern must assign each cell variable once"
+   },
+   {
+    "case": "composite_q4_valid",
+    "accepted": true,
+    "reason": null,
+    "cnf_unsat": true
+   },
+   {
+    "case": "composite_q4_as_q2",
+    "accepted": false,
+    "reason": "cell 0: needs exactly q patterns"
+   },
+   {
+    "case": "composite_q4_mult_2",
+    "accepted": true,
+    "reason": null,
+    "cnf_unsat": true
+   },
+   {
+    "case": "q_1",
+    "accepted": false,
+    "reason": "q must be an integer in 2..64"
+   },
+   {
+    "case": "q_65",
+    "accepted": false,
+    "reason": "q must be an integer in 2..64"
+   },
+   {
+    "case": "q_bool",
+    "accepted": false,
+    "reason": "q must be an integer in 2..64"
+   },
+   {
+    "case": "coef_float",
+    "accepted": false,
+    "reason": "group 0: coefficients, constant and multiplier must be integers"
+   },
+   {
+    "case": "coef_string",
+    "accepted": false,
+    "reason": "group 0: coefficients, constant and multiplier must be integers"
+   },
+   {
+    "case": "coef_bool",
+    "accepted": false,
+    "reason": "group 0: coefficients, constant and multiplier must be integers"
+   },
+   {
+    "case": "literal_bool",
+    "accepted": false,
+    "reason": "cell 2: malformed literal"
+   },
+   {
+    "case": "literal_zero",
+    "accepted": false,
+    "reason": "group 0: malformed clause"
+   },
+   {
+    "case": "mult_huge",
+    "accepted": true,
+    "reason": null,
+    "cnf_unsat": true
+   },
+   {
+    "case": "mult_negative",
+    "accepted": true,
+    "reason": null,
+    "cnf_unsat": true
+   },
+   {
+    "case": "mult_zero_all",
+    "accepted": false,
+    "reason": "weighted sum is not 0 = nonzero"
+   },
+   {
+    "case": "cell_index_out_of_range",
+    "accepted": false,
+    "reason": "group 0: bad cell index"
+   },
+   {
+    "case": "cell_index_negative",
+    "accepted": false,
+    "reason": "group 0: bad cell index"
+   },
+   {
+    "case": "cell_index_repeated",
+    "accepted": false,
+    "reason": "group 0: bad cell index"
+   },
+   {
+    "case": "no_cells",
+    "accepted": false,
+    "reason": "group 0: bad cell index"
+   },
+   {
+    "case": "no_groups",
+    "accepted": false,
+    "reason": "weighted sum is not 0 = nonzero"
+   },
+   {
+    "case": "missing_patterns",
+    "accepted": false,
+    "reason": "cell 2: needs exactly q patterns"
+   },
+   {
+    "case": "missing_clauses",
+    "accepted": false,
+    "reason": "group 0: a violating value tuple is not excluded by the cited clauses"
+   },
+   {
+    "case": "clauses_not_list",
+    "accepted": false,
+    "reason": "raised TypeError"
+   },
+   {
+    "case": "empty_clause_cited",
+    "accepted": false,
+    "reason": "group 0: malformed clause"
+   },
+   {
+    "case": "coefs_length_mismatch",
+    "accepted": false,
+    "reason": "group 0: malformed"
+   },
+   {
+    "case": "const_shifted_by_q",
+    "accepted": true,
+    "reason": null,
+    "cnf_unsat": true
+   }
+  ]
+ },
+ "fuzz": {
+  "stats": {
+   "rejected": 1713,
+   "accepted": 287,
+   "accepted_unsat": 287,
+   "accepted_after:cite_more": 91,
+   "accepted_after:cite_more+coef": 9,
+   "accepted_after:const": 22,
+   "accepted_after:drop_group+dup_group": 1,
+   "accepted_after:weaken": 11,
+   "accepted_after:cite_more+mult": 6,
+   "accepted_after:mult": 29,
+   "accepted_after:cite_more+const": 4,
+   "accepted_after:coef": 27,
+   "accepted_after:cite_more+swap_cells": 8,
+   "accepted_after:mult+swap_cells": 3,
+   "accepted_after:cite_more+weaken": 2,
+   "accepted_after:swap_cells": 52,
+   "accepted_after:coef+swap_cells": 7,
+   "accepted_after:coef+mult": 2,
+   "accepted_after:flip+mult": 1,
+   "accepted_after:del_clause+weaken": 1,
+   "accepted_after:swap_cells+weaken": 1,
+   "accepted_after:flip": 2,
+   "accepted_after:del_clause": 2,
+   "accepted_after:coef+const": 1,
+   "accepted_after:const+weaken": 3,
+   "accepted_after:cite_more+del_clause": 2
+  },
+  "accepted_but_sat": [],
+  "n_accepted_but_sat": 0
+ },
+ "cpu": 98.7
+}

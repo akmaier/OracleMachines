@@ -20,7 +20,7 @@ Budget: each recognizer and each of construction / checking gets 10 s CPU (V93 s
 pipeline accepts and the check passes within its budgets.
 Reported per cell and per (s, t): decided / declined by every recognizer, the pipeline's recognition / declined /
 construction / checking CPU, certificate lines and bytes, and the generators no recognizer accepts.
-Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ab4_cost_matrix
+Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ab4_cost_matrix [summary]
 Written by Opus (Claude Opus 5.5) for todo.md task AB4.
 """
 from collections import Counter
@@ -169,6 +169,11 @@ def main():
         rows.append(row)
         print(json.dumps({k: v for k, v in row.items() if k != 'recognizers'} | {'acc': [n for n, v in row['recognizers'].items() if v['accepted']]}), flush=True)
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    summarize(rows)
+
+
+def summarize(rows):
+    recs = recognizers()
     cells = {}
     for enc in ('table', 'adder'):
         for lab in ('canonical', 'random'):
@@ -184,10 +189,13 @@ def main():
                                          max_bytes=max(r['bytes'] for r in rs), undecided=[(r['s'], r['t'], r['R']) for r in rs if not r['decided']])
     s = dict(grid=dict(widths=WIDTHS, lengths=LENGTHS, budget_cpu=BUDGET), cells=cells,
              no_recognizer=[(r['encoding'], r['labels'], r['s'], r['t'], r['R']) for r in rows if r['route'] is None],
-             wrong=sum(r.get('checked') and not r.get('correct') for r in rows))
+             wrong=sum(bool(r.get('checked')) and not r.get('correct') for r in rows))
     (OUT / 'run.json').write_text(json.dumps(s, indent=1))
     print(json.dumps(s, indent=1))
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == 'summary':
+        summarize([json.loads(l) for l in open(OUT / 'run.jsonl')])
+    else:
+        main()

@@ -264,18 +264,6 @@ def run(w6, x199work, x191work, x210work, work):
     sys.path.insert(0, 'verifier')
     import verify_model as VM
     OUT.mkdir(parents=True, exist_ok=True)
-    gate = []                                          # the pre-route's decline path on all of W6 (pigeon family, holes, pre-check)
-    for s_ in json.loads((Path(w6) / 'sources.json').read_text()):
-        cnf = [tuple(c) for c in VM.read_dimacs((Path(w6) / 'src' / f"{s_['id']}.cnf").read_bytes())]
-        t0 = time.process_time()
-        fire = False
-        try:
-            if W84.pigeon_family(cnf):
-                fam, holes = X60.holes_of(cnf)
-                fire = len(holes) >= 2 and not (len(fam) - 1) % len(holes) and family_possible(holes, (len(fam) - 1) // len(holes))
-        except Exception:
-            fire = False
-        gate.append((round(time.process_time() - t0, 3), s_['aliases'][0]['name'], fire))
     items = []
     for tag, wd, res, cond in (('x199', x199work, 'experiments/results/x199-wphp-stages/run.jsonl', lambda r: True),
                                ('x191', x191work, 'experiments/results/x191-tree-decline/run.jsonl', lambda r: r['id'].startswith('fresh')),
@@ -302,9 +290,31 @@ def run(w6, x199work, x191work, x210work, work):
     with ThreadPoolExecutor(3) as ex:
         rows = list(ex.map(pair, enumerate(items)))
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    import experiments.claude_v93_cdcl_slice as V93
+    gate = []                                          # the pre-route's decline path on all of W6, 3 s slice per source
+    with (OUT / 'gate.jsonl').open('w') as gf:
+        for s_ in json.loads((Path(w6) / 'sources.json').read_text()):
+            cnf = [tuple(c) for c in VM.read_dimacs((Path(w6) / 'src' / f"{s_['id']}.cnf").read_bytes())]
+            t0 = time.process_time()
+
+            def probe():
+                if not W84.pigeon_family(cnf):
+                    return False
+                fam, holes = X60.holes_of(cnf)
+                return len(holes) >= 2 and not (len(fam) - 1) % len(holes) and family_possible(holes, (len(fam) - 1) // len(holes))
+            try:
+                fire = V93.run_slice(probe, 3.0)
+            except (V93.Slice, TimeoutError):
+                fire = 'slice'
+            except Exception:
+                fire = False
+            g = (round(time.process_time() - t0, 3), s_['aliases'][0]['name'], fire)
+            gate.append(g)
+            gf.write(json.dumps(g) + '\n')
+            gf.flush()
     ok = lambda r, a: r[a]['result'] == 'certified'
     grp = lambda pre: [r for r in rows if r['id'].startswith(pre)]
-    s = dict(gate=dict(w6_fired=[g[1] for g in gate if g[2]], cpu_total=round(sum(g[0] for g in gate), 1), cpu_top=sorted(gate, reverse=True)[:8]),
+    s = dict(gate=dict(w6_fired=[g[1] for g in gate if g[2] is True], slices=[g[1] for g in gate if g[2] == 'slice'], cpu_total=round(sum(g[0] for g in gate), 1), cpu_top=sorted(gate, key=lambda g: -g[0])[:10]),
              n=len(rows), by_set={pre: {a: sum(ok(r, a) for r in grp(pre)) for a in arms} | dict(n=len(grp(pre))) for pre in ('x199_', 'x191_', 'x210_')},
              v7jF_only=[r['id'] for r in rows if ok(r, 'v7jF') and not ok(r, 'v7jm')], v7jm_only=[r['id'] for r in rows if ok(r, 'v7jm') and not ok(r, 'v7jF')],
              family_shape=sum(r['v7jF']['route'] == 'family_shape' for r in rows if ok(r, 'v7jF')),

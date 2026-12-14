@@ -1,0 +1,166 @@
+{
+ "grid": {
+  "widths": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "lengths": [
+   4,
+   16,
+   64
+  ],
+  "budget_cpu": 10.0
+ },
+ "cells": {
+  "table/canonical": {
+   "n": 30,
+   "decided": 29,
+   "sat_decided": 15,
+   "unsat_decided": 14,
+   "routes": {
+    "table_guard": 30
+   },
+   "accepted_by": {
+    "table_guard": 30,
+    "adder_guard": 0,
+    "syntactic": 0,
+    "probing": 28
+   },
+   "params_ok_by": {
+    "table_guard": 30,
+    "adder_guard": 0,
+    "syntactic": 0,
+    "probing": 28
+   },
+   "max_recognition_cpu": 0.3129,
+   "max_declined_cpu": 0.0,
+   "max_construction_cpu": 2.7525,
+   "max_check_cpu": 8.0387,
+   "max_cert_lines": 110807,
+   "max_bytes": 1774430,
+   "undecided": [
+    [
+     6,
+     64,
+     "unsat"
+    ]
+   ]
+  },
+  "table/random": {
+   "n": 30,
+   "decided": 28,
+   "sat_decided": 14,
+   "unsat_decided": 14,
+   "routes": {
+    "probing": 28,
+    "null": 2
+   },
+   "accepted_by": {
+    "table_guard": 0,
+    "adder_guard": 0,
+    "syntactic": 0,
+    "probing": 28
+   },
+   "params_ok_by": {
+    "table_guard": 0,
+    "adder_guard": 0,
+    "syntactic": 0,
+    "probing": 28
+   },
+   "max_recognition_cpu": 6.6945,
+   "max_declined_cpu": 10.1691,
+   "max_construction_cpu": 0.0654,
+   "max_check_cpu": 0.3382,
+   "max_cert_lines": 3850,
+   "max_bytes": 1776483,
+   "undecided": [
+    [
+     6,
+     64,
+     "unsat"
+    ],
+    [
+     6,
+     64,
+     "sat"
+    ]
+   ]
+  },
+  "adder/canonical": {
+   "n": 30,
+   "decided": 30,
+   "sat_decided": 15,
+   "unsat_decided": 15,
+   "routes": {
+    "adder_guard": 30
+   },
+   "accepted_by": {
+    "table_guard": 0,
+    "adder_guard": 30,
+    "syntactic": 30,
+    "probing": 30
+   },
+   "params_ok_by": {
+    "table_guard": 0,
+    "adder_guard": 30,
+    "syntactic": 30,
+    "probing": 30
+   },
+   "max_recognition_cpu": 0.0063,
+   "max_declined_cpu": 0.0007,
+   "max_construction_cpu": 0.1738,
+   "max_check_cpu": 0.5187,
+   "max_cert_lines": 19078,
+   "max_bytes": 36792,
+   "undecided": []
+  },
+  "adder/random": {
+   "n": 30,
+   "decided": 30,
+   "sat_decided": 15,
+   "unsat_decided": 15,
+   "routes": {
+    "syntactic": 30
+   },
+   "accepted_by": {
+    "table_guard": 0,
+    "adder_guard": 0,
+    "syntactic": 30,
+    "probing": 30
+   },
+   "params_ok_by": {
+    "table_guard": 0,
+    "adder_guard": 0,
+    "syntactic": 30,
+    "probing": 30
+   },
+   "max_recognition_cpu": 0.0148,
+   "max_declined_cpu": 0.0015,
+   "max_construction_cpu": 0.134,
+   "max_check_cpu": 0.5189,
+   "max_cert_lines": 19078,
+   "max_bytes": 36701,
+   "undecided": []
+  }
+ },
+ "no_recognizer": [
+  [
+   "table",
+   "random",
+   6,
+   64,
+   "unsat"
+  ],
+  [
+   "table",
+   "random",
+   6,
+   64,
+   "sat"
+  ]
+ ],
+ "wrong": 0
+}

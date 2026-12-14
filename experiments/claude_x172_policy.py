@@ -1,8 +1,9 @@
 """X172 (policy part): v7k11t = v7k11 with the mod-q transcript route in front, certificates checked by verifier v7.
 
-Gates (structural, computed once):
-  parity    >= 10 clause groups (same variable set) that are complete parity constraints (AA9.parity_of_group), covering
-            >= 90 % of the clauses
+Gates (structural, computed once; none for sources with more than MAX_CLAUSES clauses):
+  parity    >= 10 clause groups (same variable set, <= 6 variables) that are complete parity constraints
+            (AA9.parity_of_group), covering >= 90 % of the clauses; wider parity groups (W6's v47 / tseitin_d8) are left
+            to v67, which certifies them faster (first run: two W6 losses at d = 12)
   onehot q  >= 10 one-hot sets of size q (at-least-one clause + all pairwise exclusions), q = 3 or 5 (X147.onehots)
   pairs     >= 10 binary clauses on pairwise disjoint variables, >= 90 % of the other clauses on variables of those pairs
             (X155's compact mod 3)
@@ -16,6 +17,7 @@ run v7k11 byte-identically, apart from the gate's CPU).
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_x172_policy gates W6DIR            (gate hits and gate CPU on W6)
   python3 -m experiments.claude_x172_policy run WORK W6DIR         (paired v7k11t vs v7k11)
+  python3 -m experiments.claude_x172_policy w6 WORK W6DIR          (v7k11t on all of W6 vs X175's v7k11 rows, replays)
   python3 -m experiments.claude_x172_policy one CNF TRUTH OUTDIR NAME   (worker)
 Written by Opus (Claude Opus 5.5) for todo.md task X172.
 """
@@ -29,6 +31,7 @@ import sys
 import time
 
 OUT = Path('experiments/results/x172-transcript-kind')
+MAX_CLAUSES = 40000                                       # largest gate hit (W6 or fresh) has 33,860 clauses
 
 
 def which_gate(cnf):
@@ -36,10 +39,12 @@ def which_gate(cnf):
     import experiments.claude_x147_mod5_transcript as X147
     import experiments.claude_x161_compact_mod5 as X161
     m = len(cnf)
+    if m > MAX_CLAUSES:                                   # gate cost on large non-members (W6 wphp_*_64: 1-2 s)
+        return None
     by = defaultdict(list)
     for c in cnf:
         by[frozenset(abs(l) for l in c)].append(c)
-    par = [g for vs, g in by.items() if len(vs) >= 2 and len(g) == 2 ** (len(vs) - 1) and AA9.parity_of_group(g)]
+    par = [g for vs, g in by.items() if 2 <= len(vs) <= 6 and len(g) == 2 ** (len(vs) - 1) and AA9.parity_of_group(g)]
     if len(par) >= 10 and sum(len(g) for g in par) >= 0.9 * m:
         return 'parity'
     cset = {frozenset(c) for c in cnf}
@@ -189,10 +194,54 @@ def run(work, w6):
     print(json.dumps(s, indent=1))
 
 
+def w6_full(work, w6):
+    """v7k11t on every W6 source (3 jobs) against X175's recorded v7k11 rows; every changed verdict replayed twice in
+    both arms, sequentially."""
+    import experiments.claude_x125_policy_v7i as V7J
+    srcs = json.loads((Path(w6) / 'sources.json').read_text())
+    base = {json.loads(l)['id']: json.loads(l) for l in open('experiments/results/x175-v7k11/w6/run.jsonl')}
+    certs = Path(work) / 'w6certs'
+    certs.mkdir(parents=True, exist_ok=True)
+
+    def one(s):
+        return s, V7J.call_full('experiments.claude_x172_policy', Path(w6) / 'src' / f"{s['id']}.cnf", str(s.get('truth')), certs, f"{s['id']}__v7k11t")
+    rows = []
+    with ThreadPoolExecutor(3) as ex, (OUT / 'w6_full.jsonl').open('w') as f:
+        for s, r in ex.map(one, srcs):
+            b = base[s['id']]['v7k11']
+            row = dict(id=s['id'], name=s['aliases'][0]['name'], truth=s.get('truth'), v7k11t=r, v7k11=b)
+            rows.append(row)
+            f.write(json.dumps(row) + '\n')
+            f.flush()
+    ok = lambda x: x['result'] == 'certified'
+    changed = [r for r in rows if ok(r['v7k11t']) != ok(r['v7k11'])]
+    rep = []
+    for r in changed:
+        e = dict(id=r['id'], name=r['name'], first_winner='v7k11t' if ok(r['v7k11t']) else 'v7k11', replays={})
+        for a, mod in (('v7k11t', 'experiments.claude_x172_policy'), ('v7k11', 'experiments.claude_x175_v7k11')):
+            e['replays'][a] = [V7J.call_full(mod, Path(w6) / 'src' / f"{r['id']}.cnf", str(r['truth']), certs, f"{r['id']}__{a}__rep{k}")['result'] for k in range(2)]
+        w = e['first_winner']
+        l = 'v7k11' if w == 'v7k11t' else 'v7k11t'
+        e['stable'] = all(x == 'certified' for x in e['replays'][w]) and not any(x == 'certified' for x in e['replays'][l])
+        rep.append(e)
+        print(json.dumps(e), flush=True)
+    (OUT / 'w6_replay.jsonl').write_text(''.join(json.dumps(e) + '\n' for e in rep))
+    s = dict(n=len(rows), v7k11t=sum(ok(r['v7k11t']) for r in rows), v7k11=sum(ok(r['v7k11']) for r in rows),
+             v7k11t_only=[r['name'] for r in rows if ok(r['v7k11t']) and not ok(r['v7k11'])], v7k11_only=[r['name'] for r in rows if ok(r['v7k11']) and not ok(r['v7k11t'])],
+             stable_v7k11t_only=[e['name'] for e in rep if e['stable'] and e['first_winner'] == 'v7k11t'],
+             stable_v7k11_only=[e['name'] for e in rep if e['stable'] and e['first_winner'] == 'v7k11'],
+             transcript_certified=sum((r['v7k11t'].get('route') or '').startswith('transcript') for r in rows),
+             wrong=sum(r['v7k11t']['result'] == 'wrong' for r in rows), rejected_or_error=sum(r['v7k11t']['result'] in ('rejected', 'error') for r in rows))
+    (OUT / 'w6_full.json').write_text(json.dumps(s, indent=1))
+    print(json.dumps(s, indent=1))
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'gates':
         gates(sys.argv[2])
     elif sys.argv[1] == 'run':
         run(*sys.argv[2:4])
+    elif sys.argv[1] == 'w6':
+        w6_full(*sys.argv[2:4])
     else:
         worker(*sys.argv[2:6])

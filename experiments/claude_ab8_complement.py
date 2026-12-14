@@ -1,7 +1,7 @@
 """AB8: the full one-clock complement at the current calibration point (X149's 42 W6 misses of v7k), by family.
 
 Inputs: every W6 source that X149's v7k did not certify (20 SAT, 22 UNSAT by generator truth), with the SHA-256 of its
-W6 bytes checked against sources.json. This includes the 21 UNSAT misses inherited from AA1's v7j and the Sinz source
+W6 bytes checked against AA1's bytes_sha256. This includes the 21 UNSAT misses inherited from AA1's v7j and the Sinz source
 02582 that moved between runs (AB5: a clock-edge source certified at 10.03 s in AA1).
 Per source:
   family       the generator family (the name without its size / seed suffix)
@@ -88,15 +88,16 @@ def run(w6):
             for a in arms:
                 if a in r and r[a].get('result') == 'certified':
                     other.setdefault(r['id'], []).append(f"{path.split('/')[2]}:{a}:{r[a].get('route')}:{r[a].get('cpu')}")
+    byte_hash = {json.loads(l)['id']: json.loads(l)['bytes_sha256'] for l in open('experiments/results/aa1-w6-transfer/run.jsonl')}
     rows = []
     for r in miss:
         s = srcs[r['id']]
         raw = (w6 / 'src' / f"{r['id']}.cnf").read_bytes()
-        assert hashlib.sha256(raw).hexdigest() == s['sha256'], r['id']
+        assert hashlib.sha256(raw).hexdigest() == byte_hash[r['id']], r['id']      # AA1's bytes_sha256 (sources.json's sha256 is another identity)
         cnf = [tuple(c) for c in VM.read_dimacs(raw)]
         pred, _ = AA11.predicates(cnf)
         pv = {k: bool(pred[k]) for k in AA11.NAMES}
-        rows.append(dict(id=r['id'], name=r['name'], family=family(r['name']), truth=r['truth'], sha256=s['sha256'], clauses=len(cnf),
+        rows.append(dict(id=r['id'], name=r['name'], family=family(r['name']), truth=r['truth'], bytes_sha256=byte_hash[r['id']], source_sha256=s['sha256'], clauses=len(cnf),
                          variables=max(abs(l) for c in cnf for l in c), aa11=pv, aa11_fired=sum(pv.values()),
                          aa11_cell='zero' if not any(pv.values()) else ('one' if sum(pv.values()) == 1 else 'multiple'),
                          other_runs=other.get(r['id'], []), x149_stages=r['v7k'].get('attempts')))

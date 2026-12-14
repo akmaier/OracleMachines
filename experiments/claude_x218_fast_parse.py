@@ -7,7 +7,7 @@ per-clause normalization into a set, no global sort); format oracle-cert-9; ever
 On renamed orderings n = 60 / 100 / 120 the reader returns exactly v1's normalized clause set, 1.8-2.2x faster
 (0.88 -> 0.50, 4.78 -> 2.54, 9.50 -> 4.40 s).
 Route v7k12f: one parse with v9's reader; V95.detect on the clause set (sign- and order-agnostic); the certificate
-written as oracle-cert-9 and checked by v9; otherwise X201's v7k12 worker (which reads the source again).
+written as oracle-cert-9 and checked by v9 (in process on the route's read: v9.verify_read; the separate replay re-reads); otherwise X201's v7k12 worker (which reads the source again).
 Measured:
   equivalence  X192's accept / tamper suite with v9 in place of v8 (certificates re-labelled oracle-cert-9): every verdict
                identical to v8's
@@ -47,8 +47,9 @@ def worker(cnf_path, truth, outdir, name):
         out = Path(outdir)
         (out / f'{name}.cnf').write_bytes(raw)
         p = out / f'{name}.cert.json'
-        p.write_text(json.dumps(dict(X192.cert_for(d[0], d[1], raw), format='oracle-cert-9')))
-        ok, why = V9.verify(p)
+        cert = dict(X192.cert_for(d[0], d[1], raw), format='oracle-cert-9')
+        p.write_text(json.dumps(cert))
+        ok, why = V9.verify_read(raw, cset, cert)          # the route's own read (same reader); the replay re-reads
         wrong = truth == 'True'
         r = 'certified' if ok and not wrong else 'wrong' if ok else 'rejected'
         say(attempt='ordering9', result=r, reason=why, route_cpu=round(time.process_time() - t0, 3))

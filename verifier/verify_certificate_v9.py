@@ -60,6 +60,23 @@ def verify(cert_path):
     return False, f'unknown kind {cert.get("kind")}'
 
 
+def verify_read(raw, cset, cert):
+    """In-process use by a route that has already read `raw` with read_clause_set (the same reader): checks the hash of
+    `raw` against the certificate and the 'ordering' conditions on `cset`. The standalone verify() re-reads the file."""
+    if cert.get('format') != 'oracle-cert-9':
+        return False, 'not oracle-cert-9'
+    if hashlib.sha256(raw).hexdigest() != cert.get('cnf_sha256'):
+        return False, 'cnf hash mismatch'
+    if () in cset:
+        return True, None
+    if cert.get('kind') == 'ordering':
+        try:
+            return V8.check_ordering(cset, cert)
+        except (TypeError, ValueError, KeyError, AttributeError) as e:
+            return False, f'malformed certificate: {type(e).__name__}'
+    return False, f'unknown kind {cert.get("kind")}'
+
+
 if __name__ == '__main__':
     ok, why = verify(sys.argv[1])
     print('ACCEPT' if ok else f'REJECT: {why}')

@@ -63,14 +63,14 @@ On three fresh sources the tree stage is unchanged or slightly slower (fresh_wph
 
 **Uncertified by both arms (31):**
 
-* 14 fresh n = 64 and all 12 fresh n = 96 sources: the X75-transformed wphp formulas at these sizes are beyond v7j's clock with or without the change;
-* 7 W6 sources: wphp_subset_4 (2), wphp_8, wphp_5, and five wphp_*_64.
+* 9 of the 12 fresh n = 64 and all 12 fresh n = 96 sources: the X75-transformed wphp formulas at these sizes are beyond v7j's clock with or without the change;
+* 10 W6 sources: wphp_subset_4 (2), wphp_8, wphp_5, and six wphp_*_64 (bubble, bubble_sat, commander, order, adder, adder_sat).
 
 ## Reading
 
 * **The cost AB5 found is computational waste, not the decline itself.** Removing it is exact: same routes, same certificates, byte for byte. It moves both of W6's wphp clock-edge sources (02582 at 9.59 s, wphp_adder_3_64 at 9.98 s) about 2 s from the clock.
 * **Proposed for review:** install X191's two memoizations in every policy that uses v7j's worker (v7k6 and later call it in their shape / tree stages). Because they are exact, no verdict can change except by timing.
-* **Remaining gap:** the fresh n = 96 wphp sources and most fresh n = 64 are uncertified by v7j and v7jf. That is a growing-family gap of the pigeon routes, not of the tree decline.
+* **Remaining gap:** all fresh n = 96 wphp sources and 9 / 12 fresh n = 64 are uncertified by v7j and v7jf. That is a growing-family gap of the pigeon routes, not of the tree decline.
 
 ## Files
 

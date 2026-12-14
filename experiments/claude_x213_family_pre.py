@@ -83,6 +83,19 @@ def worker(cnf_path, truth, outdir, name):
     orig_read = VM.read_dimacs
     VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data == raw else orig_read(data, *a, **kw)
     cnf = [tuple(c) for c in parsed]
+    import experiments.claude_w84_pigeon_orientation as W84
+    for mod, fn in ((X60, 'holes_of'), (W84, 'pigeon_family')):  # content-keyed memo: v7j's routes build their own cnf lists
+        inner = getattr(mod, fn)
+        memo = []
+
+        def wrapped(c, inner=inner, memo=memo):
+            for key, val in memo:
+                if key is c or (len(key) == len(c) and key == c):
+                    return val
+            val = inner(c)
+            memo.append((c, val))
+            return val
+        setattr(mod, fn, wrapped)
     say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)
     t0 = time.process_time()
     try:

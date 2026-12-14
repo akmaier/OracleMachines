@@ -5,7 +5,7 @@ clock (route CPU ~11 s) while the reviewer's host (macOS arm64, Python 3.14.5) c
 load did not change the clocked verdict. Here every factor that can be changed on this host is changed one at a time,
 with the clock lifted (v7j worker code unchanged, LIMIT = 60 via AB5's wrapper), so that the deterministic work (route,
 certificate SHA-256 and size) is seen next to CPU:
-  base      CPython 3.15.1, PYTHONHASHSEED = 0, no extra load, real z3; 3 repeats
+  base      CPython 3.15.1 (the venv interpreter, networkx and z3 installed), PYTHONHASHSEED = 0, no extra load; 3 repeats
   build     CPython 3.13.16 and 3.12.15 (same host, same seed, no load), 3 repeats each. Pure-Python networkx is shared
             from the scratch venv; z3 (a compiled extension, not available for those builds) is replaced by a stub that
             logs 'Z3STUB' and raises if it is ever used. Stub control: CPython 3.15.1 with the same stub, 1 repeat
@@ -17,7 +17,7 @@ architecture, OS build and interpreter at once; the build factor measured here b
 Cache control (matched, new): X152's class-proof transport. The base sibling's class proofs (H2 / H3 base bytes, solved
 once without the clock) are transported to the six renamed transforms and the certificate is verified by v4 on each
 transform's bytes; reported per transform: verified, stage CPU, total vs the v7j route's CPU.
-Run from the repository root: python3 -m experiments.claude_ab6_factors X127PANEL WORK
+Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ab6_factors X127PANEL WORK
 Written by Opus (Claude Opus 5.5) for todo.md task AB6.
 """
 import hashlib
@@ -31,7 +31,8 @@ import time
 OUT = Path('experiments/results/ab6-factors')
 IDS = ['H2_k3_n32_unsat_0', 'H2_k3_n32_unsat_1', 'H2_k3_n32_unsat_2', 'H2_k3_n32_unsat_base',
        'H3_k3_n32_unsat_0', 'H3_k3_n32_unsat_1', 'H3_k3_n32_unsat_2', 'H3_k3_n32_unsat_base']
-PY = {'3.15': '/usr/local/bin/python3.15', '3.13': '/usr/local/bin/python3.13', '3.12': '/usr/local/bin/python3.12'}
+PY = {'3.15': sys.executable,                             # the scratch venv on CPython 3.15.1 (networkx, z3)
+       '3.13': '/usr/local/bin/python3.13', '3.12': '/usr/local/bin/python3.12'}
 STUB = "import sys\n\ndef __getattr__(name):\n    sys.stderr.write('Z3STUB used ' + name + '\\n')\n    raise RuntimeError('z3 stub: ' + name)\n"
 
 

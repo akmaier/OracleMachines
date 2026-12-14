@@ -1,0 +1,281 @@
+{
+ "protocol_sha256": "e307edd376ee6535713fdc95a36c3820387535199f91b4699ebda856c727fabf",
+ "rows": [
+  {
+   "name": "n3_rep",
+   "n": 3,
+   "r": 1,
+   "K": 2,
+   "ball": 4,
+   "cover": {
+    "code_size": 2,
+    "uncovered": [],
+    "covered_exactly_once": 8,
+    "max_multiplicity": 1
+   },
+   "perfect_possible_by_counting": true,
+   "variables": 2,
+   "clauses": 8,
+   "bytes": 42,
+   "sha256": "eddedcfb77786ebfe71886b32640a5e45f30745bdb0a4072a368b8923b8459bf",
+   "worst_case_clauses": 56,
+   "witness": {
+    "kind": "SAT",
+    "chosen": [
+     "000",
+     "111"
+    ],
+    "exact_cover_verified": true,
+    "checked": true
+   },
+   "v7j": {
+    "result": "certified",
+    "route": "v67",
+    "cpu": 0.424,
+    "artifact": [
+     "SAT",
+     true
+    ],
+    "agrees": true
+   }
+  },
+  {
+   "name": "n3_rep_minus_111",
+   "n": 3,
+   "r": 1,
+   "K": 1,
+   "ball": 4,
+   "cover": {
+    "code_size": 1,
+    "uncovered": [
+     "011",
+     "101",
+     "110",
+     "111"
+    ],
+    "covered_exactly_once": 4,
+    "max_multiplicity": 1
+   },
+   "perfect_possible_by_counting": true,
+   "variables": 1,
+   "clauses": 8,
+   "bytes": 38,
+   "sha256": "3a6d307ed32cc6509bfe53dc4f3fd1345ccbfb3ff3e3b86d33e0c61274755c2d",
+   "worst_case_clauses": 56,
+   "witness": {
+    "kind": "UNSAT",
+    "how": "empty at-least-one clause (uncovered word)",
+    "checked": true
+   }
+  },
+  {
+   "name": "n3_all",
+   "n": 3,
+   "r": 1,
+   "K": 8,
+   "ball": 4,
+   "cover": {
+    "code_size": 8,
+    "uncovered": [],
+    "covered_exactly_once": 0,
+    "max_multiplicity": 4
+   },
+   "perfect_possible_by_counting": true,
+   "variables": 8,
+   "clauses": 56,
+   "bytes": 475,
+   "sha256": "48807426e129b87c3eb3b94c35a424a25506a2193daea893304c347054feda00",
+   "worst_case_clauses": 56,
+   "witness": {
+    "kind": "SAT",
+    "chosen": [
+     "011",
+     "100"
+    ],
+    "exact_cover_verified": true,
+    "checked": true
+   },
+   "v7j": {
+    "result": "certified",
+    "route": "pair_first_pair",
+    "cpu": 0.42,
+    "artifact": [
+     "SAT",
+     true
+    ],
+    "agrees": true
+   }
+  },
+  {
+   "name": "n7_hamming",
+   "n": 7,
+   "r": 1,
+   "K": 16,
+   "ball": 8,
+   "cover": {
+    "code_size": 16,
+    "uncovered": [],
+    "covered_exactly_once": 128,
+    "max_multiplicity": 1
+   },
+   "perfect_possible_by_counting": true,
+   "variables": 16,
+   "clauses": 128,
+   "bytes": 581,
+   "sha256": "8f137e1c8711d9fea8547552320767218f6e7c5a09e48cd9e113b37d54ea9827",
+   "worst_case_clauses": 3712,
+   "witness": {
+    "kind": "SAT",
+    "chosen": [
+     "0000000",
+     "0000111",
+     "0011001",
+     "0011110",
+     "0101010",
+     "0101101",
+     "0110011",
+     "0110100",
+     "1001011",
+     "1001100",
+     "1010010",
+     "1010101",
+     "1100001",
+     "1100110",
+     "1111000",
+     "1111111"
+    ],
+    "exact_cover_verified": true,
+    "checked": true
+   },
+   "v7j": {
+    "result": "certified",
+    "route": "v67",
+    "cpu": 0.427,
+    "artifact": [
+     "SAT",
+     true
+    ],
+    "agrees": true
+   }
+  },
+  {
+   "name": "n7_hamming_minus_one",
+   "n": 7,
+   "r": 1,
+   "K": 15,
+   "ball": 8,
+   "cover": {
+    "code_size": 15,
+    "uncovered": [
+     "0000000",
+     "0000001",
+     "0000010",
+     "0000100",
+     "0001000",
+     "0010000",
+     "0100000",
+     "1000000"
+    ],
+    "covered_exactly_once": 120,
+    "max_multiplicity": 1
+   },
+   "perfect_possible_by_counting": true,
+   "variables": 15,
+   "clauses": 128,
+   "bytes": 565,
+   "sha256": "e2ac821c8480b7f03b710b21e74550383af5714f9bc7517c090a983582ea2617",
+   "worst_case_clauses": 3712,
+   "witness": {
+    "kind": "UNSAT",
+    "how": "empty at-least-one clause (uncovered word)",
+    "checked": true
+   }
+  },
+  {
+   "name": "n7_all",
+   "n": 7,
+   "r": 1,
+   "K": 128,
+   "ball": 8,
+   "cover": {
+    "code_size": 128,
+    "uncovered": [],
+    "covered_exactly_once": 0,
+    "max_multiplicity": 8
+   },
+   "perfect_possible_by_counting": true,
+   "variables": 128,
+   "clauses": 3712,
+   "bytes": 40463,
+   "sha256": "b04784223fadf8ad7b172213c23d5b81a86c8b57bb43bab3a0c9f10abe3c4fb5",
+   "worst_case_clauses": 3712,
+   "witness": {
+    "kind": "SAT",
+    "chosen": [
+     "0001011",
+     "0001100",
+     "0010000",
+     "0010111",
+     "0100001",
+     "0100110",
+     "0111010",
+     "0111101",
+     "1000010",
+     "1000101",
+     "1011001",
+     "1011110",
+     "1101000",
+     "1101111",
+     "1110011",
+     "1110100"
+    ],
+    "exact_cover_verified": true,
+    "checked": true
+   },
+   "v7j": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 5.225,
+    "artifact": [
+     "SAT",
+     true
+    ],
+    "agrees": true
+   }
+  },
+  {
+   "name": "n5_all",
+   "n": 5,
+   "r": 1,
+   "K": 32,
+   "ball": 6,
+   "cover": {
+    "code_size": 32,
+    "uncovered": [],
+    "covered_exactly_once": 0,
+    "max_multiplicity": 6
+   },
+   "perfect_possible_by_counting": false,
+   "variables": 32,
+   "clauses": 512,
+   "bytes": 5129,
+   "sha256": "8a17bd815d8d2840bbf4410e3e01dfb306e1f8d57fd68e1db745cb84805e614c",
+   "worst_case_clauses": 512,
+   "witness": {
+    "kind": "UNSAT",
+    "proof_lines": 20,
+    "checked": true
+   },
+   "v7j": {
+    "result": "certified",
+    "route": "w8",
+    "cpu": 0.425,
+    "artifact": [
+     "UNSAT",
+     true
+    ],
+    "agrees": true
+   }
+  }
+ ]
+}

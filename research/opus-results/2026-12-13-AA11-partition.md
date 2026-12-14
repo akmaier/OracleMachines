@@ -2,6 +2,8 @@
 
 Written by Opus (Claude Opus 5.5) on 2026-12-13 for todo.md task AA11.
 
+**December 14 review.** The full v7j complement in this run has 45 sources. Eight have zero predicate matches, 25 have one and 12 have multiple. Four of the ten predicate pairs had zero observed intersections on this corpus. The XOR and split predicates explicitly require the pigeon predicate in the implementation. [Independent recount](2026-12-14-daily-review.md)
+
 ## Recognizers and method (`experiments/claude_aa11_partition.py`)
 
 Recognizers are taken from the frozen v7j policy (X125 v7i) in its own route order. Each comes with the cheap predicate that decides whether its route is *attempted*, i.e. recognition, not the certificate the route then builds.
@@ -83,7 +85,7 @@ Recognizers are taken from the frozen v7j policy (X125 v7i) in its own route ord
 
 ## Consequence
 
-* **The recognizer family is a cover with heavy overlaps, not a partition.** Disjointness holds only for the six predicate pairs measured at 0. The partition the policy actually uses comes from the route order plus "certified or declined", and its cells are named above.
+* **The recognizer family is a cover with heavy overlaps, not a partition.** Disjointness holds only for the four predicate pairs measured at 0. The partition the policy actually uses comes from the route order plus "certified or declined", and its cells are named above.
 * **The residual cell is not empty.** On W6 it holds 8 uncertified sources of three named families, none recognized by any route's predicate.
 
 ## Files

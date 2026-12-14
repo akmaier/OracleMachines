@@ -1,0 +1,60 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 2,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec14-review/w6-audit.json",
+      "sha256": "168e49ea8ccf617dc4c3e6ddd97e98890ab02af745156d8b421672e88b6b463b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec14-review/families.json",
+      "sha256": "ac133d319fd2fb33fd6b1924e3872c542de7948ceeff6282edbc6bb4a08c3dc0"
+    },
+    {
+      "path": "research/opus-results/2026-12-14-daily-review.md",
+      "sha256": "6458a9cdfb98c4b8904a320e1670ea9827ec271197ac165fd5002f4bc03fd605"
+    }
+  ],
+  "experiment_counts": {
+    "changed_sources_rerun": 6,
+    "cold_worker_replays": 18,
+    "compact_chains": 36,
+    "distinct_row_bytes": 156,
+    "full_ledger_identities": 3500,
+    "rejection_example": {
+      "generated_clauses": 98365,
+      "input_clauses": 13,
+      "last_candidate": [
+        12,
+        1,
+        98316
+      ],
+      "s": 12
+    },
+    "remaining": 42,
+    "row_presentations": 228,
+    "w6": {
+      "aa1_v7_SAT": 1924,
+      "aa1_v7_UNSAT": 1530,
+      "aa1_v7j_SAT": 1925,
+      "aa1_v7j_UNSAT": 1530,
+      "x149_v7j_SAT": 1925,
+      "x149_v7j_UNSAT": 1529,
+      "x149_v7k_SAT": 1929,
+      "x149_v7k_UNSAT": 1529
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "The 3500-source counts come from two frozen paired ledgers. The independent matched reruns cover all six changed source IDs. Role recovery was checked on this row family. The chain domain assumes canonical variable numbering.",
+  "pages": 449,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "50f7b5ba15128fa1c0ab4d12ae254828bb2a80fa",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    440,
+    441
+  ]
+}

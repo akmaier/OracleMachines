@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 13 December 2026}
+\date{8 November 2026; publication revision 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fc4acc3d}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{50f7b5ba}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23873,6 +23873,57 @@ decomposition in an anonymous CNF, bounding the cost of each query for
 other gadgets, and covering every input left by the union are separate
 obligations.
 \href{https://github.com/akmaier/OracleMachines/tree/fc4acc3d/experiments/results/cnf-opus-dec13-review}{Reproduction scripts, source-bound evidence and boundary checks.}
+
+\subsection{The W6 complement and two exchanged variables per row}
+On the 3,500-source W6 archive, a portfolio that can spend a short
+slice on local model search certified 3,458 sources in a ten-CPU-second
+run. Its paired predecessor certified 3,454. All four gains were SAT
+models on shaped-Hall inputs, and all four reproduced against the
+original clauses. The full run leaves 20 SAT and 22 UNSAT sources.
+One Sinz counter that timed out in this run was refuted in an earlier
+run and on independent replay. The archive informed the size threshold
+for the model-search slice. Transfer to untouched families is a
+separate comparison.
+
+Five inexpensive or structural gate predicates on the same 3,500 inputs
+gave 2,258 multiple matches, 1,088 single matches and 154 inputs which
+matched none. In an earlier run of the predecessor, 12 of its 45 misses
+passed multiple gates, 25 passed one, and eight passed none. Other
+routes still certified 146 inputs on which all five gates declined.
+These overlaps distinguish routing evidence from actual coverage.
+\href{https://github.com/akmaier/OracleMachines/blob/50f7b5ba/research/opus-results/2026-12-14-daily-review.md}{Paired counts, source identities and remaining cases.}
+
+A separate experiment exchanged exactly two variable identifiers in
+each four-variable row, with adjacent rows linked in a chain. Independent
+replay verified the full signed clause image and a model or refutation
+on all 228 presentations, comprising 156 distinct input byte strings.
+On the local transpositions the recovered mapping equalled the planted
+one in all 72 distinguishable cases. In all 36 twin cases the recovery
+selected an equally valid mapping because exchanging the twins preserves
+the formula. Another 108 presentations added a global signed shuffle;
+twelve unchanged presentations served as controls.
+
+\subsection{Cost of declining a chain recognizer}
+The compact adder encoding of the bounded-interface chain also admits a
+checked recursive construction under its specified variable numbering.
+Prefix clauses exclude whole intervals of unreachable values. For 18
+pairs with widths from 2 to 12 and lengths 4, 16 and 64, all models and
+refutations passed on the original clauses. Every refutation failed on
+the paired satisfiable input. The largest refutation contained 58,521
+lines.
+
+Correct decisions on family members alone do not bound the cost of
+routing an arbitrary input. Give the explicit table recognizer the $s$
+unit clauses $\neg x_1,\ldots,\neg x_s$ and the unit clause $x_{2s+1}$.
+The recognizer tests a candidate of width $s$ and length one. It builds
+$s+2s\,2^s$ candidate clauses before comparing them with the input.
+At $s=12$ it built 98,316 clauses for this candidate and 98,365 across
+all candidates before declining the 13-clause formula. The input has
+$O(s\log s)$ textual bytes, so this rejection path requires
+superpolynomial work in the input length. Checking a necessary size
+bound before reconstruction is a concrete proof obligation for the
+next portfolio.
+\href{https://github.com/akmaier/OracleMachines/tree/50f7b5ba/experiments/results/cnf-opus-dec14-review}{Replay scripts, witness checks and rejection-cost measurements.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

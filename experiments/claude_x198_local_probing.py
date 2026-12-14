@@ -8,7 +8,7 @@ Tried first: LocalProp, propagation restricted to clauses within H hops of the a
 (H = 2 / 3 / 4: s = 5 7.99 / 8.82 / 9.36 s vs 6.57 s), because propagation already stays within one layer; kept for
 the record (prop='local').
 FastProp: X162.Prop's unit propagation with the true literals in a set and an explicit loop instead of a per-literal
-generator. Unit propagation is confluent (the same fixpoint, or a conflict, in every order), so it returns exactly what
+generator, returning the values in the same insertion order. Unit propagation is confluent (the same fixpoint, or a conflict, in every order), so it returns exactly what
 X162.Prop returns (checked: 0 mismatches on 4,000 random partial assignments over AB4's chains) and every recovery is
 identical; only the CPU changes.
 recover_x198(cnf) = X190.recover_x190 with FastProp (X184 / X190 / X162 unchanged).
@@ -82,8 +82,9 @@ class FastProp:
                 self.occ.setdefault(-l, []).append(i)
 
     def run(self, assign):
+        val = dict(assign)                      # insertion order = X162.Prop's (assignment, then propagation order)
         T = {v if b else -v for v, b in assign.items()}
-        q = list(T)
+        q = [v if b else -v for v, b in assign.items()]
         occ, cl = self.occ, self.cl
         while q:
             l = q.pop()
@@ -103,8 +104,9 @@ class FastProp:
                     if n_free == 0:
                         return None
                     T.add(unit)
+                    val[abs(unit)] = unit > 0
                     q.append(unit)
-        return {abs(l): l > 0 for l in T}
+        return val
 
 
 def recover_local(cnf, E, H=3, probes_first=96, probes_known=48, stage=0, seed='x184:probe', prop='fast'):

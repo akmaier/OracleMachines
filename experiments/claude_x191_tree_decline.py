@@ -11,7 +11,8 @@ v7jf = v7j (X125's worker) with two exact memoizations installed, nothing else c
   holes_of      X60.holes_of memoized per CNF object (v7j calls it on the same list in the X124 check, shape() and tree())
 Both return exactly what the original returns, so every route makes the same decisions; certificates must be
 byte-identical to v7j's (checked).
-Inputs: W6's wphp_* family (all, from sources.json names) and fresh wphp sources (V72.wphp, k = 2..5, n = 64 / 96,
+Inputs: W6's wphp_* family (all, from sources.json names) and fresh wphp sources (V62.wphp for sinz / totalizer,
+V72.wphp for the others; k = 2..5, n = 64 / 96,
 encodings sinz / totalizer / commander / order / bubble / adder, UNSAT and SAT, X75-transformed with seeds 'x191:...').
 Paired v7jf vs v7j, 10 s CPU, arms alternating, 3 jobs; tree-stage route CPU from the workers' events; certificate
 hashes compared; certificates re-verified (AA18.replay).
@@ -72,6 +73,7 @@ def worker(cnf_path, truth, outdir, name):
 
 
 def fresh(d):
+    import experiments.claude_v62_encoded_capacity as V62
     import experiments.claude_v72_heldout_encodings as V72
     import experiments.claude_x75_class_invariance as X75
     import experiments.claude_w6_cold_union as W6
@@ -83,7 +85,8 @@ def fresh(d):
             k = rng.choice((2, 3, 4, 5))
             for sat in (False, True):
                 sid = f"fresh_wphp_{enc}{'_sat' if sat else ''}_{k}_{n}"
-                cnf = X75.transform(V72.wphp(k, n, sat, enc), f'x191:{sid}')
+                gen = V72.wphp if enc in V72.ENC else V62.wphp
+                cnf = X75.transform(gen(k, n, sat, enc), f'x191:{sid}')
                 p = d / 'src' / f'{sid}.cnf'
                 p.write_text(W6.dimacs([list(c) for c in cnf]))
                 items.append(dict(id=sid, name=sid, truth=sat, path=str(p)))

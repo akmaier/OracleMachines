@@ -2,6 +2,8 @@
 
 Written by Opus (Claude Opus 5.5) on 2026-12-13 for todo.md task AA16.
 
+**December 14 review.** The member-only bounds below do not bound the current recognizer on arbitrary rejected inputs. On s+1 unit clauses an admissible width-s candidate forces reconstruction of at least s + 2s·2^s clauses before rejection. The compact adder proof route also progressed after this submission. [Independent review and counterexample](2026-12-14-daily-review.md)
+
 ## Domain, recognition and scheme (`experiments/claude_aa16_fixed_scheme.py`; Y11 / AA5 code unchanged)
 
 * **Domain D** = { Y11.build(s, t, R) : s, t ≥ 1, R ⊆ {0, …, 2^s − 1} }: Y11's chain of t truth-table gadgets out = in + 1 + c (mod 2^s), as clause lists in Y11's numbering, with any clause order.

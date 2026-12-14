@@ -127,7 +127,7 @@ def check_syntactic(cnf, rec):
 
 def full_map_probing(cnf, rec):
     """Complete X184's x / c map to every template variable: carry b of layer j = the input variable that unit
-    propagation fixes to the template's carry value on every one of 16 probes per layer (4 fixed, 12 seeded random)."""
+    propagation fixes to the template's carry value on every probe of the layer ('all ones but bit z' and all ones / zeros for both c, 12 seeded random)."""
     s, t, R, lit = rec
     tm, x, c, _ = AA5.adder_build(s, t, R)
     base = (t + 1) * s + t
@@ -143,7 +143,9 @@ def full_map_probing(cnf, rec):
         for j in range(1, t + 1):
             cands = None
             rng = random.Random(f'ab3:carry:{j}')
-            probes = [(0, 1), ((1 << s) - 1, 1), ((1 << s) - 2, 0), (1, 0)] + [(rng.randrange(1 << s), rng.randrange(2)) for _ in range(12)]
+            full = (1 << s) - 1                            # 'all ones but bit z' make carry b distinct from carry b + 1
+            probes = [(full ^ (1 << z), e) for z in range(s) for e in (0, 1)] + [(full, 0), (full, 1), (0, 0), (0, 1)]
+            probes += [(rng.randrange(1 << s), rng.randrange(2)) for _ in range(12)]
             for vbits, e in probes:
                 A = {abs(tv[x(j - 1, b)]): ((vbits >> b) & 1 == 1) == (tv[x(j - 1, b)] > 0) for b in range(s)}
                 A[abs(tv[c(j)])] = (e == 1) == (tv[c(j)] > 0)

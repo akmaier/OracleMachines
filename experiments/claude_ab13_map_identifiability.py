@@ -12,8 +12,12 @@ Inputs (AA3's template and shuffle; variants asym (SAT) / asym_un (UNSAT); r = 4
   untouched             no transposition, shuffled
   uniform               the same pair kind in every row: distinct (a <-> c), xor (a <-> b), twin (c <-> d)
   heterogeneous         per-row pair kinds drawn from {none, distinct, xor, twin} (seed 'ab13:het:<variant>:<r>:<s>')
-  identical-bytes       per base, the untouched and the all-twin presentations shuffled with the same seed: the twin swap
-                        is an automorphism, so their bytes coincide while their planted maps differ
+  identical-bytes       per base, the untouched and the all-twin presentations with their clauses sorted canonically and
+                        shuffled with one shared seed (canon_untouched / canon_twin): the twin swap is an automorphism, so
+                        their bytes coincide while their planted maps differ
+  non-extending is reported both per local row match (in no full isomorphism) and as dead-end partial chains (a chain of
+  row matches that no remaining row extends at the next interface clause) and as interface rejections (locally plausible
+  row matches tested at a chain position and rejected because the interface clause to them is absent)
 Per distinct DIMACS byte string (SHA-256): presentations sharing it, their planted maps, the isomorphism count, and
 whether the planted maps differ (an ambiguity witness: the map is not identifiable from the bytes, only its class).
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ab13_map_identifiability
@@ -95,6 +99,9 @@ def isomorphisms(tmpl, cnf, r, cap=100000):
         img = Counter(frozenset((1 if l > 0 else -1) * mp[abs(l)] for l in c) for c in tmpl)
         return mp if img == target else None
 
+    dead = [0]
+    rejected = [0]
+
     def dfs(maps, used_rows):
         if len(found) >= cap:
             return
@@ -106,14 +113,21 @@ def isomorphisms(tmpl, cnf, r, cap=100000):
                     used_local.add((rw, tuple(sorted(m.items()))))
             return
         prev = maps[-1]
+        ext = 0
         for rw in rows:
             if rw in used_rows:
                 continue
             for m in cands[rw]:
-                if frozenset((-prev['a'], m['a'])) in cset:
+                if frozenset((-prev['a'], m['a'])) not in cset:
+                    rejected[0] += 1                        # locally plausible row match, no interface clause to it
+                    continue
+                if True:
+                    ext += 1
                     order.append(rw)
                     dfs(maps + [m], used_rows | {rw})
                     order.pop()
+        if not ext:
+            dead[0] += 1                                    # a partial chain that no row extends at the interface
     order = []
     for rw in rows:
         for m in cands[rw]:
@@ -122,7 +136,8 @@ def isomorphisms(tmpl, cnf, r, cap=100000):
                 dfs([m], {rw})
                 order.pop()
     n_local = sum(len(v) for v in cands.values())
-    return found, dict(rows=len(rows), local_matches=n_local, extending_local=len(used_local), non_extending_local=n_local - len(used_local))
+    return found, dict(rows=len(rows), local_matches=n_local, extending_local=len(used_local), non_extending_local=n_local - len(used_local),
+                       dead_end_partial_chains=dead[0], interface_rejections=rejected[0])
 
 
 def main():
@@ -138,12 +153,16 @@ def main():
                 rng = random.Random(f'ab13:het:{variant}:{r}:{s}')
                 conds = [('untouched', ['none'] * r)] + [(f'uniform_{k}', [k] * r) for k in ('distinct', 'xor', 'twin')] + \
                         [('heterogeneous', [rng.choice(KINDS) for _ in range(r)])]
+                conds += [('canon_untouched', ['none'] * r), ('canon_twin', ['twin'] * r)]
                 for cname, kinds in conds:
                     trans = per_row_transposition(kinds)
                     base = AA3.apply(tmpl, trans)
                     seed = f'ab13:shuffle:{variant}:{r}:{s}:{cname}'
-                    if cname == 'uniform_twin':
-                        seed = f'ab13:shuffle:{variant}:{r}:{s}:untouched'    # identical-bytes control: same seed as untouched
+                    if cname.startswith('canon_'):
+                        # identical-bytes control: clauses sorted canonically, then one shared shuffle seed; the twin swap is
+                        # an automorphism, so both give the same bytes while their planted maps differ
+                        base = sorted(tuple(sorted(c)) for c in base)
+                        seed = f'ab13:shuffle:{variant}:{r}:{s}:canon'
                     cnf, ren = shuffle_with_map(base, seed)
                     gt = planted_map(r, trans, ren)
                     t0 = time.process_time()
@@ -172,7 +191,9 @@ def main():
              exact_found=sum(r['exact'] == 1 for r in rows), aut_by_size={f'{k[0]}:{k[1]}': v for k, v in aut.items()},
              by_condition={c: dict(n=sum(r['condition'] == c for r in rows), isomorphisms=sorted({r['isomorphisms'] for r in rows if r['condition'] == c}),
                                    exact=sum(r['exact'] for r in rows if r['condition'] == c),
-                                   non_extending_local_max=max(r['non_extending_local'] for r in rows if r['condition'] == c))
+                                   non_extending_local_max=max(r['non_extending_local'] for r in rows if r['condition'] == c),
+                                   dead_end_partial_chains=sorted({r['dead_end_partial_chains'] for r in rows if r['condition'] == c}),
+                                   interface_rejections_max=max(r['interface_rejections'] for r in rows if r['condition'] == c))
                            for c in sorted({r['condition'] for r in rows})},
              ambiguity_witness=witness)
     (OUT / 'run.json').write_text(json.dumps(s, indent=1))

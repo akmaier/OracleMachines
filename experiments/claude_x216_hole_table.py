@@ -6,7 +6,8 @@ Table: for enc in (commander, bubble, totalizer), k in 2..4, n in (48, 64, 96), 
 the generators' encoding function (V72.ENC / V62.ENC) over inputs 1..m (fresh variables above m), its tree-counter
 problem (local + verify_certificate.tree_at_least(lits, k + 1, top)) refuted once offline by V89 CDCL and trimmed by X54;
 stored as an entry of X208's family-hole shape (lits0, local0, top0, counter 'tree', proof, c) in
-experiments/results/x216-hole-table/table.json (with build CPU and proof lines per entry).
+experiments/results/x216-hole-table/table.json and split into one file per entry (entries/<enc>_<k>_<m>.json), so a
+lookup reads only its entry. A first version loaded the whole 46 MB table per worker (4-6 s) and lost to v7jF2.
 hole_entry(enc, k, m): X208.family_hole for order / sinz / adder, the table for the others.
 family_class: X208's, over ENCS = (order, sinz, adder, commander, bubble, totalizer) with hole_entry.
 v7jT = X213's v7jF2 with PRE_ENCS = (order, sinz, commander, bubble, totalizer) and this family_class installed (the
@@ -75,14 +76,27 @@ def build():
     print(json.dumps(dict(entries=len(tab), table_bytes=TABLE.stat().st_size, cpu_total=round(sum(x['cpu'] for x in log), 1))))
 
 
+ENTRIES = OUT / 'entries'                                  # one file per (enc, k, m): a lookup reads only its entry
+
+
+def split_table():
+    ENTRIES.mkdir(parents=True, exist_ok=True)
+    for key, e in json.loads(TABLE.read_text()).items():
+        (ENTRIES / (key.replace(':', '_') + '.json')).write_text(json.dumps(e))
+
+
 def hole_entry(enc, k, m):
     global _TAB
     import experiments.claude_x208_family_proof as X208
     if enc not in TABLE_ENCS:
         return X208.family_hole(enc, k, m)
     if _TAB is None:
-        _TAB = json.loads(TABLE.read_text()) if TABLE.exists() else {}
-    return _TAB.get(f'{enc}:{k}:{m}')
+        _TAB = {}
+    key = f'{enc}_{k}_{m}'
+    if key not in _TAB:
+        f = ENTRIES / f'{key}.json'
+        _TAB[key] = json.loads(f.read_text()) if f.exists() else None
+    return _TAB[key]
 
 
 def family_class(h, k):
@@ -188,6 +202,9 @@ def run(x199work, x191work, x202work, x211work, work):
 if __name__ == '__main__':
     if sys.argv[1] == 'build':
         build()
+        split_table()
+    elif sys.argv[1] == 'split':
+        split_table()
     elif sys.argv[1] == 'run':
         run(*sys.argv[2:7])
     else:

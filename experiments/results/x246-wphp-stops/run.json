@@ -1,0 +1,515 @@
+{
+ "configs": 90,
+ "certified": 51,
+ "wrong": 0,
+ "replay_failures": [],
+ "by": {
+  "sinz_k2": {
+   "certified_n": [
+    32,
+    48,
+    64,
+    80,
+    96
+   ],
+   "routes": [
+    "family_shape"
+   ],
+   "first_failed": null
+  },
+  "sinz_k3": {
+   "certified_n": [
+    32,
+    48,
+    64,
+    80,
+    96
+   ],
+   "routes": [
+    "family_shape"
+   ],
+   "first_failed": null
+  },
+  "sinz_k4": {
+   "certified_n": [
+    32,
+    48,
+    64,
+    80
+   ],
+   "routes": [
+    "family_shape"
+   ],
+   "first_failed": {
+    "n": 96,
+    "largest_attempt": {
+     "attempt": "family_gate",
+     "result": "none",
+     "route_cpu": 1.068,
+     "cpu": 2.683,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "ordering_detect10",
+      "none",
+      0.313
+     ],
+     [
+      "family_gate",
+      "none",
+      1.068
+     ],
+     [
+      "hall_gate",
+      "none",
+      0.362
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.933
+     ]
+    ]
+   }
+  },
+  "totalizer_k2": {
+   "certified_n": [
+    32,
+    48,
+    64,
+    80,
+    96
+   ],
+   "routes": [
+    "tree+canon"
+   ],
+   "first_failed": null
+  },
+  "totalizer_k3": {
+   "certified_n": [
+    32,
+    48,
+    64,
+    80
+   ],
+   "routes": [
+    "tree+canon"
+   ],
+   "first_failed": {
+    "n": 96,
+    "largest_attempt": {
+     "attempt": "family_gate",
+     "result": "none",
+     "route_cpu": 0.768,
+     "cpu": 1.857,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      0.768
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.522
+     ]
+    ]
+   }
+  },
+  "totalizer_k4": {
+   "certified_n": [
+    32,
+    48,
+    64
+   ],
+   "routes": [
+    "tree+canon"
+   ],
+   "first_failed": {
+    "n": 80,
+    "largest_attempt": {
+     "attempt": "family_gate",
+     "result": "none",
+     "route_cpu": 0.851,
+     "cpu": 2.015,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      0.851
+     ],
+     [
+      "transcript_gate",
+      "none",
+      0.318
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.569
+     ]
+    ]
+   }
+  },
+  "commander_k2": {
+   "certified_n": [
+    32,
+    48,
+    64,
+    80,
+    96
+   ],
+   "routes": [
+    "shape+canon"
+   ],
+   "first_failed": null
+  },
+  "commander_k3": {
+   "certified_n": [
+    32,
+    48
+   ],
+   "routes": [
+    "shape+canon"
+   ],
+   "first_failed": {
+    "n": 64,
+    "largest_attempt": {
+     "attempt": "tree+canon",
+     "result": "declined",
+     "route_cpu": 3.012,
+     "cpu": 5.092,
+     "stage": "recognition"
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      0.493
+     ],
+     [
+      "tree+canon",
+      "declined",
+      3.012
+     ],
+     [
+      "construct",
+      "declined",
+      1.641
+     ]
+    ]
+   }
+  },
+  "commander_k4": {
+   "certified_n": [
+    32
+   ],
+   "routes": [
+    "shape+canon"
+   ],
+   "first_failed": {
+    "n": 48,
+    "largest_attempt": {
+     "attempt": "tree",
+     "result": "declined",
+     "route_cpu": 2.58,
+     "cpu": 4.977,
+     "stage": "recognition"
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      0.55
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.356
+     ],
+     [
+      "tree",
+      "declined",
+      2.58
+     ],
+     [
+      "construct",
+      "declined",
+      1.536
+     ]
+    ]
+   }
+  },
+  "order_k2": {
+   "certified_n": [
+    32,
+    48,
+    64,
+    80,
+    96
+   ],
+   "routes": [
+    "family_shape"
+   ],
+   "first_failed": null
+  },
+  "order_k3": {
+   "certified_n": [
+    32,
+    48,
+    64
+   ],
+   "routes": [
+    "family_shape"
+   ],
+   "first_failed": {
+    "n": 80,
+    "largest_attempt": {
+     "attempt": "family_gate",
+     "result": "none",
+     "route_cpu": 1.114,
+     "cpu": 2.545,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      1.114
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.77
+     ]
+    ]
+   }
+  },
+  "order_k4": {
+   "certified_n": [
+    32,
+    48
+   ],
+   "routes": [
+    "family_shape"
+   ],
+   "first_failed": {
+    "n": 64,
+    "largest_attempt": {
+     "attempt": "family_gate",
+     "result": "none",
+     "route_cpu": 1.098,
+     "cpu": 2.626,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      1.098
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.82
+     ]
+    ]
+   }
+  },
+  "bubble_k2": {
+   "certified_n": [
+    32,
+    48,
+    64
+   ],
+   "routes": [
+    "shape+canon"
+   ],
+   "first_failed": {
+    "n": 80,
+    "largest_attempt": {
+     "attempt": "tree+canon",
+     "result": "declined",
+     "route_cpu": 3.829,
+     "cpu": 5.932,
+     "stage": "recognition"
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      0.44
+     ],
+     [
+      "transcript_gate",
+      "none",
+      0.386
+     ],
+     [
+      "tree+canon",
+      "declined",
+      3.829
+     ],
+     [
+      "construct",
+      "declined",
+      1.347
+     ]
+    ]
+   }
+  },
+  "bubble_k3": {
+   "certified_n": [
+    32
+   ],
+   "routes": [
+    "shape+canon"
+   ],
+   "first_failed": {
+    "n": 48,
+    "largest_attempt": {
+     "attempt": "tree+canon",
+     "result": "declined",
+     "route_cpu": 2.911,
+     "cpu": 4.526,
+     "stage": "recognition"
+    },
+    "attempts": [
+     [
+      "tree+canon",
+      "declined",
+      2.911
+     ],
+     [
+      "construct",
+      "declined",
+      0.867
+     ]
+    ]
+   }
+  },
+  "bubble_k4": {
+   "certified_n": [],
+   "routes": [],
+   "first_failed": {
+    "n": 32,
+    "largest_attempt": {
+     "attempt": "shape+canon",
+     "result": "slice",
+     "route_cpu": 5.041,
+     "cpu": 9.23,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "tree+canon",
+      "declined",
+      2.322
+     ],
+     [
+      "construct",
+      "declined",
+      0.597
+     ],
+     [
+      "shape+canon",
+      "slice",
+      5.041
+     ]
+    ]
+   }
+  },
+  "adder_k2": {
+   "certified_n": [
+    32,
+    48
+   ],
+   "routes": [
+    "tree_binary+canon"
+   ],
+   "first_failed": {
+    "n": 64,
+    "largest_attempt": {
+     "attempt": "family_gate",
+     "result": "none",
+     "route_cpu": 0.642,
+     "cpu": 1.626,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      0.642
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.443
+     ]
+    ]
+   }
+  },
+  "adder_k3": {
+   "certified_n": [
+    32
+   ],
+   "routes": [
+    "tree_binary+canon"
+   ],
+   "first_failed": {
+    "n": 48,
+    "largest_attempt": {
+     "attempt": "family_gate",
+     "result": "none",
+     "route_cpu": 0.587,
+     "cpu": 1.53,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "family_gate",
+      "none",
+      0.587
+     ],
+     [
+      "prefilter",
+      "passed",
+      0.382
+     ]
+    ]
+   }
+  },
+  "adder_k4": {
+   "certified_n": [],
+   "routes": [],
+   "first_failed": {
+    "n": 32,
+    "largest_attempt": {
+     "attempt": "tree_binary",
+     "result": "slice",
+     "route_cpu": 6.385,
+     "cpu": 8.058,
+     "stage": null
+    },
+    "attempts": [
+     [
+      "tree_binary",
+      "slice",
+      6.385
+     ],
+     [
+      "construct",
+      "declined",
+      0.716
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -10,7 +10,8 @@ Measured (the gate is unchanged, so v7k17h and v7k16 run identical code wherever
   w6     the 24 W6 sources where X212's gate fires (X226's profile), three alternating runs each
   panels the 144 shaped_hall sources of X195 / X202 / X211 / X215 / X225 / X228 (UNSAT and SAT), one paired run, two
          more for changed verdicts
-10 s CPU, X207's v8 replay.
+10 s CPU, X207's v8 replay. First run (v7k17h.json / v7k17h.jsonl): +19 -2 on the panels, the two losses because probSAT
+got only 1 s after the CSP; v7k17h2 (worker_full: probSAT's full 5 s after the CSP) rerun on the same items (full/).
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_x236_hall_csp_route run W6DIR WORK x195-heldout2=DIR x202-heldout3=DIR ...
   python3 -m experiments.claude_x236_hall_csp_route one CNF TRUTH OUTDIR NAME   (v7k17h worker)
@@ -26,6 +27,7 @@ import time
 
 OUT = Path('experiments/results/x236-hall-csp-route')
 CSP = 4.0
+PROBSAT_FULL = [False]
 ARMS = {'v7k17h': 'experiments.claude_x236_hall_csp_route', 'v7k16': 'experiments.claude_x227_v7k16'}
 
 
@@ -75,7 +77,7 @@ def hall_worker(cnf_path, truth, outdir, name):
             say(attempt='hall_csp', result='none' if D is None else 'unsat_claimed_ignored', nodes=stats['nodes'],
                 route_cpu=round(time.process_time() - t0, 3))
         t1 = time.process_time()
-        model, _ = X160.wprobsat(cnf, [1] * len(cnf), random.Random(f'x212:{h}'), t1 + max(1.0, X212.SLOT - (t1 - t0)), True)
+        model, _ = X160.wprobsat(cnf, [1] * len(cnf), random.Random(f'x212:{h}'), t1 + (X212.SLOT if PROBSAT_FULL[0] else max(1.0, X212.SLOT - (t1 - t0))), True)
         if model is not None:
             if emit('hall_probsat', sorted(v for v, b in model.items() if b), t1):
                 return
@@ -83,6 +85,13 @@ def hall_worker(cnf_path, truth, outdir, name):
             say(attempt='hall_probsat', result='none', route_cpu=round(time.process_time() - t1, 3))
     import experiments.claude_x209_v7k13 as X209
     X209.worker(cnf_path, truth, outdir, name)
+
+
+def worker_full(cnf_path, truth, outdir, name):
+    """v7k17h2: v7k17h with X212's full 5 s probSAT slot after the CSP (where the gate fires, v7k16 certifies only through
+    hall_probsat, so the clock after a failed hall slot is otherwise unused)."""
+    PROBSAT_FULL[0] = True
+    worker(cnf_path, truth, outdir, name)
 
 
 def worker(cnf_path, truth, outdir, name):
@@ -93,6 +102,13 @@ def worker(cnf_path, truth, outdir, name):
 
 
 def run(w6, work, *pairs):
+    """Arm labels are 'v7k17h' / 'v7k16'; with X236_FULL=1 in the environment the 'v7k17h' arm runs worker_full (v7k17h2)
+    and the results go to OUT / 'full'."""
+    import os
+    global OUT
+    if os.environ.get('X236_FULL') == '1':
+        ARMS['v7k17h'] = 'experiments.claude_x236_hall_csp_route_full'
+        OUT = OUT / 'full'
     import experiments.claude_x125_policy_v7i as V7J
     import experiments.claude_x207_replay_v8 as R
     OUT.mkdir(parents=True, exist_ok=True)

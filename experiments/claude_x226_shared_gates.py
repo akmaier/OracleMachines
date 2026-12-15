@@ -9,8 +9,12 @@ gate (X187.which_gate2).
 do), in this order, each in a 4 s slice (the family gate in its own 1 s slice, as in X214's worker): decision (fired or
 not, plus a hash of the returned value for the two ordering detectors) and CPU. Also checks fast_detect == V95.detect on
 every source. 3 processes, a fresh process per 25 sources.
+`worker` (v7k17): v7k16 with X201's V95.detect answered from v7k16's fast_detect result (equal on all W6 in `profile`).
+`pair`: v7k17 vs v7k16 on the 25 largest gate-sum W6 sources and X227's clock-edge sources, three runs each.
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_x226_shared_gates profile W6DIR
+  python3 -m experiments.claude_x226_shared_gates pair W6DIR WORK
+  python3 -m experiments.claude_x226_shared_gates one CNF TRUTH OUTDIR NAME   (v7k17 worker)
 Written by Opus (Claude Opus 5.5) for todo.md task X226.
 """
 import hashlib
@@ -93,6 +97,70 @@ def profile(w6):
     print(json.dumps(s, indent=1))
 
 
-if __name__ == '__main__':
+def worker(cnf_path, truth, outdir, name):
+    """v7k17 = v7k16 with X201's V95.detect answered from v7k16's own fast_detect result (equal on all 3,500 W6 sources in
+    `profile`, and the same function by X222's construction), so the ordering detection runs once instead of twice."""
+    import experiments.claude_v95_ordering_proofs as V95
+    import experiments.claude_x222_ordering_index as X222
+    inner = X222.fast_detect
+    seen = []
+
+    def fast(clauses):
+        d = inner(clauses)
+        seen.append(d)
+        return d
+    X222.fast_detect = fast
+    orig = V95.detect
+    V95.detect = lambda cnf: seen[0] if seen else orig(cnf)
+    import experiments.claude_x227_v7k16 as X227
+    X227.worker(cnf_path, truth, outdir, name)
+
+
+def pair(w6, work):
+    """v7k17 vs v7k16 on the 25 W6 sources with the largest gate sum and the clock-edge sources of X227's W6 run, three
+    alternating runs each, X207's v8 replay."""
+    import experiments.claude_x125_policy_v7i as V7J
+    import experiments.claude_x207_replay_v8 as R
+    arms = {'v7k17': 'experiments.claude_x226_shared_gates', 'v7k16': 'experiments.claude_x227_v7k16'}
+    srcs = {s['aliases'][0]['name']: s['id'] for s in json.loads((Path(w6) / 'sources.json').read_text())}
+    prof = json.loads((OUT / 'profile.json').read_text())
+    edge = json.loads(Path('experiments/results/x227-v7k16/w6/run.json').read_text())['clock_edge_over_9_5']
+    names = list(dict.fromkeys([t[1] for t in prof['top']] + [n for a in edge.values() for n, _ in a]))
+    certs = Path(work) / 'certs'
+    certs.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for k in range(3):
+        for i, nm in enumerate(names):
+            p = Path(w6) / 'src' / f'{srcs[nm]}.cnf'
+            row = dict(name=nm, run=k)
+            for a in (('v7k17', 'v7k16') if (i + k) % 2 == 0 else ('v7k16', 'v7k17')):
+                r = V7J.call_full(arms[a], p, 'None', certs, f'{nm}_{k}__{a}')
+                if r['result'] == 'certified':
+                    r['replay'] = R.replay(certs, f'{nm}_{k}__{a}')
+                r.pop('attempts', None)
+                row[a] = r
+            rows.append(row)
+            print(json.dumps(row), flush=True)
+    (OUT / 'pair.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    ok = lambda r, a: r[a]['result'] == 'certified'
+    both = [r for r in rows if ok(r, 'v7k17') and ok(r, 'v7k16')]
+    s = dict(sources=len(names), runs=len(rows), certified={a: sum(ok(r, a) for r in rows) for a in arms},
+             per_source={nm: {a: sum(ok(r, a) for r in rows if r['name'] == nm) for a in arms} for nm in names},
+             cpu_both={a: round(sum(r[a]['cpu'] for r in both), 1) for a in arms}, n_both=len(both),
+             cpu_diff_median=round(statistics.median(r['v7k16']['cpu'] - r['v7k17']['cpu'] for r in both), 3) if both else None,
+             replay_failures=[(r['name'], r['run'], a) for r in rows for a in arms if ok(r, a) and not str(r[a].get('replay', '')).endswith('ok')])
+    (OUT / 'pair.json').write_text(json.dumps(s, indent=1))
+    print(json.dumps(s, indent=1))
+
+
+def main():
     if sys.argv[1] == 'profile':
         profile(sys.argv[2])
+    elif sys.argv[1] == 'pair':
+        pair(sys.argv[2], sys.argv[3])
+    else:
+        worker(*sys.argv[2:6])
+
+
+if __name__ == '__main__':
+    main()

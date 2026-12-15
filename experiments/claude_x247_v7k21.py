@@ -52,7 +52,7 @@ def run(*args, b=False):
     src = Path('experiments/claude_x236_hall_csp_route.py').read_text()
     for o, n in (("OUT = Path('experiments/results/x236-hall-csp-route')", "OUT = Path('experiments/results/x247-v7k21')"),
                  ("ARMS = {'v7k17h': 'experiments.claude_x236_hall_csp_route', 'v7k16': 'experiments.claude_x227_v7k16'}",
-                  "ARMS = {'v7k21': 'experiments.claude_x247_v7k21' + ('b' if b else ''), 'v7k20': 'experiments.claude_x243_v7k20'}")):
+                  "ARMS = {'v7k21': 'experiments.claude_x247_v7k21%s', 'v7k20': 'experiments.claude_x243_v7k20'}" % ('b' if b else ''))):
         assert o in src, o
         src = src.replace(o, n)
     src = src.replace("'v7k17h'", "'v7k21'").replace("'v7k16'", "'v7k20'")

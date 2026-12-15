@@ -16,6 +16,7 @@ emptied; an index out of range; a wrong hash. Sound either way (reported, not re
 lists that still refute): final emptied only (the R clauses also sit in layer t), two X bits swapped in a middle layer.
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_x234_chain_cert run WORK
+  python3 -m experiments.claude_x234_chain_cert summarize   (run.json from run.jsonl)
 Written by Opus (Claude Opus 5.5) for todo.md task X234.
 """
 from collections import defaultdict
@@ -181,8 +182,12 @@ def run(work):
             print(json.dumps(r), flush=True)
     rows.sort(key=lambda r: (r['kind'], r['s'], r['t'], r['form']))
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    summarize(rows)
+
+
+def summarize(rows):
     acc = [r for r in rows if r.get('accepted')]
-    fits = lambda r: r.get('accepted') and r['sum'] <= 10
+    fits = lambda r: bool(r.get('accepted')) and r['sum'] <= 10
     fits_rup = lambda r: r['x229']['sum'] is not None and r['x229']['sum'] <= 10
     s = dict(configs=len(rows), recognized=sum('build' in r for r in rows), accepted=len(acc),
              not_accepted=[(r['kind'], r['s'], r['t'], r['form'], r.get('msg')) for r in rows if 'build' in r and not r.get('accepted')],
@@ -202,5 +207,7 @@ def run(work):
 if __name__ == '__main__':
     if sys.argv[1] == 'run':
         run(sys.argv[2])
+    elif sys.argv[1] == 'summarize':
+        summarize([json.loads(l) for l in open(OUT / 'run.jsonl')])
     else:
         print(json.dumps(one((sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6], sys.argv[7] == '1'))))

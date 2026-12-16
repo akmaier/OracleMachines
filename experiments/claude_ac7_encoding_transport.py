@@ -20,7 +20,9 @@ Measured, for k = 2, 3 and n = 20, 48, 116 (m = k n + 1; X253's misses are n = 1
                       (same-encoding renamings: the controls); verified by verifier v4 on the bytes
   changed capacity    an order hole over the same m literals with capacity k - 1 and k + 1: the transported sinz-k proof,
                       claimed at the hole's own capacity, must be rejected (first failing line reported)
-  SAT sibling         the mixed formula with m = k n pigeons and the same certificate shape: v4 must reject
+  SAT sibling         the mixed formula with m = k n pigeons (n = 20; second pass 'WORK sat'): carriers' hole proofs
+                      compiled directly (the transported proof is for k n + 1 literals), same certificate shape; the
+                      per-hole claims are true, so v4 must reject on the global count
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ac7_encoding_transport WORK
 Written by Opus (Claude Opus 5.5) for todo.md task AC7.
 """
@@ -210,5 +212,41 @@ def main(work):
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and len(sys.argv) == 2:
     main(sys.argv[1])
+
+
+def sat_sibling(k, n, work):
+    """m = k n pigeons (SAT). Hole proofs compiled directly (V89 CDCL on local + counter, X54 trim) for the two
+    carriers, the rest signed references; the per-hole claims are true, so only the global count can reject."""
+    from collections import Counter
+    import experiments.claude_v89_fast_cdcl as V89
+    import experiments.claude_x54_trimmed_hole_proof as X54
+    cnf, pigeons, holes = mixed_wphp(k, n, True, lambda j: 'sinz' if j % 2 == 0 else 'order')
+    out = []
+    t0 = time.process_time()
+    for j, h in enumerate(holes):
+        e = dict(lits=h['lits'], c=k, local=[list(c) for c in h['local']], counter='sequential')
+        if j < 2:
+            top = max([abs(l) for cl in h['local'] for l in cl] + [abs(l) for l in h['lits']])
+            prob = [tuple(c) for c in V1.normalize([list(c) for c in h['local']] + V1.at_least(list(h['lits']), k + 1, top))]
+            st, pf = V89.cdcl(prob, Counter())
+            e['proof'] = X54.trim(prob, [list(c) for c in pf])
+        else:
+            e.update(ref=j % 2, signed=True)
+        out.append(e)
+    build = round(time.process_time() - t0, 3)
+    st, model = V89.cdcl([list(c) for c in cnf], Counter())
+    r = verify(dict(kind='capacity_hall', pigeons=[list(p) for p in pigeons], holes=out), cnf, work, f'ac7_{k}_{n}_sat')
+    return dict(r, build_cpu=build, cdcl_truth=st)
+
+
+if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[2] == 'sat':
+    rows = [json.loads(l) for l in open(OUT / 'run.jsonl')]
+    for row in rows:
+        if row['n'] == 20:
+            row['mixed_sat_sibling'] = sat_sibling(row['k'], row['n'], sys.argv[1])
+            print(row['k'], row['mixed_sat_sibling'])
+        else:
+            row['mixed_sat_sibling'] = dict(ok=None, why='not built (n > 20: direct hole proof for m = k n not compiled)')
+    (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))

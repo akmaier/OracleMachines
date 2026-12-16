@@ -125,3 +125,61 @@ def generate(work):
 if __name__ == '__main__':
     if sys.argv[1] == 'generate':
         generate(sys.argv[2])
+
+
+def evaluate(work):
+    """The frozen protocol's evaluation: arms v7k23, v7j, v7k23t, one 10 s clock each (the X253 harness's call_full),
+    arms rotated per source, v11 replay; the manifest is read only here, after the runs, to score them."""
+    import os
+    import subprocess
+    import experiments.claude_x207_replay_v8 as R
+    d = Path(work)
+    certs = d / 'certs'
+    certs.mkdir(parents=True, exist_ok=True)
+    arms = {'v7k23': 'experiments.claude_x257_cdcl_first', 'v7j': 'experiments.claude_x125_policy_v7i',
+            'v7k23t': 'experiments.claude_x251_php_table'}
+    names = sorted(p.stem for p in (d / 'src').glob('*.cnf'))
+    load0 = os.getloadavg()
+    runs = []
+    order = list(arms)
+    for k, nm in enumerate(names):
+        row = dict(name=nm)
+        for a in order[k % 3:] + order[:k % 3]:
+            tag = f'{nm}__{a}'
+            for q in certs.glob(f'{tag}.*'):
+                q.unlink()
+            pr = subprocess.run([sys.executable, '-W', 'ignore', '-m', arms[a], 'one', str(d / 'src' / f'{nm}.cnf'), 'None', str(certs), tag],
+                                capture_output=True, text=True)
+            ev = [json.loads(l) for l in pr.stdout.splitlines() if l.startswith('{')]
+            fin = next((e for e in ev if 'final' in e), None)
+            r = dict(result=fin['final'] if fin else 'timeout', route=fin.get('route') if fin else None, cpu=fin['cpu'] if fin else 10.0,
+                     answer=fin.get('answer') if fin else None)
+            if r['result'] == 'certified':
+                r['replay'] = R.replay(certs, tag, verifier='verifier/verify_certificate_v11.py')
+            row[a] = r
+        runs.append(row)
+        print(json.dumps(row), flush=True)
+    load1 = os.getloadavg()
+    man = {m['name']: m for m in json.loads((OUT / 'manifest.json').read_text())}
+    ok = lambda r: r['result'] == 'certified' and str(r.get('replay', '')).endswith('ok')
+    for r in runs:
+        r.update(family=man[r['name']]['family'], size=man[r['name']]['size'], truth=man[r['name']]['truth'])
+        for a in arms:
+            if ok(r[a]):
+                r[a]['correct'] = r[a]['answer'] == r['truth']
+    summ = {}
+    for fam in ('langford', 'pebbling'):
+        rs = [r for r in runs if r['family'] == fam]
+        summ[fam] = {a: dict(decided=sum(ok(r[a]) for r in rs), wrong=sum(ok(r[a]) and not r[a]['correct'] for r in rs),
+                             by_truth={str(t): sum(ok(r[a]) for r in rs if r['truth'] is t) for t in (True, False)},
+                             routes=sorted({r[a]['route'] for r in rs if ok(r[a])})) for a in arms}
+        summ[fam]['remainder'] = [(r['size'], r['truth']) for r in rs if not any(ok(r[a]) for a in arms)]
+        summ[fam]['v7k23_only'] = [(r['size'], r['truth']) for r in rs if ok(r['v7k23']) and not ok(r['v7j'])]
+        summ[fam]['v7j_only'] = [(r['size'], r['truth']) for r in rs if ok(r['v7j']) and not ok(r['v7k23'])]
+    (OUT / 'eval.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in runs))
+    (OUT / 'eval.json').write_text(json.dumps(dict(summary=summ, load=[load0, load1]), indent=1))
+    print(json.dumps(dict(summary=summ, load=[load0, load1]), indent=1))
+
+
+if __name__ == '__main__' and sys.argv[1] == 'evaluate':
+    evaluate(sys.argv[2])

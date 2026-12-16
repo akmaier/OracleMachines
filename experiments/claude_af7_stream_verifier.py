@@ -1,6 +1,6 @@
 """AF7: equivalence and cost of verifier/verify_ordering_stream.py (fast accept path, else v10) against verifier v10.
 
-Certificates: every oracle-cert-10 ordering certificate found under the scratch work directories given (with its .cnf),
+Certificates: every oracle-cert-8 / -10 ordering certificate (relabelled oracle-cert-10: same conditions) found under the scratch work directories given (with its .cnf),
 plus a fresh certificate (AE11's route) for every ordering source of X253, AC5's generated set and AD2's decoy, plus
 mutations of the n = 52 certificate and source: two entries swapped, one entry negated, one entry replaced by another
 entry's variable, one transitivity clause deleted from the source, an inner-zero line, CRLF line endings, and a line
@@ -68,8 +68,11 @@ def main(work, x253, ac5, ad2, *scratch):
                 c = json.loads(p.read_text())
             except Exception:
                 continue
-            if c.get('format') == 'oracle-cert-10' and c.get('kind') == 'ordering' and p.with_name(p.name[:-10] + '.cnf').exists():
-                certs.append(('found:' + p.parent.name + '/' + p.name[:-10], p))
+            src = p.with_name(p.name[:-10] + '.cnf')
+            if c.get('format') in ('oracle-cert-8', 'oracle-cert-10') and c.get('kind') == 'ordering' and src.exists():
+                # oracle-cert-8 ordering certificates carry the same conditions v10 checks: relabelled as oracle-cert-10
+                nm = 'found_' + p.parent.name + '_' + p.name[:-10]
+                certs.append(('found:' + p.parent.name + '/' + p.name[:-10], write(d, nm, src.read_bytes(), dict(c, format='oracle-cert-10'))))
     srcs = sorted(Path(x253, 'src').glob('ordering__*.cnf')) + sorted(Path(ac5, 'gen').glob('*.cnf')) + [Path(ad2, 'decoy_155_restored.cnf')]
     base52 = None
     for f in srcs:
@@ -81,6 +84,9 @@ def main(work, x253, ac5, ad2, *scratch):
                 base52 = (raw, cert)
         else:
             certs.append(('fresh:' + f.stem, None))
+    if base52 is None:                                  # AE11's route reads only long lines (n = 52 is below them):
+        p = next(p for k, p in certs if p is not None and p.name.endswith('ordering__52_renamed.cert.json'))   # the union's own cert
+        base52 = (p.with_name(p.name[:-10] + '.cnf').read_bytes(), json.loads(p.read_text()))
     certs += [('mut:' + k, p) for k, p in mutations(d, *base52)]
     rows = []
     load0 = os.getloadavg()

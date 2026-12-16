@@ -132,7 +132,7 @@ def main():
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'check':
+    if len(sys.argv) > 1 and sys.argv[1] == 'check':
         child_check(*sys.argv[2:5])
     else:
         main()

@@ -9,7 +9,9 @@ Necessary conditions (from each test's definition; asserted on every AC16 source
   C3 ordering (X222)       >= 1 binary clause and longest width >= 2
   C4 blind adder (X154)    >= 1 unit clause (x_0) and >= 1 binary clause (carry links)
   C5 AC4 mixed rule        >= 1 unit clause (step 1 of the rule)
-  C6 capacity (X60)        >= 2 all-positive clauses (the pigeon family is built from positive clauses' variables)
+  C6 capacity (X60)        none: a first version required >= 2 all-positive clauses and was wrong -- X60 / W84 orient
+                           the pigeon family's signs themselves (w6:00637 / 00638 are C6 members with 1 / 0 positive
+                           clauses), so C6 is never skipped
 A test whose condition fails is skipped (its AC16 CPU replaced by 0; the index cost is charged once per source).
 Total membership CPU = sum over sources of (index cost + CPU of the tests evaluated in AC16's order until the first
 acceptance). Cells: a skipped test cannot have accepted (asserted), so cells are unchanged by construction.
@@ -51,7 +53,7 @@ def index(cnf):
 
 def need(cell, ix):
     return {'C0': True, 'C1': ix['units'] >= 1, 'C2': ix['units'] >= 1, 'C3': ix['bins'] >= 1 and ix['width'] >= 2,
-            'C4': ix['units'] >= 1 and ix['bins'] >= 1, 'C5': ix['units'] >= 1, 'C6': ix['pos'] >= 2}[cell]
+            'C4': ix['units'] >= 1 and ix['bins'] >= 1, 'C5': ix['units'] >= 1, 'C6': True}[cell]
 
 
 def main(w6):

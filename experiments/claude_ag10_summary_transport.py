@@ -8,7 +8,7 @@ B(G, C), which is compact (|C| AND gates instead of |E|). Positive: C a vertex c
 of the SAME size with one edge uncovered (a cover vertex swapped for a non-adjacent vertex) -- an equal-cost summary.
 Graphs: 24 random graphs, n = 6 .. 9 (seed 'ag10:graph'), edge probability 0.4, each with >= 1 edge leaving a swap.
 Contexts K per graph (disjoint fresh variables above every fragment variable): 12 random 3-clause contexts over the
-interface and 6 fresh variables (clause count drawn from 4 .. 24, seed 'ag10:ctx'), plus the distinguishing pin
+interface and 6 fresh variables (clause count drawn from 4 .. 60, seed 'ag10:ctx', so that random contexts include UNSAT originals), plus the distinguishing pin
 context of the control (v_u, v_w, not o for an uncovered edge (u, w)) and a non-distinguishing pin (not v_u).
 Transport: every composed formula (K and A, K and B(C), K and B(C')) is renamed by a HELD-OUT signed permutation with
 literal and clause shuffle (AC9.shuffle, seed 'ag10:transport:<graph>:<context>:<arm>', not used anywhere before).
@@ -93,7 +93,7 @@ def main():
         for j in range(12):
             fresh = list(range(base + 1, base + 7))
             pool = iface + fresh
-            m = crng.randint(4, 24)
+            m = crng.randint(4, 60)
             ctxs.append((f'random{j}', [tuple(v * crng.choice((1, -1)) for v in crng.sample(pool, 3)) for _ in range(m)]))
         ctxs.append(('distinguishing_pin', [(u + 1,), (w + 1,), (-(n + 1),)]))
         ctxs.append(('other_pin', [(-(u + 1),)]))
@@ -114,8 +114,8 @@ def main():
              control_agrees=sum(agree(r, 'control') for r in rows),
              summary_disagreements=[(r['graph'], r['context']) for r in rows if not agree(r, 'summary')],
              control_disagreements=dict(Counter(r['context'] if r['context'] != 'distinguishing_pin' else 'distinguishing_pin' for r in rows if not agree(r, 'control'))),
-             control_on_distinguishing_pin=dict(Counter((r['original'][0], r['control'][0]) for r in rows if r['context'] == 'distinguishing_pin')),
-             control_on_other_pin=dict(Counter((r['original'][0], r['control'][0]) for r in rows if r['context'] == 'other_pin')))
+             control_on_distinguishing_pin=dict(Counter(f"{r['original'][0]}->{r['control'][0]}" for r in rows if r['context'] == 'distinguishing_pin')),
+             control_on_other_pin=dict(Counter(f"{r['original'][0]}->{r['control'][0]}" for r in rows if r['context'] == 'other_pin')))
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
     (OUT / 'run.json').write_text(json.dumps(s, indent=1))
     print(json.dumps(s, indent=1))

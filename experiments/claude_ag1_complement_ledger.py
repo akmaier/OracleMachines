@@ -2,7 +2,7 @@
 original bytes, separating offline, isolated-route and one-clock portfolio outcomes; plus a SAT and an UNSAT control.
 
 Sources: experiments/results/cnf-opus-dec16-noon/audit.json partition.w6_unresolved (41 rows, sha256 checked against
-the bytes); controls: the first decided C6 'wphp*' source of each truth in AC16's cells / X251's frozen W6 run.
+the bytes); controls: the first decided C6 source of each truth, preferring 'wphp*' (C6 has no decided wphp SAT source) in AC16's cells / X251's frozen W6 run.
 Columns (each a separate process; CPU = the child's user + system time):
   offline     z3 on the original CNF, 120 s wall budget; SAT models checked by verify_model on the bytes; UNSAT is z3's
               unchecked verdict (labelled so); used only as an offline reference, never as a portfolio decision
@@ -164,8 +164,8 @@ def main(w6, work):
     cells = {json.loads(l)['id'][3:]: json.loads(l) for l in open('experiments/results/ac16-ordered-cells/run.jsonl') if json.loads(l)['id'].startswith('w6:')}
     union = {json.loads(l)['id']: json.loads(l) for l in open('experiments/results/x251-php-table/w6/run.jsonl')}
     for t in (True, False):
-        i = next(i for i in sorted(cells) if cells[i]['cell'] == 'C6' and union[i]['name'].startswith('wphp') and union[i]['truth'] is t
-                 and union[i]['v7k17']['result'] == 'certified')
+        dec = [i for i in sorted(cells) if cells[i]['cell'] == 'C6' and union[i]['truth'] is t and union[i]['v7k17']['result'] == 'certified']
+        i = next((i for i in dec if union[i]['name'].startswith('wphp')), dec[0])   # C6 has no decided wphp SAT source
         p = Path(w6) / 'src' / f'{i}.cnf'
         items.append(dict(id=i, name=union[i]['name'], cell='C6', truth=t, sha256=hashlib.sha256(p.read_bytes()).hexdigest(), path=str(p),
                           role='control_sat' if t else 'control_unsat'))

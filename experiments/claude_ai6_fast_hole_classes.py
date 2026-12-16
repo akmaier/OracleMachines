@@ -3,7 +3,8 @@ c = 1, 2, ..., k) and the certificate checked in-clock by v4 with AG4's array RU
 
 Per source (own process, 10 s CPU clock set before reading): AF6.structure; holes ordered as AH7; classes by v4's
 canon_signed; per class one proof: CDCL (V89) on local + v4's sequential at_least(lits, k + 1), trimmed (X54); other holes
-signed references; certificate written; then v4.verify in the same process with verify_certificate.check_rup served by
+signed references (the proof is NOT trimmed: a first run with X54.trim fitted only commander_3 in the clock, and
+trimming measured 3.4-8.4 s per proof, as much as the search, for an 8-20 % shorter proof); certificate written; then v4.verify in the same process with verify_certificate.check_rup served by
 verifier/verify_rup_array (same acceptance, AG4). Outside the clock, the artifact is replayed by the unmodified v4
 (reference checker). Reported: certified within the clock, search / in-clock check CPU, replay verdict.
 Sources: AH7's eight n = 64 W6 sources.
@@ -52,7 +53,7 @@ def child(path, work, name):
             if st != 'UNSAT':
                 say(result=f'hole class not UNSAT at c = {k}')
                 return
-            pf = X54.trim(prob, [list(x) for x in pf])
+            pf = [list(x) for x in pf]               # untrimmed: X54.trim cost as much as the search (measured)
             classes[key] = len(out)
             out.append(dict(lits=lits, c=k, local=local, counter='sequential', proof=pf))
         else:

@@ -1,6 +1,8 @@
-# AC16: An ordered partition of arbitrary CNFs into seven recognizable cells plus an explicit remainder. Disjointness holds by construction; 34 sources satisfy several unordered predicates, and the order resolves them. All 84 decisions in C0–C5 are checked, with 0 wrong. On W6 the structural cells take 15 (ordering) + 250 (capacity structure), and the remainder holds 3,235 / 3,500. The remainder cannot be shown empty with uniformly polynomial cells unless P = NP; with a complete search fallback it is empty, but by finite code without any polynomial bound
+# AC16: An ordered partition of arbitrary CNFs into seven recognizable cells plus an explicit remainder. Disjointness holds by construction; 34 sources satisfy several unordered predicates, and the order resolves them. All 83 decisions in C0–C5 are checked, with 0 wrong. On W6 the structural cells take 15 (ordering) + 250 (capacity structure), and the remainder holds 3,235 / 3,500. The remainder cannot be shown empty with uniformly polynomial cells unless P = NP; with a complete search fallback it is empty, but by finite code without any polynomial bound
 
 Written by Opus (Claude Opus 5.5) on 2026-12-16 for todo.md task AC16.
+
+**December 16 review correction.** The source ledger records 49 UNSAT and 34 SAT decisions in C0–C5. Its six C5 attempts at the five-second limit are encoded as false. The timer returns None on expiry and on a completed decline, so the file cannot establish which of those six completed. [Recount and timeout check](../../experiments/results/cnf-opus-dec16-noon/audit.json)
 
 ## Definition
 
@@ -51,7 +53,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-16 for todo.md task AC16.
 
 * **Overlaps of the unordered predicates:** C1 & C5 (4), C2 & C4 (4), C2 & C5 (2), C4 & C5 (28); 34 sources lie in ≥ 2 predicates.
   * The order sends canonical chains to C1 / C2 (cheapest exact guard) and signed adders to C4 before C5.
-  * Six AB3 adders at s = 10 / 12 hit C5's 5 s cap: 2^{s+1} probes per layer. This is C5's parameterized cost made visible. Those sources sit in C4 anyway, so the partition is unaffected, but the C4 & C5 overlap count is a lower bound.
+  * Six AB3 adders at s = 10 / 12 are recorded as false at C5's 5 s limit: 2^{s+1} probes per layer. This is C5's parameterized cost made visible. Those sources sit in C4 anyway, so the partition is unaffected, but the C4 & C5 overlap count is a lower bound.
 * **The AC4 sources in the remainder** are the 8 s = 2 adder-final chains (AC4's documented decline). A chain recognizer's declines fall through to C7, where the generic solver decides them (AC14).
 * **W6 C6:** 250 sources with pigeonhole structure; their decisions belong to the capacity route (X208 / X216 / X251), whose class-proof construction is not bounded.
 

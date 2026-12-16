@@ -154,12 +154,42 @@ def main(work):
     (OUT / 'run.json').write_text(json.dumps(dict(load=[load0, os.getloadavg()], sources={sid: hashlib.sha256(p.read_bytes()).hexdigest() for sid, p in srcs}), indent=1))
 
 
+def stages(path, d):
+    """Unprofiled CPU of the v7k23 CDCL path's stages, in the worker's order (V89.route, then the emitted certificate
+    verified by verify_certificate.verify), plus V89.cdcl on the clauses as parsed (the standalone order)."""
+    import hashlib
+    from collections import Counter
+    sys.path.insert(0, 'verifier')
+    import experiments.claude_v18_fast_rup as V18
+    import experiments.claude_v89_fast_cdcl as V89
+    import verify_certificate as VC
+    import verify_model as VM
+    T = time.process_time
+    d = Path(d)
+    raw = Path(path).read_bytes()
+    out = {}
+    t = T(); cnf0 = [tuple(c) for c in VM.read_dimacs(raw)]; out['read'] = T() - t
+    t = T(); cnf = [tuple(c) for c in V89.R.physical_normalize(cnf0, Counter())]; out['physical_normalize'] = T() - t
+    t = T(); st, lines = V89.cdcl(cnf, Counter()); out['cdcl'] = T() - t
+    t = T(); ok1 = V18.check(cnf, lines)[0]; out['route_self_check'] = T() - t
+    t = T()
+    (d / 's.rup').write_text(''.join(' '.join(map(str, l)) + ' 0\n' for l in lines))
+    (d / 's.cnf').write_bytes(raw)
+    (d / 's.cert.json').write_text(json.dumps(dict(format='oracle-cert-1', cnf_sha256=hashlib.sha256(raw).hexdigest(), kind='rup', proof='s.rup')))
+    out['serialize'] = T() - t
+    t = T(); ok2 = VC.verify(d / 's.cert.json')[0]; out['verifier_check'] = T() - t
+    t = T(); st2, lines2 = V89.cdcl([list(x) for x in cnf0], Counter()); out['cdcl_as_parsed'] = T() - t
+    print(json.dumps(dict({k: round(v, 3) for k, v in out.items()}, lines=len(lines), lines_as_parsed=len(lines2), self_ok=ok1, verify_ok=ok2)), flush=True)
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'v89':
         v89_standalone(sys.argv[2])
     elif sys.argv[1] == 'one':
         import importlib
         importlib.import_module(sys.argv[2]).worker(sys.argv[3], 'None', sys.argv[4], sys.argv[5])
+    elif sys.argv[1] == 'stages':
+        stages(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == 'profile':
         profiled(*sys.argv[2:7])
     else:

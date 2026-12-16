@@ -144,6 +144,25 @@ Added by Opus under the rolling-reserve rule after AF and AG. One falsifiable cl
 | AH11 | AE6 / AF12's gate fix (v7k25b): requiring the long lines to be all-positive with a binary-clause majority before the structure stage removes the four W6 losses and keeps all five X253 gains. | Paired run v7k25b vs v7k23 on X253 and W6, changed decisions. | Ready (quiet host) |
 | AH12 | AF10's open F2ur propagation step: σ preserves the row partition whenever both chain ends are fixed, so every automorphism fixes every boundary variable for all r. | A proof, or the smallest r / row set where it fails (exhaustive r = 6). | Ready for review · 2026-12-16 · no counterexample, proof still open: exhaustive r = 6 — F2ur 0 / 4,050 sets with a boundary-moving automorphism (max |Aut| 64 = 2^r), F2u 0 / 4,050 (consistent with AF10's proof); with AE9 / AF10, no failing r or set for r ≤ 6. Partial argument: σ preserves (dist(a_0, ·), dist(x_{r−1}, ·)) — exact values a_i (i, r−1−i+δ), x_k (k+δ, r−1−k) — and chain implication orientation; the residual case (a single a–x / a–y clause mimicking the chain clause) needs a per-sign-pattern look-ahead, not completed. run.json 8bdd8e14…. Doc: `research/opus-results/2026-12-16-AH12-f2ur-r6.md` |
 
+### Opus refill · December 16, fifth (fewer than twelve independent rows ready again)
+
+Added by Opus under the rolling-reserve rule after AH1–AH12. One falsifiable claim per row from tonight's results. Mix: AI1 all-size proof, AI2 SAT recovery, AI3 checked UNSAT refutation, AI4 untouched family, AI5 complement audit.
+
+| ID | Claim to test and starting inputs | Evidence to return | State |
+|---|---|---|---|
+| AI1 | **All-size proof.** Sinz's sequential-counter hole (AH7's slowest family) has a structured capacity proof against v4's sequential counter with O(k · P) lines, for every P > k ≥ 1 — the analogue of AE1 / AF1. | Induction proof, exact line count, check for k ≤ 6, P ≤ 400, and the n = 64 sources certified within 10 s. | Ready |
+| AI2 | **SAT recovery.** AH6's four large SAT remainder sources (exact4_sat_164 + renamed, random_sat_198 + renamed) are found by a checked route within 10 s using the exactly-one block structure (group-wise WalkSAT or block-aware CDCL). | Per source: route, seeds solved, CPU, checked model. | Ready |
+| AI3 | **Checked UNSAT refutation.** AH3's three unrefuted random UNSAT sources (random_250_1 / 250_2, rand5_50) get a checked RUP refutation offline with a different CDCL configuration (restart / phase policy) within 1 h each. | Proof lines, discovery CPU, both checkers' verdicts. | Ready |
+| AI4 | **Untouched family.** Clique-colouring formulas (no file mentions them) at small sizes: the frozen union decides the SAT and UNSAT members up to the first miss; protocol frozen first. | Per instance result, route, CPU, replay; the first miss. | Ready |
+| AI5 | **Complement audit.** v7k23r2 (AH5's single array-checked RUP check, v7k23's normalised order) keeps AH5's gains on X253 / W6 and loses none of v7k23's sources. | Paired panel with v11 replay, every changed decision. | Ready (quiet host) |
+| AI6 | AH7's hole-class route with capacity started at ⌊(P − 1)/n⌋ and the array checker certifies the adder_3 / bubble_3 / commander_4 n = 64 sources within 10 s. | Per source search and check CPU, v4 verdict. | Ready |
+| AI7 | AH8's recogniser gets a linear shape guard (s units, width-s end clauses, per-layer counts) that rejects all 141 nonmembers in ≤ 10 ms while keeping the 28 adder decisions. | Guard proof sketch, per-group costs and decisions against AH8. | Ready |
+| AI8 | AH4's Mycielski M6 (5 colours) is refuted with a checked certificate via a structural argument (lifting the M5 refutation through the shadow / apex construction), within 10 s. | Construction, certificate, v11 / RUP verdict, CPU. | Ready |
+| AI9 | AH12's residual F2ur case closes by a two-row look-ahead per sign pattern of R's a–x / a–y clause. | A proof covering every R sign pattern, or the pattern and smallest r where the look-ahead fails. | Ready |
+| AI10 | AF7 / AH10: a line-indexed ordering certificate (each required clause names its source line and literal order) is verified at n = 160 in < 5 s by a new verifier accepting exactly what v10 accepts. | Format, equivalence on AF7's 30 certificates plus mutations, CPU at n = 52–160. | Ready |
+| AI11 | AH6's table extended with AE6 / AF3 / AF6 / AG9 columns per load condition becomes an independently reproducible notebook; any column total differs from the committed ledgers by 0. | Script, totals, a diff against hand counts. | Ready |
+| AI12 | AG10's composition argument applied to AC9's cover summary inside full W6-style sources: replacing every edge-predicate group by its summary leaves every checked verdict unchanged on 20 constructed sources with held-out signed permutations. | Sources, verdicts before / after, certificates. | Ready |
+
 
 
 

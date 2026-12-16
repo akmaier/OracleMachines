@@ -13,7 +13,7 @@ route, each run alone on one parse (X226's profile, extended):
   transcript X187.which_gate2 (transcript kinds: parity / modular)
 A source's signature is the tuple of these booleans; a cell is a signature. Sources: X253's 28 rows that neither v7k23
 nor v7j decided (hashes checked against the frozen ledger), and one solved sibling per represented family (the first row
-of that family decided by both arms). Known status: the ledger's truth label; for random rows AC1's checked offline
+of that family decided by both arms, or by v7k23 when v7j decides none of the family, e.g. ordering). Known status: the ledger's truth label; for random rows AC1's checked offline
 verdicts (experiments/results/ac1-random-misses). Reported: per source signature and status, the cell partition with
 sizes, collisions (misses sharing a cell with a solved sibling), the all-false cell, and which of the 2^9 combinations are
 empty in the measurement vs logically impossible by the gates' definitions (e.g. threshold implies uniform width).
@@ -92,7 +92,8 @@ def run(x253work):
                               ledger_sha256=r['sha256']))
             fams.append(r['family'])
     for f in dict.fromkeys(fams):
-        sib = next(r for r in ledger if r['family'] == f and ok(r, 'v7k23') and ok(r, 'v7j'))
+        sib = next((r for r in ledger if r['family'] == f and ok(r, 'v7k23') and ok(r, 'v7j')), None) or \
+              next(r for r in ledger if r['family'] == f and ok(r, 'v7k23'))
         items.append(dict(role='solved_sibling', id=sib['id'], family=f, status={True: 'SAT', False: 'UNSAT'}.get(sib['truth'], 'decided'),
                           status_source='ledger', path=str(Path(x253work) / 'src' / f"{sib['id']}.cnf"), ledger_sha256=sib['sha256']))
     with Pool(3, maxtasksperchild=1) as pool:
@@ -100,6 +101,10 @@ def run(x253work):
     for r in rows:
         assert r['sha256'] == r['ledger_sha256'], r['id']
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    summarize(rows)
+
+
+def summarize(rows):
     key = lambda r: ''.join('1' if r['sig'][g] else '0' for g in GATES)
     cells = defaultdict(list)
     for r in rows:
@@ -114,7 +119,7 @@ def run(x253work):
              all_false_cell=cells.get('0' * len(GATES), []),
              collisions=[k for k, v in cells.items() if any(m.startswith('miss') for m in v) and any(m.startswith('solved') for m in v)],
              miss_cells=len({key(r) for r in misses}), measured_cells=len(cells), possible_signatures=2 ** len(GATES),
-             status=dict(Counter((r['family'], r['status']) for r in misses)))
+             status={f'{f}/{st}': c for (f, st), c in Counter((r['family'], r['status']) for r in misses).items()})
     (OUT / 'run.json').write_text(json.dumps(s, indent=1))
     print(json.dumps(s, indent=1))
 
@@ -122,3 +127,5 @@ def run(x253work):
 if __name__ == '__main__':
     if sys.argv[1] == 'run':
         run(sys.argv[2])
+    elif sys.argv[1] == 'summarize':
+        summarize([json.loads(l) for l in open(OUT / 'run.jsonl')])

@@ -250,3 +250,9 @@ if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[2] == 'sat':
         else:
             row['mixed_sat_sibling'] = dict(ok=None, why='not built (n > 20: direct hole proof for m = k n not compiled)')
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+
+
+def check_hole_line(lits, local, line):
+    """One line: RUP against the hole's local clauses alone (used by AD11 to locate the first failing mapped clause)."""
+    ok, _ = V1.check_rup(V1.normalize([list(x) for x in local]), [list(line)])
+    return bool(ok)

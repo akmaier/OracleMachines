@@ -11,8 +11,9 @@ Route:
              (-a_i v -b_j v h); children ordered smaller-first (the encoding's xs[:len // 2] split); the in-order leaves
              are the hole's literal order
   proof      AD3.proof on the recovered tree (counter 'tree' built by v4 from that literal order), carrier = hole 0;
-             the other holes reference it (signed, v4's canon_signed); a hole whose reference is not accepted gets its
-             own proof
+             the other holes reference it (signed, v4's canon_signed) with their local clauses listed in recovered-tree
+             order (canon_signed numbers auxiliaries by first occurrence, so the shuffled source order would differ per
+             hole); if v4 rejects a reference, every hole gets its own proof
   check      verifier v4 on the original bytes (separately timed)
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ae7_totalizer_route X253WORK WORK
 Written by Opus (Claude Opus 5.5) for todo.md task AE7.
@@ -97,6 +98,29 @@ def recover_tree(lits, local, k):
     return root, order
 
 
+def tree_order(root, local):
+    """Local clauses (and the literals inside each) sorted by the recovered tree positions of their variables (leaf
+    index or (post-order node, t)),
+    so that holes with the same tree get the same canonical form under v4's canon_signed (which numbers auxiliaries
+    by first occurrence in the listed order)."""
+    pos = {}
+    cnt = [0, 0]
+
+    def walk(N):
+        if 'leaf' in N:
+            pos[abs(N['leaf'])] = (0, cnt[0], 0)
+            cnt[0] += 1
+            return
+        walk(N['A'])
+        walk(N['B'])
+        for t, r in enumerate(N['regs']):
+            pos[abs(r)] = (1, cnt[1], t)
+        cnt[1] += 1
+    walk(root)
+    cl = [sorted(c, key=lambda l: pos[abs(l)]) for c in local]        # literal order inside a clause matters too
+    return sorted(cl, key=lambda c: [pos[abs(l)] for l in c])
+
+
 def balanced_ok(N):
     """The recovered tree splits as the encoding does: left size == size // 2 at every node."""
     if 'leaf' in N:
@@ -135,12 +159,12 @@ def main(x253work, work):
     else:
         t = time.process_time()
         root0, order0 = trees[0]
-        loc0 = [list(c) for c in holes[0]['local']]
+        loc0 = [list(c) for c in tree_order(root0, holes[0]['local'])]
         top0 = max([abs(l) for c in loc0 for l in c] + [abs(l) for l in order0])
         pf, _ = AD3.proof(order0, root0, K, top0)
         out = [dict(lits=order0, c=K, local=loc0, counter='tree', proof=pf)]
         for (root, order), h in zip(trees[1:], holes[1:]):
-            out.append(dict(lits=order, c=K, local=[list(c) for c in h['local']], counter='tree', ref=0, signed=True))
+            out.append(dict(lits=order, c=K, local=[list(c) for c in tree_order(root, h['local'])], counter='tree', ref=0, signed=True))
         st['proof'] = round(time.process_time() - t, 3)
         st['proof_lines'] = len(pf)
         st['route_cpu'] = round(st['parse'] + st['holes'] + st['trees'] + st['proof'], 3)

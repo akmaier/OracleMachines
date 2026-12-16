@@ -27,7 +27,8 @@ def one(item):
     cnf = [list(c) for c in VM.read_dimacs(Path(path).read_bytes())]
     t0 = time.process_time()
     try:
-        st, ev = V93.run_slice(lambda: V89.cdcl(cnf, Counter()), 60.0)
+        r = V93.run_slice(lambda: V89.cdcl(cnf, Counter()), 60.0)
+        st, ev = r if r is not None else ('timeout', None)       # run_slice returns None on expiry
     except (V93.Slice, TimeoutError):
         st, ev = 'timeout', None
     except Exception as e:

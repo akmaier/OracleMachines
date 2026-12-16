@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{2eb50845}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a1bc459f}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23975,6 +23975,60 @@ CPU seconds. All seven returned artifacts passed independent checking.
 This leaves one reproduced coverage gain on these four tested hashes.
 A full-panel replication would be needed to revise the 208-source count.
 \href{https://github.com/akmaier/OracleMachines/blob/2eb50845/research/opus-results/2026-12-16-daily-review.md}{Source identities, comparison arms and remaining coverage questions.}
+
+\subsection{Truth and timed coverage on the random holdout}
+The twelve unclassified random formulas in the preceding panel are all
+unsatisfiable. We regenerated their original bytes and checked each
+hash against the frozen ledger. Independent replay accepted all twelve
+refutations, containing a total of 272,580 RUP lines. Each proof failed
+on a satisfiable subformula obtained by retaining the clauses satisfied
+by the all-true assignment. The other 38 random inputs have checked
+models. This determines the truth of every random input and labels the
+28 original joint misses as three satisfiable and 25 unsatisfiable.
+The original scores remain 180 and 122 out of 208.
+
+To isolate the change in random-instance routing, we compared the
+candidate with its immediate predecessor on all 50 random inputs.
+Both workers received neutral filenames and a ten-second CPU limit
+before parsing. The original immediate-parent experiment yielded 37
+decisions apiece. On the review host both recognized the same 38
+satisfiable inputs. The candidate also refuted one unsatisfiable input
+in 9.599 seconds and repeated this success three times in 9.649 to
+9.757 seconds. The parent timed out on all four attempts. We replayed
+all 80 returned artifacts, including repeats, against their source
+bytes. The difference measures one routing gain on this host near the
+deadline. Discovery and proof checking in isolation gave different
+timings from the full worker.
+\href{https://github.com/akmaier/OracleMachines/tree/a1bc459f/experiments/results/cnf-opus-dec16-noon}{Original random inputs, refutations, models and paired runs.}
+
+\subsection{Two meanings of the uncovered set}
+An ordered list of terminating recognizers partitions finite inputs
+by the first acceptance, with a final cell for inputs where every test
+declines. This gives a cell to every input. Establishing efficient
+decisions everywhere also requires a uniform bound on recognition,
+dispatch, solving and checking in every occupied cell.
+
+In the recorded run on 3,500 W6 inputs, seven ordered tests assigned
+15 inputs to the ordering cell and 250 to the capacity cell, leaving
+3,235 in the final cell. The full portfolio decided all 15 orderings,
+239 capacity inputs and 3,205 final-cell inputs. The final cell
+therefore contained 30 timeouts, while eleven further timeouts were
+unsatisfiable inputs already recognized as having capacity structure.
+Across all cells the portfolio decided 3,459 sources, and the 41
+timeouts comprised 16 satisfiable and 25 unsatisfiable inputs. This
+recount uses the archived W6 worker runs. Hardware-sensitive time caps
+also affect empirical predicate membership: in six chain controls an
+expired test and a completed decline had the same recorded value.
+
+A separate four-arm replay tested tables and ripple adders within
+mixed chains, including signed and damaged presentations. The 452
+presentations represented 448 distinct byte strings. Across those
+distinct inputs the recovered-interface rule returned 332 checked
+decisions. Generic CDCL returned 448; the union gained zero over this
+comparator. The structural rule still describes how layer relations
+compose. Its mathematical description and its marginal contribution
+to this portfolio answer different questions.
+\href{https://github.com/akmaier/OracleMachines/blob/a1bc459f/research/opus-results/2026-12-16-noon-review.md}{Partition audit, complete W6 complement and mixed-chain comparison.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

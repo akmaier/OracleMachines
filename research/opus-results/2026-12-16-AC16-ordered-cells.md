@@ -47,7 +47,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-16 for todo.md task AC16.
 | C4 | 0 | 36 | 4 | 20 + 20 ✓ | 0 | 0.1 ms / 0.28 s / 3.2 s | 3.13 s |
 | C5 | 0 | 0 | 20 | 10 + 10 ✓ | 0 | 0.1 ms / 0.31 s / **5.0 s (cap, 6×)** | 8 ms |
 | C6 | 250 (170 UNSAT / 80 SAT) | 0 | 0 | membership only | — | 2.7 ms / 0.41 s / 1.3 s | — |
-| C7 remainder | 3,235 (1,370 UNSAT / 1,865 SAT) | 0 | 8 | — | — | — | — |
+| C7 remainder | 3,235 (1,366 UNSAT / 1,869 SAT) | 0 | 8 | — | — | — | — |
 
 * **Overlaps of the unordered predicates:** C1 & C5 (4), C2 & C4 (4), C2 & C5 (2), C4 & C5 (28); 34 sources lie in ≥ 2 predicates.
   * The order sends canonical chains to C1 / C2 (cheapest exact guard) and signed adders to C4 before C5.

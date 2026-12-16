@@ -3,7 +3,10 @@
 
 Route:
   parse      verify_model.read_dimacs (one parse)
-  structure  X60.holes_of: the pigeon family (W84) and the holes (pigeon literals per hole + the hole's local clauses)
+  structure  X60.holes_of: the pigeon family (W84) and the holes (pigeon literals per hole + the hole's local clauses);
+             if that yields < 2 holes or an indivisible count, a fallback: all-positive variable-disjoint clauses as
+             pigeons, components of the other clauses as holes (needed when encoding clauses are longer than pigeon
+             clauses, as for 'subset')
   matching   capacity k per hole = #pigeons / #holes (a SAT wphp has exactly k n pigeons); pigeon i takes the hole of
              its literal that has room, in pigeon order (holes filled round robin); its other pigeon literals are false
   holes      per hole: its local clauses with the hole's pigeon literals fixed as units, solved by V89 CDCL (small: one
@@ -27,6 +30,40 @@ OUT = Path('experiments/results/ae3-matching-models')
 IDS = ('02535', '02583', '02807', '02871', '02895', '02903')
 
 
+def positive_family_holes(cnf):
+    """Fallback when W84 picks the wrong family (encoding clauses longer than the pigeon clauses, e.g. 'subset'):
+    pigeons = the all-positive clauses if they are variable-disjoint; holes = connected components of the remaining
+    clauses over variables, each hole's literals = the pigeon literals in its component."""
+    from collections import defaultdict
+    fam = [c for c in cnf if all(l > 0 for l in c)]
+    seen = set()
+    for c in fam:
+        if {abs(l) for l in c} & seen:
+            return [], []
+        seen |= {abs(l) for l in c}
+    parent = {}
+
+    def find(v):
+        while parent.setdefault(v, v) != v:
+            parent[v] = parent[parent[v]]
+            v = parent[v]
+        return v
+    famset = set(map(tuple, fam))
+    rest = [c for c in cnf if tuple(c) not in famset]
+    for c in rest:
+        for l in c[1:]:
+            a, b = find(abs(c[0])), find(abs(l))
+            if a != b:
+                parent[a] = b
+    lits, local = defaultdict(list), defaultdict(list)
+    for c in fam:
+        for l in c:
+            lits[find(abs(l))].append(l)
+    for c in rest:
+        local[find(abs(c[0]))].append(list(c))
+    return fam, [dict(lits=lits[h], local=local[h]) for h in sorted(lits)]
+
+
 def route(raw):
     import experiments.claude_v89_fast_cdcl as V89
     import experiments.claude_x60_shape_classes as X60
@@ -36,6 +73,10 @@ def route(raw):
     st['parse'] = round(time.process_time() - t, 3)
     t = time.process_time()
     fam, holes = X60.holes_of(cnf)
+    st['structure_rule'] = 'X60'
+    if not fam or not holes or len(fam) % len(holes) or len(holes) < 2:
+        fam, holes = positive_family_holes(cnf)
+        st['structure_rule'] = 'positive_family'
     st['structure'] = round(time.process_time() - t, 3)
     if not fam or not holes or len(fam) % len(holes):
         return None, st, cnf, 'structure: no pigeon / hole split with divisible count'

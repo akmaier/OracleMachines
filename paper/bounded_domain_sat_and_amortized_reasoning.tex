@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 14 December 2026}
+\date{8 November 2026; publication revision 16 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{50f7b5ba}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{2eb50845}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -23924,6 +23924,57 @@ superpolynomial work in the input length. Checking a necessary size
 bound before reconstruction is a concrete proof obligation for the
 next portfolio.
 \href{https://github.com/akmaier/OracleMachines/tree/50f7b5ba/experiments/results/cnf-opus-dec14-review}{Replay scripts, witness checks and rejection-cost measurements.}
+
+\subsection{Size guards and signed adder recovery}
+A rejection example from the previous review exposed the cost of
+reconstructing a candidate transition table on a small nonmember.
+For a chain of width $s$ and length $t$, the table contains
+$s+t s 2^{s+1}$ clauses before terminal exclusions. The compact adder
+encoding contains $s+t(7s-3)$. Each distinct excluded endpoint adds one
+clause. Both recognizers can therefore compare candidate size with
+the actual input before rebuilding. The table recognizer stops increasing
+$s$ as soon as one transition exceeds the input clause count. The adder
+recognizer first checks that the support is dense and that its highest
+identifier is at most three halves of the clause count.
+
+On the 13-unit counterexample these tests reduced the number of
+reconstructed clauses from 98,365 to zero. The table guard also declined
+the 4,097-unit instance in nine width iterations without rebuilding.
+Both recognizers accepted all 72 reordered member inputs across the two
+encodings and declined the 72 corresponding duplicate-clause controls.
+These checks remove the identified reconstruction blow-up. A tight
+bit-cost bound must also account for all attempted widths and comparisons.
+
+On a separate panel, a syntactic recognizer and a probing recognizer
+each recovered a bijection on all 72 signed adder presentations. For each
+of 36 satisfiable and 36 unsatisfiable inputs, the reconstructed clause
+multiset agreed with the original and the transported model or refutation
+passed there. Both recognizers declined every one of 24 inputs with a
+cross-wired interface or an added coupling. The probing timer omitted
+completion of the carry-variable map and the final checks, so its
+reported time measures only the initial recovery stage.
+\href{https://github.com/akmaier/OracleMachines/tree/2eb50845/experiments/results/cnf-opus-dec16-review}{Guard counters, signed replay rows and original-source evidence.}
+
+\subsection{Source gains that survive a second timed run}
+On the thirteenth frozen panel, 208 distinct input byte strings came
+from twelve generator families. The paired ledger recorded 122 decided
+by both portfolios, 58 by the accumulated candidate alone, zero by the
+comparator alone and 28 by neither. The gains comprise 17 adders,
+30 modular instances, nine Hall instances and two orderings. The
+remainder contains three known satisfiable, thirteen known unsatisfiable
+and twelve unclassified random inputs.
+
+We independently regenerated the four width-ten ripple adders of length
+120, verified their input hashes and gave each worker an opaque filename.
+The candidate again decided all four. The comparator now decided three.
+In particular, its general search refuted the plain unsatisfiable source
+in 9.187 CPU seconds under the ten-second protocol. The archived run
+had timed out. On the signed renaming the comparator again timed out
+and the candidate returned a checked structural refutation in 1.625
+CPU seconds. All seven returned artifacts passed independent checking.
+This leaves one reproduced coverage gain on these four tested hashes.
+A full-panel replication would be needed to revise the 208-source count.
+\href{https://github.com/akmaier/OracleMachines/blob/2eb50845/research/opus-results/2026-12-16-daily-review.md}{Source identities, comparison arms and remaining coverage questions.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

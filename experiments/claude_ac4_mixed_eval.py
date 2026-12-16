@@ -113,17 +113,22 @@ def main():
                         rows.append(r)
                         print(json.dumps(r), flush=True)
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    summarize(rows)
+
+
+def summarize(rows):
+    K = lambda c: {'/'.join(map(str, k)): v for k, v in c.items()}
     pos = [r for r in rows if r['control'] is None]
     s = dict(
         positives={k: dict(n=sum(1 for r in pos if r['set'] == k),
-                           outcomes=dict(Counter((r['tag'], r['result']) for r in pos if r['set'] == k)),
+                           outcomes=K(Counter((r['tag'], r['result']) for r in pos if r['set'] == k)),
                            checked=sum(bool(r.get('checked')) for r in pos if r['set'] == k),
                            invariant_ok=sum(bool(r.get('invariant')) for r in pos if r['set'] == k),
                            interface_map_ok=sum(bool(r.get('interface_map_ok')) for r in pos if r['set'] == k),
                            wrong_verdict=sum(1 for r in pos if r['set'] == k and r['result'] in ('SAT', 'UNSAT') and r['result'].lower() != r['tag']))
                    for k in ('dev', 'untouched')},
-        declines=dict(Counter((r['s'], r['pattern'][-1], r['why']) for r in pos if r['result'] == 'declined')),
-        controls={ctl: dict(outcomes=dict(Counter((r['tag'], r['result'], r.get('checked'), r.get('why', '')[:24]) for r in rows if r['control'] == ctl)),
+        declines=K(Counter((r['s'], r['pattern'][-1], r['why']) for r in pos if r['result'] == 'declined')),
+        controls={ctl: dict(outcomes=K(Counter((r['tag'], r['result'], r.get('checked'), r.get('why', '')[:24]) for r in rows if r['control'] == ctl)),
                             cdcl_agree=sum(1 for r in rows if r['control'] == ctl and 'cdcl' in r and r['result'] in ('SAT', 'UNSAT') and r['result'] == r['cdcl']),
                             cdcl_checked=sum(1 for r in rows if r['control'] == ctl and 'cdcl' in r and r['result'] in ('SAT', 'UNSAT')))
                   for ctl in ('rotated', 'missing')},
@@ -135,4 +140,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if sys.argv[1:] == ['summarize']:
+        summarize([json.loads(l) for l in open(OUT / 'run.jsonl')])
+    else:
+        main()

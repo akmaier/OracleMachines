@@ -30,7 +30,7 @@ def micro():
     d, acc = {}, 0
     for i in range(20_000_000 // 4):
         d[i & 4095] = i
-        acc += d[(i * 7) & 4095] ^ i
+        acc += d.get((i * 7) & 4095, 0) ^ i
     return round(time.process_time() - t0, 3)
 
 
@@ -55,7 +55,7 @@ def session(x253work, work):
     d = Path(work)
     d.mkdir(parents=True, exist_ok=True)
     top = subprocess.run(['ps', '-Ao', 'pcpu,comm'], capture_output=True, text=True).stdout.splitlines()[1:]
-    top = sorted(top, key=lambda l: -float(l.split()[0]))[:5]
+    top = sorted(top, key=lambda l: -float(l.split()[0].replace(',', '.')))[:5]
     row = dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), load_before=os.getloadavg(), top=[' '.join(l.split()[1:])[-40:] + ' ' + l.split()[0] for l in top])
     row['micro'] = [sub('import json, experiments.claude_ad9_load_inflation as A; print(json.dumps(A.micro()))') for _ in range(3)]
     row['cdcl'] = [sub('import json, experiments.claude_ad9_load_inflation as A; print(json.dumps(A.cdcl()))') for _ in range(3)]

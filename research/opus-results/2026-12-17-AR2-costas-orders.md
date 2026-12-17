@@ -11,7 +11,7 @@ n = 7, 8 and AO11 n = 13 plain are decided from blinded clauses within 10 s with
   |---|---|
   | 7 | < 1 ms |
   | 8 | < 1 ms |
-  | 13 | 15 ms |
+  | 13 | 23 ms |
 
 - **Change:** `AQ9.costas_of` now falls back to the search for orders n ≤ 13 without a construction. Algebraic constructions still come first, so AQ9's earlier results are unchanged.
 - **Result.** On AQ9's 22 blinded sources, the route decides AN4 n = 7 and 8 and AO11 n = 13 plain with checked models in 0.006 / 0.009 / 0.095 s. In total it now fires on all 11 plain members (n = 6–16) and on none of the 11 prefix (UNSAT) members. 0 wrong.

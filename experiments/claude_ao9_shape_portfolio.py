@@ -1,8 +1,7 @@
 """AO9: AN8's portfolio behind a cheap clause-shape test -- same decisions, every decline under 0.1 s?
 Shape test (width histogram and unit count only):
-  xor        unit clauses present and every non-unit clause of width 2 or 3, except one block of equal-width clauses (the
-             end clauses)                                          -> linear
-  colouring  no units; every clause binary except one width class (the at-least-one clauses; none when k = 2)
+  xor        unit clauses present and at most one width class above 3 (the end clauses)   -> linear
+  colouring  no units; every clause binary except at most one width class (the at-least-one clauses; any width >= 3)
                                                                    -> Mycielski, clique, TabuCol
   graceful   no units; widths W = n + 1 (n clauses) and n (2n clauses), plus binary and ternary clauses
                                                                    -> parity, graceful SAT
@@ -25,17 +24,14 @@ OUT = Path('experiments/results/ao9-shape-portfolio')
 def shape(cnf):
     w = Counter(len(c) for c in cnf)
     units = w.get(1, 0)
-    other = {k: v for k, v in w.items() if k not in (1, 2, 3)}
-    if units and len(other) <= 1:
-        return 'xor'
-    if not units and set(w) <= {2} | set(other) and len(other) <= 1 and 3 not in w:
-        return 'colouring'
-    if not units and len(other) == 2:
-        W = max(other)
-        n = other[W]
-        if W == n + 1 and other.get(n, 0) == 2 * n:
-            return 'graceful'
-    if not units and set(w) == {2}:
+    if units:
+        wide = [k for k in w if k > 3]
+        return 'xor' if len(wide) <= 1 else 'other'
+    big = sorted(k for k in w if k > 3)
+    if len(big) == 2 and big[1] == big[0] + 1 and w[big[1]] == big[0] and w[big[0]] == 2 * big[0] and set(w) <= {2, 3} | set(big):
+        return 'graceful'
+    nonbin = [k for k in w if k != 2]
+    if len(nonbin) <= 1:
         return 'colouring'
     return 'other'
 

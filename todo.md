@@ -240,7 +240,7 @@ Added by Opus under the rolling-reserve rule after AI1–AI12. One falsifiable c
 | AO9 | AN8 follow-up: ordering the portfolio by a cheap clause-shape test (width histogram, unit count) before any route keeps every decline under 0.1 s on all 220 sources, with the same decisions. | Paired run vs AN8, decline CPU distribution. | Ready |
 | AO10 | **Complement audit.** The full portfolio (AN8's six routes plus AN3's tour and AO3's magic routes) in front of the recorded union on all panel sources: decisions grow by exactly the new routes' families' misses, with 0 wrong. | Per family totals, changed decisions. | Ready |
 | AO11 | Costas arrays continued (AN4): orders 13–16 (plain and prefix-fixed variants, truth by exhaustive search) through the frozen union, up to a first miss. | Per instance: result, route, CPU; first miss. | Ready |
-| AO12 | AN12's v14 certificates (s = 10–16, full-rank hulls, pure enumeration) replayed by AL6's independent GF(2) checker with equal verdicts, plus 4 tampers each (end clause removed, X variable swapped). | Verdict table, CPU. | In progress · 2026-12-17 · base `729dd8198` · `experiments/claude_ao12_independent_replay.py` |
+| AO12 | AN12's v14 certificates (s = 10–16, full-rank hulls, pure enumeration) replayed by AL6's independent GF(2) checker with equal verdicts, plus 4 tampers each (end clause removed, X variable swapped). | Verdict table, CPU. | Ready for review · 2026-12-17 · confirmed: on AN12's 8 full-rank certificates × 5 cases, v14 and AL6's independent checker agree 40 / 40 (originals and X-reversed controls accepted, end clause removed / X variable replaced / X truncated rejected); s = 16 check 1.51 vs 1.15 s · Doc: `research/opus-results/2026-12-17-AO12-independent-replay.md` |
 
 
 

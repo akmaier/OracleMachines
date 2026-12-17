@@ -216,7 +216,7 @@ Added by Opus under the rolling-reserve rule after AI1–AI12. One falsifiable c
 | AM9 | **Complement audit.** The four new routes together (AK2 linear, AK6 Mycielski, AL8 clique, AL10 parity) on every panel source of today (AD4, AK2, AH4, AI4, AJ4, AK4, AK11, AK12, AL4): each fires only on its own family; combined decisions grow by exactly the per-family counts, with 0 wrong. | Firing matrix, changed decisions, CPU. | Ready |
 | AM10 | **Untouched family.** Graceful complete graphs K_n (graceful iff n ≤ 4, Golomb's theorem): the union decides n = 3–7 up to a first miss, and AL1-style counting certifies n = 5. | Per n: result, route, CPU; certificate verdict. | Ready |
 | AM11 | Layer-varying affine chains (x_j = A_j x_(j−1) + c_j b_j, a different invertible A_j per layer): AK2's linear rule still decides every source within 10 s with v14 certificates, and AD4's reachability rule's cost is unchanged. | Panel s = 12–24, both rules, CPU, verdicts. | Ready |
-| AM12 | **SAT recovery.** A graceful-cycle SAT route (AL10's recognizer plus AL3's alternating labelling as the model) decides AK12's six SAT sources, including the union's miss C16, in under 0.1 s each, with checked models. | Per n: model check, CPU. | Ready |
+| AM12 | **SAT recovery.** A graceful-cycle SAT route (AL10's recognizer plus AL3's alternating labelling as the model) decides AK12's six SAT sources, including the union's miss C16, in under 0.1 s each, with checked models. | Per n: model check, CPU. | In progress · 2026-12-17 · base `317c1a589` · `experiments/claude_am12_graceful_sat_route.py` |
 
 
 

@@ -239,6 +239,8 @@ def timed(cnf):
     try:
         r = V93.run_slice(lambda: route(cnf), CAP)
     except (V93.Slice, TimeoutError):
+        r = None
+    if r is None:                                   # run_slice returns None on expiry
         r = ('timeout', None)
     return dict(result=r[0], info=r[1], cpu=round(time.process_time() - t0, 3))
 

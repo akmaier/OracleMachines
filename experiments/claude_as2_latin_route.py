@@ -9,7 +9,12 @@ needs to be told apart): choosing a literal makes it true, the other literals of
 partners false; a group left with one candidate forces it; an empty group fails; branching on the open group with
 fewest candidates (as AR4's smallest-domain rule); at every node, arc consistency to a fixpoint: a literal is false when
 some open group not containing it has all its remaining candidates among the literal's nogood partners (this is what
-carries AR4's inequality-bound reasoning over to clauses; without it n = 8-10 timed out).
+carries AR4's inequality-bound reasoning over to clauses; without it n = 8-10 timed out). AT8: the full pass runs
+once at the root; after a branch only the groups whose candidates shrank are re-examined (queue), each against the
+literals with a nogood partner in it (re-examination is triggered from the groups touched by the branch, so the
+propagation reached can differ from the full pass in which literals it settles first and node counts can differ;
+propagation stays sound and branching exhaustive, so verdicts are exact either way). AT8's run of this version is in
+experiments/results/at8-latin-incremental/run.json; AS2's results were produced by the full pass.
 (A first version 3-coloured the groups into families from one triangle; that propagation never left the first
 triangle -- no literal has two coloured groups -- and declined everything; replaced before this result.)
 Model: true literals true, every other group literal false; checked on every clause; anything else declines.
@@ -83,40 +88,52 @@ def solve(cnf, dec):
                         todo.append(left[0])
         return True
 
-    def ac(T, F):
-        """arc consistency: a literal is false when some open group (not containing it) has all its candidates among
-        the literal's nogood partners; forced literals are assigned; to a fixpoint."""
-        changed = True
-        while changed:
-            changed = False
-            for y in owner:
-                if y in T or y in F:
+    adj = {gi: set().union(*(nog[z] for z in g)) for gi, g in enumerate(groups)}
+
+    def ac(T, F, dirty=None):
+        """arc consistency: a literal is false when some open group (not containing it) has all its remaining candidates
+        among the literal's nogood partners; forced literals are assigned; to a fixpoint. Incremental (AT8): only groups
+        whose candidates shrank are re-examined, and for such a group only the literals with a nogood partner in it."""
+        queue = list(range(len(groups))) if dirty is None else list(dirty)
+        seen = set(queue)
+        while queue:
+            gj = queue.pop()
+            seen.discard(gj)
+            if any(z in T for z in groups[gj]):
+                continue
+            left = [z for z in groups[gj] if z not in F]
+            if not left:
+                return False
+            for y in adj[gj]:
+                if y in T or y in F or y in groups[gj]:
                     continue
-                cnt = Counter()
-                for z in nog[y]:
-                    if z not in F:
-                        for gj in owner[z]:
-                            cnt[gj] += 1
-                for gj, m in cnt.items():
-                    if y in groups[gj] or any(z in T for z in groups[gj]):
-                        continue
-                    if m == sum(1 for z in groups[gj] if z not in F):
-                        F.add(y)
-                        changed = True
-                        for gi in owner[y]:
-                            if any(z in T for z in groups[gi]):
-                                continue
-                            left = [z for z in groups[gi] if z not in F]
-                            if not left:
+                if all(z in nog[y] for z in left):
+                    if y in T:
+                        return False
+                    F.add(y)
+                    for gi in owner[y]:
+                        if any(z in T for z in groups[gi]):
+                            continue
+                        rest = [z for z in groups[gi] if z not in F]
+                        if not rest:
+                            return False
+                        if len(rest) == 1:
+                            before = set(F)
+                            if not assign(T, F, rest[0]):
                                 return False
-                            if len(left) == 1 and not assign(T, F, left[0]):
-                                return False
-                        break
+                            for x in F - before:
+                                for gk in owner[x]:
+                                    if gk not in seen:
+                                        seen.add(gk)
+                                        queue.append(gk)
+                        if gi not in seen:
+                            seen.add(gi)
+                            queue.append(gi)
         return True
 
-    def rec(T, F):
+    def rec(T, F, done=False):
         stats['nodes'] += 1
-        if not ac(T, F):
+        if not done and not ac(T, F):
             return None
         best = None
         for gi, g in enumerate(groups):
@@ -131,8 +148,8 @@ def solve(cnf, dec):
             return T
         for l in best[1]:
             T2, F2 = set(T), set(F)
-            if assign(T2, F2, l):
-                out = rec(T2, F2)
+            if assign(T2, F2, l) and ac(T2, F2, {gk for x in F2 - F for gk in owner[x]}):
+                out = rec(T2, F2, True)
                 if out is not None:
                     return out
         return None
@@ -159,7 +176,7 @@ def main():
     import experiments.claude_v93_cdcl_slice as V93
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
-    for n in (4, 6, 8, 9, 10):
+    for n in (4, 6, 8, 9, 10, 11, 12):
         for kk in (0, 1):
             rng = random.Random(f'ar4:{n}:{kk}')
             g = AQ4.latin(n, rng)

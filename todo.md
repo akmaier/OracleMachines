@@ -228,7 +228,7 @@ Added by Opus under the rolling-reserve rule after AI1–AI12. One falsifiable c
 | AN9 | Golomb rulers continued: m = 10 (L = 55 SAT, L = 54 UNSAT) — SAT by AM3's branch and bound within 60 s, UNSAT by CDCL with a checked RUP proof within 600 s. | Per instance: method, CPU, verdict. | In progress · 2026-12-17 · base `1e278e840` · `experiments/claude_an9_golomb10.py` |
 | AN10 | **SAT recovery.** AJ4's W(4, 6) n = 72 colouring by unrestricted search with a larger budget (V89 and probsat, 600 s each), checked on the blinded source; the first budget that finds one. | Per arm: result, CPU. | Ready |
 | AN11 | **Untouched family.** Normal magic squares (no file mentions them; none of order 2, squares of every order ≥ 3): the union decides orders 2–5 with a one-hot cell encoding and sum constraints by sequential counters, up to a first miss. Protocol frozen first. | Per order: result, route, CPU, replay. | In progress · 2026-12-17 · base `be7b9a3bf` · `experiments/claude_an11_magic.py`; manifest committed before evaluation |
-| AN12 | AM11 follow-up: layer-varying chains whose layers preserve no common subspace (generic A_j) have reachable sets of size 2^s; the linear rule still decides them (UNSAT only when the end clauses cover the whole affine hull), and its CPU stays polynomial. | Panel s = 12–20, outcomes, CPU. | Ready |
+| AN12 | AM11 follow-up: layer-varying chains whose layers preserve no common subspace (generic A_j) have reachable sets of size 2^s; the linear rule still decides them (UNSAT only when the end clauses cover the whole affine hull), and its CPU stays polynomial. | Panel s = 12–20, outcomes, CPU. | In progress · 2026-12-17 · base `43fadc232` · `experiments/claude_an12_generic_chain.py` |
 
 
 

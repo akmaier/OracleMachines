@@ -6,7 +6,7 @@ Task (todo.md AN8): a portfolio of the day's routes in front of the union, on al
 
 - **More decisions.** On the 10 families with complete union records, union + portfolio decides 86 against the union's 79. The portfolio also decides all 120 XOR-chain sources (AD4, AK2), for which the union is not recorded except AK5's 17 known misses.
 - **Wrong answers:** 0.
-- **Decline time.** The portfolio declines on 57 sources, and 2 of them exceed 0.2 s: the AK4 queens source `c83fedb2006f6801` at 0.225 s and AM4's n = 7 knight's tour at 0.34 s. Both are spent in the TabuCol route's structure recovery, or the parity route's width test, on large sources. The maximum is 0.34 s.
+- **Decline time.** The portfolio declines on 57 sources, and 2 of them exceed 0.2 s: the AK4 queens source `c83fedb2006f6801` at 0.225 s and AM4's n = 7 knight's tour at 0.34 s. Both are large sources, where the time is spread over the route chain; the per-route split was not recorded. The maximum is 0.34 s.
 
 ## Protocol (`experiments/claude_an8_portfolio.py`, frozen before the run)
 

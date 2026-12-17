@@ -121,9 +121,45 @@ def run(i, work):
                 cnf_sha256=cert['cnf_sha256'], cert_sha256=hashlib.sha256(Path(str(base) + '.cert.json').read_bytes()).hexdigest())
 
 
+def blinded(i, work):
+    """AH4's blinded source for M_i with i - 1 colours (AC17.blind, seed 'ah4:blind:<canonical sha256>'), its sha256
+    compared with AH4's manifest, and the certificate mapped through the same signed permutation (fresh definition
+    variables lie above the source's variables and keep their numbers); checked by v13's CLI. Clause and literal order
+    of the blinded file do not matter to v13."""
+    import random
+    import experiments.claude_ac17_lineages as AC17
+    t0 = time.process_time()
+    cnf, defs, proof = certificate(i)
+    canon = AC17.dimacs(cnf)
+    ch = hashlib.sha256(canon).hexdigest()
+    raw = AC17.dimacs(AC17.blind(cnf, f'ah4:blind:{ch}'))
+    man = json.loads(Path('experiments/results/ah4-mycielski/manifest.json').read_text())
+    entry = next(m for m in man if m['canonical_sha256'] == ch)
+    rng = random.Random(f'ah4:blind:{ch}')                 # AC17.blind's draws, in its order
+    n = max(abs(l) for c in cnf for l in c)
+    perm = list(range(1, n + 1))
+    rng.shuffle(perm)
+    sg = {v: rng.choice((1, -1)) for v in range(1, n + 1)}
+    f = lambda l: sg[abs(l)] * perm[abs(l) - 1] * (1 if l > 0 else -1) if abs(l) <= n else l
+    cert = dict(format='oracle-cert-13', kind='extended_rup', cnf_sha256=hashlib.sha256(raw).hexdigest(),
+                defs=[[y, op, [f(l) for l in lits]] for y, op, lits in defs], proof=[[f(l) for l in c] for c in proof])
+    t1 = time.process_time()
+    base = Path(work) / entry['name']
+    base.with_suffix('.cnf').write_bytes(raw)
+    Path(str(base) + '.cert.json').write_text(json.dumps(cert))
+    p = subprocess.run([sys.executable, '-c', 'import resource, subprocess, sys; '
+                        'r = subprocess.run([sys.executable, "verifier/verify_certificate_v13.py", sys.argv[1]], capture_output=True, text=True); '
+                        'u = resource.getrusage(resource.RUSAGE_CHILDREN); print(r.stdout.strip(), round(u.ru_utime + u.ru_stime, 3))',
+                        str(base) + '.cert.json'], capture_output=True, text=True)
+    verdict, cli_cpu = p.stdout.rsplit(' ', 1)
+    return dict(graph=f'M{i}', source=entry['name'], manifest_sha256_match=hashlib.sha256(raw).hexdigest() == entry['sha256'],
+                map_cpu=round(t1 - t0, 3), cli=verdict, cli_cpu=float(cli_cpu))
+
+
 def tamper(work):
     """v13 must reject: a stale definition variable, a literal over a later variable, a dropped lemma, a source clause
-    removed (M6 without one edge clause stays 5-colourable? no -- it only weakens; the certificate must then fail)."""
+    flipped, and one edge clause removed from the source (the certificate uses it). Dropping a single lemma may be
+    accepted: some lemmas are redundant for RUP (reported, not a soundness issue)."""
     cnf, defs, proof = certificate(6)
     cl = [tuple(c) for c in cnf]
     out = {}
@@ -146,10 +182,13 @@ def main(work):
     rows = [run(i, work) for i in range(3, 8)]
     for r in rows:
         print(json.dumps(r), flush=True)
+    b = [blinded(i, work) for i in (3, 4, 5, 6)]
+    for r in b:
+        print(json.dumps(r), flush=True)
     t = tamper(work)
     print(json.dumps(t, indent=1))
     import os
-    s = dict(rows=rows, tamper=t, load=os.getloadavg())
+    s = dict(rows=rows, blinded=b, tamper=t, load=os.getloadavg())
     (OUT / 'run.json').write_text(json.dumps(s, indent=1))
 
 

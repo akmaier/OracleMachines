@@ -132,19 +132,21 @@ def hint_fast(clauses, defs, proof):
             H = antecedents(inconsistent[0], frozenset(li(l) ^ 1 for l in Cu))
         else:
             mark = len(trail)
-            taut = False
+            true0 = next((li(l) for l in Cu if val[li(l)] == 1), None)
+            if true0 is not None:
+                # a literal already true at level 0: the checker assumes it false, and its level-0 reason clause is then
+                # the conflict (its other literals false via their own reasons)
+                H = antecedents(reason[true0], frozenset(li(l) ^ 1 for l in Cu))
+                out.append([list(C), H])
+                if C:
+                    lits_of[nid] = [li(l) for l in Cu]
+                    add(nid, Cu)
+                nid += 1
+                continue
             for l in Cu:
                 x = li(l)
-                if val[x] == 1:
-                    taut = True                     # a literal already true at level 0: not RUP-shaped; handled below
-                    break
                 if val[x] == 0:
                     assign(x ^ 1, 0)
-            if taut:
-                while len(trail) > mark:
-                    x = trail.pop()
-                    val[x] = val[x ^ 1] = 0
-                raise AssertionError(f'line has a literal true at level 0: {C}')
             k = propagate(mark)
             if k is None:
                 raise AssertionError(f'line not RUP: {C}')

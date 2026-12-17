@@ -13,7 +13,7 @@ generated counts for M3–M8.
   |---|---|---|---|
   | definitions / lines | 3,920 / 16,051 | 26,340 / 126,289 | 192,360 / 1,009,744 |
 
-- Every lemma pattern is RUP on the generic neighbourhood for k = 2–12 colours and every apex colour: 34,800 pattern lines, 0 failures.
+- Every lemma pattern is RUP on the generic neighbourhood for k = 2–12 colours and every apex colour: 29,337 pattern lines, 0 failures.
 - The base and the level closure are RUP.
 - With the uniformity argument below, AI8's construction refutes M_i with i − 1 colours for every i ≥ 2.
 
@@ -46,7 +46,13 @@ It then adds one closing line. So
 
 The graph sizes n_i and e_i also match AH4's `mycielski(i)` for i = 2–8.
 
-**Growth.** L(i) is about (i − 1)! · 3^i, so it grows as 2^(O(i log i)) = n^(O(log log n)) in the vertex count n = n_i. The certificate is quasi-polynomial in the graph, not polynomial:
+**Growth.** Unrolling the recursion gives L(i) = (i − 1)! · Σ_j g(j)/(j − 1)!, where g(j) is the level's own lines. The sum converges, because the factorial beats g's 3^j. So L(i) = Θ((i − 1)!):
+
+| i | 8 | 10 | 12 | 14 |
+|---|---|---|---|---|
+| L(i) / (i − 1)! | 200.3 | 217.7 | 220.2 | 220.5 |
+
+With i ≈ log₂ n, this is 2^(Θ(i log i)) = n^(Θ(log log n)) in the vertex count n = n_i. The certificate is quasi-polynomial in the graph, not polynomial:
 
 | i | L(i) |
 |---|---|
@@ -104,4 +110,4 @@ AK1 is **confirmed**:
 
 - AI8's certificate has exactly D(i) definitions and L(i) lines, which match the generated certificates for M3–M8.
 - Every line pattern is RUP for every level and every number of colours.
-- So the construction gives a checked refutation of M_i with i − 1 colours for all i ≥ 2. Its size is quasi-polynomial: about (i − 1)!·3^i lines.
+- So the construction gives a checked refutation of M_i with i − 1 colours for all i ≥ 2. Its size is quasi-polynomial: about 220·(i − 1)! lines.

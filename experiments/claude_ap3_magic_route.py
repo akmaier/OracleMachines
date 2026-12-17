@@ -31,12 +31,33 @@ import time
 OUT = Path('experiments/results/ap3-magic-route')
 
 
+def lux(n):
+    """Conway's LUX method for n = 4m + 2 (m >= 1) -- added for AQ8."""
+    import experiments.claude_ao3_magic_constructions as AO3
+    k = n // 2
+    m = (k - 1) // 2
+    S = AO3.siamese(k)
+    P = [['L'] * k for _ in range(m + 1)] + [['U'] * k] + [['X'] * k for _ in range(k - m - 2)]
+    P[m][m], P[m + 1][m] = 'U', 'L'
+    g = [[0] * n for _ in range(n)]
+    for i in range(k):
+        for j in range(k):
+            b = 4 * (S[i][j] - 1)
+            blk = {'L': [[b + 4, b + 1], [b + 2, b + 3]], 'U': [[b + 1, b + 4], [b + 2, b + 3]], 'X': [[b + 1, b + 4], [b + 3, b + 2]]}[P[i][j]]
+            for a in range(2):
+                for c in range(2):
+                    g[2 * i + a][2 * j + c] = blk[a][c]
+    return g
+
+
 def construct(n):
     import experiments.claude_ao3_magic_constructions as AO3
     if n % 2:
         return AO3.siamese(n)
     if n % 4 == 0:
         return AO3.doubly_even(n)
+    if n >= 6:
+        return lux(n)                                   # n = 2 mod 4 (AQ8)
     return None
 
 

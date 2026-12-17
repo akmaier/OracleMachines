@@ -13,7 +13,7 @@ residual.
 
 Both are within 120 s. A lex-leader reflection predicate barely helps: CDCL takes 2.05 s instead of 3.02 s, and 32.6 s instead of 35.0 s. So the v13 justification of the mirrored ruler was not built; it would need the mirrored counter registers re-derived, a counting-equivalence proof.
 
-**Why the union missed m = 8, L = 33 at 10 s (AL4)** although plain V89 needs only 3 s: the union shares its clock among structural routes before and beside CDCL. Its CDCL component also runs v67's search variant, and the load was about 22.
+**Why the union missed m = 8, L = 33 at 10 s (AL4)** although plain V89 needs only 3 s: most likely because the union shares its 10 s clock among its routes, and the load was about 22. Its per-route time split was not measured here.
 
 ## Protocol (`experiments/claude_am2_golomb_unsat.py`, frozen before the run)
 

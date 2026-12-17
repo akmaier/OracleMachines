@@ -1,0 +1,87 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 2,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec17-review/recount.json",
+      "sha256": "cb14177f9ca29ddfc6850b86a539fc64643d50e5f2e94d707025abda21d1837b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec17-review/ag1.jsonl",
+      "sha256": "046b0d3b851bf7e7db6b022d889702ffbfa8a2cdb902cd9442d888f0a248f851"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec17-review/ac17.jsonl",
+      "sha256": "6747e9f949a8b624c578e1d870eca94fcbcb46771225c945a29fb4682629e14d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec17-review/checks.json",
+      "sha256": "a3c0b06508c365026c359810f6aad25b2bd7bf51befcdf5c82cb7bc7a337bc79"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec17-review/verify_archive.py",
+      "sha256": "3c5f3a8e4525bf2d280bde0a4f4295dca7981d7202300a7edecf3943fd65419f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec17-review/replay.py",
+      "sha256": "24bf57a3e3724eabe5ba352661a3e96c3f85ab4d40f848a88df6f52139f6467f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec17-review/recount.py",
+      "sha256": "05c0e091a2b98a42fd26477a845ecd3fac987bc70ec91128a79b461dc0f93235"
+    },
+    {
+      "path": "research/opus-results/2026-12-17-daily-review.md",
+      "sha256": "be2c7e9ced280ecd0b1acd0ab93fc95c9303062c5ce169f6ff094d710b83cdb0"
+    }
+  ],
+  "experiment_counts": {
+    "c4_c5_memberships_after_longer_runs": 34,
+    "pebbling_historical_residual": 5,
+    "pebbling_review_joint_timeouts": 4,
+    "pebbling_review_shared_decisions": 1,
+    "repeated_exclusive_decisions": 0,
+    "reviewed_disagreements": 4,
+    "separately_verified": {
+      "cert": 2,
+      "false_models_rejected": 7,
+      "model": 7,
+      "timeout_receipts": 14
+    },
+    "w6_worker_paired": {
+      "baseline_only": [
+        "02401",
+        "02870"
+      ],
+      "both": 11,
+      "by_arm": {
+        "v7k23": 13,
+        "v7k23t": 12,
+        "v7k25": 13
+      },
+      "candidate_only": [
+        "02807",
+        "02903"
+      ],
+      "neither": 26,
+      "three_arm_remainder": 26,
+      "three_arm_union": 15,
+      "union_truth": {
+        "SAT": 7,
+        "UNSAT": 8
+      }
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "The 41-source comparison is a ledger recount. All four historically discordant W6 inputs and the five AC17 residuals were rerun. Worker CPU and external verification are separate.",
+  "pages": 451,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "0c3546c988435b088d4fb2071fbd770f390bc0f8",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    443
+  ]
+}

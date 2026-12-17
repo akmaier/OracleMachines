@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 16 December 2026}
+\date{8 November 2026; publication revision 17 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a1bc459f}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{0c3546c9}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24029,6 +24029,50 @@ comparator. The structural rule still describes how layer relations
 compose. Its mathematical description and its marginal contribution
 to this portfolio answer different questions.
 \href{https://github.com/akmaier/OracleMachines/blob/a1bc459f/research/opus-results/2026-12-16-noon-review.md}{Partition audit, complete W6 complement and mixed-chain comparison.}
+
+\subsection{Equal W6 counts conceal different sources}
+
+On the 41 W6 sources that timed out in the earlier run, a second
+experiment recorded 13 checked decisions each for the frozen baseline
+(v7k23) and the candidate (v7k25). Eleven successes were shared.
+Each arm alone accounted for two others, and neither arm decided the
+remaining 26. A third archived arm added no source to the union of 15.
+That union pools separate runs, each with its own ten-second CPU budget.
+
+We regenerated all four sources on which the first two arms disagreed.
+Each generated file matched its archived digest. On the two earlier
+candidate-only SAT inputs, the candidate again supplied models for all
+243,200 and 336,320 original clauses. The baseline also found models
+for both. Of the two earlier baseline-only inputs, both arms supplied
+checked refutations for one and both timed out on the other.
+Thus none of the four exclusive decisions repeated in this comparison.
+Only these four inputs were retimed. Ten seconds bounded each worker.
+Independent witness replay was additional.
+\href{https://github.com/akmaier/OracleMachines/blob/0c3546c9/research/opus-results/2026-12-17-daily-review.md}{Matched W6 outcomes and reviewer timings.}
+
+\subsection{Replaying the five previous pebbling timeouts}
+
+The archived Langford and pebbling comparison recorded 19 checked
+decisions on 24 sources for each of three policies, with the same five
+timeouts. We reproduced the entire manifest and applied the three frozen
+policies to those five original inputs. Every policy produced a valid
+model for the satisfiable height-48 pebbling input. The worker costs
+were 8.47 to 8.54 CPU seconds, and the models satisfied all 9,120
+original clauses. All three policies again timed out on the satisfiable
+height-64 input and on the unsatisfiable inputs of heights 32, 48 and 64.
+This is one source shared by three policies, with four joint timeouts
+in the five-source replay. The other 19 inputs retain their historical
+measurements.
+
+A separate deadline check concerned recognition of the chain cell C5.
+In the original records, 28 inputs were known to belong to both C4 and
+C5. On six further inputs, declining recognition and expiration of the
+five-second C5 timer were recorded identically. We reproduced the timer
+ambiguity and matched all six source IDs to the longer experiments.
+Each had a recorded C5 acceptance within sixty seconds. All six were
+already in C4 under the ordered dispatch. This changes the measured
+overlap while preserving their assignments and decisions.
+\href{https://github.com/akmaier/OracleMachines/tree/0c3546c9/experiments/results/cnf-opus-dec17-review}{Source bytes, returned artifacts, timer control and replay commands.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

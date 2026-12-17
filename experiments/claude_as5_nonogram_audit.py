@@ -1,0 +1,55 @@
+"""AS5: complement audit -- AR8's nonogram route on all panel sources (AN8's 220 + AO4, AO11, AN11, AP4, AQ4, AR4),
+one 10 s slice each (AN8.slice_); prediction: fires only on AP4's solvable members, 0 wrong, declines under 0.1 s
+except on inputs over 100k clauses.
+Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_as5_nonogram_audit
+Written by Opus (Claude Opus 5.5) for todo.md task AS5.
+"""
+from collections import Counter, defaultdict
+import importlib
+import json
+from multiprocessing import Pool
+import os
+from pathlib import Path
+
+OUT = Path('experiments/results/as5-nonogram-audit')
+EXTRA = [('AO4', 'experiments.claude_ao4_sudoku', 'ao4', 'ao4-sudoku'),
+         ('AO11', 'experiments.claude_ao11_costas', 'ao11', 'ao11-costas'),
+         ('AN11', 'experiments.claude_an11_magic', 'an11', 'an11-magic'),
+         ('AP4', 'experiments.claude_ap4_nonogram', 'ap4', 'ap4-nonogram'),
+         ('AQ4', 'experiments.claude_aq4_skyscrapers', 'aq4', 'aq4-skyscrapers'),
+         ('AR4', 'experiments.claude_ar4_futoshiki', 'ar4', 'ar4-futoshiki')]
+
+
+def one(item):
+    import experiments.claude_am9_route_matrix as AM9
+    import experiments.claude_an8_portfolio as AN8
+    import experiments.claude_ar8_nonogram_route as AR8
+    cnf, name, truth = AM9.load(item)
+    res, cpu = AN8.slice_(AR8.route, cnf)
+    return dict(family=item['family'], name=name, truth=bool(truth), clauses=len(cnf), result=res, cpu=round(cpu, 4))
+
+
+def main():
+    import experiments.claude_an8_portfolio as AN8
+    OUT.mkdir(parents=True, exist_ok=True)
+    items = AN8.items()
+    for fam, mod, tag, res in EXTRA:
+        for meta, _ in importlib.import_module(mod).instances():
+            items.append(dict(family=fam, meta=meta, truth=meta['truth'], mod=mod, tag=tag, res=res))
+    with Pool(3) as pool:
+        rows = pool.map(one, items, chunksize=2)
+    fired = [r for r in rows if r['result'] in ('SAT', 'UNSAT')]
+    dec = [r for r in rows if r not in fired]
+    s = dict(load=os.getloadavg(), sources=len(rows), fired=dict(Counter(f"{r['family']}:{r['result']}" for r in fired)),
+             wrong=sum((r['result'] == 'SAT') != r['truth'] for r in fired),
+             decline_max_small=max(r['cpu'] for r in dec if r['clauses'] <= 100_000),
+             declines_over_0_1s_small=[(r['family'], r['clauses'], r['cpu']) for r in dec if r['clauses'] <= 100_000 and r['cpu'] > 0.1],
+             declines_large=[(r['family'], r['clauses'], r['cpu']) for r in dec if r['clauses'] > 100_000],
+             by_family={f: dict(c) for f, c in sorted(((f, Counter(r['result'] for r in rows if r['family'] == f)) for f in {r['family'] for r in rows}))})
+    (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    (OUT / 'run.json').write_text(json.dumps(s, indent=1))
+    print(json.dumps(s, indent=1))
+
+
+if __name__ == '__main__':
+    main()

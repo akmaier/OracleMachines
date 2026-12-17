@@ -59,7 +59,7 @@ Results are in `experiments/results/al8-clique-route/` (`run.json`, `run.jsonl`)
 | AK11 random G(n, 0.45) | 20 | 7 | 7 | 0 |
 | **all** | **36** | **9** | **9 (36 / 36 as predicted)** | **0** |
 
-**On the random graphs,** the route refutes the χ − 1 colouring wherever ω = χ (G2, G3, G5, G6, G8, G9 and one more). It declines where ω < χ, for example G4 and G7 with ω = 4 and χ = 5. Those are exactly the instances whose refutation needs more than a clique.
+**On the random graphs,** the route refutes the χ − 1 colouring wherever ω = χ (G1, G2, G3, G5, G6, G8, G9). It declines the three where ω < χ: G0 (ω = 3, χ = 4), G4 and G7 (ω = 4, χ = 5). Those are exactly the instances whose refutation needs more than a clique.
 
 ## Conclusion
 

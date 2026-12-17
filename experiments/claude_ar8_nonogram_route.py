@@ -9,6 +9,10 @@ Decoding (literal space only):
      literal can pass test 1, and a cell clause (-cell v blacks) can pass the at-most-one test, but its members do not
      fix one common cell set; a unit clause of a forced cell can pass, but fixes a cell set of another size.) Kept are
      the lines whose cell set has the most common size (the board width); no variable may lie in two of them.
+     (AT12, before the width filter: a candidate is dropped when one of its fixed variables is a member of a
+     multi-member candidate -- fixed variables are cells and cells are never members of a true line; and when decoding
+     declines, unit propagation alone is tried: a full, clause-checked assignment is answered SAT -- boards where every
+     line has one placement.)
 Line solving (AQ3, on tables instead of clues): per line keep the placements consistent with the known cells, fix the
 cells on which all agree, repeat to a fixpoint, branch on the first open cell (true first) and recurse.
 Model: the cells' values; per line the placement equal to the solved line true, the others false; every clause
@@ -51,6 +55,10 @@ def decode(cnf):
         if not cells or any(sorted(t) != cells for t in tabs) or len({tuple(sorted(t.items())) for t in tabs}) != len(tabs):
             continue                             # not a line: its members do not fix one cell set with distinct rows
         lines.append((cells, list(c), tabs))
+    if not lines:
+        return None, 'no lines'
+    members = {abs(l) for _, g, _ in lines if len(g) > 1 for l in g}      # AT12: fixed variables are cells, and cells
+    lines = [ln for ln in lines if not (set(ln[0]) & members)]           # are never members of a multi-member line
     if not lines:
         return None, 'no lines'
     width = Counter(len(cs) for cs, _, _ in lines).most_common(1)[0][0]
@@ -97,12 +105,35 @@ def solve(lines):
     return rec({}), stats
 
 
+def up_model(cnf):
+    """the assignment unit propagation forces, if it assigns every variable and satisfies every clause (AT12)."""
+    val, changed = {}, True
+    while changed:
+        changed = False
+        for c in cnf:
+            if any(val.get(abs(l)) == (l > 0) for l in c):
+                continue
+            free = [l for l in c if abs(l) not in val]
+            if not free:
+                return None
+            if len(free) == 1:
+                val[abs(free[0])] = free[0] > 0
+                changed = True
+    nv = {abs(l) for c in cnf for l in c}
+    if set(val) != nv or not all(any(val[abs(l)] == (l > 0) for l in c) for c in cnf):
+        return None
+    return val
+
+
 def route(cnf):
     cnf = [tuple(c) for c in cnf]
     if () in cnf:
         return 'declined', 'empty clause'
     lines, why = decode(cnf)
     if lines is None:
+        up = up_model(cnf)                       # AT12: boards where every line has one placement are fixed by units
+        if up is not None:
+            return 'SAT', dict(by='unit propagation')
         return 'declined', why
     val, stats = solve(lines)
     if val is None:

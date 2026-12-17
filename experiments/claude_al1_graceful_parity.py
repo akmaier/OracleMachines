@@ -91,13 +91,16 @@ class Builder:
                 self.derive([-v if b else v for v, b in zip(vs, bits)], splits)
 
 
-def certificate(n):
+def certificate(n, cnf=None, xl=None, yl=None):
+    """AK12's canonical source by default; with cnf / xl / yl (literal of vertex v label a, of edge e label d, edges
+    e = (e, e + 1 mod n)) the same certificate over another presentation (AL10's route)."""
     import experiments.claude_ak12_graceful_cycles as AK12
-    cnf = AK12.graceful_cycle(n)
+    if cnf is None:
+        cnf = AK12.graceful_cycle(n)
     L = n + 1
-    x = lambda v, a: v * L + a + 1
-    y = lambda e, d: n * L + e * n + d
-    B = Builder(cnf, n * L + n * n)
+    x = xl or (lambda v, a: v * L + a + 1)
+    y = yl or (lambda e, d: n * L + e * n + d)
+    B = Builder(cnf, max(abs(l) for c in cnf for l in c))
     odd_l = [a for a in range(L) if a % 2]
     even_l = [a for a in range(L) if a % 2 == 0]
     O = [d for d in range(1, n + 1) if d % 2]

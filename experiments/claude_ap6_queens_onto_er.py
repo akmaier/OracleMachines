@@ -10,7 +10,8 @@ pigeon):
 After the last step (1 hole, 2 pigeons) the line G follows by unit propagation. 3 C(m, 2)(m - 1) + m lines per step,
 about 830 per (row, colour). Everything else is AN7's certificate unchanged (class, cover, disjoint, exact cover);
 checked by verifier/verify_certificate_v13_array.py's check_extended.
-Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ap6_queens_onto_er
+Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_ap6_queens_onto_er [hinted]
+('hinted': AN6's hint_fast on the same certificate, checked by verify_certificate_v13_hints.check_hinted -> hinted.json)
 Written by Opus (Claude Opus 5.5) for todo.md task AP6.
 """
 from collections import Counter
@@ -130,5 +131,20 @@ def main():
     print(json.dumps(out, indent=1))
 
 
+def hinted():
+    import experiments.claude_an6_fast_hints as AN6
+    import verify_certificate_v13_hints as V13H
+    cnf, defs, proof, info = certificate()
+    cl = [tuple(c) for c in cnf]
+    t = time.process_time()
+    hp = AN6.hint_fast(cl, defs, proof)
+    gen = time.process_time() - t
+    t = time.process_time()
+    r = V13H.check_hinted(cl, dict(defs=defs, proof=hp))
+    out = dict(lines=len(proof), gen_cpu=round(gen, 2), hinted=r, check_cpu=round(time.process_time() - t, 2), load=os.getloadavg())
+    (OUT / 'hinted.json').write_text(json.dumps(out, indent=1, default=str))
+    print(json.dumps(out, default=str))
+
+
 if __name__ == '__main__':
-    main()
+    hinted() if sys.argv[1:] == ['hinted'] else main()

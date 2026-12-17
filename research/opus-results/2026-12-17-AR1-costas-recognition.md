@@ -41,7 +41,7 @@ Results are in `experiments/results/ar1-costas-recognition/run.json`. Load avera
 
 | n | clauses | recognition | rows / columns correct | full route |
 |---|---|---|---|---|
-| 4–13 | see run.json | ≤ 0.07 s | ✓ | SAT for 4, 5, 6, 9, 10, 11, 12 |
+| 4–13 | 152–31k | ≤ 0.07 s | ✓ | SAT for 4, 5, 6, 9, 10, 11, 12 |
 | 14–18 | 37k–80k | 0.07–0.22 s | ✓ | SAT, 0.14–0.28 s |
 | 19, 20 | 100k, 123k | 0.30, 0.37 s | ✓ | no construction (19 + 1 = 20 not prime; 19 + 2 = 21 not prime) |
 

@@ -43,6 +43,32 @@ def costas_of(n):
 
 def route(cnf):
     cnf = [tuple(c) for c in cnf]
+    rec = recognize(cnf)
+    if rec[0] == 'declined':
+        return rec
+    n, owner, pairs_of, rowg, colg, ri, corder = rec
+    pi = costas_of(n)
+    if pi is None:
+        return 'declined', f'no construction for order {n}'
+    ci = {g: i for i, g in enumerate(corder)}
+    val = {}
+    for l in owner:
+        i, v = ri[rowg(l)], ci[colg(l)]
+        val[abs(l)] = (pi[i] == v) == (l > 0)
+    for z, prs in pairs_of.items():
+        a, b = prs[0]
+        i1, i2 = ri[rowg(a)], ri[rowg(b)]
+        v1, v2 = ci[colg(a)], ci[colg(b)]
+        if i1 > i2:
+            i1, i2, v1, v2 = i2, i1, v2, v1
+        dx, dy = i2 - i1, v2 - v1
+        val[abs(z)] = (pi[i1 + dx] - pi[i1] == dy) == (z > 0)
+    ok = all(any(val.get(abs(l), False) == (l > 0) for l in c) for c in cnf)
+    return ('SAT' if ok else 'declined'), (dict(order=n) if ok else 'constructed model fails a clause (e.g. prefix units)')
+
+
+def recognize(cnf):
+    """steps 1-3: ('declined', why) or (n, owner, pairs_of, rowg, colg, row index, column order) -- split out for AR1."""
     w = Counter(len(c) for c in cnf)
     cand = [k for k, v in w.items() if k >= 4 and v == 2 * k]
     if not cand:
@@ -136,25 +162,7 @@ def route(cnf):
                 break
     if corder is None:
         return 'declined', 'column order'
-    pi = costas_of(n)
-    if pi is None:
-        return 'declined', f'no construction for order {n}'
-    ci = {g: i for i, g in enumerate(corder)}
-    val = {}
-    for l in owner:
-        i, v = ri[rowg(l)], ci[colg(l)]
-        val[abs(l)] = (pi[i] == v) == (l > 0)
-    for z, prs in pairs_of.items():
-        a, b = prs[0]
-        i1, i2 = ri[rowg(a)], ri[rowg(b)]
-        v1, v2 = ci[colg(a)], ci[colg(b)]
-        if i1 > i2:
-            i1, i2, v1, v2 = i2, i1, v2, v1
-        dx, dy = i2 - i1, v2 - v1
-        val[abs(z)] = (pi[i1 + dx] - pi[i1] == dy) == (z > 0)
-    ok = all(any(val.get(abs(l), False) == (l > 0) for l in c) for c in cnf)
-    return ('SAT' if ok else 'declined'), (dict(order=n) if ok else 'constructed model fails a clause (e.g. prefix units)')
-
+    return n, owner, pairs_of, rowg, colg, ri, corder
 
 def main():
     import experiments.claude_ac17_lineages as AC17

@@ -5,6 +5,9 @@ clauses are given by source line numbers instead of literal lists:
   pigeon_lines   [i, ...]          replaces 'pigeons'
   local_lines    [i, ...] per hole replaces 'local'
 (line numbers count the body lines after the 'p cnf' line, from 0). Every other field is oracle-cert-4's.
+Optional (AM8): 'pigeon_override' and, per hole, 'local_override' -- {"k": [literals], ...} giving the k-th pigeon /
+local clause's literals in the certificate's own order; each override must have exactly the literal set of its named
+line (repeats allowed), so it names the same source clause; the expansion then uses the override's list.
 Meaning: the certificate stands for the oracle-cert-4 certificate obtained by replacing each line number with the
 clause on that line; it is accepted iff that expansion is accepted by verify_certificate_v4.py, under one layout
 condition on the source (else REJECT 'layout'): header lines start with c / p, the body has only the bytes 0-9, '-',
@@ -139,6 +142,13 @@ def check(raw, cert):
     if not isinstance(holes, list):
         return False, 'holes'
     pigeons = body.lists(pk)
+    po = cert.get('pigeon_override') or {}
+    if not isinstance(po, dict):
+        return False, 'pigeon_override'
+    for key, lst in po.items():
+        if not (key.isdigit() and int(key) < len(pigeons) and isinstance(lst, list) and lst and set(lst) == set(pigeons[int(key)])):
+            return False, 'bad pigeon override'
+        pigeons[int(key)] = list(lst)
     index = None
     seen = set()
     for p in pigeons:
@@ -155,6 +165,18 @@ def check(raw, cert):
             return False, f'hole {i}: bad local line'
         ks_.append(k)
 
+    for i, h in enumerate(holes):
+        ov = h.get('local_override') or {}
+        if not isinstance(ov, dict):
+            return False, f'hole {i}: local_override'
+        if ov:
+            loc = body.lists(ks_[i])
+            for key, lst in ov.items():
+                if not (key.isdigit() and int(key) < len(loc) and isinstance(lst, list) and lst and set(lst) == set(loc[int(key)])):
+                    return False, f'hole {i}: bad local override'
+                loc[int(key)] = list(lst)
+            cache[i] = loc
+
     def local_of(i):
         if i not in cache:
             cache[i] = body.lists(ks_[i])
@@ -162,8 +184,11 @@ def check(raw, cert):
 
     def canon(i, signed):
         if signed:
-            f = body.canon_signed(holes[i]['lits'], ks_[i])
-            return f if f is not None else V4F.canon_flat(holes[i]['lits'], local_of(i))
+            if not holes[i].get('local_override'):
+                f = body.canon_signed(holes[i]['lits'], ks_[i])
+                if f is not None:
+                    return f
+            return V4F.canon_flat(holes[i]['lits'], local_of(i))
         return V1.canon(holes[i]['lits'], local_of(i))
     covered, total, canons = set(), 0, {}
     for i, h in enumerate(holes):

@@ -5,7 +5,8 @@ of [clause, hints]: every line names, in order, the clauses its RUP step uses (L
 clauses in file order are 1 .. m, then the definition clauses in the order def_clauses lists them, then each proof line
 in order (the line's own id is the next one).
 Check of a line [C, H]: start from the assignment making every literal of C false; for each id h in H in order, the
-clause with id h must not be satisfied, and must have exactly one unassigned literal (which is then set true) or none
+clause with id h must not be satisfied, and must have exactly one unassigned literal -- a literal repeated in the clause
+counts once -- (which is then set true) or none
 (a conflict, which ends the line's check successfully); a line whose hints end without a conflict is rejected. An
 accepted line is added with the next id. The proof must contain the empty clause.
 Soundness: each accepted line is RUP over the clauses with smaller ids (the hinted steps are unit propagations of them),
@@ -51,7 +52,7 @@ def check_hinted(clauses, cert):
                 for l in db[h]:
                     a = val.get(abs(l))
                     if a is None:
-                        if unit is not None:
+                        if unit is not None and unit != l:      # a repeated literal counts once
                             return False, f'line {li}: hint {h} is not unit'
                         unit = l
                     elif a == (l > 0):

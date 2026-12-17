@@ -25,7 +25,7 @@ OUT = Path('experiments/results/al7-hinted-v13')
 
 def hint(clauses, defs, proof):
     extra, _ = V13.def_clauses(clauses, defs)
-    db = [None] + [list(c) for c in clauses] + extra
+    db = [None] + [list(dict.fromkeys(c)) for c in clauses] + [list(dict.fromkeys(c)) for c in extra]   # repeated literals once
     occ = defaultdict(list)
     for i in range(1, len(db)):
         for l in db[i]:
@@ -91,7 +91,7 @@ def hint(clauses, defs, proof):
         H = sorted(need, key=lambda r: pos[next(abs(l) for l in db[r] if reason.get(abs(l)) == r)]) + [conflict]
         out.append([list(C), H])
         if C:
-            db.append(list(C))
+            db.append(list(dict.fromkeys(C)))
             for l in C:
                 occ[l].append(len(db) - 1)
             if len(C) == 1:

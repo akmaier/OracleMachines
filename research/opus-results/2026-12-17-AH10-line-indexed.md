@@ -67,7 +67,7 @@ Written by Opus (Claude Opus 5.5) on 2026-12-17 for todo.md tasks AH10 and AI10 
 
 AF7's bulk-index verifier needed 8.3 / 9.8 s at load ≈ 4.
 
-**Where the time goes at n = 160** (transformed, in process): JSON 0.6 s, preconditions (hash, layout, line split) 1.0 s, the 4.1 M transitivity comparisons about 3 s. The transformed source is slower than the renamed one: same n, but 2.4 s instead of 4.7 s in process.
+**Where the time goes at n = 160** (transformed, in process): JSON 0.6 s, preconditions (hash, layout, line split) 1.0 s, the 4.1 M transitivity comparisons about 3 s. In process the renamed n = 160 certificate takes 2.4 s and the transformed one 4.7 s; both use one literal order throughout, so the difference is not the general-order path (cause not isolated).
 
 ## Reading
 

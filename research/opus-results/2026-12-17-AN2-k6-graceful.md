@@ -25,10 +25,10 @@ That construction is polynomial but substantial, and was not built in this round
 
 | arm | result | CPU |
 |---|---|---|
-| plain V89 (cap 300 s) | timeout | 300.7 s |
-| V89 + "labels increasing" (35,040 predicate clauses; cap 120 s) | UNSAT | 0.2 s |
+| plain V89 (cap 300 s) | timeout | 300.7 s (module rerun: timeout at 300.4 s) |
+| V89 + "labels increasing" (680 predicate clauses; cap 120 s) | UNSAT | 0.2 s (module rerun: 0.32 s) |
 
-These are the pilot measurements at load about 24. The module reproduces them and writes `experiments/results/an2-k6-graceful/run.json` (rerun in the background).
+These are the pilot measurements at load about 24. The module reproduced them in `experiments/results/an2-k6-graceful/run.json`.
 
 ## Conclusion
 

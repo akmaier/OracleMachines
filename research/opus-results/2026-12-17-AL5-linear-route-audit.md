@@ -38,7 +38,7 @@ Results are in `experiments/results/al5-linear-route-audit/` (`run.json`, `run.j
 
 | sources | count | route outcome | CPU |
 |---|---|---|---|
-| AD4 UNSAT / SAT | 36 / 36 | 36 UNSAT + 36 SAT, all correct | up to about 4 s |
+| AD4 UNSAT / SAT | 36 / 36 | 36 UNSAT + 36 SAT, all correct | ≤ 0.31 s (6.5 s in all) |
 | AK2 UNSAT / SAT | 24 / 24 | 24 UNSAT + 24 SAT, all correct | up to 4.06 s |
 | AH4, AI4, AJ4, AK4, AK12 | 46 | 46 declines (reason "units") | ≤ 0.002 s each |
 

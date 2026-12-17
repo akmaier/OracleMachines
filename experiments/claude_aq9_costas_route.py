@@ -38,7 +38,37 @@ def costas_of(n):
     if n + 2 in PRIMES:
         w = AP11.welch(n + 2)[0]
         return [v - 1 for v in w[1:]]
+    if n <= 13:
+        return search(n)                         # orders without a construction here (7, 8, 13): backtracking (AR2)
     return None
+
+
+def search(n):
+    """first Costas permutation of order n by backtracking on the difference triangle -- added for AR2."""
+    perm, used, vec = [], [False] * n, [set() for _ in range(n)]
+
+    def rec():
+        i = len(perm)
+        if i == n:
+            return True
+        for v in range(n):
+            if used[v]:
+                continue
+            add = [(dx, v - perm[i - dx]) for dx in range(1, i + 1)]
+            if any(dy in vec[dx] for dx, dy in add):
+                continue
+            for dx, dy in add:
+                vec[dx].add(dy)
+            used[v] = True
+            perm.append(v)
+            if rec():
+                return True
+            perm.pop()
+            used[v] = False
+            for dx, dy in add:
+                vec[dx].discard(dy)
+        return False
+    return perm if rec() else None
 
 
 def route(cnf):

@@ -1,8 +1,8 @@
 """AT5: complement audit -- AS2's Latin route on all panel sources (AN8's 220 + AO4, AO11, AN11, AP4, AQ4, AR4, AS4),
-one 10 s slice each (AN8.slice_); prediction: fires only on AP4's solvable members, 0 wrong, declines under 0.1 s
-except on inputs over 100k clauses.
-Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_as5_nonogram_audit
-Written by Opus (Claude Opus 5.5) for todo.md task AS5.
+one 10 s slice each (AN8.slice_); prediction: fires only on AR4's SAT members, 0 wrong (AQ4's 3n^2 width-n groups must
+fail the model check; AO4's and AS4's group counts fail the decoding). (The summary's decline fields keep AS5's names.)
+Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_at5_latin_audit
+Written by Opus (Claude Opus 5.5) for todo.md task AT5.
 """
 from collections import Counter, defaultdict
 import importlib

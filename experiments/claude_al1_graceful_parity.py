@@ -176,13 +176,16 @@ def certificate(n):
         for k in range(1, m):
             Ucur.append(B.xor(Ucur[-1], Cc[O[k]][j]))
         R = Rp[j]
+        B.part = 'grid_w0'
         B.fact([Ucur[0], Uprev[0], R[0]], 0, [])            # Cc(o_0, j) = Cc(o_0, j-1) + y(e_j, o_0)
         for k in range(1, m):
+            B.part = 'grid_k'
             cc, cp, yy = Cc[O[k]][j], Cc[O[k]][j - 1], y(j, O[k])
             B.fact([Ucur[k], cc, Uprev[k - 1], R[k - 1]], 0, [Ucur[k - 1]])
             B.fact([Ucur[k], cc, Uprev[k], cp, R[k - 1]], 0, [Uprev[k - 1]])
             B.fact([Ucur[k], Uprev[k], yy, R[k - 1]], 0, [cc, cp])
             B.fact([Ucur[k], Uprev[k], R[k]], 0, [yy, R[k - 1]])
+        B.part = 'grid_t'
         B.fact([S[j + 1], Ucur[-1]], 0, [S[j], Uprev[-1], R[-1]])
         Uprev = Ucur
     B.part = 'close'

@@ -9,6 +9,9 @@ Pin consistency (decided independently of every summary): K, every other group's
 group-0 vertex inputs false is SAT. On such an assignment only the edge (u, w) of G_0 is active and it is uncovered by C',
 so the control's o may be false: consistency implies control SAT, while the original (o forced by the edge AND) and the
 cover summary (C covers (u, w)) are UNSAT under the pin.
+Exact condition (also decided, independently of the control's circuit): K, the other groups, the pin, and the
+clause (not v_a or not v_b) for every edge (a, b) of G_0 with an endpoint in C' -- the control's o is false exactly
+when no such edge has both endpoints true, so control SAT iff this condition is SAT; the strict witness above implies it.
 Prediction: pinned -- original UNSAT on all 20; cover summary agrees on all 20; control SAT (disagrees) on every
 consistent source. random -- AI12's 20 / 20 agreement for both summaries.
 Every formula is renamed by a held-out signed permutation (seed 'aj12:transport:<source>:<context>:<version>') and
@@ -78,9 +81,12 @@ def main():
         others_false = [(-v0[x],) for x in range(n0) if x not in (u, w)]
         witness = [tuple(c) for d in s['direct'][1:] for c in d] + K + pin + others_false
         cons = AG10.decide(witness)
+        # exact condition: the control's o is false iff no edge of G_0 with an endpoint in C' has both endpoints true
+        touch = [(-v0[a], -v0[b]) for a, b in E0 if a in C20 or b in C20]
+        exact = AG10.decide([tuple(c) for d in s['direct'][1:] for c in d] + K + pin + touch)
         for ctx, Kc in (('random', K), ('pinned', K + pin)):
             row = dict(source=si, groups=len(groups), context=ctx, uncovered=[u, w], cover=sorted(C0), control=sorted(C20),
-                       pin_consistent=cons if ctx == 'pinned' else None)
+                       pin_consistent=cons if ctx == 'pinned' else None, control_condition=exact if ctx == 'pinned' else None)
             for ver, F in s['frags'].items():
                 cl = [tuple(c) for c in F] + Kc
                 t, _ = AC9.shuffle(cl, max(abs(l) for c in cl for l in c), f'aj12:transport:{si}:{ctx}:{ver}')
@@ -100,7 +106,9 @@ def main():
         consistency_checked=sum(r['pin_consistent'][1] for r in P),
         control_flips_on_consistent=sum(r['control'][0] != r['original'][0] for r in P if r['pin_consistent'][0] == 'SAT'),
         control_flips_on_inconsistent=sum(r['control'][0] != r['original'][0] for r in P if r['pin_consistent'][0] != 'SAT'),
-        summary_flips=sum(not agree(r, 'summary') for r in P))
+        summary_flips=sum(not agree(r, 'summary') for r in P),
+        exact_condition_sat=sum(r['control_condition'][0] == 'SAT' for r in P),
+        control_sat_iff_exact=sum((r['control'][0] == 'SAT') == (r['control_condition'][0] == 'SAT') for r in P))
     (OUT / 'run.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
     (OUT / 'run.json').write_text(json.dumps(summ, indent=1))
     print(json.dumps(summ, indent=1))

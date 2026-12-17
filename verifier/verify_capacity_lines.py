@@ -5,6 +5,9 @@ clauses are given by source line numbers instead of literal lists:
   pigeon_lines   [i, ...]          replaces 'pigeons'
   local_lines    [i, ...] per hole replaces 'local'
 (line numbers count the body lines after the 'p cnf' line, from 0). Every other field is oracle-cert-4's.
+Optional (AP9): 'index_mode': 'clauses' -- the numbers name clauses as verify_certificate.read_dimacs reads the source
+(comment / header lines skipped, clauses ended by 0 across lines, a trailing clause without 0 kept) instead of body
+lines; no layout condition then.
 Optional (AM8): 'pigeon_override' and, per hole, 'local_override' -- {"k": [literals], ...} giving the k-th pigeon /
 local clause's literals in the certificate's own order; each override must have exactly the literal set of its named
 line (repeats allowed), so it names the same source clause; the expansion then uses the override's list.
@@ -123,18 +126,45 @@ class Body:
         return len(lits), lengths, tuple(map(lm.__getitem__, flat))
 
 
+class ClauseBody(Body):
+    """AP9's clause-index mode: the source tokenised as verify_certificate.read_dimacs reads it (lines starting with c / p /
+    % after stripping are skipped; a 0 token ends a clause; a trailing clause without 0 is kept); 'line' numbers are clause
+    numbers. No layout condition."""
+    def __init__(self, raw):
+        toks = []
+        for ln in raw.split(b'\n'):
+            st = ln.strip()
+            if not st or st[:1] in (b'c', b'p', b'%'):
+                continue
+            toks.extend(st.split())
+        ints = list(map(int, toks))
+        ends = list(compress(count(), map(not_, ints)))
+        if ints and ints[-1] != 0:
+            ends.append(len(ints))                        # trailing clause without 0
+        starts = [0] + [e + 1 for e in ends[:-1]]
+        self.ints, self.starts, self.ends = ints, starts, ends
+        self.clause_of = None
+        self.n = len(ends)
+        self.empty = any(e == s0 for s0, e in zip(starts, ends))
+
+
 def tautology(c):
     s = set(c)
     return any(-l in s for l in s)
 
 
 def check(raw, cert):
-    lines = body_lines(raw)
-    if lines is None:
-        return False, 'layout'
-    if b'0' in lines:
-        return True, None                                    # empty clause in the source (v4 accepts)
-    body = Body(raw, lines)
+    if cert.get('index_mode') == 'clauses':                  # AP9: clause numbers, any layout
+        body = ClauseBody(raw)
+        if body.empty:
+            return True, None                                # empty clause in the source (v4 accepts)
+    else:
+        lines = body_lines(raw)
+        if lines is None:
+            return False, 'layout'
+        if b'0' in lines:
+            return True, None                                # empty clause in the source (v4 accepts)
+        body = Body(raw, lines)
     pk = body.ks(cert.get('pigeon_lines'))
     if pk is None:
         return False, 'bad pigeon line'

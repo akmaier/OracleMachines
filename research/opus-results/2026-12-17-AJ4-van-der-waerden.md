@@ -38,8 +38,8 @@ Results are in `experiments/results/aj4-van-der-waerden/` (`eval.json` `4c05b321
 
 **Context.**
 
-- **W(4, 6) = 73** was established by a large SAT computation (Kouril 2012). Its n = 72 colouring is a single structured certificate that local search does not find easily, and the n = 73 refutation is far beyond 10 s for any CDCL.
-- **W(5, 5) = 178** took months of distributed computation to settle.
+- **W(4, 6) = 73 and W(5, 5) = 178** were each settled by dedicated, long-running exhaustive computations. W(5, 5) used FPGA-accelerated search (Kouril and Paul).
+- Their n = W − 1 colourings are rare structured objects, and their n = W refutations are far beyond 10 s for any generic CDCL.
 
 The first miss is therefore exactly where the family leaves the range of generic search.
 

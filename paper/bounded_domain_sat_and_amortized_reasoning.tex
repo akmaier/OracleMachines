@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 17 December 2026}
+\date{8 November 2026; publication revision 18 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{0c3546c9}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{655c4242}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24073,6 +24073,46 @@ Each had a recorded C5 acceptance within sixty seconds. All six were
 already in C4 under the ordered dispatch. This changes the measured
 overlap while preserving their assignments and decisions.
 \href{https://github.com/akmaier/OracleMachines/tree/0c3546c9/experiments/results/cnf-opus-dec17-review}{Source bytes, returned artifacts, timer control and replay commands.}
+
+\subsection{Which of five exclusive SAT decisions repeated?}
+
+An archived comparison on 134 sources recorded 100 successes for both
+policies, five additional successes for the candidate, and 29 shared
+timeouts. All five additional successes were SAT. The observed union
+decided 57 SAT and 48 UNSAT inputs. Its remainder comprised 11 SAT and
+18 UNSAT inputs. Only the five disagreements had follow-up trials.
+Four had remained exclusive to the candidate in all three archived trials.
+
+We regenerated the five original files, checked their digests, and
+replayed the frozen policies under the same ten-second worker CPU cap.
+We then timed an independent model check on each original input.
+Both policies solved four of the five sources. The remaining source
+encoded the order-four magic square. The candidate supplied a valid
+model in all three review pairs, with combined worker and checker costs
+of 8.03 to 8.05 CPU seconds. The baseline timed out in all three.
+The review retimed only the five disagreements. The earlier full-panel
+counts therefore retain their original host and timing conditions.
+\href{https://github.com/akmaier/OracleMachines/blob/655c4242/research/opus-results/2026-12-18-daily-review.md}{Matched outcomes and scope of the December 18 replay.}
+
+\subsection{Two faster refutations on a six-input panel}
+
+Five of the 134 sources exceeded 100,000 clauses. A separate panel
+paired them with a sixth source, the order-six magic square.
+Its original runs had recorded two candidate-only UNSAT decisions
+and four joint timeouts. We matched all six sources to their original
+bytes. On the reviewer host both policies supplied models for the two
+satisfiable Nonograms and proofs for the two unsatisfiable Nonograms.
+Both timed out on the knight's tour and the order-six magic square.
+
+Including independent proof checking, the candidate used 1.98 and
+1.93 CPU seconds on the two unsatisfiable inputs. The corresponding
+baseline costs were 8.95 and 8.87 seconds. The cost difference persisted
+on this host even though the policies covered the same four inputs.
+As a negative control, each of the four returned refutations was bound
+to the correct digest of a satisfiable sibling. All four failed proof
+checking. The source archive includes these inputs and the witness
+files for the successful runs.
+\href{https://github.com/akmaier/OracleMachines/tree/655c4242/experiments/results/cnf-opus-dec18-review}{Source bytes, timing receipts, models and refutations.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

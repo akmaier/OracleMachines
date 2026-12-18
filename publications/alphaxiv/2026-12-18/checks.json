@@ -1,0 +1,72 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 2,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec18-review/inventory.json",
+      "sha256": "2e7f80d29a2d4a94a55faf6ce5c44db83714c724a883434542542b1b194104ea"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec18-review/runs.jsonl",
+      "sha256": "002b23859c846fa14271b6a28e544d5bb48fc8313477fffccd52dc809991cec6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec18-review/checks.json",
+      "sha256": "5549d3a89400bdc1c54c713c4f2f71bb0e82e33e78e2201f85a474b94dd907c8"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec18-review/verify.py",
+      "sha256": "c04faff40cc82800c85ed23c2f7987fc3531ef794f52bf7cbed1b02c87e2c14d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec18-review/replay.py",
+      "sha256": "d1cd9b5eb544a7d03d15a0dcc11e7155491e5025702f55a0f65f551ac1e1fcb9"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec18-review/inventory.py",
+      "sha256": "2dc129d9ddf29a860b84cefd1cd263472b4cdcb902134a024edd9b7529babb0f"
+    },
+    {
+      "path": "research/opus-results/2026-12-18-daily-review.md",
+      "sha256": "987d947d48db975cc09524bc5404ecf850d77ca4a2399c693481bc38eb0cb3a0"
+    }
+  ],
+  "experiment_counts": {
+    "ar6_archived": {
+      "remainder": {
+        "SAT": 11,
+        "UNSAT": 18
+      },
+      "union": {
+        "SAT": 57,
+        "UNSAT": 48
+      }
+    },
+    "ar6_retimed": 5,
+    "ar6_review_candidate_only": 1,
+    "as10_shared_acceptances": 4,
+    "as10_shared_timeouts": 2,
+    "as10_sources": 6,
+    "checks": {
+      "accepted_within_10_including_check": 19,
+      "false_models_rejected": 15,
+      "false_refutations_rejected": 4,
+      "models": 15,
+      "proofs": 4,
+      "timeout_receipts": 7
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Full AR6 counts are from the archived first run. Five differences were rerun, with two extra pairs on the remaining difference. AS10 was rerun on its entire six-source panel. Times include worker and external verifier CPU for successful calls.",
+  "pages": 452,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "655c4242827452a0f88a259561e495462cc4b06e",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    443,
+    444
+  ]
+}

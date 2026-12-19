@@ -42,5 +42,65 @@ def split3():
         print(json.dumps(row), flush=True)
 
 
+def leaves():
+    """the split tree's leaves as sigma prefixes over sep = variables 2..23 (positions 1..22), in sep order."""
+    ar9 = [json.loads(l) for l in open('experiments/results/ar9-golomb11-split/cases.jsonl')]
+    t11 = [json.loads(l) for l in open('experiments/results/t19-11-golomb-subsplit/subcases.jsonl')]
+    s3 = [json.loads(l) for l in open(OUT / 'split3.jsonl')]
+    out = [r['sigma'] for r in ar9 if r['result'] == 'UNSAT']
+    out += [r['case'] + r['sub'] for r in t11 if r['result'] == 'UNSAT']
+    out += [r['prefix'] + r['sub'] for r in s3 if r['result'] == 'UNSAT']
+    open_ = [r for r in s3 if r['result'] != 'UNSAT'] + [r for r in t11 if r['result'] not in ('UNSAT',) and r['case'] + r['sub'] != [-(p + 1) for p in range(1, 17)]]
+    return out, open_
+
+
+def build(work):
+    import hashlib
+    import subprocess
+    import experiments.claude_ac17_lineages as AC17
+    import experiments.claude_al4_golomb as AL4
+    import experiments.claude_an6_fast_hints as AN6
+    import experiments.claude_v89_fast_cdcl as V89
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    lv, open_ = leaves()
+    if open_:
+        raise SystemExit(f'split not complete: {len(open_)} open leaves')
+    sep = [p + 1 for p in range(1, 23)]
+    g = [tuple(c) for c in AL4.golomb(11, 71)]
+    raw = AC17.dimacs(g)
+    (work / 'golomb11.cnf').write_bytes(raw)
+    t0 = time.process_time()
+    stats = dict(leaves=len(lv), depth=dict(Counter(len(s) for s in lv)), lines=0, v89_cpu=0.0, hint_cpu=0.0, largest=0)
+    with open(work / 'cases.jsonl', 'w') as f:
+        for k, sigma in enumerate(lv):
+            cl = g + [(l,) for l in sigma]
+            t = time.process_time()
+            st, pr = V89.cdcl([list(c) for c in cl], Counter())
+            assert st == 'UNSAT', sigma
+            t1 = time.process_time()
+            hp = AN6.hint_fast(cl, [], pr)
+            stats['v89_cpu'] += t1 - t
+            stats['hint_cpu'] += time.process_time() - t1
+            stats['lines'] += len(pr)
+            stats['largest'] = max(stats['largest'], len(pr))
+            f.write(json.dumps(dict(sigma=sigma, proof=hp)) + '\n')
+            if k % 100 == 0:
+                print(json.dumps(dict(done=k, lines=stats['lines'], cpu=round(time.process_time() - t0))), flush=True)
+    with open(work / 'golomb11.cert.json', 'w') as f:          # streamed: one case per line of cases.jsonl
+        f.write(json.dumps(dict(format='oracle-cert-18', kind='split_tree_hinted', cnf_sha256=hashlib.sha256(raw).hexdigest(), sep=sep))[:-1])
+        f.write(', "cases": [')
+        for i, line in enumerate(open(work / 'cases.jsonl')):
+            f.write((', ' if i else '') + line.strip())
+        f.write(']}')
+    stats.update(v89_cpu=round(stats['v89_cpu'], 1), hint_cpu=round(stats['hint_cpu'], 1), build_cpu=round(time.process_time() - t0, 1),
+                 cert_bytes=(work / 'golomb11.cert.json').stat().st_size)
+    print(json.dumps(stats), flush=True)
+    pr = subprocess.run(['/usr/bin/time', '-l', sys.executable, 'verifier/verify_certificate_v18.py', str(work / 'golomb11.cert.json')], capture_output=True, text=True)
+    stats['v18'] = dict(returncode=pr.returncode, output=pr.stdout.strip()[-200:], time=[l.strip() for l in pr.stderr.splitlines() if 'user' in l or 'maximum resident' in l])
+    (OUT / 'build.json').write_text(json.dumps(stats, indent=1))
+    print(json.dumps(stats))
+
+
 if __name__ == '__main__':
     split3() if sys.argv[1] == 'split3' else build(sys.argv[2])

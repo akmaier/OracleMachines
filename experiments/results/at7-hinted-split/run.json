@@ -1,0 +1,61 @@
+{
+ "profile": {
+  "setup_cpu": 0.15,
+  "case_cpu_total": 544.5,
+  "case_cpu_max": 348.728,
+  "lines_total": 118067
+ },
+ "hint_gen_cpu": 814.0,
+ "hinted_lines": 118067,
+ "v17_file": {
+  "returncode": 0,
+  "output": "{\"certificate\": \"/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/at7/g17.cert.json\", \"verified\": true, \"reason\": null}",
+  "cpu": 23.7
+ },
+ "tamper": {
+  "drop_case": {
+   "v17": {
+    "ok": false,
+    "reason": "sigmas cover 63 of 64 assignments",
+    "cpu": 22.7
+   },
+   "v3": {
+    "ok": false,
+    "reason": "sigmas cover 63 of 64 assignments",
+    "cpu": 994.7
+   }
+  },
+  "no_empty": {
+   "v17": {
+    "ok": false,
+    "reason": "case 0: no empty clause",
+    "cpu": 8.3
+   },
+   "v3": {
+    "ok": false,
+    "reason": "case 0: no empty clause",
+    "cpu": 643.4
+   }
+  },
+  "sigma_order": {
+   "v17": {
+    "ok": false,
+    "reason": "case 0: sigma does not assign sep in order",
+    "cpu": 0.0
+   },
+   "v3": {
+    "ok": false,
+    "reason": "case 0: sigma does not assign sep in order",
+    "cpu": 0.0
+   }
+  },
+  "bad_hint": {
+   "v17": {
+    "ok": false,
+    "reason": "case 0: line 46787: hint 2 is satisfied",
+    "cpu": 8.0
+   },
+   "v3": null
+  }
+ }
+}

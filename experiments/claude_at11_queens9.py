@@ -2,6 +2,11 @@
 ER onto lemmas (AP6), class lemmas over the 352 9-queens solutions, cover lemmas, disjointness lemmas for an
 unsatisfiable core of the exact cover (AS12) -- built with n = k = 9 in AN7, AP6 and AS12 (module globals), checked by
 the array v13 checker and, with AN6's hints, by the hinted checker; sizes and CPU reported.
+Core (changed after the first run): AS12's greedy deletion core needs one V89 call per tried chunk; for Q9 (37,612
+intersecting pairs, one refutation 1.2 s) the first run had not finished the build after ~48 CPU-hours and was stopped.
+Here the core is read from one refutation instead: V89 refutes cover + all pairs, AN6's hint_fast annotates its proof,
+and the core is every pair clause referenced by some hint (a superset of a minimal core, checked again by the final
+refutation over cover + core).
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_at11_queens9
 Written by Opus (Claude Opus 5.5) for todo.md task AT11.
 """
@@ -20,6 +25,18 @@ def main():
     import experiments.claude_as12_queens_core as AS12
     for M in (AN7, AP6, AS12):
         M.n = M.k = 9
+
+    def hint_core(sols, inter, V89):
+        from collections import Counter
+        U = {x: i + 1 for i, x in enumerate(sols)}
+        cover = [[U[x] for x in sols if x[r] == c] for r in range(9) for c in range(9)]
+        cl = cover + [[-U[a], -U[b]] for a, b in inter]
+        st, pr = V89.cdcl([list(c) for c in cl], Counter())
+        assert st == 'UNSAT'
+        hp = AN6.hint_fast([tuple(c) for c in cl], [], pr)
+        used = {h for _, hints in hp for h in hints if len(cover) < h <= len(cl)}
+        return [inter[h - len(cover) - 1] for h in sorted(used)]
+    AS12.core = hint_core
     OUT.mkdir(parents=True, exist_ok=True)
     assert len(AN7.solutions()) == 352
     cnf, defs, proof, info = AS12.certificate()

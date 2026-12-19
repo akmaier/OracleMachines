@@ -23,6 +23,37 @@ The weekly question is whether one reusable repair rule adds a growing family to
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 19 (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule. Each row is a source-specific check from today's unresolved discrepancies; the cited inputs are in the linked December 19 notes.
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| R19-01 | Does AC17's pebbling UNSAT `d9748eb3…` (v67 8.93 s originally; timeout on reproduction in D17-P14-C) reproduce at load ≤ 8? | Three calls per archived arm at recorded load ≤ 8 (or the lowest available, recorded); v11 replay of every artifact; verdict per arm. | Ready |
+| R19-02 | Do AG1's v7k23-only decisions 02401 (hall_csp) and 02870 (family_shape) reproduce at low load (D17-01 found 0 / 4 at load 22–29)? | D17-01's four rotated pairs repeated at load ≤ 8; per-call load, CPU and replay; stable / load-dependent classification. | Ready |
+| R19-03 | Can AQ8's order-6 magic route emit a checkable model (D17-P06-C found none)? | AP3's route extended with a model writer (new function, route logic unchanged); model for `abb8df8e…` replayed by verify_model; route CPU unchanged within 10 %. | Ready |
+| R19-04 | Can AC16's decide stage emit witness files for AG2's four replayed sources (D17-P16-C)? | Models / certificates written for ab3:12_64_sat, ab3:12_16_sat, ab3:10_64_unsat:canonical, ab3:2_4_unsat and accepted by v11 / verify_model in a separate process. | Ready |
+| R19-05 | Is AN11 order 4 (`d304bd01…`) a stable v7k24-only decision (reviewer host: yes; AT6 host: both time out)? | Three rotated pairs v7k24 / v7k23 with load recorded; checked models; classification. | Ready |
+| R19-06 | How close to the clock are AS8's n = 8 SAT decisions (9.25 / 9.56 s)? | Each n = 8 member run 4 times under v7k23 with load recorded; CPU distribution; how many exceed 10 s. | Ready |
+| R19-07 | Is AK12's C15 `51d837a0…` (unstable in AT6: 1 of 3) a v7k27 gain? | D17-01's four-pair protocol, v7k27 vs v7k23; checked models; stable / unstable. | Ready |
+| R19-08 | Where is the Skyscraper first miss (AS8: n = 8 at the clock's edge)? | n = 9 seeded as AQ4 (truth by checked V89), SAT and changed-clue members, frozen union with manifest committed first; result per instance. | Ready |
+| R19-09 | Is AS9's n = 11 k = 1 refutation (4,634 lines) checkable as a file? | The V89 proof written as oracle-cert-1 beside the original bytes; v11 verdict, CPU; a one-line mutation rejected. | Ready |
+| R19-10 | Are AT1's 'no solution' verdicts certified? | For every Futoshiki UNSAT member AT1 refuted (AR4 n = 4–8, AS9 n = 9–11 k = 0), a V89 RUP proof checked by v11 on the same bytes; agreement count. | Ready |
+| R19-11 | Does AR8 / AT12's decoding recover exactly AP4's 30 / 20 / 10 true lines on AP4's own blinded panel sources? | Decoded placement groups mapped back through AP4's blinding and compared with the encoding's lines for all 12 sources. | Ready |
+| R19-12 | Are AR10's 1-line UP certificates for AP4's count-mismatch nonograms replayable from files, and is a mutated one rejected? | Archived `b742c872…` / `c1396024…` certificates replayed by v11; the same certificate rebound to the solvable sibling's bytes rejected. | Ready |
+| R19-13 | Is AC16's slowest sub-cap non-member (w6:02907, C5 3.59 s) a completed decline? | The test rerun at 5 s and 60 s under ag2-1; status and CPU at both caps. | Ready |
+| R19-14 | Can AG1's seven z3-only UNSAT labels (unchecked) be certified? | V89 in a 600 s slice per source, proofs checked by v11 / verify_rup_array; counts of certified / still unchecked. | Ready |
+| R19-15 | Do sampled AR9 refutations (Golomb m = 11 split cases) check? | Five refuted cases in seeded order: the case's V89 proof checked under its units by verify_rup_array; verdicts and CPU. | Ready |
+| R19-16 | Is AT2's order-7 Graeco-Latin model (34 s, k = 0) a valid witness for the blinded bytes? | The model written as oracle-model-1 for AS4's source and replayed by verify_model; the k = 1 member's status at 3,600 s. | Ready |
+| R19-17 | Does an independent level-0 unit propagation confirm AS10's 'no conflict' on magic6 and AM4's 117,698-clause source? | verify_rup_array's level-0 state (or a second implementation) on both sources; conflict yes / no; CPU. | Ready |
+| R19-18 | Is AT3's n = 13 one-line refutation checked by v1 as well as the array checker? | v1 check_rup and v11 on the 1-line proof; a mutation (empty proof) rejected. | Ready |
+| R19-19 | Do AS6 / AT6's archived v7k26 / v7k27 artifacts replay? | First and last positive artifact per verdict and arm, in hash order, replayed by v11 / verify_model with return codes. | Ready |
+| R19-20 | How stable is AT8's slowest Futoshiki SAT decision (n = 12, k = 1, 230 nodes, 3.18 s)? | Five runs of the Latin route; node and CPU distribution; checked models. | Ready |
+| R19-21 | Does the Mycielski M7 certificate (AK6: 65 s uncapped) replay as a file? | Rebuilt v13 certificate for M7 / 6 written and checked by verify_certificate_v13.py; CPU; lines. | Ready |
+| R19-22 | Do AG1's controls 00582 and 02484 still decide on today's host? | Each control under the three AG1 arms, one call each, v11 replay, load recorded. | Ready |
+| R19-23 | Is AS11's m = 12 Golomb ruler a checked model on blinded bytes? | AM3's ruler mapped through a fresh blinding of golomb(12, 85), written as oracle-model-1, replayed by verify_model. | Ready |
+| R19-24 | Which of D17-12's seven proposed corrections are accepted into the source documents? | A diff applying each accepted correction (or a recorded reason for rejecting it), with the quoted line and the new wording. | Ready |
+
 ### December 17 review and new Opus assignments
 
 **Pull D17-01 first. D17-02 through D17-12 and the panel audits below can start independently.** The review covers the tree at `e8182679c`. There were 145 changed result notes since the previous review checkpoint. Two reported W6 gains survived original-clause witness checks. Both also ran successfully under the frozen baseline on the review host. Preserve the worker and reviewer observations side by side. [Daily review and evidence](research/opus-results/2026-12-17-daily-review.md)

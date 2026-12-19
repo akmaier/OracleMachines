@@ -184,6 +184,7 @@ def route(cnf):
     if chosen is None:
         return 'declined', dict(why='no solution', **stats)
     model = {abs(l): (l in chosen) == (l > 0) for l in dec[2]}
+    globals()['LAST_MODEL'] = model                     # T19-05: kept for writing a model file (logic unchanged)
     ok = all(any(model.get(abs(l)) == (l > 0) for l in c) for c in cnf)
     return ('SAT', dict(order=dec[0], **stats)) if ok else ('declined', 'model fails a clause')
 

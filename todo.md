@@ -46,24 +46,24 @@ The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then r
 
 | Panel ID | Frozen input directory | A · inventory | B · source accounting | C · witness replay | D · coverage limits |
 |---|---|---|---|---|---|
-| D17-P01 | `ak4-queens-colouring` | Ready | Ready | Ready | Ready |
-| D17-P02 | `ak12-graceful-cycles` | Ready | Ready | Ready | Ready |
-| D17-P03 | `am4-knights-tour` | Ready | Ready | Ready | Ready |
-| D17-P04 | `ao11-costas` | Ready | Ready | Ready | Ready |
-| D17-P05 | `ap4-nonogram` | Ready | Ready | Ready | Ready |
-| D17-P06 | `aq8-magic-lux` | Ready | Ready | Ready | Ready |
-| D17-P07 | `as8-skyscrapers-large` | Ready | Ready | Ready | Ready |
-| D17-P08 | `at3-costas-prefix` | Ready | Ready | Ready | Ready |
-| D17-P09 | `at8-latin-incremental` | Ready | Ready | Ready | Ready |
+| D17-P01 | `ak4-queens-colouring` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P02 | `ak12-graceful-cycles` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P03 | `am4-knights-tour` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P04 | `ao11-costas` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P05 | `ap4-nonogram` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P06 | `aq8-magic-lux` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P07 | `as8-skyscrapers-large` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P08 | `at3-costas-prefix` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P09 | `at8-latin-incremental` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
 | D17-P10 | `ak6-mycielski-route` | Ready | Ready | Ready | Ready |
 | D17-P11 | `ac1-random-misses` | Ready | Ready | Ready | Ready |
-| D17-P12 | `ac14-mixed-ablation` | Ready | Ready | Ready | Ready |
+| D17-P12 | `ac14-mixed-ablation` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · by reference to [D17-10](research/opus-results/2026-12-19-D17-10-ac14-levels.md) | Ready | Ready |
 | D17-P13 | `ac16-ordered-cells` | Ready | Ready | Ready | Ready |
-| D17-P14 | `ac17-lineages` | Ready | Ready | Ready | Ready |
+| D17-P14 | `ac17-lineages` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
 | D17-P15 | `ag1-complement-ledger` | Ready | Ready | Ready | Ready |
 | D17-P16 | `ag2-cap-ledger` | Ready | Ready | Ready | Ready |
-| D17-P17 | `ar6-v7k24` | Ready | Ready | Ready | Ready |
-| D17-P18 | `as10-up-front-100k` | Ready | Ready | Ready | Ready |
+| D17-P17 | `ar6-v7k24` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
+| D17-P18 | `as10-up-front-100k` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Ready | Ready |
 
 - **A** rebuilds the selected manifest from the archived source or generator, hashes the original bytes, and lists missing inputs and collisions. A frozen manifest or regenerated selection plus a list of differences closes the cell.
 - **B** reconstructs the numerator and denominator of the panel's headline count. Supply source IDs for successes, failures, timeouts and missing measurements. Where multiple arms were run, include their actual paired intersections. Where there was one arm, reconcile its decided and unresolved sets.

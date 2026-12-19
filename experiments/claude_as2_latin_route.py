@@ -29,6 +29,7 @@ import random
 import time
 
 OUT = Path('experiments/results/as2-latin-route')
+PROBE = False                                    # S19-05: root probing, off by default (AS2 / AT8 unchanged)
 
 
 def decode(cnf):
@@ -153,6 +154,24 @@ def solve(cnf, dec):
                 if out is not None:
                     return out
         return None
+    if PROBE:                                    # S19-05: root failed-literal probing (singleton arc consistency)
+        T0, F0 = set(), set()
+        if not ac(T0, F0):
+            return None, stats
+        changed = True
+        while changed:
+            changed = False
+            for y in [y for y in owner if y not in T0 and y not in F0]:
+                if y in T0 or y in F0:
+                    continue
+                stats['probes'] = stats.get('probes', 0) + 1
+                T2, F2 = set(T0), set(F0)
+                if not (assign(T2, F2, y) and ac(T2, F2, {gk for x in F2 - F0 for gk in owner[x]})):
+                    F0.add(y)
+                    changed = True
+                    if not ac(T0, F0, set(owner[y])):
+                        return None, stats
+        return rec(T0, F0, True), stats
     return rec(set(), set()), stats
 
 

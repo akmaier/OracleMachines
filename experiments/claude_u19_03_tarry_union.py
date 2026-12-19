@@ -2,8 +2,10 @@
 Sources (blinded as AC17, seed 'u19-03:blind:' + canonical hash): AS4's order-6 encoding plus T19-14's 17 units, and
 plus U19-02's 18 units; and AS4's three misses at 10 s (order 6 no_pair, order 7 givens k = 0, 1; AS4's WORK/src bytes).
 Arms: v7k23 (experiments.claude_x257_cdcl_first) with its 10 s clock, and the same union with a 60 s clock (this
-module's worker: X1.LIMIT = 60, then X257.worker; the union's plans and slices unchanged, so the extra time goes to the
-final step). One AE6.call per arm and source, v11 replay of every artifact.
+module's worker: every RLIMIT_CPU request mapped to (60, 61) -- the union's layers set (10, 11) in several places --
+and X1.LIMIT = 60, then X257.worker; the union's plans and slices unchanged, so the extra time goes to the final step).
+(Correction before any 60 s result: the first run set only X1.LIMIT and failed in setrlimit, 'not allowed to raise
+maximum limit', on all five sources.) One AE6.call per arm and source, v11 replay of every artifact.
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_u19_03_tarry_union run WORK AS4_WORK
   python3 -m experiments.claude_u19_03_tarry_union one CNF TRUTH OUTDIR NAME
@@ -20,6 +22,12 @@ ARMS = {'v7k23_10s': 'experiments.claude_x257_cdcl_first', 'v7k23_60s': 'experim
 
 
 def worker(*a):
+    import resource
+    base = resource.setrlimit
+
+    def at60(which, lim):                       # the union's layers set (10, 11) in several places (X201, X209, X214, ...)
+        return base(which, (60, 61) if which == resource.RLIMIT_CPU else lim)
+    resource.setrlimit = at60
     import experiments.claude_x1_one_clock as X1
     X1.LIMIT = 60
     import experiments.claude_x257_cdcl_first as X257

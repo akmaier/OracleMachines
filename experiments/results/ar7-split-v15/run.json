@@ -1,0 +1,86 @@
+{
+ "clauses": 33028,
+ "split6": {
+  "cases": 64,
+  "lines": 118067,
+  "solve_cpu": 336.3,
+  "v15_file": {
+   "ok": true,
+   "reason": null,
+   "cpu": 593.7
+  },
+  "v15": {
+   "ok": true,
+   "reason": null,
+   "cpu": 608.1
+  },
+  "v3": {
+   "ok": true,
+   "reason": null,
+   "cpu": 1098.3
+  }
+ },
+ "tamper": {
+  "drop_case": {
+   "v15": {
+    "ok": false,
+    "reason": "sigmas cover 63 of 64 assignments",
+    "cpu": 610.1
+   },
+   "v3": {
+    "ok": false,
+    "reason": "sigmas cover 63 of 64 assignments",
+    "cpu": 994.7
+   }
+  },
+  "no_empty": {
+   "v15": {
+    "ok": false,
+    "reason": "case 0: no empty clause",
+    "cpu": 380.4
+   },
+   "v3": {
+    "ok": false,
+    "reason": "case 0: no empty clause",
+    "cpu": 643.4
+   }
+  },
+  "sigma_order": {
+   "v15": {
+    "ok": false,
+    "reason": "case 0: sigma does not assign sep in order",
+    "cpu": 0.1
+   },
+   "v3": {
+    "ok": false,
+    "reason": "case 0: sigma does not assign sep in order",
+    "cpu": 0.0
+   }
+  }
+ },
+ "split8": {
+  "cases": 256,
+  "lines": 118690,
+  "solve_cpu": 267.7,
+  "v15_file": {
+   "ok": true,
+   "reason": null,
+   "cpu": 464.0
+  },
+  "v15": {
+   "ok": true,
+   "reason": null,
+   "cpu": 465.4
+  },
+  "v3": {
+   "ok": true,
+   "reason": null,
+   "cpu": 750.9
+  }
+ },
+ "load": [
+  26.14794921875,
+  25.6318359375,
+  25.5927734375
+ ]
+}

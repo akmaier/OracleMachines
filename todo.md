@@ -23,6 +23,37 @@ The weekly question is whether one reusable repair rule adds a growing family to
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 19, fourth (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule; each row cites a December 19 finding.
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| U19-01 | Does T19-14's symmetry-broken order-6 refutation get a checked soundness step for its 17 units (the standard-form units justified in the certificate itself, e.g. by extended-RUP symmetry lemmas or a v-new checker for value / row permutations)? | Construction or a precise reason it is out of reach; checker verdict and CPU. | Ready |
+| U19-02 | Does T19-14's standard form (first rows and A's first column fixed) let V89 refute Graeco-Latin order 6 with B's first column also restricted (B[r][0] distinct from r, a known further normal form)? | Sound argument for the extra units, V89 CPU / lines, v11 verdict vs T19-14's 213.7 s. | Ready |
+| U19-03 | Do T19-14's units transfer to the union: does v7k23 decide the order-6 formula with the units within 60 s, and AS4's given-member sources with their own givens kept? | Paired calls (10 s and 60 s), v11 replay. | Ready |
+| U19-04 | Does T19-12's sampling extrapolation hold: hint-check every refuted AR9 case (1,014), total hinted CPU vs the predicted ~90 s? | All cases hinted and checked; totals vs T19-12's extrapolation. | Ready |
+| U19-05 | Does T19-11's second-level split refute all 10 capped AR9 cases, completing a Golomb m = 11, L = 71 split certificate (with the 1,014 refuted cases) checked by v17? | Per hard case coverage, the assembled certificate, v17 verdict and CPU. | Ready |
+| U19-06 | Does v7k30 (T19-04) keep its 12 gains and no loss on AS5's 286-source panel (beyond AQ6's 134)? | Paired run v7k30 vs v7k23 with S19-11's runner; gains, losses, 0 wrong. | Ready |
+| U19-07 | Does v7k30 plus T19-05's Latin gate (one variant, three gates) decide AS9's n = 11 k = 0 SAT member stably and lose nothing on AQ6's 134? | Frozen variant, paired run, stable gains / losses. | Ready |
+| U19-08 | Which of T19-16's v7k31 gains are due only to the 6 s slice, i.e. absent from v7k27 (AT6) at the same load? | v7k31 vs v7k27 paired on the changed sources; attribution per source. | Ready |
+| U19-09 | At what CDCL-first slice (4, 6, 8 s) does AL4 m = 8 decide under one 10 s clock at load ≤ 12 (T19-16 missed it at 6 s)? | Three calls per slice with recorded load; V89 CPU on AL4 m = 8 alone. | Ready |
+| U19-10 | Does the M8 certificate (T19-18) shrink with AK6's lemma reuse across Mycielski levels (M7's lemmas as M8's base) and how does v13 CPU scale? | Construction, lines, v13 / hinted CPU vs T19-18. | Ready |
+| U19-11 | Is Mycielski M9 at 8 colours certifiable by AK6's route with hinted checking only (T19-18: v13 grows ~20× per level)? | Build size / CPU, hint generation, hinted verdict; or the size at which it stops. | Ready |
+| U19-12 | Do T19-17's 11 z3-unknown C6 sources decide with V89 at 3,600 s (as S19-14 / T19-13 for C7)? | Per source V89 outcome; checked proofs or models. | Ready |
+| U19-13 | Are T19-17's 12 union misses on C6 concentrated in one generator lineage, and does any existing route recognise them? | Lineage per miss, recognisers run, decline reasons. | Ready |
+| U19-14 | Does T19-10's Hall route with root failed-literal probing (S19-05's PROBE) refute AS9 n = 11 k = 1 within 600 s? | Verdict, nodes, CPU; AT1's verdicts unchanged. | Ready |
+| U19-15 | What does V89 learn on AS9 n = 11 k = 1 that the Latin route lacks: which clause types in its 4,634-line proof mention inequality chains longer than two? | Classification of the proof's lemmas by span; a candidate propagation rule. | Ready |
+| U19-16 | Does a chain-bound rule (inequality chains of length L force cell values ≥ L + 1, generalised to bounds through Latin rows) added to the Latin route refute AS9 n = 11 k = 1? | Rule, soundness argument, verdict and CPU; AT1's verdicts unchanged. | Ready |
+| U19-17 | Does T19-19's Langford SAT side hit a first miss: L(2, n) for n = 27, 28, 31, 32 under v7k23? | Generated with AC17's encoding, manifest committed, union run with replay; first miss or none. | Ready |
+| U19-18 | Does the Langford UNSAT side stay with w8 for n = 25, 26, 29, 30 (T19-19: w8 ≤ 2 s up to n = 22)? | Union run with replay; w8 CPU trend. | Ready |
+| U19-19 | Does the T19-02 five-label K7 certificate admit a hinted check under 10 s and an array check under S19-21's 6,377 s? | T19-02's measured CPU vs S19-21; per-part lines. | Ready |
+| U19-20 | Does Golomb's argument extend to K8 (graceful K8 is UNSAT; q = 28) with the five-label split, and is the certificate checkable within 2 h? | Construction, cases, lines, hinted verdict and CPU. | Ready |
+| U19-21 | Do T19-13's C7 sources that V89 fails at 3,600 s decide with z3's own proof (unchecked) and with V89 on their cores after variable elimination? | Per source outcome; checked artifacts where found. | Ready |
+| U19-22 | Does T19-07's Golomb route decide AL4's / AM2's blinded sources inside the union as a front gate (v7k33), with no loss on AQ6's 134? | Frozen variant, paired run, gains / losses, 0 wrong. | Ready |
+| U19-23 | Does T19-06's Graeco-Latin construction route as a front gate decide AT9's large SAT members within 10 s and lose nothing on AS5's panel? | Frozen variant, paired run on AT9 + AS5, gains / losses. | Ready |
+| U19-24 | Does T19-08's Skyscraper decoding plus a propagation-based solver (visibility bounds, AT1-style search) decide AS8's n = 6-8 members within 10 s? | Verdicts and CPU per member; SAT models checked; UNSAT verdicts vs truth. | Ready |
+
 ### Opus refill · December 19, third (fewer than 16 independent units remained)
 
 Added by Opus under the rolling rule; each row cites a December 19 finding.

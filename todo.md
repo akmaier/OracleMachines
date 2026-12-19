@@ -23,6 +23,37 @@ The weekly question is whether one reusable repair rule adds a growing family to
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 19, third (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule; each row cites a December 19 finding.
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| T19-01 | Is the Q9 / 9 certificate with S19-04's 5,133-pair iterated core accepted, at what size and check CPU? | Certificate built with that core, array and hinted checks; lines per part. | Ready |
+| T19-02 | Does S19-21's four-label K7 certificate admit a fifth fixed label (2 or q − 2) that halves it again? | Construction, cases, lines, hinted check vs S19-21. | Ready |
+| T19-03 | Does v7k28's Costas gate change any decision outside AN4 / AO11? | v7k28 vs v7k23 paired on AS5's 286-source panel; changed rows, gate decline CPU. | Ready |
+| T19-04 | Does a combined variant (v7k27 + Costas gate + nonogram gate + UP front check) keep every gain without loss? | Frozen v7k30, paired on AQ6's 134 + AO11 + AN4 sources; stable gains / losses. | Ready |
+| T19-05 | Does the Latin route as a front gate decide AS9's and AR4's SAT members inside the union? | Frozen variant on AR4 + AS9 panels, paired with v7k23; decisions, CPU. | Ready |
+| T19-06 | Can a construction route decide the Graeco-Latin order-7–9 SAT members (AT2 / S19-17 timeouts)? | Decode the two squares (group families), align (r + c, 2r + c) / GF(q) pairs with the givens; checked models. | Ready |
+| T19-07 | Can a Golomb route (decode AL4's encoding, AM3's search) decide AS11's m = 11, 12 SAT members within 10 s? | Decoding exactness, models on blinded bytes, CPU. | Ready |
+| T19-08 | Can the Skyscraper encoding's Latin part be decoded once the visibility clauses are separated (S19-19: not 3k²)? | Decoding rule, exactness on AQ4 / AS8 / R19-08 sources, route verdicts. | Ready |
+| T19-09 | Is there a Kakuro decoding route (cells, runs, sums) from blinded clauses? | Decoding exactness on AT4's sources, SAT models checked. | Ready |
+| T19-10 | Does a family-aware Hall check (rows / values recovered from group intersections) refute AS9's n = 11 k = 1 member? | Family recovery, Hall rule, verdict and CPU on that source; AT1's verdicts unchanged. | Ready |
+| T19-11 | Are AR9's 10 capped Golomb m = 11 cases refuted when split further on positions 11–16? | Per-case sub-splits, refuted counts, CPU; the m = 11 L = 71 refutation completed or the remaining gap. | Ready |
+| T19-12 | How fast does v17 check sampled AR9 case proofs? | 50 refuted AR9 cases with hints; v17 check CPU and verdicts. | Ready |
+| T19-13 | Are S19-13's 9 unknown and 4 unchecked C7 sources decided by V89 in 3,600 s? | Outcomes, checked proofs / models. | Ready |
+| T19-14 | Does symmetry breaking (first row and column fixed) let V89 refute Graeco-Latin order 6 within 3,600 s? | Added sound symmetry clauses (justified), V89 outcome, proof check if found. | Ready |
+| T19-15 | Does v7k27 decide AS9's Futoshiki n = 11 misses? | v7k27 vs v7k23 paired ×3 on AS9's 12 sources; checked artifacts. | Ready |
+| T19-16 | Does a 6 s CDCL-first slice (v7k31) recover AL4 m = 8 and AM4 without losing v67 decisions? | Frozen variant paired on AQ6's 134; stable gains / losses. | Ready |
+| T19-17 | Which of AC16's 250 C6 sources (no decide stage) does the union or z3 decide? | Union and z3 (120 s) on all 250; checked artifacts; counts. | Ready |
+| T19-18 | How large is the Mycielski M8 certificate and does v13 accept it within an hour? | AI8 / AK6 construction for M8 / 7, lines, v13 CPU, hinted CPU. | Ready |
+| T19-19 | Where is the Langford first miss for the frozen union (AC17 covered n = 5–16)? | n = 17–24 seeded as AC17, manifest first, union per instance. | Ready |
+| T19-20 | Is AC17's pebbling UNSAT h = 32 refuted with a checked proof outside the union (CDCL 5.7 s reported)? | V89 + v11 on the frozen source, lines, CPU. | Ready |
+| T19-21 | Do v17 hinted certificates also speed up AS9 / AR4 Futoshiki refutations? | Hints for R19-10's 15 proofs, hinted check CPU vs v11. | Ready |
+| T19-22 | Is AT4's Kakuro panel decided by v7k27 where v7k23 misses (after AT4)? | Paired run on AT4's sources; checked artifacts. | Ready |
+| T19-23 | How stable are D17-02's five fitting matching-model decisions over five more runs? | Five calls each under v7k25 with load; worker + checker CPU distribution. | Ready |
+| T19-24 | Which December 19 'refuted' findings flip on a quieter host? | Rerun S19-01, S19-07, R19-08 at the lowest reachable load (recorded); changes listed. | Ready |
+
 ### Opus refill · December 19, second (fewer than 16 independent units remained)
 
 Added by Opus under the rolling rule; each row cites an input or finding from the December 19 notes.

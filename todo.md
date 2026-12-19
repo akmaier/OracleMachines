@@ -61,7 +61,7 @@ The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then r
 | D17-P13 | `ac16-ordered-cells` | Ready | Ready | Ready | Ready |
 | D17-P14 | `ac17-lineages` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete, 3 of 4 (d9748eb3 timed out on reproduction) · [C note](research/opus-results/2026-12-19-D17-panels-C.md) | Complete · [D note](research/opus-results/2026-12-19-D17-panels-D.md) |
 | D17-P15 | `ag1-complement-ledger` | Ready | Ready | Ready | Ready |
-| D17-P16 | `ag2-cap-ledger` | Ready | Ready | Ready | Ready |
+| D17-P16 | `ag2-cap-ledger` | Complete · [P16 note](research/opus-results/2026-12-19-D17-P16-ag2.md) | Complete · [P16 note](research/opus-results/2026-12-19-D17-P16-ag2.md) | Complete, no artifact file exists (decisions reproduced, in-process witness check) · [P16 note](research/opus-results/2026-12-19-D17-P16-ag2.md) | Complete · [P16 note](research/opus-results/2026-12-19-D17-P16-ag2.md) |
 | D17-P17 | `ar6-v7k24` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [C note](research/opus-results/2026-12-19-D17-panels-C.md) | Complete · [D note](research/opus-results/2026-12-19-D17-panels-D.md) |
 | D17-P18 | `as10-up-front-100k` | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [A/B note](research/opus-results/2026-12-19-D17-panels-AB.md) | Complete · [C note](research/opus-results/2026-12-19-D17-panels-C.md) | Complete · [D note](research/opus-results/2026-12-19-D17-panels-D.md) |
 

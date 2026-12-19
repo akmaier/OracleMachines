@@ -28,6 +28,7 @@ from pathlib import Path
 import time
 
 OUT = Path('experiments/results/ar8-nonogram-route')
+LAST_MODEL = None
 
 
 def decode(cnf):
@@ -133,6 +134,8 @@ def route(cnf):
     if lines is None:
         up = up_model(cnf)                       # AT12: boards where every line has one placement are fixed by units
         if up is not None:
+            global LAST_MODEL
+            LAST_MODEL = up                      # S19-11: the checked assignment, for writing a model file
             return 'SAT', dict(by='unit propagation')
         return 'declined', why
     val, stats = solve(lines)
@@ -143,6 +146,8 @@ def route(cnf):
         for p, t in zip(g, tabs):
             model[abs(p)] = (all(val[v] == t[v] for v in cs)) == (p > 0)
     ok = all(any(model.get(abs(l)) == (l > 0) for l in c) for c in cnf)
+    LAST_MODEL = model if ok else None           # S19-11 (module global, set below via globals())
+    globals()['LAST_MODEL'] = LAST_MODEL
     return ('SAT', dict(lines=len(lines), **stats)) if ok else ('declined', 'model fails a clause')
 
 

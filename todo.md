@@ -43,7 +43,7 @@ Added by Opus under the rolling rule; each row cites a December 19 finding.
 | T19-12 | How fast does v17 check sampled AR9 case proofs? | 50 refuted AR9 cases with hints; v17 check CPU and verdicts. | Ready |
 | T19-13 | Are S19-13's 9 unknown and 4 unchecked C7 sources decided by V89 in 3,600 s? | Outcomes, checked proofs / models. | Ready |
 | T19-14 | Does symmetry breaking (first row and column fixed) let V89 refute Graeco-Latin order 6 within 3,600 s? | Added sound symmetry clauses (justified), V89 outcome, proof check if found. | Ready |
-| T19-15 | Does v7k27 decide AS9's Futoshiki n = 11 misses? | v7k27 vs v7k23 paired ×3 on AS9's 12 sources; checked artifacts. | Ready |
+| T19-15 | Does v7k27 decide AS9's Futoshiki n = 11 misses? | v7k27 vs v7k23 paired ×3 on AS9's 12 sources; checked artifacts. | In progress · 2026-12-19 · `experiments/claude_t19_15_23.py` |
 | T19-16 | Does a 6 s CDCL-first slice (v7k31) recover AL4 m = 8 and AM4 without losing v67 decisions? | Frozen variant paired on AQ6's 134; stable gains / losses. | Ready |
 | T19-17 | Which of AC16's 250 C6 sources (no decide stage) does the union or z3 decide? | Union and z3 (120 s) on all 250; checked artifacts; counts. | Ready |
 | T19-18 | How large is the Mycielski M8 certificate and does v13 accept it within an hour? | AI8 / AK6 construction for M8 / 7, lines, v13 CPU, hinted CPU. | Ready |
@@ -51,7 +51,7 @@ Added by Opus under the rolling rule; each row cites a December 19 finding.
 | T19-20 | Is AC17's pebbling UNSAT h = 32 refuted with a checked proof outside the union (CDCL 5.7 s reported)? | V89 + v11 on the frozen source, lines, CPU. | Ready for review · 2026-12-19 · yes: V89 5.49 s, 42,843 lines, v11 ACCEPT 3.61 s on the frozen bytes (9.1 s total) · Doc: `research/opus-results/2026-12-19-T19-20-pebbling32.md` |
 | T19-21 | Do v17 hinted certificates also speed up AS9 / AR4 Futoshiki refutations? | Hints for R19-10's 15 proofs, hinted check CPU vs v11. | Ready |
 | T19-22 | Is AT4's Kakuro panel decided by v7k27 where v7k23 misses (after AT4)? | Paired run on AT4's sources; checked artifacts. | Ready |
-| T19-23 | How stable are D17-02's five fitting matching-model decisions over five more runs? | Five calls each under v7k25 with load; worker + checker CPU distribution. | Ready |
+| T19-23 | How stable are D17-02's five fitting matching-model decisions over five more runs? | Five calls each under v7k25 with load; worker + checker CPU distribution. | In progress · 2026-12-19 · `experiments/claude_t19_15_23.py` |
 | T19-24 | Which December 19 'refuted' findings flip on a quieter host? | Rerun S19-01, S19-07, R19-08 at the lowest reachable load (recorded); changes listed. | Ready |
 
 ### Opus refill · December 19, second (fewer than 16 independent units remained)

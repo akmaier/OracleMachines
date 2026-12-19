@@ -29,7 +29,7 @@ Added by Opus under the rolling rule; each row cites an input or finding from th
 
 | ID | Question for Opus | What closes the assignment | State |
 |---|---|---|---|
-| S19-01 | Do D17-02's two over-budget certificates (02582 family_shape, 02830 construct) fit 10 s when checked by verify_rup_array-backed checkers instead of v11? | Both artifacts re-checked by v11 and by a checker variant with the array RUP engine (new file); CPU each; verdicts equal. | Ready |
+| S19-01 | Do D17-02's two over-budget certificates (02582 family_shape, 02830 construct) fit 10 s when checked by verify_rup_array-backed checkers instead of v11? | Both artifacts re-checked by v11 and by a checker variant with the array RUP engine (new file); CPU each; verdicts equal. | Ready for review · 2026-12-19 · both are oracle-cert-4 capacity_hall (not RUP); v4_fast ACCEPT in 1.60 / 1.09 s (v11 3.59 / 2.00 s), totals 10.45 / 11.03 s — still over 10 s at load ≈ 24 (would fit at AG1's low-load worker CPU) · Doc: `research/opus-results/2026-12-19-S19-01-capacity-check.md` |
 | S19-02 | Which of AG1's 31 load-dependent pairs (D17-02 timeouts) decide on a quiet host? | D17-02's pairs rerun at load ≤ 8 (or the lowest reachable, recorded); certified / fits-10-s counts. | Ready |
 | S19-03 | Is AT11's Q9 / 9 certificate (317,898 lines, hint-derived core) accepted, and how long do the array and hinted checks take? | AT11's run completed or its partial check reported with CPU; hinted check verdict. | Ready |
 | S19-04 | Does a minimal (greedy) disjointness core for Q9 shrink AT11's certificate below 200k lines when started from the hint core (12,531 pairs)? | Greedy deletion from the hint core (not from all 37,612 pairs), V89 calls counted; resulting lines and check CPU. | Ready |

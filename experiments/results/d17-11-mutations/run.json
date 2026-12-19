@@ -1,0 +1,44 @@
+{
+ "sat_valid": {
+  "cnf_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+  "command": "verify_model.verify",
+  "returncode": 0,
+  "output": "None"
+ },
+ "sat_mutant": {
+  "cnf_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+  "command": "verify_model.verify",
+  "returncode": 1,
+  "output": "clause 86 falsified"
+ },
+ "sat_mutation": {
+  "source": "random3__200_0 (s00, v7k23 model)",
+  "flipped_variable": 1,
+  "falsified": [
+   85,
+   734
+  ]
+ },
+ "unsat_valid": {
+  "cnf_sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+  "lines": 9066,
+  "command": "verifier/verify_certificate_v11.py",
+  "returncode": 0,
+  "output": "ACCEPT"
+ },
+ "unsat_mutant": {
+  "cnf_sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+  "lines": 9065,
+  "command": "verifier/verify_certificate_v11.py",
+  "returncode": 1,
+  "output": "REJECT: lemma not RUP: []"
+ },
+ "unsat_mutation": {
+  "source": "random3__164_15",
+  "deleted_line_index": 9064,
+  "deleted_line": [
+   -80
+  ],
+  "proof_lines": 9066
+ }
+}

@@ -109,3 +109,11 @@ Written by Opus (Claude Opus 5.5) on 2026-12-16 for todo.md task AG1.
 
 * Harness: `experiments/claude_ag1_complement_ledger.py`
 * Results: `experiments/results/ag1-complement-ledger/ledger.jsonl`, `summary.json`
+
+## Corrections (D17-12 / R19-24, 2026-12-19)
+
+The findings above are unchanged. These statements are re-worded to state their denominator ([D17-12](2026-12-19-D17-12-coverage-statements.md)).
+
+- **Quoted** title: "15 / 41 decided by some arm". **Corrected:** "15 / 41 decided by at least one of three separately run frozen arms; the best single frozen policy decides 13 / 41 (v7k23 or v7k25). No single policy reproduces 15 (D17-03)."
+- **Quoted** title: "every artifact replayed ok". **Corrected:** "every artifact returned in this run (load 5–7) replayed ok". At load 22–29 the v7k23-only decisions 02401 and 02870 were not reproduced (D17-01).
+- **Quoted** line 32: "Wrong answers: none". **Corrected:** "Wrong answers: none among replayed artifacts. The 7 z3-only UNSAT labels in the offline column are unverified."

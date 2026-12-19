@@ -72,3 +72,10 @@ No unknown remains.
 
 * Code: `experiments/claude_ag2_cap_ledger.py`
 * Results: `experiments/results/ag2-cap-ledger/ledger.jsonl` (5 s and 60 s rows), `summary.json`
+
+## Corrections (D17-12 / R19-24, 2026-12-19)
+
+The findings above are unchanged. These statements are re-worded to state their denominator ([D17-12](2026-12-19-D17-12-coverage-statements.md)).
+
+- **Quoted** line 50: "every cell and decision is the same as in AC16". **Corrected:** "every cell and decision of the rerun memberships (19 sources) is the same as in AC16". The other AC16 sources were not rerun.
+- **Quoted** line 54: "none were found anywhere else". **Corrected:** "no other membership in AC16's ledger ended within 0.05 s of the 5 s cap; the slowest sub-cap non-member ended at 3.59 s, so the six caps are separable by CPU alone (D17-06)."

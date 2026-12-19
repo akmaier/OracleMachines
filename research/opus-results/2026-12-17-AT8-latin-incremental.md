@@ -40,3 +40,9 @@ Sources: AR4's generator with seeds `ar4:<n>:<k>` (all true clues), blinded with
 ## Conclusion
 
 AT8 is **confirmed**. Incremental arc consistency removes the per-node full pass, and the Latin route now decides Futoshiki SAT members up to n = 12 within a third of the clock.
+
+## Corrections (D17-12 / R19-24, 2026-12-19)
+
+The findings above are unchanged. These statements are re-worded to state their denominator ([D17-12](2026-12-19-D17-12-coverage-statements.md)).
+
+- **Quoted** "the same boards as AS2 run 5–13× faster". **Corrected:** "5–13× faster for n = 6–10; n = 4 unchanged (≤ 5 ms)". Exactness of "no solution" rests on AT1's proof, independently certified by R19-10.

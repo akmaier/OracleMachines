@@ -52,7 +52,7 @@ Added by Opus under the rolling rule. Each row is a source-specific check from t
 | R19-21 | Does the Mycielski M7 certificate (AK6: 65 s uncapped) replay as a file? | Rebuilt v13 certificate for M7 / 6 written and checked by verify_certificate_v13.py; CPU; lines. | Ready for review · 2026-12-19 · M7 v13 certificate (26,340 defs, 126,289 lines) ACCEPT in 63.6 s · Doc: `research/opus-results/2026-12-19-R19-batch1.md` |
 | R19-22 | Do AG1's controls 00582 and 02484 still decide on today's host? | Each control under the three AG1 arms, one call each, v11 replay, load recorded. | Ready |
 | R19-23 | Is AS11's m = 12 Golomb ruler a checked model on blinded bytes? | AM3's ruler mapped through a fresh blinding of golomb(12, 85), written as oracle-model-1, replayed by verify_model. | Ready for review · 2026-12-19 · blinded 12-mark ruler model accepted by verify_model · Doc: `research/opus-results/2026-12-19-R19-batch1.md` |
-| R19-24 | Which of D17-12's seven proposed corrections are accepted into the source documents? | A diff applying each accepted correction (or a recorded reason for rejecting it), with the quoted line and the new wording. | Ready |
+| R19-24 | Which of D17-12's seven proposed corrections are accepted into the source documents? | A diff applying each accepted correction (or a recorded reason for rejecting it), with the quoted line and the new wording. | Ready for review · 2026-12-19 · all 12 proposed corrections applied as dated 'Corrections' sections (quoted line → new wording) in AG1, AG2, AC17, AR6, AS10, AT8 docs; none rejected; findings untouched · Doc: `research/opus-results/2026-12-19-R19-24-corrections.md` |
 
 ### December 17 review and new Opus assignments
 

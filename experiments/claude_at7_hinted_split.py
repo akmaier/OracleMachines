@@ -31,7 +31,7 @@ def main(ar7, work):
     OUT.mkdir(parents=True, exist_ok=True)
     cert = json.loads((ar7 / 'golomb10_54_6.cert.json').read_text())
     raw = (ar7 / 'golomb10_54_6.cnf').read_bytes()
-    src = [tuple(c) for c in V1.read_dimacs(raw)]
+    src = [tuple(c) for c in V1.read_dimacs(ar7 / 'golomb10_54_6.cnf')]
     # profile
     base = V1.normalize(src)
     t = time.process_time()

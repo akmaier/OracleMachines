@@ -1,0 +1,160 @@
+{
+ "A": {
+  "items": 3576,
+  "ledger_rows": 3576,
+  "in_ledger": 3576,
+  "bytes_match": 3576,
+  "clauses_match": 3576,
+  "missing_from_items": [],
+  "collisions": {}
+ },
+ "B": {
+  "by_group": {
+   "ab3": {
+    "C4": 36
+   },
+   "ac4": {
+    "C7": 8,
+    "C5": 20,
+    "C1": 4,
+    "C2": 4,
+    "C4": 4
+   },
+   "w6": {
+    "C7": 3235,
+    "C6": 250,
+    "C3": 15
+   }
+  },
+  "decided": {
+   "C0": {},
+   "C1": {
+    "UNSAT/True": 2,
+    "SAT/True": 2
+   },
+   "C2": {
+    "UNSAT/True": 2,
+    "SAT/True": 2
+   },
+   "C3": {
+    "UNSAT/True": 15
+   },
+   "C4": {
+    "UNSAT/True": 20,
+    "SAT/True": 20
+   },
+   "C5": {
+    "UNSAT/True": 10,
+    "SAT/True": 10
+   }
+  },
+  "wrong": 0
+ },
+ "C": [
+  {
+   "cell": "C2",
+   "verdict": "SAT",
+   "id": "ac4:3_AAAA_sat:canonical",
+   "sha256": "239904b7e46d07df798500c9bc5d0af733b582bbb1c9a892f1379cce67c2b761",
+   "witness": "model",
+   "returncode": 0,
+   "output": "None",
+   "cpu": 0.08
+  },
+  {
+   "cell": "C2",
+   "verdict": "SAT",
+   "id": "ac4:2_AAAA_sat:canonical",
+   "sha256": "65b95cae0d054e5096966c20585ff160884883b7f6f3476c2474456437bd2da0",
+   "witness": "model",
+   "returncode": 0,
+   "output": "None",
+   "cpu": 0.07
+  },
+  {
+   "cell": "C2",
+   "verdict": "UNSAT",
+   "id": "ac4:3_AAAA_unsat:canonical",
+   "sha256": "9f0dc4fcaa40a3b679f80a549d3a35b7f7fb14590e12b7ab09b873cd2417fc23",
+   "witness": "rup (88 lines)",
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 0.08
+  },
+  {
+   "cell": "C2",
+   "verdict": "UNSAT",
+   "id": "ac4:2_AAAA_unsat:canonical",
+   "sha256": "f332e48e5f51eb8e9bad8df5e1e4cf7e76da8a1b682c3bb0159950c953125408",
+   "witness": "rup (20 lines)",
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 0.09
+  },
+  {
+   "cell": "C3",
+   "verdict": "UNSAT",
+   "id": "w6:02993",
+   "sha256": "0b0bff9e1cde3716f459612ac8c7299d0e6510b444b5ad882e976671fc6c4a87",
+   "witness": "ordering certificate",
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 0.16
+  },
+  {
+   "cell": "C3",
+   "verdict": "UNSAT",
+   "id": "w6:02998",
+   "sha256": "fae42a8918c7a98388c972f5ddd978b91e2402428d833b7c9105984cba43b41b",
+   "witness": "ordering certificate",
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 0.82
+  },
+  {
+   "cell": "C4",
+   "verdict": "SAT",
+   "id": "ab3:2_64_sat",
+   "sha256": "2ce8c945af750422ef59c1028ddb0f44dee03314f1cdf6c1b0c29ddae48dd176",
+   "witness": "model",
+   "returncode": 0,
+   "output": "None",
+   "cpu": 0.07
+  },
+  {
+   "cell": "C4",
+   "verdict": "SAT",
+   "id": "ab3:12_16_sat",
+   "sha256": "ff3ab04a36b74d8bf830dd10e0d834c2571f3fdf467bc83bb855cacfa7f45534",
+   "witness": "model",
+   "returncode": 0,
+   "output": "None",
+   "cpu": 0.07
+  },
+  {
+   "cell": "C4",
+   "verdict": "UNSAT",
+   "id": "ab3:6_64_unsat",
+   "sha256": "05718774b25042e2fe1fa0f8b43c049fe21c7f34eec83dc9679d84744d5d2d64",
+   "witness": "rup (19078 lines)",
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 0.67
+  },
+  {
+   "cell": "C4",
+   "verdict": "UNSAT",
+   "id": "ab3:2_4_unsat",
+   "sha256": "fb4aa75482f57f954a09ff3360e15eb4c2b85ed08932816dd9f276b9541d3b20",
+   "witness": "rup (20 lines)",
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 0.08
+  }
+ ],
+ "no_witness_object": [
+  "C0",
+  "C1",
+  "C5"
+ ]
+}

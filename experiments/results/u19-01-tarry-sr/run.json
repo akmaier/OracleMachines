@@ -1,0 +1,57 @@
+{
+ "clauses": 26136,
+ "sr_steps": 40,
+ "rup_units": 17,
+ "proof_lines": 56182,
+ "v19": {
+  "returncode": 0,
+  "verified": true,
+  "reason": null,
+  "user_cpu": 199.23,
+  "wall": 200.3,
+  "max_rss_mb": 137
+ },
+ "mutations": {
+  "not_automorphism": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "step 0: witness is not an automorphism of the source",
+   "user_cpu": 0.15,
+   "wall": 0.2,
+   "max_rss_mb": 36
+  },
+  "image_not_implied": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "step 0: sigma([-2]) not implied under -C",
+   "user_cpu": 0.26,
+   "wall": 0.3,
+   "max_rss_mb": 34
+  },
+  "skipped_sr_step": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "step 4: clause not RUP",
+   "user_cpu": 0.79,
+   "wall": 0.8,
+   "max_rss_mb": 44
+  },
+  "false_unit": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "step 0: clause not RUP",
+   "user_cpu": 0.21,
+   "wall": 0.3,
+   "max_rss_mb": 33
+  },
+  "truncated_proof": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "proof: no empty clause",
+   "user_cpu": 195.54,
+   "wall": 197.1,
+   "max_rss_mb": 134
+  }
+ },
+ "mutations_rejected": true
+}

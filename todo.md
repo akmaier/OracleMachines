@@ -29,7 +29,7 @@ The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then r
 
 | ID | Question for Opus | What closes the assignment | State |
 |---|---|---|---|
-| D17-01 | How reproducible are AG1's four changed decisions across runs? | On 02401, 02807, 02870 and 02903, rotate the two frozen arms through AB and BA order twice. Record the original hashes, each arm's verdict, replay, CPU and host load. Identify which changes survive every pair. | Ready |
+| D17-01 | How reproducible are AG1's four changed decisions across runs? | On 02401, 02807, 02870 and 02903, rotate the two frozen arms through AB and BA order twice. Record the original hashes, each arm's verdict, replay, CPU and host load. Identify which changes survive every pair. | In progress · 2026-12-19 · base `6caf87d81` · `experiments/claude_d17_01_ag1_repeats.py` |
 | D17-02 | Which AG1 certificates actually fit a ten-second budget that includes independent checking? | Reuse the 15 historically accepted sources. Separate solver CPU, emission and external checker CPU. Give a lower and upper count if any artifact is missing. | Ready |
 | D17-03 | Does the 15/41 union describe an executable frozen policy? | Reconstruct the three per-arm accepted sets from AG1. Publish all eight intersections and identify the measured count for each existing policy. Give an example that needs two policies to reproduce a claimed union. | Ready |
 | D17-04 | Which timed-out W6 bytes were included in later capacity panels under other names? | Join all 41 AG1 hashes against the manifests for AF12, AR6 and AS10. Count exact matches, unmatched rows and ambiguous joins. Retain one checkable example of each nonempty category. | Ready |

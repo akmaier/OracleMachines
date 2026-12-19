@@ -1,0 +1,147 @@
+{
+ "R19-09": {
+  "source": "01a1c56c61c8b698",
+  "sha256": "01a1c56c61c8b698a636efcc2171663156e167e7618aa4616a13f65f154d8ac6",
+  "v89": "UNSAT",
+  "lines": 5534,
+  "v89_cpu": 4.69,
+  "valid": {
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 3.3
+  },
+  "mutant": {
+   "removed_line": 5532,
+   "returncode": 1,
+   "output": "REJECT: lemma not RUP: []",
+   "cpu": 3.56
+  }
+ },
+ "R19-12": [
+  {
+   "source": "b742c87240b045cb",
+   "valid": {
+    "returncode": 0,
+    "output": "ACCEPT",
+    "cpu": 3.94
+   },
+   "rebound_to": "00ee162b0ea2544e",
+   "rebound": {
+    "returncode": 1,
+    "output": "REJECT: lemma not RUP: []",
+    "cpu": 4.2
+   }
+  },
+  {
+   "source": "c13960240d932420",
+   "valid": {
+    "returncode": 0,
+    "output": "ACCEPT",
+    "cpu": 3.46
+   },
+   "rebound_to": "de45a0ccd71f4f2b",
+   "rebound": {
+    "returncode": 1,
+    "output": "REJECT: lemma not RUP: []",
+    "cpu": 3.75
+   }
+  }
+ ],
+ "R19-17": [
+  {
+   "source": "magic6",
+   "clauses": 263132,
+   "level0_conflict": false,
+   "cpu": 1.8
+  },
+  {
+   "source": "4c54341ddae88adb",
+   "clauses": 117698,
+   "level0_conflict": false,
+   "cpu": 0.6
+  }
+ ],
+ "R19-18": {
+  "lines": 1,
+  "v1": [
+   true,
+   null
+  ],
+  "v11_file": {
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 0.25
+  },
+  "empty_proof": {
+   "returncode": 1,
+   "output": "REJECT: no empty clause",
+   "cpu": 0.27
+  }
+ },
+ "R19-20": [
+  {
+   "run": 0,
+   "result": "SAT",
+   "nodes": 230,
+   "cpu": 2.71
+  },
+  {
+   "run": 1,
+   "result": "SAT",
+   "nodes": 230,
+   "cpu": 2.89
+  },
+  {
+   "run": 2,
+   "result": "SAT",
+   "nodes": 230,
+   "cpu": 2.72
+  },
+  {
+   "run": 3,
+   "result": "SAT",
+   "nodes": 230,
+   "cpu": 2.83
+  },
+  {
+   "run": 4,
+   "result": "SAT",
+   "nodes": 230,
+   "cpu": 3.09
+  }
+ ],
+ "R19-21": {
+  "sha256": "bc7181308640ee08459fb6f7d98f02c48b3b25f807d7d60f5d7ad4d72a1412a9",
+  "defs": 26340,
+  "lines": 126289,
+  "build_cpu": 0.21,
+  "v13": {
+   "returncode": 0,
+   "output": "ACCEPT",
+   "cpu": 63.63
+  }
+ },
+ "R19-23": {
+  "ruler": [
+   0,
+   2,
+   6,
+   24,
+   29,
+   40,
+   43,
+   55,
+   68,
+   75,
+   76,
+   85
+  ],
+  "sha256": "3c00451522cff8f4216b7f0fa46f4ef60d509960b6b06c543965f55455c29361",
+  "clauses": 117658,
+  "verify_model": {
+   "returncode": 0,
+   "output": "None",
+   "cpu": 0.26
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "ledger": "experiments/results/ac16-ordered-cells/run.jsonl",
+ "ledger_sha256": "f937067398e7f5a528095c1f8939114142b573114f27140884d282de6a9f81dd",
+ "rows": 3576,
+ "possible_caps_all_cells": [
+  [
+   "ab3:10_64_unsat",
+   "C5",
+   5.0092
+  ],
+  [
+   "ab3:10_64_sat",
+   "C5",
+   5.0048
+  ],
+  [
+   "ab3:12_16_unsat",
+   "C5",
+   5.0033
+  ],
+  [
+   "ab3:12_16_sat",
+   "C5",
+   5.0025
+  ],
+  [
+   "ab3:12_64_unsat",
+   "C5",
+   5.0118
+  ],
+  [
+   "ab3:12_64_sat",
+   "C5",
+   5.0064
+  ]
+ ],
+ "c5_possible_caps": [
+  "ab3:10_64_sat",
+  "ab3:10_64_unsat",
+  "ab3:12_16_sat",
+  "ab3:12_16_unsat",
+  "ab3:12_64_sat",
+  "ab3:12_64_unsat"
+ ],
+ "non_member_cpu_1s_plus": {
+  "C4:1-4": 2,
+  "C5:1-4": 4,
+  "C6:1-4": 3
+ },
+ "c4_and_c5": {
+  "certain": 28,
+  "possible_upper": 34,
+  "bounds": [
+   28,
+   34
+  ]
+ },
+ "sixty_second_followup": {
+  "ab3:10_64_sat": [
+   {
+    "cap": 5.0,
+    "C5": "cap",
+    "cpu": 5.0008,
+    "role": "flagged"
+   },
+   {
+    "cap": 60.0,
+    "C5": "accept",
+    "cpu": 7.4411,
+    "role": "flagged"
+   }
+  ],
+  "ab3:10_64_unsat": [
+   {
+    "cap": 5.0,
+    "C5": "cap",
+    "cpu": 5.0066,
+    "role": "flagged"
+   },
+   {
+    "cap": 60.0,
+    "C5": "accept",
+    "cpu": 7.8119,
+    "role": "flagged"
+   }
+  ],
+  "ab3:12_16_sat": [
+   {
+    "cap": 5.0,
+    "C5": "cap",
+    "cpu": 5.0016,
+    "role": "flagged"
+   },
+   {
+    "cap": 60.0,
+    "C5": "accept",
+    "cpu": 8.6995,
+    "role": "flagged"
+   }
+  ],
+  "ab3:12_16_unsat": [
+   {
+    "cap": 5.0,
+    "C5": "cap",
+    "cpu": 5.0021,
+    "role": "flagged"
+   },
+   {
+    "cap": 60.0,
+    "C5": "accept",
+    "cpu": 8.4914,
+    "role": "flagged"
+   }
+  ],
+  "ab3:12_64_sat": [
+   {
+    "cap": 5.0,
+    "C5": "cap",
+    "cpu": 5.01,
+    "role": "flagged"
+   },
+   {
+    "cap": 60.0,
+    "C5": "accept",
+    "cpu": 38.1444,
+    "role": "flagged"
+   }
+  ],
+  "ab3:12_64_unsat": [
+   {
+    "cap": 5.0,
+    "C5": "cap",
+    "cpu": 5.0014,
+    "role": "flagged"
+   },
+   {
+    "cap": 60.0,
+    "C5": "accept",
+    "cpu": 38.5356,
+    "role": "flagged"
+   }
+  ]
+ },
+ "fast_true_decline": {
+  "id": "ac4:2_AAAA_sat:canonical",
+  "c5_cpu": 0.0005
+ },
+ "ag2_fast_miss": {
+  "ab3:2_4_unsat": [
+   {
+    "cap": 5.0,
+    "C5": "decline",
+    "cpu": 0.0005,
+    "role": "fast_miss"
+   },
+   {
+    "cap": 60.0,
+    "C5": "decline",
+    "cpu": 0.0005,
+    "role": "fast_miss"
+   }
+  ]
+ }
+}

@@ -29,6 +29,7 @@ from pathlib import Path
 import time
 
 OUT = Path('experiments/results/ap3-magic-route')
+LAST_MODEL = None
 
 
 def lux(n):
@@ -223,6 +224,8 @@ def route(cnf):
             s = next(t for xx, t in out[s] if xx == x)
             val[abs(s)] = s > 0
     ok = all(any(val.get(abs(l), False) == (l > 0) for l in c) for c in cnf)
+    global LAST_MODEL
+    LAST_MODEL = val if ok else None              # R19-03: the checked assignment, for writing a model file
     return ('SAT' if ok else 'SAT_unchecked'), dict(order=n)
 
 

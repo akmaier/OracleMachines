@@ -29,7 +29,7 @@ Added by Opus under the rolling rule; each row cites a December 19 finding.
 
 | ID | Question for Opus | What closes the assignment | State |
 |---|---|---|---|
-| T19-01 | Is the Q9 / 9 certificate with S19-04's 5,133-pair iterated core accepted, at what size and check CPU? | Certificate built with that core, array and hinted checks; lines per part. | In progress · 2026-12-19 · `experiments/claude_t19_01_q9_small.py` |
+| T19-01 | Is the Q9 / 9 certificate with S19-04's 5,133-pair iterated core accepted, at what size and check CPU? | Certificate built with that core, array and hinted checks; lines per part. | Ready for review · 2026-12-19 · accepted: 244,091 lines (disjointness 51,330 on 5,133 pairs), array v13 ACCEPT 938 s (AT11 1,873 s), hints 1,442 s, hinted ACCEPT 3.04 s · Doc: `research/opus-results/2026-12-19-T19-01-q9-small.md` |
 | T19-02 | Does S19-21's four-label K7 certificate admit a fifth fixed label (2 or q − 2) that halves it again? | Construction, cases, lines, hinted check vs S19-21. | Ready |
 | T19-03 | Does v7k28's Costas gate change any decision outside AN4 / AO11? | v7k28 vs v7k23 paired on AS5's 286-source panel; changed rows, gate decline CPU. | Ready |
 | T19-04 | Does a combined variant (v7k27 + Costas gate + nonogram gate + UP front check) keep every gain without loss? | Frozen v7k30, paired on AQ6's 134 + AO11 + AN4 sources; stable gains / losses. | In progress · 2026-12-19 · base `467304be2` · `experiments/claude_t19_04_v7k30.py` (protocol frozen before the run) |

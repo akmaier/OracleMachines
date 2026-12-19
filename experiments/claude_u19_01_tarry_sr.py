@@ -76,7 +76,7 @@ def main(t1914, work):
         t = time.time()
         r = subprocess.run(['/usr/bin/time', '-l', sys.executable, 'verifier/verify_certificate_v19.py', str(p)], capture_output=True, text=True)
         info = json.loads(r.stdout.strip().splitlines()[-1]) if r.stdout.strip() else dict(stderr=r.stderr[-300:])
-        usr = next((float(x.split()[2]) for x in r.stderr.splitlines() if 'user' in x and 'real' in x), None)
+        usr = next((float(x.split()[2].replace(',', '.')) for x in r.stderr.splitlines() if 'user' in x and 'real' in x), None)
         rss = next((int(x.split()[0]) for x in r.stderr.splitlines() if 'maximum resident set size' in x), None)
         return dict(returncode=r.returncode, verified=info.get('verified'), reason=info.get('reason'), user_cpu=usr,
                     wall=round(time.time() - t, 1), max_rss_mb=rss and round(rss / 2 ** 20))

@@ -48,7 +48,7 @@ Added by Opus under the rolling rule; each row cites a December 19 finding.
 | T19-17 | Which of AC16's 250 C6 sources (no decide stage) does the union or z3 decide? | Union and z3 (120 s) on all 250; checked artifacts; counts. | Ready |
 | T19-18 | How large is the Mycielski M8 certificate and does v13 accept it within an hour? | AI8 / AK6 construction for M8 / 7, lines, v13 CPU, hinted CPU. | Ready |
 | T19-19 | Where is the Langford first miss for the frozen union (AC17 covered n = 5–16)? | n = 17–24 seeded as AC17, manifest first, union per instance. | Ready |
-| T19-20 | Is AC17's pebbling UNSAT h = 32 refuted with a checked proof outside the union (CDCL 5.7 s reported)? | V89 + v11 on the frozen source, lines, CPU. | Ready |
+| T19-20 | Is AC17's pebbling UNSAT h = 32 refuted with a checked proof outside the union (CDCL 5.7 s reported)? | V89 + v11 on the frozen source, lines, CPU. | Ready for review · 2026-12-19 · yes: V89 5.49 s, 42,843 lines, v11 ACCEPT 3.61 s on the frozen bytes (9.1 s total) · Doc: `research/opus-results/2026-12-19-T19-20-pebbling32.md` |
 | T19-21 | Do v17 hinted certificates also speed up AS9 / AR4 Futoshiki refutations? | Hints for R19-10's 15 proofs, hinted check CPU vs v11. | Ready |
 | T19-22 | Is AT4's Kakuro panel decided by v7k27 where v7k23 misses (after AT4)? | Paired run on AT4's sources; checked artifacts. | Ready |
 | T19-23 | How stable are D17-02's five fitting matching-model decisions over five more runs? | Five calls each under v7k25 with load; worker + checker CPU distribution. | Ready |

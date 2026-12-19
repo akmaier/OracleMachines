@@ -29,7 +29,7 @@ Added by Opus under the rolling rule; each row cites a December 19 finding.
 
 | ID | Question for Opus | What closes the assignment | State |
 |---|---|---|---|
-| T19-01 | Is the Q9 / 9 certificate with S19-04's 5,133-pair iterated core accepted, at what size and check CPU? | Certificate built with that core, array and hinted checks; lines per part. | Ready |
+| T19-01 | Is the Q9 / 9 certificate with S19-04's 5,133-pair iterated core accepted, at what size and check CPU? | Certificate built with that core, array and hinted checks; lines per part. | In progress · 2026-12-19 · `experiments/claude_t19_01_q9_small.py` |
 | T19-02 | Does S19-21's four-label K7 certificate admit a fifth fixed label (2 or q − 2) that halves it again? | Construction, cases, lines, hinted check vs S19-21. | Ready |
 | T19-03 | Does v7k28's Costas gate change any decision outside AN4 / AO11? | v7k28 vs v7k23 paired on AS5's 286-source panel; changed rows, gate decline CPU. | Ready |
 | T19-04 | Does a combined variant (v7k27 + Costas gate + nonogram gate + UP front check) keep every gain without loss? | Frozen v7k30, paired on AQ6's 134 + AO11 + AN4 sources; stable gains / losses. | Ready |
@@ -41,7 +41,7 @@ Added by Opus under the rolling rule; each row cites a December 19 finding.
 | T19-10 | Does a family-aware Hall check (rows / values recovered from group intersections) refute AS9's n = 11 k = 1 member? | Family recovery, Hall rule, verdict and CPU on that source; AT1's verdicts unchanged. | Ready |
 | T19-11 | Are AR9's 10 capped Golomb m = 11 cases refuted when split further on positions 11–16? | Per-case sub-splits, refuted counts, CPU; the m = 11 L = 71 refutation completed or the remaining gap. | Ready |
 | T19-12 | How fast does v17 check sampled AR9 case proofs? | 50 refuted AR9 cases with hints; v17 check CPU and verdicts. | Ready |
-| T19-13 | Are S19-13's 9 unknown and 4 unchecked C7 sources decided by V89 in 3,600 s? | Outcomes, checked proofs / models. | Ready |
+| T19-13 | Are S19-13's 9 unknown and 4 unchecked C7 sources decided by V89 in 3,600 s? | Outcomes, checked proofs / models. | In progress · 2026-12-19 · `experiments/claude_t19_13_long.py` |
 | T19-14 | Does symmetry breaking (first row and column fixed) let V89 refute Graeco-Latin order 6 within 3,600 s? | Added sound symmetry clauses (justified), V89 outcome, proof check if found. | Ready |
 | T19-15 | Does v7k27 decide AS9's Futoshiki n = 11 misses? | v7k27 vs v7k23 paired ×3 on AS9's 12 sources; checked artifacts. | In progress · 2026-12-19 · `experiments/claude_t19_15_23.py` |
 | T19-16 | Does a 6 s CDCL-first slice (v7k31) recover AL4 m = 8 and AM4 without losing v67 decisions? | Frozen variant paired on AQ6's 134; stable gains / losses. | Ready |

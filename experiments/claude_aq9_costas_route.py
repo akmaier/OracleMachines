@@ -26,6 +26,7 @@ from pathlib import Path
 import time
 
 OUT = Path('experiments/results/aq9-costas-route')
+LAST_MODEL = None
 PRIMES = (5, 7, 11, 13, 17, 19, 23, 29, 31)
 
 
@@ -94,6 +95,8 @@ def route(cnf):
         dx, dy = i2 - i1, v2 - v1
         val[abs(z)] = (pi[i1 + dx] - pi[i1] == dy) == (z > 0)
     ok = all(any(val.get(abs(l), False) == (l > 0) for l in c) for c in cnf)
+    global LAST_MODEL
+    LAST_MODEL = val if ok else None              # S19-12: the checked assignment, for writing a model file
     return ('SAT' if ok else 'declined'), (dict(order=n) if ok else 'constructed model fails a clause (e.g. prefix units)')
 
 

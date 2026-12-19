@@ -52,7 +52,7 @@ Added by Opus under the rolling rule; each row cites a December 19 finding.
 | U19-21 | Do T19-13's C7 sources that V89 fails at 3,600 s decide with z3's own proof (unchecked) and with V89 on their cores after variable elimination? | Per source outcome; checked artifacts where found. | Ready |
 | U19-22 | Does T19-07's Golomb route decide AL4's / AM2's blinded sources inside the union as a front gate (v7k33), with no loss on AQ6's 134? | Frozen variant, paired run, gains / losses, 0 wrong. | Ready |
 | U19-23 | Does T19-06's Graeco-Latin construction route as a front gate decide AT9's large SAT members within 10 s and lose nothing on AS5's panel? | Frozen variant, paired run on AT9 + AS5, gains / losses. | Ready |
-| U19-24 | Does T19-08's Skyscraper decoding plus a propagation-based solver (visibility bounds, AT1-style search) decide AS8's n = 6-8 members within 10 s? | Verdicts and CPU per member; SAT models checked; UNSAT verdicts vs truth. | Ready |
+| U19-24 | Does T19-08's Skyscraper decoding plus a propagation-based solver (visibility bounds, AT1-style search) decide AS8's n = 6-8 members within 10 s? | Verdicts and CPU per member; SAT models checked; UNSAT verdicts vs truth. | Ready for review · 2026-12-19 · yes except n = 8 k = 1 SAT: Hall rule + root probing on T19-08's decoding decides 22 / 24 within 10 s (T19-08: 10), all 24 within 600 s (n = 8 k = 1 SAT 75.6 s, n = 9 k = 0 SAT 13.4 s); every UNSAT refuted at the root ≤ 1.7 s; 12 models checked, 0 wrong · Doc: `research/opus-results/2026-12-19-U19-24-skyscraper-hall.md` |
 
 ### Opus refill · December 19, third (fewer than 16 independent units remained)
 

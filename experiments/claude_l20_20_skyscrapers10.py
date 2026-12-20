@@ -2,13 +2,12 @@
 UNSAT member's changed clue found by checked V89 as in R19-08; blinding seed 'l20-20:blind:' + canonical hash).
 GENERATOR, TRUTH, BLINDING AND PROTOCOL FROZEN HERE BEFORE ANY UNION RUN; manifest committed before evaluation.
 Evaluation as K20-21: v7k23 via K20-22's call (10 s clock), three calls per member, order rotated, replay with checker
-CPU; per call: load, result, route, worker CPU, checker CPU.
+CPU; per call (load as K20-22's call records it): result, route, worker CPU, checker CPU.
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_l20_20_skyscrapers10 generate WORK | evaluate WORK
 Written by Opus (Claude Opus 5.5) for todo.md task L20-20 (from R19-08's module).
 """
 import json
-import os
 from pathlib import Path
 import sys
 
@@ -42,11 +41,10 @@ def evaluate(work):
     for j in range(3):
         for m in (man[j % len(man):] + man[:j % len(man)]):
             tag = f"{m['name']}_{j}"
-            load = round(os.getloadavg()[0], 1)
             r = K22.call('experiments.claude_x257_cdcl_first', work / 'src' / f"{m['name']}.cnf", certs, tag)
             for q in certs.glob(f'{tag}.*'):
                 q.unlink()
-            rows.append(dict(name=m['name'], k=m['k'], kind=m['kind'], truth=m['truth'], run=j, load=load, **r))
+            rows.append(dict(name=m['name'], k=m['k'], kind=m['kind'], truth=m['truth'], run=j, **r))
             print(json.dumps(rows[-1]), flush=True)
     (OUT / 'run.json').write_text(json.dumps(dict(rows=rows), indent=1))
 

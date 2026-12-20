@@ -17,7 +17,7 @@ Status from todo.md, commits and changed paths from `git log` (todo.md omitted).
 | D20-11 | Ready for review | `2dbce4c62` | `experiments/claude_d20_11_v20_inventory.py`<br>`experiments/results/d20-11-v20-inventory/inventory.json`<br>`research/opus-results/2026-12-20-D20-11-v20-inventory.md` | `python3 -m experiments.claude_d20_11_v20_inventory SCRATCH` | every V20 witness scratch-only; deposit not done |
 | D20-12 | Ready for review | `fbd3325c8` | `research/opus-results/2026-12-20-D20-12-fresh-checkout.md` | `git clone ...; python3 -m experiments.claude_d20_05_replay_index verify ARCHIVE` | archive not deposited; 0 units replayable from tracked files |
 | D20-13 | Ready for review | `3c443f19c` | `research/opus-results/2026-12-20-D20-13-index-crosscheck.md` | `(read-only scan of todo.md and docs)` | none |
-| D20-14 | Ready for review | — | — | `python3 -m experiments.claude_d20_14_manifest` | refresh as reviews land |
+| D20-14 | Ready for review | `d527ca8a9` | `experiments/claude_d20_14_manifest.py`<br>`experiments/results/d20-14-review-manifest/manifest.json`<br>`research/opus-results/2026-12-20-D20-14-review-manifest.md` | `python3 -m experiments.claude_d20_14_manifest` | refresh as reviews land |
 | D20-15 | Ready for review | `17370c1d9` | `experiments/claude_d20_15_c7_calls.py`<br>`experiments/results/d20-15-c7-calls/inventory.json`<br>`research/opus-results/2026-12-20-D20-15-c7-calls.md` | `python3 -m experiments.claude_d20_15_c7_calls SCRATCH archive/d20-01` | targeted W20 calls: no witnesses; Y20-18 checker times missing |
 
 **Partial deliveries and blockers.**

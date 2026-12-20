@@ -1,5 +1,7 @@
 # W20-14 — on AS9 n = 11 k = 1 the union spends 7.0 s in w8 (1.5 s) and v67 (4.5 s) slices after 0.9 s of gates, leaving about 3 s for its CDCL fallback against V89's 3.84 s. On Langford n = 36 CDCL is left 1.3 s. Neither source passes the cdcl_first prefilter
 
+> **Correction (December 20, Y20-02):** `p0` and `prefilter` are **not** cdcl_first's entry tests. They are v7j's pigeon-family tests in front of the capacity construction (`X56.p0`: a clause-length class of size c ≡ 1 mod L; `X47.prefilter`: pigeon family and connectivity). cdcl_first's own entry is X257's `threshold_3cnf`: every clause of length 3, and clauses ≥ 4.1 × variables. Both sources fail it, since they are exactly-one encodings (AS9: 26,961 binary + 363 clauses of length 11; Langford n = 36: 151,762 binary + long at-least-one clauses), so cdcl_first never applies to them. The profile and the stage times below are unaffected.
+
 Task (todo.md W20-14): where does v7k23's 10 s go on AS9 n = 11 k = 1, which V89 alone refutes in 3.84 s (V20-14)? Report a stage-by-stage CPU profile of the union on that source, and the stage that crowds out CDCL. Langford n = 36 (W20-12: V89 alone 0.59 s, v7k23 timeout) is profiled alongside.
 
 ## Method (`experiments/claude_w20_14_union_profile.py`, frozen before the run in `2b69d1d17`)

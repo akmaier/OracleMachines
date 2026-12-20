@@ -1,0 +1,201 @@
+[
+ {
+  "id": "D20-01",
+  "status": "Ready for review",
+  "commits": [
+   "97c43c1b5"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_01_inventory.py",
+   "experiments/results/d20-01-inventory/inventory.json",
+   "research/opus-results/2026-12-20-D20-01-inventory.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_01_inventory SCRATCH archive/d20-01",
+  "remaining_gap": "objects archived locally only (archive/, untracked); checker stdout never stored"
+ },
+ {
+  "id": "D20-02",
+  "status": "Ready for review",
+  "commits": [
+   "03f931b91"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_02_r1902_receipts.py",
+   "experiments/results/d20-02-r1902-receipts/run.json",
+   "research/opus-results/2026-12-20-D20-02-r1902-receipts.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_02_r1902_receipts SCRATCH archive/d20-01",
+  "remaining_gap": "v7k25 02870 series has no receipts; 02401 misses left no files"
+ },
+ {
+  "id": "D20-03",
+  "status": "Ready for review",
+  "commits": [
+   "aa7260601"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_03_witness_identity.py",
+   "experiments/results/d20-03-witness-identity/run.json",
+   "research/opus-results/2026-12-20-D20-03-witness-identity.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_03_witness_identity SCRATCH archive/d20-01",
+  "remaining_gap": "none"
+ },
+ {
+  "id": "D20-04",
+  "status": "Ready for review",
+  "commits": [
+   "ce74978bd",
+   "d7b8d101e"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_04_r1901_receipts.py",
+   "experiments/results/d20-04-r1901-receipts/run.json",
+   "research/opus-results/2026-12-20-D20-04-r1901-receipts.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_04_r1901_receipts SCRATCH archive/d20-01",
+  "remaining_gap": "original checker CPU / logs missing for all nine; fresh CPU is new evidence only"
+ },
+ {
+  "id": "D20-05",
+  "status": "Ready for review",
+  "commits": [
+   "0fb3df3af",
+   "563573fae"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_05_replay_index.py",
+   "experiments/results/d20-05-replay-index/index.json",
+   "experiments/results/d20-05-replay-index/verify.json",
+   "research/opus-results/2026-12-20-D20-05-replay-index.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_05_replay_index build; ... verify archive/d20-01",
+  "remaining_gap": "objects not deposited; index omits Y20-18 (D20-15)"
+ },
+ {
+  "id": "D20-06",
+  "status": "Ready for review",
+  "commits": [
+   "d7806f850",
+   "001cea91d"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_06_reconcile.py",
+   "experiments/results/d20-06-reconcile/table.json",
+   "research/opus-results/2026-12-20-D20-06-reconcile.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_06_reconcile",
+  "remaining_gap": "none (read-only table)"
+ },
+ {
+  "id": "D20-07",
+  "status": "Ready for review",
+  "commits": [
+   "aa88071da"
+  ],
+  "changed_paths": [
+   "experiments/results/d20-07-upper-audit/imputations.json",
+   "research/opus-results/2026-12-20-D20-07-upper-audit.md"
+  ],
+  "command": "(recount in the doc; imputations.json)",
+  "remaining_gap": "none"
+ },
+ {
+  "id": "D20-08",
+  "status": "Ready for review",
+  "commits": [
+   "88cb25b75"
+  ],
+  "changed_paths": [
+   "research/opus-results/2026-12-20-D20-08-timeout-records.md"
+  ],
+  "command": "(read-only: d17-02 / s19-02 runs.jsonl + D20-01 inventory)",
+  "remaining_gap": "exit codes / stderr / event streams lost for all 36"
+ },
+ {
+  "id": "D20-09",
+  "status": "Ready for review",
+  "commits": [
+   "ab5c2e9b2"
+  ],
+  "changed_paths": [
+   "research/opus-results/2026-12-20-D20-09-stage-accounting.md"
+  ],
+  "command": "(read-only: s19-02-quiet/runs.jsonl)",
+  "remaining_gap": "21 gate-route rows have no stage events"
+ },
+ {
+  "id": "D20-10",
+  "status": "Ready for review",
+  "commits": [
+   "650cd2768"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_10_t1924_links.py",
+   "experiments/results/d20-10-t1924-links/run.json",
+   "research/opus-results/2026-12-20-D20-10-t1924-links.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_10_t1924_links SCRATCH archive/d20-01",
+  "remaining_gap": "R19-08 original witnesses overwritten; per-call load and checker CPU missing"
+ },
+ {
+  "id": "D20-11",
+  "status": "Ready for review",
+  "commits": [
+   "2dbce4c62"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_11_v20_inventory.py",
+   "experiments/results/d20-11-v20-inventory/inventory.json",
+   "research/opus-results/2026-12-20-D20-11-v20-inventory.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_11_v20_inventory SCRATCH",
+  "remaining_gap": "every V20 witness scratch-only; deposit not done"
+ },
+ {
+  "id": "D20-12",
+  "status": "Ready for review",
+  "commits": [
+   "fbd3325c8"
+  ],
+  "changed_paths": [
+   "research/opus-results/2026-12-20-D20-12-fresh-checkout.md"
+  ],
+  "command": "git clone ...; python3 -m experiments.claude_d20_05_replay_index verify ARCHIVE",
+  "remaining_gap": "archive not deposited; 0 units replayable from tracked files"
+ },
+ {
+  "id": "D20-13",
+  "status": "Ready for review",
+  "commits": [
+   "3c443f19c"
+  ],
+  "changed_paths": [
+   "research/opus-results/2026-12-20-D20-13-index-crosscheck.md"
+  ],
+  "command": "(read-only scan of todo.md and docs)",
+  "remaining_gap": "none"
+ },
+ {
+  "id": "D20-14",
+  "status": "Ready for review",
+  "commits": [],
+  "changed_paths": [],
+  "command": "python3 -m experiments.claude_d20_14_manifest",
+  "remaining_gap": "refresh as reviews land"
+ },
+ {
+  "id": "D20-15",
+  "status": "Ready for review",
+  "commits": [
+   "17370c1d9"
+  ],
+  "changed_paths": [
+   "experiments/claude_d20_15_c7_calls.py",
+   "experiments/results/d20-15-c7-calls/inventory.json",
+   "research/opus-results/2026-12-20-D20-15-c7-calls.md"
+  ],
+  "command": "python3 -m experiments.claude_d20_15_c7_calls SCRATCH archive/d20-01",
+  "remaining_gap": "targeted W20 calls: no witnesses; Y20-18 checker times missing"
+ }
+]

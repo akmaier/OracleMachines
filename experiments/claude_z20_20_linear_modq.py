@@ -4,6 +4,9 @@ bytes). Builder: experiments.claude_v110_random_3lin.find(cnf, 3) (V105's terms 
 vertices -- the shape of v1's 'linear_modq'), written as oracle-cert-1 kind linear_modq and checked by
 verifier/verify_certificate.py (v1) in a separate process. Compared with the transcript_modq certificate the union
 emitted for the same bytes (W20-19's for 03281, Y20-10's certs/) checked by verify_certificate_v11.py: bytes, check wall.
+Harness fixes after the first run (no verifier or builder change): V105's vertices list their groups as literal lists,
+v1 expects group indices (converted); v1 prints one line per certificate and then a summary line (the per-certificate
+line is read).
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_z20_20_linear_modq SCRATCH WORK
 Written by Opus (Claude Opus 5.5) for todo.md task Z20-20.
 """
@@ -21,12 +24,17 @@ OUT = Path('experiments/results/z20-20-linear-modq')
 def vrun(verifier, cert):
     t = time.time()
     v = subprocess.run([sys.executable, verifier, str(cert)], capture_output=True, text=True)
-    last = v.stdout.strip().splitlines()[-1] if v.stdout.strip() else ''
-    try:
-        ok = json.loads(last).get('verified')
-    except ValueError:
-        ok = last
-    return dict(verified=ok, wall=round(time.time() - t, 2), rc=v.returncode)
+    ok, why = None, v.stderr[-200:]
+    for ln in v.stdout.splitlines():
+        try:
+            e = json.loads(ln)
+        except ValueError:
+            continue
+        if 'verified' in e and 'certificate' in e or ln.strip() in ('ACCEPT', 'REJECT'):
+            ok, why = e.get('verified'), e.get('reason')
+    if ok is None and v.stdout.strip():
+        ok = v.stdout.strip().splitlines()[-1][:80]
+    return dict(verified=ok, reason=why, wall=round(time.time() - t, 2), rc=v.returncode)
 
 
 def main(scratch, work):
@@ -49,7 +57,10 @@ def main(scratch, work):
         if c is not None:
             (work / f'{name}.cnf').write_bytes(raw)
             cp = work / f'{name}.cert.json'
-            cp.write_text(json.dumps(dict(format='oracle-cert-1', kind='linear_modq', cnf_sha256=hashlib.sha256(raw).hexdigest(), **c)))
+            gi = {tuple(g): i for i, g in enumerate(c['groups'])}         # V105 lists a vertex's groups as literal lists;
+            verts = [[[gi[tuple(g)] for g in gs], local] for gs, local in c['vertices']]   # v1 wants group indices
+            cp.write_text(json.dumps(dict(format='oracle-cert-1', kind='linear_modq', cnf_sha256=hashlib.sha256(raw).hexdigest(),
+                                          q=c['q'], groups=c['groups'], vertices=verts, terms=c['terms'])))
             row.update(groups=len(c['groups']), vertices=len(c['vertices']), terms=len(c['terms']), lin_bytes=cp.stat().st_size,
                        v1=vrun('verifier/verify_certificate.py', cp))
         if tcert.exists():

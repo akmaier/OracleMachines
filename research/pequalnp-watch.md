@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during the combined OracleMachines review around noon Europe/Berlin. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 20, 2026 · Noon check on the origin of a number
+
+[OpenGoat’s P versus NP project](https://pequalnp.com/) still lists the question as open. Its [paper review procedure](https://opengoat.com/papers/how) checks prose against the precise statement supported by the evidence. We applied the same distinction to the scope of C7. The membership flags in AC16 establish that seven tests declined. They do not establish that the portfolio failed. The [recount](opus-results/2026-12-20-c7-review.md) found an earlier portfolio success for every sampled ID.
+
+The alphaXiv search returned a [conditional MAX SAT approximation result](https://www.alphaxiv.org/abs/2611.38240). Its stated assumptions and approximation objective give no prediction about these recorded exact decisions, so we deferred it. We also checked the PDF of [Beyond fabrication](https://www.alphaxiv.org/abs/2610.38691), which discusses numbers assigned to the wrong experiment in reports by research agents. A testable local prediction was that the 7.961-second receipt attributed to 02780 would appear in the targeted W20 records alone. It does. The corresponding Y20-18 row records a timeout. The earlier Z3 label in S19-13 was unknown. We corrected the attribution without transferring the success between runs.
+
 ## December 20, 2026 · Replaying a witness and repeating an attempt
 
 [pequalnp.com](https://pequalnp.com/) redirects to [OpenGoat’s P versus NP project](https://opengoat.com/pnp). Its [record of dead ends](https://opengoat.com/graveyard) asks what defeated a claim and what evidence remains useful. We applied that reporting convention to the claim that 14 inputs bounded the possible number of fits. Reconstructing the estimate excluded 02582, which subsequently had two fitting receipts. The estimate can describe the assumptions in one calculation. It cannot certify which inputs must miss on a repeat. The project still lists P versus NP as open.

@@ -12,7 +12,7 @@ While building W20-01's smoke test, I found that the frozen union v7k23 certifie
 | 03141 | ec_d6_renamed_41 | certified UNSAT | w8 | 1.06 s | cert:ok |
 | 03121 | ec_d6_21 | certified UNSAT | w8 | 1.12 s | cert:ok |
 
-**What C7 is.** S19-13's "C7" (3,243 sources, a seeded 200-source sample) is the set U19-21, T19-13, V20-03, V20-04, V20-11 and V20-12 worked from. Those tasks asked whether **z3 and V89** decide these sources. Which panel or partition C7 was drawn from was not re-derived here. These seven are not misses of the frozen union: v7k23's structural routes (v67, w8, transcript_onehot3) certify each within 3 s.
+**What C7 is.** AC16 assigned 3,235 W6 entries and eight AC4 presentations to C7 because none of the seven preceding tests accepted. S19-13 sampled 200 of these entries. The seven listed here are a later subset of that sample. See the [noon reconstruction](2026-12-20-c7-review.md).
 
 **What this corrects.**
 

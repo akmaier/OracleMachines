@@ -1,4 +1,4 @@
-# Z20-22 — no: v7k43's Skyscraper gate does not generalise to a second encoding. On AQ4's 12 clue sets re-encoded (direct visibility + totalizer, shuffled), all 12 sources fall under the ≤ 5,000-variable trigger (512–1,608 variables), and the gate **fires on none**. It recognises only AQ4's encoding. The trigger costs nothing: v7k43 and v7k23 both decide 12 / 12, by the same routes, with a mean CPU difference of +0.09 s. 0 wrong
+# Z20-22 — no: v7k43's Skyscraper gate does not generalise to a second encoding. On AQ4's 12 clue sets re-encoded (direct visibility + totalizer, shuffled), all 12 sources fall under the ≤ 5,000-variable trigger (512–1,608 variables), and the gate **fires on none**. It recognises only AQ4's encoding. The trigger costs nothing: v7k43 and v7k23 both decide 12 / 12, by the same routes, with a mean CPU difference of +0.10 s. 0 wrong
 
 Task (todo.md Z20-22): does v7k43's size trigger generalise to Skyscraper encodings from other generators (so far only AQ4's family)? Report generated Skyscraper sources of another encoding, where the gate fires or declines, and a paired union run.
 
@@ -30,7 +30,7 @@ Task (todo.md Z20-22): does v7k43's size trigger generalise to Skyscraper encodi
 | decided (12) | **12** | **12** |
 | under the trigger (≤ 5,000 variables) | 12 | — |
 | **certified by the Skyscraper gate** | **0** | — |
-| CPU difference v7k43 − v7k23 | mean +0.09 s (−0.12 to +0.42) | |
+| CPU difference v7k43 − v7k23 | mean +0.10 s (−0.08 to +0.42) | |
 | wrong | 0 | 0 |
 
 **Reading.**

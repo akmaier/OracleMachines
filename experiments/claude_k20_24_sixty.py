@@ -4,7 +4,9 @@ Arm: v7k23 (experiments.claude_x257_cdcl_first) with X1's one-clock LIMIT raised
 X1.LIMIT, used for RLIMIT_CPU = (LIMIT, LIMIT + 1)); everything else unchanged (plan slices as in v7k23; the final
 unbounded step -- cdcl -- gets the rest of the clock). One call per source via AE6.call (W6 original bytes), three at a
 time; certified artifacts replayed by v11 with checker CPU (K20-22's helper). Truth from Z20-19's run (W6 labels; z3-only
-labels marked). Reported: route, worker CPU, checker CPU, verdict per source; the residual list.
+labels marked). Harness fix after the first run (all calls ended in errors or fast timeouts): an earlier module in v7k23's
+chain sets RLIMIT_CPU = (10, 11) before X1 runs, so X1 could not raise it; the worker now rewrites every RLIMIT_CPU it
+sets to at least (60, 61). Reported: route, worker CPU, checker CPU, verdict per source; the residual list.
 Run from the repository root (scratchpad venv2's Python):
   python3 -m experiments.claude_k20_24_sixty run W6DIR WORK
   python3 -m experiments.claude_k20_24_sixty one CNF TRUTH OUTDIR NAME
@@ -20,6 +22,14 @@ OUT = Path('experiments/results/k20-24-sixty')
 
 def worker(cnf_path, truth, outdir, name):
     sys.path.insert(0, 'verifier')
+    import resource
+    real = resource.setrlimit
+
+    def lift(kind, lim):                    # every 10 / 11 s CPU limit set in this process becomes 60 / 61 s
+        if kind == resource.RLIMIT_CPU:
+            lim = (max(lim[0], 60), max(lim[1], 61))
+        return real(kind, lim)
+    resource.setrlimit = lift
     import experiments.claude_x1_one_clock as X1
     X1.LIMIT = 60
     import experiments.claude_x257_cdcl_first as X257

@@ -1,0 +1,41 @@
+{
+ "clauses": 26136,
+ "sr_steps": 43,
+ "rup_units": 18,
+ "proof_lines": 17592,
+ "v19": {
+  "returncode": 0,
+  "verified": true,
+  "reason": null,
+  "user_cpu": 40.87,
+  "wall": 43.7,
+  "max_rss_mb": 91
+ },
+ "mutations": {
+  "symbols-only witness": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "step 57: sigma([-16]) not implied under -C",
+   "user_cpu": 10.18,
+   "wall": 11.0,
+   "max_rss_mb": 80
+  },
+  "unit without SR steps": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "step 57: clause not RUP",
+   "user_cpu": 9.91,
+   "wall": 10.7,
+   "max_rss_mb": 78
+  },
+  "truncated proof": {
+   "returncode": 1,
+   "verified": false,
+   "reason": "proof: no empty clause",
+   "user_cpu": 41.1,
+   "wall": 43.8,
+   "max_rss_mb": 94
+  }
+ },
+ "mutations_rejected": true
+}

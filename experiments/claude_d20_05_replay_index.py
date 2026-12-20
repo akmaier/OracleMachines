@@ -112,19 +112,21 @@ def verify(archive):
             res.append(dict(task=u['task'], run=u['run'], tag=u['tag'], witness=u['witness'], accepted=ok, reason=why))
         neg = {}
         u = next(x for x in idx['units'] if x['task'] == 'd20-04')
-        d = td / 'neg_sidecar'
-        d.mkdir()
-        materialise(dict(u, files={k: v for k, v in u['files'].items() if k != 'rup'}), objs, d)
-        neg['missing sidecar (R19-01 rup proof removed)'] = check(d, u['tag'], 'cert.json')
         a = next(x for x in idx['units'] if x['task'] == 'd20-01' and x['witness'] == 'cert.json' and x['tag'].startswith('02582'))
         b = next(x for x in idx['units'] if x['task'] == 'd20-01' and x['tag'].startswith('02830'))
-        d = td / 'neg_input'
-        d.mkdir()
-        materialise(dict(a, files={**{k: v for k, v in a['files'].items() if k != 'cnf'}, 'cnf': b['files']['cnf']}), objs, d)
-        neg['mismatched input (02582 certificate with the 02830 source)'] = check(d, a['tag'], 'cert.json')
+        for label, unit, tag in (('missing sidecar (R19-01 rup proof removed)', dict(u, files={k: v for k, v in u['files'].items() if k != 'rup'}), u['tag']),
+                                 ('mismatched input (02582 certificate with the 02830 source)',
+                                  dict(a, files={**{k: v for k, v in a['files'].items() if k != 'cnf'}, 'cnf': b['files']['cnf']}), a['tag'])):
+            d = td / f'neg{len(neg)}'
+            d.mkdir()
+            try:
+                materialise(unit, objs, d)
+                neg[label] = check(d, tag, 'cert.json')
+            except (OSError, ValueError) as e:
+                neg[label] = (None, f'not run: objects missing ({e.__class__.__name__})')
     out = dict(units=len(res), distinct_checks=len(seen), accepted=sum(r['accepted'] for r in res),
                rejected=[r for r in res if not r['accepted']], negative_controls={k: dict(accepted=v[0], reason=v[1]) for k, v in neg.items()},
-               negative_controls_ok=all(not v[0] for v in neg.values()), rows=res)
+               negative_controls_ok=all(v[0] is False for v in neg.values()), rows=res)
     (OUT / 'verify.json').write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != 'rows'}, indent=1))
 

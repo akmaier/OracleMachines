@@ -50,6 +50,37 @@ For additional work, repeat D20-11 independently on each of the R19, S19, T19 an
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 20, second (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule; each row cites a December 20 finding.
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| W20-01 | Does V47's wide-XOR route as a union front gate (V20-11: certifies 02284 in 0.6 s, which the union misses) gain on W6's C7 complement and lose nothing on AQ6's 134? | Frozen variant, paired run with v11 replay, gains / losses, 0 wrong. | Ready |
+| W20-02 | Does V20-12's NAE-block parity route (v22) fire on any W6 source besides 03121 / 03141? | The route run over all W6 sources (decline reasons counted), every certificate checked by v22, 0 wrong. | Ready |
+| W20-03 | Can the parity equations of `tseitin3_d4_renamed` (03281: no XOR groups in the clauses, V20-11) be recovered as RUP-derivable clauses after eliminating auxiliaries, giving a v22 certificate? | Recovered equations or the reason; v22 verdict and CPU. | Ready |
+| W20-04 | Does V20-04's repair (z3 log + a V89 tail over z3's lemmas, checked by v21) also close 03117 (z3-UNSAT, 321 duplicate inputs) and 02780 (renumbered, simplified inputs)? | Per source: mapping found or reason, tail lines / CPU, v21 verdict. | Ready |
+| W20-05 | Does re-deriving 03161's first non-RUP z3 lemma (step 141,015, V20-03) by V89 under its negation, and repeating per failing lemma, yield a checked certificate from z3's log? | Number of repaired lemmas, extra lines / CPU, v21 verdict; or where it stops. | Ready |
+| W20-06 | Does a streaming hinted checker (new verifier version: definitions, then lines with hints read one at a time) check V20-08's M10 certificate (3.46M lines; 5.4 GB in memory) in under 2 GB? | Verifier, M10 verdict, RSS / CPU vs 5.4 GB / 47 s; mutations. | Ready |
+| W20-07 | With streamed generation and W20-06's checker, is Mycielski M11 at 10 colours (~13.5M lines projected, V20-08) certifiable within 2 h CPU and 4 GB? | Lines, generation and check CPU, RSS; or where it stops. | Ready |
+| W20-08 | Does AK6's route extended to k < χ − 1 (V20-23's sub-chain selection) decide AH4 / AK6 panel members at fewer colours inside the union, with no loss? | Frozen variant, generated sources at k = χ − 2, χ − 3 (manifest first), paired run, 0 wrong. | Ready |
+| W20-09 | Do Golomb m = 12, L = 84's 56 sparse depth-10 cases (≤ 2 marks; V20-09: 2-mark median 320 s, 0–1 marks unsampled) refute within 600 s, and which need a second split? | Per case verdict / CPU; capped list; updated projection. | Ready |
+| W20-10 | Why is 02401's hall_csp decision unstable at low load (R19-02: 1 / 4 at load 6.7–7.5)? Seeds, iteration order or timing in AC6's partial-matching route? | Source of nondeterminism identified; 5 calls with it fixed. | Ready |
+| W20-11 | Does w8 decide Langford n = 34 UNSAT at load ≤ 8 (V20-21: timeout at load ~20, n = 33 in 4.66 s)? | Three calls at recorded load ≤ 8 (or lowest), w8 CPU, replay. | Ready |
+| W20-12 | Does V89 alone decide Langford n = 36, 39, 40 (SAT) within 60 s, i.e. is the SAT miss (V20-20) a clock margin of the union's fallback? | V89 CPU per n with checked models. | Ready |
+| W20-13 | Does the Skyscraper route placed after v7k23's CDCL fallback, or as a ≤ 1 s front gate (V20-15: 6 s gate loses 5 from n = 8), keep v7k23's 24 / 24 and add speed? | Frozen variant(s), paired run on the 24 sources, gains / losses. | Ready |
+| W20-14 | Where does v7k23's 10 s go on AS9 n = 11 k = 1, which V89 alone refutes in 3.84 s (V20-14)? | Stage-by-stage CPU profile of the union on that source; the stage that crowds out CDCL. | Ready |
+| W20-15 | Do S19-02's 6 over-budget pairs fit 10 s at load ≤ 8 when checked by the faster checkers (v4_fast for capacity, hinted where available)? | Per pair worker + checker CPU, fit count. | Ready |
+| W20-16 | Are R19-08's four n = 9 Skyscraper members decided stably at load ≤ 8 (v7k23 decided all 4 at load ~22 in V20-15; R19-08 found 2 / 4)? | Three calls each with recorded load; stable / margin classification. | Ready |
+| W20-17 | Do V20-17's conjugation SR steps transfer to order 7 (AS4's given-member sources): a v19-checked normal form plus V89 for the UNSAT members? | SR steps, v19 verdict and CPU per member. | Ready |
+| W20-18 | Can AK6's original (unmerged) Mycielski lift emit its hints by construction as V20-07 does for the merged lift, and how does generation compare with AN6's 558 s at M8? | Construction, v13_hints verdict, CPU at M7 / M8. | Ready |
+| W20-19 | Can the at-most-k structure of `sched_bubble` / `sched_totalizer` (02814, 02638; V20-11: no route applies) be recovered and refuted by a counting certificate? | Recognition, certificate kind, checker verdict; or the reason. | Ready |
+| W20-20 | Does `match_commander_renamed_17` (03107: 17 ALO clauses of 16 literals + commander AMO; V20-11) yield to a pigeon / hole certificate once the commander groups are recovered? | Recovered groups, certificate, checker verdict. | Ready |
+| W20-21 | What is the full Golomb tree's v20 check cost at load ≤ 8 (V20-02 ran at load 25–30: 497 s user, 576 s wall)? | One v20 run at recorded low load; CPU / wall / RSS. | Ready |
+| W20-22 | Does restricting AN6's propagation to the clauses of a line's own level (V20-06: trails span the whole definition set) speed up hint generation on AK6's unmerged M8 without construction knowledge? | Variant, hinted verdict, generation CPU vs 558 s. | Ready |
+| W20-23 | Is `complete_13` (03161: 13 clauses of 66 literals + 27,885 binary; z3-only UNSAT) a pigeonhole formula that an existing counting / Hall certificate decides? | Recognition, certificate, checker verdict; or the reason. | Ready |
+| W20-24 | Is `exact4_renamed_161` (03117; z3-only UNSAT) an exact-cover / parity encoding that v22 or a counting certificate decides? | Structure, certificate, checker verdict; or the reason. | Ready |
+
 ### Opus refill · December 20 (fewer than 16 independent units remained)
 
 Added by Opus under the rolling rule; each row cites a December 19–20 finding.

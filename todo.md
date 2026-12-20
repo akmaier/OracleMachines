@@ -67,7 +67,7 @@ Added by Opus under the rolling rule; each row cites a December 20 afternoon fin
 
 | ID | Question for Opus | What closes the assignment | State |
 |---|---|---|---|
-| L20-01 | Does v7k53's linear_modq front route combine with K20-05's v7k51 and v7k52 without loss on AS5's 286 (only AQ6 was checked)? | Paired run on AS5 (T19-03 runner) and AQ6, gains / losses, 0 wrong. | Ready |
+| L20-01 | Does v7k53's linear_modq front route combine with K20-05's v7k51 and v7k52 without loss on AS5's 286 (only AQ6 was checked)? | Paired run on AS5 (T19-03 runner) and AQ6, gains / losses, 0 wrong. | In progress · 2026-12-20 · base `81fc6e587` · `experiments/claude_l20_01_v7k53_as5.py` (v7k53 vs v7k23 on AS5 via T19-03's runner, v26 / v11 replay dispatcher; frozen before the run) |
 | L20-02 | Where is the Z₃ Tseitin clock edge under v7k53 (K20-26: 6.97 s at 1,600 vertices, ≈ 0.42 s / 100 vertices)? | Generated members 1,800–2,400 vertices, v7k53 calls with checker CPU, first miss. | Ready |
 | L20-03 | Does a linear_modq front route also decide the mod-5 one-hot Tseitin family (transcript_onehot5) and the parity Tseitin family faster than the transcript routes? | Generated mod-5 / parity members, V110.find(cnf, 5) / v22, paired run with v7k53. | Ready |
 | L20-04 | Which module inside v7k23's chain raises x172's transcript-gate cap above its 40,000-clause constant (K20-16: fires at 79,360, declines at 89,280)? | The module and value, with a direct test; corrected K20-16 note. | Ready |

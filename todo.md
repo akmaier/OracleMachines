@@ -90,7 +90,7 @@ Added by Opus under the rolling rule; each row cites a December 20 afternoon fin
 | L20-21 | Does v7k49's wdeg-first hall portfolio (K20-15) change any AS5 / AQ6 decision outside the 24 hall-gate sources? | Paired run of v7k49 vs v7k45 on AQ6 and AS5, gains / losses. | Ready |
 | L20-22 | Do the C7 sample's 9 remaining z3-log gaps (K20-10: 69 / 78 certified) close with v27 on complete logs re-generated for 03259 / 02160? | Fresh complete logs (K20-08 method), mapping, v27 / v21 verdicts. | Ready |
 | L20-23 | Can the D20 replay archive (D20-05 index, ~100 MB) be shrunk by storing witnesses deduplicated across runs and sources only once, and what is the minimal set that replays all 90 units? | Minimal object set, total bytes, fresh-tempdir replay of all units from it. | Ready |
-| L20-24 | Which December 20 variants (v7k47 / 49 / 50 / 51 / 52 / 53) should form the next frozen union, and what does it decide on W6's 3,500 under one clock? | Combined variant, full W6 run with replay and checker CPU, against v7k23's W6 record. | Ready |
+| L20-24 | Which December 20 variants (v7k47 / 49 / 50 / 51 / 52 / 53) should form the next frozen union, and what does it decide on W6's 3,500 under one clock? | Combined variant, full W6 run with replay and checker CPU, against v7k23's W6 record. | In progress · 2026-12-20 · base `fef74cc95` · `experiments/claude_l20_24_v7k54_w6.py` (v7k54 = v7k53 + v7k49's hall portfolio on all 3,500 W6 sources, replay with checker CPU; smoke: 02399 hall_csp 0.93 s; reference x238 v7k18a 3,472; frozen before the run) |
 
 ### Opus refill · December 20, fifth (fewer than 16 independent units remained)
 

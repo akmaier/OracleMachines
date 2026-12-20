@@ -1,0 +1,927 @@
+{
+ "stages": {
+  "s1907": {
+   "gate": {
+    "wait": 1200,
+    "load": [
+     25.96484375,
+     25.70703125,
+     23.6650390625
+    ]
+   },
+   "wall": 186.9,
+   "load_end": [
+    22.08056640625,
+    24.3076171875,
+    23.48974609375
+   ]
+  },
+  "r1908": {
+   "gate": {
+    "wait": 1200,
+    "load": [
+     24.0888671875,
+     23.25634765625,
+     22.44287109375
+    ]
+   },
+   "wall": 45.1,
+   "load_end": [
+    24.23876953125,
+    23.39404296875,
+    22.5322265625
+   ]
+  }
+ },
+ "s19_07": [
+  {
+   "id": "02583",
+   "arm": "v7k23",
+   "source_sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.62,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 25.96,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02583",
+   "arm": "v7k23t",
+   "source_sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 25.05,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 25.05,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02583",
+   "arm": "v7k25",
+   "source_sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "original": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 3.95,
+    "load": 24.97,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4089418,
+      "sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+      "mtime": "2026-12-19T12:08:31"
+     },
+     "model.json": {
+      "size": 369078,
+      "sha256": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42",
+      "mtime": "2026-12-19T12:08:31"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.142,
+    "load": 24.85,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4089418,
+      "sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+      "mtime": "2026-12-20T03:14:22"
+     },
+     "model.json": {
+      "size": 369078,
+      "sha256": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42",
+      "mtime": "2026-12-20T03:14:22"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02583",
+   "arm": "v7k27",
+   "source_sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "original": {
+    "result": "certified",
+    "route": "cdcl_first",
+    "cpu": 4.833,
+    "load": 24.97,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4089418,
+      "sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+      "mtime": "2026-12-19T12:08:37"
+     },
+     "model.json": {
+      "size": 379614,
+      "sha256": "49bc558f3bad5a2375eedd170bbe612a58a3a26b453258eed7b63703b416fe2e",
+      "mtime": "2026-12-19T12:08:37"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "cdcl_first",
+    "cpu": 4.944,
+    "load": 25.02,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4089418,
+      "sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+      "mtime": "2026-12-20T03:14:29"
+     },
+     "model.json": {
+      "size": 379614,
+      "sha256": "49bc558f3bad5a2375eedd170bbe612a58a3a26b453258eed7b63703b416fe2e",
+      "mtime": "2026-12-20T03:14:29"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02807",
+   "arm": "v7k23t",
+   "source_sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.01,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.86,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02807",
+   "arm": "v7k25",
+   "source_sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "original": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.483,
+    "load": 23.53,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4534240,
+      "sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "mtime": "2026-12-19T12:08:55"
+     },
+     "model.json": {
+      "size": 248733,
+      "sha256": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda",
+      "mtime": "2026-12-19T12:08:55"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.273,
+    "load": 24.74,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4534240,
+      "sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "mtime": "2026-12-20T03:14:46"
+     },
+     "model.json": {
+      "size": 248733,
+      "sha256": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda",
+      "mtime": "2026-12-20T03:14:46"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02807",
+   "arm": "v7k27",
+   "source_sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "original": {
+    "result": "certified",
+    "route": "cdcl_first",
+    "cpu": 5.32,
+    "load": 23.65,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4534240,
+      "sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "mtime": "2026-12-19T12:09:01"
+     },
+     "model.json": {
+      "size": 258972,
+      "sha256": "46bff88f0c6eef2ba71722963431dab43f55771b79d25990203391eced5c89a8",
+      "mtime": "2026-12-19T12:09:02"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "cdcl_first",
+    "cpu": 4.965,
+    "load": 24.6,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 4534240,
+      "sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "mtime": "2026-12-20T03:14:53"
+     },
+     "model.json": {
+      "size": 258972,
+      "sha256": "46bff88f0c6eef2ba71722963431dab43f55771b79d25990203391eced5c89a8",
+      "mtime": "2026-12-20T03:14:53"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02807",
+   "arm": "v7k23",
+   "source_sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 23.69,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.58,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02871",
+   "arm": "v7k25",
+   "source_sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "original": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.796,
+    "load": 23.82,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 5975553,
+      "sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+      "mtime": "2026-12-19T12:09:19"
+     },
+     "model.json": {
+      "size": 232009,
+      "sha256": "8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0",
+      "mtime": "2026-12-19T12:09:19"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.693,
+    "load": 24.82,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 5975553,
+      "sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+      "mtime": "2026-12-20T03:15:10"
+     },
+     "model.json": {
+      "size": 232009,
+      "sha256": "8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0",
+      "mtime": "2026-12-20T03:15:10"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02871",
+   "arm": "v7k27",
+   "source_sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "original": {
+    "result": "certified",
+    "route": "cdcl_first",
+    "cpu": 5.912,
+    "load": 23.91,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 5975553,
+      "sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+      "mtime": "2026-12-19T12:09:27"
+     },
+     "model.json": {
+      "size": 232012,
+      "sha256": "c5d595945914ce42adf0ee9e787c6b552fb0b82db171992acfe8bca04fa8583c",
+      "mtime": "2026-12-19T12:09:27"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "cdcl_first",
+    "cpu": 5.624,
+    "load": 24.67,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 5975553,
+      "sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+      "mtime": "2026-12-20T03:15:17"
+     },
+     "model.json": {
+      "size": 232012,
+      "sha256": "c5d595945914ce42adf0ee9e787c6b552fb0b82db171992acfe8bca04fa8583c",
+      "mtime": "2026-12-20T03:15:17"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02871",
+   "arm": "v7k23",
+   "source_sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.38,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.64,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02871",
+   "arm": "v7k23t",
+   "source_sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.24,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.46,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02895",
+   "arm": "v7k27",
+   "source_sha256": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.51,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.39,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02895",
+   "arm": "v7k23",
+   "source_sha256": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.44,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 23.7,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02895",
+   "arm": "v7k23t",
+   "source_sha256": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 23.87,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 23.66,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02895",
+   "arm": "v7k25",
+   "source_sha256": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "original": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.461,
+    "load": 24.26,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 6394981,
+      "sha256": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+      "mtime": "2026-12-19T12:10:30"
+     },
+     "model.json": {
+      "size": 11145,
+      "sha256": "dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c",
+      "mtime": "2026-12-19T12:10:30"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.206,
+    "load": 23.56,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 6394981,
+      "sha256": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+      "mtime": "2026-12-20T03:16:20"
+     },
+     "model.json": {
+      "size": 11145,
+      "sha256": "dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c",
+      "mtime": "2026-12-20T03:16:20"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02903",
+   "arm": "v7k23",
+   "source_sha256": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.31,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 23.51,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02903",
+   "arm": "v7k23t",
+   "source_sha256": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.8,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 23.35,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02903",
+   "arm": "v7k25",
+   "source_sha256": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "original": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 5.355,
+    "load": 24.48,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 7869733,
+      "sha256": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+      "mtime": "2026-12-19T12:11:00"
+     },
+     "model.json": {
+      "size": 15177,
+      "sha256": "5a7f5a916720fec17fc610427c2b9fc9c54bafb1f757ad349cc4aed2f84e0b86",
+      "mtime": "2026-12-19T12:11:00"
+     }
+    }
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "matching_model",
+    "cpu": 4.909,
+    "load": 22.77,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 7869733,
+      "sha256": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+      "mtime": "2026-12-20T03:16:49"
+     },
+     "model.json": {
+      "size": 15177,
+      "sha256": "5a7f5a916720fec17fc610427c2b9fc9c54bafb1f757ad349cc4aed2f84e0b86",
+      "mtime": "2026-12-20T03:16:49"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "identical bytes",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  },
+  {
+   "id": "02903",
+   "arm": "v7k27",
+   "source_sha256": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 24.36,
+    "replay": null,
+    "files": {}
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "load": 22.78,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "witness_identity": "not comparable (missing on one side)",
+   "source_copies_match": true,
+   "missing": [
+    "checker CPU (only the replay verdict string was recorded)",
+    "checker log"
+   ]
+  }
+ ],
+ "r19_08": [
+  {
+   "name": "a2e7b37318bada8d",
+   "kind": "changed_clue",
+   "source_sha256": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "original": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.801,
+    "replay": "cert:ok",
+    "files": "overwritten by the rerun (same directory)"
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.128,
+    "replay": "cert:ok",
+    "files": {
+     "cert.json": {
+      "size": 157,
+      "sha256": "6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c",
+      "mtime": "2026-12-20T03:37:34"
+     },
+     "cnf": {
+      "size": 810739,
+      "sha256": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+      "mtime": "2026-12-20T03:37:34"
+     },
+     "rup": {
+      "size": 258,
+      "sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+      "mtime": "2026-12-20T03:37:34"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call, written into the ORIGINAL work directory",
+   "source_copy_matches": true,
+   "missing": [
+    "original witness files (overwritten)",
+    "per-call load in both runs (eval rows carry none)",
+    "checker CPU",
+    "checker log"
+   ]
+  },
+  {
+   "name": "abd18d3ca409479a",
+   "kind": "true_clues",
+   "source_sha256": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "replay": null,
+    "files": "overwritten by the rerun (same directory)"
+   },
+   "rerun": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "replay": null,
+    "files": {}
+   },
+   "rerun_kind": "fresh worker call, written into the ORIGINAL work directory",
+   "source_copy_matches": true,
+   "missing": [
+    "original witness files (overwritten)",
+    "per-call load in both runs (eval rows carry none)",
+    "checker CPU",
+    "checker log"
+   ]
+  },
+  {
+   "name": "992c071e4b8fe218",
+   "kind": "changed_clue",
+   "source_sha256": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "original": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.702,
+    "replay": "cert:ok",
+    "files": "overwritten by the rerun (same directory)"
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.016,
+    "replay": "cert:ok",
+    "files": {
+     "cert.json": {
+      "size": 157,
+      "sha256": "8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e",
+      "mtime": "2026-12-20T03:37:23"
+     },
+     "cnf": {
+      "size": 811360,
+      "sha256": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+      "mtime": "2026-12-20T03:37:23"
+     },
+     "rup": {
+      "size": 48,
+      "sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+      "mtime": "2026-12-20T03:37:23"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call, written into the ORIGINAL work directory",
+   "source_copy_matches": true,
+   "missing": [
+    "original witness files (overwritten)",
+    "per-call load in both runs (eval rows carry none)",
+    "checker CPU",
+    "checker log"
+   ]
+  },
+  {
+   "name": "4779d39ea2f2b052",
+   "kind": "true_clues",
+   "source_sha256": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "original": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "replay": null,
+    "files": "overwritten by the rerun (same directory)"
+   },
+   "rerun": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.517,
+    "replay": "model:ok",
+    "files": {
+     "cnf": {
+      "size": 810440,
+      "sha256": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+      "mtime": "2026-12-20T03:37:13"
+     },
+     "model.json": {
+      "size": 28764,
+      "sha256": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+      "mtime": "2026-12-20T03:37:13"
+     }
+    }
+   },
+   "rerun_kind": "fresh worker call, written into the ORIGINAL work directory",
+   "source_copy_matches": true,
+   "missing": [
+    "original witness files (overwritten)",
+    "per-call load in both runs (eval rows carry none)",
+    "checker CPU",
+    "checker log"
+   ]
+  }
+ ]
+}

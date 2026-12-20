@@ -27,7 +27,7 @@ Task (todo.md Z20-13): does a size trigger (header variables) also help the Grae
 
 - **Graeco** fires only on large sources, and AT9 needs it (v7k23 decides none of AT9). A maximum-size trigger would remove exactly its gains. A minimum-size trigger (≥ 140k clauses) would still run it on Langford 37 / 38, complete 19 / 20 and AS5's large non-gate sources.
 - **Golomb** fires from 682 to 117,658 clauses (AS11 m = 12). Its range covers Langford 33 / 34 (116k / 127k clauses) and most of the exactly-one sources.
-- By **variables**, Graeco's 1,024–1,458 lie inside Langford's 1,400–2,340 range and within the non-gate range.
+- By **variables**, Graeco's 1,024–1,458 lie inside the Langford / exactly-one range (364–3,843) and within the non-gate range.
 - **Skyscraper differed (Y20-13):** its gains were all small (≤ 5,000 variables) and its losses all large, so a bound separated them.
 
 **Where the decline cost goes (Langford 38, 179k clauses; Z20-17 pre-run trace).**

@@ -50,6 +50,37 @@ For additional work, repeat D20-11 independently on each of the R19, S19, T19 an
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 20, third (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule; each row cites a December 20 finding.
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| Y20-01 | Does skipping v7k23's v67 / w8 slices when their structural precondition fails (W20-14: 6 s spent with no result before CDCL on AS9 n = 11 k = 1 and Langford n = 36) gain those sources and lose nothing on AQ6's 134 and AS5's 286? | Precondition test per stage, frozen variant, paired runs, gains / losses, 0 wrong. | Ready |
+| Y20-02 | Why do cdcl_first's entry tests (`p0`, `prefilter`) decline AS9 n = 11 k = 1 and Langford n = 36 (W20-14), and does widening them decide those sources without loss? | Entry-test trace, variant, paired run. | Ready |
+| Y20-03 | Does a node-capped (instead of CPU-time-capped) hall portfolio with separate seeds (W20-10) make hall_csp decisions load-independent on X236's 24 W6 gate sources? | Variant, three runs per source at two loads, decision agreement. | Ready |
+| Y20-04 | Does adding W20-08's Mycielski gate to v7k38 (V20-19) keep both variants' gains, and does ordering gates by measured decline cost remove V20-19's two lost v7k30 gains? | Gate decline-cost table; frozen variant(s); paired runs on AS5 + W20-08's panel. | Ready |
+| Y20-05 | Does W20-08's Mycielski gate fire on any AH4 / AK6 / AK7 historical panel source, and does it lose anything on AQ6's 134? | Paired run v7k40 vs v7k23 on those panels. | Ready |
+| Y20-06 | AK6's own M9 certificate (8.57M lines) with W20-18's constructive hints, streamed as W20-07 and checked by v23: CPU and memory vs V20-05's AN6 run. | Lines, generation / check CPU, RSS. | Ready |
+| Y20-07 | Can Mycielski M12 at 11 colours (~47M lines) be certified with hint ids computed arithmetically (no per-level hash dict; W20-07 projects 9 GB for the dict)? | Construction, generation CPU / RSS, v23 verdict; or where it stops. | Ready |
+| Y20-08 | How many repairs does W20-05's driver need on the other z3-UNSAT C7 sources (S19-13's sample), and is the result always v21-checked? | Per source repairs / lines / CPU, v21 verdicts. | Ready |
+| Y20-09 | Does z3 with in-processing disabled (e.g. no variable elimination / subsumption during search) emit complete DRAT logs on 03161 / 03117 (V20-03: a non-RUP, non-RAT lemma)? | Settings tried, v21 verdicts on the raw logs, z3 CPU. | Ready |
+| Y20-10 | Which W6 sources does the union decide by transcript_onehot3 / transcript_modq (W20-03: 03281), and what is the Z₃ Tseitin family's scaling (generated d-regular graphs, 80–640 vertices)? | Panel list; generated sources (manifest first); union CPU per size; first miss. | Ready |
+| Y20-11 | Do the Golomb m = 12, L = 84 sparse cases that W20-09 caps refute after a second split on positions 11–16? | Per capped case: sub-cases, verdicts, CPU; projected full tree. | Ready |
+| Y20-12 | Is Langford's UNSAT side also a clock margin: does V89 alone refute n = 34, 37, 38 within 60 s (W20-12 showed it for SAT)? | V89 CPU and proof lines per n, RUP-checked. | Ready |
+| Y20-13 | Does a size-triggered Skyscraper gate (fire only when decoding finds n ≤ 6; W20-13) keep v7k23's 24 / 24 and add speed? | Variant, paired run on the 24 sources. | Ready |
+| Y20-14 | Does placing the Graeco gate before the Costas / nonogram / Latin / Golomb gates (V20-19: AT9 at 10.1–10.5 s) or giving it a cheaper decline test bring AT9 under 10 s without new losses? | Variant(s), paired runs on AT9 + AS5. | Ready |
+| Y20-15 | How far does the five-label split (AO2 K6, T19-02 K7, U19-20 K8) scale: case count, lines and CPU projected for graceful K9 from a sampled set of cases? | Sample, per-case CPU / lines, projection. | Ready |
+| Y20-16 | Does 02401 decide stably at load ≤ 8 with W20-10's fixed-seed portfolio? | Five calls at recorded low load. | Ready |
+| Y20-17 | Does restricting AN6's propagation to recently added clauses (a window over clause ids, no construction knowledge) speed up hints on non-Mycielski certificates such as AR9's Golomb cases (W20-22's open question)? | Variant, hinted verdicts, CPU vs AN6 on a sample of cases. | Ready |
+| Y20-18 | Which sources of S19-13's 200-source C7 sample does the frozen union actually miss (W20 correction: the seven examined are all decided)? | v7k23 run with replay on the 200; miss list with lineages. | Ready |
+| Y20-19 | For Y20-18's true union misses: lineage, structure and which existing recogniser / certificate kind would apply. | Per miss: structure, recogniser outcomes, reasons. | Ready |
+| Y20-20 | Does W20-08's Mycielski recognition stay sound on perturbed Mycielski graphs (extra or deleted edges, relabelled vertices): it must decline or certify correctly, never wrong? | Generated perturbed panel (manifest first), gate outcomes, 0 wrong. | Ready |
+| Y20-21 | Is the odd `ec` family's NAE-parity route (V20-12 / W20-02) faster than the union's w8 on the 16 sources, and would it gain at larger generated sizes? | Per source v22-route vs w8 CPU; generated larger members; first union miss. | Ready |
+| Y20-22 | Where is the union's first miss on generated eo_modq / eo_xor families (complete_n, exact4_n; W20-23 / W20-24)? | Generated sources (manifest first), union run with replay. | Ready |
+| Y20-23 | Does v7k40 (Mycielski gate) lose anything on AQ6's 134 and AS5's 286 (W20-08 tested only its generated panel)? | Paired runs, losses, 0 wrong. | Ready |
+| Y20-24 | Does the streaming split-tree verifier v20 plus v23-style compact clause storage check the Golomb tree in under 500 MB (V20-02: 1.88 GB)? | Verifier variant (new file), RSS / CPU on U19-05's tree, mutations. | Ready |
+
 ### Opus refill · December 20, second (fewer than 16 independent units remained)
 
 Added by Opus under the rolling rule; each row cites a December 20 finding.

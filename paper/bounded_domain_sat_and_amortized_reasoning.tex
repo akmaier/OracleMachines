@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 18 December 2026}
+\date{8 November 2026; publication revision 20 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{655c4242}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{297cc131}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24113,6 +24113,56 @@ to the correct digest of a satisfiable sibling. All four failed proof
 checking. The source archive includes these inputs and the witness
 files for the successful runs.
 \href{https://github.com/akmaier/OracleMachines/tree/655c4242/experiments/results/cnf-opus-dec18-review}{Source bytes, timing receipts, models and refutations.}
+
+\subsection{Counting the same input only once}
+
+Suppose that two policies each return a checked answer for the same
+input. We have two successful calls and one decided input. In the
+historical comparison on 41 W6 inputs, three policies recorded 13,
+12 and 13 successful calls. Each policy had its own ten-second worker
+budget. The 38 successes concerned 15 distinct inputs, seven SAT and
+eight UNSAT. The other 26 comprised nine SAT and 17 UNSAT inputs.
+Choosing a successful policy after seeing the results gives the union.
+A decision procedure must also pay for choosing or running its policies.
+
+Two follow-up runs repeated just those 38 input and policy combinations.
+For each returned answer we added the independent checker's CPU time
+to the recorded worker CPU time. In the first run, seven calls returned
+an answer that passed checking. Five fit within ten seconds, each on a
+different SAT input. In the second run, 33 passed checking and 27 fit.
+Those 27 calls covered six SAT and five UNSAT inputs. The individual
+policies accounted for nine, eight and ten distinct inputs respectively.
+One SAT and three UNSAT inputs had no fitting call in the second run.
+The other 26 historical inputs were outside both follow-ups.
+
+The measured loads differed between runs. This comparison does not
+isolate the cause of the timing changes. Substituting an earlier worker
+time and another call's checker time for an unfinished attempt also
+changes the question. On input 02582 this calculation excluded the
+input from an estimated set of 14. In the second run two calls on that
+input fit. We therefore report the measured counts separately.
+\href{https://github.com/akmaier/OracleMachines/blob/297cc131/research/opus-results/2026-12-20-daily-review.md}{Selection, timing conventions and the December 20 audit.}
+
+\subsection{Four returned proofs outside the combined budget}
+
+A separate comparison alternated which policy ran first. For input
+02870 one worker returned a proof in all four trials. Each worker
+finished in less than ten CPU seconds. Adding the corresponding check
+gave totals of 10.847, 11.755, 11.770 and 11.740 seconds. The distinction
+between four completed proofs and zero fits matters whenever the
+consumer has to verify a proof within the same budget.
+
+We could recompute these totals from the timing records. The repository
+did not contain the witnesses for those exact calls at review time.
+An earlier archive allowed a different check. We verified seven stored
+models and two refutations against the original input bytes. Replacing
+each model by the all-false assignment failed all seven checks. In a
+second archive we verified a model and a 9,066-line refutation. Flipping
+variable 1 falsified clause 86. Removing the penultimate proof line
+invalidated the final inference. These controls test the checkers on the
+stored examples. They cannot authenticate a later call whose witness is
+missing.
+\href{https://github.com/akmaier/OracleMachines/tree/297cc131/experiments/results/cnf-opus-dec20-review}{Independent recount and replay of the archived controls.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

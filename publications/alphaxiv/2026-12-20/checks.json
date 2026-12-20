@@ -1,0 +1,122 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 2,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec20-review/audit.json",
+      "sha256": "bc59d798f085cfec4d2000420e611051fc39829f75741386b3993b2f5d98dd0b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec20-review/review.py",
+      "sha256": "575977e08b641268a3dbb31ca015f10cef3cdd15d149d73f3b9d9a0ff945698b"
+    },
+    {
+      "path": "research/opus-results/2026-12-20-daily-review.md",
+      "sha256": "5af76f7990b5608db6e2eaff0233b1a5962faf1e5c4c61eda3ab19db361d3a6b"
+    }
+  ],
+  "experiment_counts": {
+    "controls": {
+      "dec16_mutants_rejected": 2,
+      "dec16_valid": 2,
+      "dec17": {
+        "cert": 2,
+        "false_models_rejected": 7,
+        "model": 7,
+        "timeout_receipts": 14
+      }
+    },
+    "d17_02": {
+      "certified": 7,
+      "over_budget": 2,
+      "per_arm": {
+        "v7k23": {
+          "SAT": 0,
+          "UNSAT": 0
+        },
+        "v7k23t": {
+          "SAT": 0,
+          "UNSAT": 0
+        },
+        "v7k25": {
+          "SAT": 5,
+          "UNSAT": 0
+        }
+      },
+      "remaining_selected": {
+        "SAT": 2,
+        "UNSAT": 8
+      },
+      "sources": {
+        "SAT": 5,
+        "UNSAT": 0
+      },
+      "within_budget": 5
+    },
+    "historical_remainder": {
+      "SAT": 9,
+      "UNSAT": 17
+    },
+    "historical_union": {
+      "SAT": 7,
+      "UNSAT": 8
+    },
+    "r19_02_ms": {
+      "02401": {
+        "v7k23": [
+          4902
+        ],
+        "v7k25": []
+      },
+      "02870": {
+        "v7k23": [
+          10847,
+          11755,
+          11770,
+          11740
+        ],
+        "v7k25": []
+      }
+    },
+    "s19_02": {
+      "certified": 33,
+      "over_budget": 6,
+      "per_arm": {
+        "v7k23": {
+          "SAT": 4,
+          "UNSAT": 5
+        },
+        "v7k23t": {
+          "SAT": 3,
+          "UNSAT": 5
+        },
+        "v7k25": {
+          "SAT": 6,
+          "UNSAT": 4
+        }
+      },
+      "remaining_selected": {
+        "SAT": 1,
+        "UNSAT": 3
+      },
+      "sources": {
+        "SAT": 6,
+        "UNSAT": 5
+      },
+      "within_budget": 27
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "The audit recounts timing receipts from 38 historically successful pairs in two runs. Later witness bytes were unavailable. Independent positive and negative checks used the December 16 and 17 archives. No new proof or universal coverage claim.",
+  "pages": 452,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "297cc131e7e50d642d3fc5747f94e64abf37cb76",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    444,
+    445
+  ]
+}

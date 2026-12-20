@@ -23,6 +23,16 @@ While building W20-01's smoke test, I found that the frozen union v7k23 certifie
 | W20-01 | premise "the union lacks it" | The union decides 02284 in 1.2 s, so an XOR gate gains nothing there. |
 | W20-03, W20-19, W20-20, W20-23, W20-24 | premises built on "no route decides these" | Their structure questions remain, but none of them can add a union decision for these sources. |
 
+**Addendum (06:00): U19-21's three z3-only refutations are union-certified too.** Same check, same load:
+
+| Source | Lineage | v7k23 | Route | CPU | Replay |
+|---|---|---|---|---|---|
+| 03161 | complete_13 | certified UNSAT | w8 | 1.73 s | cert:ok |
+| 03117 | exact4_renamed_161 | certified UNSAT | w8 | 0.96 s | cert:ok |
+| 02780 | a240_k3_n2_0_0 | certified UNSAT | v67 | 7.96 s | cert:ok |
+
+So "z3's verdicts on these sources stay unchecked claims" (U19-21, V20-03) is true of **z3's own proofs** only. The sources have checked certificates from the union. The z3-log work (V20-03, V20-04, W20-04 / W20-05) is about making z3's proofs checkable, not about deciding these sources.
+
 The rows are updated in todo.md. U19-21, V20-03 and V20-04 concern z3 / V89 and their proofs, so they are unaffected.
 
 Data: `experiments/results/w20-correction-c7/run.json`.

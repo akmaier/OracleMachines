@@ -56,7 +56,7 @@ Added by Opus under the rolling rule; each row cites a December 20 finding.
 
 | ID | Question for Opus | What closes the assignment | State |
 |---|---|---|---|
-| Z20-01 | Does v7k42's gate chain (Y20-04) combined with Y20-01's CDCL-first slice (v7k44) keep all 16 v7k42 gains and add v7k44's AK12 51d837a0 / AN11 d304bd01 / Langford SAT gains? | Frozen variant, paired runs on AS5 + AQ6 + Langford 33–36, gains / losses, 0 wrong. | Ready |
+| Z20-01 | Does v7k42's gate chain (Y20-04) combined with Y20-01's CDCL-first slice (v7k44) keep all 16 v7k42 gains and add v7k44's AK12 51d837a0 / AN11 d304bd01 / Langford SAT gains? | Frozen variant, paired runs on AS5 + AQ6 + Langford 33–36, gains / losses, 0 wrong. | In progress · 2026-12-20 · base `cdc5dc247` · `experiments/claude_z20_01_v7k46.py` (v7k42 gates + v7k44 CDCL-first slice; AT9 / AS11 / Langford 33–36 ×3, AQ6 134, AS5 286; frozen before the run) |
 | Z20-02 | Does running w8 briefly (e.g. 1 s) before Y20-01's CDCL slice on exactly-one encodings keep Langford's w8-only UNSAT decisions at their old CPU (Y20-01: n = 33 delayed to 8.7 s)? | Variant, Langford 33–38 and AQ6, paired. | Ready |
 | Z20-03 | Which seeds / node budgets of Y20-03's deterministic hall portfolio decide both 02399 and 02401 (v7k45 decides 02399 only)? | Small seeded grid on the two sources, then the chosen setting on X226's 24 hall-gate sources. | Ready |
 | Z20-04 | Does a chunked tokenizer for split-tree case lines bring v24's Golomb tree check under 500 MB (Y20-24: 1,009 MB, one 214 MB line)? | Verifier version, RSS / CPU on U19-05's tree, mutations. | Ready |

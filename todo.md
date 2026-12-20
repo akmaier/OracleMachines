@@ -61,6 +61,37 @@ For additional work, repeat D20-11 independently on each of the R19, S19, T19 an
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 20, fifth (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule; each row cites a December 20 finding (Z20 / D20 rows).
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| K20-01 | Can U19-20's builder be extended with Z20-24's edge-label split (difference q − 4) to build the full K9 graceful certificate (projected 5.44M case lines)? | Cover lemma per leaf, build CPU, lines, v25 / v23 verdict, or where it stops. | Ready |
+| K20-02 | Does `cdcl_hinted` (Z20-15) rebuild U19-05's full Golomb m = 11 tree with the same 2.0M proof clauses at about 3× less CPU than V89 + AN6? | Full-tree build CPU, identical clause check, v25 verdict and RSS. | Ready |
+| K20-03 | Does Z20-05's three-level split, built with `cdcl_hinted`, complete the Golomb m = 12, L = 84 certificate within a CPU day? | Tree counts per level, CPU, lines, v25 verdict; or the first level that caps. | Ready |
+| K20-04 | Does a size-proportional eo_modq budget in w8 (Z20-06: q = 3 crosses its 1 s budget at n = 19) decide complete_n n = 19–20 inside the union? | Frozen variant, complete_n n = 14–20 paired with v7k47, CPU per member. | Ready |
+| K20-05 | Does testing w8 before the SAT-shape gate on exactly-one encodings (Z20-21: exact4 n ≥ 641 misrouted) decide exact4_n n = 641–1,281 without SAT-side losses? | Variant, exact4_n panel + AQ6 paired, 0 wrong. | Ready |
+| K20-06 | Can a shared structural pre-test (Z20-13 / Z20-17: gate declines cost up to 4.4 s on large non-family inputs) cut the v7k42 chain's decline time on Langford / exactly-one inputs? | Pre-test definition, decline CPU per gate before / after, AS5 / AQ6 no-loss check. | Ready |
+| K20-07 | With K20-06's pre-test, does v7k42 + v7k47 (Z20-17's v7k48) keep both the gate gains and Langford 33–38? | Frozen variant, Part A + AQ6 + AS5 paired, gains / losses, 0 wrong. | Ready |
+| K20-08 | Do z3's complete logs (Z20-09 method: z3 in a subprocess, log read after exit) give v21-checked refutations for 03117 and 02780 (W20-04 inconclusive)? | Per source: inputs mapped, repairs, deletion-free fallback, v21 verdict. | Ready |
+| K20-09 | Does a unit-aware mapping (source simplified by its top-level units before iso()) map Z20-09's 10 non-mapping complete logs? | Mapping per source, then the repair driver's v21 verdicts. | Ready |
+| K20-10 | Does a deletion-free DRUP replay (Z20-09: z3 deletes still-needed clauses) yield separately checked v21 certificates for the 8 stalled logs? | Certificates written without deletions, v21 verdicts in separate processes, sizes. | Ready |
+| K20-11 | Does v21 (or a v26) accept z3's logs with deletions ignored by design, and what does that cost versus honouring them? | Verifier variant or flag, CPU / RSS on Z20-09's 47 logs, mutation tests. | Ready |
+| K20-12 | Can the Mycielski gate decline / certify Y20-20's add5 sources with a direct apex repair (Z20-08: greedy peel search has no gradient)? | Repair rule, add1 / add5 / del panel verdicts, certificates checked by v13_hints, 0 wrong. | Ready |
+| K20-13 | Does extending the Mycielski gate's base case from K₂ to small graphs G with a RUP base proof (Z20-12: all 12 AK7 lifts declined) decide AK7's μ^j(G)? | Base recognition, lifted certificate, AK7 panel verdicts within 10 s. | Ready |
+| K20-14 | Does a Skyscraper recogniser independent of the visibility encoding (Latin square + per-line cardinality) fire on Z20-22's encoding-2 panel and AQ4's? | Recogniser, fires / declines per source on both panels, certificate checks, 0 wrong. | Ready |
+| K20-15 | Does running X241 (wdeg) before X230 in the hall portfolio (Z20-03: 02399 in 45 nodes vs 400 + 45) lose any of X226's 24 hall-gate decisions? | Frozen variant, 24 sources × 3 calls paired with v7k45, gains / losses. | Ready |
+| K20-16 | Is the Z₃ Tseitin clock edge (Z20-11: first miss at 1,440 vertices) moved by a size-proportional transcript_onehot3 slice or by routing it first on recognised one-hot Tseitin inputs? | Variant, 800–1,600 vertex panel paired with v7k23. | Ready |
+| K20-17 | Can v1's linear_modq checker (Z20-20: 2× v11's replay) be made linear in tuples by checking each vertex equation against its clause list once? | Verifier variant (new file), CPU on Z20-20's 11 certificates and the 1,600-vertex member, mutation tests. | Ready |
+| K20-18 | Does the dict-free Mycielski generator (Y20-07) fit M12 into this host's memory and disk (Z20-16: about 9 GB dict, 20 GB free)? | Generation CPU / RSS / bytes, v23 or v25 verdict, or where it stops. | Ready |
+| K20-19 | Can the replay archive (D20-01 / D20-05, about 100 MB content-addressed) be deposited outside this host and replayed from a fresh clone (D20-12: 0 units replayable without it)? | Deposit location and digests, fresh-clone replay result, negative controls. | Ready |
+| K20-20 | Do the union workers record exit codes, stderr tails and event streams (D20-08: all 36 'timeouts' unclassifiable) once AE6.call's recording is reused by D17-02-style drivers? | Driver change (new module), a rerun of D17-02's 38 pairs with every call classified. | Ready |
+| K20-21 | Does the R19-08 Skyscraper n = 9 flip (D20-10: rerun into the original directory) reproduce with separate directories and per-call load? | Fresh run, witnesses hashed, per-call load, comparison to both earlier runs. | Ready |
+| K20-22 | Can checker CPU be recorded for every replay (D20-04 / D20-15: missing throughout) by a replay helper that returns child CPU, and what are the R19-01 / Y20-18 totals on a fresh run? | Helper (new module), fresh-run totals labelled as new, receipts with checker CPU. | Ready |
+| K20-23 | Does the U19-13 64-hole wphp family (Z20-19: 6 of 8 decided by the union at 6.2–9.7 s) gain margin from Z20-24-style structural splits or from the gates' decline cost removal? | Per-source CPU breakdown, a variant if any, paired run. | Ready |
+| K20-24 | Which of the 24 sources still undecided in Z20-19's audit (random 3-SAT UNSAT, sched, wphp subsets, exact4_sat, complete_q5) are decided by any current route given 60 s instead of 10 s? | Per source: route, CPU, verdict at 60 s; the residual list. | Ready |
+
 ### Opus refill · December 20, fourth (fewer than 16 independent units remained)
 
 Added by Opus under the rolling rule; each row cites a December 20 finding.

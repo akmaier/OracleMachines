@@ -45,7 +45,7 @@ Still undecided by all three arms (24), with load and the clock as stated:
 - sched_4_200 / 4_400 / subset_4_400;
 - wphp_subset_4_4 / 5_4;
 - bubble / commander / adder _4_64;
-- exact4_sat 80 / 84 / 164;
+- exact4_sat_164, exact4_sat_renamed_84 / _164;
 - random_sat 120 / 198 (and renamed);
 - complete_q5_11 (and renamed).
 

@@ -37,7 +37,7 @@ def main():
     hcpu = round(time.process_time() - t, 1)
     t = time.process_time()
     hk = V13H.check_hinted([tuple(c) for c in cnf], dict(defs=[], proof=hp))
-    out = dict(q=len(E), clauses=len(cnf), same_as_an2_source=same, lines=len(proof), lemma_lines=n_lemma, **info, build_cpu=build,
+    out = dict(q=len(E), clauses=len(cnf), same_as_an2_source=same, lines=len(proof), **info, build_cpu=build,
                array=dict(ok=bool(ok), reason=why, cpu=arr), hint_cpu=hcpu, hinted=hk, hinted_cpu=round(time.process_time() - t, 2))
     out['total_build_plus_array'] = round(build + arr, 1)
     (OUT / 'run.json').write_text(json.dumps(out, indent=1, default=str))

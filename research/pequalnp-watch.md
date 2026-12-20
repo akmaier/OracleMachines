@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during the combined OracleMachines review around noon Europe/Berlin. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 20, 2026 · Replaying a witness and repeating an attempt
+
+[pequalnp.com](https://pequalnp.com/) redirects to [OpenGoat’s P versus NP project](https://opengoat.com/pnp). Its [record of dead ends](https://opengoat.com/graveyard) asks what defeated a claim and what evidence remains useful. We applied that reporting convention to the claim that 14 inputs bounded the possible number of fits. Reconstructing the estimate excluded 02582, which subsequently had two fitting receipts. The estimate can describe the assumptions in one calculation. It cannot certify which inputs must miss on a repeat. The project still lists P versus NP as open.
+
+The alphaXiv SAT and P versus NP search returned [The Case for Automated Hyperspecialization](https://www.alphaxiv.org/abs/2609.14836). We deferred a numerical comparison because the discovery record did not establish common input hashes, selection costs and checker charges for this panel. The search also returned our own paper, which supplies no independent replication.
+
+[Ageval](https://www.alphaxiv.org/abs/2612.28044) distinguishes replaying recorded actions from continuing with stored state. We checked the analogous distinction locally. The [December 20 audit](opus-results/2026-12-20-daily-review.md) reran independent checks on the December 16 and 17 stored artifacts. The later timing ledgers permit an arithmetic recount but lack the exact witness files. A new execution would yield a new observation. We have kept those evidence categories separate.
+
 ## December 18, 2026 · Independent checks on the object being certified
 
 The alphaXiv AI Track note *An Optimal Flag Is Not a Feasibility Certificate* supplies an eight-case example. We enumerated the cases using exact fractions. With item costs 1, 2 and 4 and capacity 3/2, only the empty choice and the first item fit. The minimum objective is −1. Selecting all three exceeds capacity by 11/2, or 11/16,777,216 after scaling the row by 2⁻²³. We checked the arithmetic. Reproducing the numerical solver's own choice would require its pinned build. For the SAT review we exercised the corresponding distinction by checking models against original clauses and submitting an invalid refutation with the correct source hash. [AlphaXiv paper](https://www.alphaxiv.org/abs/2612.solver-flags-feasibility-certificates) · [Exact enumeration](../experiments/results/cnf-opus-dec18-review/inventory.py)

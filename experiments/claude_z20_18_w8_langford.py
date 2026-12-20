@@ -22,7 +22,8 @@ def child(path):
     import experiments.claude_v93_cdcl_slice as V93
     import experiments.claude_w8_blind_modular as W8
     cnf = [tuple(c) for c in VM.read_dimacs(Path(path).read_bytes())]
-    work = {}
+    from collections import Counter
+    work = Counter()
     t = time.process_time()
     try:
         ans, model = V93.run_slice(lambda: W8.route(cnf, work), 60.0)

@@ -50,6 +50,37 @@ For additional work, repeat D20-11 independently on each of the R19, S19, T19 an
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 20, fourth (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule; each row cites a December 20 finding.
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| Z20-01 | Does v7k42's gate chain (Y20-04) combined with Y20-01's CDCL-first slice (v7k44) keep all 16 v7k42 gains and add v7k44's AK12 51d837a0 / AN11 d304bd01 / Langford SAT gains? | Frozen variant, paired runs on AS5 + AQ6 + Langford 33–36, gains / losses, 0 wrong. | Ready |
+| Z20-02 | Does running w8 briefly (e.g. 1 s) before Y20-01's CDCL slice on exactly-one encodings keep Langford's w8-only UNSAT decisions at their old CPU (Y20-01: n = 33 delayed to 8.7 s)? | Variant, Langford 33–38 and AQ6, paired. | Ready |
+| Z20-03 | Which seeds / node budgets of Y20-03's deterministic hall portfolio decide both 02399 and 02401 (v7k45 decides 02399 only)? | Small seeded grid on the two sources, then the chosen setting on X226's 24 hall-gate sources. | Ready |
+| Z20-04 | Does a chunked tokenizer for split-tree case lines bring v24's Golomb tree check under 500 MB (Y20-24: 1,009 MB, one 214 MB line)? | Verifier version, RSS / CPU on U19-05's tree, mutations. | Ready |
+| Z20-05 | Can Y20-11's ~30–40 third-level Golomb m = 12 subtrees be sampled (a few capped depth-16 cases split on positions 17–22) to bound the full m = 12, L = 84 certificate? | Sampled sub-cases, verdicts / CPU, an updated projection. | Ready |
+| Z20-06 | Where does w8 spend its CPU on complete_n / exact4_n as n grows (Y20-22: first misses n = 16 / n = 641)? | Profile per stage of w8 on generated members; the growth term. | Ready |
+| Z20-07 | Does a sixth fixed label in the five-label split (Y20-15: K9 leaves ×20 harder than K8) shrink K9's leaves enough to make the certificate tractable? | Construction for K9, sampled leaves, projected size / CPU. | Ready |
+| Z20-08 | Does Y20-20's Mycielski gate decide edge-added Mycielski graphs through a subgraph search (delete edges until the peel succeeds)? | Search, certificate (embedded M_i), panel of Y20-20's add1 / add5 sources, 0 wrong. | Ready |
+| Z20-09 | Does z3's log on 03117 (W20-04) repair like 03161's (3 repairs), and how does the repair count scale with log size across Y20-08's mapped sources? | Repairs vs additions table, v21 verdicts. | Ready |
+| Z20-10 | Why do most C7 z3 logs (Y20-08) fail to map to the source: inputs fewer than the deduplicated source because of which simplifications? | Classification of the missing / altered inputs per source (as V20-03 for 02780). | Ready |
+| Z20-11 | Does the mod-q route (transcript_onehot3) stay linear beyond 640 vertices, and where exactly is the clock edge (Y20-10 extrapolates ~1,100–1,200)? | Generated Z₃ Tseitin at 800–1,600 vertices, union run, first miss. | Ready |
+| Z20-12 | Is the AH4 Mycielski member 55935dea (Y20-23: v7k23 timeout, gate 0.9 s) a χ − 1 or sub-chain case, and do other historical panels (AK6 / AK7) contain gate-decidable members? | Recognition record, gate runs on AK6 / AK7 panels. | Ready |
+| Z20-13 | Does a size trigger (header variables) also help the Graeco and Golomb gates, as it did for Skyscraper (Y20-13)? | Header-size table per gate's fired sources, variant, paired run. | Ready |
+| Z20-14 | Does v7k44's early CDCL slice cost any SAT member that probsat used to decide faster (Y20-01: probsat's 24 AQ6 decisions now go to cdcl)? | Per source CPU comparison on AQ6 / AS5 SAT members. | Ready |
+| Z20-15 | Does the constructive-hint approach (V20-07 / W20-18) extend to the Golomb split tree's leaves, replacing AN6 for those proofs? | Feasibility analysis; if feasible, a construction on a sample of AR9 leaves. | Ready |
+| Z20-16 | Does v20 / v24's streaming check of the full M11 / AK6 M9 certificates scale linearly (W20-07 / Y20-06: 237 / 140 s)? A v23 check of M12 at 47M lines would test it. | Generation (Y20-07) and v23 check of M12 if feasible, else the limit. | Ready |
+| Z20-17 | Which of today's union variants (v7k40, v7k42, v7k43, v7k44, v7k45) are independent, i.e. can be combined without interaction? | Pairwise combination plan and one combined frozen variant on AS5 + AQ6. | Ready |
+| Z20-18 | Does Langford's w8 UNSAT route scale linearly with n (Y20-12: V89 fails, w8 decides n = 33 in 4.66 s)? | w8 CPU on n = 25–40 UNSAT members at one load; growth fit. | Ready |
+| Z20-19 | Can the C7 correction's lesson be checked systematically: which other December rows assumed 'undecided by any route' without running the union? | Audit of December 19–20 rows that cite 'no route'; union run on the named sources. | Ready |
+| Z20-20 | Does a v22-style certificate also exist for Z₃ Tseitin via v1's linear_modq kind (W20-03 correction), and how large is it versus transcript_modq? | linear_modq certificate built for 03281 and Y20-10's members, v1 check, size / CPU. | Ready |
+| Z20-21 | Is complete_n's first miss (Y20-22: n = 16) the w8 slice or w8's algorithm: does w8 alone decide n = 16–20 with 60 s? | w8 alone at 60 s per n, CPU, verdicts. | Ready |
+| Z20-22 | Does v7k43's size trigger generalise to Skyscraper encodings from other generators (AQ4's family only so far)? | Generated Skyscraper sources of another encoding, gate fires / declines, union paired run. | Ready |
+| Z20-23 | Do the low-load rows (W20-11, W20-15, W20-16, W20-21, Y20-16) change at the next quiet window? | One batch run when load ≤ 8, results per row. | Ready |
+| Z20-24 | Does Y20-15's K9 sample suggest a better split variable (e.g. the vertex labelled 2 or q − 2 first)? | Leaf CPU under two alternative split orders on the same 30-leaf sample. | Ready |
+
 ### Opus refill · December 20, third (fewer than 16 independent units remained)
 
 Added by Opus under the rolling rule; each row cites a December 20 finding.

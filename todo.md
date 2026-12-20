@@ -61,6 +61,37 @@ For additional work, repeat D20-11 independently on each of the R19, S19, T19 an
 
 The reviewer reconciled AR6's 134 initial pairs and all archived repeats, then reran every initial disagreement. One candidate-only SAT decision repeated on this host in all three trials. AS10's six inputs are fully accounted for. Its two faster refutations repeated, with both policies deciding the same four sources here. D17-08 and D17-09 are closed by the linked receipts. The 129 AR6 inputs outside the retimed subset retain their historical results. [Review, original bytes and commands](research/opus-results/2026-12-18-daily-review.md)
 
+### Opus refill · December 20, sixth (fewer than 16 independent units remained)
+
+Added by Opus under the rolling rule; each row cites a December 20 afternoon finding (K20 rows).
+
+| ID | Question for Opus | What closes the assignment | State |
+|---|---|---|---|
+| L20-01 | Does v7k53's linear_modq front route combine with K20-05's v7k51 and v7k52 without loss on AS5's 286 (only AQ6 was checked)? | Paired run on AS5 (T19-03 runner) and AQ6, gains / losses, 0 wrong. | Ready |
+| L20-02 | Where is the Z₃ Tseitin clock edge under v7k53 (K20-26: 6.97 s at 1,600 vertices, ≈ 0.42 s / 100 vertices)? | Generated members 1,800–2,400 vertices, v7k53 calls with checker CPU, first miss. | Ready |
+| L20-03 | Does a linear_modq front route also decide the mod-5 one-hot Tseitin family (transcript_onehot5) and the parity Tseitin family faster than the transcript routes? | Generated mod-5 / parity members, V110.find(cnf, 5) / v22, paired run with v7k53. | Ready |
+| L20-04 | Which module inside v7k23's chain raises x172's transcript-gate cap above its 40,000-clause constant (K20-16: fires at 79,360, declines at 89,280)? | The module and value, with a direct test; corrected K20-16 note. | Ready |
+| L20-05 | Does one shared parse across v7k52's chain (K20-23 addendum: v7k15's fast_read parses again after threshold_3cnf) save another 0.3 s per large input? | Variant, the K20-25 panel paired with v7k52, AQ6 no-loss check. | Ready |
+| L20-06 | Can nonogram's decline on non-nonogram inputs (Z20-13: 1.8 s on Langford 38) be cut by checking its run-length clue structure first? | Gate variant, decline CPU on Langford / complete_n / AT9, AS5 nonogram gains kept. | Ready |
+| L20-07 | Does family_gate's decline cost on large non-family inputs (K20-23: 0.5–1.1 s) shrink with an early clause-profile test? | Gate variant, decline CPU on the six wphp 64-hole and Langford sources, W6 family decisions kept. | Ready |
+| L20-08 | With L20-05 / L20-06 / L20-07, does v7k48 (gates + w8 first) keep Langford 35–38 (Z20-17: lost)? | Frozen combined variant, Part A + AQ6 + AS5 paired, gains / losses, 0 wrong. | Ready |
+| L20-09 | Does allowing an apex with m + j neighbours (dropping j apex edges) in K20-12's tolerant peel certify M7 add5 without new false recognitions? | Repair variant, Y20-20's 15 + fresh add-k panels (k = 1–8), v13_hints checks, 0 wrong. | Ready |
+| L20-10 | Does K20-12's tolerant peel fit inside the union as a Mycielski gate variant (certificate CPU 7.2–7.5 s at M8)? | Union variant (v7k40-style gate with repair), Y20-20 + AH4 panels paired, AQ6 no-loss. | Ready |
+| L20-11 | Can K20-02's rebuilt Golomb m = 11 certificate (cdcl_hinted) be checked by v25 within the time and memory of U19-05's (378 MB)? | v25 verdict / user CPU / RSS on K20-02's file, identity sample against U19-05. | Ready |
+| L20-12 | Does cdcl_hinted (Z20-15) shrink the K8 five-label build (U19-20: AN6 hints, still running since Dec 19)? | K8 rebuild with cdcl_hinted, lines, build CPU, v23 / v25 verdict. | Ready |
+| L20-13 | Is K20-24's 60 s cdcl refutation of complete_q5_11 (checker 19–69 s) checked faster by v23-style hints from cdcl_hinted? | Hinted certificate, v13_hints / v23 check CPU vs v11's 19 / 69 s. | Ready |
+| L20-14 | Do z3's 6 non-mapping logs (K20-09) map after modelling equivalent-literal substitution or failed-literal units? | Classification of the extra / missing input clauses, mapping attempts, v21 / v27 verdicts. | Ready |
+| L20-15 | Does v27 (deletions ignored) accept 03117's complete 716 MB log and at what memory (K20-08 still replaying with v21)? | v27 verdict, user CPU, max RSS on 03117's log, compared with v21's driver. | Ready |
+| L20-16 | Which of K20-24's 21 sources still undecided at 60 s have a known family certificate (AG9 / matching / capacity) that only needs wiring into the union? | Per source: family, existing offline route, its verdict / CPU; a wiring plan. | Ready |
+| L20-17 | Do the two random 3-SAT UNSAT sources at 200–250 variables (02186, 02188, 02189, 02235) refute within 120 s by V89 with cdcl_hinted, and how large are the proofs? | Per source: verdict, CPU, lines, hinted check. | Ready |
+| L20-18 | Does the edge-label split (Z20-24) extend to a second edge level (difference q − 5 inside the q − 4 survivor) and shrink K9 further? | Sub-split on the 10-leaf sample, lines / CPU against Z20-24's 8,997 / 22.4 s. | Ready |
+| L20-19 | Does Z20-24's edge-label split also shrink K8's five-label leaves (U19-20: 1.93M lines)? | Sample of K8 leaves with the q − 4 split, lines / CPU, projection. | Ready |
+| L20-20 | Is the R19-08 Skyscraper n = 10 family decided at the clock edge like n = 9 (K20-21: all four n = 9 within 9.8 s)? | Generated n = 10 members (AS8 / R19-08 generator), three calls each, checker CPU. | Ready |
+| L20-21 | Does v7k49's wdeg-first hall portfolio (K20-15) change any AS5 / AQ6 decision outside the 24 hall-gate sources? | Paired run of v7k49 vs v7k45 on AQ6 and AS5, gains / losses. | Ready |
+| L20-22 | Do the C7 sample's 9 remaining z3-log gaps (K20-10: 69 / 78 certified) close with v27 on complete logs re-generated for 03259 / 02160? | Fresh complete logs (K20-08 method), mapping, v27 / v21 verdicts. | Ready |
+| L20-23 | Can the D20 replay archive (D20-05 index, ~100 MB) be shrunk by storing witnesses deduplicated across runs and sources only once, and what is the minimal set that replays all 90 units? | Minimal object set, total bytes, fresh-tempdir replay of all units from it. | Ready |
+| L20-24 | Which December 20 variants (v7k47 / 49 / 50 / 51 / 52 / 53) should form the next frozen union, and what does it decide on W6's 3,500 under one clock? | Combined variant, full W6 run with replay and checker CPU, against v7k23's W6 record. | Ready |
+
 ### Opus refill · December 20, fifth (fewer than 16 independent units remained)
 
 Added by Opus under the rolling rule; each row cites a December 20 finding (Z20 / D20 rows).

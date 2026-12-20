@@ -28,7 +28,16 @@ Task (todo.md Y20-10): which W6 sources does the union decide by transcript_oneh
 
 **10 / 10 decided, 0 wrong, no miss.** CPU is close to linear: about 0.75 s plus 8 ms per vertex. Extrapolated, the 10 s clock is reached at about 1,100–1,200 vertices at load about 33.
 
-**In W6** (from Y20-18's C7 sample run), the union used `transcript_onehot3` and `transcript_parity` twice each among the 200 sampled sources. 03281 (`tseitin3_d4_renamed_80`) is decided by `transcript_onehot3` in 1.06 s (C7 correction). The W6 names of the other transcript decisions are in `experiments/results/y20-18-c7-union/run.json`.
+**In W6** (from Y20-18's run on the 200-source C7 sample), the transcript routes decided four sources:
+
+| Source | Lineage | Route | CPU |
+|---|---|---|---|
+| 03259 | `tseitin3_d4_10` | transcript_onehot3 | 0.70 s |
+| 03281 | `tseitin3_d4_renamed_80` | transcript_onehot3 | 1.15 s |
+| 02253 | `tseitin_d6_split_20` | transcript_parity | 0.71 s |
+| 02160 | `tseitin_60_0` | transcript_parity | 0.67 s |
+
+The tseitin3 lineage goes to the mod-3 route, and the GF(2) Tseitin lineage to the parity route.
 
 **Answer.** The union's `transcript_onehot3` route recognises and certifies generated Z₃ Tseitin formulas through renaming and blinding, linearly in size, up to at least 640 vertices. The family's first miss lies beyond the panel, at about 1,100+ vertices by extrapolation.
 

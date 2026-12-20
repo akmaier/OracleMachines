@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{297cc131}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ed1fcb41}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24163,6 +24163,60 @@ invalidated the final inference. These controls test the checkers on the
 stored examples. They cannot authenticate a later call whose witness is
 missing.
 \href{https://github.com/akmaier/OracleMachines/tree/297cc131/experiments/results/cnf-opus-dec20-review}{Independent recount and replay of the archived controls.}
+
+\subsection{Did the sample include any earlier timeouts?}
+
+A run on 200 inputs from cell C7 recorded 199 successful checks.
+How many of the 41 earlier W6 timeouts did this recover?
+To answer that question we first reconstructed the sampling frame.
+Cell C7 contains the inputs for which none of seven structural tests
+accepted. The frame contained 3,235 W6 entries and eight presentations
+from a separate panel. We reproduced the seeded draw from the sorted
+list of 3,243 entries. All 200 sampled IDs belonged to W6.
+
+The two historical W6 manifests agree on all 3,500 input digests.
+Each sampled ID and its corresponding digest occurred among the earlier
+successes. Of the 41 earlier timeouts, 11 belonged to C6 and were
+ineligible. The 30 in C7 comprised 16 SAT and 14 UNSAT inputs.
+The sample contained none of them. For a uniform draw without replacement
+the probability of that event is
+\[
+  \frac{\binom{3243-30}{200}}{\binom{3243}{200}}
+  \simeq 0.1468 .
+\]
+Thus the sample provides no observation of recovery on the historical
+remainder.
+\href{https://github.com/akmaier/OracleMachines/blob/ed1fcb41/research/opus-results/2026-12-20-c7-review.md}{Sampling frame, source identities and review of the two runs.}
+
+The table counts inputs with a recorded successful check in each run.
+The offline run gave Z3 a 120-second wall clock and used a separate
+proof check for UNSAT. The portfolio run used a ten-second worker CPU
+limit. Neither the selection of inputs nor the two clocks support a
+claim of comparable speed.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Successful check recorded in & SAT & UNSAT & Total \\
+\midrule
+Both runs & 115 & 72 & 187 \\
+Offline run alone & 0 & 0 & 0 \\
+Portfolio run alone & 0 & 12 & 12 \\
+Neither run & 0 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bottom row is input 02780. Z3 initially returned unknown and the
+portfolio timed out. A separate targeted call had recorded an accepted
+refutation in 7.961 worker seconds. Counting that call in the sample
+would mix trials. The 199 successful checks comprise 115 models and
+84 refutations. We could verify the counts and compare the reported
+answers with the reference labels. The portfolio records omit external
+checker CPU and the files needed to replay these specific witnesses.
+The number of calls within ten seconds including verification therefore
+remains unknown.
+\href{https://github.com/akmaier/OracleMachines/tree/ed1fcb41/experiments/results/cnf-opus-dec20-c7-audit}{Receipt audit and expected source digests.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

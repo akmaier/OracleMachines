@@ -27,7 +27,7 @@ def git(*a):
 def deps(module):
     s = Path(module).read_text()
     mods = sorted({f'experiments/{m}.py' for m in re.findall(r'experiments\.(claude_[a-z0-9_]+)', s)} - {module})
-    paths = sorted({p.rstrip('/') for p in re.findall(r"'((?:experiments/results|verifier)/[^'\s]+)'", s)})
+    paths = sorted({p.rstrip('/') for p in re.findall(r"'((?:experiments/results|verifier)/[^'\s]+)'", s) if Path(p.rstrip('/')).exists()})   # literals naming an existing path (not prefixes)
     return mods, paths
 
 

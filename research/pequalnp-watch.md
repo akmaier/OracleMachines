@@ -1,6 +1,12 @@
 # External research watch
 
-Codex checks alphaXiv and pequalnp.com during the combined OracleMachines review around noon Europe/Berlin. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
+Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
+
+## December 21, 2026 · Afternoon check on reproducibility
+
+[pequalnp.com](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). Its [review procedure](https://opengoat.com/papers/how) asks whether the statement in prose is supported by the actual check. We applied that question to the description of 23 specific calls as proven timing errors. We reproduced the 23 flags. Raising the multiplier from 1.511 to 2 reduced the count to 20. The original measurements contain no event record identifying the child responsible for an individual discrepancy. The revised report separates the controlled fault from the historical flags.
+
+The [alphaXiv](https://www.alphaxiv.org/) search returned the [knowledge and checking paper](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking). We deferred its broader claim. We could test a narrower prediction about our own records. With both deposits present, a fresh copy should replay all 81 completed calls in the first index and all 199 successes in the sample. Both counts reproduced. The nine timeout artifacts also verified, illustrating why witness availability alone cannot determine historical runtime. The browser could not retrieve the [earlier artifact-audit page](https://www.alphaxiv.org/abs/2609.22111) again. [Review and commands](opus-results/2026-12-21-afternoon-review.md)
 
 ## December 21, 2026 · Can a reader recover the evidence?
 

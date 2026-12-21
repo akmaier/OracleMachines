@@ -10,7 +10,13 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
-### December 21 · Which original inputs gained evidence?
+### December 21 afternoon · Reproducible coverage
+
+The [replay review](opus-results/2026-12-21-afternoon-review.md) supersedes the earlier missing-object count. The 42 missing objects are now deposited. The 90 index entries span 19 original CNFs with recorded successes (8 SAT and 11 UNSAT). Nine entries are files from timeouts. Separately, we replayed all 199 successful Y20-18 checks (115 SAT and 84 UNSAT). The original sample timeout 02780 remains unresolved in that trial.
+
+The two archives have no original SHA-256 digest in common. This gives **218 distinct input files with replayed evidence, 123 SAT and 95 UNSAT**. It leaves the W6 accounting below unchanged. The per-child timer passed 21 controlled checks. It cannot repair the historical timing fields. [Recount and limitations](../experiments/results/cnf-opus-dec21-pm-review/audit.json)
+
+### December 21 noon · Which original inputs gained evidence?
 
 X238, L20-24 and L20-25 recorded 3,472, 3,447 and 3,455 successes respectively on 3,500 W6 IDs. X238 contains both later sets. Their union leaves **10 SAT and 18 UNSAT** outside (1,939 SAT and 1,533 UNSAT inside). The trials were unpaired. The newer receipts omit per-call source digests. A shared CPU counter prevents an exact comparison including checker time.
 

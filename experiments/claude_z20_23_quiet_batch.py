@@ -11,7 +11,8 @@ AE6.call (10 s clock, worker CPU = the worker's own process_time).
   w2016  W20-16: R19-08's four n = 9 Skyscraper members (sha256 from its manifest), v7k23, 3 calls each (order
          rotated as K20-21); v11 / verify_model check; stable = 3 / 3, margin = worker CPU > 9 s on any success.
   y2016  Y20-16: W6 02401 with W20-10's fixed-seed portfolio (its 'one' worker), 5 calls; models by verify_model.
-  w2021  W20-21: verifier v20 (unchanged) on U19-05's Golomb m = 11 certificate (SCRATCH/u1905), once, under
+  w2021  W20-21: verifier v20 (unchanged) on U19-05's Golomb m = 11 tree in V20-02's oracle-cert-20 form (SCRATCH/v2002;
+         corrected after the freeze -- the frozen path was u1905's oracle-cert-18 file), once, under
          /usr/bin/time -l: verdict, user / sys / wall, max RSS.
 Run from the repository root (scratchpad venv2's Python): python3 -m experiments.claude_z20_23_quiet_batch SCRATCH WORK [stages]
 Written by Opus (Claude Opus 5.5) for todo.md task Z20-23.
@@ -113,15 +114,19 @@ def main(scratch, work, *stages):
         res['y2016'] = dict(rows=rows, decided=sum(r['result'] == 'certified' and str(r.get('replay', '')).endswith('ok') for r in rows))
         save()
     if 'w2021' in stages:
+        if 'w2021' in res and 'oracle-cert-18' not in str(res.get('w2021_note', '')) and res['w2021'].get('returncode') not in (0, None):
+            res['w2021_aborted_wrong_certificate'] = dict(res.pop('w2021'), note='first run pointed at u1905/golomb11.cert.json (oracle-cert-18, '
+                                                          'monolithic; v20 hands it to the in-memory v18 path) and was stopped at 11.6 GB RSS; '
+                                                          'corrected after the freeze to V20-02\'s oracle-cert-20 copy in v2002')
         l0 = load()
         t = time.time()
-        pr = subprocess.run(['/usr/bin/time', '-l', sys.executable, 'verifier/verify_certificate_v20.py', str(S / 'u1905' / 'golomb11.cert.json')],
+        pr = subprocess.run(['/usr/bin/time', '-l', sys.executable, 'verifier/verify_certificate_v20.py', str(S / 'v2002' / 'golomb11.cert.json')],   # path corrected after the freeze (was u1905's oracle-cert-18 file)
                             capture_output=True, text=True)
         wall = round(time.time() - t, 1)
         e = pr.stderr
-        num = lambda pat: (lambda m: float(m.group(1)) if m else None)(re.search(pat, e))
+        num = lambda pat: (lambda m: float(m.group(1).replace(',', '.')) if m else None)(re.search(pat, e))   # macOS time -l prints locale decimals (fixed after the freeze)
         res['w2021'] = dict(load_start=l0, load_end=load(), returncode=pr.returncode, verdict=(pr.stdout.strip().splitlines() or [''])[-1][:300],
-                            user=num(r'([\d.]+)\s+user'), sys=num(r'([\d.]+)\s+sys'), wall_time=num(r'([\d.]+)\s+real'), wall_measured=wall,
+                            user=num(r'([\d.,]+)\s+user'), sys=num(r'([\d.,]+)\s+sys'), wall_time=num(r'([\d.,]+)\s+real'), wall_measured=wall,
                             max_rss_mb=round(num(r'(\d+)\s+maximum resident set size') / 2 ** 20) if num(r'(\d+)\s+maximum resident set size') else None)
         print(json.dumps(res['w2021']), flush=True)
         save()

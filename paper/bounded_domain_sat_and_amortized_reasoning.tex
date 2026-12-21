@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 21 December 2026}
+\date{8 November 2026; publication revision 22 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ed6e853e}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d2972da6}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24370,6 +24370,52 @@ successful trials across policies and repetitions. A coverage estimate
 for one fixed policy would have to charge all the work that policy
 performs on each input.
 \href{https://github.com/akmaier/OracleMachines/tree/ed6e853e/experiments/results/cnf-opus-dec21-evening-review}{Receipts and reproducible counts.}
+
+\subsection{Which additional inputs meet the budget?}
+
+Extending the timing audit to all four deposits gives 502 calls. Ten
+timed out. Of the 492 successes, 227 have no recorded checker time
+and 200 used a shared timer that could charge another child's work.
+That leaves 65 calls with serial measurements. On 53 the worker and
+checker together used at most ten CPU seconds. These cover sixteen
+original files, nine SAT and seven UNSAT. The four additions to the
+twelve above are controls outside W6, each run three times. The W6
+count stays at twelve.
+
+On the 208 X253 files, procedures \texttt{v7k23r2} and \texttt{v7k23}
+reported 183 and 182 checked answers respectively. No digest occurs
+in W6. All three rounds gave the same partition.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Reported answers & SAT & UNSAT & Total \\
+\midrule
+Both procedures & 79 & 102 & 181 \\
+Only the first & 0 & 2 & 2 \\
+Only the second & 1 & 0 & 1 \\
+\midrule
+Either procedure & 80 & 104 & 184 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two cases unique to the first procedure were described as SAT in
+the initial report. All six corresponding log entries record a negative
+answer and a successful refutation check. Among the 24 files where
+neither procedure reported an answer, the manifest labels two SAT and
+twelve UNSAT. Ten have no prior label. The table counts recorded
+outcomes. We could audit the logs but could not independently replay
+the X253 witnesses. One successful worker reported 10.002 CPU seconds,
+and none of the 1,248 calls recorded checker CPU. A combined budget
+claim for this panel remains open.
+\href{https://github.com/akmaier/OracleMachines/blob/d2972da6/research/opus-results/2026-12-22-midnight-review.md}{Review and limits of the timing comparison.}
+
+All 31 files on the offline replay's checklist passed their digest
+checks. Replay still required an unlisted reference file. Adding it
+reproduced 289 acceptances and one recorded absence. Changing only
+the reference digest passed the checklist but failed replay.
+\href{https://github.com/akmaier/OracleMachines/tree/d2972da6/experiments/results/cnf-opus-dec22-midnight-review}{Recount and dependency controls.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

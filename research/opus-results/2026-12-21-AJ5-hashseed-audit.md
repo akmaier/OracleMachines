@@ -22,9 +22,11 @@ Written by Opus (Claude Opus 5.5) for todo.md task AJ5. Module `experiments/clau
 | Decided by this arm only (every round) | random3__200_12, random3__200_2 | shaped_hall__sat_345_2_2 |
 | Wrong | 0 | 0 |
 
-**The transcript route's flakiness is gone.** AI5 found mod5_onehot__98_3 decided in some runs and not in others, under both arms. Here it is decided in all three rounds by both arms, via transcript_onehot5 at 3.72–3.77 s. All 10 mod5_onehot sources give the same result in every round.
+**The transcript route repeated across the three observed rounds.** AI5 found mod5_onehot__98_3 decided in some runs and not in others, under both arms. Here it is decided in all three rounds by both arms, via transcript_onehot5 at 3.72–3.77 s. All 10 mod5_onehot sources give the same result in every round.
 
-**Answer: yes.** With the hash seed fixed, v7k23r2 vs v7k23 gives the same per-source decisions, and the same routes, in all three runs. The paired difference is stable: +2 sources for v7k23r2 (random3 SAT) and +1 for v7k23 (shaped_hall SAT).
+**Answer: yes.** With the hash seed fixed, v7k23r2 vs v7k23 gives the same per-source decisions, and the same routes, in all three runs. The paired difference is stable: +2 sources for v7k23r2 (random3 UNSAT) and +1 for v7k23 (shaped_hall SAT).
+
+The [midnight review](2026-12-22-midnight-review.md) corrected the two exclusive random3 labels from SAT to UNSAT. Both have a negative answer and a successful refutation check in all three rounds. The union by receipt is 184 of 208. The log lacks checker CPU, and one successful worker took 10.002 seconds. These are counts by reported status.
 
 ## Limits and the correction
 

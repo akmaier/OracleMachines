@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 22 midnight · Which inputs fit the recorded budget?
+
+Across four deposits, 53 of 502 calls have a serial worker and checker total within ten CPU seconds. They cover 16 distinct inputs (nine SAT and seven UNSAT). The four additions to the earlier count are all controls outside W6. The W6 count remains twelve. Of X251’s 41 earlier misses, 26 have no credited witness here and three have a witness without a qualifying call. The other 200 threaded measurements, 227 unmeasured successes, twelve serial overruns and ten timeouts stay separate.
+
+The disjoint AJ5 panel has 181 shared answers per round. Two refutations occur only in v7k23r2 and one model only in v7k23. The 184 reported answers comprise 80 SAT and 104 UNSAT. The 24 remaining inputs have two SAT labels, twelve UNSAT labels and ten unknown labels. All three rounds agree by recorded outcome. No checker time is recorded, so the end-to-end budget remains unresolved. [Evidence, corrections and limits](opus-results/2026-12-22-midnight-review.md) · [Independent recount](../experiments/results/cnf-opus-dec22-midnight-review/audit.json)
+
 ### December 21 evening · Witnesses and measured costs
 
 The [four-deposit review](opus-results/2026-12-21-evening-review.md) found witnesses on 220 distinct original files (124 SAT, 96 UNSAT). Of these, 215 match W6 (122 SAT, 93 UNSAT). Both before and after the two additional deposits, exactly 15 of X251’s 41 earlier misses have witnesses here. The other 26 remain outside these deposits.

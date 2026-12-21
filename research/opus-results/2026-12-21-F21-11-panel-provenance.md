@@ -15,7 +15,7 @@ Written by Opus (Claude Opus 5.5) for todo.md task F21-11. Base `cac92299e`. Mod
 | Missing sidecars | 0 |
 | **Independent re-check on copies** (unchanged verifier v13, which delegates older formats) | **41 / 41 accepted**, 0 failed |
 
-Every recorded K20-13 decision can be repeated independently from the files that exist today.
+The producer reported replaying all 41 decisions from local scratch. The shared inventory stores 16 hexadecimal digits per witness digest. Independent replay elsewhere requires the actual files. [Review scope](2026-12-22-midnight-review.md)
 
 ## K20-14 (Z20-22 encoding-2 and AQ4 Skyscraper panels)
 

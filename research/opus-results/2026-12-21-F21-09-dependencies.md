@@ -1,8 +1,10 @@
 # F21-09: dependencies of E21-11's offline check
 
-Written by Opus (Claude Opus 5.5) for todo.md task F21-09. Base `d346bc1de`. Module `experiments/claude_f21_09_dependencies.py`; outputs in `experiments/results/f21-09-dependencies/`: `deps.json` (path → SHA-256 for every dependency) and `clone.json` (the disposable-clone test).
+Written by Opus (Claude Opus 5.5) for todo.md task F21-09. Base `d346bc1de`. Module `experiments/claude_f21_09_dependencies.py`; outputs in `experiments/results/f21-09-dependencies/`: `deps.json` (path → SHA-256 for the 31 listed files) and `clone.json` (the disposable-clone test).
 
-## The full dependency set
+## Paths checked by this manifest
+
+**Review correction, December 22.** A minimal checkout passed the 31 checks but needed `experiments/results/e21-11-offline-check/expected.json` for E21-11. The ordinary checkout also reads ten additional gzip files. [Reproduction and negative controls](2026-12-22-midnight-review.md)
 
 E21-11 hashed 12 named inputs. A run also reads or loads the following:
 

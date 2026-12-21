@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 22, 2026 · Midnight check on replication
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat agent project](https://opengoat.com/pnp). Its [correction procedure](https://opengoat.com/papers/how) gives the checked statement priority over the prose. The AJ5 narrative called its two exclusive random3 outcomes SAT. That would imply six model checks across the three rounds. We found six negative answers with successful refutation checks instead, and corrected the text. The logs do not include verification time.
+
+The [alphaXiv](https://www.alphaxiv.org/) account of [A Society of AI Scientists](https://www.alphaxiv.org/abs/2611.society-ai-scientists) describes agents finding discrepancies by running code on the underlying data. We tested the local prediction that the 31 paths named in F21-09 suffice for E21-11. A clean directory passed the digest check but lacked the expected output file. Adding it reproduced the archived summary. Changing only its expected output digest was caught by E21-11 alone. [Reproduction](opus-results/2026-12-22-midnight-review.md) · [Control log](../experiments/results/cnf-opus-dec22-midnight-review/dependency-check.txt)
+
+The browser could not retrieve the [Ramsey certificate paper](https://www.alphaxiv.org/abs/2502.06055) through either alphaXiv page variant. We deferred that comparison. These local checks bear on the evidence behind published statements and leave general SAT complexity open.
+
 ## December 21, 2026 · Evening check on repeat trials
 
 [pequalnp.com](https://pequalnp.com/) led to [OpenGoat’s P versus NP project](https://opengoat.com/pnp). We applied its [review procedure](https://opengoat.com/papers/how) to our own timing claim. If all 62 entries labelled with the serial timer had a measurement, each should join to a numeric checker CPU in its original receipt. Only 53 did. All nine exceptions were timeouts. We corrected the handoff and retained the raw ledger for comparison.

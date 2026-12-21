@@ -1,0 +1,13 @@
+Disposable copy of d0cc5076b. Raw F21-09 manifest, check mode, missing E21-11 expectation (exit 1)
+PASS 31 dependencies unchanged
+FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/e21-11-offline-check/expected.json'
+With the original expected.json added (exit 0)
+PASS {"inputs": 12, "output_summary_sha256": "008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed", "d20": {"accepted": 90}, "y20_18": {"accepted": 199, "no file": 1}, "tree_unchanged": true}
+With expected.json output_summary_sha256 set to 64 zeros (exit 1 from E21-11)
+PASS 31 dependencies unchanged
+FAIL output checksum differs: 008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed
+With restored expected.json and an additional valid file, then the same file replaced by invalid gzip data
+file: experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz
+PASS {"inputs": 12, "output_summary_sha256": "008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed", "d20": {"accepted": 90}, "y20_18": {"accepted": 199, "no file": 1}, "tree_unchanged": true}
+PASS 31 dependencies unchanged
+gzip.BadGzipFile: Not a gzipped file (b'tr')

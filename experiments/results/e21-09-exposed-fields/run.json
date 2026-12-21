@@ -1,0 +1,568 @@
+{
+ "paths": {
+  "K20-22 y2018": {
+   "results": "experiments/results/k20-22-replay-cpu/run.json",
+   "use": "ThreadPoolExecutor(3)",
+   "exposed": true,
+   "records": 200,
+   "affected_fields": {
+    "checker_cpu": 200,
+    "total": 200,
+    "fits_10s": 200
+   },
+   "unaffected_worker_cpu": 200,
+   "summary_fields_from_affected": {
+    "checker_cpu": {
+     "min": 0.061,
+     "median": 0.083,
+     "max": 8.655
+    },
+    "fits_10s": 199
+   },
+   "checker_cpu_range": [
+    0.061,
+    8.655
+   ]
+  },
+  "K20-24": {
+   "results": "experiments/results/k20-24-sixty/run.json",
+   "use": "ThreadPoolExecutor(3)",
+   "exposed": true,
+   "records": 24,
+   "affected_fields": {
+    "checker_cpu": 3,
+    "total": 3,
+    "fits_10s": 3
+   },
+   "unaffected_worker_cpu": 24,
+   "summary_fields_from_affected": {},
+   "checker_cpu_range": [
+    0.081,
+    68.913
+   ]
+  },
+  "L20-24": {
+   "results": "experiments/results/l20-24-v7k54-w6/run.jsonl",
+   "use": "ThreadPoolExecutor(3)",
+   "exposed": true,
+   "records": 3500,
+   "affected_fields": {
+    "checker_cpu": 3447,
+    "total": 3447,
+    "fits_10s": 0
+   },
+   "unaffected_worker_cpu": 3500,
+   "summary_fields_from_affected": {
+    "fits_10s": 3427
+   },
+   "checker_cpu_range": [
+    0.059,
+    18.022
+   ]
+  },
+  "L20-25": {
+   "results": "experiments/results/l20-25-v7k55-w6/run.jsonl",
+   "use": "ThreadPoolExecutor(3)",
+   "exposed": true,
+   "records": 3500,
+   "affected_fields": {
+    "checker_cpu": 3455,
+    "total": 3455,
+    "fits_10s": 0
+   },
+   "unaffected_worker_cpu": 3500,
+   "summary_fields_from_affected": {
+    "fits_10s": 3407
+   },
+   "checker_cpu_range": [
+    0.059,
+    10.088
+   ]
+  },
+  "L20-26": {
+   "results": "experiments/results/l20-26-v7k55-paired/run.json",
+   "use": "ThreadPoolExecutor(3)",
+   "exposed": true,
+   "records": 162,
+   "affected_fields": {
+    "checker_cpu": 73,
+    "total": 0,
+    "fits_10s": 0
+   },
+   "unaffected_worker_cpu": 162,
+   "summary_fields_from_affected": {},
+   "checker_cpu_range": [
+    0.095,
+    22.151
+   ]
+  },
+  "L20-05": {
+   "results": "experiments/results/l20-05-v7k56/run.json",
+   "use": "ThreadPoolExecutor(3)",
+   "exposed": true,
+   "records": 162,
+   "affected_fields": {
+    "checker_cpu": 74,
+    "total": 0,
+    "fits_10s": 0
+   },
+   "unaffected_worker_cpu": 162,
+   "summary_fields_from_affected": {},
+   "checker_cpu_range": [
+    0.11,
+    23.533
+   ]
+  },
+  "K20-21 (serial control)": {
+   "results": "experiments/results/k20-21-r1908-fresh/run.json",
+   "use": "serial",
+   "exposed": false,
+   "records": 12,
+   "affected_fields": {
+    "checker_cpu": 12,
+    "total": 12,
+    "fits_10s": 12
+   },
+   "unaffected_worker_cpu": 12,
+   "summary_fields_from_affected": {},
+   "checker_cpu_range": [
+    0.157,
+    0.615
+   ]
+  }
+ },
+ "downstream": {
+  "lines": 44,
+  "budget_claims_unmarked": [
+   {
+    "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+    "line": 19,
+    "cites": [
+     "K20-22"
+    ],
+    "kind": "budget claim",
+    "text": "| K20-22 `replay_cpu` y2018 | `0643d399d` | `K22.call` | ThreadPoolExecutor(3) | **yes** | checker CPU distribution (max 8.655 on 02222), 199 / 200 fits |"
+   }
+  ],
+  "budget_claims_marked": 3,
+  "mentions": 40
+ },
+ "downstream_lines": [
+  {
+   "file": "research/opus-results/2026-12-20-K20-08-z3-complete.md",
+   "line": 19,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "The v21 time is wall clock of one separate process (not the K20-22 `RUSAGE_CHILDREN` helper that the December 21 review withdrew), and is far outside any 10 s budget. This is a certificate-existence result, not a budget "
+  },
+  {
+   "file": "research/opus-results/2026-12-20-K20-20-exit-records.md",
+   "line": 15,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "Replay uses K20-22's helper, so checker CPU is recorded. Everything else is D17-02's. In particular the inherited `upper_*` fields are D20-07's imputation, an estimate and **not** a bound, and are not used here."
+  },
+  {
+   "file": "research/opus-results/2026-12-20-K20-21-r1908-fresh.md",
+   "line": 13,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "- the v11 / verify_model replay with checker CPU (K20-22's helper);"
+  },
+  {
+   "file": "research/opus-results/2026-12-20-K20-22-replay-cpu.md",
+   "line": 5,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "Task (todo.md K20-22): can checker CPU be recorded for every replay (D20-04 / D20-15: missing throughout) by a replay helper that returns child CPU, and what are the R19-01 / Y20-18 totals on a fresh run? Report the help"
+  },
+  {
+   "file": "research/opus-results/2026-12-20-K20-24-sixty.md",
+   "line": 1,
+   "cites": [
+    "K20-24"
+   ],
+   "kind": "mention",
+   "text": "# K20-24 \u2014 with a 60 s clock instead of 10 s, the frozen union decides 3 of the 24 sources still undecided in Z20-19's audit, all by cdcl: 03116 exact4_sat_renamed_84 (SAT, 37.2 s), 03201 complete_q5_11 (UNSAT, 58.7 s) a"
+  },
+  {
+   "file": "research/opus-results/2026-12-20-K20-24-sixty.md",
+   "line": 3,
+   "cites": [
+    "K20-24"
+   ],
+   "kind": "mention",
+   "text": "Task (todo.md K20-24): which of the 24 sources still undecided in Z20-19's audit (random 3-SAT UNSAT, sched, wphp subsets, exact4_sat, complete_q5) are decided by any current route given 60 s instead of 10 s? Report per "
+  },
+  {
+   "file": "research/opus-results/2026-12-20-K20-24-sixty.md",
+   "line": 7,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "**Arm.** v7k23 with X1's one-clock LIMIT raised from 10 to 60 s. The plan slices are unchanged, so only the final unbounded step (cdcl) gains the extra time. One AE6 call per source on the W6 original bytes, three at a t"
+  },
+  {
+   "file": "research/opus-results/2026-12-20-L20-02-tseitin-edge53.md",
+   "line": 9,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "**Calls.** v7k53 via AE6.call (10 s clock), one call each, replayed with K20-22's helper and v26. Load 25.0\u201325.8."
+  },
+  {
+   "file": "research/opus-results/2026-12-20-L20-13-q5-hinted.md",
+   "line": 23,
+   "cites": [
+    "K20-24"
+   ],
+   "kind": "mention",
+   "text": "- The proofs found standalone are short: about 2.6k lines and 8.5\u20139 s. Inside v7k23 with a 60 s clock, cdcl only started after the structural routes and their slices (K20-24: 56\u201359 s total), and found longer proofs (v11 "
+  },
+  {
+   "file": "research/opus-results/2026-12-20-L20-20-skyscrapers10.md",
+   "line": 18,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "**Evaluation.** v7k23 via K20-22's call (10 s clock), three calls per member in rotated order, load 21.6\u201323.0."
+  },
+  {
+   "file": "research/opus-results/2026-12-20-L20-24-v7k54-w6.md",
+   "line": 5,
+   "cites": [
+    "L20-24"
+   ],
+   "kind": "mention",
+   "text": "Task (todo.md L20-24): which December 20 variants (v7k47 / 49 / 50 / 51 / 52 / 53) should form the next frozen union, and what does it decide on W6's 3,500 under one clock? Report the combined variant, a full W6 run with"
+  },
+  {
+   "file": "research/opus-results/2026-12-20-L20-25-v7k55-w6.md",
+   "line": 19,
+   "cites": [
+    "L20-24"
+   ],
+   "kind": "mention",
+   "text": "**Run.** All 3,500 W6 sources as in L20-24 (one call each, 10 s clock, replay with checker CPU through the v26 / v11 dispatcher). Load had a median of 22.4 (L20-24: 21.7)."
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-03-child-cpu.md",
+   "line": 1,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "# D21-03: per-child checker CPU for the K20-22 helper"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 1,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "# D21-04: consumers of the K20-22 checker timer"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 7,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "K20-22's `replay` charges the checker with the difference between two process-wide `RUSAGE_CHILDREN` readings. Any other child of the same parent that is reaped inside that interval is charged too. That includes a siblin"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 18,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "| K20-22 `replay_cpu` r1901 | `0643d399d` | `K22.call` | serial | no | none (0 / 9 certified, no checker CPU) |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 19,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "budget claim",
+   "text": "| K20-22 `replay_cpu` y2018 | `0643d399d` | `K22.call` | ThreadPoolExecutor(3) | **yes** | checker CPU distribution (max 8.655 on 02222), 199 / 200 fits |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 20,
+   "cites": [
+    "K20-24"
+   ],
+   "kind": "mention",
+   "text": "| K20-24 `sixty` | `7c06e4e65` | `K22.call` | ThreadPoolExecutor(3) | **yes** | checker CPU / totals of its certified calls |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 21,
+   "cites": [
+    "L20-24"
+   ],
+   "kind": "budget claim (marked withdrawn / diagnostic)",
+   "text": "| L20-24 `v7k54_w6` | `c92063727` | `RR.disp` | ThreadPoolExecutor(3) | **yes** | `fits_10s` 3,427 (already withdrawn), totals |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 22,
+   "cites": [
+    "L20-24",
+    "L20-25"
+   ],
+   "kind": "budget claim (marked withdrawn / diagnostic)",
+   "text": "| L20-25 `v7k55_w6` | `3d5b41c83` | exec of L20-24's run body | ThreadPoolExecutor(3) | **yes** | `fits_10s` 3,407 (already withdrawn), totals |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 23,
+   "cites": [
+    "L20-26"
+   ],
+   "kind": "mention",
+   "text": "| L20-26 `v7k55_paired` | `a5e252570` | `RR.disp` | ThreadPoolExecutor(3) | **yes** | per-call checker CPU (decision counts not affected) |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 24,
+   "cites": [
+    "L20-26",
+    "L20-05"
+   ],
+   "kind": "mention",
+   "text": "| L20-05 `v7k56` | `5b30c0780` | exec of L20-26 | ThreadPoolExecutor(3) | **yes** | per-call checker CPU (decision counts not affected) |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 39,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "The K20-22 run used the same 200 IDs as Y20-18. Opus reports rechecking those later witnesses locally under a lighter load. Those files were separate from the D21-05 deposit. The twelve serial controls in K20-21 had rati"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "line": 71,
+   "cites": [
+    "K20-24",
+    "L20-24",
+    "L20-25",
+    "L20-26",
+    "L20-05"
+   ],
+   "kind": "mention",
+   "text": "For the other exposed paths (K20-24, L20-24, L20-25, L20-26, L20-05), the witnesses were deleted after replay, so their exposure cannot be resolved. Their checker fields should be treated like the withdrawn L20-24 / L20-"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-11-paired-selection.md",
+   "line": 53,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "- **Checker CPU:** this run used the K20-22 timer with three threads, so its checker CPU is exposed to the D21-04 contamination. The recount above uses no checker time."
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-15-index.md",
+   "line": 43,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "**D21-03** (Isolate checker CPU accounting for the K20-22 helper. Use a separate test module and benign placeholder children.)"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-15-index.md",
+   "line": 49,
+   "cites": [
+    "K20-22",
+    "K20-24",
+    "L20-24",
+    "L20-25",
+    "L20-26",
+    "L20-05"
+   ],
+   "kind": "mention",
+   "text": "- Scope: 15 paths traced: exposed (threads of one parent) K20-22 y2018, K20-24, L20-24, L20-25, L20-26, L20-05; serial / not exposed K20-20, K20-21, K20-26 (both), L20-02, L20-20, K20-22 r1901; no timer (x207 replay) L20"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-15-index.md",
+   "line": 50,
+   "cites": [
+    "K20-24",
+    "L20-24",
+    "L20-25",
+    "L20-26",
+    "L20-05"
+   ],
+   "kind": "mention",
+   "text": "- Unresolved / missing: For the other exposed paths (K20-24, L20-24, L20-25, L20-26, L20-05), the witnesses were deleted after replay, so their exposure cannot be resolved. Their checker fields should be treated like the"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-D21-15-index.md",
+   "line": 85,
+   "cites": [
+    "L20-24",
+    "L20-25"
+   ],
+   "kind": "mention",
+   "text": "- Scope: membership = harness rule = (X238 \u2212 L20-24) \u222a (L20-24 \u2212 L20-25) (27; includes all 17 X238 \u2212 L20-25, plus 10 L20-25 did decide); 81 rows, 3 rounds per ID, both arms, order matches (run + id) parity in 81 / 81; st"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-E21-01-timer-deposit.md",
+   "line": 19,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "**Out of scope:** K20-22's r1901 stage (9 timeouts, leftover files, no checker reading). It is not deposited, so no timeout gets a witness."
+  },
+  {
+   "file": "research/opus-results/2026-12-21-E21-07-timing-ground-truth.md",
+   "line": 15,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "Around each \"checker\" interval the parent also records the process-wide `RUSAGE_CHILDREN` delta, which is K20-22's method."
+  },
+  {
+   "file": "research/opus-results/2026-12-21-E21-07-timing-ground-truth.md",
+   "line": 35,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "| **S3** `RUSAGE_CHILDREN` delta = the checker's own CPU (K20-22's assumption) | 12/12 | **0/3** | 3/3 | 3/3 | 3/3 |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-E21-08-timing-report.md",
+   "line": 7,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "- **Flags are diagnostic.** A K20-22 reading above the cutoff is *flagged*; no specific call is shown to be contaminated. Proof would need the list of children reaped inside each checker interval, which the historical ru"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-E21-08-timing-report.md",
+   "line": 9,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "- **Three separate columns.** *Historical* is what K20-22 recorded: exposed, not validated. *Fresh* is today's serial checker alone. *Mixed trial* adds a historical worker time to a fresh checker time. That combines two "
+  },
+  {
+   "file": "research/opus-results/2026-12-21-E21-08-timing-report.md",
+   "line": 13,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "| Quantity | Historical (K20-22 fields, exposed) | Fresh (serial re-check, today) | Mixed trial (not a budget count) |"
+  },
+  {
+   "file": "research/opus-results/2026-12-21-daily-review.md",
+   "line": 33,
+   "cites": [
+    "K20-22",
+    "L20-24",
+    "L20-25"
+   ],
+   "kind": "budget claim (marked withdrawn / diagnostic)",
+   "text": "**Withdraw the exact ten-second counts** of 199 for K20-22, 3,427 for L20-24 and 3,407 for L20-25. They reproduce as arithmetic on the logged fields. They cannot establish the exact number fitting worker plus independent"
+  },
+  {
+   "file": "todo.md",
+   "line": 37,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "| E21-06 | Produce a per-call evidence ledger for the two archives. | Separate recorded status, exact file availability, original verifier, fresh result, timing method and unknowns. Tests must preserve the nine timeout a"
+  },
+  {
+   "file": "todo.md",
+   "line": 48,
+   "cites": [
+    "K20-22",
+    "L20-24"
+   ],
+   "kind": "mention",
+   "text": "Reviewed `c8608a337`. The [daily review](research/opus-results/2026-12-21-daily-review.md) links the checked commits, limitations and commands. The [saved replay](experiments/results/cnf-opus-dec21-review/replayed.json) "
+  },
+  {
+   "file": "todo.md",
+   "line": 58,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "| D21-03 | Isolate checker CPU accounting for the K20-22 helper. Use a separate test module and benign placeholder children. | Attribute user plus system CPU to the specific child. Repeat the December 21 timer control wi"
+  },
+  {
+   "file": "todo.md",
+   "line": 133,
+   "cites": [
+    "K20-24"
+   ],
+   "kind": "mention",
+   "text": "| L20-13 | Is K20-24's 60 s cdcl refutation of complete_q5_11 (checker 19\u201369 s) checked faster by v23-style hints from cdcl_hinted? | Hinted certificate, v13_hints / v23 check CPU vs v11's 19 / 69 s. | Ready for review \u00b7"
+  },
+  {
+   "file": "todo.md",
+   "line": 140,
+   "cites": [
+    "L20-24"
+   ],
+   "kind": "mention",
+   "text": "| L20-20 | Is the R19-08 Skyscraper n = 10 family decided at the clock edge like n = 9 (K20-21: all four n = 9 within 9.8 s)? | Generated n = 10 members (AS8 / R19-08 generator), three calls each, checker CPU. | Ready fo"
+  },
+  {
+   "file": "todo.md",
+   "line": 144,
+   "cites": [
+    "L20-24",
+    "L20-25"
+   ],
+   "kind": "mention",
+   "text": "| L20-24 | Which December 20 variants (v7k47 / 49 / 50 / 51 / 52 / 53) should form the next frozen union, and what does it decide on W6's 3,500 under one clock? | Combined variant, full W6 run with replay and checker CPU"
+  },
+  {
+   "file": "todo.md",
+   "line": 173,
+   "cites": [
+    "K20-22"
+   ],
+   "kind": "mention",
+   "text": "| K20-22 | Can checker CPU be recorded for every replay (D20-04 / D20-15: missing throughout) by a replay helper that returns child CPU, and what are the R19-01 / Y20-18 totals on a fresh run? | Helper (new module), fres"
+  },
+  {
+   "file": "todo.md",
+   "line": 175,
+   "cites": [
+    "K20-24"
+   ],
+   "kind": "mention",
+   "text": "| K20-24 | Which of the 24 sources still undecided in Z20-19's audit (random 3-SAT UNSAT, sched, wphp subsets, exact4_sat, complete_q5) are decided by any current route given 60 s instead of 10 s? | Per source: route, CP"
+  }
+ ]
+}

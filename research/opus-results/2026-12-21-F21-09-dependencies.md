@@ -11,7 +11,7 @@ E21-11 hashed 12 named inputs. A run also reads or loads the following:
 | E21-11's 12 named inputs (bundles, manifest / index, D20 index, verify_saved, reader, D21-14, E21-03, D21-03, v11, verify_model) | 12 | yes |
 | **The ten recovered objects' tracked sources**: 8 `cnf-opus-dec17-review/evidence/*.gz`, `cnf-opus-dec14-review/source-witnesses.tar.gz`, `w44-bubble-proof/certs/bubble_3_64.cnf` | 10 | **no** |
 | Repository modules actually loaded during a run (child-process `sys.modules`): E21-11, E21-03, D20-05 reader, D21-03, D21-14 | 5 | 4 of 5 |
-| Verifier chain the checker children load (statically from v11, v4_fast, verify_model): v1, v4, v4_fast, v6, v7, v8, v9, v10, v11, verify_model | 10 | 2 of 10 |
+| Verifier chain the checker children load (statically from v11, v4_fast, verify_model): v1, v4, v4_fast, v6, v7, v8, v9, v10, v11, verify_model | 10 | 2 of 10 (v11, verify_model) |
 | **Total** | **31** | 19 not in the list |
 
 The static import closure also follows lazy imports inside functions E21-11 never calls, which pulls in the whole union worker stack. It has 448 files, and only its size is recorded; the executed set is the meaningful dependency set.

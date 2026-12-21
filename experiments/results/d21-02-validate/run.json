@@ -1,0 +1,827 @@
+{
+ "accepted": 90,
+ "accepted_of_recorded_successes": 81,
+ "accepted_timeout_artifacts": 9,
+ "bundle_sha256": "3efbca59bb395adf4fa74c549d5fc0b17f4bd06af4b66cd626538b340f6168a3",
+ "by_run": {
+  "D17-01": {
+   "accepted": 8,
+   "accepted_recorded_success": 8,
+   "accepted_timeout_artifact": 0,
+   "indexed": 8,
+   "recorded_success": 8
+  },
+  "D17-02": {
+   "accepted": 9,
+   "accepted_recorded_success": 7,
+   "accepted_timeout_artifact": 2,
+   "indexed": 9,
+   "recorded_success": 7
+  },
+  "R19-01": {
+   "accepted": 9,
+   "accepted_recorded_success": 9,
+   "accepted_timeout_artifact": 0,
+   "indexed": 9,
+   "recorded_success": 9
+  },
+  "R19-02": {
+   "accepted": 9,
+   "accepted_recorded_success": 5,
+   "accepted_timeout_artifact": 4,
+   "indexed": 9,
+   "recorded_success": 5
+  },
+  "S19-02": {
+   "accepted": 36,
+   "accepted_recorded_success": 33,
+   "accepted_timeout_artifact": 3,
+   "indexed": 36,
+   "recorded_success": 33
+  },
+  "S19-07": {
+   "accepted": 8,
+   "accepted_recorded_success": 8,
+   "accepted_timeout_artifact": 0,
+   "indexed": 8,
+   "recorded_success": 8
+  },
+  "T19-24-R19-08": {
+   "accepted": 3,
+   "accepted_recorded_success": 3,
+   "accepted_timeout_artifact": 0,
+   "indexed": 3,
+   "recorded_success": 3
+  },
+  "T19-24-S19-07": {
+   "accepted": 8,
+   "accepted_recorded_success": 8,
+   "accepted_timeout_artifact": 0,
+   "indexed": 8,
+   "recorded_success": 8
+  }
+ },
+ "controls": {
+  "D20-05 built-in: mismatched input (02582 certificate with the 02830 source)": {
+   "accepted": false,
+   "category": "checker rejection",
+   "reason": "REJECT: cnf hash mismatch"
+  },
+  "D20-05 built-in: missing sidecar (R19-01 rup proof removed)": {
+   "accepted": false,
+   "category": "crash",
+   "reason": "^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpdzjvhc5w/neg0/d9748eb30378b8eb__v7k23__0.rup'"
+  },
+  "damaged contents (one bit of a deposited certificate)": {
+   "accepted": null,
+   "category": "missing input",
+   "reason": "ValueError: object 5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa does not match its digest",
+   "unit": "D17-02/02830__v7k23"
+  },
+  "missing sidecar (materialised, rup file deleted)": {
+   "accepted": false,
+   "category": "crash",
+   "reason": "^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmp3dh7zfbc/c_side/d9748eb30378b8eb__v7k23__0.rup'",
+   "unit": "R19-01/d9748eb30378b8eb__v7k23__0"
+  },
+  "swapped CNF": {
+   "accepted": false,
+   "category": "checker rejection",
+   "cnf_from": "D17-02/02582__v7k23",
+   "reason": "REJECT: cnf hash mismatch",
+   "unit": "D17-02/02830__v7k23"
+  }
+ },
+ "distinct_checks": 32,
+ "missing_digests": [],
+ "normalized_inputs": 30,
+ "objects_deposited": 42,
+ "objects_needed": 52,
+ "objects_tracked": 10,
+ "original_cnfs": 19,
+ "recorded_successes": 81,
+ "rows": [
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "D17-02",
+   "tag": "02582__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "D17-02",
+   "tag": "02582__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-02",
+   "tag": "02583__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-02",
+   "tag": "02807__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "D17-02",
+   "tag": "02830__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "D17-02",
+   "tag": "02830__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-02",
+   "tag": "02871__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-02",
+   "tag": "02895__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-02",
+   "tag": "02903__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "S19-02",
+   "tag": "02298__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "S19-02",
+   "tag": "02298__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02298__v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02582__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02582__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02582__v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02583__v7k23",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02583__v7k23t",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02583__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02774__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02774__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02774__v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02776__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02776__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02776__v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02798__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02798__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "S19-02",
+   "tag": "02798__v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02807__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02830__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02830__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02830__v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02870__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02870__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02871__v7k23",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02871__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02895__v7k23",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02895__v7k23t",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02895__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02903__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02910__v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02910__v7k23t",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "02910__v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "03446__v7k23",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "03446__v7k23t",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-02",
+   "tag": "03446__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "R19-02",
+   "tag": "02401_p0_v7k23",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-02",
+   "tag": "02870_p0_v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "R19-02",
+   "tag": "02870_p0_v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "R19-02",
+   "tag": "02870_p1_v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-02",
+   "tag": "02870_p1_v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-02",
+   "tag": "02870_p2_v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "R19-02",
+   "tag": "02870_p2_v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": false,
+   "run": "R19-02",
+   "tag": "02870_p3_v7k25",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-02",
+   "tag": "02870_p3_v7k23",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02807_p0_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02807_p1_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02807_p2_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02807_p3_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02903_p0_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02903_p1_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02903_p2_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "D17-01",
+   "tag": "02903_p3_v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23__0",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7j__0",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23t__0",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7j__1",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23t__1",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23__1",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23t__2",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23__2",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7j__2",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02583__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02583__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02583__v7k27",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02583__v7k27",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02807__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02807__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02807__v7k27",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02807__v7k27",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02871__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02871__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02871__v7k27",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02871__v7k27",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02895__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02895__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "S19-07",
+   "tag": "02903__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-S19-07",
+   "tag": "02903__v7k25",
+   "witness": "model.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "T19-24-R19-08",
+   "tag": "a2e7b37318bada8d",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "ACCEPT",
+   "recorded_success": true,
+   "run": "T19-24-R19-08",
+   "tag": "992c071e4b8fe218",
+   "witness": "cert.json"
+  },
+  {
+   "accepted": true,
+   "reason": "None",
+   "recorded_success": true,
+   "run": "T19-24-R19-08",
+   "tag": "4779d39ea2f2b052",
+   "witness": "model.json"
+  }
+ ],
+ "timeout_artifacts": 9,
+ "units": 90
+}

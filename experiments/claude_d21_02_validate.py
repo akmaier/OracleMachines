@@ -72,8 +72,12 @@ def classify(fn):
         return dict(category='missing input', accepted=None, reason=f'{e.__class__.__name__}: {e}'[:200])
     if ok:
         return dict(category='accepted', accepted=True, reason=why)
-    return dict(category='crash' if 'Traceback' in why or 'Error' in why.split(':')[0] else 'checker rejection',
-                accepted=False, reason=why)
+    return dict(category=kind(why), accepted=False, reason=why)
+
+
+def kind(why):
+    # check() keeps only the last 160 characters, so a traceback shows as its final 'XxxError: ...' line
+    return 'crash' if 'Traceback' in why or re.search(r'^\w*(Error|Exception):', why, re.M) else 'checker rejection'
 
 
 def main():
@@ -146,7 +150,7 @@ def main():
         ctl['missing sidecar (materialised, rup file deleted)'] = dict(unit=f"{rup_unit['run']}/{rup_unit['tag']}",
                                                                       **classify(no_sidecar))
         for label, v in res['negative_controls'].items():
-            ctl['D20-05 built-in: ' + label] = dict(category='checker rejection' if v['accepted'] is False else
+            ctl['D20-05 built-in: ' + label] = dict(category=kind(v['reason']) if v['accepted'] is False else
                                                     ('missing input' if v['accepted'] is None else 'accepted'), **v)
         d = work / 'c_dmg'
         d.mkdir()

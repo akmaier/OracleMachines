@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{80fb59e2}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ed6e853e}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24321,6 +24321,55 @@ The old records do not identify which children finished inside each
 measurement interval. We can reproduce the witnesses and test a better
 timer, but the original combined times remain unknown.
 \href{https://github.com/akmaier/OracleMachines/tree/80fb59e2/experiments/results/cnf-opus-dec21-pm-review}{Timing controls and recount by original digest.}
+
+\subsection{How many timed calls cover different inputs?}
+
+Another 212 checks passed. How much did they add to the 218 original
+files above? The first 200 checks revisit the same sample. For 198,
+every file in the bundle has the same role and digest as before. On
+02156 a different model satisfies the same formula. On 02780 the later
+trial supplies a refutation. The original trial remains a timeout.
+The other twelve checks cover four controls three times each. Three
+of those inputs already occur in the earlier index.
+
+The two additions are therefore one UNSAT file from the sample and one
+SAT control. The four deposits together cover 220 distinct input files
+(124 SAT, 96 UNSAT). Of these, 215 match the W6 manifest (122 SAT,
+93 UNSAT). The same 15 of the 41 earlier W6 timeouts have witnesses in
+both the smaller and the larger inventory.
+\href{https://github.com/akmaier/OracleMachines/blob/ed6e853e/research/opus-results/2026-12-21-evening-review.md}{Comparison by input and witness digest.}
+
+To check the ten-second budget we returned to the 290 calls in the
+first two deposits. The initial ledger counted 62 calls in runs with
+serial checker timing enabled. Nine timed out before the checker ran.
+We matched each remaining reading to the worker in the same trial.
+The final column counts calls whose combined CPU time was at most ten
+seconds.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Run & Indexed calls & Checker readings & Within budget \\
+\midrule
+D17-01 & 8 & 8 & 8 \\
+D17-02 & 9 & 7 & 5 \\
+S19-02 & 36 & 33 & 27 \\
+R19-02 & 9 & 5 & 1 \\
+\midrule
+Total & 62 & 53 & 41 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 41 qualifying calls cover just twelve original inputs, seven SAT
+and five UNSAT. The other three with witnesses, 02298, 02798 and
+02870, have no qualifying call in these two deposits. For 237 of the
+290 calls no original checker reading exists. A later replay cannot
+recover that cost. Moreover, the twelve inputs come from pooling
+successful trials across policies and repetitions. A coverage estimate
+for one fixed policy would have to charge all the work that policy
+performs on each input.
+\href{https://github.com/akmaier/OracleMachines/tree/ed6e853e/experiments/results/cnf-opus-dec21-evening-review}{Receipts and reproducible counts.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

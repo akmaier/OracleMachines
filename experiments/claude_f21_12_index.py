@@ -42,7 +42,7 @@ def main():
             res = sorted({'/'.join(p.split('/')[:3]) for p in found if p.startswith('experiments/results/f21-')})
             m = re.search(r'## Reproduce.*?```sh\n(.*?)```', t, re.S)
             cmd = m.group(1).strip() if m else None
-            if re.search(r'receipt only|not archived|witnesses archived \| \*\*0', t, re.I):
+            if re.search(r'\*\*receipt only\*\*', t, re.I):            # an explicit receipt-only finding, not a 0-count column header
                 flags.append('receipt-only records')
         if cmd and 'SCRATCH' in cmd:
             flags.append('local-only (needs SCRATCH)')

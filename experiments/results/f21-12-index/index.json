@@ -1,15 +1,10 @@
 {
  "queue_pin": "ed6e853e3",
- "head": "49cce563a",
+ "head": "18a123740",
  "rows": 12,
  "ready_for_review": 12,
- "all_paths_resolve": false,
- "unresolved": [
-  [
-   "F21-12",
-   "research/opus-results/2026-12-21-F21-12-index.md"
-  ]
- ],
+ "all_paths_resolve": true,
+ "unresolved": [],
  "index": [
   {
    "id": "F21-01",
@@ -279,16 +274,25 @@
    "id": "F21-12",
    "status": "Ready for review",
    "doc": "research/opus-results/2026-12-21-F21-12-index.md",
-   "modules": [],
-   "results": [],
-   "result_commits": [],
-   "mention_only_excluded": 1,
+   "modules": [
+    "experiments/claude_f21_12_index.py"
+   ],
+   "results": [
+    "experiments/results/f21-12-index"
+   ],
+   "result_commits": [
+    "18a123740 F21-12: generated F21 index",
+    "49cce563a F21-12: index generator and row"
+   ],
+   "mention_only_excluded": 0,
    "command": null,
    "flags": [],
    "paths_resolve": {
-    "research/opus-results/2026-12-21-F21-12-index.md": false
+    "research/opus-results/2026-12-21-F21-12-index.md": true,
+    "experiments/claude_f21_12_index.py": true,
+    "experiments/results/f21-12-index": true
    },
-   "all_paths_resolve": false
+   "all_paths_resolve": true
   }
  ]
 }

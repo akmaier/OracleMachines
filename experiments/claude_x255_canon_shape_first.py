@@ -103,9 +103,9 @@ def grid(x246work):
 
 def pair(work, x246work, *pairs):
     src = Path('experiments/claude_x249_shape_first.py').read_text()
-    a = src.index('def pair(')
-    b = src.index('def main(')
-    code = src[a:b]
+    a = src.index('\ndef pair(')                                 # line starts: X249's pair() quotes 'def main(' itself
+    b = src.index('\ndef main(')
+    code = src[a + 1:b]
     for o, n in (("'v7k22s'", "'v7k22c'"), ("'experiments.claude_x249_shape_first'", "'experiments.claude_x255_canon_shape_first'"),
                  ("Path('experiments/results/x249-shape-first')", "Path('experiments/results/x255-canon-shape-first')"),
                  ("'x248_pair_for_x249'", "'x248_pair_for_x255'")):

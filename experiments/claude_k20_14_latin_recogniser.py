@@ -15,6 +15,9 @@ square from what any Latin encoding must contain:
 Smoke before the freeze: an encoding-2 source (n = 4) fires (16 cells, 4 rows / columns / heights) and the route returns a
 checked model in 0.03 s; on AQ4's encoding the first version declined (greedy disjoint cells mixed the three families),
 hence the full-system case above.
+Correction after the frozen run (disclosed in the doc): AQ4's encoding has 16 further exactly-one-like groups beside the
+48 Latin ones, so the full-system test now prunes groups with a literal in fewer than three groups first (T19-08's rule);
+the frozen run fired on 0 / 12 AQ4 sources.
 The visibility / clue encoding is never parsed. The decision then reuses U19-24's Skyscraper route (Hall pruning over
 the Latin families + probing + search, unit propagation over the FULL CNF, so any clue encoding constrains it) with
 T19-08's decoder replaced by recognise(); a model is checked against every clause before 'SAT'. UNSAT is not certified
@@ -45,12 +48,18 @@ def recognise(cnf):
             by_len[len(c)].append(tuple(c))
     for k in sorted(by_len, reverse=True):
         eo = [c for c in by_len[k] if all(forb(a, b) for a, b in combinations(c, 2))]
-        cnt = defaultdict(int)
-        for c in eo:
-            for l in c:
-                cnt[l] += 1
-        if len(eo) == 3 * k * k and set(cnt.values()) == {3}:
-            return k, [tuple(c) for c in eo], dict(k=k, mode='full exactly-one system (3 k^2 groups, each literal in 3)', eo_clauses_found=len(eo))
+        full = list(eo)                                   # corrected after the frozen run: prune as T19-08 does
+        while True:
+            cnt = defaultdict(int)
+            for c in full:
+                for l in c:
+                    cnt[l] += 1
+            keep = [c for c in full if all(cnt[l] >= 3 for l in c)]
+            if len(keep) == len(full):
+                break
+            full = keep
+        if full and len(full) == 3 * k * k and set(cnt[l] for c in full for l in c) == {3}:
+            return k, [tuple(c) for c in full], dict(k=k, mode='full exactly-one system (3 k^2 groups, each literal in 3)', eo_clauses_found=len(eo))
         seen, cells = set(), []
         for c in eo:
             vs = {abs(l) for l in c}

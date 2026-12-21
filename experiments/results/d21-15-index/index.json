@@ -1,8 +1,8 @@
 {
- "head": "7bd6fe258",
+ "head": "86f9b4f0b",
  "rows": 15,
  "ready_for_review": 15,
- "all_paths_resolve": false,
+ "all_paths_resolve": true,
  "unresolved_links": [],
  "index": [
   {
@@ -414,6 +414,7 @@
    "task": "Build an index of this batch for the next daily review and refresh it as rows finish.",
    "status": "Ready for review",
    "commits": [
+    "86f9b4f0b D21-15: batch index of the 15 D21 rows (all paths resolve at HEAD)",
     "7bd6fe258 D21-15: index generator and row"
    ],
    "doc": "research/opus-results/2026-12-21-D21-15-index.md",
@@ -429,6 +430,7 @@
     "experiments/claude_d21_10_x251_misses.py",
     "experiments/claude_d21_11_paired_selection.py",
     "experiments/claude_d21_12_stage_receipts.py",
+    "experiments/claude_d21_13_v20_retention.py",
     "experiments/claude_d21_14_deposit_portability.py",
     "experiments/claude_d21_15_batch_index.py"
    ],
@@ -445,6 +447,7 @@
     "experiments/results/d21-10-x251-misses/run.json",
     "experiments/results/d21-11-paired-selection/run.json",
     "experiments/results/d21-12-stage-receipts/run.json",
+    "experiments/results/d21-13-v20-retention/",
     "experiments/results/d21-14-deposit-portability/run.json",
     "experiments/results/d21-15-index/index.json"
    ],
@@ -460,7 +463,7 @@
    ],
    "blockers": [],
    "paths_resolve": {
-    "research/opus-results/2026-12-21-D21-15-index.md": false,
+    "research/opus-results/2026-12-21-D21-15-index.md": true,
     "experiments/claude_d21_01_deposit.py": true,
     "experiments/claude_d21_02_validate.py": true,
     "experiments/claude_d21_03_child_cpu.py": true,
@@ -472,6 +475,7 @@
     "experiments/claude_d21_10_x251_misses.py": true,
     "experiments/claude_d21_11_paired_selection.py": true,
     "experiments/claude_d21_12_stage_receipts.py": true,
+    "experiments/claude_d21_13_v20_retention.py": true,
     "experiments/claude_d21_14_deposit_portability.py": true,
     "experiments/claude_d21_15_batch_index.py": true,
     "experiments/results/d21-01-deposit": true,
@@ -486,10 +490,11 @@
     "experiments/results/d21-10-x251-misses/run.json": true,
     "experiments/results/d21-11-paired-selection/run.json": true,
     "experiments/results/d21-12-stage-receipts/run.json": true,
+    "experiments/results/d21-13-v20-retention": true,
     "experiments/results/d21-14-deposit-portability/run.json": true,
-    "experiments/results/d21-15-index/index.json": false
+    "experiments/results/d21-15-index/index.json": true
    },
-   "all_paths_resolve": false
+   "all_paths_resolve": true
   }
  ]
 }

@@ -44,7 +44,7 @@ PATHS = [
     ('claude_l20_26_v7k55_paired', 'RR.disp', 'ThreadPoolExecutor(3)', 'experiments/results/l20-26-v7k55-paired/', None),
     ('claude_l20_05_v7k56', 'exec of L20-26 -> RR.disp', 'ThreadPoolExecutor(3)', 'experiments/results/l20-05-v7k56/', None),
     ('claude_l20_01_v7k53_as5', 'x207_replay_v8.replay (dispatcher, no timer)', 'n/a', 'experiments/results/l20-01-v7k53-as5/', None),
-    ('claude_l20_21_v7k49_panels', 'x207_replay_v8.replay (dispatcher, no timer)', 'n/a', 'experiments/results/l20-21-v7k49-panels/', None),
+    ('claude_l20_21_v7k49_panels', 'x207_replay_v8.replay (dispatcher, no timer)', 'n/a', 'experiments/results/l20-21-v7k49/', None),
     ('claude_l20_08_v7k58', 'x207_replay_v8.replay (Part A, AR6 / T19-03 exec); imports L20-05 only for its parse cache', 'n/a',
      'experiments/results/l20-08-v7k58/', None),
 ]
@@ -78,7 +78,7 @@ def main(scratch):
         if r.get('checker_cpu') is None:
             continue
         tag = f"{r['name']}_{r['run']}"
-        w = S / 'k2021' / f'{tag}.model.json'
+        w = S / 'k2021' / f"{tag}.{'model' if r['replay'].startswith('model') else 'cert'}.json"   # fixed after the first run (looked for models only)
         intact = w.exists() and sha256(w.read_bytes()).hexdigest() == r.get('witness_sha256')
         v, cpu = remeasure(S / 'k2021', [tag])[tag] if intact else (None, None)
         ctrl.append(dict(tag=tag, recorded=r['checker_cpu'], recorded_load=r['load'], now=cpu, verdict=v, intact=intact,

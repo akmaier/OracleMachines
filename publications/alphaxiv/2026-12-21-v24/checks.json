@@ -1,0 +1,107 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec21-pm-review/audit.json",
+      "sha256": "8c29927f10033691849b234e8772597b5baa3db2ba366ab40940fe07d7b36fef"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec21-pm-review/audit.py",
+      "sha256": "67b12145caaa92e163d3cd7e4e1e8830de15123c7c266e28f7d358582194746c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec21-pm-review/timer-control.json",
+      "sha256": "0a321d23225ab5750df94fd76e93d469e94358620eb76d5e08e04ca082ca2f14"
+    },
+    {
+      "path": "experiments/results/d21-01-deposit/manifest.json",
+      "sha256": "31a1b72bb0055a1d8f4b71ad5be19408f0aba46feac3cc4f2e80a7c9d302ca10"
+    },
+    {
+      "path": "experiments/results/d21-02-validate/run.json",
+      "sha256": "7a8ff1d7d1be78a81b520fb743bb60d8b55be004ed12af91973145bb1fb042f6"
+    },
+    {
+      "path": "experiments/results/d21-04-timer-trace/run.json",
+      "sha256": "ebe218a0b0ad11c91d603460e2925482ffe36c85c723a8e321d0d0d5f7b7630e"
+    },
+    {
+      "path": "experiments/results/d21-05-y2018-deposit/index.json",
+      "sha256": "8d800e76d72712c6a93f83c260c1dd992286e2b8eeb699012b4124cf4750b775"
+    },
+    {
+      "path": "experiments/results/d21-06-y2018-audit/run.json",
+      "sha256": "0f799b365b05403362c3588983f902804fe6d242274ab1fda5f9652efe1a3db9"
+    },
+    {
+      "path": "experiments/results/d21-14-deposit-portability/run.json",
+      "sha256": "83a9d47a9aa9364ece70090d47f70ef7f52fd5c0bc052c77b1803b89c195d6dd"
+    },
+    {
+      "path": "research/opus-results/2026-12-21-afternoon-review.md",
+      "sha256": "42343b206db509f742eb3d654b6d6b50d5c053c080dea305a541a00141dcbc8b"
+    }
+  ],
+  "experiment_counts": {
+    "deposits": {
+      "common_source_hashes": 0,
+      "file_sets": 30,
+      "indexed_entries": 90,
+      "missing_sample": "02780",
+      "sample": {
+        "SAT": 115,
+        "UNSAT": 84
+      },
+      "sources": {
+        "SAT": 8,
+        "UNSAT": 11
+      },
+      "sources_with_success": {
+        "SAT": 8,
+        "UNSAT": 11
+      },
+      "successful_entries": {
+        "SAT": 44,
+        "UNSAT": 37
+      },
+      "timeout_artifacts": 9
+    },
+    "inventory": {
+      "index_paths": 44,
+      "listed": {
+        "source": 166,
+        "witness": 277
+      },
+      "listed_unique_witness_bytes": 6462653684,
+      "tracked_duplicate_digests": 12
+    },
+    "timer": {
+      "child_controls": 21,
+      "control_max_ratio": 1.511,
+      "diagnostic_flags": {
+        "1.427": 26,
+        "1.511": 23,
+        "2": 20,
+        "3": 16
+      },
+      "historical_fits_verified": null,
+      "mixed_trial_fits": 200,
+      "nominal_fits": 199
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Distinct file digests across two selected deposits. Nine timeout artifacts receive no success credit. The initial 02780 call has no witness. The new checker timer passes controls but cannot recover historical fits.",
+  "pages": 454,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "80fb59e2b369624e2a8b2138bc99b319287c0979",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    445,
+    446,
+    447
+  ]
+}

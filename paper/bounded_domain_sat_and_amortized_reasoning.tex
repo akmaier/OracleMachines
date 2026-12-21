@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a0fa2210}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{80fb59e2}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24213,7 +24213,7 @@ refutation in 7.961 worker seconds. Counting that call in the sample
 would mix trials. The 199 successful checks comprise 115 models and
 84 refutations. We could verify the counts and compare the reported
 answers with the reference labels. The portfolio records omit external
-checker CPU and the files needed to replay these specific witnesses.
+checker CPU. The files for these witnesses became available later.
 The number of calls within ten seconds including verification therefore
 remains unknown.
 \href{https://github.com/akmaier/OracleMachines/tree/ed1fcb41/experiments/results/cnf-opus-dec20-c7-audit}{Receipt audit and expected source digests.}
@@ -24232,9 +24232,9 @@ and nine to files left by timed-out workers. The producer's local
 archive was unavailable to the reviewer. We compared the digests
 of files in older deposits with the 52 required object digests.
 Ten matched. They sufficed to check 28 entries, including the four
-timeouts just described. The other 62 entries still lack files.
+timeouts just described. At noon the other 62 entries still lacked files.
 
-Those 28 entries use four distinct sets of input and witness bytes.
+Those first 28 entries use four distinct sets of input and witness bytes.
 We verified two different models for 02807, one model for 02903 and
 one refutation for 02870. Thus the independent replay covers three
 original inputs. Substituting another formula failed the input hash
@@ -24271,6 +24271,56 @@ records omit per-call source digests. This comparison uses IDs and
 reference labels across separate runs. Whether one procedure covers
 the same union within a single budget remains open.
 \href{https://github.com/akmaier/OracleMachines/tree/a0fa2210/experiments/results/cnf-opus-dec21-review}{Recount, replay and timer control.}
+
+\subsection{What changed when the missing files arrived?}
+
+Later on December 21 the producer deposited the 42 missing objects.
+Together with the ten recovered earlier they let us replay all 90
+index entries from a clean copy of the repository. The checks accepted
+all 81 recorded successes and all nine entries left after timeouts.
+Counting each distinct set of checker inputs once gives 30 sets.
+Counting each original formula by its file digest gives 19 inputs.
+All 19 have at least one recorded success.
+
+A separate deposit supplied the witnesses for the original C7 sample.
+The results below count a formula only when it has a successful record
+and we have checked the corresponding witness again.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Original files & SAT & UNSAT & Total \\
+\midrule
+Earlier index & 8 & 11 & 19 \\
+C7 sample & 115 & 84 & 199 \\
+\midrule
+Distinct files & 123 & 95 & 218 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two sets of file digests are disjoint. The sample still lacks a
+witness from the original call on 02780. Changing the formula or
+swapping witnesses in the sample failed the input hash check in all
+four controls. These tests establish which file the checker received.
+They leave open how often two different files encode the same problem.
+\href{https://github.com/akmaier/OracleMachines/blob/80fb59e2/research/opus-results/2026-12-21-afternoon-review.md}{Deposits and independent replay.}
+
+For future timing measurements we tested a helper that waits for the
+specific child process and uses the resource usage returned for that
+child. It passed all 21 controls, including simultaneous checks, an
+unrelated busy child, a failed check and a timeout. In the same test
+the old helper exceeded tolerance in six of nine simultaneous checks
+and all three trials with the unrelated child.
+
+Can we identify exactly which older readings were affected? A comparison
+with later, serial measurements flagged 23 of 200 calls. Its cutoff
+used the largest timing ratio observed in twelve serial controls.
+That sample maximum supplies no upper bound for the other calls.
+The old records do not identify which children finished inside each
+measurement interval. We can reproduce the witnesses and test a better
+timer, but the original combined times remain unknown.
+\href{https://github.com/akmaier/OracleMachines/tree/80fb59e2/experiments/results/cnf-opus-dec21-pm-review}{Timing controls and recount by original digest.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -1,0 +1,74 @@
+{
+ "per_deposit": {
+  "D20": {
+   "calls": 90,
+   "timeout_with_files": 9,
+   "success": 81,
+   "success_UNSAT": 37,
+   "over_budget": 12,
+   "success_SAT": 44,
+   "combined_fit": 41,
+   "checker_unavailable": 28,
+   "originals_with_success": 19,
+   "originals_with_combined_fit": 12
+  },
+  "Y20-18": {
+   "calls": 200,
+   "success": 199,
+   "success_SAT": 115,
+   "checker_unavailable": 199,
+   "success_UNSAT": 84,
+   "timeout_without_files": 1,
+   "originals_with_success": 199,
+   "originals_with_combined_fit": 0
+  },
+  "K20-22": {
+   "calls": 200,
+   "success": 200,
+   "success_SAT": 115,
+   "exposed_reading_fit": 199,
+   "success_UNSAT": 85,
+   "exposed_reading_over": 1,
+   "originals_with_success": 200,
+   "originals_with_combined_fit": 0
+  },
+  "K20-21": {
+   "calls": 12,
+   "success": 12,
+   "success_SAT": 6,
+   "combined_fit": 12,
+   "success_UNSAT": 6,
+   "originals_with_success": 4,
+   "originals_with_combined_fit": 4
+  }
+ },
+ "success_overlap": {
+  "D20 & Y20-18": 0,
+  "D20 & K20-22": 0,
+  "D20 & K20-21": 3,
+  "Y20-18 & K20-22": 199,
+  "Y20-18 & K20-21": 0,
+  "K20-22 & K20-21": 0
+ },
+ "success_only_in": {
+  "D20": 16,
+  "Y20-18": 0,
+  "K20-22": 1,
+  "K20-21": 1
+ },
+ "union_of_successes": {
+  "originals": 220,
+  "SAT": 124,
+  "UNSAT": 96
+ },
+ "combined_fit_originals": {
+  "n": 16,
+  "SAT": 9,
+  "UNSAT": 7,
+  "deposits": [
+   "D20",
+   "K20-21"
+  ]
+ },
+ "note": "combined fit = worker + checker from the same receipt with a serial (unexposed) timer: D20 (D17-01 / D17-02 / S19-02 / R19-02) and K20-21; K20-22 readings come from the threaded K20-22 timer (exposed, D21-04 / E21-09) and are kept in separate exposed_reading_* columns, never counted as fits; Y20-18 recorded no checker CPU"
+}

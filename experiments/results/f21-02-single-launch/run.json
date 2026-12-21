@@ -1,0 +1,53 @@
+{
+ "fixtures": {
+  "success": {
+   "outcome": "accepted",
+   "expected": "accepted",
+   "detail": "ACCEPT",
+   "launches": 1,
+   "ok": true
+  },
+  "rejection": {
+   "outcome": "checker rejection",
+   "expected": "checker rejection",
+   "detail": "REJECT: fixture",
+   "launches": 1,
+   "ok": true
+  },
+  "exception": {
+   "outcome": "checker crash",
+   "expected": "checker crash",
+   "detail": "RuntimeError: fixture exception",
+   "launches": 1,
+   "ok": true
+  },
+  "signal": {
+   "outcome": "signal",
+   "expected": "signal",
+   "detail": "terminated by signal 6",
+   "launches": 1,
+   "ok": true
+  },
+  "timeout": {
+   "outcome": "timeout",
+   "expected": "timeout",
+   "detail": "killed at 0.5 s",
+   "launches": 1,
+   "ok": true
+  }
+ },
+ "positives": {
+  "units": 90,
+  "distinct_checks": 32,
+  "accepted": 90,
+  "launches": 32,
+  "one_launch_per_check": true
+ },
+ "missing_sidecar": {
+  "outcome": "missing file",
+  "detail": "sidecar proof=d9748eb30378b8eb__v7k23__0.rup absent (unavailable; checker not run)",
+  "launches": 0,
+  "ok": true
+ },
+ "all_ok": true
+}

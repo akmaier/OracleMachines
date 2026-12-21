@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 20 December 2026}
+\date{8 November 2026; publication revision 21 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ed1fcb41}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a0fa2210}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24152,8 +24152,8 @@ gave totals of 10.847, 11.755, 11.770 and 11.740 seconds. The distinction
 between four completed proofs and zero fits matters whenever the
 consumer has to verify a proof within the same budget.
 
-We could recompute these totals from the timing records. The repository
-did not contain the witnesses for those exact calls at review time.
+We could recompute these totals from the timing records. On December 20
+we could not yet link these four calls to stored witnesses.
 An earlier archive allowed a different check. We verified seven stored
 models and two refutations against the original input bytes. Replacing
 each model by the all-false assignment failed all seven checks. In a
@@ -24217,6 +24217,60 @@ checker CPU and the files needed to replay these specific witnesses.
 The number of calls within ten seconds including verification therefore
 remains unknown.
 \href{https://github.com/akmaier/OracleMachines/tree/ed1fcb41/experiments/results/cnf-opus-dec20-c7-audit}{Receipt audit and expected source digests.}
+
+\subsection{How many original inputs can we check again?}
+
+On December 21 a new index linked the four calls on 02870 to a
+certificate already in the repository. Four other calls on the same
+input left identical files after timing out. Checking the certificate
+answers a question about the formula. Only the record of each call
+tells us whether that call finished in time.
+
+The index covers several earlier runs, separate from the C7 sample.
+It lists 90 entries, of which 81 correspond to recorded successes
+and nine to files left by timed-out workers. The producer's local
+archive was unavailable to the reviewer. We compared the digests
+of files in older deposits with the 52 required object digests.
+Ten matched. They sufficed to check 28 entries, including the four
+timeouts just described. The other 62 entries still lack files.
+
+Those 28 entries use four distinct sets of input and witness bytes.
+We verified two different models for 02807, one model for 02903 and
+one refutation for 02870. Thus the independent replay covers three
+original inputs. Substituting another formula failed the input hash
+check. Replacing a model by the all-false assignment falsified the
+first clause. The replay adds no new decision within the time budget.
+\href{https://github.com/akmaier/OracleMachines/blob/a0fa2210/research/opus-results/2026-12-21-daily-review.md}{Run identities, recovered files and limitations.}
+
+\subsection{Whose CPU time did the checker record?}
+
+In a new trial on the 200 sampled IDs, the workers recorded 200
+successful checks, including 02780. The log appeared to place 199
+within ten CPU seconds including checking. To measure a check, the
+parent read the cumulative CPU time of its terminated children before
+and after waiting for the checker. Three threads shared this parent.
+Another thread could finish waiting for a different child between
+the two readings.
+
+We tested the timer with a placeholder that reported its own CPU time.
+In isolation it used 0.031 seconds and the timer charged 0.037.
+When the parent also waited for a sibling using 0.600 seconds during
+the interval, the placeholder used 0.033 seconds and the timer charged
+0.640. We cannot assign the extra time in any particular historical
+record to one child. We therefore withdraw the exact combined-budget
+count for this trial and the corresponding counts of 3,427 and 3,407
+for two full W6 runs.
+
+We can still compare the original IDs in the logs. The two W6 runs
+recorded 3,447 and 3,455 successes. The second gained ten IDs and
+lost two relative to the first. Both sets lie inside the earlier
+reference set of 3,472. Their union with the reference contains
+1,939 satisfiable and 1,533 unsatisfiable inputs, leaving ten
+satisfiable and eighteen unsatisfiable inputs outside. The later
+records omit per-call source digests. This comparison uses IDs and
+reference labels across separate runs. Whether one procedure covers
+the same union within a single budget remains open.
+\href{https://github.com/akmaier/OracleMachines/tree/a0fa2210/experiments/results/cnf-opus-dec21-review}{Recount, replay and timer control.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

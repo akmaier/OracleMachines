@@ -1,0 +1,243 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 2,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec21-review/counts.json",
+      "sha256": "b1b4080428af7bcca4215411af7424cac9c60f09cd5bde8b6dcfff3e3965fe07"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec21-review/replayed.json",
+      "sha256": "63ef46437f469825ef830b6d561a03db84fd6182bf90591b2b3d320fcb78c106"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec21-review/timer.json",
+      "sha256": "5d9ff0b08452eb9695387c65b4d36d197dd8915aea4437676520bef5f271ed06"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec21-review/recount.py",
+      "sha256": "281648c116b3afcaca3696e344770f4b1d6ddbb2d35ddc6bab9751c1bc61c503"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec21-review/verify_saved.py",
+      "sha256": "89e9376e3eaf8548ccfa6537408ebf24b597d1bb00073a5d2d1672d050390aeb"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec21-review/check_timer.py",
+      "sha256": "a7142e866268a77e518e7690c8905c11d4b636fe81e228a0b3ba523aebf5095d"
+    },
+    {
+      "path": "research/opus-results/2026-12-21-daily-review.md",
+      "sha256": "39658633fb26638b47da6bf7290bd467a80892ac0793cd145e01a4ef08aa41a3"
+    }
+  ],
+  "experiment_counts": {
+    "by_run": {
+      "D17-01": {
+        "indexed": 8,
+        "replayed": 8,
+        "replayed_success": 8,
+        "reported_success": 8
+      },
+      "D17-02": {
+        "indexed": 9,
+        "replayed": 2,
+        "replayed_success": 2,
+        "reported_success": 7
+      },
+      "R19-01": {
+        "indexed": 9,
+        "reported_success": 9
+      },
+      "R19-02": {
+        "indexed": 9,
+        "replayed": 8,
+        "replayed_success": 4,
+        "reported_success": 5
+      },
+      "S19-02": {
+        "indexed": 36,
+        "replayed": 4,
+        "replayed_success": 4,
+        "reported_success": 33
+      },
+      "S19-07": {
+        "indexed": 8,
+        "replayed": 3,
+        "replayed_success": 3,
+        "reported_success": 8
+      },
+      "T19-24-R19-08": {
+        "indexed": 3,
+        "reported_success": 3
+      },
+      "T19-24-S19-07": {
+        "indexed": 8,
+        "replayed": 3,
+        "replayed_success": 3,
+        "reported_success": 8
+      }
+    },
+    "checker_timer_control": {
+      "isolated": {
+        "checker_self_cpu": 0.030845,
+        "excess": 0.006155,
+        "helper_cpu": 0.037,
+        "sibling_cpu": 0
+      },
+      "overlapping": {
+        "checker_self_cpu": 0.032683,
+        "excess": 0.607317,
+        "helper_cpu": 0.64,
+        "sibling_cpu": 0.600003
+      }
+    },
+    "coverage": {
+      "ag1_only_on_old": {
+        "SAT": 3,
+        "UNSAT": 1
+      },
+      "common": {
+        "SAT": 1931,
+        "UNSAT": 1516
+      },
+      "followup": {
+        "SAT": 1931,
+        "UNSAT": 1524
+      },
+      "followup_on_old": {
+        "SAT": 0,
+        "UNSAT": 0
+      },
+      "followup_vs_reference": {
+        "SAT": 0,
+        "UNSAT": 0
+      },
+      "fresh_c7": {
+        "SAT": 115,
+        "UNSAT": 85
+      },
+      "latest": {
+        "SAT": 1931,
+        "UNSAT": 1516
+      },
+      "latest_misses": {
+        "SAT": 18,
+        "UNSAT": 35
+      },
+      "latest_on_old": {
+        "SAT": 0,
+        "UNSAT": 0
+      },
+      "neither": {
+        "SAT": 10,
+        "UNSAT": 18
+      },
+      "old_misses": {
+        "SAT": 16,
+        "UNSAT": 25
+      },
+      "only_followup_vs_latest": {
+        "SAT": 1,
+        "UNSAT": 9
+      },
+      "only_latest": {
+        "SAT": 0,
+        "UNSAT": 0
+      },
+      "only_latest_vs_followup": {
+        "SAT": 1,
+        "UNSAT": 1
+      },
+      "only_reference": {
+        "SAT": 8,
+        "UNSAT": 17
+      },
+      "paired": {
+        "neither": {
+          "SAT": 6,
+          "UNSAT": 5
+        },
+        "repeat_only_v7k23": [
+          "02296",
+          "02503",
+          "02830"
+        ],
+        "v7k23": {
+          "originals": {
+            "SAT": 3,
+            "UNSAT": 13
+          },
+          "successes": 43
+        },
+        "v7k55": {
+          "originals": {
+            "SAT": 1,
+            "UNSAT": 10
+          },
+          "successes": 30
+        }
+      },
+      "reference": {
+        "SAT": 1939,
+        "UNSAT": 1533
+      },
+      "reference_and_ag1": {
+        "SAT": 4,
+        "UNSAT": 7
+      },
+      "reference_on_old": {
+        "SAT": 6,
+        "UNSAT": 7
+      },
+      "reference_only_on_old": [
+        "02403",
+        "02535"
+      ],
+      "reference_vs_followup": {
+        "SAT": 8,
+        "UNSAT": 9
+      },
+      "still_missing": {
+        "SAT": 7,
+        "UNSAT": 17
+      },
+      "union": {
+        "SAT": 1939,
+        "UNSAT": 1533
+      },
+      "union_all": {
+        "SAT": 1939,
+        "UNSAT": 1533
+      },
+      "union_on_old": {
+        "SAT": 9,
+        "UNSAT": 8
+      },
+      "unvalidated_nominal_fits": {
+        "followup": 3407,
+        "full": 3427,
+        "sample": 199
+      }
+    },
+    "distinct_replayed": 4,
+    "distinct_replayed_sources": 3,
+    "object_digests_missing": 42,
+    "replayed_entries": 28,
+    "replayed_successes": 24
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Partial independent replay. Missing objects prevent 62 checks. The unpaired W6 union is by ID and truth. Child CPU interference invalidates the exact counts including external checking. No credit for files left after timeouts.",
+  "pages": 454,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "a0fa221019a4bb14a031b45b3fcb06e38837b6de",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    444,
+    445,
+    446
+  ]
+}

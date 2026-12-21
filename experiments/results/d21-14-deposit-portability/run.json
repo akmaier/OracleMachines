@@ -1,0 +1,108 @@
+{
+ "deposits": {
+  "D21-01": {
+   "accepted": true,
+   "reason": null,
+   "members": 42,
+   "member_bytes": 42287939,
+   "bundle_bytes": 8214439,
+   "byte_identical_rebuild": true
+  },
+  "D21-05": {
+   "accepted": true,
+   "reason": null,
+   "members": 448,
+   "member_bytes": 30372171,
+   "bundle_bytes": 6633467,
+   "byte_identical_rebuild": true
+  }
+ },
+ "fixtures": {
+  "baseline (two real members)": {
+   "expected_accept": true,
+   "accepted": true,
+   "reason": null
+  },
+  "duplicate member": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "repeated member"
+  },
+  "absolute path": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "unsafe path '/2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa'"
+  },
+  "parent path": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "unsafe path '../2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa'"
+  },
+  "nested path": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "unsafe path 'x/2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa'"
+  },
+  "symlink member": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "link member 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'"
+  },
+  "hardlink member": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "link member 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'"
+  },
+  "directory member": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "non-regular member 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'"
+  },
+  "unexpected extra object": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "unexpected object(s) ['a5a92c53f99625fa72724f0b87d661526cf385597105a792361e5d9e3e02df65']"
+  },
+  "missing object": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "missing object(s) ['243a0dd7352bb2f6546887c83e296019eaff33eaf1cc5181326eec119d1bfd09']"
+  },
+  "size mismatch (manifest)": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "size mismatch 2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa"
+  },
+  "content does not hash to its name": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "content does not hash to its name 2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa"
+  },
+  "unsorted order": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "members not in sorted order"
+  },
+  "non-zero member mtime": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "unnormalised header 2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa"
+  },
+  "non-default mode": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "unnormalised header 2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa"
+  },
+  "gzip header with a name": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "gzip header carries a file name"
+  },
+  "gzip header with a time": {
+   "expected_accept": false,
+   "accepted": false,
+   "reason": "gzip header carries a time"
+  }
+ },
+ "fixtures_all_as_expected": true
+}

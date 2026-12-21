@@ -1,0 +1,294 @@
+{
+ "queue_pin": "ed6e853e3",
+ "head": "49cce563a",
+ "rows": 12,
+ "ready_for_review": 12,
+ "all_paths_resolve": false,
+ "unresolved": [
+  [
+   "F21-12",
+   "research/opus-results/2026-12-21-F21-12-index.md"
+  ]
+ ],
+ "index": [
+  {
+   "id": "F21-01",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-01-timing-join.md",
+   "modules": [
+    "experiments/claude_f21_01_timing_join.py"
+   ],
+   "results": [
+    "experiments/results/f21-01-timing-join"
+   ],
+   "result_commits": [
+    "98e5dd04c F21-01: call-level timing join \u2014 capability 62, readings 53, fits 41; tests for duplicates and null / missing / zero"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_01_timing_join   # asserts the tests",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-01-timing-join.md": true,
+    "experiments/claude_f21_01_timing_join.py": true,
+    "experiments/results/f21-01-timing-join": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-02",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-02-single-launch.md",
+   "modules": [
+    "experiments/claude_f21_02_single_launch.py"
+   ],
+   "results": [
+    "experiments/results/f21-02-single-launch"
+   ],
+   "result_commits": [
+    "0bed9523c F21-02: single-launch replay diagnostics with counted launches; fixtures, positives and missing sidecar pass"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_02_single_launch   # asserts every case",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-02-single-launch.md": true,
+    "experiments/claude_f21_02_single_launch.py": true,
+    "experiments/results/f21-02-single-launch": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-03",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-03-sample-diff.md",
+   "modules": [
+    "experiments/claude_f21_03_sample_diff.py"
+   ],
+   "results": [
+    "experiments/results/f21-03-sample-diff"
+   ],
+   "result_commits": [
+    "07f325a6a F21-03: the two differing sample sets \u2014 02156 two valid models, 02780 timeout vs later certificate kept separate"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_03_sample_diff",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-03-sample-diff.md": true,
+    "experiments/claude_f21_03_sample_diff.py": true,
+    "experiments/results/f21-03-sample-diff": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-04",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-04-original-inventory.md",
+   "modules": [
+    "experiments/claude_f21_04_original_inventory.py"
+   ],
+   "results": [
+    "experiments/results/f21-04-original-inventory"
+   ],
+   "result_commits": [
+    "d23495934 F21-04: per-original inventory of four deposits \u2014 502 calls, 220 originals, 215 W6, 0 conflicts"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_04_original_inventory   # asserts the fixtures and no conflicts",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-04-original-inventory.md": true,
+    "experiments/claude_f21_04_original_inventory.py": true,
+    "experiments/results/f21-04-original-inventory": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-05",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-05-full-membership.md",
+   "modules": [
+    "experiments/claude_f21_05_full_membership.py"
+   ],
+   "results": [
+    "experiments/results/f21-05-full-membership"
+   ],
+   "result_commits": [
+    "744289bcb F21-05: full per-original membership (280 calls); E21-05 counts exact, display capped at six"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_05_full_membership   # asserts counts and prefixes",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-05-full-membership.md": true,
+    "experiments/claude_f21_05_full_membership.py": true,
+    "experiments/results/f21-05-full-membership": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-06",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-06-check-files.md",
+   "modules": [
+    "experiments/claude_f21_06_check_files.py"
+   ],
+   "results": [
+    "experiments/results/f21-06-check-files"
+   ],
+   "result_commits": [
+    "1bd7c5845 F21-06: AJ11 / Z20-23 check files \u2014 22 / 22 successes replayable, 6 AJ11 timeout artifacts, no execution-time binding"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_06_check_files SCRATCH   # local scratch only (SCRATCH/aj11, SCRATCH/z2023)",
+   "flags": [
+    "receipt-only records",
+    "local-only (needs SCRATCH)"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-06-check-files.md": true,
+    "experiments/claude_f21_06_check_files.py": true,
+    "experiments/results/f21-06-check-files": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-07",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-07-cost-audit.md",
+   "modules": [
+    "experiments/claude_f21_07_cost_audit.py"
+   ],
+   "results": [
+    "experiments/results/f21-07-cost-audit"
+   ],
+   "result_commits": [
+    "578ecc681 F21-07: Z20-23 cost audit \u2014 W20-15 fits 3 / 4 originals with the indicated checker, 0 / 6 counting all checks spent"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_07_cost_audit",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-07-cost-audit.md": true,
+    "experiments/claude_f21_07_cost_audit.py": true,
+    "experiments/results/f21-07-cost-audit": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-08",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-08-path-gap.md",
+   "modules": [
+    "experiments/claude_f21_08_path_gap.py"
+   ],
+   "results": [
+    "experiments/results/f21-08-path-gap"
+   ],
+   "result_commits": [
+    "252b80a54 F21-08: D21-13 path gap \u2014 22 names omitted by the listing cap, all recovered by digest; 0 duplicates, 0 missing"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_08_path_gap SCRATCH   # local scratch only",
+   "flags": [
+    "local-only (needs SCRATCH)"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-08-path-gap.md": true,
+    "experiments/claude_f21_08_path_gap.py": true,
+    "experiments/results/f21-08-path-gap": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-09",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-09-dependencies.md",
+   "modules": [
+    "experiments/claude_f21_09_dependencies.py"
+   ],
+   "results": [
+    "experiments/results/f21-09-dependencies"
+   ],
+   "result_commits": [
+    "b41ce2058 F21-09: doc wording",
+    "1fe56b6bc F21-09: name the unlisted module and verifier files exactly",
+    "f9f88d72c F21-09: E21-11 has 31 dependencies (19 unlisted); a changed recovery file is caught indirectly by E21-11 and by name here",
+    "d346bc1de F21-09: dependency recorder for E21-11 (31 dependencies; 19 beyond its 12 inputs)"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_09_dependencies check   # 31 dependencies against deps.json\npython3 -m experiments.claude_f21_09_dependencies clone   # disposable clone: positive + changed recovery file",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-09-dependencies.md": true,
+    "experiments/claude_f21_09_dependencies.py": true,
+    "experiments/results/f21-09-dependencies": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-10",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-10-status-reconcile.md",
+   "modules": [
+    "experiments/claude_f21_10_status_reconcile.py"
+   ],
+   "results": [
+    "experiments/results/f21-10-status-reconcile"
+   ],
+   "result_commits": [
+    "cac92299e F21-10: per-deposit status with separate fit / over / exposed / unavailable / timeout columns; 16 originals with validated combined fits"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_10_status_reconcile",
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-10-status-reconcile.md": true,
+    "experiments/claude_f21_10_status_reconcile.py": true,
+    "experiments/results/f21-10-status-reconcile": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-11",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-11-panel-provenance.md",
+   "modules": [
+    "experiments/claude_f21_11_panel_provenance.py"
+   ],
+   "results": [
+    "experiments/results/f21-11-panel-provenance"
+   ],
+   "result_commits": [
+    "15e25f1f4 F21-11: K20-13 41 / 41 witnesses re-checked independently; K20-14 receipt only (models not written)"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_f21_11_panel_provenance SCRATCH   # local scratch only (k2013, z2022, aq4)",
+   "flags": [
+    "receipt-only records",
+    "local-only (needs SCRATCH)"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-11-panel-provenance.md": true,
+    "experiments/claude_f21_11_panel_provenance.py": true,
+    "experiments/results/f21-11-panel-provenance": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "F21-12",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-21-F21-12-index.md",
+   "modules": [],
+   "results": [],
+   "result_commits": [],
+   "mention_only_excluded": 1,
+   "command": null,
+   "flags": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-F21-12-index.md": false
+   },
+   "all_paths_resolve": false
+  }
+ ]
+}

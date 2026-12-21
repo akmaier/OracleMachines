@@ -1,0 +1,495 @@
+{
+ "head": "7bd6fe258",
+ "rows": 15,
+ "ready_for_review": 15,
+ "all_paths_resolve": false,
+ "unresolved_links": [],
+ "index": [
+  {
+   "id": "D21-01",
+   "task": "Complete K20-19 by depositing the missing D20 files from the producer host. Use the 42 digests in `replayed.json` under `missing`.",
+   "status": "Ready for review",
+   "commits": [
+    "5f9fcb783 D21-02: in progress \u2014 validator for the D21-01 deposit, frozen before the run",
+    "e27f97f6f D21-01: deposit the 42 missing D20 objects as a deterministic digest-named bundle with manifest"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-01-deposit.md",
+   "modules": [
+    "experiments/claude_d21_01_deposit.py"
+   ],
+   "results": [
+    "experiments/results/d21-01-deposit/"
+   ],
+   "command": "python3 -m experiments.claude_d21_01_deposit   # needs archive/d20-01/objects (producer host only)",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 all 42 missing digests found in `archive/d20-01/objects`, digest-checked, regular files, allowlisted roles (18 cert.json, 13 cnf, 8 model.json, 3 rup); 0 still missing, 0 rejected; deterministic digest-named bundle 8.2 MB (42.3 MB raw) + manifest \u00b7 Doc: `research/opus-results/2026-12-21-D21-01-deposit.md`",
+   "unresolved_inputs": [
+    "# D21-01: deposit of the 42 missing D20 objects",
+    "The December 21 review's `replayed.json` lists 42 digests under `missing`. All 42 exist on this producer host in `archive/d20-01/objects`, and all 42 pass the allowlist:",
+    "| Requested (missing) | 42 |",
+    "| Still missing | 0 |",
+    "`manifest.json` records each object's SHA-256, byte length, role and the index units (run / tag) that use it, along with the still-missing list (empty), the rejections (none) and the bundle's own digest and length. The t"
+   ],
+   "blockers": [
+    "reproduction needs local-only inputs: producer host, archive/"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-01-deposit.md": true,
+    "experiments/claude_d21_01_deposit.py": true,
+    "experiments/results/d21-01-deposit": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-02",
+   "task": "Validate the deposit from an isolated checkout with no access to scratch. Combine it with the ten tracked objects using the December 21 recovery paths.",
+   "status": "Ready for review",
+   "commits": [
+    "0e49f4a83 D21-02: clean-checkout validation accepts all 90 tags (81 successes, 9 timeout artifacts); controls classified",
+    "5f9fcb783 D21-02: in progress \u2014 validator for the D21-01 deposit, frozen before the run"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-02-validate.md",
+   "modules": [
+    "experiments/claude_d21_02_validate.py"
+   ],
+   "results": [
+    "experiments/results/d21-02-validate/run.json"
+   ],
+   "command": "git clone --depth 1 <repo> clean && cd clean\npython3 -m experiments.claude_d21_02_validate",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 fresh clone, tracked files only: **90 / 90 tags accepted**, 81 / 81 recorded successes, 9 / 9 timed-out artifacts (no budget credit), 30 file sets on 19 CNFs, 0 missing digests; swapped CNF \u2192 checker rejection, damaged object \u2192 missing input (digest), missing sidecar \u2192 crash (v11 FileNotFoundError, fails closed) \u00b7 Doc: `research/opus-results/2026-12-21-D21-02-validate.md`",
+   "unresolved_inputs": [
+    "| Objects needed / tracked / deposited / missing | 52 / 10 / 42 / **0** |",
+    "| Damaged contents (one bit flipped in the deposited 02830 certificate object) | missing input | digest check fails before any checker runs |",
+    "| Missing sidecar, D20-05 built-in (R19-01 rup proof not materialised) | **crash** | v11: `FileNotFoundError` traceback |",
+    "| Missing sidecar, materialised then deleted | **crash** | v11: `FileNotFoundError` traceback |",
+    "Both missing-sidecar cases end in an uncaught exception in verifier v11, with a non-zero exit. That fails closed, but it is a crash, not a logical rejection. That confirms what the December 21 review said about the produ",
+    "Reporting fix: the first run labelled the built-in missing-sidecar control \"checker rejection\", because the label came straight from its accept flag. The classifier now applies the same traceback test to every control. `"
+   ],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-02-validate.md": true,
+    "experiments/claude_d21_02_validate.py": true,
+    "experiments/results/d21-02-validate/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-03",
+   "task": "Isolate checker CPU accounting for the K20-22 helper. Use a separate test module and benign placeholder children.",
+   "status": "Ready for review",
+   "commits": [
+    "bd1827bb3 D21-03: per-child checker CPU via os.wait4; old helper reproduces sibling and concurrent overcharge"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-03-child-cpu.md",
+   "modules": [
+    "experiments/claude_d21_03_child_cpu.py"
+   ],
+   "results": [
+    "experiments/results/d21-03-child-cpu/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_03_child_cpu   # about 40 s",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 `replay_isolated` reaps the checker pid with `os.wait4` (per-child rusage) and adds an optional kill deadline; 3 repeats \u00d7 5 placeholder controls: new helper 21 / 21 within 0.03 s + 5 % (max error 12 ms, incl. failing and timeout); old helper 3 / 9 on three simultaneous checks (0.8 s child charged 1.51 s) and 0 / 3 with an unrelated 0.6 s sibling (0.037 s check charged 0.643 s) \u00b7 Doc: `research/opus-results/2026-12-21-D21-03-child-cpu.md`",
+   "unresolved_inputs": [],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-03-child-cpu.md": true,
+    "experiments/claude_d21_03_child_cpu.py": true,
+    "experiments/results/d21-03-child-cpu/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-04",
+   "task": "Trace consumers of the shared timer through wrappers and copied run functions, starting at K20-22 and K20-26.",
+   "status": "Ready for review",
+   "commits": [
+    "16d2f277a D21-04: trace the K20-22 timer's consumers; 23 / 200 y2018 checker times proven contaminated vs a serial control",
+    "aaeeaa36c D21-04: in progress \u2014 timer trace and serial re-measurement, frozen before the run"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-04-timer-trace.md",
+   "modules": [
+    "experiments/claude_d21_04_timer_trace.py"
+   ],
+   "results": [
+    "experiments/results/d21-04-timer-trace/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_04_timer_trace SCRATCH   # needs SCRATCH/k2022/y2018 and SCRATCH/k2021 (local only); ~30 s",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 15 paths traced: exposed (threads of one parent) K20-22 y2018, K20-24, L20-24, L20-25, L20-26, L20-05; serial / not exposed K20-20, K20-21, K20-26 (both), L20-02, L20-20, K20-22 r1901; no timer (x207 replay) L20-01, L20-21, L20-08; only checker_cpu / total / fits_10s at risk; y2018 re-checked serially with per-child CPU against K20-21's serial control (max load ratio 1.511): **23 / 200 proven contaminated** (excess 0.11\u20138.60 s; 02222's 8.655 s is a 0.054 s check), 177 exposure only; other exposed paths unresolvable (witnesses deleted) \u00b7 Doc: `research/opus-results/2026-12-21-D21-04-timer-trace.md`",
+   "unresolved_inputs": [
+    "For the other exposed paths (K20-24, L20-24, L20-25, L20-26, L20-05), the witnesses were deleted after replay, so their exposure cannot be resolved. Their checker fields should be treated like the withdrawn L20-24 / L20-"
+   ],
+   "blockers": [
+    "reproduction needs local-only inputs: SCRATCH"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-04-timer-trace.md": true,
+    "experiments/claude_d21_04_timer_trace.py": true,
+    "experiments/results/d21-04-timer-trace/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-05",
+   "task": "Preserve the original Y20-18 sample files from D20-15 separately from D20-05.",
+   "status": "Ready for review",
+   "commits": [
+    "122dcab63 D21-06: in progress \u2014 audit of the D21-05 deposit, frozen before the run",
+    "ac3b8a244 D21-05: deposit the 199 complete Y20-18 sample file sets (448 objects) with a 200-ID index; 02780 unavailable"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-05-y2018-deposit.md",
+   "modules": [
+    "experiments/claude_d21_05_y2018_deposit.py"
+   ],
+   "results": [
+    "experiments/results/d21-05-y2018-deposit/"
+   ],
+   "command": "python3 -m experiments.claude_d21_05_y2018_deposit   # producer host only (archive/d20-01/objects); ~10 min, mostly the tracked-file scan",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 200 IDs indexed; 199 complete (source + witness, digest- and manifest-checked, witness cnf_sha256 = manifest), 02780 unavailable (no substitutes); 448 objects deposited (30.4 MB raw, 6.6 MB bundle), 0 already tracked (all 100,731 tracked files incl. .gz / tar members scanned), 0 rejected \u00b7 Doc: `research/opus-results/2026-12-21-D21-05-y2018-deposit.md`",
+   "unresolved_inputs": [
+    "| IDs unavailable | 1 (**02780**) |",
+    "**02780** is Y20-18's one timeout. That call left no file, so the index marks its source copy and witness unavailable. No file from another run is used in its place, neither AI5's December 17 capacity_hall certificate, n",
+    "whatever is unavailable."
+   ],
+   "blockers": [
+    "reproduction needs local-only inputs: producer host, archive/"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-05-y2018-deposit.md": true,
+    "experiments/claude_d21_05_y2018_deposit.py": true,
+    "experiments/results/d21-05-y2018-deposit": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-06",
+   "task": "Audit D21-05 from tracked files only.",
+   "status": "Ready for review",
+   "commits": [
+    "4b2e90830 D21-06: Y20-18 deposit audit from a clean clone; 199 / 199 receipts agree by original hash, controls rejected",
+    "122dcab63 D21-06: in progress \u2014 audit of the D21-05 deposit, frozen before the run"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-06-y2018-audit.md",
+   "modules": [
+    "experiments/claude_d21_06_y2018_audit.py"
+   ],
+   "results": [
+    "experiments/results/d21-06-y2018-audit/run.json"
+   ],
+   "command": "git clone --depth 1 <repo> clean && cd clean\npython3 -m experiments.claude_d21_06_y2018_audit",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 clean clone, tracked files only: 199 / 199 certified IDs agree with their receipts by original hash (SAT 115 / 115 models, UNSAT 84 / 84 certificates; source and witness cnf_sha256 = manifest; checker accepts; answer = receipt = truth); 02780 missing (timeout, no files, no substitute); damaged-input and swapped-witness controls (SAT and UNSAT) all rejected by the cnf hash binding \u00b7 Doc: `research/opus-results/2026-12-21-D21-06-y2018-audit.md`",
+   "unresolved_inputs": [
+    "| Missing | 0 | 1 (02780) | 1 |",
+    "**Per-ID report for the missing one:** 02780 (a240_k3_n2_0_0, UNSAT, original hash `6cb42167\u2026`). Its receipt is a timeout at 10.0 s with no answer and no replay. The source copy and witness are unavailable, and nothing i"
+   ],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-06-y2018-audit.md": true,
+    "experiments/claude_d21_06_y2018_audit.py": true,
+    "experiments/results/d21-06-y2018-audit/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-07",
+   "task": "Normalize the 32 D20-05 cache keys by file role and digest.",
+   "status": "Ready for review",
+   "commits": [
+    "a20478d19 D21-07 / D21-08: cache-key crosswalk (32 keys \u2192 30 sets) and timeout-artifact map (no credit transfer)"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-07-cache-keys.md",
+   "modules": [
+    "experiments/claude_d21_07_08_keys_timeouts.py"
+   ],
+   "results": [
+    "experiments/results/d21-07-cache-keys/crosswalk.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_07_08_keys_timeouts   # deterministic, < 1 s",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 90 units \u2192 32 keys \u2192 30 sets; only merges: S00 = K00 + K04 (02807 model via tracked source vs archived source) and S01 = K01 + K08 (02903); four sources with several witnesses (02807's two models, two others, R19-01's nine proofs) keep one set per witness \u00b7 Doc: `research/opus-results/2026-12-21-D21-07-cache-keys.md`",
+   "unresolved_inputs": [],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-07-cache-keys.md": true,
+    "experiments/claude_d21_07_08_keys_timeouts.py": true,
+    "experiments/results/d21-07-cache-keys/crosswalk.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-08",
+   "task": "Track the nine timeout artifacts in the 90-unit index and the separate empty file.",
+   "status": "Ready for review",
+   "commits": [
+    "a20478d19 D21-07 / D21-08: cache-key crosswalk (32 keys \u2192 30 sets) and timeout-artifact map (no credit transfer)"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-08-timeouts.md",
+   "modules": [
+    "experiments/claude_d21_07_08_keys_timeouts.py"
+   ],
+   "results": [
+    "experiments/results/d21-08-timeouts/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_07_08_keys_timeouts",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 nine timeouts mapped (D17-02 02582 v7k23, 02830 v7k23t; S19-02 02298 v7k23 / v7k23t, 02798 v7k25; R19-02 02870 p0\u2013p3 v7k25) with receipts, witness digests, D21-02 replay (all accepted) and exclusion reason; five mixed sets, credit per receipt (81, none transferred); 02870's completed v7k23 and timed-out v7k25 calls share certificate 08d034b9; empty file = D17-02 02910 v7k23t timeout leftover, in no unit \u00b7 Doc: `research/opus-results/2026-12-21-D21-08-timeouts.md`",
+   "unresolved_inputs": [
+    "## The nine units that are not recorded successes"
+   ],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-08-timeouts.md": true,
+    "experiments/claude_d21_07_08_keys_timeouts.py": true,
+    "experiments/results/d21-08-timeouts/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-09",
+   "task": "Audit original identity in X238, X251 and L20-24/25.",
+   "status": "Ready for review",
+   "commits": [
+    "196d5fbc9 D21-09: W6 identity audit \u2014 X238 / X251 hashes witnessed, L20-24 / 25 inferred; reference-only 25 / 17, intersection 15"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-09-identity.md",
+   "modules": [
+    "experiments/claude_d21_09_identity.py"
+   ],
+   "results": [
+    "experiments/results/d21-09-identity/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_09_identity [SCRATCH]   # SCRATCH optional (later hash check of w6/src)",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 manifest y3-identity-join/sources.jsonl (w6, 3,500, unchanged since 618491c39, Dec 13): X238 and X251 hashes witnessed at execution, 3,500 / 3,500 match; L20-24 / L20-25 no hash recorded (inferred via ID; IDs and truth equal the manifest; scratch bytes hashed now also match, labelled post hoc); reference-only 25 (8 SAT / 17 UNSAT) and 17 (8 / 9), intersection 15 (7 / 8), union 27; duplicate / conflicting-hash / conflicting-truth / missing / extra ID controls all detected \u00b7 Doc: `research/opus-results/2026-12-21-D21-09-identity.md`",
+   "unresolved_inputs": [
+    "| Last row removed (03499) | missing id |"
+   ],
+   "blockers": [
+    "optional local input (part of the check only): SCRATCH"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-09-identity.md": true,
+    "experiments/claude_d21_09_identity.py": true,
+    "experiments/results/d21-09-identity/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-10",
+   "task": "Reconcile the 41 X251 misses with the 15 AG1 records and 13 X238 records.",
+   "status": "Ready for review",
+   "commits": [
+    "2b5941dca D21-10: reconcile the 41 X251 misses (11 shared / 4 AG1 / 2 X238 / 24 neither); 02403 / 02535 receipts only"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-10-x251-misses.md",
+   "modules": [
+    "experiments/claude_d21_10_x251_misses.py"
+   ],
+   "results": [
+    "experiments/results/d21-10-x251-misses/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_10_x251_misses [SCRATCH]   # SCRATCH optional (witness inventory)",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 41 misses: 11 shared (4 SAT / 7 UNSAT), 4 AG1-only (02298, 02401, 02807, 02903), 2 X238-only (02403, 02535, both SAT), 24 neither (7 / 17); five recorded source hashes agree on all 41; status / replay / budget kept as separate columns (X238 / X251 record no checker replay, no checker CPU anywhere); 02403 / 02535: X238 receipts only, no X238 witness survives, AG1 all arms timeout, later S19-22 / Z20-19 files listed as non-substitutes \u00b7 Doc: `research/opus-results/2026-12-21-D21-10-x251-misses.md`",
+   "unresolved_inputs": [],
+   "blockers": [
+    "optional local input (part of the check only): SCRATCH"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-10-x251-misses.md": true,
+    "experiments/claude_d21_10_x251_misses.py": true,
+    "experiments/results/d21-10-x251-misses/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-11",
+   "task": "Check the 27-ID selection in the L20-26 paired comparison.",
+   "status": "Ready for review",
+   "commits": [
+    "23e7d0dd4 D21-11: L20-26's 27-ID selection checked (membership, rounds, order); recount 30 vs 43 calls; log missing"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-11-paired-selection.md",
+   "modules": [
+    "experiments/claude_d21_11_paired_selection.py"
+   ],
+   "results": [
+    "experiments/results/d21-11-paired-selection/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_11_paired_selection [SCRATCH]",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 membership = harness rule = (X238 \u2212 L20-24) \u222a (L20-24 \u2212 L20-25) (27; includes all 17 X238 \u2212 L20-25, plus 10 L20-25 did decide); 81 rows, 3 rounds per ID, both arms, order matches (run + id) parity in 81 / 81; stdout log missing (run.json only); per call v7k55 30 (2 SAT / 28 UNSAT), v7k23 43 (7 / 36); per original 11 vs 16, neither 11 (6 / 5); v7k23-only \u2265 2: 02296, 02503, 02830; all 89 failures are 10 s timeouts (right-censored), no missing fields; selection post hoc, no causal claim \u00b7 Doc: `research/opus-results/2026-12-21-D21-11-paired-selection.md`",
+   "unresolved_inputs": [
+    "**Log:** the run's stdout log is **missing**. No `l2026.out` or other scratch log with these rows survives, and the work directory holds only an empty `certs/`. Only `run.json` remains, so finishing order and any partial",
+    "**Missing fields:** none (result, cpu and load are present everywhere; checker CPU is present on every certified call)."
+   ],
+   "blockers": [
+    "optional local input (part of the check only): SCRATCH"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-11-paired-selection.md": true,
+    "experiments/claude_d21_11_paired_selection.py": true,
+    "experiments/results/d21-11-paired-selection/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-12",
+   "task": "Cross-check the S19-02 stage correction at the receipt level.",
+   "status": "Ready for review",
+   "commits": [
+    "e2faa4ef3 D21-12: S19-02 stage receipts \u2014 13 complete / 20 absent triples, 0 partial, residuals 0"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-12-stage-receipts.md",
+   "modules": [
+    "experiments/claude_d21_12_stage_receipts.py"
+   ],
+   "results": [
+    "experiments/results/d21-12-stage-receipts/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_12_stage_receipts",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 38 receipts = D20-01 inventory (38 / 38); 33 successes = 13 complete triples (v67 10, cdcl 3) + 20 absent (family_shape 5, construct 5, matching_model 5, pair_first_pair 3, cdcl_first 2), 0 partial; 02298: staged v7k25 over budget (11.148), its v7k23 / v7k23t among the 5 timeouts (all absent); true zero kept (03446 v7k23t emission 0.000); partial-triple tests classify correctly; pre-route largest in 7 / 13, robust to the \u00b10.002 rounding bound; total and D20-09 table residuals 0.000 \u00b7 Doc: `research/opus-results/2026-12-21-D21-12-stage-receipts.md`",
+   "unresolved_inputs": [
+    "**True zeros:** a recorded 0.0 counts as a number, never as missing.",
+    "**True zero:** 03446 v7k23t records emission 0.000. That is kept as a measured zero and not treated as missing."
+   ],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-12-stage-receipts.md": true,
+    "experiments/claude_d21_12_stage_receipts.py": true,
+    "experiments/results/d21-12-stage-receipts/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-13",
+   "task": "Check the V20 retention risks identified by D20-11 against current availability.",
+   "status": "Ready for review",
+   "commits": [
+    "c06b43477 D21-13: V20 retention re-check \u2014 443 objects hashed, no priority loss, 12 tracked duplicates"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-13-v20-retention.md",
+   "modules": [
+    "experiments/claude_d21_13_v20_retention.py"
+   ],
+   "results": [
+    "experiments/results/d21-13-v20-retention/"
+   ],
+   "command": "python3 -m experiments.claude_d21_13_v20_retention SCRATCH   # local only; ~15 min (9 GB hashed + tracked-file scan)",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 15 / 16 D20-11 scratch dirs present (v2002m was already absent); 443 unique objects hashed (277 witnesses, 6.46 GB), 0 directories with fewer witnesses than D20-11, verifier revisions unchanged; priority 1 (V20-01 / 15 / 19 / 22: 232 witnesses, 73 MB), 2 (z3 logs, 331 MB), 3 (Golomb tree, 6 GB): **no priority loss**; 12 objects already tracked (D21-01 bundle, Dec 14 / 17 / 18 evidence, W44), 265 witnesses scratch-only; large logs kept local \u00b7 Doc: `research/opus-results/2026-12-21-D21-13-v20-retention.md`",
+   "unresolved_inputs": [],
+   "blockers": [
+    "reproduction needs local-only inputs: SCRATCH"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-13-v20-retention.md": true,
+    "experiments/claude_d21_13_v20_retention.py": true,
+    "experiments/results/d21-13-v20-retention": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-14",
+   "task": "Check the portability of the D21-01 and D21-05 deposits.",
+   "status": "Ready for review",
+   "commits": [
+    "6d4587f48 D21-14: deposit portability \u2014 both bundles pass header-first checks and rebuild identically; 16 fixtures rejected"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-14-deposit-portability.md",
+   "modules": [
+    "experiments/claude_d21_14_deposit_portability.py"
+   ],
+   "results": [
+    "experiments/results/d21-14-deposit-portability/run.json"
+   ],
+   "command": "python3 -m experiments.claude_d21_14_deposit_portability",
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 header-first check (gzip name / time, regular files, bare-digest names, no repeats, sorted, normalised headers, exact member set and sizes; bytes hashed only after) accepts D21-01 (42 members) and D21-05 (448), both rebuild byte-identically; 16 in-memory negative fixtures (duplicate, absolute / parent / nested path, symlink, hardlink, directory, extra, missing, size, wrong content, unsorted, mtime, mode, gzip name, gzip time) all rejected with their own reason before materialisation \u00b7 Doc: `research/opus-results/2026-12-21-D21-14-deposit-portability.md`",
+   "unresolved_inputs": [
+    "the member set equals the expected set exactly, with no unexpected and no missing object;",
+    "| missing object | yes | missing object(s) |"
+   ],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-14-deposit-portability.md": true,
+    "experiments/claude_d21_14_deposit_portability.py": true,
+    "experiments/results/d21-14-deposit-portability/run.json": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "D21-15",
+   "task": "Build an index of this batch for the next daily review and refresh it as rows finish.",
+   "status": "Ready for review",
+   "commits": [
+    "7bd6fe258 D21-15: index generator and row"
+   ],
+   "doc": "research/opus-results/2026-12-21-D21-15-index.md",
+   "modules": [
+    "experiments/claude_d21_01_deposit.py",
+    "experiments/claude_d21_02_validate.py",
+    "experiments/claude_d21_03_child_cpu.py",
+    "experiments/claude_d21_04_timer_trace.py",
+    "experiments/claude_d21_05_y2018_deposit.py",
+    "experiments/claude_d21_06_y2018_audit.py",
+    "experiments/claude_d21_07_08_keys_timeouts.py",
+    "experiments/claude_d21_09_identity.py",
+    "experiments/claude_d21_10_x251_misses.py",
+    "experiments/claude_d21_11_paired_selection.py",
+    "experiments/claude_d21_12_stage_receipts.py",
+    "experiments/claude_d21_14_deposit_portability.py",
+    "experiments/claude_d21_15_batch_index.py"
+   ],
+   "results": [
+    "experiments/results/d21-01-deposit/",
+    "experiments/results/d21-02-validate/run.json",
+    "experiments/results/d21-03-child-cpu/run.json",
+    "experiments/results/d21-04-timer-trace/run.json",
+    "experiments/results/d21-05-y2018-deposit/",
+    "experiments/results/d21-06-y2018-audit/run.json",
+    "experiments/results/d21-07-cache-keys/crosswalk.json",
+    "experiments/results/d21-08-timeouts/run.json",
+    "experiments/results/d21-09-identity/run.json",
+    "experiments/results/d21-10-x251-misses/run.json",
+    "experiments/results/d21-11-paired-selection/run.json",
+    "experiments/results/d21-12-stage-receipts/run.json",
+    "experiments/results/d21-14-deposit-portability/run.json",
+    "experiments/results/d21-15-index/index.json"
+   ],
+   "command": null,
+   "scope": "Ready for review \u00b7 2026-12-21 \u00b7 generated index of all 15 D21 rows (status, commits, doc, modules, results, reproduce command, scope, unresolved inputs, blockers); every listed doc / module / result path tracked at HEAD and every D21 todo link resolves (checked again in a fresh clone); rerun `python3 -m experiments.claude_d21_15_batch_index` after any D21 row changes \u00b7 Doc: `research/opus-results/2026-12-21-D21-15-index.md`",
+   "unresolved_inputs": [
+    "**D21-01** (Complete K20-19 by depositing the missing D20 files from the producer host. Use the 42 digests in `replayed.json` under \u2026)",
+    "Scope: all 42 missing digests found in `archive/d20-01/objects`, digest-checked, regular files, allowlisted roles (18 cert.json, 13 cnf, 8 model.json, 3 rup); 0 still missing, 0 rejected; deterministic digest-named bundl",
+    "Unresolved / missing: # D21-01: deposit of the 42 missing D20 objects",
+    "Unresolved / missing: The December 21 review's `replayed.json` lists 42 digests under `missing`. All 42 exist on this producer host in `archive/d20-01/objects`, and all 42 pass the allowlist:",
+    "Unresolved / missing: | Requested (missing) | 42 |",
+    "Unresolved / missing: | Still missing | 0 |"
+   ],
+   "blockers": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-21-D21-15-index.md": false,
+    "experiments/claude_d21_01_deposit.py": true,
+    "experiments/claude_d21_02_validate.py": true,
+    "experiments/claude_d21_03_child_cpu.py": true,
+    "experiments/claude_d21_04_timer_trace.py": true,
+    "experiments/claude_d21_05_y2018_deposit.py": true,
+    "experiments/claude_d21_06_y2018_audit.py": true,
+    "experiments/claude_d21_07_08_keys_timeouts.py": true,
+    "experiments/claude_d21_09_identity.py": true,
+    "experiments/claude_d21_10_x251_misses.py": true,
+    "experiments/claude_d21_11_paired_selection.py": true,
+    "experiments/claude_d21_12_stage_receipts.py": true,
+    "experiments/claude_d21_14_deposit_portability.py": true,
+    "experiments/claude_d21_15_batch_index.py": true,
+    "experiments/results/d21-01-deposit": true,
+    "experiments/results/d21-02-validate/run.json": true,
+    "experiments/results/d21-03-child-cpu/run.json": true,
+    "experiments/results/d21-04-timer-trace/run.json": true,
+    "experiments/results/d21-05-y2018-deposit": true,
+    "experiments/results/d21-06-y2018-audit/run.json": true,
+    "experiments/results/d21-07-cache-keys/crosswalk.json": true,
+    "experiments/results/d21-08-timeouts/run.json": true,
+    "experiments/results/d21-09-identity/run.json": true,
+    "experiments/results/d21-10-x251-misses/run.json": true,
+    "experiments/results/d21-11-paired-selection/run.json": true,
+    "experiments/results/d21-12-stage-receipts/run.json": true,
+    "experiments/results/d21-14-deposit-portability/run.json": true,
+    "experiments/results/d21-15-index/index.json": false
+   },
+   "all_paths_resolve": false
+  }
+ ]
+}

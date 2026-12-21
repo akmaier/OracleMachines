@@ -1,4 +1,4 @@
-# D20-09 — of S19-02's 33 completed rows only 12 have stage events: v67 ×9 and cdcl ×3. For those, worker CPU = (CPU before the deciding route started) + solve + emission + in-process verification, with nothing else unallocated. The pre-route share is 0.92–5.94 s and is the largest single component in half of them. The other 21 rows (gate routes: family_shape, construct, pair_first_pair, matching_model, cdcl_first) have no stage events, so only their worker total is known
+# D20-09 — 13 of 33 completed S19-02 calls have stage timings
 
 Task (todo.md D20-09): audit stage accounting in S19-02. For every completed row, reconcile the worker total to the recorded stage intervals and any unallocated CPU. Mark missing stage events explicitly, and do not invent a solve time.
 
@@ -19,7 +19,7 @@ If `emit_X` or `verify_X` is absent, all three columns are null and the note "ro
 
 ## Reconciliation (33 completed rows; values in s, from `experiments/results/s19-02-quiet/runs.jsonl`)
 
-**With stage events (12 rows): pre-route + solve + emission + verify = worker CPU exactly** (by construction, to rounding).
+**With stage events (13 rows): pre-route + solve + emission + verify = worker CPU exactly** (by construction, to rounding).
 
 | id | Arm(s) | Route | Worker | Pre-route (unallocated) | Solve | Emission | In-process verify | Checker | Total | Fits 10 s |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,7 @@ If `emit_X` or `verify_X` is absent, all three columns are null and the note "ro
 | 02910 | v7k23 / t / 25 | v67 | 8.932–8.952 | **5.942–5.944** | 1.473–1.479 | 1.200–1.220 | 0.311–0.317 | 0.311–0.321 | 9.25–9.26 | yes |
 | 03446 | v7k23 / t / 25 | cdcl | 9.192–9.237 | **5.513–5.537** | 3.673–3.696 | 0.000–0.001 | 0.003–0.005 | 0.063–0.065 | 9.26–9.30 | yes |
 
-**Without stage events (21 rows): only the worker total is recorded.** solve, emission and verify are **missing**, and no solve time is inferred.
+**Without stage events (20 rows): only the worker total is recorded.** solve, emission and verify are **missing**, and no solve time is inferred.
 
 | Route | Rows (id arm: worker CPU) |
 |---|---|
@@ -43,8 +43,8 @@ If `emit_X` or `verify_X` is absent, all three columns are null and the note "ro
 
 - **Pre-route CPU is most of the cost where the route comes late in the plan.** For 02910 (v67) and 03446 (cdcl), 5.5–5.9 s, about 60 % of the worker total, is spent before the deciding route starts. This matches the 1.5 s w8 slice plus the v67 slice before cdcl. The deciding route then needs only 3.0 s (v67) or 3.7 s (cdcl).
 - **02298** misses the 10 s budget because of its 3.8 s pre-route share plus 2.4 s of emission and a 1.3 s checker.
-- **For gate routes the breakdown cannot be recovered.** Their stages were never emitted by the routes, and the event stream was not stored (D20-08). The "gate route" note applies to all 21, including cdcl_first and matching_model.
+- **For gate routes the breakdown cannot be recovered.** Their stages were never emitted by the routes, and the event stream was not stored (D20-08). The "gate route" note applies to all 20, including cdcl_first and matching_model.
 
-**Answer.** All 12 rows with stage events reconcile exactly: unallocated = pre-route CPU, 0.92–5.94 s. All 21 gate-route rows are marked as missing stage events; their solve / emission / verify split is unknown, and no value is substituted.
+**December 21 correction.** The five rows in the first table represent 1 + 3 + 3 + 3 + 3 calls. All 13 have a recorded split, including the over-budget call on 02298. Ten used v67 and three used cdcl. The time before the deciding route was the largest component in seven calls. The other 20 completed calls lack stage events. See the [December 21 review](2026-12-21-daily-review.md).
 
 Data: `experiments/results/s19-02-quiet/runs.jsonl`.

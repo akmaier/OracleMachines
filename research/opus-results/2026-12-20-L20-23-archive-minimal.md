@@ -1,5 +1,7 @@
 # L20-23 — the minimal object set that replays all 90 D20-05 units is **52 objects, 71.5 MB** (14.6 MB as a gzipped tar), out of the 508 objects / 100.5 MB now in `archive/d20-01/objects/`. In a fresh temporary directory all 90 units are accepted from the minimal set alone, and both negative controls are rejected
 
+> [December 21 review](2026-12-21-daily-review.md) · The full replay used producer-local files. A separate checkout reproduced 28 entries, including four artifacts from timeouts. The reported missing-sidecar control raised a file exception. The 32 cache keys describe 30 distinct checker inputs after we count identical CNF bytes once.
+
 Task (todo.md L20-23): can the D20 replay archive (D20-05 index, about 100 MB) be shrunk by storing witnesses deduplicated across runs and sources only once, and what is the minimal set that replays all 90 units? Report the minimal object set, total bytes, and a fresh-tempdir replay of all units from it.
 
 ## Method (read-only on the archive; one-off script, numbers reproduced here)

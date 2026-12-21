@@ -1,4 +1,6 @@
-# D20-12 — in a fresh clone at `17370c1d9`, the D20-05 bundle replays fully **given the archived objects**: 90 / 90 units ACCEPT, both negative controls rejected, 25.6 s user. Without the objects nothing replays, and the verify step crashes in its negative-control phase. The archive itself is not deposited: it exists only on this host. Coverage is limited to D17-01 / D17-02 / S19-02 / R19-01 / R19-02 / S19-07 / T19-24
+# D20-12 — What a fresh checkout can replay
+
+> [December 21 review](2026-12-21-daily-review.md) · The empty-directory test missed older tracked copies. We recovered 28 of 90 entries from those files alone. The table preserves the original test at `17370c1d9`.
 
 Task (todo.md D20-12): test the deposited bundle in a fresh checkout. Record the exact commit, commands, dependency versions, accepted and rejected controls, missing objects and the archive's coverage of each panel. Keep historical CPU separate from replay CPU.
 
@@ -47,8 +49,8 @@ python3 -m experiments.claude_d20_05_replay_index verify $SCRATCH/d2012empty
 
 **Gaps.**
 
-1. The archive is **not deposited** anywhere durable or shared. It lives in this host's untracked `archive/` directory (about 100 MB including D20-15's objects). A reviewer's fresh checkout cannot replay anything until it is published, for example as a release asset or external store keyed by sha256.
-2. `claude_d20_05_replay_index verify` should report missing objects per unit and skip the negative controls, instead of crashing.
+1. The full archive remained local. A fresh checkout contains ten of the required objects in earlier deposits.
+2. Commit `0fb3df3af` now reports unavailable controls when files are missing.
 3. Y20-18's 199 witnesses (D20-15) are archived but not yet indexed.
 
-**Answer.** With the archived objects, a fresh checkout at `17370c1d9` replays the whole bundle, 90 / 90 with both controls rejected, using standard-library verifiers. Without them, nothing replays. The deposit step is the missing piece.
+**Updated result.** The producer reports 90 accepts with local objects. We independently reproduced 28 using earlier deposits. The missing sidecar caused a file error. The mismatched input failed its hash check.

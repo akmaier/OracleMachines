@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 21 · Which original inputs gained evidence?
+
+X238, L20-24 and L20-25 recorded 3,472, 3,447 and 3,455 successes respectively on 3,500 W6 IDs. X238 contains both later sets. Their union leaves **10 SAT and 18 UNSAT** outside (1,939 SAT and 1,533 UNSAT inside). The trials were unpaired. The newer receipts omit per-call source digests. A shared CPU counter prevents an exact comparison including checker time.
+
+Within the separate set of 41 X251 misses, AG1 and X238 together have records on 17 (9 SAT and 8 UNSAT). Eleven appear in both. The two X238-only records lack independent checker receipts. Both newer full runs miss all 41. This leaves **7 SAT and 17 UNSAT** outside that historical union. These counts give no bound for an arbitrary CNF or a single ten-second procedure.
+
+Independent replay recovered 28 index entries representing two SAT originals and one UNSAT original. Four entries came from timeouts. No new input earns budget credit. [Daily review](opus-results/2026-12-21-daily-review.md) · [Recount](../experiments/results/cnf-opus-dec21-review/counts.json) · [Recoverable files](../experiments/results/cnf-opus-dec21-review/replayed.json)
+
 The [December 20 noon recount](opus-results/2026-12-20-c7-review.md) matched the 200 sampled C7 IDs to two W6 manifests. All 200 had earlier v7k17 successes. None of the 30 C7 timeouts or the 11 C6 timeouts from that historical run was sampled. The later v7k23 run reported checked outcomes on 115 SAT and 84 UNSAT inputs. It timed out on 02780. An earlier targeted run had recorded a success there. This comparison adds no measured coverage on the historical remainder. The sample lacks the exact witness files and checker CPU needed for a combined-budget count.
 
 The [December 20 audit](opus-results/2026-12-20-daily-review.md) separated the historical union from the cost of checking each call. On 41 original W6 inputs the three policies recorded 13, 12 and 13 successes. Seven SAT and eight UNSAT inputs had a success somewhere. Nine SAT and 17 UNSAT inputs had none. The two budget runs revisited only the 38 successful pairs on those 15 inputs. With external checking, the first run fit five SAT inputs. The second fit six SAT and five UNSAT inputs, leaving one SAT and three UNSAT without a fit in the selected set. The largest individual count in the second run was ten. These are counts from timing receipts. The exact witnesses for these later calls are missing from the repository. Earlier deposited controls passed replay.

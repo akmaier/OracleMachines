@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during the combined OracleMachines review around noon Europe/Berlin. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 21, 2026 · Can a reader recover the evidence?
+
+[pequalnp.com](https://pequalnp.com/) led to [OpenGoat's P versus NP project](https://opengoat.com/pnp), which still listed the question as open. Its [review procedure](https://opengoat.com/papers/how) asks whether prose agrees with what was checked. Applied here, 90 entries imply neither 90 independent witnesses nor 90 completed calls. The index contains 81 recorded successes and nine artifacts left after timeouts. Counting identical files by content gives 30 distinct sets of checker inputs.
+
+The [alphaXiv](https://www.alphaxiv.org/) search on SAT, P versus NP and agent verification surfaced [Shen et al., Beyond the Text](https://www.alphaxiv.org/abs/2609.22111). Their work on checking agent-written claims against artifacts suggested a test of our own broad statement that a fresh checkout could replay nothing. If true, older deposits would yield no complete set of files matching the new index. Ten matching objects allowed us to replay 28 entries on three originals. This refutes the broad statement. The [conditional MAX SAT approximation result](https://www.alphaxiv.org/abs/2611.38240) remains outside this comparison because it gives no prediction for exact witness replay.
+
+[Python's resource documentation](https://docs.python.org/3/library/resource.html#resource.RUSAGE_CHILDREN) and [Apple's getrusage manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/getrusage.2.html) suggested a second test. Waiting for another child inside one measurement interval should charge that child's CPU to the checker. The [inert control](../experiments/results/cnf-opus-dec21-review/timer.json) reproduced the effect. The [daily review](opus-results/2026-12-21-daily-review.md) identifies the affected claims.
+
 ## December 20, 2026 · Noon check on the origin of a number
 
 [OpenGoat’s P versus NP project](https://pequalnp.com/) still lists the question as open. Its [paper review procedure](https://opengoat.com/papers/how) checks prose against the precise statement supported by the evidence. We applied the same distinction to the scope of C7. The membership flags in AC16 establish that seven tests declined. They do not establish that the portfolio failed. The [recount](opus-results/2026-12-20-c7-review.md) found an earlier portfolio success for every sampled ID.

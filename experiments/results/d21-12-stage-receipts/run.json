@@ -1,0 +1,1122 @@
+{
+ "summary": {
+  "calls": 38,
+  "certified": 33,
+  "timeouts": 5,
+  "counts": {
+   "certified/absent": 20,
+   "certified/complete": 13,
+   "timeout/absent": 5
+  },
+  "inventory_receipts_match": true,
+  "complete": 13,
+  "complete_by_route": {
+   "v67": 10,
+   "cdcl": 3
+  },
+  "absent_successes": 20,
+  "absent_by_route": {
+   "family_shape": 5,
+   "cdcl_first": 2,
+   "matching_model": 5,
+   "construct": 5,
+   "pair_first_pair": 3
+  },
+  "partial": 0,
+  "pre_largest": 7,
+  "pre_largest_robust_to_rounding": 7,
+  "true_zeros": [
+   [
+    "03446",
+    "v7k23t",
+    [
+     "emission_cpu"
+    ]
+   ]
+  ],
+  "over_budget_complete": [
+   [
+    "02298",
+    "v7k25",
+    11.148
+   ]
+  ],
+  "over_budget_all": [
+   [
+    "02298",
+    "v7k25",
+    11.148
+   ],
+   [
+    "02582",
+    "v7k25",
+    11.359
+   ],
+   [
+    "02798",
+    "v7k23",
+    10.158
+   ],
+   [
+    "02798",
+    "v7k23t",
+    10.897
+   ],
+   [
+    "02870",
+    "v7k23",
+    11.765
+   ],
+   [
+    "02870",
+    "v7k23t",
+    12.024
+   ]
+  ],
+  "total_residual_max": 0.0,
+  "d20_09_table_max_residual": 0.0,
+  "timeouts_detail": [
+   [
+    "02298",
+    "v7k23",
+    10.0,
+    "absent"
+   ],
+   [
+    "02298",
+    "v7k23t",
+    10.0,
+    "absent"
+   ],
+   [
+    "02401",
+    "v7k23",
+    10.0,
+    "absent"
+   ],
+   [
+    "02798",
+    "v7k25",
+    10.0,
+    "absent"
+   ],
+   [
+    "02871",
+    "v7k23t",
+    10.0,
+    "absent"
+   ]
+  ],
+  "row_02298": [
+   {
+    "id": "02298",
+    "arm": "v7k23",
+    "result": "timeout",
+    "route": null,
+    "worker": 10.0,
+    "triple": "absent",
+    "inventory_match": true,
+    "true_zeros": []
+   },
+   {
+    "id": "02298",
+    "arm": "v7k23t",
+    "result": "timeout",
+    "route": null,
+    "worker": 10.0,
+    "triple": "absent",
+    "inventory_match": true,
+    "true_zeros": []
+   },
+   {
+    "id": "02298",
+    "arm": "v7k25",
+    "result": "certified",
+    "route": "v67",
+    "worker": 9.852,
+    "triple": "complete",
+    "inventory_match": true,
+    "true_zeros": [],
+    "solve": 2.393,
+    "emission": 2.399,
+    "verify": 1.278,
+    "pre_route": 3.782,
+    "pre_route_bound": [
+     3.78,
+     3.784
+    ],
+    "pre_largest": true,
+    "pre_largest_robust": true,
+    "checker": 1.296,
+    "total": 11.148,
+    "fits": false,
+    "total_residual": 0.0
+   }
+  ],
+  "partial_tests": {
+   "solve_cpu set to null": "partial",
+   "emission_cpu set to null": "partial",
+   "inprocess_verify_cpu set to null": "partial",
+   "two set to null": "partial",
+   "a true zero kept": "complete"
+  }
+ },
+ "ranges": {
+  "02298": {
+   "arms": [
+    "v7k25"
+   ],
+   "route": "v67",
+   "worker": [
+    9.852,
+    9.852
+   ],
+   "pre_route": [
+    3.782,
+    3.782
+   ],
+   "solve": [
+    2.393,
+    2.393
+   ],
+   "emission": [
+    2.399,
+    2.399
+   ],
+   "verify": [
+    1.278,
+    1.278
+   ],
+   "checker": [
+    1.296,
+    1.296
+   ],
+   "total": [
+    11.148,
+    11.148
+   ]
+  },
+  "02774": {
+   "arms": [
+    "v7k23",
+    "v7k23t",
+    "v7k25"
+   ],
+   "route": "v67",
+   "worker": [
+    6.069,
+    6.093
+   ],
+   "pre_route": [
+    0.94,
+    0.95
+   ],
+   "solve": [
+    2.318,
+    2.324
+   ],
+   "emission": [
+    2.075,
+    2.096
+   ],
+   "verify": [
+    0.725,
+    0.738
+   ],
+   "checker": [
+    0.624,
+    0.629
+   ],
+   "total": [
+    6.693,
+    6.717
+   ]
+  },
+  "02776": {
+   "arms": [
+    "v7k23",
+    "v7k23t",
+    "v7k25"
+   ],
+   "route": "v67",
+   "worker": [
+    5.891,
+    6.136
+   ],
+   "pre_route": [
+    0.921,
+    0.974
+   ],
+   "solve": [
+    2.275,
+    2.363
+   ],
+   "emission": [
+    2.017,
+    2.123
+   ],
+   "verify": [
+    0.672,
+    0.71
+   ],
+   "checker": [
+    0.574,
+    0.603
+   ],
+   "total": [
+    6.465,
+    6.739
+   ]
+  },
+  "02910": {
+   "arms": [
+    "v7k23",
+    "v7k23t",
+    "v7k25"
+   ],
+   "route": "v67",
+   "worker": [
+    8.932,
+    8.952
+   ],
+   "pre_route": [
+    5.942,
+    5.944
+   ],
+   "solve": [
+    1.473,
+    1.479
+   ],
+   "emission": [
+    1.2,
+    1.22
+   ],
+   "verify": [
+    0.311,
+    0.317
+   ],
+   "checker": [
+    0.311,
+    0.321
+   ],
+   "total": [
+    9.253,
+    9.263
+   ]
+  },
+  "03446": {
+   "arms": [
+    "v7k23",
+    "v7k23t",
+    "v7k25"
+   ],
+   "route": "cdcl",
+   "worker": [
+    9.192,
+    9.237
+   ],
+   "pre_route": [
+    5.513,
+    5.537
+   ],
+   "solve": [
+    3.673,
+    3.696
+   ],
+   "emission": [
+    0.0,
+    0.001
+   ],
+   "verify": [
+    0.003,
+    0.005
+   ],
+   "checker": [
+    0.063,
+    0.065
+   ],
+   "total": [
+    9.255,
+    9.3
+   ]
+  }
+ },
+ "d20_09_table_residual": {
+  "02298": {
+   "worker": [
+    0.0,
+    0.0
+   ],
+   "pre_route": [
+    0.0,
+    0.0
+   ],
+   "solve": [
+    0.0,
+    0.0
+   ],
+   "emission": [
+    0.0,
+    0.0
+   ],
+   "verify": [
+    0.0,
+    0.0
+   ],
+   "checker": [
+    0.0,
+    0.0
+   ]
+  },
+  "02774": {
+   "worker": [
+    0.0,
+    0.0
+   ],
+   "pre_route": [
+    0.0,
+    0.0
+   ],
+   "solve": [
+    0.0,
+    0.0
+   ],
+   "emission": [
+    0.0,
+    0.0
+   ],
+   "verify": [
+    0.0,
+    0.0
+   ],
+   "checker": [
+    0.0,
+    0.0
+   ]
+  },
+  "02776": {
+   "worker": [
+    0.0,
+    0.0
+   ],
+   "pre_route": [
+    0.0,
+    0.0
+   ],
+   "solve": [
+    0.0,
+    0.0
+   ],
+   "emission": [
+    0.0,
+    0.0
+   ],
+   "verify": [
+    0.0,
+    0.0
+   ],
+   "checker": [
+    0.0,
+    0.0
+   ]
+  },
+  "02910": {
+   "worker": [
+    0.0,
+    0.0
+   ],
+   "pre_route": [
+    0.0,
+    0.0
+   ],
+   "solve": [
+    0.0,
+    0.0
+   ],
+   "emission": [
+    0.0,
+    0.0
+   ],
+   "verify": [
+    0.0,
+    0.0
+   ],
+   "checker": [
+    0.0,
+    0.0
+   ]
+  },
+  "03446": {
+   "worker": [
+    0.0,
+    0.0
+   ],
+   "pre_route": [
+    0.0,
+    0.0
+   ],
+   "solve": [
+    0.0,
+    0.0
+   ],
+   "emission": [
+    0.0,
+    0.0
+   ],
+   "verify": [
+    0.0,
+    0.0
+   ],
+   "checker": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "02298",
+   "arm": "v7k23",
+   "result": "timeout",
+   "route": null,
+   "worker": 10.0,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": []
+  },
+  {
+   "id": "02298",
+   "arm": "v7k23t",
+   "result": "timeout",
+   "route": null,
+   "worker": 10.0,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": []
+  },
+  {
+   "id": "02298",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "v67",
+   "worker": 9.852,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 2.393,
+   "emission": 2.399,
+   "verify": 1.278,
+   "pre_route": 3.782,
+   "pre_route_bound": [
+    3.78,
+    3.784
+   ],
+   "pre_largest": true,
+   "pre_largest_robust": true,
+   "checker": 1.296,
+   "total": 11.148,
+   "fits": false,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02401",
+   "arm": "v7k23",
+   "result": "timeout",
+   "route": null,
+   "worker": 10.0,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": []
+  },
+  {
+   "id": "02582",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "family_shape",
+   "worker": 6.972,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 2.307,
+   "total": 9.279,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02582",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "family_shape",
+   "worker": 5.947,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 2.37,
+   "total": 8.317,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02582",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "family_shape",
+   "worker": 9.04,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 2.319,
+   "total": 11.359,
+   "fits": false,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02583",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "cdcl_first",
+   "worker": 2.632,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.381,
+   "total": 3.013,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02583",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "cdcl_first",
+   "worker": 2.633,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.379,
+   "total": 3.012,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02583",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "matching_model",
+   "worker": 2.486,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.376,
+   "total": 2.862,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02774",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "v67",
+   "worker": 6.069,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 2.318,
+   "emission": 2.075,
+   "verify": 0.734,
+   "pre_route": 0.942,
+   "pre_route_bound": [
+    0.94,
+    0.944
+   ],
+   "pre_largest": false,
+   "pre_largest_robust": true,
+   "checker": 0.624,
+   "total": 6.693,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02774",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "v67",
+   "worker": 6.093,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 2.322,
+   "emission": 2.096,
+   "verify": 0.725,
+   "pre_route": 0.95,
+   "pre_route_bound": [
+    0.948,
+    0.952
+   ],
+   "pre_largest": false,
+   "pre_largest_robust": true,
+   "checker": 0.624,
+   "total": 6.717,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02774",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "v67",
+   "worker": 6.082,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 2.324,
+   "emission": 2.08,
+   "verify": 0.738,
+   "pre_route": 0.94,
+   "pre_route_bound": [
+    0.938,
+    0.942
+   ],
+   "pre_largest": false,
+   "pre_largest_robust": true,
+   "checker": 0.629,
+   "total": 6.711,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02776",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "v67",
+   "worker": 5.891,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 2.275,
+   "emission": 2.017,
+   "verify": 0.672,
+   "pre_route": 0.927,
+   "pre_route_bound": [
+    0.925,
+    0.929
+   ],
+   "pre_largest": false,
+   "pre_largest_robust": true,
+   "checker": 0.574,
+   "total": 6.465,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02776",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "v67",
+   "worker": 6.093,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 2.348,
+   "emission": 2.123,
+   "verify": 0.701,
+   "pre_route": 0.921,
+   "pre_route_bound": [
+    0.919,
+    0.923
+   ],
+   "pre_largest": false,
+   "pre_largest_robust": true,
+   "checker": 0.602,
+   "total": 6.695,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02776",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "v67",
+   "worker": 6.136,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 2.363,
+   "emission": 2.089,
+   "verify": 0.71,
+   "pre_route": 0.974,
+   "pre_route_bound": [
+    0.972,
+    0.976
+   ],
+   "pre_largest": false,
+   "pre_largest_robust": true,
+   "checker": 0.603,
+   "total": 6.739,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02798",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "construct",
+   "worker": 8.634,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 1.524,
+   "total": 10.158,
+   "fits": false,
+   "total_residual": -0.0
+  },
+  {
+   "id": "02798",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "construct",
+   "worker": 9.341,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 1.556,
+   "total": 10.897,
+   "fits": false,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02798",
+   "arm": "v7k25",
+   "result": "timeout",
+   "route": null,
+   "worker": 10.0,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": []
+  },
+  {
+   "id": "02807",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "matching_model",
+   "worker": 2.988,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.412,
+   "total": 3.4,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02830",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "construct",
+   "worker": 7.12,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 1.427,
+   "total": 8.547,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02830",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "construct",
+   "worker": 7.849,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 1.414,
+   "total": 9.263,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02830",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "construct",
+   "worker": 8.249,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 1.395,
+   "total": 9.644,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02870",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "family_shape",
+   "worker": 8.308,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 3.457,
+   "total": 11.765,
+   "fits": false,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02870",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "family_shape",
+   "worker": 8.537,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 3.487,
+   "total": 12.024,
+   "fits": false,
+   "total_residual": -0.0
+  },
+  {
+   "id": "02871",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "pair_first_pair",
+   "worker": 9.272,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.563,
+   "total": 9.835,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02871",
+   "arm": "v7k23t",
+   "result": "timeout",
+   "route": null,
+   "worker": 10.0,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": []
+  },
+  {
+   "id": "02871",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "matching_model",
+   "worker": 3.277,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.542,
+   "total": 3.819,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02895",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "pair_first_pair",
+   "worker": 8.012,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.522,
+   "total": 8.534,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02895",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "pair_first_pair",
+   "worker": 8.138,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.521,
+   "total": 8.659,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02895",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "matching_model",
+   "worker": 3.024,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.54,
+   "total": 3.564,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02903",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "matching_model",
+   "worker": 3.561,
+   "triple": "absent",
+   "inventory_match": true,
+   "true_zeros": [],
+   "checker": 0.635,
+   "total": 4.196,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02910",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "v67",
+   "worker": 8.952,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 1.479,
+   "emission": 1.22,
+   "verify": 0.311,
+   "pre_route": 5.942,
+   "pre_route_bound": [
+    5.94,
+    5.944
+   ],
+   "pre_largest": true,
+   "pre_largest_robust": true,
+   "checker": 0.311,
+   "total": 9.263,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02910",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "v67",
+   "worker": 8.944,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 1.475,
+   "emission": 1.21,
+   "verify": 0.317,
+   "pre_route": 5.942,
+   "pre_route_bound": [
+    5.94,
+    5.944
+   ],
+   "pre_largest": true,
+   "pre_largest_robust": true,
+   "checker": 0.311,
+   "total": 9.255,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "02910",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "v67",
+   "worker": 8.932,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 1.473,
+   "emission": 1.2,
+   "verify": 0.315,
+   "pre_route": 5.944,
+   "pre_route_bound": [
+    5.942,
+    5.946
+   ],
+   "pre_largest": true,
+   "pre_largest_robust": true,
+   "checker": 0.321,
+   "total": 9.253,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "03446",
+   "arm": "v7k23",
+   "result": "certified",
+   "route": "cdcl",
+   "worker": 9.192,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 3.673,
+   "emission": 0.001,
+   "verify": 0.005,
+   "pre_route": 5.513,
+   "pre_route_bound": [
+    5.511,
+    5.515
+   ],
+   "pre_largest": true,
+   "pre_largest_robust": true,
+   "checker": 0.063,
+   "total": 9.255,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "03446",
+   "arm": "v7k23t",
+   "result": "certified",
+   "route": "cdcl",
+   "worker": 9.201,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [
+    "emission_cpu"
+   ],
+   "solve": 3.675,
+   "emission": 0.0,
+   "verify": 0.004,
+   "pre_route": 5.522,
+   "pre_route_bound": [
+    5.52,
+    5.524
+   ],
+   "pre_largest": true,
+   "pre_largest_robust": true,
+   "checker": 0.065,
+   "total": 9.266,
+   "fits": true,
+   "total_residual": 0.0
+  },
+  {
+   "id": "03446",
+   "arm": "v7k25",
+   "result": "certified",
+   "route": "cdcl",
+   "worker": 9.237,
+   "triple": "complete",
+   "inventory_match": true,
+   "true_zeros": [],
+   "solve": 3.696,
+   "emission": 0.001,
+   "verify": 0.003,
+   "pre_route": 5.537,
+   "pre_route_bound": [
+    5.535,
+    5.539
+   ],
+   "pre_largest": true,
+   "pre_largest_robust": true,
+   "checker": 0.063,
+   "total": 9.3,
+   "fits": true,
+   "total_residual": 0.0
+  }
+ ]
+}

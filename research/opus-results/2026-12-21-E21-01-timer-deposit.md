@@ -14,7 +14,7 @@ Each is a digest-only bundle, in the same format as D21-01 / D21-05. D21-14's he
 | Bundle | Records | Complete | Missing | Objects | Bytes (raw) | Bundle bytes | Bundle SHA-256 |
 |---|---:|---:|---:|---:|---:|---:|---|
 | `k20-22-y2018.tar.gz` | 200 | 200 | 0 | 450 (200 cnf, 200 witnesses, 50 rup) | 30,897,111 | 6,718,165 | `92e05574…a92596` |
-| `k20-21.tar.gz` | 12 | 12 | 0 | 14 (4 cnf, 6 models, 6 certificates + their rup sidecars, deduplicated) | 3,301,812 | 1,340,008 | `337b9506…a6a5d3` |
+| `k20-21.tar.gz` | 12 | 12 | 0 | 14 distinct (4 cnf, 2 models, 6 certificates, 2 rup; deterministic repeats share bytes) | 3,301,812 | 1,340,008 | `337b9506…a6a5d3` |
 
 **Out of scope:** K20-22's r1901 stage (9 timeouts, leftover files, no checker reading). It is not deposited, so no timeout gets a witness.
 

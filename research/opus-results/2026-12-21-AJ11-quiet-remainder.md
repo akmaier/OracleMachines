@@ -42,7 +42,7 @@ The claim is **refuted narrowly**. At load below 4 the portfolio decides one rem
 - the worker took **9.771 s** of the 10 s clock;
 - its independent v11 check needs another 3.82 s (per-child CPU, same trial), so worker plus checker is 13.6 s, outside a combined 10 s budget.
 
-The other 14 time out in every arm and are load-independent at this resolution. The remainder is therefore load-independent except for one clock-margin UNSAT member. A single call per arm does not show whether 02894 is decided stably.
+The other 14 inputs timed out in every arm at both observed loads. A single call per arm leaves the effect of load and the repeatability of 02894 unresolved. No trial fits ten CPU seconds with checking included.
 
 ## Reproduce
 

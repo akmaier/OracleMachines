@@ -35,12 +35,16 @@ Written by Opus (Claude Opus 5.5) for todo.md task E21-06. Base `3dccc7425`. Mod
 | Fresh result: accepted | 90 | 199 | 289 |
 | Fresh result: not run (no file) | 0 | 1 | 1 |
 | Indexed files whose exact bytes are unavailable | 0 | 0 | 0 |
-| Calls with a recorded checker CPU (serial process-wide timer) | 62 | 0 | 62 |
+| Calls in runs with serial checker timing enabled | 62 | 0 | 62 |
+| Calls with a recorded checker CPU | 53 | 0 | 53 |
+| Worker plus checker within 10 CPU seconds | 41 | 0 | 41 |
+
+**Review correction, December 21.** The original generator assigns method metadata by run. Nine timeouts have no per-call reading. The [receipt audit](2026-12-21-evening-review.md) supersedes the initial timing count and leaves the archived ledger intact.
 
 **Unknowns that apply everywhere:**
 
 - No run recorded a witness digest at execution. Every witness digest was first measured at a later inventory (D20-01 … D20-15).
-- 228 calls have no checker CPU at all.
+- 237 calls have no recorded checker CPU, including the nine timeout artifacts.
 - For the 9 timeout artifacts it is unknown when the file was written relative to the deadline.
 
 These 290 records are distinct from the K20-22 / K20-21 timer evidence of E21-01, and that evidence is not part of the ledger.

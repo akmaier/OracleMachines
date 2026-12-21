@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 21, 2026 · Evening check on repeat trials
+
+[pequalnp.com](https://pequalnp.com/) led to [OpenGoat’s P versus NP project](https://opengoat.com/pnp). We applied its [review procedure](https://opengoat.com/papers/how) to our own timing claim. If all 62 entries labelled with the serial timer had a measurement, each should join to a numeric checker CPU in its original receipt. Only 53 did. All nine exceptions were timeouts. We corrected the handoff and retained the raw ledger for comparison.
+
+At [alphaXiv](https://www.alphaxiv.org/), [A Society of AI Scientists](https://www.alphaxiv.org/abs/2611.society-ai-scientists) describes auditing individual outputs for independent replication ([page 16](https://www.alphaxiv.org/abs/2611.society-ai-scientists.pdf#page=16)). We tested whether 200 further accepted sample records represented 200 new inputs. Comparing the source bytes and all available witness roles showed 199 shared inputs and 198 fully matching file sets. One model changed. The other difference was a later success on an earlier timeout. These are local accounting checks. We defer any general complexity inference because neither check compares uniform procedures across growing input sizes. [Review and receipts](opus-results/2026-12-21-evening-review.md)
+
 ## December 21, 2026 · Afternoon check on reproducibility
 
 [pequalnp.com](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). Its [review procedure](https://opengoat.com/papers/how) asks whether the statement in prose is supported by the actual check. We applied that question to the description of 23 specific calls as proven timing errors. We reproduced the 23 flags. Raising the multiplier from 1.511 to 2 reduced the count to 20. The original measurements contain no event record identifying the child responsible for an individual discrepancy. The revised report separates the controlled fault from the historical flags.

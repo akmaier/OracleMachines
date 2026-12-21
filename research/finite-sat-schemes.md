@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 21 evening · Witnesses and measured costs
+
+The [four-deposit review](opus-results/2026-12-21-evening-review.md) found witnesses on 220 distinct original files (124 SAT, 96 UNSAT). Of these, 215 match W6 (122 SAT, 93 UNSAT). Both before and after the two additional deposits, exactly 15 of X251’s 41 earlier misses have witnesses here. The other 26 remain outside these deposits.
+
+Only 53 of the first 290 records have checker CPU readings. Of these, 41 fit ten CPU seconds including checking. Those calls refer to 12 of the 15 earlier misses (seven SAT, five UNSAT). The three without such a call are 02298, 02798 and 02870. The trials span multiple arms and repeats. Pooling their successful calls does not establish a single policy’s coverage. The separate K20-21 control and later sample remain outside that denominator. [Counts and per-call costs](../experiments/results/cnf-opus-dec21-evening-review/audit.json)
+
 ### December 21 afternoon · Reproducible coverage
 
 The [replay review](opus-results/2026-12-21-afternoon-review.md) supersedes the earlier missing-object count. The 42 missing objects are now deposited. The 90 index entries span 19 original CNFs with recorded successes (8 SAT and 11 UNSAT). Nine entries are files from timeouts. Separately, we replayed all 199 successful Y20-18 checks (115 SAT and 84 UNSAT). The original sample timeout 02780 remains unresolved in that trial.

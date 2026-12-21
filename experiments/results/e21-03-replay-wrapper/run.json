@@ -1,0 +1,591 @@
+{
+ "units": 90,
+ "outcomes": {
+  "accepted": 90
+ },
+ "accepted_recorded_successes": 81,
+ "accepted_timeout_artifacts": 9,
+ "controls": {
+  "missing sidecar (rup removed from the unit)": {
+   "unit": "R19-01/d9748eb30378b8eb__v7k23__0",
+   "outcome": "missing file",
+   "detail": "sidecar proof=d9748eb30378b8eb__v7k23__0.rup absent (unavailable; checker not run)"
+  },
+  "missing object (certificate deleted from the object store)": {
+   "unit": "D17-02/02582__v7k23",
+   "outcome": "missing file",
+   "detail": "object 2d34805d4dd5 absent"
+  },
+  "digest failure (one bit flipped in a certificate object)": {
+   "unit": "D17-02/02582__v7k23",
+   "outcome": "digest failure",
+   "detail": "object 2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223 does not match its digest"
+  },
+  "checker rejection (model with one true variable set false; source intact)": {
+   "unit": "D17-02/02583__v7k25",
+   "outcome": "checker rejection",
+   "detail": "clause 1 falsified"
+  },
+  "checker crash (certificate JSON is a list)": {
+   "unit": "D17-02/02582__v7k23",
+   "outcome": "checker crash",
+   "detail": "AttributeError: 'list' object has no attribute 'get'"
+  },
+  "timeout (largest certificate, 0.05 s deadline)": {
+   "unit": "S19-02/02298__v7k23",
+   "outcome": "timeout",
+   "detail": "killed at 0.05 s (child CPU 0.051)"
+  }
+ },
+ "controls_as_expected": {
+  "missing sidecar (rup removed from the unit)": true,
+  "missing object (certificate deleted from the object store)": true,
+  "digest failure (one bit flipped in a certificate object)": true,
+  "checker rejection (model with one true variable set false; source intact)": true,
+  "checker crash (certificate JSON is a list)": true,
+  "timeout (largest certificate, 0.05 s deadline)": true
+ },
+ "no_traceback_outside_crash": true,
+ "rows": [
+  {
+   "run": "D17-02",
+   "tag": "02582__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02582__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02583__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02807__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02830__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02830__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02871__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02895__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-02",
+   "tag": "02903__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02298__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02298__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02298__v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02582__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02582__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02582__v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02583__v7k23",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02583__v7k23t",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02583__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02774__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02774__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02774__v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02776__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02776__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02776__v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02798__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02798__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02798__v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02807__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02830__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02830__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02830__v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02870__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02870__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02871__v7k23",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02871__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02895__v7k23",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02895__v7k23t",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02895__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02903__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02910__v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02910__v7k23t",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "02910__v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-02",
+   "tag": "03446__v7k23",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "03446__v7k23t",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-02",
+   "tag": "03446__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02401_p0_v7k23",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p0_v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p0_v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p1_v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p1_v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p2_v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p2_v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p3_v7k25",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-02",
+   "tag": "02870_p3_v7k23",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02807_p0_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02807_p1_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02807_p2_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02807_p3_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02903_p0_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02903_p1_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02903_p2_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "D17-01",
+   "tag": "02903_p3_v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23__0",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7j__0",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23t__0",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7j__1",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23t__1",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23__1",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23t__2",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7k23__2",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "R19-01",
+   "tag": "d9748eb30378b8eb__v7j__2",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02583__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02583__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02583__v7k27",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02583__v7k27",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02807__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02807__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02807__v7k27",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02807__v7k27",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02871__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02871__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02871__v7k27",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02871__v7k27",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02895__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02895__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "S19-07",
+   "tag": "02903__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-S19-07",
+   "tag": "02903__v7k25",
+   "outcome": "accepted",
+   "detail": "None"
+  },
+  {
+   "run": "T19-24-R19-08",
+   "tag": "a2e7b37318bada8d",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "T19-24-R19-08",
+   "tag": "992c071e4b8fe218",
+   "outcome": "accepted",
+   "detail": "ACCEPT"
+  },
+  {
+   "run": "T19-24-R19-08",
+   "tag": "4779d39ea2f2b052",
+   "outcome": "accepted",
+   "detail": "None"
+  }
+ ]
+}

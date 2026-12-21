@@ -1,0 +1,118 @@
+{
+ "membership": {
+  "ids": 27,
+  "harness_rule": true,
+  "independent_definition": true,
+  "ref_minus_l20_24": 25,
+  "l20_24_minus_l20_25": [
+   "02503",
+   "02630"
+  ],
+  "ref_minus_l20_25": 17,
+  "in_selection_but_decided_by_l20_25": [
+   "02294",
+   "02508",
+   "02678",
+   "02704",
+   "02708",
+   "02752",
+   "02778",
+   "02780",
+   "02839",
+   "02878"
+  ],
+  "ref_minus_l20_25_not_selected": []
+ },
+ "structure": {
+  "rows": 81,
+  "three_rounds_each": true,
+  "rows_per_id": [
+   3
+  ],
+  "both_arms_every_row": true,
+  "order_matches_rule": true,
+  "order_violations": [],
+  "first_arm_counts": {
+   "v7k55": 46,
+   "v7k23": 35
+  }
+ },
+ "log": null,
+ "per_call": {
+  "v7k55": {
+   "successes": 30,
+   "by_truth": {
+    "SAT": {
+     "timeout": 25,
+     "success": 2
+    },
+    "UNSAT": {
+     "success": 28,
+     "timeout": 26
+    }
+   }
+  },
+  "v7k23": {
+   "successes": 43,
+   "by_truth": {
+    "SAT": {
+     "timeout": 20,
+     "success": 7
+    },
+    "UNSAT": {
+     "success": 36,
+     "timeout": 18
+    }
+   }
+  }
+ },
+ "per_original": {
+  "v7k55": {
+   "originals_with_success": 11,
+   "SAT": 1,
+   "UNSAT": 10,
+   "all_three": 9
+  },
+  "v7k23": {
+   "originals_with_success": 16,
+   "SAT": 3,
+   "UNSAT": 13,
+   "all_three": 13
+  },
+  "neither": {
+   "n": 11,
+   "SAT": 6,
+   "UNSAT": 5,
+   "ids": [
+    "02403",
+    "02535",
+    "02583",
+    "02774",
+    "02776",
+    "02798",
+    "02870",
+    "02871",
+    "02895",
+    "02910",
+    "03446"
+   ]
+  },
+  "only_v7k23_at_least_twice": [
+   "02296",
+   "02503",
+   "02830"
+  ],
+  "only_v7k55_at_least_twice": []
+ },
+ "censored": {
+  "v7k23:timeout": 38,
+  "v7k55:timeout": 51
+ },
+ "flags": [],
+ "agrees_with_l20_26_summary": {
+  "decided_calls": true,
+  "v7k55_loses": true,
+  "neither": true
+ },
+ "caveat": "IDs selected after observing losses in unpaired runs; counts describe this selection only"
+}

@@ -1,0 +1,584 @@
+{
+ "queue_pin": "2117d88db",
+ "rows": 12,
+ "ready_for_review": 11,
+ "incomplete": [
+  "K22-12"
+ ],
+ "repository_only": [
+  "K22-01",
+  "K22-02",
+  "K22-03",
+  "K22-04",
+  "K22-05",
+  "K22-06",
+  "K22-07",
+  "K22-08",
+  "K22-09",
+  "K22-10",
+  "K22-11"
+ ],
+ "host_only": [],
+ "all_paths_resolve": true,
+ "unresolved": [
+  [
+   "K22-12",
+   "experiments/claude_k22_12_index.py"
+  ],
+  [
+   "K22-12",
+   "experiments/results/k22-12-index"
+  ]
+ ],
+ "index": [
+  {
+   "id": "K22-01",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-01-verdict-parser.md",
+   "modules": [
+    "experiments/claude_k22_01_verdict_parser.py"
+   ],
+   "results": [
+    "experiments/results/k22-01-verdict-parser"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_j22_10_control_diagnostics.py",
+    "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+    "verifier/verify_certificate_v11.py"
+   ],
+   "result_commits": [
+    "2cfc3e961 K22-01: strict verdict parser for H22-11's protocol (36 explicit rejections of 150 negatives)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_01_verdict_parser     # about 1 min; a rerun is byte-identical",
+   "limitations": [
+    "**Format, not soundness.** The parser checks that a response follows the documented format. It does not establish that the verifier's reasoning is sound.",
+    "**Rejection reasons.** A certificate's `REJECT:` reason is accepted as any non-empty text. The verifier's reasons are free-form strings.",
+    "**Strict stderr rule.** Any stderr output makes a response unknown. A harmless interpreter warning would therefore also give unknown.",
+    "**This host only.** The reruns used this host's Python 3.15. The tracebacks stored in `verdicts.json` contain its interpreter paths."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-01-verdict-parser.md": true,
+    "experiments/claude_k22_01_verdict_parser.py": true,
+    "experiments/results/k22-01-verdict-parser": true,
+    "experiments/claude_h22_11_x253_portable.py": true,
+    "experiments/claude_j22_10_control_diagnostics.py": true,
+    "experiments/results/j22-10-control-diagnostics/diagnostics.json": true,
+    "verifier/verify_certificate_v11.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-02",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-02-control-reconcile.md",
+   "modules": [
+    "experiments/claude_k22_02_control_reconcile.py"
+   ],
+   "results": [
+    "experiments/results/k22-02-control-reconcile"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_k22_01_verdict_parser.py",
+    "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+    "experiments/results/k22-01-verdict-parser/verdicts.json"
+   ],
+   "result_commits": [
+    "4f6b93df3 K22-02: controls reconciled per checker (raw 135 / defensible 24 in omissions; 0 invalid-proof controls)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_02_control_reconcile     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**One deposit only.** The accounting covers only the 16 copies and the 4 deposited witnesses of G22-11's deposit, as H22-11 checks them.",
+    "**Built on K22-01's captures.** The causes depend on K22-01's single run on this host. A different interpreter could word its messages differently."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-02-control-reconcile.md": true,
+    "experiments/claude_k22_02_control_reconcile.py": true,
+    "experiments/results/k22-02-control-reconcile": true,
+    "experiments/claude_k22_01_verdict_parser.py": true,
+    "experiments/results/j22-10-control-diagnostics/diagnostics.json": true,
+    "experiments/results/k22-01-verdict-parser/verdicts.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-03",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-03-flag-consumers.md",
+   "modules": [
+    "experiments/claude_k22_03_flag_consumers.py"
+   ],
+   "results": [
+    "experiments/results/k22-03-flag-consumers"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec22-afternoon-review/audit.json",
+    "experiments/results/cnf-opus-dec22-afternoon-review/audit.py",
+    "experiments/results/cnf-opus-dec22-early-review/audit.json",
+    "experiments/results/cnf-opus-dec22-early-review/audit.py",
+    "experiments/results/cnf-opus-dec22-early-review/portable-controls.json",
+    "experiments/results/cnf-opus-dec22-early-review/portable-replay.json",
+    "experiments/results/cnf-opus-dec22-early-review/verify_controls.py",
+    "experiments/results/cnf-opus-dec22-midnight-review/audit.json",
+    "experiments/results/cnf-opus-dec22-midnight-review/audit.py",
+    "experiments/results/cnf-opus-dec22-midnight-review/dependency-check.txt",
+    "experiments/results/cnf-opus-dec22-morning-review/audit.json",
+    "experiments/results/cnf-opus-dec22-morning-review/audit.py",
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+    "experiments/results/cnf-opus-dec22-morning-review/verify_archives.py",
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json",
+    "experiments/results/cnf-opus-dec22-noon-review/audit.py",
+    "experiments/results/h22-11-x253-portable",
+    "experiments/results/h22-11-x253-portable/portable.json",
+    "experiments/results/h22-12-index",
+    "experiments/results/i22-11-dependency-omission",
+    "experiments/results/i22-12-index",
+    "experiments/results/j22-10-control-diagnostics",
+    "experiments/results/j22-11-semantic-compare",
+    "experiments/results/j22-12-index",
+    "experiments/results/k22-01-verdict-parser/verdicts.json",
+    "experiments/results/k22-02-control-reconcile/reconcile.json",
+    "glob:experiments/*.py (3197 tracked files)",
+    "publications",
+    "publications/alphaxiv/2026-12-22-v30/checks.json",
+    "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex",
+    "publications/alphaxiv/2026-12-22-v30/publication.json",
+    "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+    "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+    "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+    "research/opus-results/2026-12-22-afternoon-review.md",
+    "research/opus-results/2026-12-22-morning-review.md",
+    "research/opus-results/2026-12-22-noon-review.md"
+   ],
+   "result_commits": [
+    "62cede145 K22-03: consumers of the negative-control flags traced (no published count changes)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_03_flag_consumers     # about 3 min; a rerun is byte-identical",
+   "limitations": [
+    "**Search scope.** The search matches the task names and output directory names. A consumer that copied a number without naming its source is found only through the publication's evidence list and the annotated statements. The paper's other negative-control passages (Dec 18 refutations, the 15 malformed proofs) concern different checks and are out of scope.",
+    "**Classification by hand.** The 19 statements were classified by hand. The script only checks that each quoted text exists at the pin and records its line numbers."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-03-flag-consumers.md": true,
+    "experiments/claude_k22_03_flag_consumers.py": true,
+    "experiments/results/k22-03-flag-consumers": true,
+    "experiments/results/cnf-opus-dec22-afternoon-review/audit.json": true,
+    "experiments/results/cnf-opus-dec22-afternoon-review/audit.py": true,
+    "experiments/results/cnf-opus-dec22-early-review/audit.json": true,
+    "experiments/results/cnf-opus-dec22-early-review/audit.py": true,
+    "experiments/results/cnf-opus-dec22-early-review/portable-controls.json": true,
+    "experiments/results/cnf-opus-dec22-early-review/portable-replay.json": true,
+    "experiments/results/cnf-opus-dec22-early-review/verify_controls.py": true,
+    "experiments/results/cnf-opus-dec22-midnight-review/audit.json": true,
+    "experiments/results/cnf-opus-dec22-midnight-review/audit.py": true,
+    "experiments/results/cnf-opus-dec22-midnight-review/dependency-check.txt": true,
+    "experiments/results/cnf-opus-dec22-morning-review/audit.json": true,
+    "experiments/results/cnf-opus-dec22-morning-review/audit.py": true,
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json": true,
+    "experiments/results/cnf-opus-dec22-morning-review/verify_archives.py": true,
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json": true,
+    "experiments/results/cnf-opus-dec22-noon-review/audit.py": true,
+    "experiments/results/h22-11-x253-portable": true,
+    "experiments/results/h22-11-x253-portable/portable.json": true,
+    "experiments/results/h22-12-index": true,
+    "experiments/results/i22-11-dependency-omission": true,
+    "experiments/results/i22-12-index": true,
+    "experiments/results/j22-10-control-diagnostics": true,
+    "experiments/results/j22-11-semantic-compare": true,
+    "experiments/results/j22-12-index": true,
+    "experiments/results/k22-01-verdict-parser/verdicts.json": true,
+    "experiments/results/k22-02-control-reconcile/reconcile.json": true,
+    "publications": true,
+    "publications/alphaxiv/2026-12-22-v30/checks.json": true,
+    "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex": true,
+    "publications/alphaxiv/2026-12-22-v30/publication.json": true,
+    "research/opus-results/2026-12-22-H22-11-x253-portable.md": true,
+    "research/opus-results/2026-12-22-I22-11-dependency-omission.md": true,
+    "research/opus-results/2026-12-22-J22-10-control-diagnostics.md": true,
+    "research/opus-results/2026-12-22-afternoon-review.md": true,
+    "research/opus-results/2026-12-22-morning-review.md": true,
+    "research/opus-results/2026-12-22-noon-review.md": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-04",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-04-dec14-index.md",
+   "modules": [
+    "experiments/claude_k22_04_dec14_index.py"
+   ],
+   "results": [
+    "experiments/results/k22-04-dec14-index"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_j22_07_typed_locations.py",
+    "experiments/results/cnf-opus-dec14-review",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/j22-07-typed-locations/locations.json",
+    "experiments/results/x251-php-table/w6/run.jsonl"
+   ],
+   "result_commits": [
+    "60789ed83 K22-04: fresh-clone check (byte-identical, 310) and note",
+    "675e0c0a1 K22-04: December 14 records linked into the typed index (310 = 169 SAT / 141 UNSAT)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_04_dec14_index          # about 1 s; a rerun is byte-identical\npython3 -m experiments.claude_k22_04_dec14_index clean    # clones HEAD, reruns there, compares bytes",
+   "limitations": [
+    "**Scope of the extension.** The extension adds only the December 14 deposit. I22-05's other inputs and J22-07's records are taken as they are.",
+    "**Labels.** The labels come from the record's `truth` and the W6 ledger. This module checks digest bindings and does not replay the witnesses. The afternoon review replayed them with the unchanged checkers.",
+    "**Unseparated repeats.** For the two repeats, the records cannot show whether the identical bytes came from independent runs or from a deterministic construction. They are counted as one file set."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-04-dec14-index.md": true,
+    "experiments/claude_k22_04_dec14_index.py": true,
+    "experiments/results/k22-04-dec14-index": true,
+    "experiments/claude_j22_07_typed_locations.py": true,
+    "experiments/results/cnf-opus-dec14-review": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true,
+    "experiments/results/j22-07-typed-locations/locations.json": true,
+    "experiments/results/x251-php-table/w6/run.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-05",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-05-x251-misses.md",
+   "modules": [
+    "experiments/claude_k22_05_x251_misses.py"
+   ],
+   "results": [
+    "experiments/results/k22-05-x251-misses"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/h22-03-x251-misses/misses.json",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/k22-04-dec14-index/index.json"
+   ],
+   "result_commits": [
+    "924b5ec20 K22-05: 41 X251 misses against the extended selection (12 / 5 / 24), copied-receipt tests"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_05_x251_misses     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Readings taken as stored.** The readings are H22-03's, from each run's own receipt table, and are not re-read here.",
+    "**Inherited ref matching.** A witness's call binding is inherited from I22-05's refs, which come from the crosswalk and the deposits.",
+    "**The December 14 trials.** They ran three inputs in parallel and have no checker readings. Their worker readings are reported, not used for a fit."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-05-x251-misses.md": true,
+    "experiments/claude_k22_05_x251_misses.py": true,
+    "experiments/results/k22-05-x251-misses": true,
+    "experiments/results/h22-03-x251-misses/misses.json": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true,
+    "experiments/results/k22-04-dec14-index/index.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-06",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-06-miss-inventory.md",
+   "modules": [
+    "experiments/claude_k22_06_miss_inventory.py"
+   ],
+   "results": [
+    "experiments/results/k22-06-miss-inventory"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_j22_09_negative_scope.py",
+    "experiments/results/k22-05-x251-misses/misses.json",
+    "experiments/results/x251-php-table/w6/run.jsonl",
+    "verifier/verify_certificate_v11.py",
+    "verifier/verify_certificate_v4.py",
+    "verifier/verify_model.py"
+   ],
+   "result_commits": [
+    "696bb35dc K22-06: tracked evidence for the 24 outside misses (2 complete leftover pairs replayed, no credit)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_06_miss_inventory     # about 30 min, 4 workers",
+   "limitations": [
+    "**Scanner limits.** The limits of J22-09's scanner apply, including the contiguous-text limits shown in K22-09. Leaves over 512 MB and JSON over 64 MB are not parsed.",
+    "**Records are not evidence of an answer.** Records with \"certified\" or \"model\" results are worker reports without retained files, and the labels from offline z3 runs are unchecked. None of them counts.",
+    "**One run.** The output was produced once with the replay step; a first run without it gave the same inventory. No byte-identity rerun was made (30 min)."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-06-miss-inventory.md": true,
+    "experiments/claude_k22_06_miss_inventory.py": true,
+    "experiments/results/k22-06-miss-inventory": true,
+    "experiments/claude_j22_09_negative_scope.py": true,
+    "experiments/results/k22-05-x251-misses/misses.json": true,
+    "experiments/results/x251-php-table/w6/run.jsonl": true,
+    "verifier/verify_certificate_v11.py": true,
+    "verifier/verify_certificate_v4.py": true,
+    "verifier/verify_model.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-07",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-07-deposit-audit.md",
+   "modules": [
+    "experiments/claude_k22_07_deposit_audit.py"
+   ],
+   "results": [
+    "experiments/results/k22-07-deposit-audit"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_j22_09_negative_scope.py",
+    "experiments/claude_k22_06_miss_inventory.py",
+    "experiments/results/cnf-opus-dec13-review",
+    "experiments/results/cnf-opus-dec14-review",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/j22-07-typed-locations/locations.json",
+    "experiments/results/k22-04-dec14-index/index.json"
+   ],
+   "result_commits": [
+    "68463d072 K22-07: Dec 13 / 14 deposit declarations audited (9 resolved, 592 unresolved)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_07_deposit_audit     # about 30 min, 4 workers",
+   "limitations": [
+    "**No validity check.** The audit checks presence and content digests. The 9 resolved Dec 14 declarations were replayed by the afternoon review. The 7 tracked Dec 13 witnesses cannot be replayed without their sources.",
+    "**Scanner limits.** The limits of J22-09's scanner apply (K22-09). A digest stored in another encoding would not be found.",
+    "**No byte-identity rerun.** The audit was run once (30 min)."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-07-deposit-audit.md": true,
+    "experiments/claude_k22_07_deposit_audit.py": true,
+    "experiments/results/k22-07-deposit-audit": true,
+    "experiments/claude_j22_09_negative_scope.py": true,
+    "experiments/claude_k22_06_miss_inventory.py": true,
+    "experiments/results/cnf-opus-dec13-review": true,
+    "experiments/results/cnf-opus-dec14-review": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true,
+    "experiments/results/j22-07-typed-locations/locations.json": true,
+    "experiments/results/k22-04-dec14-index/index.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-08",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-08-resolver-fixtures.md",
+   "modules": [
+    "experiments/claude_k22_08_resolver_fixtures.py"
+   ],
+   "results": [
+    "experiments/results/k22-08-resolver-fixtures"
+   ],
+   "deposits": [],
+   "dependencies": [
+    ".",
+    "experiments/claude_i22_07_scanner_fixtures.py",
+    "experiments/claude_j22_02_strict_sidecar.py"
+   ],
+   "result_commits": [
+    "b6b2afbcc K22-08: resolver fixtures beyond tar basenames (9 ambiguous J22-02 choices; nine tar links preserved)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_08_resolver_fixtures     # about 2 s; a rerun is byte-identical",
+   "limitations": [
+    "**J22-02 and the ledger unchanged.** `resolve_k22` is offered for future use. No stored resolution was changed.",
+    "**Content checked only against manifests.** \"Bound\" requires a manifest digest. The certificate format carries no proof digest, so a unique-by-path proof can still be the wrong file without a manifest.",
+    "**Archives not under test.** Device and FIFO members, zip directory entries named like the proof, and archives nested inside archives were not tested."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-08-resolver-fixtures.md": true,
+    "experiments/claude_k22_08_resolver_fixtures.py": true,
+    "experiments/results/k22-08-resolver-fixtures": true,
+    ".": true,
+    "experiments/claude_i22_07_scanner_fixtures.py": true,
+    "experiments/claude_j22_02_strict_sidecar.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-09",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-09-history-scope.md",
+   "modules": [
+    "experiments/claude_k22_09_history_scope.py"
+   ],
+   "results": [
+    "experiments/results/k22-09-history-scope"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_j22_09_negative_scope.py",
+    "experiments/results/expanded",
+    "experiments/results/j22-09-negative-scope/parts.json"
+   ],
+   "result_commits": [
+    "9be8b9335 K22-09: joined history streams checked against their manifests; storage representation and search limits"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_09_history_scope     # about 20 min; a rerun is byte-identical",
+   "limitations": [
+    "**A sample.** The column evidence covers 1,000 rows per table, not all 2.1 million rows.",
+    "**Search limits, not this content.** The inert database demonstrates the limits of the search method. It does not show that any history database actually contains a split or BLOB-encoded digest.",
+    "**Free pages.** The free-page count is 0 in all 14 databases, but deleted cell content can also remain inside used pages."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-09-history-scope.md": true,
+    "experiments/claude_k22_09_history_scope.py": true,
+    "experiments/results/k22-09-history-scope": true,
+    "experiments/claude_j22_09_negative_scope.py": true,
+    "experiments/results/expanded": true,
+    "experiments/results/j22-09-negative-scope/parts.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-10",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-10-scoped-compare.md",
+   "modules": [
+    "experiments/claude_k22_10_scoped_compare.py"
+   ],
+   "results": [
+    "experiments/results/k22-10-scoped-compare"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_i22_11_dependency_omission.py",
+    "experiments/claude_j22_11_semantic_compare.py",
+    "experiments/results/i22-03-rup-portable/portable.json",
+    "experiments/results/i22-11-dependency-omission/omission.json"
+   ],
+   "result_commits": [
+    "75443b1c3 K22-10: comparison scoped to declared diagnostic fields, with indeterminate verdicts"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_10_scoped_compare          # about 20 min (two fresh reruns)\npython3 -m experiments.claude_k22_10_scoped_compare tests    # the 16 tests only, < 1 s, deterministic",
+   "limitations": [
+    "**The rerun section is not byte-reproducible.** It contains the fresh raw diagnostics with their temporary paths, which differ between runs. Its verdicts were stable. The `tests` mode output is deterministic.",
+    "**New fields.** A diagnostic in a field not declared above is compared exactly. A new diagnostic field would show as different until it is declared."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-10-scoped-compare.md": true,
+    "experiments/claude_k22_10_scoped_compare.py": true,
+    "experiments/results/k22-10-scoped-compare": true,
+    "experiments/claude_h22_11_x253_portable.py": true,
+    "experiments/claude_i22_11_dependency_omission.py": true,
+    "experiments/claude_j22_11_semantic_compare.py": true,
+    "experiments/results/i22-03-rup-portable/portable.json": true,
+    "experiments/results/i22-11-dependency-omission/omission.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-11",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-11-identity-ledger.md",
+   "modules": [
+    "experiments/claude_k22_11_identity_ledger.py"
+   ],
+   "results": [
+    "experiments/results/k22-11-identity-ledger"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_j22_04_receipt_binding.py",
+    "experiments/results/j22-04-receipt-binding/binding.json",
+    "experiments/results/x202-heldout3/run.jsonl",
+    "experiments/results/x243-heldout11/j3/run.jsonl",
+    "experiments/results/x246-wphp-stops/run.jsonl",
+    "glob:experiments/results/*run.jsonl (481 tracked files)"
+   ],
+   "result_commits": [
+    "7035fb3e2 K22-11: per-row identity ledger (978 rows, 270 inferred, 0 direct), manifest copy tests"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_11_identity_ledger     # about 18 s; a rerun is byte-identical",
+   "limitations": [
+    "**Bytes the runs read.** No receipt records which file the run actually read, so the ledger cannot show it. The inference rests on:\n  - the set prefix and id list;\n  - the command line where it is documented;\n  - the manifests' git history: J22-04 found every manifest committed before its ledger and unchanged since.",
+    "**The pre-run sha256 assertion.** It is conditional and unrecorded (J22-04) and adds no direct evidence."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-K22-11-identity-ledger.md": true,
+    "experiments/claude_k22_11_identity_ledger.py": true,
+    "experiments/results/k22-11-identity-ledger": true,
+    "experiments/claude_j22_04_receipt_binding.py": true,
+    "experiments/results/j22-04-receipt-binding/binding.json": true,
+    "experiments/results/x202-heldout3/run.jsonl": true,
+    "experiments/results/x243-heldout11/j3/run.jsonl": true,
+    "experiments/results/x246-wphp-stops/run.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "K22-12",
+   "status": "In progress",
+   "doc": null,
+   "modules": [
+    "experiments/claude_k22_12_index.py"
+   ],
+   "results": [
+    "experiments/results/k22-12-index"
+   ],
+   "deposits": [],
+   "dependencies": [],
+   "result_commits": [],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_k22_12_index\npython3 -m experiments.claude_k22_12_index verify",
+   "limitations": [],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "experiments/claude_k22_12_index.py": false,
+    "experiments/results/k22-12-index": false
+   },
+   "all_paths_resolve": false,
+   "incomplete": true
+  }
+ ],
+ "head": "68463d072"
+}

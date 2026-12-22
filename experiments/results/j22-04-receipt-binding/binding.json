@@ -1,0 +1,1170 @@
+{
+ "summary": {
+  "panel_ledgers": {
+   "X255 grid": {
+    "rows": 94,
+    "identity": "manifest-dependent",
+    "keys": {
+     "resolved": 90
+    },
+    "agree_with_i22_08": 90,
+    "command": null,
+    "code_identical": true
+   },
+   "X255": {
+    "rows": 278,
+    "identity": "manifest-dependent",
+    "keys": {
+     "resolved": 270
+    },
+    "agree_with_i22_08": 270,
+    "command": "python3 -m experiments.claude_x255_canon_shape_first pair WORK X246WORK x195-heldout2=DIR ... x243-heldout11/j1=DIR   # panels regenerated with each claude_x2NN_heldoutK.generate",
+    "code_identical": true
+   },
+   "X259": {
+    "rows": 330,
+    "identity": "manifest-dependent",
+    "keys": {
+     "resolved": 270
+    },
+    "agree_with_i22_08": 270,
+    "command": "python3 -m experiments.claude_x259_split_gated pair WORK X246WORK x195-heldout2=DIR ... x243-heldout11/j1=DIR   # sources as in X255",
+    "code_identical": true
+   },
+   "X260": {
+    "rows": 276,
+    "identity": "manifest-dependent",
+    "keys": {
+     "resolved": 270
+    },
+    "agree_with_i22_08": 270,
+    "command": "python3 -m experiments.claude_x260_lazy_split pair WORK X246WORK x195-heldout2=DIR ... x243-heldout11/j1=DIR   # panels as in X255",
+    "code_identical": true
+   }
+  },
+  "w6_ledgers": {
+   "X255": {
+    "rows": 3500,
+    "with_bytes_sha256": 3500,
+    "identity": "direct (bytes_sha256 in every row)"
+   },
+   "X260": {
+    "rows": 3500,
+    "with_bytes_sha256": 3500,
+    "identity": "direct (bytes_sha256 in every row)"
+   }
+  },
+  "sets_without_a_command_named_manifest": {
+   "X255 grid": [],
+   "X255": [
+    "x202",
+    "x211",
+    "x215",
+    "x225",
+    "x228",
+    "x237",
+    "x239",
+    "x240"
+   ],
+   "X259": [
+    "x202",
+    "x211",
+    "x215",
+    "x225",
+    "x228",
+    "x237",
+    "x239",
+    "x240"
+   ],
+   "X260": [
+    "x202",
+    "x211",
+    "x215",
+    "x225",
+    "x228",
+    "x237",
+    "x239",
+    "x240"
+   ]
+  },
+  "sets_with_several_matching_manifests": {
+   "X255 grid": {},
+   "X255": {
+    "x243": [
+     "experiments/results/x243-heldout11/j1/run.jsonl",
+     "experiments/results/x243-heldout11/j3/run.jsonl"
+    ]
+   },
+   "X259": {
+    "x243": [
+     "experiments/results/x243-heldout11/j1/run.jsonl",
+     "experiments/results/x243-heldout11/j3/run.jsonl"
+    ]
+   },
+   "X260": {
+    "x243": [
+     "experiments/results/x243-heldout11/j1/run.jsonl",
+     "experiments/results/x243-heldout11/j3/run.jsonl"
+    ]
+   }
+  },
+  "manifests_ancestor_and_unchanged": true,
+  "disposable_x243": {
+   "second manifest altered (j3)": {
+    "altered_manifest": "j3",
+    "changed_key": "x243:wphp__sinz_4_28",
+    "original_digest": "2791bcdb0a2f360a5815ba166d2638f84b9c4cc87364d57d1fd3106c241660db",
+    "altered_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "this_binder": {
+     "status": "ambiguous",
+     "digests": {
+      "experiments/results/x243-heldout11/j1/run.jsonl": "2791bcdb0a2f360a5815ba166d2638f84b9c4cc87364d57d1fd3106c241660db",
+      "experiments/results/x243-heldout11/j3/run.jsonl": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "other_x243_keys_resolved": 17,
+     "other_x243_keys": 17,
+     "ambiguous_keys": [
+      "x243:wphp__sinz_4_28"
+     ],
+     "matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ]
+    },
+    "i22_08_unchanged": {
+     "rc": 0,
+     "digests_agree_across_matches": false,
+     "unique": false,
+     "selected": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "assigned": "2791bcdb0a2f360a5815ba166d2638f84b9c4cc87364d57d1fd3106c241660db",
+     "assigned_from": "experiments/results/x243-heldout11/j1/run.jsonl",
+     "unresolved": [],
+     "manifests_ambiguous": {
+      "x243": [
+       "experiments/results/x243-heldout11/j1/run.jsonl",
+       "experiments/results/x243-heldout11/j3/run.jsonl"
+      ]
+     }
+    },
+    "i22_08_rc": 0,
+    "i22_08_stderr_tail": [],
+    "detected_by_this_binder": true,
+    "detected_by_i22_08": true,
+    "i22_08_still_assigns_a_digest": true,
+    "i22_08_assigns_the_altered_digest": false
+   },
+   "first manifest altered (j1)": {
+    "altered_manifest": "j1",
+    "changed_key": "x243:wphp__sinz_4_28",
+    "original_digest": "2791bcdb0a2f360a5815ba166d2638f84b9c4cc87364d57d1fd3106c241660db",
+    "altered_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "this_binder": {
+     "status": "ambiguous",
+     "digests": {
+      "experiments/results/x243-heldout11/j1/run.jsonl": "0000000000000000000000000000000000000000000000000000000000000000",
+      "experiments/results/x243-heldout11/j3/run.jsonl": "2791bcdb0a2f360a5815ba166d2638f84b9c4cc87364d57d1fd3106c241660db"
+     },
+     "other_x243_keys_resolved": 17,
+     "other_x243_keys": 17,
+     "ambiguous_keys": [
+      "x243:wphp__sinz_4_28"
+     ],
+     "matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ]
+    },
+    "i22_08_unchanged": {
+     "rc": 0,
+     "digests_agree_across_matches": false,
+     "unique": false,
+     "selected": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "assigned": "0000000000000000000000000000000000000000000000000000000000000000",
+     "assigned_from": "experiments/results/x243-heldout11/j1/run.jsonl",
+     "unresolved": [],
+     "manifests_ambiguous": {
+      "x243": [
+       "experiments/results/x243-heldout11/j1/run.jsonl",
+       "experiments/results/x243-heldout11/j3/run.jsonl"
+      ]
+     }
+    },
+    "i22_08_rc": 0,
+    "i22_08_stderr_tail": [],
+    "detected_by_this_binder": true,
+    "detected_by_i22_08": true,
+    "i22_08_still_assigns_a_digest": true,
+    "i22_08_assigns_the_altered_digest": true
+   }
+  }
+ },
+ "ledgers": {
+  "X255 grid": {
+   "rows": 94,
+   "receipt_fields": [
+    "id",
+    "run",
+    "set",
+    "truth"
+   ],
+   "digest_in_receipt": false,
+   "identity": "manifest-dependent",
+   "ledger_commit": "7c54e37a8",
+   "freeze_commit": "7c11ba504",
+   "code": {
+    "experiments/claude_x240_v7k19.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x248_gate_slice.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x249_shape_first.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x255_canon_shape_first.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    }
+   },
+   "command": {
+    "line": null,
+    "line_no": null,
+    "named": [],
+    "elided": null
+   },
+   "note": "research/opus-results/2026-12-22-X255-canon-shape-first.md",
+   "sets": {
+    "x246": {
+     "candidates": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "items": 90,
+     "binding": "grid command: x246-wphp-stops/run.jsonl is fixed in the X248 / X255 code",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x246-wphp-stops/run.jsonl": {
+       "commits": [
+        "9450b419e"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    }
+   },
+   "keys": {
+    "resolved": 90
+   },
+   "agree_with_i22_08": 90,
+   "conditional_assertions": [
+    "pre-run sha256(<dir>/src/<id>.cnf) == manifest sha256 (X240 pair; X248 for x246): runs only without -O and only for items reached; not written to the receipts",
+    "manifest bytes at run time = tracked bytes: holds if the working tree matched the commit (not recorded)",
+    "grid run 1: no command is documented for this log; its 90 grid ids and the x246 manifest are bound by id list only"
+   ]
+  },
+  "X255": {
+   "rows": 278,
+   "receipt_fields": [
+    "id",
+    "run",
+    "set",
+    "truth"
+   ],
+   "digest_in_receipt": false,
+   "identity": "manifest-dependent",
+   "ledger_commit": "7c54e37a8",
+   "freeze_commit": "7c11ba504",
+   "code": {
+    "experiments/claude_x240_v7k19.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x248_gate_slice.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x249_shape_first.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x255_canon_shape_first.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    }
+   },
+   "command": {
+    "line": "python3 -m experiments.claude_x255_canon_shape_first pair WORK X246WORK x195-heldout2=DIR ... x243-heldout11/j1=DIR   # panels regenerated with each claude_x2NN_heldoutK.generate",
+    "line_no": 116,
+    "named": [
+     "x195-heldout2",
+     "x243-heldout11/j1"
+    ],
+    "elided": true
+   },
+   "note": "research/opus-results/2026-12-22-X255-canon-shape-first.md",
+   "sets": {
+    "x195": {
+     "candidates": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command names ['x195-heldout2']",
+     "command_names": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x195-heldout2/run.jsonl": {
+       "commits": [
+        "a593b1c85"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x202": {
+     "candidates": [
+      "experiments/results/x202-heldout3/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x202-heldout3/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x202-heldout3/run.jsonl": {
+       "commits": [
+        "8739530a0"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x211": {
+     "candidates": [
+      "experiments/results/x211-heldout4/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x211-heldout4/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x211-heldout4/run.jsonl": {
+       "commits": [
+        "c96eb3235"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x215": {
+     "candidates": [
+      "experiments/results/x215-heldout5/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x215-heldout5/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x215-heldout5/run.jsonl": {
+       "commits": [
+        "932357450"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x225": {
+     "candidates": [
+      "experiments/results/x225-heldout6/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x225-heldout6/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x225-heldout6/run.jsonl": {
+       "commits": [
+        "429d1d53a"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x228": {
+     "candidates": [
+      "experiments/results/x228-heldout7/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x228-heldout7/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x228-heldout7/run.jsonl": {
+       "commits": [
+        "5050cca90"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x237": {
+     "candidates": [
+      "experiments/results/x237-heldout8/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x237-heldout8/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x237-heldout8/run.jsonl": {
+       "commits": [
+        "e33634464"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x239": {
+     "candidates": [
+      "experiments/results/x239-heldout9/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x239-heldout9/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x239-heldout9/run.jsonl": {
+       "commits": [
+        "f3fc3e629"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x240": {
+     "candidates": [
+      "experiments/results/x240-heldout10/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x240-heldout10/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x240-heldout10/run.jsonl": {
+       "commits": [
+        "3a2dc7c17"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x243": {
+     "candidates": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command names ['x243-heldout11/j1']",
+     "command_names": [
+      "experiments/results/x243-heldout11/j1/run.jsonl"
+     ],
+     "command_choice_among_matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl"
+     ],
+     "manifest_history": {
+      "experiments/results/x243-heldout11/j1/run.jsonl": {
+       "commits": [
+        "267fe1ffb"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      },
+      "experiments/results/x243-heldout11/j3/run.jsonl": {
+       "commits": [
+        "267fe1ffb"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x246": {
+     "candidates": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "items": 90,
+     "binding": "grid command: x246-wphp-stops/run.jsonl is fixed in the X248 / X255 code",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x246-wphp-stops/run.jsonl": {
+       "commits": [
+        "9450b419e"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    }
+   },
+   "keys": {
+    "resolved": 270
+   },
+   "agree_with_i22_08": 270,
+   "conditional_assertions": [
+    "pre-run sha256(<dir>/src/<id>.cnf) == manifest sha256 (X240 pair; X248 for x246): runs only without -O and only for items reached; not written to the receipts",
+    "manifest bytes at run time = tracked bytes: holds if the working tree matched the commit (not recorded)"
+   ]
+  },
+  "X259": {
+   "rows": 330,
+   "receipt_fields": [
+    "id",
+    "run",
+    "set",
+    "truth"
+   ],
+   "digest_in_receipt": false,
+   "identity": "manifest-dependent",
+   "ledger_commit": "7dd1982f0",
+   "freeze_commit": "0a06cb167",
+   "code": {
+    "experiments/claude_x240_v7k19.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x248_gate_slice.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x249_shape_first.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x259_split_gated.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    }
+   },
+   "command": {
+    "line": "python3 -m experiments.claude_x259_split_gated pair WORK X246WORK x195-heldout2=DIR ... x243-heldout11/j1=DIR   # sources as in X255",
+    "line_no": 70,
+    "named": [
+     "x195-heldout2",
+     "x243-heldout11/j1"
+    ],
+    "elided": true
+   },
+   "note": "research/opus-results/2026-12-22-X259-split-gated.md",
+   "sets": {
+    "x195": {
+     "candidates": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command names ['x195-heldout2']",
+     "command_names": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x195-heldout2/run.jsonl": {
+       "commits": [
+        "a593b1c85"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x202": {
+     "candidates": [
+      "experiments/results/x202-heldout3/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x202-heldout3/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x202-heldout3/run.jsonl": {
+       "commits": [
+        "8739530a0"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x211": {
+     "candidates": [
+      "experiments/results/x211-heldout4/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x211-heldout4/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x211-heldout4/run.jsonl": {
+       "commits": [
+        "c96eb3235"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x215": {
+     "candidates": [
+      "experiments/results/x215-heldout5/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x215-heldout5/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x215-heldout5/run.jsonl": {
+       "commits": [
+        "932357450"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x225": {
+     "candidates": [
+      "experiments/results/x225-heldout6/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x225-heldout6/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x225-heldout6/run.jsonl": {
+       "commits": [
+        "429d1d53a"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x228": {
+     "candidates": [
+      "experiments/results/x228-heldout7/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x228-heldout7/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x228-heldout7/run.jsonl": {
+       "commits": [
+        "5050cca90"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x237": {
+     "candidates": [
+      "experiments/results/x237-heldout8/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x237-heldout8/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x237-heldout8/run.jsonl": {
+       "commits": [
+        "e33634464"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x239": {
+     "candidates": [
+      "experiments/results/x239-heldout9/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x239-heldout9/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x239-heldout9/run.jsonl": {
+       "commits": [
+        "f3fc3e629"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x240": {
+     "candidates": [
+      "experiments/results/x240-heldout10/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x240-heldout10/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x240-heldout10/run.jsonl": {
+       "commits": [
+        "3a2dc7c17"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x243": {
+     "candidates": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command names ['x243-heldout11/j1']",
+     "command_names": [
+      "experiments/results/x243-heldout11/j1/run.jsonl"
+     ],
+     "command_choice_among_matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl"
+     ],
+     "manifest_history": {
+      "experiments/results/x243-heldout11/j1/run.jsonl": {
+       "commits": [
+        "267fe1ffb"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      },
+      "experiments/results/x243-heldout11/j3/run.jsonl": {
+       "commits": [
+        "267fe1ffb"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x246": {
+     "candidates": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "items": 90,
+     "binding": "grid command: x246-wphp-stops/run.jsonl is fixed in the X248 / X255 code",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x246-wphp-stops/run.jsonl": {
+       "commits": [
+        "9450b419e"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    }
+   },
+   "keys": {
+    "resolved": 270
+   },
+   "agree_with_i22_08": 270,
+   "conditional_assertions": [
+    "pre-run sha256(<dir>/src/<id>.cnf) == manifest sha256 (X240 pair; X248 for x246): runs only without -O and only for items reached; not written to the receipts",
+    "manifest bytes at run time = tracked bytes: holds if the working tree matched the commit (not recorded)"
+   ]
+  },
+  "X260": {
+   "rows": 276,
+   "receipt_fields": [
+    "id",
+    "run",
+    "set",
+    "truth"
+   ],
+   "digest_in_receipt": false,
+   "identity": "manifest-dependent",
+   "ledger_commit": "362c15c9e",
+   "freeze_commit": "ad98e86aa",
+   "code": {
+    "experiments/claude_x240_v7k19.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x248_gate_slice.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x249_shape_first.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    },
+    "experiments/claude_x260_lazy_split.py": {
+     "freeze_eq_ledger": true,
+     "ledger_eq_head": true
+    }
+   },
+   "command": {
+    "line": "python3 -m experiments.claude_x260_lazy_split pair WORK X246WORK x195-heldout2=DIR ... x243-heldout11/j1=DIR   # panels as in X255",
+    "line_no": 110,
+    "named": [
+     "x195-heldout2",
+     "x243-heldout11/j1"
+    ],
+    "elided": true
+   },
+   "note": "research/opus-results/2026-12-22-X260-lazy-split.md",
+   "sets": {
+    "x195": {
+     "candidates": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command names ['x195-heldout2']",
+     "command_names": [
+      "experiments/results/x195-heldout2/run.jsonl"
+     ],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x195-heldout2/run.jsonl": {
+       "commits": [
+        "a593b1c85"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x202": {
+     "candidates": [
+      "experiments/results/x202-heldout3/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x202-heldout3/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x202-heldout3/run.jsonl": {
+       "commits": [
+        "8739530a0"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x211": {
+     "candidates": [
+      "experiments/results/x211-heldout4/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x211-heldout4/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x211-heldout4/run.jsonl": {
+       "commits": [
+        "c96eb3235"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x215": {
+     "candidates": [
+      "experiments/results/x215-heldout5/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x215-heldout5/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x215-heldout5/run.jsonl": {
+       "commits": [
+        "932357450"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x225": {
+     "candidates": [
+      "experiments/results/x225-heldout6/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x225-heldout6/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x225-heldout6/run.jsonl": {
+       "commits": [
+        "429d1d53a"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x228": {
+     "candidates": [
+      "experiments/results/x228-heldout7/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x228-heldout7/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x228-heldout7/run.jsonl": {
+       "commits": [
+        "5050cca90"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x237": {
+     "candidates": [
+      "experiments/results/x237-heldout8/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x237-heldout8/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x237-heldout8/run.jsonl": {
+       "commits": [
+        "e33634464"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x239": {
+     "candidates": [
+      "experiments/results/x239-heldout9/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x239-heldout9/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x239-heldout9/run.jsonl": {
+       "commits": [
+        "f3fc3e629"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x240": {
+     "candidates": [
+      "experiments/results/x240-heldout10/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x240-heldout10/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command elided (...): bound by set prefix and id list only",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x240-heldout10/run.jsonl": {
+       "commits": [
+        "3a2dc7c17"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x243": {
+     "candidates": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl",
+      "experiments/results/x243-heldout11/j3/run.jsonl"
+     ],
+     "items": 18,
+     "binding": "command names ['x243-heldout11/j1']",
+     "command_names": [
+      "experiments/results/x243-heldout11/j1/run.jsonl"
+     ],
+     "command_choice_among_matching": [
+      "experiments/results/x243-heldout11/j1/run.jsonl"
+     ],
+     "manifest_history": {
+      "experiments/results/x243-heldout11/j1/run.jsonl": {
+       "commits": [
+        "267fe1ffb"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      },
+      "experiments/results/x243-heldout11/j3/run.jsonl": {
+       "commits": [
+        "267fe1ffb"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    },
+    "x246": {
+     "candidates": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "matching": [
+      "experiments/results/x246-wphp-stops/run.jsonl"
+     ],
+     "items": 90,
+     "binding": "grid command: x246-wphp-stops/run.jsonl is fixed in the X248 / X255 code",
+     "command_names": [],
+     "command_choice_among_matching": null,
+     "manifest_history": {
+      "experiments/results/x246-wphp-stops/run.jsonl": {
+       "commits": [
+        "9450b419e"
+       ],
+       "ancestor_of_ledger": true,
+       "unchanged_since": true
+      }
+     }
+    }
+   },
+   "keys": {
+    "resolved": 270
+   },
+   "agree_with_i22_08": 270,
+   "conditional_assertions": [
+    "pre-run sha256(<dir>/src/<id>.cnf) == manifest sha256 (X240 pair; X248 for x246): runs only without -O and only for items reached; not written to the receipts",
+    "manifest bytes at run time = tracked bytes: holds if the working tree matched the commit (not recorded)"
+   ]
+  }
+ }
+}

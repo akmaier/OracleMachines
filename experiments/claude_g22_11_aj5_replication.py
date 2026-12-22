@@ -1,8 +1,8 @@
 """G22-11: how many of AJ5's 184 reported answers have an independently replayable complete bundle, from saved files only.
 AJ5 deleted every witness after its replay (G22-01), so any bundle must come from another run on the same source bytes.
 Search: every *.cert.json / *.model.json under the given roots (the scratch directory and the repository's
-experiments/results) whose text contains one of the 208 X253 source sha256 (grep -F over the files); each hit is parsed
-and kept when its cnf_sha256 is an X253 source. Complete bundle = the source bytes (SCRATCH/x253/src or the G22-01
+experiments/results) whose cnf_sha256 field names one of the 208 X253 source sha256 (scan(): chunked read + regex); each hit
+is parsed and kept when its cnf_sha256 is an X253 source. Complete bundle = the source bytes (SCRATCH/x253/src or the G22-01
 deposit, digest-checked) + the witness + any sidecar the certificate names (next to it). Each bundle is replayed on a
 COPY with the unchanged verifier (v11 for certificates, verify_model for models); its answer kind (certificate = UNSAT,
 model = SAT) is compared with AJ5's reported answer for that source. A witness made to be rejected (a mutant fixture)
@@ -15,7 +15,9 @@ Written by Opus (Claude Opus 5.5) for todo.md task G22-11.
 """
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,37 @@ import tempfile
 
 OUT = Path('experiments/results/g22-11-aj5-replication')
 MODEL = 'import sys; sys.path.insert(0, "verifier"); import verify_model as VM; ok, why = VM.verify(sys.argv[1]); print(why); sys.exit(0 if ok else 1)'
+
+
+KEY = re.compile(rb'"cnf_sha256"\s*:\s*"([0-9a-f]{64})"')
+
+
+def scan(roots, wanted):
+    """every *.cert.json / *.model.json under the roots whose first cnf_sha256 field names a wanted digest (chunked read + regex;
+    the system grep -F with 208 patterns was too slow on this host)."""
+    out = []
+    for root in roots:
+        for dp, dn, fn in os.walk(root):
+            dn[:] = [d for d in dn if d not in ('.git', '__pycache__')]
+            for f in fn:
+                if not (f.endswith('.cert.json') or f.endswith('.model.json')):
+                    continue
+                p = os.path.join(dp, f)
+                k = None
+                try:
+                    with open(p, 'rb') as fh:                  # chunked, overlapping; stops at the first cnf_sha256
+                        prev = b''
+                        while k is None:
+                            chunk = fh.read(1 << 20)
+                            if not chunk:
+                                break
+                            k = KEY.search(prev + chunk)
+                            prev = chunk[-200:]
+                except OSError:
+                    continue
+                if k and k.group(1).decode() in wanted:
+                    out.append(p)
+    return sorted(out)
 
 
 def main(scratch):
@@ -38,12 +71,7 @@ def main(scratch):
             if rep(r[a]):
                 reported.setdefault(r['id'], {})[r['round']] = r[a]['answer']
     w6 = {json.loads(l)['bytes_sha256'] for l in open('experiments/results/aa1-w6-transfer/run.jsonl')}
-    with tempfile.NamedTemporaryFile('w', delete=False) as hf:
-        hf.write('\n'.join(by_sha) + '\n')
-    roots = [str(S), 'experiments/results']
-    pr = subprocess.run(['grep', '-rlF', '-f', hf.name, '--include=*.cert.json', '--include=*.model.json', *roots], capture_output=True, text=True)
-    Path(hf.name).unlink()
-    hits = sorted(set(pr.stdout.split()))
+    hits = scan([S, Path('experiments/results')], set(by_sha))
     # sources: scratch copy or the G22-01 deposit
     dep = {}
     with tarfile.open('experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz') as tf:

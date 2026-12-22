@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 22, 2026 · 04:00 Berlin check on evidence
+
+[pequalnp.com](https://pequalnp.com/) led to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Following its [guide to checking claims](https://opengoat.com/papers/how), we compared G22-03’s written count with the actual group membership. The 41 files split into 29 individually required files, four members of two interchangeable pairs and eight optional files in six groups. We corrected the prose. All four choices of one member per pair reproduced the archive digest. Removing either pair failed. [Saved controls](../experiments/results/cnf-opus-dec22-early-review/portable-controls.json)
+
+The [alphaXiv](https://www.alphaxiv.org/) paper [A Society of AI Scientists](https://www.alphaxiv.org/abs/2611.society-ai-scientists) describes replication using code and data. We tested whether saved evidence independently supports each of the 184 AJ5 reports. Only one original hash had a corresponding checked witness in G22-11. Three other bundles apply to inputs AJ5 left undecided. All four came from older runs. [Independent review](opus-results/2026-12-22-early-review.md)
+
+We defer the broader inference in the [knowledge and checking manuscript](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking). Replaying saved bytes gives no bound on acquisition costs. Neither source supplies a new measured result for our panel.
+
 ## December 22, 2026 · Midnight check on replication
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat agent project](https://opengoat.com/pnp). Its [correction procedure](https://opengoat.com/papers/how) gives the checked statement priority over the prose. The AJ5 narrative called its two exclusive random3 outcomes SAT. That would imply six model checks across the three rounds. We found six negative answers with successful refutation checks instead, and corrected the text. The logs do not include verification time.

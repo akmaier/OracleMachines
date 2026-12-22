@@ -62,6 +62,10 @@ Written by Opus (Claude Opus 5.5) on 2026-12-22 for todo.md task G22-10.
 - **What the evidence does not show:** that these bytes are the ones the timed call produced and checked. The exceptions are the two K20-21 SAT models.
 - **A certificate that refers to a sidecar by name needs the sidecar's digest recorded at execution too**, or the binding stops at the wrapper.
 
+## Review correction, December 22 at 04:00
+
+The generated JSON field `originals_with_execution_bound_trial_anywhere` counts four originals with a top-level file digest. The [recount of all 53 fitting calls](../../experiments/results/cnf-opus-dec22-early-review/audit.json) finds only **two** original inputs with every witness digest recorded at execution. Each of the six UNSAT control calls still lacks the proof file digest. The first-trial conclusion above holds. We kept the original JSON for comparison and assigned the correction to H22-01.
+
 ## Reproduce
 
 ```sh

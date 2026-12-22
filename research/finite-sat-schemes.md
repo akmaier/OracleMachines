@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 22 at 04:00 · What did the additional archives establish?
+
+The [reviewed deposits](opus-results/2026-12-22-early-review.md) now give checked evidence for 255 distinct original CNFs (125 SAT, 130 UNSAT), up from 220, excluding files available here only from timeouts. Of the 216 W6 inputs in this count, 16 belong to X251’s 41 earlier misses. Only one of the 35 additions belongs to W6. Its worker and checker together took 13.586 CPU seconds.
+
+Across the 41 earlier misses, 12 have at least one recorded ten-second serial fit (7 SAT, 5 UNSAT), four have completed evidence without a fit, two have files only from timeouts and 23 have no witness in these deposits (9 labelled SAT, 14 labelled UNSAT). The historical union spans different trials. No single policy has been measured by this recount. None of the 12 fitting W6 originals has all witness digests recorded at execution.
+
+On the separate X253 panel, four older bundles verify. One confirms a reported AJ5 answer and three settle previously unlabelled AJ5 misses. The other 183 reported answers lack matching witnesses here. AJ5 recorded no checker CPU. [Counts by source and receipt](../experiments/results/cnf-opus-dec22-early-review/audit.json)
+
 ### December 22 midnight · Which inputs fit the recorded budget?
 
 Across four deposits, 53 of 502 calls have a serial worker and checker total within ten CPU seconds. They cover 16 distinct inputs (nine SAT and seven UNSAT). The four additions to the earlier count are all controls outside W6. The W6 count remains twelve. Of X251’s 41 earlier misses, 26 have no credited witness here and three have a witness without a qualifying call. The other 200 threaded measurements, 227 unmeasured successes, twelve serial overruns and ten timeouts stay separate.

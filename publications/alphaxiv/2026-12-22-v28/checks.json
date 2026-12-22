@@ -1,0 +1,218 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 0,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec22-morning-review/audit.json",
+      "sha256": "9b7b2d4ba78870277a7c73d7e5d06f64113a580837276993fe7a36ca4c3a4977"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-morning-review/audit.py",
+      "sha256": "4197ce877052939a7afb1f0c7a32138c12e3c8a0ca444f00c92ff5669c9d98e9"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+      "sha256": "f0dcb8cb49194379fe431657a01b80e69241b646b483c669a72f0f84bdcbcb5f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-morning-review/verify_archives.py",
+      "sha256": "e16177fc53220f2aab257434c1f436746682e8742ae91d1084b0ca145c40cf59"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+      "sha256": "e160e7bd83b9f9f8598eb77219816e59ce3075c409e4e37911b40d1a402a8e34"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/proof-checks.json",
+      "sha256": "cfab529b5865229e5e0388120e864bced1ff0653b9bede5e335aaed59d2ce249"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+      "sha256": "77f95361f69e1fdc68c1e1a41f26cb3a5998fe68149f85232781b5fd7c285379"
+    },
+    {
+      "path": "research/opus-results/2026-12-22-morning-review.md",
+      "sha256": "0ce758b96974f6174ba5bbeb5b353c40340f9b2abdc1b998d1a8882643601568"
+    }
+  ],
+  "experiment_counts": {
+    "X253": {
+      "complete": {
+        "checked": {
+          "SAT": 40,
+          "UNSAT": 6,
+          "total": 46
+        },
+        "checked_misses": {
+          "SAT": 0,
+          "UNSAT": 3,
+          "total": 3
+        },
+        "corroborated": {
+          "SAT": 40,
+          "UNSAT": 3,
+          "total": 43
+        },
+        "neither_by_prior_label": {
+          "SAT": 2,
+          "UNSAT": 12,
+          "unknown": 7
+        },
+        "reported_only": {
+          "SAT": 40,
+          "UNSAT": 101,
+          "total": 141
+        }
+      },
+      "distinct_witness_files": 53,
+      "including_raw": {
+        "checked": {
+          "SAT": 40,
+          "UNSAT": 14,
+          "total": 54
+        },
+        "checked_misses": {
+          "SAT": 0,
+          "UNSAT": 10,
+          "total": 10
+        },
+        "corroborated": {
+          "SAT": 40,
+          "UNSAT": 4,
+          "total": 44
+        },
+        "neither_by_prior_label": {
+          "SAT": 2,
+          "UNSAT": 12
+        },
+        "reported_only": {
+          "SAT": 40,
+          "UNSAT": 100,
+          "total": 140
+        }
+      },
+      "previously_unlabelled": {
+        "SAT": 38,
+        "UNSAT": 12,
+        "total": 50
+      },
+      "raw_already_covered": [
+        "random3__164_15",
+        "random3__200_12",
+        "random3__200_22",
+        "random3__200_24"
+      ],
+      "raw_only": [
+        "random3__200_1",
+        "random3__200_11",
+        "random3__200_15",
+        "random3__200_2",
+        "random3__200_20",
+        "random3__200_5",
+        "random3__200_6",
+        "random3__200_7"
+      ],
+      "raw_only_reported": [
+        "random3__200_2"
+      ],
+      "reports": {
+        "SAT": 80,
+        "UNSAT": 104,
+        "total": 184
+      },
+      "same_proof_bytes": [
+        "random3__164_15",
+        "random3__200_22",
+        "random3__200_24"
+      ]
+    },
+    "X260_receipts": {
+      "W6_checker_readings": 0,
+      "W6_first": {
+        "both": {
+          "SAT": 1938,
+          "UNSAT": 1535
+        },
+        "neither": {
+          "SAT": 10,
+          "UNSAT": 16
+        },
+        "reference_only": {
+          "SAT": 1
+        }
+      },
+      "W6_repeat_source": "02403",
+      "panels_first": {
+        "both": 174,
+        "candidate_only": 3,
+        "neither": 93
+      }
+    },
+    "reviewed_sources": {
+      "H22_02_role_sets": {
+        "all_records": 288,
+        "excluding_timeouts": 285,
+        "with_witness": 287
+      },
+      "W6": 216,
+      "complete": {
+        "SAT": 164,
+        "UNSAT": 133,
+        "total": 297
+      },
+      "earlier": {
+        "SAT": 125,
+        "UNSAT": 130,
+        "total": 255
+      },
+      "including_raw": {
+        "SAT": 164,
+        "UNSAT": 141,
+        "total": 305
+      },
+      "timeout_only_excluded": 2
+    },
+    "timing": {
+      "X251": {
+        "fit": {
+          "SAT": 7,
+          "UNSAT": 5
+        },
+        "no witness here": {
+          "SAT": 9,
+          "UNSAT": 14
+        },
+        "other completed": {
+          "UNSAT": 4
+        },
+        "timeout only": {
+          "UNSAT": 2
+        }
+      },
+      "digest_coverage": {
+        "all": 2,
+        "json_only": 2,
+        "none": 12
+      },
+      "fitting_W6_calls": 41
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "The 305 originals include eight with only a direct raw proof check. Two timeout-only sources are excluded. Historical files cannot establish AJ5 timing or a single policy rate. The archive scan is bounded.",
+  "pages": 457,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "17ebc138e540c4fc2e8885d6bc2fe7c33e593d13",
+  "revised_subsections": [
+    "Which records have replayable witnesses?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    447,
+    448,
+    449,
+    457
+  ]
+}

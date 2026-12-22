@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a9634e39}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{17ebc138}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24455,12 +24455,47 @@ proof file. We first hashed the proof file later. Only the six calls on the
 two SAT controls recorded digests of the entire witness at execution.
 \href{https://github.com/akmaier/OracleMachines/blob/a9634e39/research/opus-results/2026-12-22-early-review.md}{Review of the timing records and file identities.}
 
-On the separate X253 panel, four witnesses from older runs passed
-verification against the original input hashes. One confirms a SAT
-answer among the 184 reported by AJ5. The other three establish UNSAT
-for previously unlabelled inputs among its 24 misses. We still lack
-matching witnesses here for 79 SAT and 104 UNSAT reports. The older
-files supply no timing evidence for AJ5.
+Our first check of the separate X253 panel found four witnesses in
+one deposit. It missed two compressed archives. We opened all three
+deposits and checked 92 candidate records against the original input
+hashes. All passed. After deduplication they cover 46 inputs.
+We also replayed twelve saved reverse unit propagation (RUP) proofs
+directly. Each passed on its original formula and failed on a
+satisfiable subset. A proof consisting only of the empty clause failed
+on every original. Four inputs already had complete bundles, leaving
+eight supported only by these raw proofs.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+X253 inputs & Bundles alone & Including raw proofs \\
+\midrule
+AJ5 answer independently confirmed & 43 & 44 \\
+Witness on an AJ5 miss & 3 & 10 \\
+AJ5 report alone & 141 & 140 \\
+Neither & 21 & 14 \\
+\midrule
+Total & 208 & 208 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These checks supply answers for all 50 inputs that lacked prior
+labels (38 SAT and 12 UNSAT). Of the 184 AJ5 reports, 40 SAT and four
+UNSAT answers have matching evidence. The ten additional answers on
+AJ5 misses are all UNSAT. The 14 inputs with neither a report nor a
+witness here have two prior SAT and twelve prior UNSAT labels.
+The older records supply no timing evidence for AJ5.
+\href{https://github.com/akmaier/OracleMachines/blob/17ebc138/research/opus-results/2026-12-22-morning-review.md}{Archive scope and independent checks.}
+
+Four of the 54 checked X253 inputs were already in the earlier 255.
+The reviewed archive therefore covers 297 originals with bundled
+evidence (164 SAT, 133 UNSAT), or 305 including the eight additional
+raw proofs (164 SAT, 141 UNSAT). None of the additions belongs to W6.
+The count of twelve earlier W6 misses with a recorded serial fit
+remains unchanged. The archive combines evidence from different runs
+and cannot measure the timed coverage of a single policy.
+\href{https://github.com/akmaier/OracleMachines/tree/17ebc138/experiments/results/cnf-opus-dec22-morning-review}{Witness ledger and recount.}
 
 We also repeated the offline check with an amended list of 31 files.
 It includes the previously missing reference file and omits an unused

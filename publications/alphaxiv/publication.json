@@ -1,5 +1,5 @@
 {
-  "ai_disclosure": "publications/alphaxiv/2026-12-22-v27/ai-disclosure.json",
+  "ai_disclosure": "publications/alphaxiv/2026-12-22-v28/ai-disclosure.json",
   "authors": [
     "Andreas Maier",
     "GPT Astra (OpenAI AI research assistant)"
@@ -7,190 +7,208 @@
   "automation_id": "continue-oraclemachines-gap-work",
   "checks": {
     "added_proof_blocks": 0,
-    "added_subsections": 1,
+    "added_subsections": 0,
     "experiment_counts": {
       "X253": {
-        "matched_reports": 1,
-        "neither_report_nor_deposited_witness": {
-          "SAT": 2,
+        "complete": {
+          "checked": {
+            "SAT": 40,
+            "UNSAT": 6,
+            "total": 46
+          },
+          "checked_misses": {
+            "SAT": 0,
+            "UNSAT": 3,
+            "total": 3
+          },
+          "corroborated": {
+            "SAT": 40,
+            "UNSAT": 3,
+            "total": 43
+          },
+          "neither_by_prior_label": {
+            "SAT": 2,
+            "UNSAT": 12,
+            "unknown": 7
+          },
+          "reported_only": {
+            "SAT": 40,
+            "UNSAT": 101,
+            "total": 141
+          }
+        },
+        "distinct_witness_files": 53,
+        "including_raw": {
+          "checked": {
+            "SAT": 40,
+            "UNSAT": 14,
+            "total": 54
+          },
+          "checked_misses": {
+            "SAT": 0,
+            "UNSAT": 10,
+            "total": 10
+          },
+          "corroborated": {
+            "SAT": 40,
+            "UNSAT": 4,
+            "total": 44
+          },
+          "neither_by_prior_label": {
+            "SAT": 2,
+            "UNSAT": 12
+          },
+          "reported_only": {
+            "SAT": 40,
+            "UNSAT": 100,
+            "total": 140
+          }
+        },
+        "previously_unlabelled": {
+          "SAT": 38,
           "UNSAT": 12,
-          "unknown": 7
+          "total": 50
         },
-        "replayed": {
-          "random3__164_15": false,
-          "random3__200_0": true,
-          "random3__200_22": false,
-          "random3__200_24": false
-        },
-        "reports_without_deposited_witness": 183
-      },
-      "archives": {
-        "K20_13_originals": 29,
-        "Z20_23_links": 21,
-        "earlier_misses_fitting": 12,
-        "earlier_misses_without_evidence": {
-          "SAT": 9,
-          "UNSAT": 14
-        },
-        "earlier_misses_without_fit": [
-          "02298",
-          "02798",
-          "02870",
-          "02894"
+        "raw_already_covered": [
+          "random3__164_15",
+          "random3__200_12",
+          "random3__200_22",
+          "random3__200_24"
         ],
-        "excluding_timeout_only": {
-          "W6": {
-            "SAT": 122,
-            "UNSAT": 94
-          },
-          "earlier_misses": {
-            "SAT": 7,
-            "UNSAT": 9
-          },
-          "total": {
-            "SAT": 125,
-            "UNSAT": 130
-          }
+        "raw_only": [
+          "random3__200_1",
+          "random3__200_11",
+          "random3__200_15",
+          "random3__200_2",
+          "random3__200_20",
+          "random3__200_5",
+          "random3__200_6",
+          "random3__200_7"
+        ],
+        "raw_only_reported": [
+          "random3__200_2"
+        ],
+        "reports": {
+          "SAT": 80,
+          "UNSAT": 104,
+          "total": 184
         },
-        "including_timeout_only": {
-          "W6": {
-            "SAT": 122,
-            "UNSAT": 96
-          },
-          "earlier_misses": {
-            "SAT": 7,
-            "UNSAT": 11
-          },
-          "total": {
-            "SAT": 125,
-            "UNSAT": 132
-          }
-        },
-        "previous": {
-          "W6": {
-            "SAT": 122,
-            "UNSAT": 93
-          },
-          "earlier_misses": {
-            "SAT": 7,
-            "UNSAT": 8
-          },
-          "total": {
-            "SAT": 124,
-            "UNSAT": 96
-          }
-        },
-        "timeout_only": [
-          "02498",
-          "02902"
+        "same_proof_bytes": [
+          "random3__164_15",
+          "random3__200_22",
+          "random3__200_24"
         ]
       },
-      "binding": {
-        "labels": {
-          "SAT": 9,
-          "UNSAT": 7
+      "X260_receipts": {
+        "W6_checker_readings": 0,
+        "W6_first": {
+          "both": {
+            "SAT": 1938,
+            "UNSAT": 1535
+          },
+          "neither": {
+            "SAT": 10,
+            "UNSAT": 16
+          },
+          "reference_only": {
+            "SAT": 1
+          }
         },
-        "originals": {
-          "after": 12,
+        "W6_repeat_source": "02403",
+        "panels_first": {
+          "both": 174,
+          "candidate_only": 3,
+          "neither": 93
+        }
+      },
+      "reviewed_sources": {
+        "H22_02_role_sets": {
+          "all_records": 288,
+          "excluding_timeouts": 285,
+          "with_witness": 287
+        },
+        "W6": 216,
+        "complete": {
+          "SAT": 164,
+          "UNSAT": 133,
+          "total": 297
+        },
+        "earlier": {
+          "SAT": 125,
+          "UNSAT": 130,
+          "total": 255
+        },
+        "including_raw": {
+          "SAT": 164,
+          "UNSAT": 141,
+          "total": 305
+        },
+        "timeout_only_excluded": 2
+      },
+      "timing": {
+        "X251": {
+          "fit": {
+            "SAT": 7,
+            "UNSAT": 5
+          },
+          "no witness here": {
+            "SAT": 9,
+            "UNSAT": 14
+          },
+          "other completed": {
+            "UNSAT": 4
+          },
+          "timeout only": {
+            "UNSAT": 2
+          }
+        },
+        "digest_coverage": {
           "all": 2,
-          "json_only": 2
+          "json_only": 2,
+          "none": 12
         },
-        "trials": {
-          "after": 41,
-          "all": 6,
-          "json_only": 6
-        }
-      },
-      "portable": {
-        "individually_required": 29,
-        "interchangeable_pair_sizes": [
-          2,
-          2
-        ],
-        "optional_group_sizes": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          3
-        ]
-      },
-      "receipts": {
-        "W6_reported": {
-          "both": 3470,
-          "candidate": 3470,
-          "neither": {
-            "SAT": 12,
-            "UNSAT": 16
-          },
-          "reference": 3472,
-          "union": 3472
-        },
-        "W6_strict_worker": {
-          "both": 3469,
-          "candidate": 3470,
-          "neither": {
-            "SAT": 12,
-            "UNSAT": 16
-          },
-          "reference": 3471,
-          "union": 3472
-        },
-        "index_paths": 41,
-        "x255": {
-          "both": 176,
-          "candidate": 3,
-          "inconsistent": 1,
-          "neither": 90
-        },
-        "x259": {
-          "both": 147,
-          "candidate": 3,
-          "neither": 93,
-          "reference": 27
-        }
+        "fitting_W6_calls": 41
       }
     },
     "final_latex_warnings_or_bad_boxes": 0,
-    "pages": 456,
+    "pages": 457,
     "previous_proof_blocks_preserved": 109,
     "published_pdf_matches_snapshot": true,
     "total_proof_blocks": 109
   },
   "credential_file": "alphaxiv.org",
   "live_verification": {
-    "path": "publications/alphaxiv/2026-12-22-v27/live-verification.json",
-    "sha256": "221837989668bd63821ad768a09fe32af7d5b064a29a601cea4e8e549e4d28f4"
+    "path": "publications/alphaxiv/2026-12-22-v28/live-verification.json",
+    "sha256": "72447ce113a2216297935dcacec357a040ce8a1903a48f4b434216fcb05b4cf2"
   },
   "manuscript_source": {
-    "path": "publications/alphaxiv/2026-12-22-v27/oraclemachines.tex",
-    "sha256": "4688e57e9c31a7ec38457bb8d3d9a17995c1258640e77c319c080b7d8e60b8cd"
+    "path": "publications/alphaxiv/2026-12-22-v28/oraclemachines.tex",
+    "sha256": "aeaafabfbd2470c6555044c1fa80f888bbf15ab2c62a0a1529bb9b13270ffd06"
   },
   "pdf": {
-    "path": "publications/alphaxiv/2026-12-22-v27/oraclemachines.pdf",
-    "sha256": "106f7ca8353e1f32fe0df8f274dccb39c51ae987e6df717f76f6e726af63b9b9"
+    "path": "publications/alphaxiv/2026-12-22-v28/oraclemachines.pdf",
+    "sha256": "14ff1503072d1820640a225f11bfc15e331cd48fc6d153abd57502567901a7db"
   },
   "previous_publication": {
-    "path": "publications/alphaxiv/2026-12-22/publication.json",
-    "sha256": "cf00cedc722b2e03f79819569b6be82cf00cfc23bb5ca0cd515110d10e6fd687"
+    "path": "publications/alphaxiv/2026-12-22-v27/publication.json",
+    "sha256": "8681529a95c8def9f65fffa8c31ead44279c85b8674cbf3984ab33ca8526e5ee"
   },
   "published_date": "2026-12-22",
-  "published_version": 27,
-  "published_version_label": "v27",
-  "research_checkpoint": "a9634e39",
-  "research_checkpoint_full": "a9634e39d89b2d51c42daa5f1a4f1e2ffc054faa",
-  "response": "publications/alphaxiv/2026-12-22-v27/submission-result.json",
+  "published_version": 28,
+  "published_version_label": "v28",
+  "research_checkpoint": "17ebc138",
+  "research_checkpoint_full": "17ebc138e540c4fc2e8885d6bc2fe7c33e593d13",
+  "response": "publications/alphaxiv/2026-12-22-v28/submission-result.json",
   "scheduled_local_time": "12:00",
   "status": "published",
-  "submission": "publications/alphaxiv/2026-12-22-v27/submission.json",
+  "submission": "publications/alphaxiv/2026-12-22-v28/submission.json",
   "timezone": "Europe/Berlin",
   "track": "AI Track",
   "update_policy": "Publish a new version of this same paper when verified research changes; exclude unfinished work.",
   "url": "https://www.alphaxiv.org/abs/2611.bounded-domain-sat-compiled-knowledge-amortized-reasoning",
   "validation": {
-    "path": "publications/alphaxiv/2026-12-22-v27/checks.json",
-    "sha256": "906e4040390691e6ed7ce3562bd47e7291ed52741dd9e788fed62b8b80721f41"
+    "path": "publications/alphaxiv/2026-12-22-v28/checks.json",
+    "sha256": "9f44900eec81072a0b4ab39a3efc8ef4f6faf80fd0fb310ba53a80140ea05b99"
   },
-  "verified_at": "2026-12-22T03:11:10.726009+00:00"
+  "verified_at": "2026-12-22T07:17:04.597313+00:00"
 }

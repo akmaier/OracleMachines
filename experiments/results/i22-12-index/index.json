@@ -1,0 +1,508 @@
+{
+ "queue_pin": "17ebc138e",
+ "rows": 12,
+ "ready_for_review": 12,
+ "incomplete": [],
+ "repository_only": [
+  "I22-01",
+  "I22-02",
+  "I22-03",
+  "I22-04",
+  "I22-05",
+  "I22-06",
+  "I22-07",
+  "I22-08",
+  "I22-09",
+  "I22-10",
+  "I22-11",
+  "I22-12"
+ ],
+ "host_only": [],
+ "all_paths_resolve": false,
+ "unresolved": [
+  [
+   "I22-12",
+   "research/opus-results/2026-12-22-I22-12-index.md"
+  ],
+  [
+   "I22-12",
+   "experiments/claude_i22_12_index.py"
+  ],
+  [
+   "I22-12",
+   "experiments/results/i22-12-index"
+  ]
+ ],
+ "index": [
+  {
+   "id": "I22-01",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-01-x253-table.md",
+   "modules": [
+    "experiments/claude_i22_01_x253_table.py"
+   ],
+   "results": [
+    "experiments/results/i22-01-x253-table"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/aj5-hashseed-audit/run.jsonl",
+    "experiments/results/cnf-opus-dec16-noon",
+    "experiments/results/cnf-opus-dec22-morning-review",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "result_commits": [
+    "e594896cc I22-01: per-input X253 evidence table (208 rows, 0 conflicts, 50 absent labels reconciled)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_01_x253_table --replay     # ~2.5 min with --replay, seconds without",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-01-x253-table.md": true,
+    "experiments/claude_i22_01_x253_table.py": true,
+    "experiments/results/i22-01-x253-table": true,
+    "experiments/results/aj5-hashseed-audit/run.jsonl": true,
+    "experiments/results/cnf-opus-dec16-noon": true,
+    "experiments/results/cnf-opus-dec22-morning-review": true,
+    "experiments/results/h22-04-x253-scope/scope.json": true,
+    "experiments/results/x253-heldout13/j3/run.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-02",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-02-format-ledger.md",
+   "modules": [
+    "experiments/claude_i22_02_format_ledger.py"
+   ],
+   "results": [
+    "experiments/results/i22-02-format-ledger"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+    "experiments/results/g22-11-aj5-replication/deposit.json",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "result_commits": [
+    "1c0b9bb97 I22-02: format ledger for H22-04's 92 candidates (round-trips, 92/92 vs review)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_02_format_ledger      # ~4 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-02-format-ledger.md": true,
+    "experiments/claude_i22_02_format_ledger.py": true,
+    "experiments/results/i22-02-format-ledger": true,
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json": true,
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz": true,
+    "experiments/results/g22-11-aj5-replication/deposit.json": true,
+    "experiments/results/h22-04-x253-scope/scope.json": true,
+    "experiments/results/x253-heldout13/j3/run.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-03",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-03-rup-portable.md",
+   "modules": [
+    "experiments/claude_i22_03_rup_portable.py"
+   ],
+   "results": [
+    "experiments/results/i22-03-rup-portable"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec16-noon",
+    "verifier/verify_certificate.py",
+    "verifier/verify_model.py"
+   ],
+   "result_commits": [
+    "2cb50c87d I22-03: portable direct RUP replay with staged failure classes (11/11 faults)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_03_rup_portable run       # ~16 min (12 copies, each running check_saved.py on all 12 proofs)\npython3 -m experiments.claude_i22_03_rup_portable check     # classifier alone, in a checkout or a copy (PYTHONPATH=.)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-03-rup-portable.md": true,
+    "experiments/claude_i22_03_rup_portable.py": true,
+    "experiments/results/i22-03-rup-portable": true,
+    "experiments/results/cnf-opus-dec16-noon": true,
+    "verifier/verify_certificate.py": true,
+    "verifier/verify_model.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-04",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-04-identity-levels.md",
+   "modules": [
+    "experiments/claude_i22_04_identity_levels.py"
+   ],
+   "results": [
+    "experiments/results/i22-04-identity-levels"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_i22_02_format_ledger.py",
+    "experiments/results/cnf-opus-dec16-noon",
+    "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+    "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz",
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "result_commits": [
+    "17dceb79b I22-04: X253 evidence at three identity levels (54 CNFs, 65 witnesses/role sets; 200_0 and 200_12 by digest)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_04_identity_levels     # ~6 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-04-identity-levels.md": true,
+    "experiments/claude_i22_04_identity_levels.py": true,
+    "experiments/results/i22-04-identity-levels": true,
+    "experiments/claude_i22_02_format_ledger.py": true,
+    "experiments/results/cnf-opus-dec16-noon": true,
+    "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz": true,
+    "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz": true,
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz": true,
+    "experiments/results/h22-04-x253-scope/scope.json": true,
+    "experiments/results/x253-heldout13/j3/run.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-05",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-05-aggregate-index.md",
+   "modules": [
+    "experiments/claude_i22_05_aggregate_index.py"
+   ],
+   "results": [
+    "experiments/results/i22-05-aggregate-index"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-cover-probe/excluded-overlap-pilot.tar.gz",
+    "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz",
+    "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz",
+    "experiments/results/cnf-opus-dec16-noon",
+    "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+    "experiments/results/cnf-opus-dec16-noon/proof-checks.json",
+    "experiments/results/cnf-opus-dec16-noon/proofs",
+    "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz",
+    "experiments/results/cnf-opus-dec21-review/replayed.json",
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+    "experiments/results/cnf-terminal-first-complete/before-source-formatting.tar.gz",
+    "experiments/results/d21-01-deposit/objects.tar.gz",
+    "experiments/results/d21-05-y2018-deposit/objects.tar.gz",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz",
+    "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz",
+    "experiments/results/e21-06-evidence-ledger/ledger.json",
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz",
+    "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz",
+    "experiments/results/g22-02-unlinked-successes/successes.tar.gz",
+    "experiments/results/g22-04-k2013-retention/k2013-objects.tar.gz",
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+    "experiments/results/h22-02-crosswalk/crosswalk.json",
+    "experiments/results/i22-02-format-ledger/ledger.json",
+    "experiments/results/x251-php-table/w6/run.jsonl",
+    "experiments/results/x253-heldout13/j3/run.jsonl",
+    "experiments/results/y3-identity-join/sources.jsonl"
+   ],
+   "result_commits": [
+    "655097d9c I22-05: 305-input aggregate index by reference (all 723 role digests located)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_05_aggregate_index     # ~3 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-05-aggregate-index.md": true,
+    "experiments/claude_i22_05_aggregate_index.py": true,
+    "experiments/results/i22-05-aggregate-index": true,
+    "experiments/results/cnf-cover-probe/excluded-overlap-pilot.tar.gz": true,
+    "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz": true,
+    "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz": true,
+    "experiments/results/cnf-opus-dec16-noon": true,
+    "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz": true,
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl": true,
+    "experiments/results/cnf-opus-dec16-noon/proof-checks.json": true,
+    "experiments/results/cnf-opus-dec16-noon/proofs": true,
+    "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz": true,
+    "experiments/results/cnf-opus-dec21-review/replayed.json": true,
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json": true,
+    "experiments/results/cnf-terminal-first-complete/before-source-formatting.tar.gz": true,
+    "experiments/results/d21-01-deposit/objects.tar.gz": true,
+    "experiments/results/d21-05-y2018-deposit/objects.tar.gz": true,
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz": true,
+    "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz": true,
+    "experiments/results/e21-06-evidence-ledger/ledger.json": true,
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz": true,
+    "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz": true,
+    "experiments/results/g22-02-unlinked-successes/successes.tar.gz": true,
+    "experiments/results/g22-04-k2013-retention/k2013-objects.tar.gz": true,
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz": true,
+    "experiments/results/h22-02-crosswalk/crosswalk.json": true,
+    "experiments/results/i22-02-format-ledger/ledger.json": true,
+    "experiments/results/x251-php-table/w6/run.jsonl": true,
+    "experiments/results/x253-heldout13/j3/run.jsonl": true,
+    "experiments/results/y3-identity-join/sources.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-06",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-06-aj5-uncorroborated.md",
+   "modules": [
+    "experiments/claude_i22_06_aj5_uncorroborated.py"
+   ],
+   "results": [
+    "experiments/results/i22-06-aj5-uncorroborated"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_x253_heldout13.py",
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.json"
+   ],
+   "result_commits": [
+    "169471f91 I22-06: the 140 uncorroborated AJ5 reports and 14 neither cases, from records"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_06_aj5_uncorroborated     # ~1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-06-aj5-uncorroborated.md": true,
+    "experiments/claude_i22_06_aj5_uncorroborated.py": true,
+    "experiments/results/i22-06-aj5-uncorroborated": true,
+    "experiments/claude_x253_heldout13.py": true,
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz": true,
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl": true,
+    "experiments/results/h22-04-x253-scope/scope.json": true,
+    "experiments/results/i22-01-x253-table/table.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-07",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-07-scanner-fixtures.md",
+   "modules": [
+    "experiments/claude_i22_07_scanner_fixtures.py"
+   ],
+   "results": [
+    "experiments/results/i22-07-scanner-fixtures"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_h22_04_x253_scope.py"
+   ],
+   "result_commits": [
+    "40834b6f9 I22-07: state why the basename ambiguity is not exposed",
+    "e2010441e I22-07: scanner boundary fixtures (34/34) and tracked-file exposure (0)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_07_scanner_fixtures     # ~45 s (mostly the exposure check)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-07-scanner-fixtures.md": true,
+    "experiments/claude_i22_07_scanner_fixtures.py": true,
+    "experiments/results/i22-07-scanner-fixtures": true,
+    "experiments/claude_h22_04_x253_scope.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-08",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-08-x260-panel-identity.md",
+   "modules": [
+    "experiments/claude_i22_08_x260_panel_identity.py"
+   ],
+   "results": [
+    "experiments/results/i22-08-x260-panel-identity"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_x249_shape_first.py",
+    "experiments/results/x260-lazy-split/panels.json",
+    "experiments/results/x260-lazy-split/panels.jsonl",
+    "glob:experiments/results/*run.jsonl (481 tracked files)"
+   ],
+   "result_commits": [
+    "a8da479c1 I22-08: X260 panel keys traced to 270 distinct digests; 3 gains = 3 distinct originals"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_08_x260_panel_identity     # < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-08-x260-panel-identity.md": true,
+    "experiments/claude_i22_08_x260_panel_identity.py": true,
+    "experiments/results/i22-08-x260-panel-identity": true,
+    "experiments/claude_x249_shape_first.py": true,
+    "experiments/results/x260-lazy-split/panels.json": true,
+    "experiments/results/x260-lazy-split/panels.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-09",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-09-repeat-audit.md",
+   "modules": [
+    "experiments/claude_i22_09_repeat_audit.py"
+   ],
+   "results": [
+    "experiments/results/i22-09-repeat-audit"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/i22-08-x260-panel-identity/identity.json",
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/w6",
+    "experiments/results/x259-split-gated/panels.jsonl",
+    "experiments/results/x260-lazy-split/panels.json",
+    "experiments/results/x260-lazy-split/panels.jsonl",
+    "experiments/results/x260-lazy-split/w6"
+   ],
+   "result_commits": [
+    "cdad58a76 I22-09: repeat kinds across X255/X259/X260 by digest; reference arm mixed on 3 keys"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_09_repeat_audit     # < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-09-repeat-audit.md": true,
+    "experiments/claude_i22_09_repeat_audit.py": true,
+    "experiments/results/i22-09-repeat-audit": true,
+    "experiments/results/i22-08-x260-panel-identity/identity.json": true,
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/w6": true,
+    "experiments/results/x259-split-gated/panels.jsonl": true,
+    "experiments/results/x260-lazy-split/panels.json": true,
+    "experiments/results/x260-lazy-split/panels.jsonl": true,
+    "experiments/results/x260-lazy-split/w6": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-10",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-10-role-sets.md",
+   "modules": [
+    "experiments/claude_i22_10_role_sets.py"
+   ],
+   "results": [
+    "experiments/results/i22-10-role-sets"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/h22-02-crosswalk/crosswalk.json",
+    "experiments/results/i22-05-aggregate-index/index.json"
+   ],
+   "result_commits": [
+    "9f14b5280 I22-10: 288 role sets = 285 completion + 2 timeout-only + 1 source-only, all retained"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_10_role_sets     # < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-10-role-sets.md": true,
+    "experiments/claude_i22_10_role_sets.py": true,
+    "experiments/results/i22-10-role-sets": true,
+    "experiments/results/h22-02-crosswalk/crosswalk.json": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-11",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "modules": [
+    "experiments/claude_i22_11_dependency_omission.py"
+   ],
+   "results": [
+    "experiments/results/i22-11-dependency-omission"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_h22_11_x253_portable.py"
+   ],
+   "result_commits": [
+    "7535edc7f I22-11: each of H22-11's 15 dependencies is necessary (10 import failures, 5 missing inputs)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_i22_11_dependency_omission     # ~45 s (16 copies, 4 in parallel)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-11-dependency-omission.md": true,
+    "experiments/claude_i22_11_dependency_omission.py": true,
+    "experiments/results/i22-11-dependency-omission": true,
+    "experiments/claude_h22_11_x253_portable.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "I22-12",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-I22-12-index.md",
+   "modules": [
+    "experiments/claude_i22_12_index.py"
+   ],
+   "results": [
+    "experiments/results/i22-12-index"
+   ],
+   "deposits": [],
+   "dependencies": [],
+   "result_commits": [],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_i22_12_index\npython3 -m experiments.claude_i22_12_index verify",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-I22-12-index.md": false,
+    "experiments/claude_i22_12_index.py": false,
+    "experiments/results/i22-12-index": false
+   },
+   "all_paths_resolve": false,
+   "incomplete": false
+  }
+ ],
+ "head": "7535edc7f"
+}

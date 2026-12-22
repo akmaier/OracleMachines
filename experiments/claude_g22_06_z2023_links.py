@@ -5,6 +5,7 @@ Calls: the 21 Z20-23 successes in F21-06's inventory (W20-11 n34 x3, W20-15 six 
 Archived units (role sets with full digests, from tracked records only):
   D20      d20-05-replay-index units (the D21-01 deposit + tracked recoveries)
   Y20-18   d21-05-y2018-deposit index ids
+  E21-01   e21-01-timer-deposit index (K20-21 and K20-22 Y2018 units; added after the first run, which omitted them)
   G22-02 / G22-04 / G22-11   the manifests of this batch's deposits
 An object counts as ARCHIVED when its digest is a member of a tracked digest-only bundle or a tracked recovery location
 (cnf-opus-dec21-review/replayed.json 'locations').
@@ -46,6 +47,11 @@ def units():
     for e in json.loads((R / 'd21-05-y2018-deposit/index.json').read_text())['ids']:
         if e['files']:
             out.append(('Y20-18', e['id'], {k: v['sha256'] for k, v in e['files'].items()}))
+    e01 = json.loads((R / 'e21-01-timer-deposit/index.json').read_text())
+    for key, lab in (('k20_21', 'E21-01/K20-21'), ('k20_22_y2018', 'E21-01/K20-22')):
+        for e in e01[key]:
+            if e.get('files'):
+                out.append((lab, e.get('tag') or e.get('id'), {k: v['sha256'] for k, v in e['files'].items()}))
     for c in json.loads((R / 'g22-02-unlinked-successes/manifest.json').read_text())['calls']:
         out.append(('G22-02', c['call'], {k: v['sha256'] for k, v in c['files'].items()}))
     for c in json.loads((R / 'g22-04-k2013-retention/manifest.json').read_text())['calls']:

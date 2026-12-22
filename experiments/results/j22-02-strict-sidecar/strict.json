@@ -1,0 +1,577 @@
+{
+ "summary": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "orders": [
+   "stored",
+   "reversed"
+  ],
+  "fixture_witnesses": 15,
+  "as_expected": 15,
+  "strict_outcomes": {
+   "unique": 4,
+   "missing": 2,
+   "multiple basenames": 4,
+   "duplicate full name": 3,
+   "ambiguous manifest": 1,
+   "no proof named": 1
+  },
+  "rejected": 8,
+  "rejected_without_pick": 8,
+  "strict_constant_across_seeds_and_orders": true,
+  "old_resolver_picks_vary": [
+   {
+    "fixture": "multiple basenames (I22-07 fixture)",
+    "witness": "a/w.cert.json",
+    "picks": {
+     "reversed order: a/w.rup": 3,
+     "reversed order: b/w.rup": 3,
+     "stored order: a/w.rup": 3,
+     "stored order: b/w.rup": 3
+    }
+   },
+   {
+    "fixture": "multiple basenames (I22-07 fixture)",
+    "witness": "b/w.cert.json",
+    "picks": {
+     "reversed order: a/w.rup": 3,
+     "reversed order: b/w.rup": 3,
+     "stored order: a/w.rup": 3,
+     "stored order: b/w.rup": 3
+    }
+   },
+   {
+    "fixture": "multiple basenames, proof named with a directory",
+    "witness": "a/w.cert.json",
+    "picks": {
+     "reversed order: a/w.rup": 2,
+     "reversed order: b/w.rup": 4,
+     "stored order: a/w.rup": 3,
+     "stored order: b/w.rup": 3
+    }
+   }
+  ],
+  "old_resolver_picks_on_rejected": 8,
+  "ledger_references": 9,
+  "ledger_references_preserved": 9,
+  "ledger_routes": {
+   "archive member by name": 6,
+   "archive member by manifest digest": 3
+  }
+ },
+ "fixtures": [
+  {
+   "fixture": "unique",
+   "witness": "a/w.cert.json",
+   "expected": "unique",
+   "strict": [
+    "unique"
+   ],
+   "strict_pick": [
+    [
+     "b.tar.gz",
+     "a/w.rup"
+    ]
+   ],
+   "candidates": [
+    "a/w.rup"
+   ],
+   "old_picks": {
+    "reversed order: a/w.rup": 6,
+    "stored order: a/w.rup": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": false
+  },
+  {
+   "fixture": "missing",
+   "witness": "a/w.cert.json",
+   "expected": "missing",
+   "strict": [
+    "missing"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [],
+   "old_picks": {
+    "reversed order: None": 6,
+    "stored order: None": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": false
+  },
+  {
+   "fixture": "multiple basenames (I22-07 fixture)",
+   "witness": "a/w.cert.json",
+   "expected": "multiple basenames",
+   "strict": [
+    "multiple basenames"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "a/w.rup",
+    "b/w.rup"
+   ],
+   "old_picks": {
+    "reversed order: a/w.rup": 3,
+    "reversed order: b/w.rup": 3,
+    "stored order: a/w.rup": 3,
+    "stored order: b/w.rup": 3
+   },
+   "old_distinct_picks": 2,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "multiple basenames (I22-07 fixture)",
+   "witness": "b/w.cert.json",
+   "expected": "multiple basenames",
+   "strict": [
+    "multiple basenames"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "a/w.rup",
+    "b/w.rup"
+   ],
+   "old_picks": {
+    "reversed order: a/w.rup": 3,
+    "reversed order: b/w.rup": 3,
+    "stored order: a/w.rup": 3,
+    "stored order: b/w.rup": 3
+   },
+   "old_distinct_picks": 2,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "multiple basenames, proof named with a directory",
+   "witness": "a/w.cert.json",
+   "expected": "multiple basenames",
+   "strict": [
+    "multiple basenames"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "a/w.rup",
+    "b/w.rup"
+   ],
+   "old_picks": {
+    "reversed order: a/w.rup": 2,
+    "reversed order: b/w.rup": 4,
+    "stored order: a/w.rup": 3,
+    "stored order: b/w.rup": 3
+   },
+   "old_distinct_picks": 2,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "duplicate full name, different bytes",
+   "witness": "w.cert.json",
+   "expected": "duplicate full name",
+   "strict": [
+    "duplicate full name"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "w.rup",
+    "w.rup"
+   ],
+   "old_picks": {
+    "reversed order: w.rup": 6,
+    "stored order: w.rup": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "duplicate full name, equal bytes",
+   "witness": "w.cert.json",
+   "expected": "duplicate full name",
+   "strict": [
+    "duplicate full name"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "w.rup",
+    "w.rup"
+   ],
+   "old_picks": {
+    "reversed order: w.rup": 6,
+    "stored order: w.rup": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "digest-named bundle, unique manifest entry",
+   "witness": "ff21347cc62bf57e16a82ea91d82b1923cfb9101afe50c4331adaa7bae11d822",
+   "expected": "unique",
+   "strict": [
+    "unique"
+   ],
+   "strict_pick": [
+    [
+     "b.tar.gz",
+     "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+    ]
+   ],
+   "candidates": [
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "old_picks": {
+    "reversed order: ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9": 6,
+    "stored order: ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": false
+  },
+  {
+   "fixture": "digest-named bundle, manifest names w.rup twice with different digests",
+   "witness": "ff21347cc62bf57e16a82ea91d82b1923cfb9101afe50c4331adaa7bae11d822",
+   "expected": "ambiguous manifest",
+   "strict": [
+    "ambiguous manifest"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "d047fbee3d1473aa70ec3900d826169af8d7a52fe5f8c660190f9770c97e4796",
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "old_picks": {
+    "reversed order: ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9": 6,
+    "stored order: ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "digest-named bundle, manifest digest present twice as a member",
+   "witness": "ff21347cc62bf57e16a82ea91d82b1923cfb9101afe50c4331adaa7bae11d822",
+   "expected": "duplicate full name",
+   "strict": [
+    "duplicate full name"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9",
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "old_picks": {
+    "reversed order: ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9": 6,
+    "stored order: ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "plain file: w.rup only",
+   "witness": "w.cert.json",
+   "expected": "unique",
+   "strict": [
+    "unique"
+   ],
+   "strict_pick": [
+    [
+     "w.rup",
+     null
+    ]
+   ],
+   "candidates": [
+    "w.rup"
+   ],
+   "old_picks": {
+    "reversed order: w.rup": 6,
+    "stored order: w.rup": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": false
+  },
+  {
+   "fixture": "plain file: w.rup.gz only",
+   "witness": "w.cert.json",
+   "expected": "unique",
+   "strict": [
+    "unique"
+   ],
+   "strict_pick": [
+    [
+     "w.rup.gz",
+     null
+    ]
+   ],
+   "candidates": [
+    "w.rup.gz"
+   ],
+   "old_picks": {
+    "reversed order: w.rup.gz": 6,
+    "stored order: w.rup.gz": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": false
+  },
+  {
+   "fixture": "plain file: w.rup and w.rup.gz both",
+   "witness": "w.cert.json",
+   "expected": "multiple basenames",
+   "strict": [
+    "multiple basenames"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [
+    "w.rup",
+    "w.rup.gz"
+   ],
+   "old_picks": {
+    "reversed order: w.rup.gz": 6,
+    "stored order: w.rup.gz": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": true
+  },
+  {
+   "fixture": "plain file: neither",
+   "witness": "w.cert.json",
+   "expected": "missing",
+   "strict": [
+    "missing"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [],
+   "old_picks": {
+    "reversed order: None": 6,
+    "stored order: None": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": false
+  },
+  {
+   "fixture": "no proof named (model witness)",
+   "witness": "m.model.json",
+   "expected": "no proof named",
+   "strict": [
+    "no proof named"
+   ],
+   "strict_pick": [
+    null
+   ],
+   "candidates": [],
+   "old_picks": {
+    "stored order: None": 6
+   },
+   "old_distinct_picks": 1,
+   "as_expected": true,
+   "rejected_without_pick": false
+  }
+ ],
+ "ledger_references": [
+  {
+   "archive": "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz",
+   "witness": "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.cert.json",
+   "proof_name": "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.rup",
+   "route": "archive member by name",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.rup"
+   ],
+   "old_member": [
+    "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.rup"
+   ],
+   "ledger_member": "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.rup",
+   "member_sha256": "ca308250ca3f25296bc5404481cc9416d29446ce1d6515e88a3c3768fb883574",
+   "ledger_sha256": "ca308250ca3f25296bc5404481cc9416d29446ce1d6515e88a3c3768fb883574",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz",
+   "witness": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.cert.json",
+   "proof_name": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.rup",
+   "route": "archive member by name",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.rup"
+   ],
+   "old_member": [
+    "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.rup"
+   ],
+   "ledger_member": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.rup",
+   "member_sha256": "9db032156b0150e618c0f6c3f9479d554a2130bcf40a3876de1e74b5fbe6103d",
+   "ledger_sha256": "9db032156b0150e618c0f6c3f9479d554a2130bcf40a3876de1e74b5fbe6103d",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "witness": "fb14548ff1996a7d1abc84da15ab34f269b5a19d287579920494845f8f0728d7",
+   "proof_name": "unsat_valid.rup",
+   "route": "archive member by manifest digest",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c"
+   ],
+   "old_member": [
+    "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c"
+   ],
+   "ledger_member": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c",
+   "member_sha256": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c",
+   "ledger_sha256": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12__v7k23.cert.json",
+   "proof_name": "s12__v7k23.rup",
+   "route": "archive member by name",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "s12__v7k23.rup"
+   ],
+   "old_member": [
+    "s12__v7k23.rup"
+   ],
+   "ledger_member": "s12__v7k23.rup",
+   "member_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "ledger_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12_r0__v7k23.cert.json",
+   "proof_name": "s12_r0__v7k23.rup",
+   "route": "archive member by name",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "s12_r0__v7k23.rup"
+   ],
+   "old_member": [
+    "s12_r0__v7k23.rup"
+   ],
+   "ledger_member": "s12_r0__v7k23.rup",
+   "member_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "ledger_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12_r1__v7k23.cert.json",
+   "proof_name": "s12_r1__v7k23.rup",
+   "route": "archive member by name",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "s12_r1__v7k23.rup"
+   ],
+   "old_member": [
+    "s12_r1__v7k23.rup"
+   ],
+   "ledger_member": "s12_r1__v7k23.rup",
+   "member_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "ledger_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12_r2__v7k23.cert.json",
+   "proof_name": "s12_r2__v7k23.rup",
+   "route": "archive member by name",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "s12_r2__v7k23.rup"
+   ],
+   "old_member": [
+    "s12_r2__v7k23.rup"
+   ],
+   "ledger_member": "s12_r2__v7k23.rup",
+   "member_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "ledger_sha256": "42f049ec7983c4e76625b9677841d90cbbfebbbededb9feb6b8978627c17e731",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "witness": "967b2e7bad94c2271143b547f53753b7c93e46f0f11a4147747bc0740a6cecdc",
+   "proof_name": "random3__200_22.rup",
+   "route": "archive member by manifest digest",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310"
+   ],
+   "old_member": [
+    "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310"
+   ],
+   "ledger_member": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310",
+   "member_sha256": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310",
+   "ledger_sha256": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310",
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "witness": "3ce1990b4df7026c306ed3c9f3db618ffb558cef38b13dd2a682cc607aa7e94c",
+   "proof_name": "random3__200_24.rup",
+   "route": "archive member by manifest digest",
+   "strict": [
+    "unique"
+   ],
+   "strict_member": [
+    "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8"
+   ],
+   "old_member": [
+    "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8"
+   ],
+   "ledger_member": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8",
+   "member_sha256": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8",
+   "ledger_sha256": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8",
+   "preserved": true
+  }
+ ]
+}

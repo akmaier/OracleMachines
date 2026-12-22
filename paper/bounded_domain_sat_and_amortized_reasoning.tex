@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{85052ece}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{543662e4}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24512,11 +24512,12 @@ On each of these inputs the candidate succeeded again and the reference
 timed out again in both repeats. How much does that add to the union
 of the earlier reports?
 
-We linked the panel keys to the original input digests through the
-manifests selected by the test harness. The receipts themselves omit
-the digests. The 270 keys map to 270 distinct digests. Two manifests
-match one group of 18 keys and agree on every digest in that group.
-The four logs contain the following first comparisons.
+The panel receipts omit input digests. We inferred the manifests
+from the harness and the recorded keys. The saved commands omit
+eight arguments and the first grid command is missing. Under this
+reconstruction the 270 keys map to 270 distinct digests. Two manifests
+match one group of 18 keys and agree on all its digests. The four logs
+contain the following first comparisons.
 
 \begin{center}
 \begin{tabular}{lrrrr}
@@ -24554,6 +24555,54 @@ Each input had several opportunities across the logs, and the receipts
 lack checker times. These counts therefore give no increase in verified
 coverage under a single ten-second budget including checking.
 \href{https://github.com/akmaier/OracleMachines/tree/85052ece/experiments/results/cnf-opus-dec22-noon-review}{Independent recount and file checks.}
+
+\subsection{What does a passed negative control establish?}
+
+We asked the checker to replay four valid records. We then changed
+the source file in twelve ways and removed the separate proof file
+in three more tests. The test harness credited all fifteen negative
+controls. The checker explicitly rejected the twelve source swaps
+because the digests differed. The other three calls stopped with a
+missing-file exception. Only the first twelve gave a verdict about
+the source binding.
+
+To see why the distinction matters, we omitted one dependency at a
+time in fifteen disposable copies. Six omissions stopped the harness.
+In each of the other nine copies the harness exited successfully
+and credited all fifteen negative controls. Of these 135 calls, only
+24 returned an explicit digest mismatch. In the other 111 calls the
+required checker was unavailable. The harness counted any failure to
+accept as a rejection. A positive replay failed in each of the nine
+copies. These were deliberate faults. All four positive replays
+succeeded in the intact copy.
+\href{https://github.com/akmaier/OracleMachines/blob/543662e4/research/opus-results/2026-12-22-afternoon-review.md}{Omission tests and diagnostic limits.}
+
+A separate check illustrates the distinction between an answer and
+its cost. A search for the W6 input \texttt{02403} led to a December~14
+archive. We matched its source and witness digests to the recorded
+trials. All nine completed records passed on their own sources, and
+all nine gave explicit mismatches on swapped sources. They cover six
+original inputs. The one UNSAT input was already in our selection.
+The five SAT inputs raise the total from 305 to 310 checked originals
+(169 SAT, 141 UNSAT), including 221 of the 3,500 W6 inputs.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Evidence for the 41 earlier W6 misses & SAT & UNSAT & Total \\
+\midrule
+Worker and checker together within ten seconds & 7 & 5 & 12 \\
+Checked answer without a recorded fit & 1 & 4 & 5 \\
+Outside the reviewed selection & 8 & 16 & 24 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the five additions, only \texttt{02403} was among the 41 misses.
+The worker took 4.848 seconds on that historical trial. We lack a
+checker time for the trial. The input therefore moves from the last
+row to the middle row, leaving the first row unchanged.
+\href{https://github.com/akmaier/OracleMachines/tree/543662e4/experiments/results/cnf-opus-dec22-afternoon-review}{Archive replay and evidence counts.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

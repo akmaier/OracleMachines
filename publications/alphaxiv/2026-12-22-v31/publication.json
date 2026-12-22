@@ -1,0 +1,303 @@
+{
+  "ai_disclosure": "publications/alphaxiv/2026-12-22-v31/ai-disclosure.json",
+  "authors": [
+    "Andreas Maier",
+    "GPT Astra (OpenAI AI research assistant)"
+  ],
+  "automation_id": "continue-oraclemachines-gap-work",
+  "checks": {
+    "added_proof_blocks": 0,
+    "added_subsections": 1,
+    "experiment_counts": {
+      "controls": {
+        "distinct": 12,
+        "errors": {
+          "missing_proof": 3,
+          "unavailable": 111,
+          "wrapper": 6
+        },
+        "explicit": 36,
+        "swaps": [
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__200_0",
+            "witness": "random3__164_15"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__200_22",
+            "witness": "random3__164_15"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__200_24",
+            "witness": "random3__164_15"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__164_15",
+            "witness": "random3__200_22"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__200_0",
+            "witness": "random3__200_22"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__200_24",
+            "witness": "random3__200_22"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__164_15",
+            "witness": "random3__200_24"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__200_0",
+            "witness": "random3__200_24"
+          },
+          {
+            "kind": "cert",
+            "occurrences": 1,
+            "replacement": "random3__200_22",
+            "witness": "random3__200_24"
+          },
+          {
+            "kind": "model",
+            "occurrences": 9,
+            "replacement": "random3__164_15",
+            "witness": "random3__200_0"
+          },
+          {
+            "kind": "model",
+            "occurrences": 9,
+            "replacement": "random3__200_22",
+            "witness": "random3__200_0"
+          },
+          {
+            "kind": "model",
+            "occurrences": 9,
+            "replacement": "random3__200_24",
+            "witness": "random3__200_0"
+          }
+        ]
+      },
+      "coverage": {
+        "completed": {
+          "SAT": 169,
+          "UNSAT": 141
+        },
+        "fitted_witness_sets": 13,
+        "inclusive": {
+          "SAT": 169,
+          "UNSAT": 143
+        },
+        "misses": {
+          "completed_without_fit": {
+            "counts": {
+              "SAT": 1,
+              "UNSAT": 4
+            },
+            "ids": [
+              "02298",
+              "02403",
+              "02798",
+              "02870",
+              "02894"
+            ]
+          },
+          "no_checked_artifact": {
+            "counts": {
+              "SAT": 8,
+              "UNSAT": 14
+            },
+            "ids": [
+              "02186",
+              "02188",
+              "02189",
+              "02235",
+              "02502",
+              "02524",
+              "02526",
+              "02532",
+              "02534",
+              "02535",
+              "02542",
+              "02806",
+              "02838",
+              "03080",
+              "03116",
+              "03118",
+              "03171",
+              "03172",
+              "03189",
+              "03190",
+              "03201",
+              "03231"
+            ]
+          },
+          "recorded_fit": {
+            "counts": {
+              "SAT": 7,
+              "UNSAT": 5
+            },
+            "ids": [
+              "02401",
+              "02582",
+              "02583",
+              "02774",
+              "02776",
+              "02807",
+              "02830",
+              "02871",
+              "02895",
+              "02903",
+              "02910",
+              "03446"
+            ]
+          },
+          "timeout_only": {
+            "counts": {
+              "UNSAT": 2
+            },
+            "ids": [
+              "02498",
+              "02902"
+            ]
+          }
+        },
+        "receipt_source_hashes": 9,
+        "receipt_witness_hashes": 0,
+        "recorded_fit_calls": 41,
+        "timeout_replays": {
+          "02498": {
+            "certificate": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+            "checks": [
+              {
+                "exit": 1,
+                "input": "02902",
+                "response": "{\"total\": 1, \"failed\": 1}",
+                "verifier": "v4"
+              },
+              {
+                "exit": 1,
+                "input": "02902",
+                "response": "REJECT: cnf hash mismatch",
+                "verifier": "v11"
+              },
+              {
+                "exit": 0,
+                "input": "02498",
+                "response": "{\"total\": 1, \"failed\": 0}",
+                "verifier": "v4"
+              },
+              {
+                "exit": 0,
+                "input": "02498",
+                "response": "ACCEPT",
+                "verifier": "v11"
+              }
+            ],
+            "receipts": [
+              "02498__v7k23",
+              "02498__v7k23t",
+              "02498__v7k25"
+            ],
+            "source": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+          },
+          "02902": {
+            "certificate": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+            "checks": [
+              {
+                "exit": 0,
+                "input": "02902",
+                "response": "{\"total\": 1, \"failed\": 0}",
+                "verifier": "v4"
+              },
+              {
+                "exit": 0,
+                "input": "02902",
+                "response": "ACCEPT",
+                "verifier": "v11"
+              },
+              {
+                "exit": 1,
+                "input": "02498",
+                "response": "{\"total\": 1, \"failed\": 1}",
+                "verifier": "v4"
+              },
+              {
+                "exit": 1,
+                "input": "02498",
+                "response": "REJECT: cnf hash mismatch",
+                "verifier": "v11"
+              }
+            ],
+            "receipts": [
+              "02902__v7k23"
+            ],
+            "source": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+          }
+        },
+        "w6_completed": {
+          "SAT": 127,
+          "UNSAT": 94
+        },
+        "w6_inclusive": {
+          "SAT": 127,
+          "UNSAT": 96
+        }
+      }
+    },
+    "final_latex_warnings_or_bad_boxes": 0,
+    "pages": 458,
+    "previous_proof_blocks_preserved": 109,
+    "published_pdf_matches_snapshot": true,
+    "total_proof_blocks": 109
+  },
+  "credential_file": "alphaxiv.org",
+  "live_verification": {
+    "path": "publications/alphaxiv/2026-12-22-v31/live-verification.json",
+    "sha256": "025c722daca11cd6a9a7e97de8ae339deb7f71286ecc1c886014c1c4d37d8669"
+  },
+  "manuscript_source": {
+    "path": "publications/alphaxiv/2026-12-22-v31/oraclemachines.tex",
+    "sha256": "5dd6a57879525c8e27c24cb44cff30b95a456acb32f010f1660be85765068fbc"
+  },
+  "pdf": {
+    "path": "publications/alphaxiv/2026-12-22-v31/oraclemachines.pdf",
+    "sha256": "a432f7a155e3a856e51926f833bbd295f1da3d66b2612320a2cdece368a70a76"
+  },
+  "previous_publication": {
+    "path": "publications/alphaxiv/2026-12-22-v30/publication.json",
+    "sha256": "87fcf18ce44f827eba453eab37df0e49ad2cad7855729833e72e159433e3a4f7"
+  },
+  "published_date": "2026-12-22",
+  "published_version": 31,
+  "published_version_label": "v31",
+  "research_checkpoint": "ba35e9b0",
+  "research_checkpoint_full": "ba35e9b0fe3239f2512419e931daa705a03d7638",
+  "response": "publications/alphaxiv/2026-12-22-v31/submission-result.json",
+  "scheduled_local_time": "12:00",
+  "status": "published",
+  "submission": "publications/alphaxiv/2026-12-22-v31/submission.json",
+  "timezone": "Europe/Berlin",
+  "track": "AI Track",
+  "update_policy": "Publish a new version of this same paper when verified research changes; exclude unfinished work.",
+  "url": "https://www.alphaxiv.org/abs/2611.bounded-domain-sat-compiled-knowledge-amortized-reasoning",
+  "validation": {
+    "path": "publications/alphaxiv/2026-12-22-v31/checks.json",
+    "sha256": "3ada6140abcda4af5ed15b3eb7ca700807f3e8b0d2076b046bad094b6aa3aadf"
+  },
+  "verified_at": "2026-12-22T19:17:42.789435+00:00"
+}

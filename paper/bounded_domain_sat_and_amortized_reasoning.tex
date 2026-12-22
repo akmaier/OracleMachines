@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{543662e4}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ba35e9b0}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24577,32 +24577,62 @@ copies. These were deliberate faults. All four positive replays
 succeeded in the intact copy.
 \href{https://github.com/akmaier/OracleMachines/blob/543662e4/research/opus-results/2026-12-22-afternoon-review.md}{Omission tests and diagnostic limits.}
 
-A separate check illustrates the distinction between an answer and
-its cost. A search for the W6 input \texttt{02403} led to a December~14
+How many different mistakes did these tests catch? For each explicit
+rejection, we checked that the same verifier had accepted the same
+witness on its own input in that copy. All 36 rejections passed this
+test. Grouping by witness and replacement input gave twelve distinct
+swaps. Three model swaps each produced a rejection in nine copies.
+The nine certificate swaps produced explicit rejections only in the
+intact copy. Every rejection concerned the input digest. None tested
+a logically invalid proof paired with its correct input.
+\href{https://github.com/akmaier/OracleMachines/blob/ba35e9b0/research/opus-results/2026-12-22-evening-review.md}{Transcripts and counting rules.}
+
+\subsection{Can we verify an answer after a timeout?}
+
+A search for the W6 input \texttt{02403} led to a December~14
 archive. We matched its source and witness digests to the recorded
 trials. All nine completed records passed on their own sources, and
 all nine gave explicit mismatches on swapped sources. They cover six
 original inputs. The one UNSAT input was already in our selection.
-The five SAT inputs raise the total from 305 to 310 checked originals
-(169 SAT, 141 UNSAT), including 221 of the 3,500 W6 inputs.
+The five SAT inputs raise the total from 305 to 310 originals with
+checked answers from completed calls (169 SAT, 141 UNSAT), including
+221 of the 3,500 W6 inputs.
+\href{https://github.com/akmaier/OracleMachines/tree/543662e4/experiments/results/cnf-opus-dec22-afternoon-review}{Archive replay and evidence counts.}
+
+Four other records report timeouts. Three refer to a single
+certificate for \texttt{02498}. The fourth refers to a certificate
+for \texttt{02902}. We gave each certificate and its original input
+to two verifier entry points in isolation. Both accepted both
+certificates and rejected the exchanged inputs. The entry points
+share code. These two UNSAT answers bring the total to 312 originals
+with checked files (169 SAT, 143 UNSAT), including 223 W6 inputs.
+The records provide no evidence that either worker finished in time.
 
 \begin{center}
 \begin{tabular}{lrrr}
 \toprule
 Evidence for the 41 earlier W6 misses & SAT & UNSAT & Total \\
 \midrule
-Worker and checker together within ten seconds & 7 & 5 & 12 \\
-Checked answer without a recorded fit & 1 & 4 & 5 \\
-Outside the reviewed selection & 8 & 16 & 24 \\
+Worker and checker together within ten CPU seconds & 7 & 5 & 12 \\
+Other completed calls with a checked answer & 1 & 4 & 5 \\
+Checked answer only from a timed-out call & 0 & 2 & 2 \\
+No checked file located & 8 & 14 & 22 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Of the five additions, only \texttt{02403} was among the 41 misses.
-The worker took 4.848 seconds on that historical trial. We lack a
-checker time for the trial. The input therefore moves from the last
-row to the middle row, leaving the first row unchanged.
-\href{https://github.com/akmaier/OracleMachines/tree/543662e4/experiments/results/cnf-opus-dec22-afternoon-review}{Archive replay and evidence counts.}
+Each input appears once, in the first applicable row. For example,
+the worker on \texttt{02403} took 4.848 seconds, but its checker
+time is missing. This puts the input in the second row.
+
+The first row contains twelve inputs. By coincidence, the number of
+qualifying calls is also 41, the same as the number of earlier misses.
+Those calls refer to thirteen distinct sets of witness files because
+\texttt{02583} has two fitting models. Nine receipts contain an input
+digest. None contains a witness digest. We can match the recorded
+worker and checker times by run and call, but the link to the files
+we checked depends on a later inventory.
+\href{https://github.com/akmaier/OracleMachines/tree/ba35e9b0/experiments/results/cnf-opus-dec22-evening-review}{Timeout replays and receipt checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -1,0 +1,319 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec22-evening-review/audit.json",
+      "sha256": "d0dc91bf7c77ce31bfd2a8b6fedc88373291514ffd9dbbfc1d6acb63dfb26674"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-evening-review/audit.py",
+      "sha256": "1ad7e2549abfd523603ce9ddfca07afd993398da8c1c3b09297493e9458878d6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec14-review/w6-audit.json",
+      "sha256": "168e49ea8ccf617dc4c3e6ddd97e98890ab02af745156d8b421672e88b6b463b"
+    },
+    {
+      "path": "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz",
+      "sha256": "7357c9808e2c4fe6d2242775552d5a08d56bcfc40b2c25f207c44acc66f3dcd2"
+    },
+    {
+      "path": "experiments/results/h22-01-execution-digests/ledger.json",
+      "sha256": "62cebdd49acda016e2b54c90be8e20d6ded85d39c2c9cff784d3459ed8a62720"
+    },
+    {
+      "path": "experiments/results/i22-05-aggregate-index/index.json",
+      "sha256": "62615a6394e2df4879540297e8781f6759fc8d55d43e7bf2ed48759efd0a1bba"
+    },
+    {
+      "path": "experiments/results/k22-01-verdict-parser/verdicts.json",
+      "sha256": "31c6a19e92ec9545bb4fef4cc8e64f1c306bbaca7b3dd3311fb4853d0f11fad5"
+    },
+    {
+      "path": "experiments/results/k22-04-dec14-index/index.json",
+      "sha256": "15ccc3248d64fa99afde758957462cdf3380341171358eb196f84646fe309069"
+    },
+    {
+      "path": "experiments/results/k22-05-x251-misses/misses.json",
+      "sha256": "2414ad5fc15d85add468359f6d234fc9adabe2ac782e892360fc0e574f20ff2a"
+    },
+    {
+      "path": "experiments/results/x251-php-table/w6/run.jsonl",
+      "sha256": "095f20990b226f8a8c320d096ee18bb085c2bfc25af7991616ee89af6524b87c"
+    },
+    {
+      "path": "research/opus-results/2026-12-22-evening-review.md",
+      "sha256": "02e2296a93dbc536f1a5b1c23cc4233672a8090e37c5031795ca118a5e830d38"
+    }
+  ],
+  "experiment_counts": {
+    "controls": {
+      "distinct": 12,
+      "errors": {
+        "missing_proof": 3,
+        "unavailable": 111,
+        "wrapper": 6
+      },
+      "explicit": 36,
+      "swaps": [
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__200_0",
+          "witness": "random3__164_15"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__200_22",
+          "witness": "random3__164_15"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__200_24",
+          "witness": "random3__164_15"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__164_15",
+          "witness": "random3__200_22"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__200_0",
+          "witness": "random3__200_22"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__200_24",
+          "witness": "random3__200_22"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__164_15",
+          "witness": "random3__200_24"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__200_0",
+          "witness": "random3__200_24"
+        },
+        {
+          "kind": "cert",
+          "occurrences": 1,
+          "replacement": "random3__200_22",
+          "witness": "random3__200_24"
+        },
+        {
+          "kind": "model",
+          "occurrences": 9,
+          "replacement": "random3__164_15",
+          "witness": "random3__200_0"
+        },
+        {
+          "kind": "model",
+          "occurrences": 9,
+          "replacement": "random3__200_22",
+          "witness": "random3__200_0"
+        },
+        {
+          "kind": "model",
+          "occurrences": 9,
+          "replacement": "random3__200_24",
+          "witness": "random3__200_0"
+        }
+      ]
+    },
+    "coverage": {
+      "completed": {
+        "SAT": 169,
+        "UNSAT": 141
+      },
+      "fitted_witness_sets": 13,
+      "inclusive": {
+        "SAT": 169,
+        "UNSAT": 143
+      },
+      "misses": {
+        "completed_without_fit": {
+          "counts": {
+            "SAT": 1,
+            "UNSAT": 4
+          },
+          "ids": [
+            "02298",
+            "02403",
+            "02798",
+            "02870",
+            "02894"
+          ]
+        },
+        "no_checked_artifact": {
+          "counts": {
+            "SAT": 8,
+            "UNSAT": 14
+          },
+          "ids": [
+            "02186",
+            "02188",
+            "02189",
+            "02235",
+            "02502",
+            "02524",
+            "02526",
+            "02532",
+            "02534",
+            "02535",
+            "02542",
+            "02806",
+            "02838",
+            "03080",
+            "03116",
+            "03118",
+            "03171",
+            "03172",
+            "03189",
+            "03190",
+            "03201",
+            "03231"
+          ]
+        },
+        "recorded_fit": {
+          "counts": {
+            "SAT": 7,
+            "UNSAT": 5
+          },
+          "ids": [
+            "02401",
+            "02582",
+            "02583",
+            "02774",
+            "02776",
+            "02807",
+            "02830",
+            "02871",
+            "02895",
+            "02903",
+            "02910",
+            "03446"
+          ]
+        },
+        "timeout_only": {
+          "counts": {
+            "UNSAT": 2
+          },
+          "ids": [
+            "02498",
+            "02902"
+          ]
+        }
+      },
+      "receipt_source_hashes": 9,
+      "receipt_witness_hashes": 0,
+      "recorded_fit_calls": 41,
+      "timeout_replays": {
+        "02498": {
+          "certificate": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+          "checks": [
+            {
+              "exit": 1,
+              "input": "02902",
+              "response": "{\"total\": 1, \"failed\": 1}",
+              "verifier": "v4"
+            },
+            {
+              "exit": 1,
+              "input": "02902",
+              "response": "REJECT: cnf hash mismatch",
+              "verifier": "v11"
+            },
+            {
+              "exit": 0,
+              "input": "02498",
+              "response": "{\"total\": 1, \"failed\": 0}",
+              "verifier": "v4"
+            },
+            {
+              "exit": 0,
+              "input": "02498",
+              "response": "ACCEPT",
+              "verifier": "v11"
+            }
+          ],
+          "receipts": [
+            "02498__v7k23",
+            "02498__v7k23t",
+            "02498__v7k25"
+          ],
+          "source": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+        },
+        "02902": {
+          "certificate": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+          "checks": [
+            {
+              "exit": 0,
+              "input": "02902",
+              "response": "{\"total\": 1, \"failed\": 0}",
+              "verifier": "v4"
+            },
+            {
+              "exit": 0,
+              "input": "02902",
+              "response": "ACCEPT",
+              "verifier": "v11"
+            },
+            {
+              "exit": 1,
+              "input": "02498",
+              "response": "{\"total\": 1, \"failed\": 1}",
+              "verifier": "v4"
+            },
+            {
+              "exit": 1,
+              "input": "02498",
+              "response": "REJECT: cnf hash mismatch",
+              "verifier": "v11"
+            }
+          ],
+          "receipts": [
+            "02902__v7k23"
+          ],
+          "source": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+        }
+      },
+      "w6_completed": {
+        "SAT": 127,
+        "UNSAT": 94
+      },
+      "w6_inclusive": {
+        "SAT": 127,
+        "UNSAT": 96
+      }
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Two additional verified files from timed-out calls earn no completion or timing credit. The verifier entry points share code. Recorded fitting receipts lack witness digests. Source swaps only check input binding.",
+  "pages": 458,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "ba35e9b0fe3239f2512419e931daa705a03d7638",
+  "revised_subsections": [
+    "What does a passed negative control establish?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    449,
+    450,
+    451,
+    458
+  ]
+}

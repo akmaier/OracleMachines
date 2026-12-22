@@ -1,0 +1,670 @@
+{
+ "summary": {
+  "fixtures": 20,
+  "fixtures_as_intended": 20,
+  "json_outcomes": {
+   "accepted": 1,
+   "checker crash": 1,
+   "indeterminate": 14,
+   "invalid invocation": 2,
+   "semantic rejection": 1,
+   "signal": 1
+  },
+  "line_protocol_on_same_fixtures": {
+   "accepted": 1,
+   "checker crash": 1,
+   "invalid invocation": 2,
+   "process failure": 15,
+   "signal": 1
+  },
+  "f21_02_on_same_fixtures": {
+   "accepted": 11,
+   "checker crash": 1,
+   "checker rejection": 7,
+   "signal": 1
+  },
+  "f21_02_decisive_on_indeterminate": [
+   [
+    "malformed JSON record",
+    "accepted"
+   ],
+   [
+    "malformed summary (truncated)",
+    "accepted"
+   ],
+   [
+    "extra diagnostic line on stdout",
+    "accepted"
+   ],
+   [
+    "extra diagnostics on stderr",
+    "accepted"
+   ],
+   [
+    "contradictory: record verified, summary failed 1",
+    "checker rejection"
+   ],
+   [
+    "contradictory: record failed, summary failed 0, exit 0",
+    "accepted"
+   ],
+   [
+    "contradictory: verified true with a reason",
+    "accepted"
+   ],
+   [
+    "nonzero exit with clean acceptance",
+    "checker rejection"
+   ],
+   [
+    "exit 0 with a clean rejection",
+    "accepted"
+   ],
+   [
+    "unconventional exit 3",
+    "checker rejection"
+   ],
+   [
+    "empty output, exit 0",
+    "accepted"
+   ],
+   [
+    "empty output, exit 1",
+    "checker rejection"
+   ],
+   [
+    "summary only, no record (live)",
+    "accepted"
+   ],
+   [
+    "line protocol ACCEPT given to the JSON protocol",
+    "accepted"
+   ]
+  ],
+  "recorded_g22_02": {
+   "verify_certificate_v11: accepted": 10,
+   "verify_certificate_v4_fast: accepted (summary only)": 7
+  },
+  "real_controls": {
+   "valid certificate copy": "accepted",
+   "copy with flipped cnf_sha256": "semantic rejection",
+   "copy without its cnf": "process failure"
+  },
+  "real_controls_ok": true
+ },
+ "fixtures": [
+  {
+   "fixture": "clean acceptance",
+   "exit": 0,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "accepted",
+    "1 record(s) verified"
+   ],
+   "intended": "accepted",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": false
+  },
+  {
+   "fixture": "clean rejection",
+   "exit": 1,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": false, \"reason\": \"clause 3 is not RUP\", \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 1}\n",
+   "err": "",
+   "json_strict": [
+    "semantic rejection",
+    "clause 3 is not RUP"
+   ],
+   "intended": "semantic rejection",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 1 without a verdict line"
+   ],
+   "f21_02": "checker rejection",
+   "f21_02_decisive_but_indeterminate": false
+  },
+  {
+   "fixture": "malformed JSON record",
+   "exit": 0,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": tru\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "a stdout line is not JSON"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "malformed summary (truncated)",
+   "exit": 0,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\n{\"total\": 1, \"fai\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "a stdout line is not JSON"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"fai')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "extra diagnostic line on stdout",
+   "exit": 0,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\nwarning: slow path\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "a stdout line is not JSON"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "extra diagnostics on stderr",
+   "exit": 0,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "DeprecationWarning: x\n",
+   "json_strict": [
+    "indeterminate",
+    "stderr is not part of the protocol: DeprecationWarning: x"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "contradictory: record verified, summary failed 1",
+   "exit": 1,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 1}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "summary {'total': 1, 'failed': 1} contradicts the records (1 records, 0 not verified)"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 1 without a verdict line"
+   ],
+   "f21_02": "checker rejection",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "contradictory: record failed, summary failed 0, exit 0",
+   "exit": 0,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": false, \"reason\": \"clause 3 is not RUP\", \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "summary {'total': 1, 'failed': 0} contradicts the records (1 records, 1 not verified)"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "contradictory: verified true with a reason",
+   "exit": 0,
+   "out": "{\"certificate\": \"a\", \"verified\": true, \"reason\": \"x\", \"cpu\": 0}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "a record contradicts itself (verified vs reason)"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "nonzero exit with clean acceptance",
+   "exit": 1,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "exit 1 contradicts 0 failed record(s)"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 1 without a verdict line"
+   ],
+   "f21_02": "checker rejection",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "exit 0 with a clean rejection",
+   "exit": 0,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": false, \"reason\": \"clause 3 is not RUP\", \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 1}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "exit 0 contradicts 1 failed record(s)"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 1}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "unconventional exit 3",
+   "exit": 3,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "exit 3 contradicts 0 failed record(s)"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 3"
+   ],
+   "f21_02": "checker rejection",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "signal after clean acceptance",
+   "exit": -9,
+   "out": "{\"certificate\": \"a.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 0.1}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "signal",
+    "signal 9"
+   ],
+   "intended": "signal",
+   "ok": true,
+   "line_strict": [
+    "signal",
+    "signal 9"
+   ],
+   "f21_02": "signal",
+   "f21_02_decisive_but_indeterminate": false
+  },
+  {
+   "fixture": "empty output, exit 0",
+   "exit": 0,
+   "out": "",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "empty output, exit 0"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "empty output, exit 1",
+   "exit": 1,
+   "out": "",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "empty output, exit 1"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 1 without a verdict line"
+   ],
+   "f21_02": "checker rejection",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "summary only, no record (live)",
+   "exit": 0,
+   "out": "{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "summary without per-certificate records"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "line protocol ACCEPT given to the JSON protocol",
+   "exit": 0,
+   "out": "ACCEPT\n",
+   "err": "",
+   "json_strict": [
+    "indeterminate",
+    "a stdout line is not JSON"
+   ],
+   "intended": "indeterminate",
+   "ok": true,
+   "line_strict": [
+    "accepted",
+    "ACCEPT"
+   ],
+   "f21_02": "accepted",
+   "f21_02_decisive_but_indeterminate": true
+  },
+  {
+   "fixture": "traceback",
+   "exit": 1,
+   "out": "",
+   "err": "Traceback (most recent call last):\n  File \"x\"\nValueError: y\n",
+   "json_strict": [
+    "checker crash",
+    "ValueError: y"
+   ],
+   "intended": "checker crash",
+   "ok": true,
+   "line_strict": [
+    "checker crash",
+    "ValueError: y"
+   ],
+   "f21_02": "checker crash",
+   "f21_02_decisive_but_indeterminate": false
+  },
+  {
+   "fixture": "invalid invocation (exit 2, usage on stderr)",
+   "exit": 2,
+   "out": "",
+   "err": "usage: ...\n",
+   "json_strict": [
+    "invalid invocation",
+    "usage: ..."
+   ],
+   "intended": "invalid invocation",
+   "ok": true,
+   "line_strict": [
+    "invalid invocation",
+    "usage: ..."
+   ],
+   "f21_02": "checker rejection",
+   "f21_02_decisive_but_indeterminate": false
+  },
+  {
+   "fixture": "missing script",
+   "exit": 2,
+   "out": "",
+   "err": "/usr/local/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Pytho",
+   "json_strict": [
+    "invalid invocation",
+    "/usr/local/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Pytho"
+   ],
+   "intended": "invalid invocation",
+   "ok": true,
+   "line_strict": [
+    "invalid invocation",
+    "/usr/local/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Pytho"
+   ],
+   "f21_02": "checker rejection",
+   "f21_02_decisive_but_indeterminate": false
+  }
+ ],
+ "recorded_g22_02": [
+  {
+   "call": "02498__v7k23",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "02498__v7k23",
+   "verifier": "verify_certificate_v4_fast",
+   "rc": 0,
+   "out": "{\"total\": 1, \"failed\": 0}",
+   "classified": [
+    "accepted (summary only)",
+    "per-certificate records not retained in the recorded capture"
+   ]
+  },
+  {
+   "call": "02498__v7k23t",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "02498__v7k23t",
+   "verifier": "verify_certificate_v4_fast",
+   "rc": 0,
+   "out": "{\"total\": 1, \"failed\": 0}",
+   "classified": [
+    "accepted (summary only)",
+    "per-certificate records not retained in the recorded capture"
+   ]
+  },
+  {
+   "call": "02498__v7k25",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "02498__v7k25",
+   "verifier": "verify_certificate_v4_fast",
+   "rc": 0,
+   "out": "{\"total\": 1, \"failed\": 0}",
+   "classified": [
+    "accepted (summary only)",
+    "per-certificate records not retained in the recorded capture"
+   ]
+  },
+  {
+   "call": "02894__v7k23",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "02894__v7k23",
+   "verifier": "verify_certificate_v4_fast",
+   "rc": 0,
+   "out": "{\"total\": 1, \"failed\": 0}",
+   "classified": [
+    "accepted (summary only)",
+    "per-certificate records not retained in the recorded capture"
+   ]
+  },
+  {
+   "call": "02894__v7k23t",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "02894__v7k23t",
+   "verifier": "verify_certificate_v4_fast",
+   "rc": 0,
+   "out": "{\"total\": 1, \"failed\": 0}",
+   "classified": [
+    "accepted (summary only)",
+    "per-certificate records not retained in the recorded capture"
+   ]
+  },
+  {
+   "call": "02894__v7k25",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "02894__v7k25",
+   "verifier": "verify_certificate_v4_fast",
+   "rc": 0,
+   "out": "{\"total\": 1, \"failed\": 0}",
+   "classified": [
+    "accepted (summary only)",
+    "per-certificate records not retained in the recorded capture"
+   ]
+  },
+  {
+   "call": "02902__v7k23",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "02902__v7k23",
+   "verifier": "verify_certificate_v4_fast",
+   "rc": 0,
+   "out": "{\"total\": 1, \"failed\": 0}",
+   "classified": [
+    "accepted (summary only)",
+    "per-certificate records not retained in the recorded capture"
+   ]
+  },
+  {
+   "call": "n34_0",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "n34_1",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  },
+  {
+   "call": "n34_2",
+   "verifier": "verify_certificate_v11",
+   "rc": 0,
+   "out": "ACCEPT",
+   "classified": [
+    "accepted",
+    "ACCEPT"
+   ]
+  }
+ ],
+ "real_controls": {
+  "valid certificate copy": {
+   "exit": 0,
+   "out": "{\"certificate\": \"02894__v7k23.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 2.337}\n{\"total\": 1, \"failed\": 0}\n",
+   "err": "",
+   "json_strict": [
+    "accepted",
+    "1 record(s) verified"
+   ],
+   "line_strict": [
+    "process failure",
+    "exit 0 without the acceptance line ('{\"total\": 1, \"failed\": 0}')"
+   ]
+  },
+  "copy with flipped cnf_sha256": {
+   "exit": 1,
+   "out": "{\"certificate\": \"02894__v7k23.cert.json\", \"verified\": false, \"reason\": \"cnf hash mismatch\", \"cpu\": 0.228}\n{\"total\": 1, \"failed\": 1}\n",
+   "err": "",
+   "json_strict": [
+    "semantic rejection",
+    "cnf hash mismatch"
+   ],
+   "line_strict": [
+    "process failure",
+    "exit 1 without a verdict line"
+   ]
+  },
+  "copy without its cnf": {
+   "exit": 1,
+   "out": "{\"certificate\": \"02894__v7k23.cert.json\", \"verified\": false, \"reason\": \"error: FileNotFoundError(2, 'No such file or directory')\", \"cpu\": 0.212}\n{\"total\": 1, \"failed\": 1}\n",
+   "err": "",
+   "json_strict": [
+    "process failure",
+    "exception inside the checker reported as a failed record: error: FileNotFoundError(2, 'No such file or directory')"
+   ],
+   "line_strict": [
+    "process failure",
+    "exit 1 without a verdict line"
+   ]
+  }
+ }
+}

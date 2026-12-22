@@ -1,0 +1,189 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec22-early-review/audit.json",
+      "sha256": "4929bc006cf62dc7d8b96aed8baa9e7f9be7af9d9530d17f6b0c8045f5898648"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-early-review/audit.py",
+      "sha256": "a26640e95f120fadda8740e2b87d15c428f816a6901962d0b7f9fa1b14406735"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-early-review/portable-controls.json",
+      "sha256": "f5644bcfa749a139f68790ba5f0c13f1401c1df4e9694507509cb71537d46725"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-early-review/portable-replay.json",
+      "sha256": "9e8336ac2d4854aeb236638d596b68aa7dbffacef5041470ad0461e5e5ab081e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-early-review/verify_controls.py",
+      "sha256": "915feb5109b46ba4dd4f0483cba3ce8bdf2caa6cbc6f1167bf51ef8f0f959f3c"
+    },
+    {
+      "path": "research/opus-results/2026-12-22-early-review.md",
+      "sha256": "769f439c76d652d116728333d572b0d17b27d8834bf3448d62a83b2dd1ea2c16"
+    }
+  ],
+  "experiment_counts": {
+    "X253": {
+      "matched_reports": 1,
+      "neither_report_nor_deposited_witness": {
+        "SAT": 2,
+        "UNSAT": 12,
+        "unknown": 7
+      },
+      "replayed": {
+        "random3__164_15": false,
+        "random3__200_0": true,
+        "random3__200_22": false,
+        "random3__200_24": false
+      },
+      "reports_without_deposited_witness": 183
+    },
+    "archives": {
+      "K20_13_originals": 29,
+      "Z20_23_links": 21,
+      "earlier_misses_fitting": 12,
+      "earlier_misses_without_evidence": {
+        "SAT": 9,
+        "UNSAT": 14
+      },
+      "earlier_misses_without_fit": [
+        "02298",
+        "02798",
+        "02870",
+        "02894"
+      ],
+      "excluding_timeout_only": {
+        "W6": {
+          "SAT": 122,
+          "UNSAT": 94
+        },
+        "earlier_misses": {
+          "SAT": 7,
+          "UNSAT": 9
+        },
+        "total": {
+          "SAT": 125,
+          "UNSAT": 130
+        }
+      },
+      "including_timeout_only": {
+        "W6": {
+          "SAT": 122,
+          "UNSAT": 96
+        },
+        "earlier_misses": {
+          "SAT": 7,
+          "UNSAT": 11
+        },
+        "total": {
+          "SAT": 125,
+          "UNSAT": 132
+        }
+      },
+      "previous": {
+        "W6": {
+          "SAT": 122,
+          "UNSAT": 93
+        },
+        "earlier_misses": {
+          "SAT": 7,
+          "UNSAT": 8
+        },
+        "total": {
+          "SAT": 124,
+          "UNSAT": 96
+        }
+      },
+      "timeout_only": [
+        "02498",
+        "02902"
+      ]
+    },
+    "binding": {
+      "labels": {
+        "SAT": 9,
+        "UNSAT": 7
+      },
+      "originals": {
+        "after": 12,
+        "all": 2,
+        "json_only": 2
+      },
+      "trials": {
+        "after": 41,
+        "all": 6,
+        "json_only": 6
+      }
+    },
+    "portable": {
+      "individually_required": 29,
+      "interchangeable_pair_sizes": [
+        2,
+        2
+      ],
+      "optional_group_sizes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    "receipts": {
+      "W6_reported": {
+        "both": 3470,
+        "candidate": 3470,
+        "neither": {
+          "SAT": 12,
+          "UNSAT": 16
+        },
+        "reference": 3472,
+        "union": 3472
+      },
+      "W6_strict_worker": {
+        "both": 3469,
+        "candidate": 3470,
+        "neither": {
+          "SAT": 12,
+          "UNSAT": 16
+        },
+        "reference": 3471,
+        "union": 3472
+      },
+      "index_paths": 41,
+      "x255": {
+        "both": 176,
+        "candidate": 3,
+        "inconsistent": 1,
+        "neither": 90
+      },
+      "x259": {
+        "both": 147,
+        "candidate": 3,
+        "neither": 93,
+        "reference": 27
+      }
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Cross-trial archive counts. Two additional timeout-only inputs receive no timing credit. Only two controls have all witness bytes bound during execution. Four earlier X253 bundles verify, only one matches an AJ5 report. No common policy rate.",
+  "pages": 456,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "a9634e39d89b2d51c42daa5f1a4f1e2ffc054faa",
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    447,
+    448,
+    449,
+    456
+  ]
+}

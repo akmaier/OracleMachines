@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d2972da6}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a9634e39}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24405,8 +24405,8 @@ the initial report. All six corresponding log entries record a negative
 answer and a successful refutation check. Among the 24 files where
 neither procedure reported an answer, the manifest labels two SAT and
 twelve UNSAT. Ten have no prior label. The table counts recorded
-outcomes. We could audit the logs but could not independently replay
-the X253 witnesses. One successful worker reported 10.002 CPU seconds,
+outcomes. We could audit the logs, but AJ5 retained no witnesses for
+independent replay. One successful worker reported 10.002 CPU seconds,
 and none of the 1,248 calls recorded checker CPU. A combined budget
 claim for this panel remains open.
 \href{https://github.com/akmaier/OracleMachines/blob/d2972da6/research/opus-results/2026-12-22-midnight-review.md}{Review and limits of the timing comparison.}
@@ -24416,6 +24416,58 @@ checks. Replay still required an unlisted reference file. Adding it
 reproduced 289 acceptances and one recorded absence. Changing only
 the reference digest passed the checklist but failed replay.
 \href{https://github.com/akmaier/OracleMachines/tree/d2972da6/experiments/results/cnf-opus-dec22-midnight-review}{Recount and dependency controls.}
+
+\subsection{Which records have replayable witnesses?}
+
+The additional deposits let us check answers for 35 more original
+inputs. Four completed calls account for two distinct files, 41
+certificates for another 29, and older witnesses for four more.
+Counting each distinct input byte sequence once raises the archive
+total from 220 to 255 (125 SAT and 130 UNSAT). We exclude two
+additional inputs for which the selected deposits contain only files
+from timed-out calls. Those files pass verification, but we cannot
+establish that they were complete at the deadline.
+
+Only one of the 35 additions belongs to W6. Its worker took 9.771
+CPU seconds and its checker took 3.815. Their sum exceeds ten seconds.
+The table partitions the 41 earlier W6 misses using the available
+records. The last row uses prior labels.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Evidence for each original input & SAT & UNSAT & Total \\
+\midrule
+At least one recorded serial fit & 7 & 5 & 12 \\
+Other completed evidence & 0 & 4 & 4 \\
+Only a file from a timeout & 0 & 2 & 2 \\
+No witness in these deposits & 9 & 14 & 23 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 53 fitting calls in the original four deposits covered 16
+inputs across different trials. For all 41 calls on the 12 W6 inputs,
+we first hashed the witnesses after execution. For the four controls,
+the records contain a digest of the main file at execution. In six
+calls on the two UNSAT controls, that file merely names the separate
+proof file. We first hashed the proof file later. Only the six calls on the
+two SAT controls recorded digests of the entire witness at execution.
+\href{https://github.com/akmaier/OracleMachines/blob/a9634e39/research/opus-results/2026-12-22-early-review.md}{Review of the timing records and file identities.}
+
+On the separate X253 panel, four witnesses from older runs passed
+verification against the original input hashes. One confirms a SAT
+answer among the 184 reported by AJ5. The other three establish UNSAT
+for previously unlabelled inputs among its 24 misses. We still lack
+matching witnesses here for 79 SAT and 104 UNSAT reports. The older
+files supply no timing evidence for AJ5.
+
+We also repeated the offline check with an amended list of 31 files.
+It includes the previously missing reference file and omits an unused
+checker. For each of two pairs of interchangeable files, either member
+sufficed. All four selections reproduced the full checkout's 289
+acceptances and one missing file. Omitting either pair broke replay.
+\href{https://github.com/akmaier/OracleMachines/tree/a9634e39/experiments/results/cnf-opus-dec22-early-review}{Recount and offline replay controls.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

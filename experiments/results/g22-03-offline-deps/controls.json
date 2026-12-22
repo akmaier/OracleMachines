@@ -1,0 +1,23 @@
+{
+ "positive": {
+  "rc": 0,
+  "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\": 199, \"no file\": 1}, \"tree_unchanged\": true}",
+  "err": ""
+ },
+ "missing_expected": {
+  "rc": 1,
+  "out": "",
+  "err": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/e21-11-offline-check/expected.json'"
+ },
+ "wrong_output_digest": {
+  "rc": 1,
+  "out": "FAIL output checksum differs: 008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed",
+  "err": ""
+ },
+ "bad_gzip": {
+  "file": "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+  "rc": 1,
+  "out": "",
+  "err": "gzip.BadGzipFile: Not a gzipped file (b'th')"
+ }
+}

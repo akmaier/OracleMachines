@@ -14,7 +14,7 @@ controls (in fresh copies of the READ set): missing -- expected.json removed; wr
   failure text is kept.
 Output: experiments/results/g22-03-offline-deps/deps.json (required / merely read, each with sha256, F21-09 membership)
 and controls.json. Bytecode writes are disabled in every run (PYTHONDONTWRITEBYTECODE=1).
-Run from the repository root: python3 -m experiments.claude_g22_03_offline_deps
+Run from the repository root: python3 -m experiments.claude_g22_03_offline_deps        (then: ... joint)
 Written by Opus (Claude Opus 5.5) for todo.md task G22-03.
 """
 from concurrent.futures import ThreadPoolExecutor
@@ -164,5 +164,36 @@ def main():
     print(json.dumps(summ, indent=1))
 
 
+def joint():
+    """Addendum after the first run: leave-one-out cannot see redundancy among byte-identical files. Group the MERELY READ
+    .gz files by the digest of their decompressed bytes; then run (a) REQUIRED alone, (b) REQUIRED plus one member of
+    every group, (c) for every group, all files except that whole group. A group whose removal fails is required as a
+    group (any one member suffices); a group whose removal passes is merely read."""
+    import gzip
+    d = json.loads((OUT / 'deps.json').read_text())
+    exp = d['expected_output_sha256']
+    req = [r['path'] for r in d['required']]
+    opt = [r['path'] for r in d['merely_read']]
+    groups = {}
+    for f in opt:
+        k = sha256(gzip.decompress(Path(f).read_bytes())).hexdigest() if f.endswith('.gz') else sha256(Path(f).read_bytes()).hexdigest()
+        groups.setdefault(k, []).append(f)
+    ok_run = lambda r: r['rc'] == 0 and exp in r['out']
+    allf = req + opt
+    a = run_in_copy(req)
+    b = run_in_copy(req + [g[0] for g in groups.values()])
+    with ThreadPoolExecutor(4) as ex:
+        c = dict(zip(groups, ex.map(lambda k: run_in_copy(allf, skip=set(groups[k])), groups)))
+    res = dict(required_alone=dict(ok=ok_run(a), **a), required_plus_one_per_group=dict(ok=ok_run(b), **b),
+               groups=[dict(content_sha256=k, files=v, removing_the_group=dict(ok=ok_run(c[k]), **c[k]),
+                            status='required as a group (any one member suffices)' if not ok_run(c[k]) else 'merely read') for k, v in groups.items()])
+    res['minimal_portable_set'] = req + [g['files'][0] for g in res['groups'] if not g['removing_the_group']['ok']]
+    res['minimal_portable_set_size'] = len(res['minimal_portable_set'])
+    m = run_in_copy(res['minimal_portable_set'])
+    res['minimal_portable_set_run'] = dict(ok=ok_run(m), **m)
+    (OUT / 'joint.json').write_text(json.dumps(res, indent=1) + '\n')
+    print(json.dumps({k: v for k, v in res.items() if k != 'minimal_portable_set'}, indent=1))
+
+
 if __name__ == '__main__':
-    main()
+    joint() if sys.argv[1:] == ['joint'] else main()

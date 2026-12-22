@@ -1,0 +1,33 @@
+{
+ "traced_run": {
+  "rc": 0,
+  "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\": 199, \"no file\": 1}, \"tree_unchanged\": true}",
+  "err": ""
+ },
+ "read": 41,
+ "required": 29,
+ "merely_read": 12,
+ "positive_subset_pass": true,
+ "f21_09_listed": 31,
+ "required_not_in_f21_09": [
+  "experiments/results/e21-11-offline-check/expected.json"
+ ],
+ "f21_09_not_read": [
+  "verifier/verify_certificate_v4_fast.py"
+ ],
+ "f21_09_merely_read": [
+  "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+  "experiments/results/cnf-opus-dec17-review/evidence/37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k23.cert.json.gz"
+ ],
+ "listed_directories": {
+  ".": 0,
+  "experiments": 5,
+  "experiments/results/cnf-opus-dec17-review/evidence": 18,
+  "verifier": 9
+ },
+ "controls_fail_as_expected": {
+  "missing_expected": true,
+  "wrong_output_digest": true,
+  "bad_gzip": true
+ }
+}

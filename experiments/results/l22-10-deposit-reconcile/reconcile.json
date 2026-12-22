@@ -1,0 +1,9064 @@
+{
+ "summary": {
+  "trials": {
+   "records": 682,
+   "declarations": 601,
+   "without_declaration": 81,
+   "declarations_by_status": {
+    "unresolved": 592,
+    "resolved": 9
+   },
+   "declarations_by_file": {
+    "x127-checked.json": 283,
+    "x4.jsonl": 81,
+    "w6-audit.json": 9,
+    "maps.json": 228
+   },
+   "without_declaration_by_file_and_result": {
+    "x127-checked.json / v7 / timeout": 36,
+    "x127-checked.json / v7j / timeout": 9,
+    "x4.jsonl / blind / declined": 27,
+    "w6-audit.json / v7 / timeout": 5,
+    "w6-audit.json / v7j / timeout": 4
+   },
+   "without_declaration_controls": {
+    "None": 34,
+    "unlabelled presentation": 20,
+    "blind worker decline": 27
+   }
+  },
+  "originals": {
+   "distinct_sources": 380,
+   "with_declaration": 371,
+   "without_any_declaration": 9,
+   "located": 6,
+   "located_with_declaration": 6,
+   "unlocated_with_declaration": 365,
+   "unlocated_without_declaration": 9,
+   "located_ids": [
+    [
+     "02389"
+    ],
+    [
+     "02405"
+    ],
+    [
+     "02403"
+    ],
+    [
+     "02582"
+    ],
+    [
+     "02387"
+    ],
+    [
+     "02185"
+    ]
+   ],
+   "by_trial_count": {
+    "1": 120,
+    "2": 218,
+    "3": 42
+   },
+   "by_declaration_count": {
+    "0": 9,
+    "1": 178,
+    "2": 156,
+    "3": 37
+   }
+  },
+  "rup": {
+   "declarations": 116,
+   "by_class": {
+    "certificate declared, bytes not located": 1,
+    "certificate located, proof named and resolved": 1,
+    "kind declared, no witness digest": 114
+   },
+   "k22_07_counted_missing_proof": 115,
+   "k22_07_missing_proof_by_recheck": {
+    "certificate declared, bytes not located": 1,
+    "kind declared, no witness digest": 114
+   },
+   "distinct_sources": 79,
+   "located_certificate": [
+    {
+     "file": "x127-checked.json",
+     "id": "R_n200_15_base",
+     "arm": "v7j",
+     "source": "2d83ed2ac1c7b386f022c5f9d2041caa595bb92eabba6fe5c7172fad02d10508",
+     "control": "unlabelled presentation",
+     "truth": null,
+     "k22_07_missing": [
+      "source"
+     ],
+     "cls": "certificate located, proof named and resolved",
+     "detail": {
+      "certificate": "R_n200_15_base__v7j.cert.json",
+      "proof": "R_n200_15_base__v7j.rup",
+      "proof_sha256": "fb34571510535b50d676546c086dd3211821e05a1e89af2e40b734d9eac26385",
+      "proof_bytes": 263581,
+      "cert_cnf_sha256": "2d83ed2ac1c7b386f022c5f9d2041caa595bb92eabba6fe5c7172fad02d10508",
+      "cert_cnf_matches_declared_source": true
+     }
+    }
+   ]
+  },
+  "snapshots": [
+   {
+    "producer": "K22-06",
+    "recorded": 101128,
+    "recorded_in": "k22-06-miss-inventory/inventory.json summary.files_scanned",
+    "exclusion": "parts only",
+    "range": "924b5ec20^..696bb35dc",
+    "matching": [
+     "9be8b9335"
+    ],
+    "snapshot": "exactly one commit (9be8b9335)"
+   },
+   {
+    "producer": "K22-07",
+    "recorded": 101134,
+    "recorded_in": "k22-07-deposit-audit/audit.json summary.files_scanned",
+    "exclusion": "k22-07-deposit-audit",
+    "range": "696bb35dc^..68463d072",
+    "matching": [
+     "696bb35dc",
+     "73787336e",
+     "d7a2dbc4d"
+    ],
+    "snapshot": "3 commits with identical path sets; which one was checked out, and any uncommitted working-tree content, is not recorded"
+   },
+   {
+    "producer": "evening review (K22-07 repeat)",
+    "recorded": 101139,
+    "recorded_in": "2026-12-22-evening-review.md: nonsplit paths 101,134 -> 101,139",
+    "exclusion": "k22-07-deposit-audit",
+    "range": "d59a718d9^..d59a718d9",
+    "matching": [
+     "d59a718d9"
+    ],
+    "snapshot": "exactly one commit (d59a718d9)"
+   }
+  ]
+ },
+ "originals": [
+  {
+   "source": "001785d21da2baaee82448a1e9c50f88e67d522bc51aef77da17cba0049081ec",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_16_sat_1"
+   ]
+  },
+  {
+   "source": "007d06bee68c51187580f15732468d219fc923a52e2969561300f0536a6a17e1",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_sat_0"
+   ]
+  },
+  {
+   "source": "00afc06b68fb3d47904ce0eaa75073868fbdf0cddefc5999fe506260315eabb0",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[222] asym_un r24 s0 transposed",
+    "maps[224] asym_un r24 s1 transposed",
+    "maps[226] asym_un r24 s2 transposed"
+   ]
+  },
+  {
+   "source": "00dfa8617cadd3e71ca03ab460fee152a814965fa5f09414ad107bd918b0af0d",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[209] asym_un r12 s2 shuffled"
+   ]
+  },
+  {
+   "source": "00e1973141e6602882f3bec2395c0008972bc2c32dfb7980b6fb2a0415d97ed9",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_unsat_base"
+   ]
+  },
+  {
+   "source": "0117f85d8e34a03f5996dd570efbfd213b5a958842b212c111c50c652268c144",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_sat_base"
+   ]
+  },
+  {
+   "source": "0132c709ba64f8e5d6fd0803748e227fabcca61e7dc1eaf2a76dfb0185bad125",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[120] asym_un r4 s2 shuffled"
+   ]
+  },
+  {
+   "source": "01b53414b3e1ff5935e018ca6d7cd8f5e6c28366e660d4c36d5f69f35c15a90e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_17_base"
+   ]
+  },
+  {
+   "source": "02bea6096a9c4a35471fe6d9d4773861287191fc61a66f796f9edd684a1eaf7a",
+   "trials": 3,
+   "declarations": 1,
+   "resolved": 1,
+   "located": true,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "w6-audit.json"
+   ],
+   "controls": [],
+   "ids": [
+    "02389"
+   ]
+  },
+  {
+   "source": "02c9c3dd515b79a46a90aa7833b8470a50ba087f52c423ce1d79c6328a233346",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[205] asym_un r12 s0 shuffled"
+   ]
+  },
+  {
+   "source": "034bdc65a1061fd52e6eb59d5423e1843a4435e2941c0e12cb1137c4c8757b84",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[0] asym r4 s0 untouched"
+   ]
+  },
+  {
+   "source": "0376bc20aa4de73d5e3c560f0c8f09c8108fcfec986fc3538ee84b6535dea5e7",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[135] asym_un r16 s0 untouched"
+   ]
+  },
+  {
+   "source": "038ca0d9c34e76389b2f88c3fcc53244912e1cfea608b476eb44356f05604256",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_sat_1"
+   ]
+  },
+  {
+   "source": "04759dbf58dd4edcd2f39059f1fc60e1466f9ad6e62839276310512af5b09869",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[213] asym_un r16 s1 shuffled"
+   ]
+  },
+  {
+   "source": "04786eaba4085b4ed54dfb4369a40919b909a833032d9accdb81b3660a85c210",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_sat_0"
+   ]
+  },
+  {
+   "source": "0570bafdf46c7f923343152b0b041c3de5719d7d671924d16bfa537c93385fa7",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_unsat_2"
+   ]
+  },
+  {
+   "source": "05c469e65660c3626a42550a443c6a8b490f30c879ba351e308a2d5306bd0a27",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_unsat_1"
+   ]
+  },
+  {
+   "source": "05f4e31d763997c651d8e74e2c81024377085069d891a00d62da35c07ed13c2c",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_unsat_2"
+   ]
+  },
+  {
+   "source": "06c0f3d8494e4f09f1f1d80572df568e71e8fbe08ce91042b405d25b6bb2599b",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[29] asym r20 s0 transposed",
+    "maps[31] asym r20 s1 transposed",
+    "maps[33] asym r20 s2 transposed"
+   ]
+  },
+  {
+   "source": "071588fd8796efd35d0f307ab166714f0851aacfc7517155f4623d0124d5f62a",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[210] asym_un r16 s0 transposed",
+    "maps[212] asym_un r16 s1 transposed",
+    "maps[214] asym_un r16 s2 transposed"
+   ]
+  },
+  {
+   "source": "0746917d1c68213eb50b625f89f4bf6e1e865509ddbaf1d5af130f65c2de5834",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[23] asym r16 s0 shuffled"
+   ]
+  },
+  {
+   "source": "07f9e128a1aea8596ec61d2f4bca443b0b6862db45ca5c51c920a458ac878165",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_sat_2"
+   ]
+  },
+  {
+   "source": "08190ae7146068b986f6881c6cd86e153019e1ea9b2e0225c7687f772a23d900",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_sat_0"
+   ]
+  },
+  {
+   "source": "0a0c7ff502a154d0946e4a78bd92c3187155c0691c8e99414c843174767e35c3",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_unsat_base"
+   ]
+  },
+  {
+   "source": "0a5277ca6415e4dd217bd6d6bebdac14326a83fe5679a68fb7768929b7bf3eb1",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_unsat_0"
+   ]
+  },
+  {
+   "source": "0a9b9f38444338dec3bd21c01008e040bc51cc657897f51e60f4651aad8cab3f",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_5_base"
+   ]
+  },
+  {
+   "source": "0adf690f36fb81167a25be2f31c9f613e03cfa1b9bc2ca1eaedb7caed9155fbf",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_unsat_0"
+   ]
+  },
+  {
+   "source": "0baffbdaddce69fa9abf1acc0b370ddc551978ded57fea0cf02e997f8052c567",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[180] asym_un r20 s0 transposed",
+    "maps[182] asym_un r20 s1 transposed",
+    "maps[184] asym_un r20 s2 transposed"
+   ]
+  },
+  {
+   "source": "0bed36e92df5e16a6c843c5fbe567fcdf0c57ca373c234eb656cbec24f3560b0",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[161] asym_un r4 s2 shuffled"
+   ]
+  },
+  {
+   "source": "0c4d5c159772e2b814914ed16ee3ec16b99838ac413754da7b046f7b1c6fdcff",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_sat_1"
+   ]
+  },
+  {
+   "source": "0ca66f2f9036bee3bf3445c31523858ad340e498d91f773894bf5624b5f0d7a3",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_16_sat_2"
+   ]
+  },
+  {
+   "source": "0d327654c4339ab34b418ab3ecb485880933dc8962ea395325c7c5d227ba1347",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_16_unsat_2"
+   ]
+  },
+  {
+   "source": "0f152450bd401e51fce4f3f9f75ab16b1d8904809bd1afde8f2590dc1daa8002",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[11] asym r8 s1 shuffled"
+   ]
+  },
+  {
+   "source": "1048b54621b787945b9c4b04ada16cebf5ea02d6f4fbc6f416192cb0041527e7",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_14_base"
+   ]
+  },
+  {
+   "source": "11366f4ae2f6225122a87fa87e9b4a82d5fa32d08f1da3dfcd3ab0dfd7d340d9",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_16_sat_2"
+   ]
+  },
+  {
+   "source": "1193c09dc2e99df1003e09a87d5e8e8c2232d58961267a1ac673f69c290252c1",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[155] asym_un r24 s2 shuffled"
+   ]
+  },
+  {
+   "source": "13b832331c04a7b8d9ecd7a2eec80eac59439b46c393943726dbed3a2fd2fc61",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[198] asym_un r8 s0 transposed",
+    "maps[200] asym_un r8 s1 transposed",
+    "maps[202] asym_un r8 s2 transposed"
+   ]
+  },
+  {
+   "source": "142c232a5763e44ee48e40b78e718f3fca31a01d47beacecdccf62bce2b1f6d4",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[115] asym_un r4 s0 transposed",
+    "maps[117] asym_un r4 s1 transposed",
+    "maps[119] asym_un r4 s2 transposed"
+   ]
+  },
+  {
+   "source": "175095d07f0828e6605a5684f809d711c94af9fdb061f5e7e87d918c528dc0c3",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[47] asym r4 s2 shuffled"
+   ]
+  },
+  {
+   "source": "175cab1742ddb3ca63206f933cd752550db31879fa5baf8646c18c30bb100fb7",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[9] asym r8 s0 shuffled"
+   ]
+  },
+  {
+   "source": "1a6834c9afed760eaceae76df2222792df3cb5b8744da820ddd02539c1f50b7f",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[146] asym_un r20 s1 shuffled"
+   ]
+  },
+  {
+   "source": "1ab13e6ceaa8afaa859f5f04f4f2f0118ff75446d3eee6edd9f52c8d29afd208",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_unsat_1"
+   ]
+  },
+  {
+   "source": "1abc157361b3bf60bdf1afc14405c2f1120979753ddb77fedaa77e7edb4d8c25",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[55] asym r12 s0 shuffled"
+   ]
+  },
+  {
+   "source": "1d0b32f7a066c2787cf536716d347bf7df803370aa4b8eecb13a0a4802987fdb",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_sat_base"
+   ]
+  },
+  {
+   "source": "1d6b690e8c3117df23a6b4bf6b6b3bca27e3bf57e3cc33a7429d4dcbab66c65c",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_unsat_2"
+   ]
+  },
+  {
+   "source": "1e3d935e39102bff8714f2d4e4e7be19c3954bada64dd5745afd165fd07aaae1",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_8_unsat_1"
+   ]
+  },
+  {
+   "source": "1f26fa3ae3f3811a9467df8e5ed329f210615028597c972ff9f705dfc15ff68d",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_unsat_1"
+   ]
+  },
+  {
+   "source": "22e1a4aa60dae1da050a26dc59a5c58a6caacd4bfafae233db47b1e5d0c9e8dd",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_unsat_1"
+   ]
+  },
+  {
+   "source": "23119befb39c62203f486a0d8b08a2b20b7f3f26b4cf4667728d1c4aa9b028d8",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[116] asym_un r4 s0 shuffled"
+   ]
+  },
+  {
+   "source": "236fec582a7d1310d4531fbf9716ec65bc72bccab3a229649efde6d13226c8e7",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_unsat_2"
+   ]
+  },
+  {
+   "source": "258720a148ded90ce8fd75a1b3d67d9bbd1987e8af91e9c800dafc111f0879b4",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_sat_0"
+   ]
+  },
+  {
+   "source": "26b4f2a4f385541e856307f3be3db6315e03648470a6daa6857c1ce264dbd075",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_32_unsat_2"
+   ]
+  },
+  {
+   "source": "2794944697dcfe37f5b1e93160614cb9b909cad5aa533c794a33b153c6d57c49",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_sat_1"
+   ]
+  },
+  {
+   "source": "28663fc5d2e11ae645b720b08c524587821fd461424b056da8f7dd728aef5b7e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_unsat_base"
+   ]
+  },
+  {
+   "source": "28703145d4e4dc9da42e861b2d0841435b36065d1888e01f240b4bdbaa34575e",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[175] asym_un r16 s0 shuffled"
+   ]
+  },
+  {
+   "source": "2954ad4275397531dcdbba4214f91e139bc0b735b75a1a123e8fc6f8d04af9f3",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[18] asym r12 s1 shuffled"
+   ]
+  },
+  {
+   "source": "2aa35d7ee74c31b064a6f1cb57c7d6a1531e4ddda367b0ce8c2ebf7d169bc7a6",
+   "trials": 3,
+   "declarations": 1,
+   "resolved": 1,
+   "located": true,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "w6-audit.json"
+   ],
+   "controls": [],
+   "ids": [
+    "02405"
+   ]
+  },
+  {
+   "source": "2abd2851ae251aa739b846b3c895a6aa51918a9b2fb2cdecc858ba568a443aee",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_sat_base"
+   ]
+  },
+  {
+   "source": "2b05780b04614ce42fdf5d7973a2bde00f81098133b637395de3f0a6d462666c",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[122] asym_un r8 s0 transposed",
+    "maps[124] asym_un r8 s1 transposed",
+    "maps[126] asym_un r8 s2 transposed"
+   ]
+  },
+  {
+   "source": "2b33e82e975e969dacd0a892b4d65b0e7b621423fa0a51981c54d2f106dd0688",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_32_sat_2"
+   ]
+  },
+  {
+   "source": "2c309e2cecfde07c22b288331181a8afa7d0c1e65c57a0bb1918b4e084510c13",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_sat_base"
+   ]
+  },
+  {
+   "source": "2c5d2300e847450e3c0e1e25e715f45fb458740f0f2626a243fd0bb78b164a36",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_8_unsat_1"
+   ]
+  },
+  {
+   "source": "2d83ed2ac1c7b386f022c5f9d2041caa595bb92eabba6fe5c7172fad02d10508",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_15_base"
+   ]
+  },
+  {
+   "source": "2dbfa1660674160b9a2a92e175e02e0bd6f83ddb7ee1fdc7d69534a5dc52910a",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_unsat_0"
+   ]
+  },
+  {
+   "source": "2dd68471ab7d6c15f4a2ea9efec09d326029dff0e5fd2554afbb30a9ae733f6b",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_8_sat_1"
+   ]
+  },
+  {
+   "source": "2f1ff6269660ec390c2d266b90417500d9b5a4dcf30c163723632e3d0e5d721d",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_16_sat_0"
+   ]
+  },
+  {
+   "source": "2f9f7f36df9baf7a82c1d7f3b738a1959cccf2b1d0a4a91ce5912aa0a0edccad",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_sat_base"
+   ]
+  },
+  {
+   "source": "2fb2bb7e8e9f5ad4b0ce5076aafab7ef5c847f66a2ab9505ed536641533ec57f",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[181] asym_un r20 s0 shuffled"
+   ]
+  },
+  {
+   "source": "31e6ce1852721a9c5e86f983b02eb2bd492ae8a8cc95cb5ab3ee92a1ca5c62dc",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_sat_1"
+   ]
+  },
+  {
+   "source": "32448b219362b8b5ed44516453d2c423ef608c9731fa87a529b3c07c2ea9c534",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_unsat_1"
+   ]
+  },
+  {
+   "source": "32720ddf644e3e7ae63021dc15ecac25d13a293ceda21ecc34e33426f261dc21",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[193] asym_un r4 s0 shuffled"
+   ]
+  },
+  {
+   "source": "34045ab1758e46dd00e2b1bdd906fc501df1381a5c6fa78a6712877cd4967bd1",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_8_sat_2"
+   ]
+  },
+  {
+   "source": "341ce3e2839a759efd017221bc28be1aadc2880b48e836a2c1dd80d24d7d5bd4",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_8_sat_0"
+   ]
+  },
+  {
+   "source": "349c83b39ea7ae348dec9d33e6858476ac6fe14da04a8eb2bd22e64fa7b86222",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_unsat_0"
+   ]
+  },
+  {
+   "source": "3597e1f0e6a16725311f3115a465e7fc3923f300dc7ae726355a9a257e7f0341",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[65] asym r16 s2 shuffled"
+   ]
+  },
+  {
+   "source": "36f191a6b6971b083a706051633077b087f3f1cdf377871975163cc1d493b469",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_16_unsat_1"
+   ]
+  },
+  {
+   "source": "376190e21d05c1d3370c1d46f186f3e675f20b64b86eb8a259fb4fb92ab1731d",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[84] asym r8 s0 transposed",
+    "maps[86] asym r8 s1 transposed",
+    "maps[88] asym r8 s2 transposed"
+   ]
+  },
+  {
+   "source": "38408cceb8d2109c7686d23f89823e383bbec49250f0d58939656dc9beb8cdb5",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[157] asym_un r4 s0 shuffled"
+   ]
+  },
+  {
+   "source": "388d2092aca05180c998ee8dfbe356bbe8d363a9f08dd26b9c10cbae0180b1a3",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[163] asym_un r8 s0 shuffled"
+   ]
+  },
+  {
+   "source": "389adb141dbdb18e5939302be37c5a424deeac2b49a312a23fa53392d75bfefe",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_11_base"
+   ]
+  },
+  {
+   "source": "38a5de2b539fc1d216a8d81ee000cde8a4d1eecdfe6d8fe966e7d23a2fff9bc3",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_unsat_1"
+   ]
+  },
+  {
+   "source": "38e58e61f50450e37cf43e9ad3998823481a7775733046266183d838c006838f",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_10_base"
+   ]
+  },
+  {
+   "source": "397fdda79cc7ae0506227ad9390a9781b6378dcf1145060427f3d780805571c9",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_unsat_2"
+   ]
+  },
+  {
+   "source": "39873bc012afd1921b0e2e7a707ac7d6cd80b1641e7e70e84828d78d97cdff76",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_32_unsat_1"
+   ]
+  },
+  {
+   "source": "39c6aee2ef26222f18021a7c455b850a666479b7b9831bf65e44aa2c04825e4c",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[7] asym r8 s0 untouched"
+   ]
+  },
+  {
+   "source": "3b847eb06af2cf0be78cb30e9836df93438bbebdd915e5648ffff17f629b4593",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[113] asym r24 s2 shuffled"
+   ]
+  },
+  {
+   "source": "3bb7800bccd54602d37d2dccc9ea96944c47f7134eb8687d7c45e76c5ab28132",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_unsat_0"
+   ]
+  },
+  {
+   "source": "3c9e764f900335e1715be959bf8c85de768e3f721583011246a9c1a67e59360d",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_unsat_0"
+   ]
+  },
+  {
+   "source": "3cef3596c17bd92c8ab86fa43591949f11430867bf056d5fc8f57bb1da27a786",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_unsat_base"
+   ]
+  },
+  {
+   "source": "3f0f2962d025baa6cfcb0a210b14114286c6f1eef7d2aa1331f7f48135cba358",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[60] asym r16 s0 transposed",
+    "maps[62] asym r16 s1 transposed",
+    "maps[64] asym r16 s2 transposed"
+   ]
+  },
+  {
+   "source": "403c34f7c60a95750e3388edc5182a17990c062f11049eec7a2f032e1036a344",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_unsat_base"
+   ]
+  },
+  {
+   "source": "42441403ea0c62097254e9e8bda2dd942d2c82596b8dfb80d88f7a082f242b7e",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[73] asym r24 s0 shuffled"
+   ]
+  },
+  {
+   "source": "42928e388c2bb9f503c613ec4580bc7d6abe19f03ab33f8671c68a7d60dc4218",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[21] asym r16 s0 untouched"
+   ]
+  },
+  {
+   "source": "42c526b823b2771c3f71146c02d59f59000b4f4559fb6816f01992b7893913b7",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_unsat_base"
+   ]
+  },
+  {
+   "source": "43a4149db319594d31c73179a4e82d840ad0e1a291e7d0553097fd40bc4e2bb5",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_sat_2"
+   ]
+  },
+  {
+   "source": "43ca5f75863e8d504bd231f66b14ec9768e48ab16fbb36d510333a50812920d8",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_19_base"
+   ]
+  },
+  {
+   "source": "44e5f4597082a242234a1791eeaebd259d739e6b4d4e2e0553f64d6577894bff",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_unsat_1"
+   ]
+  },
+  {
+   "source": "45a23b22449dea15d0d9363b6e3f2fb06fb768de780cfa0bd49ba17365d6b7dc",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_0_base"
+   ]
+  },
+  {
+   "source": "46421ded63a629d8863f5c048ac12cdfe78d6ec0c0c4553fcf262bd89eca7158",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[39] asym r24 s1 shuffled"
+   ]
+  },
+  {
+   "source": "48aad18168285abf43326039009ab00c015cf249003a744f21889cd97624952b",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[27] asym r16 s2 shuffled"
+   ]
+  },
+  {
+   "source": "491fa81cb97a6693dad8a082fbe74747b6fb906f18f530e87be0f50ae0855e91",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_unsat_2"
+   ]
+  },
+  {
+   "source": "4940ca92d4557fb231217d9f27e024cdece6dbc2c0f32d3d78f4a10fa8c035bc",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[75] asym r24 s1 shuffled"
+   ]
+  },
+  {
+   "source": "494fcb66bf342a664e5e7d683cdc6023c016f26e0ec374a2fe86872e81fed3e5",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_sat_base"
+   ]
+  },
+  {
+   "source": "4ac3a6cb5ff0605ac4e61085492b922ed9b6ce42456798b658d4cef2c83e3770",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[85] asym r8 s0 shuffled"
+   ]
+  },
+  {
+   "source": "4acf1ad223a34c6b7eeb9a512abd287d5a50ac735e2ad59fc7da42c48e19320c",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_16_unsat_1"
+   ]
+  },
+  {
+   "source": "4bcb4b2e327aba659555b385c319b1ff2c78d73a8652cc06922f09f275a61dfa",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_unsat_2"
+   ]
+  },
+  {
+   "source": "4d8ab50df0e0b200c9a56bf016a1dd9d602edb924c7a3f2a014d9f6e48171c8f",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_32_unsat_1"
+   ]
+  },
+  {
+   "source": "4de92fe995ff156a5e57eea91b6e68bbbd6793b4dbe106bbca538f9dd96b5270",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[37] asym r24 s0 shuffled"
+   ]
+  },
+  {
+   "source": "501637969550503c1f9c08fd87a1764136aaee845b8585110a7f2e6c7c803dad",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_sat_2"
+   ]
+  },
+  {
+   "source": "517959a55f899186a9cbded6d39e2828fdafba4804a632a2d2112a8dd560e238",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[201] asym_un r8 s1 shuffled"
+   ]
+  },
+  {
+   "source": "51be895fe215faddfb8d925286d01dcaf21c082885a95e5ad105230ef2a16005",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_16_sat_1"
+   ]
+  },
+  {
+   "source": "52272c00a97f3ff39dca990260ece3a999f2438e137809a43e37c361d079daff",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_7_base"
+   ]
+  },
+  {
+   "source": "54a06f854665adf4f70aa9176958257939bc8113e18d5fca9ad76d87e1b31e0a",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_unsat_1"
+   ]
+  },
+  {
+   "source": "54afd5fc569203948d58d92b47486738decf469212fb2072ef5ee3f33941413e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_32_unsat_0"
+   ]
+  },
+  {
+   "source": "55a6e26e74812666f042cb47ab927346df0b691903ba61c80d75ccbf0a3a7130",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_sat_base"
+   ]
+  },
+  {
+   "source": "55d12c299fe860ed098116c44491e53365a23309c54efd5866dcd44db009f7d1",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_8_unsat_2"
+   ]
+  },
+  {
+   "source": "56511379a54289c3e902a8717a546331f644d9562e7199cd2a90181f2255a8a3",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[43] asym r4 s0 shuffled"
+   ]
+  },
+  {
+   "source": "5696916b6c579fdaa2151d718a45c076ce05b14a85cab0ff1206b1610857165e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_sat_0"
+   ]
+  },
+  {
+   "source": "5719154b90037e2cb47c168d217f511f78c5891a27d2f7da8607f3f61efc60b6",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_unsat_0"
+   ]
+  },
+  {
+   "source": "57254305eec2bfcf700e1232add6b9e107aaf58d08c567eb1583f92ad9f8119a",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_32_unsat_2"
+   ]
+  },
+  {
+   "source": "578aa5009502d11c6a3a3cda75b074c45213f5d9643c768697f0d7332186c5be",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_sat_2"
+   ]
+  },
+  {
+   "source": "583f4dcf8b24307786077838902282fff5dca8fba1054c9d6cf0c5bfc5c25ca8",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[192] asym_un r4 s0 transposed",
+    "maps[194] asym_un r4 s1 transposed",
+    "maps[196] asym_un r4 s2 transposed"
+   ]
+  },
+  {
+   "source": "58ce26c6dde4d2d1d170a49d577ada9758bb7d6a1390728817cba930bc390a7b",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[125] asym_un r8 s1 shuffled"
+   ]
+  },
+  {
+   "source": "58ed865f7cc4f16256ebb908cfc31dbfb613063426bdc23041fb6f6f22d9846a",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[165] asym_un r8 s1 shuffled"
+   ]
+  },
+  {
+   "source": "5a66850cfb0eb771e529ff0f4f2ef245a390e4cc951800e52843a09bb2320783",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[83] asym r4 s2 shuffled"
+   ]
+  },
+  {
+   "source": "5b14e4fa68fbd5652ecee33a9d1550150ab2d031255f614133a4c1aec5133c0b",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_32_sat_0"
+   ]
+  },
+  {
+   "source": "5b20848d6ac98cc5950c127fdd9aad2213b9de59af04bb851bf96931f46d67b2",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[171] asym_un r12 s1 shuffled"
+   ]
+  },
+  {
+   "source": "5b603bf993d21b427b0a6bbe8287ce138f8d4a9439c76abc253631660fc95786",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_16_unsat_0"
+   ]
+  },
+  {
+   "source": "5b8fd609ce6e4c3ee7d3f1107d8dd5c96dcc3c5666f5b41200e39cc74bd74a9c",
+   "trials": 3,
+   "declarations": 1,
+   "resolved": 1,
+   "located": true,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "w6-audit.json"
+   ],
+   "controls": [],
+   "ids": [
+    "02403"
+   ]
+  },
+  {
+   "source": "5ca457766818c2b5f67af415ee980c1d71ad06debc46ab20530d2e3a2091bf99",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_8_unsat_0"
+   ]
+  },
+  {
+   "source": "5f2465d285e2f95766b78affa9edc86081058708f30ced6849b6f7bbba32cfac",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[36] asym r24 s0 transposed",
+    "maps[38] asym r24 s1 transposed",
+    "maps[40] asym r24 s2 transposed"
+   ]
+  },
+  {
+   "source": "5fbe0ba2bb281e233904e6f31baf8566d12639ac04f8ece5f06a0ed64bdbbc64",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_unsat_1"
+   ]
+  },
+  {
+   "source": "5ffbb172ce080028848cb0f422a1ebe6b866e85b5d86eca436a72b485cad2ebc",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[63] asym r16 s1 shuffled"
+   ]
+  },
+  {
+   "source": "606b16089976119ad779cb44edb746beb946c5c5db5b8a7e5f3142913efea41c",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_sat_base"
+   ]
+  },
+  {
+   "source": "61696e2c3d9b817305403e9a693fb76c82aedbdc5d247b6d2b87e74bca902d46",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_unsat_1"
+   ]
+  },
+  {
+   "source": "618fee349f798266c48b8d9ddf65f67b09ed6610bbe6308f865302cf5a8fc902",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_32_unsat_2"
+   ]
+  },
+  {
+   "source": "6264550cbcbc4bbe0828319d56890e18744fe1f20ad7a27e522c37f787d652f4",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_unsat_2"
+   ]
+  },
+  {
+   "source": "632a0028bc7740ec70edcd15572ab5f94b193d568db8600e0f766fc7a11cbdb3",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_sat_1"
+   ]
+  },
+  {
+   "source": "6350ba181e6c93a7d18171b3965d3e07c3db3453cf135f8f996c551303d9ab87",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[59] asym r12 s2 shuffled"
+   ]
+  },
+  {
+   "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 3,
+   "located": true,
+   "kinds": {
+    "certificate": 3
+   },
+   "files": [
+    "w6-audit.json"
+   ],
+   "controls": [],
+   "ids": [
+    "02582"
+   ]
+  },
+  {
+   "source": "63d4442f068063f84ea3aa9a55b8742c450b0820b32ab58689582067294dc2b7",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_unsat_0"
+   ]
+  },
+  {
+   "source": "64a28c0a22500d038aa92df9c7fb9ccad9a2a6f14a2dbbe5188f347b89267301",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_sat_1"
+   ]
+  },
+  {
+   "source": "64bc2a5fec02543bc2da578af9c7239c00641f19018cd223979ed214b07387c1",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[211] asym_un r16 s0 shuffled"
+   ]
+  },
+  {
+   "source": "651ff2f3705900daad8b39759854084ed501cc44c09b858d32771fa428cd96e0",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_sat_0"
+   ]
+  },
+  {
+   "source": "65b550f785239f36cd36a3589aef40a2cf3861e0f41b3c0c8cc472ac921fad22",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[189] asym_un r24 s1 shuffled"
+   ]
+  },
+  {
+   "source": "65e545a4a949e8c449d02662ac4d675a93c05aa95a5fb07ba0a7d08b830c5f0f",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_1_base"
+   ]
+  },
+  {
+   "source": "669556c84381d85eebe2826d2b2607f2f3740f6dff8ad2598c0801b668dc1768",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[53] asym r8 s2 shuffled"
+   ]
+  },
+  {
+   "source": "66e8d7b521afca10127281685dbef486bc5d1648f7d63551e802c7caa5fb519c",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_16_sat_0"
+   ]
+  },
+  {
+   "source": "670c24f92e0810afc50da75521cf2f7e38b7e308d31e88c64aeac806e10449ff",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[101] asym r16 s2 shuffled"
+   ]
+  },
+  {
+   "source": "673269bbffab286fdca887e7fc98430f522ec7012a24949993af45cec19d8f21",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_unsat_base"
+   ]
+  },
+  {
+   "source": "685314658836e0f274c1f71786e3b0738d91b7684fb4422e118d8922d484ff82",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[61] asym r16 s0 shuffled"
+   ]
+  },
+  {
+   "source": "687dbc83ccfaa409eebd5589139ffa72722814c97f72882f4f7b8a37861403a8",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[4] asym r4 s1 shuffled"
+   ]
+  },
+  {
+   "source": "691cab4c469f3fc3800b0fd09ef26d583ad2b26778004757919b6bdb316280cd",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_unsat_2"
+   ]
+  },
+  {
+   "source": "69cc631ce4a531cd036870d57f7252079373eb488c453331cc1b9e6390b71adf",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_sat_base"
+   ]
+  },
+  {
+   "source": "6b04531bf513ee5b775a6c3aa0d3e578c11d5857dd45b6d58f649bdd72293154",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_unsat_0"
+   ]
+  },
+  {
+   "source": "6b6fb1329a8155e5c4609f3f53ffebff31c9a08257c139fcfbc5b1d28b4ac12f",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_sat_0"
+   ]
+  },
+  {
+   "source": "6bdad18ea837ae695fd0fba83987473484f7ac3e77b9f428787dd032a6016011",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[128] asym_un r12 s0 untouched"
+   ]
+  },
+  {
+   "source": "6c9278d3f2d5c32d2698d9b0e013252246f04727c795223256f0252a91d8593b",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[185] asym_un r20 s2 shuffled"
+   ]
+  },
+  {
+   "source": "6cb1ab8bbd8f668ffeb6efdba0b63657230bbd7587de67604ac2b1dec3ddc539",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[186] asym_un r24 s0 transposed",
+    "maps[188] asym_un r24 s1 transposed",
+    "maps[190] asym_un r24 s2 transposed"
+   ]
+  },
+  {
+   "source": "6cda563ca79730932d1726ab89dbbd2d64101d2c48a49417413e90ddb3be906d",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[132] asym_un r12 s1 shuffled"
+   ]
+  },
+  {
+   "source": "6cef7a4b8fb0ec3d1abf0e291721492a6d75d64a92da627863085bb4ce7477fe",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_8_unsat_0"
+   ]
+  },
+  {
+   "source": "6d84d831c6380b18d1bfe54362919a36e4dda2682af298d9467cbb35e2adafd8",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[219] asym_un r20 s1 shuffled"
+   ]
+  },
+  {
+   "source": "6e2b3bf6473fa94cc5a6d3d180c96fa17e43386ec98a8d9e889aadae07c76465",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[67] asym r20 s0 shuffled"
+   ]
+  },
+  {
+   "source": "6eb4aaa16ef46e29a18f5da78aae8e1918aff9add8a22aea1b09affd309ac3fd",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_unsat_base"
+   ]
+  },
+  {
+   "source": "6eff4efd8cf7f12be2ebbc1b7b73141c050e421630f03fc7381327a3af8b6763",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[1] asym r4 s0 transposed",
+    "maps[3] asym r4 s1 transposed",
+    "maps[5] asym r4 s2 transposed"
+   ]
+  },
+  {
+   "source": "70d8c1b7302bc373dc1c47f64b0377d9ffaa872b25aae92bf2c2e0a8a82c59f3",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_unsat_1"
+   ]
+  },
+  {
+   "source": "71bb86e75316ab87530c313e2943333fb52798f5f06ca2b15639ee24a941a4f4",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[41] asym r24 s2 shuffled"
+   ]
+  },
+  {
+   "source": "71f66b1fe45652b0d9fc067a1d324541fabfe3ae5afed654aed371e2751ca7ea",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_unsat_2"
+   ]
+  },
+  {
+   "source": "7247d571208eae0e7a407a847ca3ce49f324742a1df58629b63c62536c1cae89",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[22] asym r16 s0 transposed",
+    "maps[24] asym r16 s1 transposed",
+    "maps[26] asym r16 s2 transposed"
+   ]
+  },
+  {
+   "source": "72769676a815ef712333c56206ef4ad1893af16523345f25ff9126730f490188",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_unsat_0"
+   ]
+  },
+  {
+   "source": "729b43365039e275e5372fe1e1b1db124b47bd5c4eaedc4c8c3b78e2b7454afc",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[13] asym r8 s2 shuffled"
+   ]
+  },
+  {
+   "source": "72ce8e592cda166b9ab63b8fa9dd26d8ba1179ce7f4d5029ef295fe9bc910e0e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_unsat_base"
+   ]
+  },
+  {
+   "source": "73aee946c90489c42f04f7410508f5774de3d6922a845752f4d060676907a1f2",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[49] asym r8 s0 shuffled"
+   ]
+  },
+  {
+   "source": "73c1add2987fbc51ee64e729eef919d7c9fce7d955ba258a03fc841b10736586",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[204] asym_un r12 s0 transposed",
+    "maps[206] asym_un r12 s1 transposed",
+    "maps[208] asym_un r12 s2 transposed"
+   ]
+  },
+  {
+   "source": "73fff553e9e3d47dfaebb3ad589e2c38973ad4f4f4413516d129188a019a5215",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[100] asym r16 s2 transposed",
+    "maps[96] asym r16 s0 transposed",
+    "maps[98] asym r16 s1 transposed"
+   ]
+  },
+  {
+   "source": "75a8a70a381efccb195b995168da70a5229ebc17586824b7ff1647a97e84ead5",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_sat_base"
+   ]
+  },
+  {
+   "source": "75d3ed1e198e0ba04cadcc221ce1943cebb90dbdb5ba0dcb2646647b6e5848d7",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_unsat_2"
+   ]
+  },
+  {
+   "source": "761bce8cd6fe930b172b2ec26e0be282f460543bb9ffab9a759cc46e3f67daa7",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_32_sat_1"
+   ]
+  },
+  {
+   "source": "76b511091e53f2f51dd8c50951fe7dcc4081cebe08a1b0b5853de4b69dbb3e18",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_sat_base"
+   ]
+  },
+  {
+   "source": "7769c2f59b3a2f74d563515f2314d17088b3ebfb8c3039399e9fa774b1c155f9",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[103] asym r20 s0 shuffled"
+   ]
+  },
+  {
+   "source": "7783c410e4f3cfa6e6b0c0d55953a1e33685b0f2e21a4b42a9d2e818fdce762d",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_sat_0"
+   ]
+  },
+  {
+   "source": "78612b110c89b2aea9cea82973699f58c1798d6ccf1b8de7bbf1a9ed2eb65769",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_16_base"
+   ]
+  },
+  {
+   "source": "7894e64767cce00abb57f0be15d52a82e09d59f773ec989a5be1836d6e927604",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[51] asym r8 s1 shuffled"
+   ]
+  },
+  {
+   "source": "78e3734b8f791b58f42091fc08eb7b599b66c4f8eda4fda43e51c71d94b5c331",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_sat_2"
+   ]
+  },
+  {
+   "source": "7966fc8eed93572413ac420c3917d20b61cea99270d50bb17c054ce9bc7f0503",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_unsat_base"
+   ]
+  },
+  {
+   "source": "7bc39b0d01320b745be6d1ad378a1d9b7c23baff482463f4b43c8a1e5ced7e43",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[54] asym r12 s0 transposed",
+    "maps[56] asym r12 s1 transposed",
+    "maps[58] asym r12 s2 transposed"
+   ]
+  },
+  {
+   "source": "7c241c054c7888b562ea35e8d52c61d482a19ff3a87bfa5663ec0a3948bf1bbd",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[77] asym r24 s2 shuffled"
+   ]
+  },
+  {
+   "source": "7d3908fca8d0281edb3927f20210220cac3e9ef485c653275989a84565ec8855",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[177] asym_un r16 s1 shuffled"
+   ]
+  },
+  {
+   "source": "7daeebbd177a0bf4c4085c0c2644826474120d1e67698072d0efd9f7b78adb58",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[207] asym_un r12 s1 shuffled"
+   ]
+  },
+  {
+   "source": "7dfc50904d3e965b77c3c835b885986028c868a7dbbb5d015aa6f8974602d843",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[45] asym r4 s1 shuffled"
+   ]
+  },
+  {
+   "source": "7f07103385b3e25ac9cb478de7b043be8ef7ccbaf6a318eff810c839a3eb9aa1",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_unsat_base"
+   ]
+  },
+  {
+   "source": "7f0e8178d9a472d00d5602ca6edd7da5cbf426e8b92977c681267a7c17599cc7",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[48] asym r8 s0 transposed",
+    "maps[50] asym r8 s1 transposed",
+    "maps[52] asym r8 s2 transposed"
+   ]
+  },
+  {
+   "source": "7f6da9692aaedc79ef1a5a7caa41d1d473d1ca075e1a8feb81df62e2be71b8ce",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_sat_0"
+   ]
+  },
+  {
+   "source": "7fe08437b046aa3b00e50cf83ec86d59053dcb566e5b99364b2988dae3cbb79f",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[136] asym_un r16 s0 transposed",
+    "maps[138] asym_un r16 s1 transposed",
+    "maps[140] asym_un r16 s2 transposed"
+   ]
+  },
+  {
+   "source": "80a32eaf6622e24c782cfdc4e334eb96663610f9d621d241fdb62788c307c265",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_sat_1"
+   ]
+  },
+  {
+   "source": "80b8f6f67c18d47fcdc224f7c6c7a5d5063ad0ea82b403e9b9f8f973d3e8caed",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[28] asym r20 s0 untouched"
+   ]
+  },
+  {
+   "source": "817903b3545c5841c361ead101009e08903bed1ed741799616e0cfbd774e4b96",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_unsat_0"
+   ]
+  },
+  {
+   "source": "82898401d49826bad0a130306dd53cac8b76182ba29bd5da1166356041f3bdde",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[66] asym r20 s0 transposed",
+    "maps[68] asym r20 s1 transposed",
+    "maps[70] asym r20 s2 transposed"
+   ]
+  },
+  {
+   "source": "8314be2e1b1898414c8262753a5be909d891279fd34fca36f0cb2ff21a0ced47",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_unsat_2"
+   ]
+  },
+  {
+   "source": "8319c78a21d3e493c22b17b270112bb05563a61ae4229d205c0962ec3b7c11ff",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_sat_2"
+   ]
+  },
+  {
+   "source": "83ded309133d794b9c51b7ee03fef5c84c62655603adfa8a0bae55b050204c7e",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[150] asym_un r24 s0 transposed",
+    "maps[152] asym_un r24 s1 transposed",
+    "maps[154] asym_un r24 s2 transposed"
+   ]
+  },
+  {
+   "source": "8459ffb17fc91c7d822f5d44344ca92a538aadeae8e432f0fcf22504f80b1dda",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[144] asym_un r20 s0 shuffled"
+   ]
+  },
+  {
+   "source": "8574e4544c67ecbb5b4bdc4abc078512cb3bcbe52e5e4150c1e91d27d4e791ad",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_4_base"
+   ]
+  },
+  {
+   "source": "86d89c7bc4e047a6965f83d8c44f37cd6781bc9b1b45eb5c0814fef1ef04f3ad",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[95] asym r12 s2 shuffled"
+   ]
+  },
+  {
+   "source": "87e48160f1e1bc0a65c411f0ee0fb1a5789631a69bf95faf2f4101657bbc25da",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[6] asym r4 s2 shuffled"
+   ]
+  },
+  {
+   "source": "87f23cfde8cd58b0d30233319aac306c570b024ce1329f376223aa30ffb6a308",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_8_unsat_2"
+   ]
+  },
+  {
+   "source": "883bfc09d645bc8638f9300425563460021a2a619e5a3e1ab22e33b4e630fe6d",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[91] asym r12 s0 shuffled"
+   ]
+  },
+  {
+   "source": "885141ec572dd6d0bd79e50f4a3c62488c4f64256eb6e06061d7ca81a7bbf1f9",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_16_unsat_0"
+   ]
+  },
+  {
+   "source": "891951b826160a301f31f077b1fe40f53d10bfb828e4239dc3c0ec0337cb708e",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[102] asym r20 s0 transposed",
+    "maps[104] asym r20 s1 transposed",
+    "maps[106] asym r20 s2 transposed"
+   ]
+  },
+  {
+   "source": "899f7f4f97a20d9510fba373f16d0863a58070bdfc5f6297c569a63e1b08c885",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[156] asym_un r4 s0 transposed",
+    "maps[158] asym_un r4 s1 transposed",
+    "maps[160] asym_un r4 s2 transposed"
+   ]
+  },
+  {
+   "source": "8a383a0dd7860c08261778667df1116ef8479f29b492a60bce228cfbb45cedbb",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[10] asym r8 s1 transposed",
+    "maps[12] asym r8 s2 transposed",
+    "maps[8] asym r8 s0 transposed"
+   ]
+  },
+  {
+   "source": "8bfd81e805ca1b13ca3f6046a41dfba018758b3c10de9919a8426cebc5e97738",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_unsat_1"
+   ]
+  },
+  {
+   "source": "8c7a24897bde2212247d48fd37f8d844aac5f4a8f66627ce213655bb13fced00",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_8_base"
+   ]
+  },
+  {
+   "source": "8c9acc5aa56e629941be49f45e555a67159ba8635301f9bb910a1aaa7067fba4",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_unsat_0"
+   ]
+  },
+  {
+   "source": "8caa3c9ebd4e193824fd03bd79992d7fedb23bd8eac78637d4c5c2d378a3009d",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_sat_base"
+   ]
+  },
+  {
+   "source": "8d27652857365fc2013411c8301a55d64111598223632d907250e83daf11218b",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_sat_0"
+   ]
+  },
+  {
+   "source": "8d8b2eaad1f5b954b24a556c3e1461576fd0257236d7fe2410fac9a527aa2bdf",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_sat_1"
+   ]
+  },
+  {
+   "source": "8ef68198816dbe35323f3301975c0b0514ded1c0a0c343c4c6a62fc171e84bdc",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_sat_2"
+   ]
+  },
+  {
+   "source": "8f684eb6d9f23947890448c836af119a19c45a11b1effdc87d4440f55b4dc654",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[90] asym r12 s0 transposed",
+    "maps[92] asym r12 s1 transposed",
+    "maps[94] asym r12 s2 transposed"
+   ]
+  },
+  {
+   "source": "8fb8a69ff7aab90f90a1dfafcff54803ccc677bc73516149264055f3c1d0b5b3",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_8_unsat_0"
+   ]
+  },
+  {
+   "source": "90243a084294e84ecfa7de385bbc9b9271c931ec460eff4a94d166036d13e26f",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[69] asym r20 s1 shuffled"
+   ]
+  },
+  {
+   "source": "911638e4a936172fa421fb36625b0b5e751f992623d4efee424ae91fc0ac096f",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[149] asym_un r24 s0 untouched"
+   ]
+  },
+  {
+   "source": "9236b4e4bc7ba8690be7c2fd30be134222caaec3bb230226a41cce37a5e10ece",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_sat_2"
+   ]
+  },
+  {
+   "source": "925675b80e8499b6fd9be0f2782eb08f510ff6b97d1eb9466bc0b9259d9514f7",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[223] asym_un r24 s0 shuffled"
+   ]
+  },
+  {
+   "source": "9263939380dbb30bed0fb02013288e952325f216a73b7c837b2beb5f93c7c24c",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_8_sat_2"
+   ]
+  },
+  {
+   "source": "93272c498df47400235cb11d704d8628fcdb5e9b2479ae28d714163fa3eb2593",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_2_base"
+   ]
+  },
+  {
+   "source": "9328e44c76646df6033b29985b8dcb228be0063d46aeb0bde8bc2892bd2bf9c5",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_32_sat_2"
+   ]
+  },
+  {
+   "source": "944c2da68f3633257f46913067982a7d511e5d692b88ab24aadc3d8cd341f172",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[30] asym r20 s0 shuffled"
+   ]
+  },
+  {
+   "source": "9777f97ca384fb088a6581dfb1ec01bfa0608c6da3840702204c9a06db997a88",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_unsat_0"
+   ]
+  },
+  {
+   "source": "97f104703508988290844cc7468f63528a55a13404ffbc3db449cb9a9903e5bb",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[108] asym r24 s0 transposed",
+    "maps[110] asym r24 s1 transposed",
+    "maps[112] asym r24 s2 transposed"
+   ]
+  },
+  {
+   "source": "98cfdbd82bbb394d277cba00230b02f9dcdb2962b18f067b1b2b63e8c2a00b65",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_unsat_0"
+   ]
+  },
+  {
+   "source": "999a798540de4e10fd2193c89d4666f8422172722bf211775dce6a9148653151",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n24_unsat_2"
+   ]
+  },
+  {
+   "source": "99aed81dc90bc7a269834977a4295782a876fe9cf4929599533d064e301ef8cb",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_sat_1"
+   ]
+  },
+  {
+   "source": "99f3be4fc11b062eddfe3385dfd5da770c377a41ce7310b6f77f73e8e351b55d",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_8_sat_0"
+   ]
+  },
+  {
+   "source": "9a2276c6f4195f2c8397b9d2e9d13d9e627df4010c68c6064573be87ba299ebc",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_sat_2"
+   ]
+  },
+  {
+   "source": "9b5941bcff76dc816125e9a36ff51a2d3be1c31273aa4fbfd0d9de83d4c9d857",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_unsat_1"
+   ]
+  },
+  {
+   "source": "9b63309f69ce3d7167f5eeebbac2ea40121e61f7b8b3f242b6e83a0eaf893fcb",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_sat_2"
+   ]
+  },
+  {
+   "source": "9cf23c7b443a4edc276932fd1a447fdcf5119f2796b917c8d7c27123904889f5",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_16_sat_2"
+   ]
+  },
+  {
+   "source": "9cfc6ba7107893d147ba37d63ca1a8c33c51ea41d470fa50249fc4dff7e3efaa",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[134] asym_un r12 s2 shuffled"
+   ]
+  },
+  {
+   "source": "9eb0fc57f2c6e93c2f94928bc25f9a50922ea1f276383ccedd927f330f155191",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_unsat_base"
+   ]
+  },
+  {
+   "source": "9fef006b08474238d2b58bc4ed754b85bcd26e1437b765153974713ecc11e19a",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[215] asym_un r16 s2 shuffled"
+   ]
+  },
+  {
+   "source": "a090d06e14662e9133543700202235c3626fc5ff4172b8024772d9263fcf3bbb",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_16_sat_0"
+   ]
+  },
+  {
+   "source": "a0f4ecbc88ab824ba57d655f63d4d3b301c1be8df4fb81a3241ef15c07493b3b",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_sat_1"
+   ]
+  },
+  {
+   "source": "a198f16db1a91c71c9bf94f8eb4b484f2a92deb356c3a07a2e4b0c4f3e7d42de",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[151] asym_un r24 s0 shuffled"
+   ]
+  },
+  {
+   "source": "a2a44abb79b765d72851e8709ec87ff1b7285dc1a37390c404b56f2856bfd3ef",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[79] asym r4 s0 shuffled"
+   ]
+  },
+  {
+   "source": "a3670c133de1efa3e9f8ce793cd502a5e25bb8dbd37066d9ff2f01011057e938",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_unsat_2"
+   ]
+  },
+  {
+   "source": "a389b0c073cb8346d9157422df8d30d90b613b0ff430232483a0224056649990",
+   "trials": 3,
+   "declarations": 1,
+   "resolved": 1,
+   "located": true,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "w6-audit.json"
+   ],
+   "controls": [],
+   "ids": [
+    "02387"
+   ]
+  },
+  {
+   "source": "a38ed56b801b10ea24d0762d3d3f63687e4b333efeb0f2398a1b8a077741090c",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[127] asym_un r8 s2 shuffled"
+   ]
+  },
+  {
+   "source": "a4ea48d9d35f033c1edd5eb3a47180dc72f5fa8f2c7fb86ee1f8083bee45a112",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_sat_2"
+   ]
+  },
+  {
+   "source": "a5e9b9b96f7d6b12a22c17ec9456e4a073c76d059679a25afd567643fa240715",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_16_unsat_2"
+   ]
+  },
+  {
+   "source": "a668673eb62e356cd4c92cffd0d78c41887182739961e80d6bba3d7ae1da522a",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[167] asym_un r8 s2 shuffled"
+   ]
+  },
+  {
+   "source": "a72a512ab5fdbc2823a12702d701b01b66112bf2e4601721a2187b52147b3a44",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_sat_1"
+   ]
+  },
+  {
+   "source": "a779a98252a5b0795c0371e8b6708425ed6e5c40b6ee0a35bcd27734f5f7ea73",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_unsat_base"
+   ]
+  },
+  {
+   "source": "a88f9c4f1139e3c785037f37b283fe33ae69eebe71613180e5c4b23ddf0bf838",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_sat_0"
+   ]
+  },
+  {
+   "source": "aa1636cc6ddbe29826e3c407f521e577f55f6b8399c8204c8c90fe77c911b50f",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_unsat_2"
+   ]
+  },
+  {
+   "source": "ac40cc6efc1e950b18a66eb7c235839bd9156ed6dd8f1845dbea0dd70df1a4cd",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[168] asym_un r12 s0 transposed",
+    "maps[170] asym_un r12 s1 transposed",
+    "maps[172] asym_un r12 s2 transposed"
+   ]
+  },
+  {
+   "source": "acd2371a6818d53a1fca1e01fc7a187db0584178ea300f9970b41a3e2a2a15aa",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_32_unsat_0"
+   ]
+  },
+  {
+   "source": "acfe09e167cb732c5f1273bb59e5b7e45c01b587ccb77ce00a9c44dddb5f4e01",
+   "trials": 3,
+   "declarations": 2,
+   "resolved": 2,
+   "located": true,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "w6-audit.json"
+   ],
+   "controls": [],
+   "ids": [
+    "02185"
+   ]
+  },
+  {
+   "source": "aeb08b462285fbadefaa3d8aa7bcd198ab5996a938c08b4006281a40b2bef53c",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[14] asym r12 s0 untouched"
+   ]
+  },
+  {
+   "source": "aeb7989e8545212fcb30990b2e226079f77206b7267825ab3a26153ef442413a",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_sat_base"
+   ]
+  },
+  {
+   "source": "aed0b8c096786e1a7ed1b49bb6645092baff9368b4b44cf3f2f088e336958fb7",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[97] asym r16 s0 shuffled"
+   ]
+  },
+  {
+   "source": "af87dc1ffdb9d7ef13d0056f6d117964a21fd988307299c6edebc448795e8ffc",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_32_sat_1"
+   ]
+  },
+  {
+   "source": "afbbcf3e83c313cc56c30c1ef68ec774d26f38e7e71e78530d613a455d644d92",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[225] asym_un r24 s1 shuffled"
+   ]
+  },
+  {
+   "source": "b1b1b1bd16b6f6be41a411349e817d316da12cbeef62c977f1d998926a4545b1",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[187] asym_un r24 s0 shuffled"
+   ]
+  },
+  {
+   "source": "b1e372449ab67a55d0f09be531bbf9df66d0196044ec3a6f7a35d40f18993a72",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[216] asym_un r20 s0 transposed",
+    "maps[218] asym_un r20 s1 transposed",
+    "maps[220] asym_un r20 s2 transposed"
+   ]
+  },
+  {
+   "source": "b23ab71c67b7ff0280fa84bb5c810e62d8993eab634bd62d7a4d5fb8f188b6e7",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[174] asym_un r16 s0 transposed",
+    "maps[176] asym_un r16 s1 transposed",
+    "maps[178] asym_un r16 s2 transposed"
+   ]
+  },
+  {
+   "source": "b2445ba8136e440c29b79fa557051c2a52ac692b667c3016beccf2b44d50fba2",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_3_base"
+   ]
+  },
+  {
+   "source": "b248e385ec39904ca15962a5f59ca5e2db9b84eff73a82015b6deb990fd1c1cf",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n16_sat_2"
+   ]
+  },
+  {
+   "source": "b2ad87167088129a986e7e879d9d790cd4ac34268122e4bfb356c3da710ecb47",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[183] asym_un r20 s1 shuffled"
+   ]
+  },
+  {
+   "source": "b2fcf798f41f0c920aec871e92c96f99ce687ed269c14eb9b8f8a2cd450a1bef",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_sat_base"
+   ]
+  },
+  {
+   "source": "b379318f38256614b4389931ff73911c63e8fd1f2803872def1074ad60235da3",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_sat_2"
+   ]
+  },
+  {
+   "source": "b3ab5a5e4c91c5d262f21b12d851aca97ac85eb1fc938df882f1242b313905bd",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_32_unsat_1"
+   ]
+  },
+  {
+   "source": "b44fe390cc3f33d32fe8819fb9d3400ef0e0b59839a6cc44d0864e0d62558458",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_32_sat_0"
+   ]
+  },
+  {
+   "source": "b5372ed3bfec68981c7ae181be4736db65ea088273db66539f4f5e98702d609c",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[142] asym_un r20 s0 untouched"
+   ]
+  },
+  {
+   "source": "b570944708896a737b2c76faed204698e7ee690fb7d4071fdb8715214797a082",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[195] asym_un r4 s1 shuffled"
+   ]
+  },
+  {
+   "source": "b63079beeccf8ad602643d7ff0e8f6d3b77429b34a732b3e1ae8aadf1e73d577",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_32_unsat_0"
+   ]
+  },
+  {
+   "source": "b79d2f989eb23430261a10e51dfee0b61651535e235bc4317e374baf20e3cd25",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_sat_0"
+   ]
+  },
+  {
+   "source": "b8ab346c5048dd984efca5f7f1522c01cf8047065a7685bafe2e7d328af0b2c0",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[71] asym r20 s2 shuffled"
+   ]
+  },
+  {
+   "source": "b9848010bc5a89206bcee3fbc5825e023cee389bff40a19ba5a5cde70e092238",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_unsat_base"
+   ]
+  },
+  {
+   "source": "b9ae06151a750d95ac0a395461aee171e8087a011e9d1fad145456680f4b08b4",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_6_base"
+   ]
+  },
+  {
+   "source": "ba7a99cf7fdba69e0c5a46fd892e525e70148fe9a84fd4fa0c0f76dc48ecec93",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[15] asym r12 s0 transposed",
+    "maps[17] asym r12 s1 transposed",
+    "maps[19] asym r12 s2 transposed"
+   ]
+  },
+  {
+   "source": "bb9ee40ef2bb72ed6341550e795ddc517c78282db3a09ffcd5b2666db5a003c2",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_unsat_base"
+   ]
+  },
+  {
+   "source": "bbb6c4388b5453c23287ebd7d3b17a8b5ca698c968ba0311cf1f8f1b07e0f880",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[35] asym r24 s0 untouched"
+   ]
+  },
+  {
+   "source": "bbd3c67e6813423ae095820beb23d458aef65095eb8f5518dc5614243339928c",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_2_2_16_unsat_1"
+   ]
+  },
+  {
+   "source": "bbfeb68e82e3da191670bfaf04d099999f8dd6e59e093c68b76f561cd7bfd97f",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_unsat_1"
+   ]
+  },
+  {
+   "source": "bc50bda3767879cc44912fbe718a23b0b6df6dc4be2d978ca58c2a206b12b6a2",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[179] asym_un r16 s2 shuffled"
+   ]
+  },
+  {
+   "source": "bc9a2e89450328b8729a9c94932add1e6c40124263c56470039aa288753d152e",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_unsat_0"
+   ]
+  },
+  {
+   "source": "bd50c360f2580dd97d0446b7289831bef8c25de0719bb63461b0b469500bb71a",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_unsat_1"
+   ]
+  },
+  {
+   "source": "be12fcb0abb76aca5464fb6d5164b220b6aa4f0b4edc9977930fd639609870b6",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_8_sat_0"
+   ]
+  },
+  {
+   "source": "beaee1cd62f3eacb00cf7697d15e154597ee772879303cf664dbf1297f0a5b20",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_sat_1"
+   ]
+  },
+  {
+   "source": "bf6a313e5cc3aa4e226ad2ebde769cbd4d2c49d0ace66ad3632947a474d58968",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[191] asym_un r24 s2 shuffled"
+   ]
+  },
+  {
+   "source": "c000a2a3c54083f44e11e13308a39c55a40a75f37eb504fe14475ef417235714",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[111] asym r24 s1 shuffled"
+   ]
+  },
+  {
+   "source": "c01426c02bb78b6defcfc1935f67861515f5df9397fd6a1007daa7098bd24d6e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_sat_2"
+   ]
+  },
+  {
+   "source": "c218469b5d6aa80e40cbe3c2bcc1106683ccecd27b82ac43c99ad9cc6434f3b1",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_8_sat_1"
+   ]
+  },
+  {
+   "source": "c3e1e4e4aae76f938334a79ed5c3a861e91e58a966e5baa51a7a74433233be33",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[148] asym_un r20 s2 shuffled"
+   ]
+  },
+  {
+   "source": "c3f053d407992d1c537dcc4d66f268c1db780862b8931eb47489aafd351cdfd0",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_8_unsat_1"
+   ]
+  },
+  {
+   "source": "c412e94adf76fec887e7770827bc8c183e25ab0c00989d60fe1baa1789c2bff3",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n32_unsat_1"
+   ]
+  },
+  {
+   "source": "c44ea3e6b5a711a85ae2ab2056e757237ea6d406e1c4ef5dcba8dbe18146ec86",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[78] asym r4 s0 transposed",
+    "maps[80] asym r4 s1 transposed",
+    "maps[82] asym r4 s2 transposed"
+   ]
+  },
+  {
+   "source": "c44fa7593147aded1ce1ba7608f5340a68cc0dbd01ed32ad32ccd6a3d65e0378",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[227] asym_un r24 s2 shuffled"
+   ]
+  },
+  {
+   "source": "c5647c22d1f8145bb49d9f9d583ccfcb66fc8b07d20c168e53c4aa5415424447",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[81] asym r4 s1 shuffled"
+   ]
+  },
+  {
+   "source": "c6b02f3d8df0d7cd0e629ef509e5706b1de236f0f5e2837aa2333f49e28c7bcf",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[130] asym_un r12 s0 shuffled"
+   ]
+  },
+  {
+   "source": "c71fd85207e940bd6f8b0da41997ec7efa4fab717e5f6a070d23e0ee469c9a61",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_2_16_unsat_2"
+   ]
+  },
+  {
+   "source": "c7d44e81af33717ea2d9aea440ea36516178f28556c3a13853a20a46b8355928",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[162] asym_un r8 s0 transposed",
+    "maps[164] asym_un r8 s1 transposed",
+    "maps[166] asym_un r8 s2 transposed"
+   ]
+  },
+  {
+   "source": "c8fa84d772d0651e922c209e3c9af43ebf5ad838c7006cdf020847a4a4305985",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_sat_base"
+   ]
+  },
+  {
+   "source": "c990e3ffc4484d14f282f095c73a65179ddb43ad50e7c1351b363c5adcb22f5a",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[197] asym_un r4 s2 shuffled"
+   ]
+  },
+  {
+   "source": "c99eaa91570ceee51e6dfd819218fa6f56d4df7ef09d5194c0825db05bbe56ee",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_sat_1"
+   ]
+  },
+  {
+   "source": "cae91e8e82bd9fd3bc73edb8767d311946cae2e209edf1435512b7b9519c5063",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_sat_1"
+   ]
+  },
+  {
+   "source": "cb68d6f9120859ce55aa482cbf9be1a3bcb3db3a0927b2c1bf1911a9a40ca0dd",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n32_sat_0"
+   ]
+  },
+  {
+   "source": "ccc3bc21b69c5ed4069320db87bb3dfe61e5a5ebe076dfdb69228495012e108f",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[153] asym_un r24 s1 shuffled"
+   ]
+  },
+  {
+   "source": "ce946a6a9f303f15577a9670d61cf96c4acb1446a45ea095ff66e08ec311b578",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[159] asym_un r4 s1 shuffled"
+   ]
+  },
+  {
+   "source": "ce9b967a3b214629889bc51f27745d44f8d146392c4d1c0e93975b5d93ec533e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_sat_1"
+   ]
+  },
+  {
+   "source": "d07f03f864dcbb05fb14f39f13a81e3e3e460ea7e437741082f9f019c86344eb",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_18_base"
+   ]
+  },
+  {
+   "source": "d0e2e9b96b26f9a8bfdbf85ee4ba08b844b55270a9c74603eb35294cadbf55bf",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[203] asym_un r8 s2 shuffled"
+   ]
+  },
+  {
+   "source": "d0f277c3c83f38a0e546dcc47daafd1c1173cd8422d10f800826d56787a643ed",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[16] asym r12 s0 shuffled"
+   ]
+  },
+  {
+   "source": "d315ad80d79a1c0757d2d84fb574c06a6547f8f27d19b6e9237678dad34eabc0",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[20] asym r12 s2 shuffled"
+   ]
+  },
+  {
+   "source": "d3204354bec56fff1accc8e14ca1fc262816fc3f828244081c8b00756121e9fd",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[121] asym_un r8 s0 untouched"
+   ]
+  },
+  {
+   "source": "d357b2097baa5d6838e0d5ce17a24ae68a7fac85c758f08c638b2feb88bc8348",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[2] asym r4 s0 shuffled"
+   ]
+  },
+  {
+   "source": "d3a1f4825970bd5fda7ec4b9662930728966b1ae735e22dd85c17b1c59524012",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[169] asym_un r12 s0 shuffled"
+   ]
+  },
+  {
+   "source": "d5006eae8014c90e456b53f9e56405bdb45964514b8f45645d87ed047b64b4a1",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_unsat_2"
+   ]
+  },
+  {
+   "source": "d51e54f2d6f1b328271241a88a40d6688bc3f25f20e51408d42d2a240a316182",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_16_sat_1"
+   ]
+  },
+  {
+   "source": "d5c6d1296b09aeafb802a548880417707dd05e01094fb47fd4d5a7b0b8ef9591",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[129] asym_un r12 s0 transposed",
+    "maps[131] asym_un r12 s1 transposed",
+    "maps[133] asym_un r12 s2 transposed"
+   ]
+  },
+  {
+   "source": "d6300415a8498b6a407b58b30d2a8aa9dc6945476bea5df9bfcbac39fd5a659f",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[107] asym r20 s2 shuffled"
+   ]
+  },
+  {
+   "source": "d78e2bd4674d6c5c62acf96ee713c819a5a4e66a67c2e8cddd11c2a846aab635",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n16_sat_base"
+   ]
+  },
+  {
+   "source": "d80869e295ecfeda24639b7dc6b0e5f9deb761059551140957e0fb684117c9d4",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_16_unsat_0"
+   ]
+  },
+  {
+   "source": "d8e46c6731cbfff17eb826ee6228c99ec5c1e37777de231efa4d82bdb2d21575",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[105] asym r20 s1 shuffled"
+   ]
+  },
+  {
+   "source": "db613204fbd70097a6f358449dbc5c5f447ad3dc810da9a6f7433f08bfb2eebf",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[25] asym r16 s1 shuffled"
+   ]
+  },
+  {
+   "source": "dba914f73c68a4721b730f96557d17608749266235c012e69f0f2bf7d14e57aa",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_32_sat_0"
+   ]
+  },
+  {
+   "source": "dbdd73fc76fe1b63e106656fa5e792e189c7d499b0ad6528666da8c3eae1e53b",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[57] asym r12 s1 shuffled"
+   ]
+  },
+  {
+   "source": "dbf12f3373a6ee95e243340c3dde757c991c91d1a2f5c2b24144fca556b46a5f",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[87] asym r8 s1 shuffled"
+   ]
+  },
+  {
+   "source": "dbfbcf4760006d9be843cf427f762c626c58bc2c7cbdf93d9ab9bfab8e00d923",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_unsat_base"
+   ]
+  },
+  {
+   "source": "dc2dc1b53a2925cc37d3b079cc92cc6e943d6b1a8056d1d49267980297270d5c",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_sat_1"
+   ]
+  },
+  {
+   "source": "dd95f0217bbc0865fb6f923b8e5fa2d083c7f34023a2268aea756b43ba0b178e",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_unsat_base"
+   ]
+  },
+  {
+   "source": "df013ce452bc340a55ce943984ee473ce8ed49b9eb43ca5e1c325c14407ebe8a",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_2_2_32_sat_2"
+   ]
+  },
+  {
+   "source": "df2af17b0723ee288584aaaddfbf3ded23cb7d7e5abb884c16e6ca0b23b56fbd",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_sat_1"
+   ]
+  },
+  {
+   "source": "df6a58a487222f51874e11f96ce18b21c435b4ab864abbdc0475a627862b9615",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_9_base"
+   ]
+  },
+  {
+   "source": "e0ae9bc3f48f1302bce1f99797a4fdb64d76c987fcf8e40cb1fc84c3b0dea883",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [],
+   "ids": [
+    "mto_3_3_8_unsat_2"
+   ]
+  },
+  {
+   "source": "e224e2fceefac99886fbe848fac11eb91cbd3b6452fe2c474c7acfbb20e2b427",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_sat_0"
+   ]
+  },
+  {
+   "source": "e466ba3b86cd71b0f22b5f70e0b2462e07ddb314be993398cd59a90af0cd0d5c",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n24_sat_2"
+   ]
+  },
+  {
+   "source": "e57a988593fcc6d8be165d0ba7ba24d55e6b0ca0917b292d2a6666bdee7390d4",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[109] asym r24 s0 shuffled"
+   ]
+  },
+  {
+   "source": "e6448a4ea3e6dcf7a80d0df5789ca7672f4a3564bc6e1c31bc14cd289b9b4520",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_unsat_0"
+   ]
+  },
+  {
+   "source": "e68427d9dbc9f6171e3ce77ffc1422140c488bc8d776908f4c9d7a8aeb20f62a",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[173] asym_un r12 s2 shuffled"
+   ]
+  },
+  {
+   "source": "e7743f65e36d1bba613034078bde4b0c152d250379c84c638498df02ce4e0dc1",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[137] asym_un r16 s0 shuffled"
+   ]
+  },
+  {
+   "source": "e7f396ddc2e8caebacd8087592aa3e0bed0dabca7c1685a2e1ff6030e34d6933",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_sat_2"
+   ]
+  },
+  {
+   "source": "e85c523f88f88bd0c7d64f1b5deef07b67dcc3f5d78ada63697801f31152b7a9",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_sat_0"
+   ]
+  },
+  {
+   "source": "e9a3fae846883578e756aa9c48db1137ec37c2c1bcefda2e211c5405063b8589",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[139] asym_un r16 s1 shuffled"
+   ]
+  },
+  {
+   "source": "e9dfc7e8892422ee0abdd3312b1012170fc02038b70331bb81845777693c44c2",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[114] asym_un r4 s0 untouched"
+   ]
+  },
+  {
+   "source": "e9e44935fe6027f8db3eff86dd1901c5a38a05aa7786e120c484bb0a1999ba23",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_unsat_2"
+   ]
+  },
+  {
+   "source": "ea9750450bf3c2e9382ecfbb8ed7f70e68ec946328d0a768c2bd88273db9c3cd",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[123] asym_un r8 s0 shuffled"
+   ]
+  },
+  {
+   "source": "ea9903af458dc49e79ea99cbc530755150439f1622693d74384b615f409a70a0",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[141] asym_un r16 s2 shuffled"
+   ]
+  },
+  {
+   "source": "eb2850ebdf693ccc32ce7b7570e50290490b6910564869ecf3c8fe9932a76a10",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[34] asym r20 s2 shuffled"
+   ]
+  },
+  {
+   "source": "eb337ea24af8dcd34e1afffa84c447504265e35faa004222867f5cd1fe45350e",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[72] asym r24 s0 transposed",
+    "maps[74] asym r24 s1 transposed",
+    "maps[76] asym r24 s2 transposed"
+   ]
+  },
+  {
+   "source": "eb57a2cdb28e2968a73a5ba018f72c726dcdada23f7bca4c68c0fac862d591e7",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_3_8_sat_2"
+   ]
+  },
+  {
+   "source": "ebac94afa7f6c203380e3a5730c7403b761f947e210a14bd7aa91036660c8359",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_13_base"
+   ]
+  },
+  {
+   "source": "ebb6d0cd2a8c6c180be28a80106efe749c2abdb7cddd99f243562adae3c0dd59",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n16_unsat_0"
+   ]
+  },
+  {
+   "source": "ebf0b4f129aff89bdcbcab858415912ac571e7b9f7e4af1fb0aa7e4792c6d130",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n16_sat_1"
+   ]
+  },
+  {
+   "source": "ec38af1009e73d064773c9d2382edffd9ea86b0e52f2e6b11f2c5029ffb79b70",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[99] asym r16 s1 shuffled"
+   ]
+  },
+  {
+   "source": "ecfd4bc161479643b89e75dec9b7304b19fc6f275fe7066861cb4ef9fc43b174",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n16_sat_0"
+   ]
+  },
+  {
+   "source": "ee6f12917e0567e6618cb0a140e443725d017fca95d294daad64c2c96e2dcc63",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[89] asym r8 s2 shuffled"
+   ]
+  },
+  {
+   "source": "ef1f7100eb44969b24de2f43f6107fa90cacb1e517d8eb9dc53bca2e316c9196",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_unsat_base"
+   ]
+  },
+  {
+   "source": "ef20364a4db4cb58c0956bca0d988c2bfe666b4a981f21cbabb77548b28fbd1f",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n32_sat_2"
+   ]
+  },
+  {
+   "source": "ef4c12024cf525b7e3e52bf5cf83aed3a0157622630156418277dcca99a2a5a3",
+   "trials": 2,
+   "declarations": 0,
+   "resolved": 0,
+   "located": false,
+   "kinds": {},
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [
+    "unlabelled presentation"
+   ],
+   "ids": [
+    "R_n200_12_base"
+   ]
+  },
+  {
+   "source": "efb4338f7f09c342b26b3858fa4a237a23483405540fe4e90124a43ff8f6928f",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n32_sat_2"
+   ]
+  },
+  {
+   "source": "f024545ecd1c00e0a1703d9d7d2e0e892a18786cd604119e5fa9d374a666f639",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[93] asym r12 s1 shuffled"
+   ]
+  },
+  {
+   "source": "f1041ee8c1363c7cf9a5f00689ecf68620837470e49cf10f9c49f65c20a1dc92",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[143] asym_un r20 s0 transposed",
+    "maps[145] asym_un r20 s1 transposed",
+    "maps[147] asym_un r20 s2 transposed"
+   ]
+  },
+  {
+   "source": "f254369b1b461c589a005f430a06024139039867ab6778ef5e6506c4438fb568",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[32] asym r20 s1 shuffled"
+   ]
+  },
+  {
+   "source": "f31d6ccf35f94f303d38e87021ee335ffc704786333a91833d7c52c642a67c4b",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n24_sat_base"
+   ]
+  },
+  {
+   "source": "f3a921c2125581dcb5ec5adcfcd750b758b80afb37ee194e467a18509c18efcc",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_8_sat_1"
+   ]
+  },
+  {
+   "source": "f3e223143531c9c82c0a6fa592299e7c6bef1f3c78b9bab9326ad6e1f2de2e22",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[199] asym_un r8 s0 shuffled"
+   ]
+  },
+  {
+   "source": "f4d3ac0e649232078b835155adaea6d1f94cf242ec87c0827adbd8725d6a7434",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k3_n16_sat_0"
+   ]
+  },
+  {
+   "source": "f50db80fe50a6065e2cd6f368f29234aa4fa9f8ff254e97d1bad36b73afeb78b",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k2_n24_unsat_2"
+   ]
+  },
+  {
+   "source": "f6115aaf3558658dba4d0ff0a794a59a80450fcebdf331aaf7d35f91dd958f8f",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_unsat_1"
+   ]
+  },
+  {
+   "source": "f6945d61770287a63b7ea3f8a614e173f8816c0b86daa0ddc777dc20b9e22ad8",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[118] asym_un r4 s1 shuffled"
+   ]
+  },
+  {
+   "source": "f81b410d8dc218b1d926b47ed3f3670c6ba1a722ad11bf30cda99c4769b5e7b0",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[217] asym_un r20 s0 shuffled"
+   ]
+  },
+  {
+   "source": "f82bee6ee9867ca90a2dfdb7e2c92fb85f3111bb0a919795a8e49d40f94ab9ed",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 1
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k3_n32_unsat_1"
+   ]
+  },
+  {
+   "source": "f934388b9ea50637bbb003f31a403d3bbf72d3e3d3673988c6a5bf85d22f7040",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "capacity_hall": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H3_k2_n24_unsat_0"
+   ]
+  },
+  {
+   "source": "fa40d946e1bb35bcca7b3ce32fe000cbdedf23d9c9d64357f726f24073529d97",
+   "trials": 3,
+   "declarations": 3,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 3
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[42] asym r4 s0 transposed",
+    "maps[44] asym r4 s1 transposed",
+    "maps[46] asym r4 s2 transposed"
+   ]
+  },
+  {
+   "source": "fb4fd6262ea3f7232b4ec952c6751b2548571d99a764a0894146473385979682",
+   "trials": 1,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "rup": 1
+   },
+   "files": [
+    "maps.json"
+   ],
+   "controls": [],
+   "ids": [
+    "maps[221] asym_un r20 s2 shuffled"
+   ]
+  },
+  {
+   "source": "fb526a5e5531abec67e78d5b379ef9e390730c01a5ee686a6096c9567a1439a0",
+   "trials": 2,
+   "declarations": 1,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 1
+   },
+   "files": [
+    "x4.jsonl"
+   ],
+   "controls": [
+    "blind worker decline"
+   ],
+   "ids": [
+    "mto_3_2_32_sat_1"
+   ]
+  },
+  {
+   "source": "fc48f6558b5c65b44ba449457a00ba02d0a8c0bf5a01ac1088a458e23c7f5f68",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H2_k3_n32_sat_0"
+   ]
+  },
+  {
+   "source": "fdd9502a1c1492c5d25c1822b42b0bc3cd6bf012be4d2ea6701c8e2e8644712c",
+   "trials": 2,
+   "declarations": 2,
+   "resolved": 0,
+   "located": false,
+   "kinds": {
+    "model": 2
+   },
+   "files": [
+    "x127-checked.json"
+   ],
+   "controls": [],
+   "ids": [
+    "H1_k2_n24_sat_base"
+   ]
+  }
+ ],
+ "rup": [
+  {
+   "file": "x127-checked.json",
+   "id": "R_n200_15_base",
+   "arm": "v7",
+   "source": "2d83ed2ac1c7b386f022c5f9d2041caa595bb92eabba6fe5c7172fad02d10508",
+   "control": "unlabelled presentation",
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "proof"
+   ],
+   "cls": "certificate declared, bytes not located",
+   "detail": {
+    "witness": "818ca463658243d1d1ae67428e599b492c20b210b27304db25db059a6cb0383b"
+   }
+  },
+  {
+   "file": "x127-checked.json",
+   "id": "R_n200_15_base",
+   "arm": "v7j",
+   "source": "2d83ed2ac1c7b386f022c5f9d2041caa595bb92eabba6fe5c7172fad02d10508",
+   "control": "unlabelled presentation",
+   "truth": null,
+   "k22_07_missing": [
+    "source"
+   ],
+   "cls": "certificate located, proof named and resolved",
+   "detail": {
+    "certificate": "R_n200_15_base__v7j.cert.json",
+    "proof": "R_n200_15_base__v7j.rup",
+    "proof_sha256": "fb34571510535b50d676546c086dd3211821e05a1e89af2e40b734d9eac26385",
+    "proof_bytes": 263581,
+    "cert_cnf_sha256": "2d83ed2ac1c7b386f022c5f9d2041caa595bb92eabba6fe5c7172fad02d10508",
+    "cert_cnf_matches_declared_source": true
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[114] asym_un r4 s0 untouched",
+   "arm": null,
+   "source": "e9dfc7e8892422ee0abdd3312b1012170fc02038b70331bb81845777693c44c2",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[115] asym_un r4 s0 transposed",
+   "arm": null,
+   "source": "142c232a5763e44ee48e40b78e718f3fca31a01d47beacecdccf62bce2b1f6d4",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[116] asym_un r4 s0 shuffled",
+   "arm": null,
+   "source": "23119befb39c62203f486a0d8b08a2b20b7f3f26b4cf4667728d1c4aa9b028d8",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[117] asym_un r4 s1 transposed",
+   "arm": null,
+   "source": "142c232a5763e44ee48e40b78e718f3fca31a01d47beacecdccf62bce2b1f6d4",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[118] asym_un r4 s1 shuffled",
+   "arm": null,
+   "source": "f6945d61770287a63b7ea3f8a614e173f8816c0b86daa0ddc777dc20b9e22ad8",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[119] asym_un r4 s2 transposed",
+   "arm": null,
+   "source": "142c232a5763e44ee48e40b78e718f3fca31a01d47beacecdccf62bce2b1f6d4",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[120] asym_un r4 s2 shuffled",
+   "arm": null,
+   "source": "0132c709ba64f8e5d6fd0803748e227fabcca61e7dc1eaf2a76dfb0185bad125",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[121] asym_un r8 s0 untouched",
+   "arm": null,
+   "source": "d3204354bec56fff1accc8e14ca1fc262816fc3f828244081c8b00756121e9fd",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[122] asym_un r8 s0 transposed",
+   "arm": null,
+   "source": "2b05780b04614ce42fdf5d7973a2bde00f81098133b637395de3f0a6d462666c",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[123] asym_un r8 s0 shuffled",
+   "arm": null,
+   "source": "ea9750450bf3c2e9382ecfbb8ed7f70e68ec946328d0a768c2bd88273db9c3cd",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[124] asym_un r8 s1 transposed",
+   "arm": null,
+   "source": "2b05780b04614ce42fdf5d7973a2bde00f81098133b637395de3f0a6d462666c",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[125] asym_un r8 s1 shuffled",
+   "arm": null,
+   "source": "58ce26c6dde4d2d1d170a49d577ada9758bb7d6a1390728817cba930bc390a7b",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[126] asym_un r8 s2 transposed",
+   "arm": null,
+   "source": "2b05780b04614ce42fdf5d7973a2bde00f81098133b637395de3f0a6d462666c",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[127] asym_un r8 s2 shuffled",
+   "arm": null,
+   "source": "a38ed56b801b10ea24d0762d3d3f63687e4b333efeb0f2398a1b8a077741090c",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[128] asym_un r12 s0 untouched",
+   "arm": null,
+   "source": "6bdad18ea837ae695fd0fba83987473484f7ac3e77b9f428787dd032a6016011",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[129] asym_un r12 s0 transposed",
+   "arm": null,
+   "source": "d5c6d1296b09aeafb802a548880417707dd05e01094fb47fd4d5a7b0b8ef9591",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[130] asym_un r12 s0 shuffled",
+   "arm": null,
+   "source": "c6b02f3d8df0d7cd0e629ef509e5706b1de236f0f5e2837aa2333f49e28c7bcf",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[131] asym_un r12 s1 transposed",
+   "arm": null,
+   "source": "d5c6d1296b09aeafb802a548880417707dd05e01094fb47fd4d5a7b0b8ef9591",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[132] asym_un r12 s1 shuffled",
+   "arm": null,
+   "source": "6cda563ca79730932d1726ab89dbbd2d64101d2c48a49417413e90ddb3be906d",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[133] asym_un r12 s2 transposed",
+   "arm": null,
+   "source": "d5c6d1296b09aeafb802a548880417707dd05e01094fb47fd4d5a7b0b8ef9591",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[134] asym_un r12 s2 shuffled",
+   "arm": null,
+   "source": "9cfc6ba7107893d147ba37d63ca1a8c33c51ea41d470fa50249fc4dff7e3efaa",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[135] asym_un r16 s0 untouched",
+   "arm": null,
+   "source": "0376bc20aa4de73d5e3c560f0c8f09c8108fcfec986fc3538ee84b6535dea5e7",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[136] asym_un r16 s0 transposed",
+   "arm": null,
+   "source": "7fe08437b046aa3b00e50cf83ec86d59053dcb566e5b99364b2988dae3cbb79f",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[137] asym_un r16 s0 shuffled",
+   "arm": null,
+   "source": "e7743f65e36d1bba613034078bde4b0c152d250379c84c638498df02ce4e0dc1",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[138] asym_un r16 s1 transposed",
+   "arm": null,
+   "source": "7fe08437b046aa3b00e50cf83ec86d59053dcb566e5b99364b2988dae3cbb79f",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[139] asym_un r16 s1 shuffled",
+   "arm": null,
+   "source": "e9a3fae846883578e756aa9c48db1137ec37c2c1bcefda2e211c5405063b8589",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[140] asym_un r16 s2 transposed",
+   "arm": null,
+   "source": "7fe08437b046aa3b00e50cf83ec86d59053dcb566e5b99364b2988dae3cbb79f",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[141] asym_un r16 s2 shuffled",
+   "arm": null,
+   "source": "ea9903af458dc49e79ea99cbc530755150439f1622693d74384b615f409a70a0",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[142] asym_un r20 s0 untouched",
+   "arm": null,
+   "source": "b5372ed3bfec68981c7ae181be4736db65ea088273db66539f4f5e98702d609c",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[143] asym_un r20 s0 transposed",
+   "arm": null,
+   "source": "f1041ee8c1363c7cf9a5f00689ecf68620837470e49cf10f9c49f65c20a1dc92",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[144] asym_un r20 s0 shuffled",
+   "arm": null,
+   "source": "8459ffb17fc91c7d822f5d44344ca92a538aadeae8e432f0fcf22504f80b1dda",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[145] asym_un r20 s1 transposed",
+   "arm": null,
+   "source": "f1041ee8c1363c7cf9a5f00689ecf68620837470e49cf10f9c49f65c20a1dc92",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[146] asym_un r20 s1 shuffled",
+   "arm": null,
+   "source": "1a6834c9afed760eaceae76df2222792df3cb5b8744da820ddd02539c1f50b7f",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[147] asym_un r20 s2 transposed",
+   "arm": null,
+   "source": "f1041ee8c1363c7cf9a5f00689ecf68620837470e49cf10f9c49f65c20a1dc92",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[148] asym_un r20 s2 shuffled",
+   "arm": null,
+   "source": "c3e1e4e4aae76f938334a79ed5c3a861e91e58a966e5baa51a7a74433233be33",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[149] asym_un r24 s0 untouched",
+   "arm": null,
+   "source": "911638e4a936172fa421fb36625b0b5e751f992623d4efee424ae91fc0ac096f",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[150] asym_un r24 s0 transposed",
+   "arm": null,
+   "source": "83ded309133d794b9c51b7ee03fef5c84c62655603adfa8a0bae55b050204c7e",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[151] asym_un r24 s0 shuffled",
+   "arm": null,
+   "source": "a198f16db1a91c71c9bf94f8eb4b484f2a92deb356c3a07a2e4b0c4f3e7d42de",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[152] asym_un r24 s1 transposed",
+   "arm": null,
+   "source": "83ded309133d794b9c51b7ee03fef5c84c62655603adfa8a0bae55b050204c7e",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[153] asym_un r24 s1 shuffled",
+   "arm": null,
+   "source": "ccc3bc21b69c5ed4069320db87bb3dfe61e5a5ebe076dfdb69228495012e108f",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[154] asym_un r24 s2 transposed",
+   "arm": null,
+   "source": "83ded309133d794b9c51b7ee03fef5c84c62655603adfa8a0bae55b050204c7e",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[155] asym_un r24 s2 shuffled",
+   "arm": null,
+   "source": "1193c09dc2e99df1003e09a87d5e8e8c2232d58961267a1ac673f69c290252c1",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[156] asym_un r4 s0 transposed",
+   "arm": null,
+   "source": "899f7f4f97a20d9510fba373f16d0863a58070bdfc5f6297c569a63e1b08c885",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[157] asym_un r4 s0 shuffled",
+   "arm": null,
+   "source": "38408cceb8d2109c7686d23f89823e383bbec49250f0d58939656dc9beb8cdb5",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[158] asym_un r4 s1 transposed",
+   "arm": null,
+   "source": "899f7f4f97a20d9510fba373f16d0863a58070bdfc5f6297c569a63e1b08c885",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[159] asym_un r4 s1 shuffled",
+   "arm": null,
+   "source": "ce946a6a9f303f15577a9670d61cf96c4acb1446a45ea095ff66e08ec311b578",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[160] asym_un r4 s2 transposed",
+   "arm": null,
+   "source": "899f7f4f97a20d9510fba373f16d0863a58070bdfc5f6297c569a63e1b08c885",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[161] asym_un r4 s2 shuffled",
+   "arm": null,
+   "source": "0bed36e92df5e16a6c843c5fbe567fcdf0c57ca373c234eb656cbec24f3560b0",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[162] asym_un r8 s0 transposed",
+   "arm": null,
+   "source": "c7d44e81af33717ea2d9aea440ea36516178f28556c3a13853a20a46b8355928",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[163] asym_un r8 s0 shuffled",
+   "arm": null,
+   "source": "388d2092aca05180c998ee8dfbe356bbe8d363a9f08dd26b9c10cbae0180b1a3",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[164] asym_un r8 s1 transposed",
+   "arm": null,
+   "source": "c7d44e81af33717ea2d9aea440ea36516178f28556c3a13853a20a46b8355928",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[165] asym_un r8 s1 shuffled",
+   "arm": null,
+   "source": "58ed865f7cc4f16256ebb908cfc31dbfb613063426bdc23041fb6f6f22d9846a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[166] asym_un r8 s2 transposed",
+   "arm": null,
+   "source": "c7d44e81af33717ea2d9aea440ea36516178f28556c3a13853a20a46b8355928",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[167] asym_un r8 s2 shuffled",
+   "arm": null,
+   "source": "a668673eb62e356cd4c92cffd0d78c41887182739961e80d6bba3d7ae1da522a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[168] asym_un r12 s0 transposed",
+   "arm": null,
+   "source": "ac40cc6efc1e950b18a66eb7c235839bd9156ed6dd8f1845dbea0dd70df1a4cd",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[169] asym_un r12 s0 shuffled",
+   "arm": null,
+   "source": "d3a1f4825970bd5fda7ec4b9662930728966b1ae735e22dd85c17b1c59524012",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[170] asym_un r12 s1 transposed",
+   "arm": null,
+   "source": "ac40cc6efc1e950b18a66eb7c235839bd9156ed6dd8f1845dbea0dd70df1a4cd",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[171] asym_un r12 s1 shuffled",
+   "arm": null,
+   "source": "5b20848d6ac98cc5950c127fdd9aad2213b9de59af04bb851bf96931f46d67b2",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[172] asym_un r12 s2 transposed",
+   "arm": null,
+   "source": "ac40cc6efc1e950b18a66eb7c235839bd9156ed6dd8f1845dbea0dd70df1a4cd",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[173] asym_un r12 s2 shuffled",
+   "arm": null,
+   "source": "e68427d9dbc9f6171e3ce77ffc1422140c488bc8d776908f4c9d7a8aeb20f62a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[174] asym_un r16 s0 transposed",
+   "arm": null,
+   "source": "b23ab71c67b7ff0280fa84bb5c810e62d8993eab634bd62d7a4d5fb8f188b6e7",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[175] asym_un r16 s0 shuffled",
+   "arm": null,
+   "source": "28703145d4e4dc9da42e861b2d0841435b36065d1888e01f240b4bdbaa34575e",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[176] asym_un r16 s1 transposed",
+   "arm": null,
+   "source": "b23ab71c67b7ff0280fa84bb5c810e62d8993eab634bd62d7a4d5fb8f188b6e7",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[177] asym_un r16 s1 shuffled",
+   "arm": null,
+   "source": "7d3908fca8d0281edb3927f20210220cac3e9ef485c653275989a84565ec8855",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[178] asym_un r16 s2 transposed",
+   "arm": null,
+   "source": "b23ab71c67b7ff0280fa84bb5c810e62d8993eab634bd62d7a4d5fb8f188b6e7",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[179] asym_un r16 s2 shuffled",
+   "arm": null,
+   "source": "bc50bda3767879cc44912fbe718a23b0b6df6dc4be2d978ca58c2a206b12b6a2",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[180] asym_un r20 s0 transposed",
+   "arm": null,
+   "source": "0baffbdaddce69fa9abf1acc0b370ddc551978ded57fea0cf02e997f8052c567",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[181] asym_un r20 s0 shuffled",
+   "arm": null,
+   "source": "2fb2bb7e8e9f5ad4b0ce5076aafab7ef5c847f66a2ab9505ed536641533ec57f",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[182] asym_un r20 s1 transposed",
+   "arm": null,
+   "source": "0baffbdaddce69fa9abf1acc0b370ddc551978ded57fea0cf02e997f8052c567",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[183] asym_un r20 s1 shuffled",
+   "arm": null,
+   "source": "b2ad87167088129a986e7e879d9d790cd4ac34268122e4bfb356c3da710ecb47",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[184] asym_un r20 s2 transposed",
+   "arm": null,
+   "source": "0baffbdaddce69fa9abf1acc0b370ddc551978ded57fea0cf02e997f8052c567",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[185] asym_un r20 s2 shuffled",
+   "arm": null,
+   "source": "6c9278d3f2d5c32d2698d9b0e013252246f04727c795223256f0252a91d8593b",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[186] asym_un r24 s0 transposed",
+   "arm": null,
+   "source": "6cb1ab8bbd8f668ffeb6efdba0b63657230bbd7587de67604ac2b1dec3ddc539",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[187] asym_un r24 s0 shuffled",
+   "arm": null,
+   "source": "b1b1b1bd16b6f6be41a411349e817d316da12cbeef62c977f1d998926a4545b1",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[188] asym_un r24 s1 transposed",
+   "arm": null,
+   "source": "6cb1ab8bbd8f668ffeb6efdba0b63657230bbd7587de67604ac2b1dec3ddc539",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[189] asym_un r24 s1 shuffled",
+   "arm": null,
+   "source": "65b550f785239f36cd36a3589aef40a2cf3861e0f41b3c0c8cc472ac921fad22",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[190] asym_un r24 s2 transposed",
+   "arm": null,
+   "source": "6cb1ab8bbd8f668ffeb6efdba0b63657230bbd7587de67604ac2b1dec3ddc539",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[191] asym_un r24 s2 shuffled",
+   "arm": null,
+   "source": "bf6a313e5cc3aa4e226ad2ebde769cbd4d2c49d0ace66ad3632947a474d58968",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[192] asym_un r4 s0 transposed",
+   "arm": null,
+   "source": "583f4dcf8b24307786077838902282fff5dca8fba1054c9d6cf0c5bfc5c25ca8",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[193] asym_un r4 s0 shuffled",
+   "arm": null,
+   "source": "32720ddf644e3e7ae63021dc15ecac25d13a293ceda21ecc34e33426f261dc21",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[194] asym_un r4 s1 transposed",
+   "arm": null,
+   "source": "583f4dcf8b24307786077838902282fff5dca8fba1054c9d6cf0c5bfc5c25ca8",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[195] asym_un r4 s1 shuffled",
+   "arm": null,
+   "source": "b570944708896a737b2c76faed204698e7ee690fb7d4071fdb8715214797a082",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[196] asym_un r4 s2 transposed",
+   "arm": null,
+   "source": "583f4dcf8b24307786077838902282fff5dca8fba1054c9d6cf0c5bfc5c25ca8",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[197] asym_un r4 s2 shuffled",
+   "arm": null,
+   "source": "c990e3ffc4484d14f282f095c73a65179ddb43ad50e7c1351b363c5adcb22f5a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[198] asym_un r8 s0 transposed",
+   "arm": null,
+   "source": "13b832331c04a7b8d9ecd7a2eec80eac59439b46c393943726dbed3a2fd2fc61",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[199] asym_un r8 s0 shuffled",
+   "arm": null,
+   "source": "f3e223143531c9c82c0a6fa592299e7c6bef1f3c78b9bab9326ad6e1f2de2e22",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[200] asym_un r8 s1 transposed",
+   "arm": null,
+   "source": "13b832331c04a7b8d9ecd7a2eec80eac59439b46c393943726dbed3a2fd2fc61",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[201] asym_un r8 s1 shuffled",
+   "arm": null,
+   "source": "517959a55f899186a9cbded6d39e2828fdafba4804a632a2d2112a8dd560e238",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[202] asym_un r8 s2 transposed",
+   "arm": null,
+   "source": "13b832331c04a7b8d9ecd7a2eec80eac59439b46c393943726dbed3a2fd2fc61",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[203] asym_un r8 s2 shuffled",
+   "arm": null,
+   "source": "d0e2e9b96b26f9a8bfdbf85ee4ba08b844b55270a9c74603eb35294cadbf55bf",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[204] asym_un r12 s0 transposed",
+   "arm": null,
+   "source": "73c1add2987fbc51ee64e729eef919d7c9fce7d955ba258a03fc841b10736586",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[205] asym_un r12 s0 shuffled",
+   "arm": null,
+   "source": "02c9c3dd515b79a46a90aa7833b8470a50ba087f52c423ce1d79c6328a233346",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[206] asym_un r12 s1 transposed",
+   "arm": null,
+   "source": "73c1add2987fbc51ee64e729eef919d7c9fce7d955ba258a03fc841b10736586",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[207] asym_un r12 s1 shuffled",
+   "arm": null,
+   "source": "7daeebbd177a0bf4c4085c0c2644826474120d1e67698072d0efd9f7b78adb58",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[208] asym_un r12 s2 transposed",
+   "arm": null,
+   "source": "73c1add2987fbc51ee64e729eef919d7c9fce7d955ba258a03fc841b10736586",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[209] asym_un r12 s2 shuffled",
+   "arm": null,
+   "source": "00dfa8617cadd3e71ca03ab460fee152a814965fa5f09414ad107bd918b0af0d",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[210] asym_un r16 s0 transposed",
+   "arm": null,
+   "source": "071588fd8796efd35d0f307ab166714f0851aacfc7517155f4623d0124d5f62a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[211] asym_un r16 s0 shuffled",
+   "arm": null,
+   "source": "64bc2a5fec02543bc2da578af9c7239c00641f19018cd223979ed214b07387c1",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[212] asym_un r16 s1 transposed",
+   "arm": null,
+   "source": "071588fd8796efd35d0f307ab166714f0851aacfc7517155f4623d0124d5f62a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[213] asym_un r16 s1 shuffled",
+   "arm": null,
+   "source": "04759dbf58dd4edcd2f39059f1fc60e1466f9ad6e62839276310512af5b09869",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[214] asym_un r16 s2 transposed",
+   "arm": null,
+   "source": "071588fd8796efd35d0f307ab166714f0851aacfc7517155f4623d0124d5f62a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[215] asym_un r16 s2 shuffled",
+   "arm": null,
+   "source": "9fef006b08474238d2b58bc4ed754b85bcd26e1437b765153974713ecc11e19a",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[216] asym_un r20 s0 transposed",
+   "arm": null,
+   "source": "b1e372449ab67a55d0f09be531bbf9df66d0196044ec3a6f7a35d40f18993a72",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[217] asym_un r20 s0 shuffled",
+   "arm": null,
+   "source": "f81b410d8dc218b1d926b47ed3f3670c6ba1a722ad11bf30cda99c4769b5e7b0",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[218] asym_un r20 s1 transposed",
+   "arm": null,
+   "source": "b1e372449ab67a55d0f09be531bbf9df66d0196044ec3a6f7a35d40f18993a72",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[219] asym_un r20 s1 shuffled",
+   "arm": null,
+   "source": "6d84d831c6380b18d1bfe54362919a36e4dda2682af298d9467cbb35e2adafd8",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[220] asym_un r20 s2 transposed",
+   "arm": null,
+   "source": "b1e372449ab67a55d0f09be531bbf9df66d0196044ec3a6f7a35d40f18993a72",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[221] asym_un r20 s2 shuffled",
+   "arm": null,
+   "source": "fb4fd6262ea3f7232b4ec952c6751b2548571d99a764a0894146473385979682",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[222] asym_un r24 s0 transposed",
+   "arm": null,
+   "source": "00afc06b68fb3d47904ce0eaa75073868fbdf0cddefc5999fe506260315eabb0",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[223] asym_un r24 s0 shuffled",
+   "arm": null,
+   "source": "925675b80e8499b6fd9be0f2782eb08f510ff6b97d1eb9466bc0b9259d9514f7",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[224] asym_un r24 s1 transposed",
+   "arm": null,
+   "source": "00afc06b68fb3d47904ce0eaa75073868fbdf0cddefc5999fe506260315eabb0",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[225] asym_un r24 s1 shuffled",
+   "arm": null,
+   "source": "afbbcf3e83c313cc56c30c1ef68ec774d26f38e7e71e78530d613a455d644d92",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[226] asym_un r24 s2 transposed",
+   "arm": null,
+   "source": "00afc06b68fb3d47904ce0eaa75073868fbdf0cddefc5999fe506260315eabb0",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  },
+  {
+   "file": "maps.json",
+   "id": "maps[227] asym_un r24 s2 shuffled",
+   "arm": null,
+   "source": "c44fa7593147aded1ce1ba7608f5340a68cc0dbd01ed32ad32ccd6a3d65e0378",
+   "control": null,
+   "truth": null,
+   "k22_07_missing": [
+    "source",
+    "witness",
+    "witness digest not declared",
+    "proof"
+   ],
+   "cls": "kind declared, no witness digest",
+   "detail": {
+    "declared_kind": "rup"
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "producer": "K22-06",
+   "recorded": 101128,
+   "recorded_in": "k22-06-miss-inventory/inventory.json summary.files_scanned",
+   "exclusion": "parts only",
+   "range": "924b5ec20^..696bb35dc",
+   "commits": [
+    {
+     "commit": "924b5ec20",
+     "subject": "K22-05: 41 X251 misses against the extended selection (12 / 5 / 24), copied-receipt tests",
+     "tracked": 101167,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101119,
+     "matches": false,
+     "path_set": "c377d5b4dda792de"
+    },
+    {
+     "commit": "04dfa661e",
+     "subject": "K22-06: in progress",
+     "tracked": 101167,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101119,
+     "matches": false,
+     "path_set": "c377d5b4dda792de"
+    },
+    {
+     "commit": "8eda4e5b2",
+     "subject": "K22-08: in progress",
+     "tracked": 101167,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101119,
+     "matches": false,
+     "path_set": "c377d5b4dda792de"
+    },
+    {
+     "commit": "b6b2afbcc",
+     "subject": "K22-08: resolver fixtures beyond tar basenames (9 ambiguous J22-02 choices; nine tar links preserved)",
+     "tracked": 101170,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101122,
+     "matches": false,
+     "path_set": "e261a50936000441"
+    },
+    {
+     "commit": "c113b32b9",
+     "subject": "K22-09: in progress",
+     "tracked": 101170,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101122,
+     "matches": false,
+     "path_set": "e261a50936000441"
+    },
+    {
+     "commit": "de80114cd",
+     "subject": "K22-10: in progress",
+     "tracked": 101170,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101122,
+     "matches": false,
+     "path_set": "e261a50936000441"
+    },
+    {
+     "commit": "6ba6403d5",
+     "subject": "K22-11: in progress",
+     "tracked": 101170,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101122,
+     "matches": false,
+     "path_set": "e261a50936000441"
+    },
+    {
+     "commit": "7035fb3e2",
+     "subject": "K22-11: per-row identity ledger (978 rows, 270 inferred, 0 direct), manifest copy tests",
+     "tracked": 101173,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101125,
+     "matches": false,
+     "path_set": "467817250e0ecc4f"
+    },
+    {
+     "commit": "9be8b9335",
+     "subject": "K22-09: joined history streams checked against their manifests; storage representation and search limits",
+     "tracked": 101176,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101128,
+     "matches": true,
+     "path_set": "94ca7018a53de58e"
+    },
+    {
+     "commit": "75443b1c3",
+     "subject": "K22-10: comparison scoped to declared diagnostic fields, with indeterminate verdicts",
+     "tracked": 101179,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101131,
+     "matches": false,
+     "path_set": "b3fe53a4b69acc59"
+    },
+    {
+     "commit": "696bb35dc",
+     "subject": "K22-06: tracked evidence for the 24 outside misses (2 complete leftover pairs replayed, no credit)",
+     "tracked": 101182,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101134,
+     "matches": false,
+     "path_set": "7c9d941b0a45aa05"
+    }
+   ],
+   "matching": [
+    "9be8b9335"
+   ],
+   "snapshot": "exactly one commit (9be8b9335)"
+  },
+  {
+   "producer": "K22-07",
+   "recorded": 101134,
+   "recorded_in": "k22-07-deposit-audit/audit.json summary.files_scanned",
+   "exclusion": "k22-07-deposit-audit",
+   "range": "696bb35dc^..68463d072",
+   "commits": [
+    {
+     "commit": "696bb35dc",
+     "subject": "K22-06: tracked evidence for the 24 outside misses (2 complete leftover pairs replayed, no credit)",
+     "tracked": 101182,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101134,
+     "matches": true,
+     "path_set": "7c9d941b0a45aa05"
+    },
+    {
+     "commit": "73787336e",
+     "subject": "K22-12: in progress",
+     "tracked": 101182,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101134,
+     "matches": true,
+     "path_set": "7c9d941b0a45aa05"
+    },
+    {
+     "commit": "d7a2dbc4d",
+     "subject": "K22-07: in progress",
+     "tracked": 101182,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 0,
+     "nonsplit": 101134,
+     "matches": true,
+     "path_set": "7c9d941b0a45aa05"
+    },
+    {
+     "commit": "68463d072",
+     "subject": "K22-07: Dec 13 / 14 deposit declarations audited (9 resolved, 592 unresolved)",
+     "tracked": 101185,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 1,
+     "nonsplit": 101136,
+     "matches": false,
+     "path_set": "96ff75ac3888a28d"
+    }
+   ],
+   "matching": [
+    "696bb35dc",
+    "73787336e",
+    "d7a2dbc4d"
+   ],
+   "snapshot": "3 commits with identical path sets; which one was checked out, and any uncommitted working-tree content, is not recorded"
+  },
+  {
+   "producer": "evening review (K22-07 repeat)",
+   "recorded": 101139,
+   "recorded_in": "2026-12-22-evening-review.md: nonsplit paths 101,134 -> 101,139",
+   "exclusion": "k22-07-deposit-audit",
+   "range": "d59a718d9^..d59a718d9",
+   "commits": [
+    {
+     "commit": "d59a718d9",
+     "subject": "K22-12: record fresh-clone verification in the index note",
+     "tracked": 101188,
+     "parts": 48,
+     "joined_streams": 14,
+     "excluded_output_paths": 1,
+     "nonsplit": 101139,
+     "matches": true,
+     "path_set": "b99661c49db5e01c"
+    }
+   ],
+   "matching": [
+    "d59a718d9"
+   ],
+   "snapshot": "exactly one commit (d59a718d9)"
+  }
+ ]
+}

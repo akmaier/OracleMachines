@@ -1,0 +1,352 @@
+{
+ "queue_pin": "a9634e39d",
+ "rows": 12,
+ "ready_for_review": 12,
+ "incomplete": [],
+ "repository_only": [
+  "H22-01",
+  "H22-02",
+  "H22-03",
+  "H22-04",
+  "H22-05",
+  "H22-06",
+  "H22-07",
+  "H22-08",
+  "H22-09",
+  "H22-10",
+  "H22-11",
+  "H22-12"
+ ],
+ "host_only": [],
+ "all_paths_resolve": false,
+ "unresolved": [
+  [
+   "H22-12",
+   "research/opus-results/2026-12-22-H22-12-index.md"
+  ],
+  [
+   "H22-12",
+   "experiments/claude_h22_12_index.py"
+  ],
+  [
+   "H22-12",
+   "experiments/results/h22-12-index"
+  ]
+ ],
+ "index": [
+  {
+   "id": "H22-01",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-01-execution-digests.md",
+   "modules": [
+    "experiments/claude_h22_01_execution_digests.py"
+   ],
+   "results": [
+    "experiments/results/h22-01-execution-digests"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "da7edc57e H22-01: corrected ledger of execution-time digests for all 53 fitting calls (6/6/41 calls, 2/2/12 originals)"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_01_execution_digests   # repository only, ~5 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-01-execution-digests.md": true,
+    "experiments/claude_h22_01_execution_digests.py": true,
+    "experiments/results/h22-01-execution-digests": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-02",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-02-crosswalk.md",
+   "modules": [
+    "experiments/claude_h22_02_crosswalk.py"
+   ],
+   "results": [
+    "experiments/results/h22-02-crosswalk"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "b079998ed H22-02: per-original crosswalk derives 255 credited + 2 timeout-only exactly"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_02_crosswalk   # repository only, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-02-crosswalk.md": true,
+    "experiments/claude_h22_02_crosswalk.py": true,
+    "experiments/results/h22-02-crosswalk": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-03",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-03-x251-misses.md",
+   "modules": [
+    "experiments/claude_h22_03_x251_misses.py"
+   ],
+   "results": [
+    "experiments/results/h22-03-x251-misses"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "bf4181eef H22-03: 41 X251 misses individually (12 / 4 / 2 / 23), single-receipt fits only"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_02_crosswalk\npython3 -m experiments.claude_h22_03_x251_misses   # repository only, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-03-x251-misses.md": true,
+    "experiments/claude_h22_03_x251_misses.py": true,
+    "experiments/results/h22-03-x251-misses": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-04",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-04-x253-scope.md",
+   "modules": [
+    "experiments/claude_h22_04_x253_scope.py"
+   ],
+   "results": [
+    "experiments/results/h22-04-x253-scope"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "b01b07668 H22-04: tracked-archive scan finds 46 complete X253 bundles (AJ5 coverage 43 / 184, not 1); 8 bare proofs; boundaries and tests",
+    "cd290a1fb H22-04: fix witness kind (from the format field, not key heuristics) and replay every complete candidate; first scan output superseded",
+    "aafd0dec2 H22-04: claim; freeze scan module (tracked compressed deposits and manifests vs 208 X253 digests)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_h22_04_x253_scope 4     # full scan of tracked files, ~19 min on 4 processes\npython3 -m experiments.claude_h22_04_x253_scope bare  # addendum from scope.json, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-04-x253-scope.md": true,
+    "experiments/claude_h22_04_x253_scope.py": true,
+    "experiments/results/h22-04-x253-scope": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-05",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-05-aj11-timeouts.md",
+   "modules": [
+    "experiments/claude_h22_05_aj11_timeouts.py"
+   ],
+   "results": [
+    "experiments/results/h22-05-aj11-timeouts"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "06f66df92 H22-05: history of the six AJ11 timeout files (bytes, timestamps, receipts kept apart; no deadline credit)"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_05_aj11_timeouts   # repository only, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-05-aj11-timeouts.md": true,
+    "experiments/claude_h22_05_aj11_timeouts.py": true,
+    "experiments/results/h22-05-aj11-timeouts": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-06",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-06-g22-03-tables.md",
+   "modules": [
+    "experiments/claude_h22_06_g22_03_tables.py"
+   ],
+   "results": [
+    "experiments/results/h22-06-g22-03-tables"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "435e938a5 H22-06: G22-03 count table regenerated from data, partition checked, fixtures detected; H22-04 in progress"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_06_g22_03_tables   # repository only, < 2 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-06-g22-03-tables.md": true,
+    "experiments/claude_h22_06_g22_03_tables.py": true,
+    "experiments/results/h22-06-g22-03-tables": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-07",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-07-v4fast-protocol.md",
+   "modules": [
+    "experiments/claude_h22_07_v4fast_protocol.py"
+   ],
+   "results": [
+    "experiments/results/h22-07-v4fast-protocol"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "4f1042e2e H22-07: separate v4 fast JSON protocol classifier; inert fixtures, real controls, recorded G22-02 responses"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_07_v4fast_protocol   # repository only, ~4 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-07-v4fast-protocol.md": true,
+    "experiments/claude_h22_07_v4fast_protocol.py": true,
+    "experiments/results/h22-07-v4fast-protocol": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-08",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-08-x255-arms.md",
+   "modules": [
+    "experiments/claude_h22_08_x255_arms.py"
+   ],
+   "results": [
+    "experiments/results/h22-08-x255-arms"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "03906e856 H22-08: X255 arm aliases resolved from frozen module text; W6 recount under recorded / strict rules, 02535 isolated"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_08_x255_arms   # repository only, ~1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-08-x255-arms.md": true,
+    "experiments/claude_h22_08_x255_arms.py": true,
+    "experiments/results/h22-08-x255-arms": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-09",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-09-panel-repeats.md",
+   "modules": [
+    "experiments/claude_h22_09_panel_repeats.py"
+   ],
+   "results": [
+    "experiments/results/h22-09-panel-repeats"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "80851d271 H22-09: panel repeat accounting for X255 / X259 (+ X255 grid run 1, X260); X259 W6 unverified"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_09_panel_repeats   # repository only, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-09-panel-repeats.md": true,
+    "experiments/claude_h22_09_panel_repeats.py": true,
+    "experiments/results/h22-09-panel-repeats": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-10",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-10-k2013-membership.md",
+   "modules": [
+    "experiments/claude_h22_10_k2013_membership.py"
+   ],
+   "results": [
+    "experiments/results/h22-10-k2013-membership"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "02ba69f7c H22-10: K20-13 panel / control membership of the 41 records, prefixes, missing timings; K20-14 separate"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_10_k2013_membership   # repository only, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-10-k2013-membership.md": true,
+    "experiments/claude_h22_10_k2013_membership.py": true,
+    "experiments/results/h22-10-k2013-membership": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-11",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "modules": [
+    "experiments/claude_h22_11_x253_portable.py"
+   ],
+   "results": [
+    "experiments/results/h22-11-x253-portable"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "e74567c91 H22-11: G22-11 X253 deposit verified from a disposable clone and a 15-file minimal copy; controls rejected",
+    "59404db26 H22-11: claim; freeze repository-only check of the G22-11 X253 deposit"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_11_x253_portable check   # repository only, ~45 s; prints JSON\npython3 -m experiments.claude_h22_11_x253_portable run     # + disposable clone + minimal copy + omission (~8 min, clone dominates)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-11-x253-portable.md": true,
+    "experiments/claude_h22_11_x253_portable.py": true,
+    "experiments/results/h22-11-x253-portable": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "H22-12",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-H22-12-index.md",
+   "modules": [
+    "experiments/claude_h22_12_index.py"
+   ],
+   "results": [
+    "experiments/results/h22-12-index"
+   ],
+   "deposits": [],
+   "result_commits": [],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_h22_12_index\npython3 -m experiments.claude_h22_12_index verify",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-H22-12-index.md": false,
+    "experiments/claude_h22_12_index.py": false,
+    "experiments/results/h22-12-index": false
+   },
+   "all_paths_resolve": false,
+   "incomplete": false
+  }
+ ],
+ "head": "b01b07668"
+}

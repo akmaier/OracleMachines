@@ -1,0 +1,364 @@
+{
+ "X255": {
+  "aliases": {
+   "v7k18a": {
+    "module": "experiments.claude_x255_canon_shape_first",
+    "policy": "v7k22c",
+    "role": "candidate",
+    "module_blob_at_run": "0bc99637b44c",
+    "module_blob_at_head": "0bc99637b44c",
+    "call": "python -W ignore -m experiments.claude_x255_canon_shape_first one <W6DIR>/src/<id>.cnf None <WORK>/certs <id>__v7k18a  (X238.call, RLIMIT_CPU 10 s, no X158_CACHE)"
+   },
+   "v7k17": {
+    "module": "experiments.claude_x248_gate_slice",
+    "policy": "v7k22g",
+    "role": "reference",
+    "module_blob_at_run": "d1a034896a41",
+    "module_blob_at_head": "d1a034896a41",
+    "call": "python -W ignore -m experiments.claude_x248_gate_slice one <W6DIR>/src/<id>.cnf None <WORK>/certs <id>__v7k17  (X238.call, RLIMIT_CPU 10 s, no X158_CACHE)"
+   }
+  },
+  "binding_by_commit": {
+   "d0cc5076b": {
+    "v7k18a": "experiments.claude_x255_canon_shape_first",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   },
+   "7c11ba504": {
+    "v7k18a": "experiments.claude_x255_canon_shape_first",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   },
+   "HEAD": {
+    "v7k18a": "experiments.claude_x255_canon_shape_first",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   }
+  },
+  "module_blob": {
+   "d0cc5076b": "8df4bf1c6e44",
+   "7c11ba504": "0bc99637b44c",
+   "HEAD": "0bc99637b44c"
+  },
+  "harness_blob": {
+   "7c11ba504": "b229186490f2",
+   "HEAD": "b229186490f2"
+  },
+  "binding_unchanged": true,
+  "recorded": {
+   "candidate": 3470,
+   "reference": 3472,
+   "union": 3472,
+   "cells": {
+    "both": 3470,
+    "neither": 28,
+    "reference only": 2
+   },
+   "by_label": {
+    "both": {
+     "SAT": 1937,
+     "UNSAT": 1533
+    },
+    "candidate only": {},
+    "reference only": {
+     "UNSAT": 2
+    },
+    "neither": {
+     "SAT": 12,
+     "UNSAT": 16
+    }
+   },
+   "ids": {
+    "reference only": [
+     "02798",
+     "02804"
+    ]
+   }
+  },
+  "strict": {
+   "candidate": 3470,
+   "reference": 3471,
+   "union": 3472,
+   "cells": {
+    "both": 3469,
+    "neither": 28,
+    "candidate only": 1,
+    "reference only": 2
+   },
+   "by_label": {
+    "both": {
+     "SAT": 1936,
+     "UNSAT": 1533
+    },
+    "candidate only": {
+     "SAT": 1
+    },
+    "reference only": {
+     "UNSAT": 2
+    },
+    "neither": {
+     "SAT": 12,
+     "UNSAT": 16
+    }
+   },
+   "ids": {
+    "candidate only": [
+     "02535"
+    ],
+    "reference only": [
+     "02798",
+     "02804"
+    ]
+   }
+  },
+  "recorded_matches_run_json": true,
+  "strict_changes": {
+   "reference": [
+    3472,
+    3471
+   ]
+  },
+  "certified_over_9_5": [
+   [
+    "02298",
+    "v47_d12_60_0",
+    "v7k17",
+    9.606
+   ],
+   [
+    "02298",
+    "v47_d12_60_0",
+    "v7k18a",
+    9.612
+   ],
+   [
+    "02535",
+    "wphp_subset_sat_5_4",
+    "v7k17",
+    10.014
+   ],
+   [
+    "02535",
+    "wphp_subset_sat_5_4",
+    "v7k18a",
+    9.92
+   ],
+   [
+    "02894",
+    "wphp_adder_3_64",
+    "v7k17",
+    9.831
+   ],
+   [
+    "02894",
+    "wphp_adder_3_64",
+    "v7k18a",
+    9.861
+   ]
+  ],
+  "certified_over_10": [
+   [
+    "02535",
+    "wphp_subset_sat_5_4",
+    "v7k17",
+    10.014
+   ]
+  ],
+  "isolate_02535": {
+   "name": "wphp_subset_sat_5_4",
+   "truth": true,
+   "v7k18a": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.92,
+    "answer": true
+   },
+   "v7k17": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 10.014,
+    "answer": true
+   },
+   "replays": [],
+   "recorded": {
+    "v7k18a": true,
+    "v7k17": true
+   },
+   "strict": {
+    "v7k18a": true,
+    "v7k17": false
+   }
+  },
+  "checker_time": {
+   "receipts": 7000,
+   "with_checker_cpu_or_replay_field": 0,
+   "note": "the W6 harness records the worker's own final event only; no independent checker ran, so checker CPU is missing for every call"
+  },
+  "replays": {
+   "changed": [
+    "02798",
+    "02804"
+   ],
+   "calls": 4
+  }
+ },
+ "X260": {
+  "aliases": {
+   "v7k18a": {
+    "module": "experiments.claude_x260_lazy_split",
+    "policy": "v7k22e",
+    "role": "candidate",
+    "module_blob_at_run": "28d19465bef5",
+    "module_blob_at_head": "28d19465bef5",
+    "call": "python -W ignore -m experiments.claude_x260_lazy_split one <W6DIR>/src/<id>.cnf None <WORK>/certs <id>__v7k18a  (X238.call, RLIMIT_CPU 10 s, no X158_CACHE)"
+   },
+   "v7k17": {
+    "module": "experiments.claude_x248_gate_slice",
+    "policy": "v7k22g",
+    "role": "reference",
+    "module_blob_at_run": "d1a034896a41",
+    "module_blob_at_head": "d1a034896a41",
+    "call": "python -W ignore -m experiments.claude_x248_gate_slice one <W6DIR>/src/<id>.cnf None <WORK>/certs <id>__v7k17  (X238.call, RLIMIT_CPU 10 s, no X158_CACHE)"
+   }
+  },
+  "binding_by_commit": {
+   "ad98e86aa": {
+    "v7k18a": "experiments.claude_x260_lazy_split",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   },
+   "HEAD": {
+    "v7k18a": "experiments.claude_x260_lazy_split",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   }
+  },
+  "module_blob": {
+   "ad98e86aa": "28d19465bef5",
+   "HEAD": "28d19465bef5"
+  },
+  "harness_blob": {
+   "ad98e86aa": "b229186490f2",
+   "HEAD": "b229186490f2"
+  },
+  "binding_unchanged": true,
+  "recorded": {
+   "candidate": 3473,
+   "reference": 3474,
+   "union": 3474,
+   "cells": {
+    "both": 3473,
+    "neither": 26,
+    "reference only": 1
+   },
+   "by_label": {
+    "both": {
+     "SAT": 1938,
+     "UNSAT": 1535
+    },
+    "candidate only": {},
+    "reference only": {
+     "SAT": 1
+    },
+    "neither": {
+     "SAT": 10,
+     "UNSAT": 16
+    }
+   },
+   "ids": {
+    "reference only": [
+     "02403"
+    ]
+   }
+  },
+  "strict": {
+   "candidate": 3473,
+   "reference": 3474,
+   "union": 3474,
+   "cells": {
+    "both": 3473,
+    "neither": 26,
+    "reference only": 1
+   },
+   "by_label": {
+    "both": {
+     "SAT": 1938,
+     "UNSAT": 1535
+    },
+    "candidate only": {},
+    "reference only": {
+     "SAT": 1
+    },
+    "neither": {
+     "SAT": 10,
+     "UNSAT": 16
+    }
+   },
+   "ids": {
+    "reference only": [
+     "02403"
+    ]
+   }
+  },
+  "recorded_matches_run_json": true,
+  "strict_changes": {},
+  "certified_over_9_5": [
+   [
+    "02535",
+    "wphp_subset_sat_5_4",
+    "v7k17",
+    9.689
+   ],
+   [
+    "02535",
+    "wphp_subset_sat_5_4",
+    "v7k18a",
+    9.683
+   ],
+   [
+    "02894",
+    "wphp_adder_3_64",
+    "v7k17",
+    9.721
+   ],
+   [
+    "02894",
+    "wphp_adder_3_64",
+    "v7k18a",
+    9.685
+   ]
+  ],
+  "certified_over_10": [],
+  "isolate_02535": {
+   "name": "wphp_subset_sat_5_4",
+   "truth": true,
+   "v7k18a": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.683,
+    "answer": true
+   },
+   "v7k17": {
+    "result": "certified",
+    "route": "cdcl",
+    "cpu": 9.689,
+    "answer": true
+   },
+   "replays": [],
+   "recorded": {
+    "v7k18a": true,
+    "v7k17": true
+   },
+   "strict": {
+    "v7k18a": true,
+    "v7k17": true
+   }
+  },
+  "checker_time": {
+   "receipts": 7000,
+   "with_checker_cpu_or_replay_field": 0,
+   "note": "the W6 harness records the worker's own final event only; no independent checker ran, so checker CPU is missing for every call"
+  },
+  "replays": {
+   "changed": [
+    "02403"
+   ],
+   "calls": 2
+  }
+ }
+}

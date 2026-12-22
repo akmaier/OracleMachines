@@ -73,7 +73,7 @@ Names, sizes and JSON content were checked; there was no new content hash scan. 
 
 The witness shape test requires a model's `true` list or a certificate's own fields. The first version of this check matched the I22-02 ledger's metadata records, which carry `format` and `cnf_sha256` but are not witnesses. The test was tightened, and the final count is 0.
 
-So none of the silent-skip or downgrade boundaries holds an X253 witness in the tracked files. The ambiguous-basename case is not exposed in the H22-04 result either: in every tracked archive with X253 certificates, the sidecars resolved to members whose bytes matched the replayed proofs (I22-02: 9/9 proof digests agree with the review).
+So none of the silent-skip or downgrade boundaries holds an X253 witness in the tracked files. The ambiguous-basename case is not exposed in the H22-04 result either. The three tracked archives with X253 certificates have flat member names: the review's `verify_archives.py` asserts `Path(name).name == name` and no duplicates. A basename therefore names exactly one member, and the 9 proof digests agree with the review (I22-02).
 
 ## Limits
 

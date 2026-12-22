@@ -1,0 +1,386 @@
+{
+ "summary": {
+  "files": 15,
+  "full_copy": {
+   "entries": 4,
+   "replays_accepted": 4,
+   "controls": 15,
+   "d21_14": true,
+   "labels": true
+  },
+  "outcomes": {
+   "import failure": 10,
+   "missing input": 5
+  },
+  "by_outcome": {
+   "import failure": [
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_d21_14_deposit_portability.py",
+    "verifier/verify_model.py",
+    "verifier/verify_certificate.py",
+    "verifier/verify_certificate_v4.py",
+    "verifier/verify_certificate_v6.py",
+    "verifier/verify_certificate_v7.py",
+    "verifier/verify_certificate_v8.py",
+    "verifier/verify_certificate_v9.py",
+    "verifier/verify_certificate_v10.py"
+   ],
+   "missing input": [
+    "experiments/results/g22-11-aj5-replication/deposit.json",
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+    "experiments/results/x253-heldout13/j3/run.jsonl",
+    "experiments/results/aj5-hashseed-audit/run.jsonl",
+    "verifier/verify_certificate_v11.py"
+   ]
+  },
+  "necessary_for_check": [
+   "experiments/claude_h22_11_x253_portable.py",
+   "experiments/claude_d21_14_deposit_portability.py",
+   "experiments/results/g22-11-aj5-replication/deposit.json",
+   "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "experiments/results/x253-heldout13/j3/run.jsonl",
+   "experiments/results/aj5-hashseed-audit/run.jsonl",
+   "verifier/verify_model.py",
+   "verifier/verify_certificate.py",
+   "verifier/verify_certificate_v4.py",
+   "verifier/verify_certificate_v6.py",
+   "verifier/verify_certificate_v7.py",
+   "verifier/verify_certificate_v8.py",
+   "verifier/verify_certificate_v9.py",
+   "verifier/verify_certificate_v10.py",
+   "verifier/verify_certificate_v11.py"
+  ],
+  "not_necessary_for_check": []
+ },
+ "rows": [
+  {
+   "omitted": "experiments/claude_h22_11_x253_portable.py",
+   "rc": 1,
+   "outcome": "import failure",
+   "detail": "/usr/local/opt/python@3.15/bin/python3.15: No module named experiments.claude_h22_11_x253_portable",
+   "replays_accepted": null,
+   "failed_replays": null,
+   "d21_14": null,
+   "labels_bound": null,
+   "controls_changed": null,
+   "stderr_tail": "/usr/local/opt/python@3.15/bin/python3.15: No module named experiments.claude_h22_11_x253_portable"
+  },
+  {
+   "omitted": "experiments/claude_d21_14_deposit_portability.py",
+   "rc": 1,
+   "outcome": "import failure",
+   "detail": "ModuleNotFoundError: No module named 'experiments.claude_d21_14_deposit_portability'. Did you mean: 'experiments.claude_h22_11_x253_portable'?",
+   "replays_accepted": null,
+   "failed_replays": null,
+   "d21_14": null,
+   "labels_bound": null,
+   "controls_changed": null,
+   "stderr_tail": "ModuleNotFoundError: No module named 'experiments.claude_d21_14_deposit_portability'. Did you mean: 'experiments.claude_h22_11_x253_portable'?"
+  },
+  {
+   "omitted": "experiments/results/g22-11-aj5-replication/deposit.json",
+   "rc": 1,
+   "outcome": "missing input",
+   "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/g22-11-aj5-replication/deposit.json'",
+   "replays_accepted": null,
+   "failed_replays": null,
+   "d21_14": null,
+   "labels_bound": null,
+   "controls_changed": null,
+   "stderr_tail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/g22-11-aj5-replication/deposit.json'"
+  },
+  {
+   "omitted": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "rc": 1,
+   "outcome": "missing input",
+   "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/g22-11-aj5-replication/bundles.tar.gz'",
+   "replays_accepted": null,
+   "failed_replays": null,
+   "d21_14": null,
+   "labels_bound": null,
+   "controls_changed": null,
+   "stderr_tail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/g22-11-aj5-replication/bundles.tar.gz'"
+  },
+  {
+   "omitted": "experiments/results/x253-heldout13/j3/run.jsonl",
+   "rc": 1,
+   "outcome": "missing input",
+   "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/x253-heldout13/j3/run.jsonl'",
+   "replays_accepted": null,
+   "failed_replays": null,
+   "d21_14": null,
+   "labels_bound": null,
+   "controls_changed": null,
+   "stderr_tail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/x253-heldout13/j3/run.jsonl'"
+  },
+  {
+   "omitted": "experiments/results/aj5-hashseed-audit/run.jsonl",
+   "rc": 1,
+   "outcome": "missing input",
+   "detail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/aj5-hashseed-audit/run.jsonl'",
+   "replays_accepted": null,
+   "failed_replays": null,
+   "d21_14": null,
+   "labels_bound": null,
+   "controls_changed": null,
+   "stderr_tail": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/aj5-hashseed-audit/run.jsonl'"
+  },
+  {
+   "omitted": "verifier/verify_model.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 0,
+   "failed_replays": [
+    [
+     "random3__200_0",
+     "model",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'verify_model'"
+    ],
+    [
+     "random3__164_15",
+     "cert",
+     "qa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'verify_model'"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "qa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'verify_model'"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "qa: E402\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'verify_model'"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "otFoundError: No module named 'verify_certificate'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "otFoundError: No module named 'verify_certificate'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "otFoundError: No module named 'verify_certificate'. Did you mean: 'verify_certificate_v7'?"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate_v4.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "oundError: No module named 'verify_certificate_v4'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "oundError: No module named 'verify_certificate_v4'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "oundError: No module named 'verify_certificate_v4'. Did you mean: 'verify_certificate_v7'?"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate_v6.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "oundError: No module named 'verify_certificate_v6'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "oundError: No module named 'verify_certificate_v6'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "oundError: No module named 'verify_certificate_v6'. Did you mean: 'verify_certificate_v7'?"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate_v7.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "oundError: No module named 'verify_certificate_v7'. Did you mean: 'verify_certificate_v6'?"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "oundError: No module named 'verify_certificate_v7'. Did you mean: 'verify_certificate_v6'?"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "oundError: No module named 'verify_certificate_v7'. Did you mean: 'verify_certificate_v6'?"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate_v8.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "oundError: No module named 'verify_certificate_v8'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "oundError: No module named 'verify_certificate_v8'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "oundError: No module named 'verify_certificate_v8'. Did you mean: 'verify_certificate_v7'?"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate_v9.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "oundError: No module named 'verify_certificate_v9'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "oundError: No module named 'verify_certificate_v9'. Did you mean: 'verify_certificate_v7'?"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "oundError: No module named 'verify_certificate_v9'. Did you mean: 'verify_certificate_v7'?"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate_v10.py",
+   "rc": 0,
+   "outcome": "import failure",
+   "detail": "in a verifier subprocess (a module the verifier imports)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "ndError: No module named 'verify_certificate_v10'. Did you mean: 'verify_certificate_v11'?"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "ndError: No module named 'verify_certificate_v10'. Did you mean: 'verify_certificate_v11'?"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "ndError: No module named 'verify_certificate_v10'. Did you mean: 'verify_certificate_v11'?"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  },
+  {
+   "omitted": "verifier/verify_certificate_v11.py",
+   "rc": 0,
+   "outcome": "missing input",
+   "detail": "in a verifier subprocess (the verifier script run by path is absent)",
+   "replays_accepted": 1,
+   "failed_replays": [
+    [
+     "random3__164_15",
+     "cert",
+     "mp6586pk5g/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory"
+    ],
+    [
+     "random3__200_22",
+     "cert",
+     "mp6586pk5g/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory"
+    ],
+    [
+     "random3__200_24",
+     "cert",
+     "mp6586pk5g/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory"
+    ]
+   ],
+   "d21_14": true,
+   "labels_bound": true,
+   "controls_changed": 0,
+   "stderr_tail": ""
+  }
+ ]
+}

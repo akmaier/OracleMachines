@@ -29,7 +29,7 @@ Use stored files and unchanged checkers. Preserve earlier summaries, original la
 
 | ID | Assignment | Required evidence | Status |
 |---|---|---|---|
-| I22-01 | Publish a complete per-input X253 evidence table. | One row for each of the 208 original hashes. Include prior label, AJ5 by round and arm, all verified bundle references, direct RUP check if available and any conflict. Reconcile all 50 absent labels without mutating the manifest. | Ready |
+| I22-01 | Publish a complete per-input X253 evidence table. | One row for each of the 208 original hashes. Include prior label, AJ5 by round and arm, all verified bundle references, direct RUP check if available and any conflict. Reconcile all 50 absent labels without mutating the manifest. | In progress · 2026-12-22 · base `ada720a63` · `experiments/claude_i22_01_x253_table.py` |
 | I22-02 | Repair H22-04’s lost format field in a separate ledger. | Read each candidate from its archive, preserve format, kind, witness and source digests, and test that the resulting ledger round-trips. Compare to the 92 checked records. Preserve the original scan. | Ready |
 | I22-03 | Make the direct RUP replay portable. | Use only the twelve saved files and existing checker. Reproduce the original and both control outcomes in isolation. Distinguish invalid proofs, corrupt compression, missing files and digest mismatch. No wrapper creation or new proof generation. | Ready |
 | I22-04 | Measure overlap at the three levels of identity. | Count original CNFs, main witness files and full sets of file roles in the three X253 archives and the raw checks. Explain random3__200_0 and random3__200_12 by full digest. Test duplicate records and swapped filenames on copies. | Ready |

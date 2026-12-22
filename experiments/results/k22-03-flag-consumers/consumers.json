@@ -1,0 +1,1999 @@
+{
+ "summary": {
+  "pin": "2117d88db",
+  "files_scanned": 5086,
+  "ledger_lines": 279,
+  "ledger_by_role": {
+   "code": 53,
+   "result record": 114,
+   "index (paths, commands)": 66,
+   "publication": 1,
+   "research note / review": 39,
+   "queue": 6
+  },
+  "ledger_files": {
+   "experiments/claude_h22_11_x253_portable.py": 7,
+   "experiments/claude_i22_11_dependency_omission.py": 10,
+   "experiments/claude_j22_10_control_diagnostics.py": 25,
+   "experiments/claude_j22_11_semantic_compare.py": 10,
+   "experiments/results/cnf-opus-dec22-afternoon-review/audit.py": 1,
+   "experiments/results/h22-11-x253-portable/portable.json": 1,
+   "experiments/results/h22-12-index/index.json": 11,
+   "experiments/results/i22-11-dependency-omission/omission.json": 7,
+   "experiments/results/i22-12-index/index.json": 12,
+   "experiments/results/j22-10-control-diagnostics/diagnostics.json": 100,
+   "experiments/results/j22-11-semantic-compare/compare.json": 6,
+   "experiments/results/j22-12-index/index.json": 23,
+   "publications/alphaxiv/2026-12-22-v30/checks.json": 1,
+   "research/opus-results/2026-12-22-H22-11-x253-portable.md": 6,
+   "research/opus-results/2026-12-22-H22-12-index.md": 5,
+   "research/opus-results/2026-12-22-I22-11-dependency-omission.md": 9,
+   "research/opus-results/2026-12-22-I22-12-index.md": 6,
+   "research/opus-results/2026-12-22-J22-10-control-diagnostics.md": 13,
+   "research/opus-results/2026-12-22-J22-11-semantic-compare.md": 7,
+   "research/opus-results/2026-12-22-J22-12-index.md": 9,
+   "research/opus-results/2026-12-22-afternoon-review.md": 2,
+   "research/opus-results/2026-12-22-morning-review.md": 1,
+   "research/opus-results/2026-12-22-noon-review.md": 1,
+   "todo.md": 6
+  },
+  "paper_evidence_paths": [
+   "experiments/results/cnf-opus-dec22-afternoon-review/audit.json",
+   "experiments/results/cnf-opus-dec22-afternoon-review/audit.py",
+   "experiments/results/cnf-opus-dec14-review/w6-audit.json",
+   "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz",
+   "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "experiments/results/j22-04-receipt-binding/binding.json",
+   "experiments/results/h22-03-x251-misses/misses.json",
+   "research/opus-results/2026-12-22-afternoon-review.md"
+  ],
+  "paper_names_h22_11_i22_11_j22_10": false,
+  "statements": 19,
+  "published_statements": 7,
+  "published_values_changed": 0,
+  "statements_whose_value_changes": [
+   "research/opus-results/2026-12-22-H22-11-x253-portable.md:26",
+   "research/opus-results/2026-12-22-H22-11-x253-portable.md:48",
+   "experiments/results/h22-11-x253-portable/portable.json:263",
+   "research/opus-results/2026-12-22-I22-11-dependency-omission.md:21"
+  ],
+  "strict_vs_flag": {
+   "full_copy": {
+    "flag": 15,
+    "explicit": 12,
+    "defensible": 12
+   },
+   "omissions": {
+    "flag": 135,
+    "explicit": 24,
+    "defensible": 24
+   }
+  }
+ },
+ "statements": [
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 26,
+   "all_lines": [
+    26
+   ],
+   "quote": "| controls | swapped source, all 12 ordered pairs; omitted proof, the 3 certificates. **15 / 15 not accepted.** |",
+   "states": "full copy: all 15 negative controls pass",
+   "basis": "H22-11's flag (not accepted)",
+   "under_explicit_rejection_and_working_positive": "12 explicit digest-mismatch rejections, each with its positive accepted; 3 omitted proofs end in FileNotFoundError (missing proof, no verdict)",
+   "value_changes": true,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 48,
+   "all_lines": [
+    48
+   ],
+   "quote": "| **disposable clone** of `59404db26` | `git clone` into a temp dir, SCRATCH unset | **identical**: entries, replays, bindings, all 15 controls |",
+   "states": "disposable clone identical to the checkout, including all 15 controls",
+   "basis": "H22-11's flag compared across locations",
+   "under_explicit_rejection_and_working_positive": "the identity holds (same exits and lines); it is an identity of 12 rejections and 3 missing-proof failures, not of 15 rejections",
+   "value_changes": true,
+   "published": false
+  },
+  {
+   "file": "experiments/results/h22-11-x253-portable/portable.json",
+   "line": 263,
+   "all_lines": [
+    263,
+    333
+   ],
+   "quote": "\"controls_ok\": true,",
+   "states": "summary flag controls_ok with controls = 15",
+   "basis": "H22-11's flag",
+   "under_explicit_rejection_and_working_positive": "as above: 12 / 15 explicit; the flag alone is not evidence of rejection",
+   "value_changes": true,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 21,
+   "all_lines": [
+    21
+   ],
+   "quote": "- all 15 controls behave as expected.",
+   "states": "full copy: the 15 controls behave as expected",
+   "basis": "H22-11's flag",
+   "under_explicit_rejection_and_working_positive": "12 explicit rejections + 3 missing proofs",
+   "value_changes": true,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 53,
+   "all_lines": [
+    53
+   ],
+   "quote": "In every verifier omission, all 15 controls were still recorded as \"rejected\": the 12 source swaps and the 3 omitted proofs. Those controls only expect a non-acceptance, and a verifier that cannot be imported never accepts anything. So the controls alone cannot tell a broken checker from a real reje",
+   "states": "verifier omissions: all 15 controls recorded as rejected, which cannot separate a broken checker from a rejection",
+   "basis": "H22-11's flag, stated as a gap",
+   "under_explicit_rejection_and_working_positive": "confirmed: 0 defensible certificate negatives in the 8 certificate-chain omissions, 0 of 15 without verify_model",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-morning-review.md",
+   "line": 61,
+   "all_lines": [
+    61
+   ],
+   "quote": "- H22-11 agreed in a disposable clone and a 15-file copy. Twelve source swaps failed their hash checks. Three missing proof files caused process failures. Omitting v8 disabled all three certificate replays. The 15 files suffice for this check. Minimality remains untested.",
+   "states": "H22-11 full copy: 12 hash-check failures, 3 missing-proof process failures",
+   "basis": "stored diagnostics (already separated)",
+   "under_explicit_rejection_and_working_positive": "unchanged: 12 + 3",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-noon-review.md",
+   "line": 43,
+   "all_lines": [
+    43
+   ],
+   "quote": "- **I22-11.** The complete 15-file command succeeded. Omitting one file at a time caused ten import failures and five missing inputs. Outcome classes and affected input IDs reproduced despite differences in interpreter diagnostics. Positive tests matter because a broken checker can also fail every n",
+   "states": "qualitative caution",
+   "basis": "none (no count)",
+   "under_explicit_rejection_and_working_positive": "unchanged",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-afternoon-review.md",
+   "line": 35,
+   "all_lines": [
+    35
+   ],
+   "quote": "We reproduced [J22-10](2026-12-22-J22-10-control-diagnostics.md) in disposable copies. The intact copy accepted four genuine records. Twelve source swaps gave explicit hash mismatches. Three omitted proofs raised missing-file exceptions. These check input binding and file availability. They do not m",
+   "states": "full copy: 12 explicit, 3 missing-file exceptions",
+   "basis": "stored last line (J22-10's record)",
+   "under_explicit_rejection_and_working_positive": "unchanged: K22-01 confirms all 12 with full capture",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-afternoon-review.md",
+   "line": 37,
+   "all_lines": [
+    37
+   ],
+   "quote": "Six of fifteen single-file omissions stopped the wrapper. In the other nine copies it exited zero and reported all 135 negatives as passing. Only 24 had an explicit digest mismatch. The other **111** came from unavailable checkers. Removing the model verifier blocked all 15 controls. Each of the eig",
+   "states": "omissions: 135 counted, 24 explicit digest mismatches, 111 unavailable",
+   "basis": "stored last line and stderr tail (J22-10's record)",
+   "under_explicit_rejection_and_working_positive": "unchanged: 24 explicit (all with a working model positive), 111 unknown",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 66,
+   "all_lines": [
+    66
+   ],
+   "quote": "**111 negative controls in 9 copies** were counted as passing rejections while the checker could not run. Every flag H22-11 records says these controls are \"ok\", so I22-11 saw `controls_changed: 0`. The diagnostics show the class changed on 12 to 15 controls per copy. The check process itself exits ",
+   "states": "J22-10: 111 negatives counted ok while the checker was unavailable",
+   "basis": "J22-10's classes",
+   "under_explicit_rejection_and_working_positive": "unchanged: 111; its 36 semantic rejections are 36 explicit rejections",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "experiments/results/cnf-opus-dec22-afternoon-review/audit.py",
+   "line": 191,
+   "all_lines": [
+    191
+   ],
+   "quote": "category = \"binding_rejection\"",
+   "states": "review replay: binding_rejection when the stored last line is the hash-mismatch verdict, rc 1, empty stderr tail",
+   "basis": "stored last line + exit + empty tail (not the flag)",
+   "under_explicit_rejection_and_working_positive": "unchanged counts (12; 24); the stored basis is consistent but unconfirmed alone, confirmed by K22-01",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "experiments/results/cnf-opus-dec22-afternoon-review/audit.py",
+   "line": 179,
+   "all_lines": [
+    179
+   ],
+   "quote": "assert c[\"check_exit\"] == 0 and c[\"controls_ok_flag\"]",
+   "states": "asserts H22-11's controls_ok in every completed copy",
+   "basis": "H22-11's flag, asserted not counted",
+   "under_explicit_rejection_and_working_positive": "no count depends on it; it documents the misleading flag",
+   "value_changes": false,
+   "published": false
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/checks.json",
+   "line": 158,
+   "all_lines": [
+    158
+   ],
+   "quote": "\"binding_rejection\": 24,",
+   "states": "omissions: binding_rejection 24, unavailable 111; full copy: binding_rejection 12, missing_proof 3, aborted 6, incomplete_with_exit_zero 9",
+   "basis": "the review audit's categories",
+   "under_explicit_rejection_and_working_positive": "unchanged",
+   "value_changes": false,
+   "published": true
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/publication.json",
+   "line": 130,
+   "all_lines": [
+    130
+   ],
+   "quote": "\"binding_rejection\": 24,",
+   "states": "same counts as checks.json",
+   "basis": "the review audit's categories",
+   "under_explicit_rejection_and_working_positive": "unchanged",
+   "value_changes": false,
+   "published": true
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex",
+   "line": 24563,
+   "all_lines": [
+    24563
+   ],
+   "quote": "in three more tests. The test harness credited all fifteen negative",
+   "states": "harness credited all 15 (reported as harness behaviour)",
+   "basis": "H22-11's flag, described as such",
+   "under_explicit_rejection_and_working_positive": "unchanged as a description; the paper does not use 15 as evidence",
+   "value_changes": false,
+   "published": true
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex",
+   "line": 24564,
+   "all_lines": [
+    24564
+   ],
+   "quote": "controls. The checker explicitly rejected the twelve source swaps",
+   "states": "12 explicit rejections; 3 missing-file exceptions; only 12 are verdicts",
+   "basis": "explicit verdict",
+   "under_explicit_rejection_and_working_positive": "unchanged: 12, each with an accepted positive",
+   "value_changes": false,
+   "published": true
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex",
+   "line": 24572,
+   "all_lines": [
+    24572
+   ],
+   "quote": "and credited all fifteen negative controls. Of these 135 calls, only",
+   "states": "9 copies exit 0 and credit 15 each; of 135 calls 24 explicit digest mismatches",
+   "basis": "explicit verdict vs flag",
+   "under_explicit_rejection_and_working_positive": "unchanged: 24 (defensible: 24)",
+   "value_changes": false,
+   "published": true
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex",
+   "line": 24574,
+   "all_lines": [
+    24574
+   ],
+   "quote": "required checker was unavailable. The harness counted any failure to",
+   "states": "111 unavailable; harness counted any failure as rejection",
+   "basis": "explicit vs flag",
+   "under_explicit_rejection_and_working_positive": "unchanged: 111",
+   "value_changes": false,
+   "published": true
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex",
+   "line": 24575,
+   "all_lines": [
+    24575
+   ],
+   "quote": "accept as a rejection. A positive replay failed in each of the nine",
+   "states": "a positive replay failed in each of the 9 copies",
+   "basis": "positive replays",
+   "under_explicit_rejection_and_working_positive": "unchanged: K22-02 finds the failing positive on the same checker in each",
+   "value_changes": false,
+   "published": true
+  }
+ ],
+ "ledger": [
+  {
+   "file": "experiments/claude_h22_11_x253_portable.py",
+   "line": 1,
+   "role": "code",
+   "text": "\"\"\"H22-11: the older X253 evidence (G22-11's deposit of four witnesses) made independently portable."
+  },
+  {
+   "file": "experiments/claude_h22_11_x253_portable.py",
+   "line": 14,
+   "role": "code",
+   "text": "Output: experiments/results/h22-11-x253-portable/portable.json (run) -- check prints its JSON to stdout."
+  },
+  {
+   "file": "experiments/claude_h22_11_x253_portable.py",
+   "line": 15,
+   "role": "code",
+   "text": "Run from the repository root: python3 -m experiments.claude_h22_11_x253_portable run      (check: ... check)"
+  },
+  {
+   "file": "experiments/claude_h22_11_x253_portable.py",
+   "line": 16,
+   "role": "code",
+   "text": "Written by Opus (Claude Opus 5.5) for todo.md task H22-11."
+  },
+  {
+   "file": "experiments/claude_h22_11_x253_portable.py",
+   "line": 29,
+   "role": "code",
+   "text": "OUT = R / 'h22-11-x253-portable'"
+  },
+  {
+   "file": "experiments/claude_h22_11_x253_portable.py",
+   "line": 31,
+   "role": "code",
+   "text": "DEPS = ['experiments/claude_h22_11_x253_portable.py', 'experiments/claude_d21_14_deposit_portability.py',"
+  },
+  {
+   "file": "experiments/claude_h22_11_x253_portable.py",
+   "line": 112,
+   "role": "code",
+   "text": "p = subprocess.run([sys.executable, '-m', 'experiments.claude_h22_11_x253_portable', 'check'], cwd=cwd, capture_output=True, text=True, env=env, timeout=1800)"
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 1,
+   "role": "code",
+   "text": "\"\"\"I22-11: H22-11's 15-file dependency list tested by omitting each file in a disposable copy."
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 2,
+   "role": "code",
+   "text": "The command under test is H22-11's repository-only check: python -m experiments.claude_h22_11_x253_portable check"
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 3,
+   "role": "code",
+   "text": "(H22-11's own module, its DEPS list read from it, unchanged). For the full copy and for each of the 15 one-file"
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 13,
+   "role": "code",
+   "text": "omission changes the result. Only this command is assessed; H22-11's 'run' mode and other tools are not."
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 14,
+   "role": "code",
+   "text": "Output: experiments/results/i22-11-dependency-omission/omission.json."
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 15,
+   "role": "code",
+   "text": "Run from the repository root: python3 -m experiments.claude_i22_11_dependency_omission"
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 16,
+   "role": "code",
+   "text": "Written by Opus (Claude Opus 5.5) for todo.md task I22-11."
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 28,
+   "role": "code",
+   "text": "from experiments.claude_h22_11_x253_portable import DEPS"
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 30,
+   "role": "code",
+   "text": "OUT = Path('experiments/results/i22-11-dependency-omission')"
+  },
+  {
+   "file": "experiments/claude_i22_11_dependency_omission.py",
+   "line": 35,
+   "role": "code",
+   "text": "p = subprocess.run([sys.executable, '-m', 'experiments.claude_h22_11_x253_portable', 'check'], cwd=root, capture_output=True,"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 1,
+   "role": "code",
+   "text": "\"\"\"J22-10: false confidence from a broken verifier in I22-11's saved omission tests, decided from actual diagnostics."
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 2,
+   "role": "code",
+   "text": "I22-11 ran H22-11's repository-only check in a full 15-file copy and in 15 one-file omissions; it stored per omission the"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 4,
+   "role": "code",
+   "text": "(H22-11 and its DEPS unchanged, SCRATCH / PYTHONPATH unset, git init) and the check is run again in each -- only the"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 7,
+   "role": "code",
+   "text": "accepted              exit 0 and the expected verdict line (H22-11's own rule);"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 13,
+   "role": "code",
+   "text": "Then per copy: the check process exit, the positive replays, and how many negative controls H22-11 counted as passing"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 16,
+   "role": "code",
+   "text": "a crash, an exit-0 garbage line, empty output with exit 1, and exit 0 with nothing; H22-11's verify() (unchanged) parses"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 18,
+   "role": "code",
+   "text": "Output: experiments/results/j22-10-control-diagnostics/diagnostics.json."
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 19,
+   "role": "code",
+   "text": "Run from the repository root: python3 -m experiments.claude_j22_10_control_diagnostics"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 20,
+   "role": "code",
+   "text": "Written by Opus (Claude Opus 5.5) for todo.md task J22-10."
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 33,
+   "role": "code",
+   "text": "from experiments.claude_h22_11_x253_portable import DEPS"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 35,
+   "role": "code",
+   "text": "OUT = Path('experiments/results/j22-10-control-diagnostics')"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 36,
+   "role": "code",
+   "text": "I22_11 = Path('experiments/results/i22-11-dependency-omission/omission.json')"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 49,
+   "role": "code",
+   "text": "return 'crash'                     # H22-11 keeps only the last 120 characters of stderr: the exception line, often no 'Traceback'"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 65,
+   "role": "code",
+   "text": "p = subprocess.run([sys.executable, '-m', 'experiments.claude_h22_11_x253_portable', 'check'], cwd=root, capture_output=True, text=True, env=env, timeout=3600)"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 93,
+   "role": "code",
+   "text": "\"\"\"inert verifier stand-ins: (name, script body, H22-11 kind, expected class)\"\"\""
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 109,
+   "role": "code",
+   "text": "import experiments.claude_h22_11_x253_portable as H"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 129,
+   "role": "code",
+   "text": "rows.append(dict(stub=name, kind=kind, rc=r['rc'], last=r['last'], err_tail=norm(r['err'])[-80:], h22_11_accepted=r['accepted'],"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 130,
+   "role": "code",
+   "text": "counted_as_rejected_by_h22_11=not r['accepted'], expected=exp, observed=got, as_expected=got == exp))"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 155,
+   "role": "code",
+   "text": "assert all(r['check_completed'] or r['copy'] in ('experiments/claude_h22_11_x253_portable.py', 'experiments/claude_d21_14_deposit_portability.py') or r['copy'].startswith('experiments/results/') for r in rows)"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 160,
+   "role": "code",
+   "text": "saved = {r['omitted']: r for r in json.loads(I22_11.read_bytes())['rows']}"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 163,
+   "role": "code",
+   "text": "r['i22_11_outcome'] = s['outcome']"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 164,
+   "role": "code",
+   "text": "r['i22_11_controls_changed'] = s['controls_changed']"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 165,
+   "role": "code",
+   "text": "r['i22_11_rc'] = s['rc']"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 171,
+   "role": "code",
+   "text": "i22_11_outcome=r['i22_11_outcome'], i22_11_controls_changed=r['i22_11_controls_changed'])"
+  },
+  {
+   "file": "experiments/claude_j22_10_control_diagnostics.py",
+   "line": 177,
+   "role": "code",
+   "text": "counted_as_rejected_by_h22_11_but_not_semantic=[r['stub'] for r in stub_rows if r['counted_as_rejected_by_h22_11'] and r['observed'] != 'semantic rejection']))"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 1,
+   "role": "code",
+   "text": "\"\"\"J22-11: portability comparisons for I22-03 and I22-11 with semantic equality reported separately from raw byte equality."
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 13,
+   "role": "code",
+   "text": "I22-11  'python3 -m experiments.claude_i22_11_dependency_omission' in a copy of its module and H22-11's 15 DEPS."
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 15,
+   "role": "code",
+   "text": "Perturbation tests on copies of the stored results (both I22-03 and I22-11): a changed temporary directory name, an"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 32,
+   "role": "code",
+   "text": "from experiments.claude_h22_11_x253_portable import DEPS as H22_11_DEPS"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 37,
+   "role": "code",
+   "text": "I22_11 = R / 'i22-11-dependency-omission/omission.json'"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 175,
+   "role": "code",
+   "text": "stored03, stored11 = I22_03.read_bytes(), I22_11.read_bytes()"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 177,
+   "role": "code",
+   "text": "new11 = fresh(['experiments/claude_i22_11_dependency_omission.py', *H22_11_DEPS], ['experiments.claude_i22_11_dependency_omission'], I22_11)"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 178,
+   "role": "code",
+   "text": "rerun = {'I22-03': compare(stored03, new03), 'I22-11': compare(stored11, new11)}"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 179,
+   "role": "code",
+   "text": "tests = {'I22-03': perturb(stored03, 'I22-03'), 'I22-11': perturb(stored11, 'I22-11')}"
+  },
+  {
+   "file": "experiments/claude_j22_11_semantic_compare.py",
+   "line": 181,
+   "role": "code",
+   "text": "assert I22_03.read_bytes() == stored03 and I22_11.read_bytes() == stored11"
+  },
+  {
+   "file": "experiments/results/cnf-opus-dec22-afternoon-review/audit.py",
+   "line": 209,
+   "role": "code",
+   "text": "saved = diagnostics(read(\"j22-10-*/diagnostics.json\"))"
+  },
+  {
+   "file": "experiments/results/h22-11-x253-portable/portable.json",
+   "line": 274,
+   "role": "result record",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\","
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 17,
+   "role": "index (paths, commands)",
+   "text": "\"H22-11\","
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 287,
+   "role": "index (paths, commands)",
+   "text": "\"id\": \"H22-11\","
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 289,
+   "role": "index (paths, commands)",
+   "text": "\"doc\": \"research/opus-results/2026-12-22-H22-11-x253-portable.md\","
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 291,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\""
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 294,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/h22-11-x253-portable\""
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 298,
+   "role": "index (paths, commands)",
+   "text": "\"e74567c91 H22-11: G22-11 X253 deposit verified from a disposable clone and a 15-file minimal copy; controls rejected\","
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 299,
+   "role": "index (paths, commands)",
+   "text": "\"59404db26 H22-11: claim; freeze repository-only check of the G22-11 X253 deposit\""
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 302,
+   "role": "index (paths, commands)",
+   "text": "\"command\": \"python3 -m experiments.claude_h22_11_x253_portable check   # repository only, ~45 s; prints JSON\\npython3 -m experiments.claude_h22_11_x253_portable run     # + disposable clone + minimal copy + omission (~8 min, clone dominates"
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 306,
+   "role": "index (paths, commands)",
+   "text": "\"research/opus-results/2026-12-22-H22-11-x253-portable.md\": true,"
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 307,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\": true,"
+  },
+  {
+   "file": "experiments/results/h22-12-index/index.json",
+   "line": 308,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/h22-11-x253-portable\": true"
+  },
+  {
+   "file": "experiments/results/i22-11-dependency-omission/omission.json",
+   "line": 17,
+   "role": "result record",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\","
+  },
+  {
+   "file": "experiments/results/i22-11-dependency-omission/omission.json",
+   "line": 37,
+   "role": "result record",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\","
+  },
+  {
+   "file": "experiments/results/i22-11-dependency-omission/omission.json",
+   "line": 57,
+   "role": "result record",
+   "text": "\"omitted\": \"experiments/claude_h22_11_x253_portable.py\","
+  },
+  {
+   "file": "experiments/results/i22-11-dependency-omission/omission.json",
+   "line": 60,
+   "role": "result record",
+   "text": "\"detail\": \"/usr/local/opt/python@3.15/bin/python3.15: No module named experiments.claude_h22_11_x253_portable\","
+  },
+  {
+   "file": "experiments/results/i22-11-dependency-omission/omission.json",
+   "line": 66,
+   "role": "result record",
+   "text": "\"stderr_tail\": \"/usr/local/opt/python@3.15/bin/python3.15: No module named experiments.claude_h22_11_x253_portable\""
+  },
+  {
+   "file": "experiments/results/i22-11-dependency-omission/omission.json",
+   "line": 72,
+   "role": "result record",
+   "text": "\"detail\": \"ModuleNotFoundError: No module named 'experiments.claude_d21_14_deposit_portability'. Did you mean: 'experiments.claude_h22_11_x253_portable'?\","
+  },
+  {
+   "file": "experiments/results/i22-11-dependency-omission/omission.json",
+   "line": 78,
+   "role": "result record",
+   "text": "\"stderr_tail\": \"ModuleNotFoundError: No module named 'experiments.claude_d21_14_deposit_portability'. Did you mean: 'experiments.claude_h22_11_x253_portable'?\""
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 17,
+   "role": "index (paths, commands)",
+   "text": "\"I22-11\","
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 439,
+   "role": "index (paths, commands)",
+   "text": "\"id\": \"I22-11\","
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 441,
+   "role": "index (paths, commands)",
+   "text": "\"doc\": \"research/opus-results/2026-12-22-I22-11-dependency-omission.md\","
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 443,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_i22_11_dependency_omission.py\""
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 446,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/i22-11-dependency-omission\""
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 450,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\""
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 453,
+   "role": "index (paths, commands)",
+   "text": "\"7535edc7f I22-11: each of H22-11's 15 dependencies is necessary (10 import failures, 5 missing inputs)\""
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 456,
+   "role": "index (paths, commands)",
+   "text": "\"command\": \"python3 -m experiments.claude_i22_11_dependency_omission     # ~45 s (16 copies, 4 in parallel)\","
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 460,
+   "role": "index (paths, commands)",
+   "text": "\"research/opus-results/2026-12-22-I22-11-dependency-omission.md\": true,"
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 461,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_i22_11_dependency_omission.py\": true,"
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 462,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/i22-11-dependency-omission\": true,"
+  },
+  {
+   "file": "experiments/results/i22-12-index/index.json",
+   "line": 463,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\": true"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 15,
+   "role": "result record",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\": {"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 24,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 25,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 36,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 37,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 48,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 49,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 60,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 61,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 72,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 73,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 84,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 85,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 100,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 101,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 118,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 119,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 136,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 137,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 154,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 155,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 172,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 173,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 190,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 191,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 208,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 209,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 226,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 227,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 244,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 245,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 264,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11_but_not_semantic\": ["
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 282,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 283,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 294,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 295,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 306,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 307,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 318,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 319,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 330,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 331,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 342,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 343,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 354,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 355,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 366,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 367,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 378,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 379,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 390,
+   "role": "result record",
+   "text": "\"h22_11_accepted\": false,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 391,
+   "role": "result record",
+   "text": "\"counted_as_rejected_by_h22_11\": true,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 603,
+   "role": "result record",
+   "text": "\"copy\": \"experiments/claude_h22_11_x253_portable.py\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 606,
+   "role": "result record",
+   "text": "\"check_stderr_tail\": \"/usr/local/opt/python@3.15/bin/python3.15: No module named experiments.claude_h22_11_x253_portable\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 610,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 611,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 612,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 1"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 618,
+   "role": "result record",
+   "text": "\"check_stderr_tail\": \"ModuleNotFoundError: No module named 'experiments.claude_d21_14_deposit_portability'. Did you mean: 'experiments.claude_h22_11_x253_portable'?\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 622,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 623,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 624,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 1"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 634,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 635,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 636,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 1"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 646,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 647,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 648,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 1"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 658,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 659,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 660,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 1"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 670,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 671,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": null,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 672,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 1"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 876,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 877,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 878,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1084,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1085,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1086,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1292,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1293,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1294,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1500,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1501,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1502,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1708,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1709,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1710,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1916,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1917,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 1918,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2124,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2125,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2126,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2332,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"import failure\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2333,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2334,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2540,
+   "role": "result record",
+   "text": "\"i22_11_outcome\": \"missing input\","
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2541,
+   "role": "result record",
+   "text": "\"i22_11_controls_changed\": 0,"
+  },
+  {
+   "file": "experiments/results/j22-10-control-diagnostics/diagnostics.json",
+   "line": 2542,
+   "role": "result record",
+   "text": "\"i22_11_rc\": 0"
+  },
+  {
+   "file": "experiments/results/j22-11-semantic-compare/compare.json",
+   "line": 9,
+   "role": "result record",
+   "text": "\"I22-11\": {"
+  },
+  {
+   "file": "experiments/results/j22-11-semantic-compare/compare.json",
+   "line": 21,
+   "role": "result record",
+   "text": "\"I22-11\": ["
+  },
+  {
+   "file": "experiments/results/j22-11-semantic-compare/compare.json",
+   "line": 29,
+   "role": "result record",
+   "text": "\"I22-11\": []"
+  },
+  {
+   "file": "experiments/results/j22-11-semantic-compare/compare.json",
+   "line": 54,
+   "role": "result record",
+   "text": "\"I22-11\": {"
+  },
+  {
+   "file": "experiments/results/j22-11-semantic-compare/compare.json",
+   "line": 91,
+   "role": "result record",
+   "text": "\"I22-11\": {"
+  },
+  {
+   "file": "experiments/results/j22-11-semantic-compare/compare.json",
+   "line": 138,
+   "role": "result record",
+   "text": "\"I22-11\": {"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 16,
+   "role": "index (paths, commands)",
+   "text": "\"J22-10\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 449,
+   "role": "index (paths, commands)",
+   "text": "\"id\": \"J22-10\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 451,
+   "role": "index (paths, commands)",
+   "text": "\"doc\": \"research/opus-results/2026-12-22-J22-10-control-diagnostics.md\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 453,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_j22_10_control_diagnostics.py\""
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 456,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/j22-10-control-diagnostics\""
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 461,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 462,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/i22-11-dependency-omission/omission.json\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 467,
+   "role": "index (paths, commands)",
+   "text": "\"98c18e54c J22-10: control diagnostics show 111 negative controls counted ok with no working checker\""
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 470,
+   "role": "index (paths, commands)",
+   "text": "\"command\": \"python3 -m experiments.claude_j22_10_control_diagnostics     # about 45 s; a rerun is byte-identical\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 472,
+   "role": "index (paths, commands)",
+   "text": "\"**Only the stored diagnostics.** The classifier uses exit status, the last stdout line and 120 characters of stderr, which is all H22-11 keeps. A rejection message that happens to end in an exception-like line would be classed as a crash.\""
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 478,
+   "role": "index (paths, commands)",
+   "text": "\"research/opus-results/2026-12-22-J22-10-control-diagnostics.md\": true,"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 479,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_j22_10_control_diagnostics.py\": true,"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 480,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/j22-10-control-diagnostics\": true,"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 482,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\": true,"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 483,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/i22-11-dependency-omission/omission.json\": true,"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 502,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 503,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_i22_11_dependency_omission.py\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 505,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/i22-11-dependency-omission/omission.json\""
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 508,
+   "role": "index (paths, commands)",
+   "text": "\"a445c2e24 J22-11: semantic vs raw equality for I22-03 / I22-11 reruns\""
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 511,
+   "role": "index (paths, commands)",
+   "text": "\"command\": \"python3 -m experiments.claude_j22_11_semantic_compare     # about 18 min (I22-03 'run' + I22-11 in copies)\","
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 522,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_h22_11_x253_portable.py\": true,"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 523,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/claude_i22_11_dependency_omission.py\": true,"
+  },
+  {
+   "file": "experiments/results/j22-12-index/index.json",
+   "line": 525,
+   "role": "index (paths, commands)",
+   "text": "\"experiments/results/i22-11-dependency-omission/omission.json\": true"
+  },
+  {
+   "file": "publications/alphaxiv/2026-12-22-v30/checks.json",
+   "line": 23,
+   "role": "publication",
+   "text": "\"path\": \"experiments/results/j22-10-control-diagnostics/diagnostics.json\","
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 1,
+   "role": "research note / review",
+   "text": "# H22-11 \u00b7 All four G22-11 bundles replay in a disposable clone and a 15-file copy"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 5,
+   "role": "research note / review",
+   "text": "Written by Opus (Claude Opus 5.5) on 2026-12-22 for todo.md task H22-11. The module was frozen at `59404db26` before the run."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 7,
+   "role": "research note / review",
+   "text": "- **Module:** `experiments/claude_h22_11_x253_portable.py`, with two modes:"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 10,
+   "role": "research note / review",
+   "text": "- **Output:** `experiments/results/h22-11-x253-portable/portable.json` (sha256 `f60c7998\u2026`)."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 63,
+   "role": "research note / review",
+   "text": "python3 -m experiments.claude_h22_11_x253_portable check   # repository only, ~45 s; prints JSON"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-11-x253-portable.md",
+   "line": 64,
+   "role": "research note / review",
+   "text": "python3 -m experiments.claude_h22_11_x253_portable run     # + disposable clone + minimal copy + omission (~8 min, clone dominates)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-12-index.md",
+   "line": 7,
+   "role": "index (paths, commands)",
+   "text": "**Repository only** (repeatable from a clone): H22-01, H22-02, H22-03, H22-04, H22-05, H22-06, H22-07, H22-08, H22-09, H22-10, H22-11, H22-12. **Host-only** (a command needs the scratch directory; its outputs are tracked): \u2013."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-12-index.md",
+   "line": 21,
+   "role": "index (paths, commands)",
+   "text": "| H22-11 | Ready for review | repository only | \u2013 | `e74567c91`<br>`59404db26` | 0 | `claude_h22_11_x253_portable.py` |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-12-index.md",
+   "line": 88,
+   "role": "index (paths, commands)",
+   "text": "**H22-11** (doc `research/opus-results/2026-12-22-H22-11-x253-portable.md`)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-12-index.md",
+   "line": 91,
+   "role": "index (paths, commands)",
+   "text": "python3 -m experiments.claude_h22_11_x253_portable check   # repository only, ~45 s; prints JSON"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-H22-12-index.md",
+   "line": 92,
+   "role": "index (paths, commands)",
+   "text": "python3 -m experiments.claude_h22_11_x253_portable run     # + disposable clone + minimal copy + omission (~8 min, clone dominates)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 1,
+   "role": "research note / review",
+   "text": "# I22-11 \u00b7 H22-11's dependency list, tested one omission at a time"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 3,
+   "role": "research note / review",
+   "text": "Opus (Claude Opus 5.5), 2026-12-22. Base `9f14b5280`. Each run used a disposable copy of committed files; H22-11's module and `DEPS` list were unchanged."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 6,
+   "role": "research note / review",
+   "text": "python3 -m experiments.claude_i22_11_dependency_omission     # ~45 s (16 copies, 4 in parallel)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 9,
+   "role": "research note / review",
+   "text": "Output: [`omission.json`](../../experiments/results/i22-11-dependency-omission/omission.json)."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 13,
+   "role": "research note / review",
+   "text": "The command under test is H22-11's repository-only check, `python -m experiments.claude_h22_11_x253_portable check`. Only this command is assessed: H22-11's `run` mode and other tools are not."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 33,
+   "role": "research note / review",
+   "text": "| `experiments/claude_h22_11_x253_portable.py` | import failure | `python -m`: no module named \u2026 (entry module) | \u2013 |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 49,
+   "role": "research note / review",
+   "text": "No file in the list is redundant, and H22-11's list is complete for its `check`: the full copy needs nothing else."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 53,
+   "role": "research note / review",
+   "text": "In every verifier omission, all 15 controls were still recorded as \"rejected\": the 12 source swaps and the 3 omitted proofs. Those controls only expect a non-acceptance, and a verifier that cannot be imported never accepts anything. So the "
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-11-dependency-omission.md",
+   "line": 58,
+   "role": "research note / review",
+   "text": "- **Entry module.** The H22-11 module is counted as necessary because it is the entry point of the command."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-12-index.md",
+   "line": 7,
+   "role": "index (paths, commands)",
+   "text": "**Repository only** (repeatable from a clone): I22-01, I22-02, I22-03, I22-04, I22-05, I22-06, I22-07, I22-08, I22-09, I22-10, I22-11, I22-12. **Host-only** (a command needs the scratch directory; its outputs are tracked): \u2013."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-12-index.md",
+   "line": 21,
+   "role": "index (paths, commands)",
+   "text": "| I22-11 | Ready for review | repository only | 1 | `7535edc7f` | 1 | `claude_i22_11_dependency_omission.py` |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-12-index.md",
+   "line": 127,
+   "role": "index (paths, commands)",
+   "text": "**I22-11** (doc `research/opus-results/2026-12-22-I22-11-dependency-omission.md`)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-12-index.md",
+   "line": 130,
+   "role": "index (paths, commands)",
+   "text": "python3 -m experiments.claude_i22_11_dependency_omission     # ~45 s (16 copies, 4 in parallel)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-12-index.md",
+   "line": 133,
+   "role": "index (paths, commands)",
+   "text": "Outputs: `experiments/results/i22-11-dependency-omission`"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-I22-12-index.md",
+   "line": 135,
+   "role": "index (paths, commands)",
+   "text": "Dependencies: `experiments/claude_h22_11_x253_portable.py`"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 1,
+   "role": "research note / review",
+   "text": "# J22-10 \u00b7 False confidence from a broken verifier in the omission tests"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 6,
+   "role": "research note / review",
+   "text": "python3 -m experiments.claude_j22_10_control_diagnostics     # about 45 s; a rerun is byte-identical"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 9,
+   "role": "research note / review",
+   "text": "Output: [`diagnostics.json`](../../experiments/results/j22-10-control-diagnostics/diagnostics.json), sha256 `fea728eb\u2026`. It holds the per-copy, per-control diagnostics, with temporary directory names replaced by `<tmp>`."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 13,
+   "role": "research note / review",
+   "text": "I22-11 saved, for each omission, only an outcome class and the number of changed control flags. It kept no control diagnostics. Here I22-11's copies were rebuilt: the full 15-file copy and the 15 one-file omissions, with H22-11 and its `DEP"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 19,
+   "role": "research note / review",
+   "text": "| accepted | exit 0 and the expected verdict line (H22-11's rule) |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 26,
+   "role": "research note / review",
+   "text": "H22-11 keeps only the last 120 characters of stderr, so the `Traceback` header is often cut off. The classifier therefore also reads the final exception line."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 30,
+   "role": "research note / review",
+   "text": "Ten stub verifiers print fixed responses, and H22-11's own `verify()` parses them:"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 32,
+   "role": "research note / review",
+   "text": "| Stub | Class | H22-11 counts it as rejected |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 44,
+   "role": "research note / review",
+   "text": "All 10 are classified as expected. H22-11's control rule is `ok = not accepted`, so it counts every one of the seven non-semantic outcomes as a passing negative control."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 60,
+   "role": "research note / review",
+   "text": "| `claude_h22_11_x253_portable.py`, `claude_d21_14_deposit_portability.py` | 1 | no | none | none | n/a |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 66,
+   "role": "research note / review",
+   "text": "**111 negative controls in 9 copies** were counted as passing rejections while the checker could not run. Every flag H22-11 records says these controls are \"ok\", so I22-11 saw `controls_changed: 0`. The diagnostics show the class changed on"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 70,
+   "role": "research note / review",
+   "text": "I22-11 classed the `v11` omission as \"missing input\". From the diagnostic, the missing file is the verifier script itself, so here it counts as checker unavailable."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "line": 76,
+   "role": "research note / review",
+   "text": "- **Only the stored diagnostics.** The classifier uses exit status, the last stdout line and 120 characters of stderr, which is all H22-11 keeps. A rejection message that happens to end in an exception-like line would be classed as a crash."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "line": 1,
+   "role": "research note / review",
+   "text": "# J22-11 \u00b7 Semantic and raw equality for the I22-03 and I22-11 portability checks"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "line": 6,
+   "role": "research note / review",
+   "text": "python3 -m experiments.claude_j22_11_semantic_compare     # about 18 min (I22-03 'run' + I22-11 in copies)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "line": 11,
+   "role": "research note / review",
+   "text": "The stored raw evidence is kept as it is. The reruns write into their own temporary copies, and the script asserts that `i22-03-rup-portable/portable.json` and `i22-11-dependency-omission/omission.json` are byte-identical before and after."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "line": 34,
+   "role": "research note / review",
+   "text": "| I22-11 `omission.json` | `python3 -m experiments.claude_i22_11_dependency_omission` (module + 15 DEPS) | **no** | 3 | **yes** |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "line": 38,
+   "role": "research note / review",
+   "text": "- **I22-11:** `rows[14].failed_replays[*][2]`. These are the stderr tails of the `verify_certificate_v11.py` omission, which embed the truncated copy path."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "line": 46,
+   "role": "research note / review",
+   "text": "| Perturbation | I22-03: raw equal / semantic equal | I22-11: raw equal / semantic equal | Required |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "line": 49,
+   "role": "research note / review",
+   "text": "| Python suggestion suffix and caret line added (I22-03) or suffix removed (I22-11) | no / **yes** | no / **yes** | semantic may stay equal |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 7,
+   "role": "index (paths, commands)",
+   "text": "**Repository only** (repeatable from a clone): J22-01, J22-02, J22-03, J22-04, J22-05, J22-06, J22-07, J22-08, J22-09, J22-10, J22-11, J22-12. **Host-only** (a command needs the scratch directory; its outputs are tracked): \u2013."
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 20,
+   "role": "index (paths, commands)",
+   "text": "| J22-10 | Ready for review | repository only | 5 | `98c18e54c` | 1 | `claude_j22_10_control_diagnostics.py` |"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 136,
+   "role": "index (paths, commands)",
+   "text": "**J22-10** (doc `research/opus-results/2026-12-22-J22-10-control-diagnostics.md`)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 139,
+   "role": "index (paths, commands)",
+   "text": "python3 -m experiments.claude_j22_10_control_diagnostics     # about 45 s; a rerun is byte-identical"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 142,
+   "role": "index (paths, commands)",
+   "text": "Outputs: `experiments/results/j22-10-control-diagnostics`"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 144,
+   "role": "index (paths, commands)",
+   "text": "Dependencies: `experiments/claude_d21_14_deposit_portability.py`, `experiments/claude_h22_11_x253_portable.py`, `experiments/results/i22-11-dependency-omission/omission.json`, `verifier/verify_certificate_v11.py`, `verifier/verify_model.py`"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 146,
+   "role": "index (paths, commands)",
+   "text": "Limitations (from the doc): **Only the stored diagnostics.** The classifier uses exit status, the last stdout line and 120 characters of stderr, which is all H22-11 keeps. A rejection message that happens to end in an exception-like line wo"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 151,
+   "role": "index (paths, commands)",
+   "text": "python3 -m experiments.claude_j22_11_semantic_compare     # about 18 min (I22-03 'run' + I22-11 in copies)"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-J22-12-index.md",
+   "line": 156,
+   "role": "index (paths, commands)",
+   "text": "Dependencies: `experiments/claude_h22_11_x253_portable.py`, `experiments/claude_i22_11_dependency_omission.py`, `experiments/results/i22-03-rup-portable/portable.json`, `experiments/results/i22-11-dependency-omission/omission.json`"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-afternoon-review.md",
+   "line": 35,
+   "role": "research note / review",
+   "text": "We reproduced [J22-10](2026-12-22-J22-10-control-diagnostics.md) in disposable copies. The intact copy accepted four genuine records. Twelve source swaps gave explicit hash mismatches. Three omitted proofs raised missing-file exceptions. Th"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-afternoon-review.md",
+   "line": 47,
+   "role": "research note / review",
+   "text": "- **J22-11.** Compared the stored records against our noon reruns of the unchanged I22-03 and I22-11 commands. Three and 28 fields respectively differed before normalization. The normalized records matched. All eight perturbation tests repr"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-morning-review.md",
+   "line": 61,
+   "role": "research note / review",
+   "text": "- H22-11 agreed in a disposable clone and a 15-file copy. Twelve source swaps failed their hash checks. Three missing proof files caused process failures. Omitting v8 disabled all three certificate replays. The 15 files suffice for this che"
+  },
+  {
+   "file": "research/opus-results/2026-12-22-noon-review.md",
+   "line": 43,
+   "role": "research note / review",
+   "text": "- **I22-11.** The complete 15-file command succeeded. Omitting one file at a time caused ten import failures and five missing inputs. Outcome classes and affected input IDs reproduced despite differences in interpreter diagnostics. Positive"
+  },
+  {
+   "file": "todo.md",
+   "line": 32,
+   "role": "queue",
+   "text": "| K22-01 | Produce an explicit verdict parser for the archived H22-11 verification protocol. | In a separate audit classify a negative as a rejection only on a documented matching verdict and exit. Cover the 16 J22-10 copies, the ten stubs,"
+  },
+  {
+   "file": "todo.md",
+   "line": 34,
+   "role": "queue",
+   "text": "| K22-03 | Check whether any published counts depend on the misleading negative flags. | Trace consumers of H22-11, I22-11 and J22-10 at the pinned revision, including paper statements. Give file and line evidence for each use, plus the eff"
+  },
+  {
+   "file": "todo.md",
+   "line": 64,
+   "role": "queue",
+   "text": "| J22-10 | Check for false confidence from a broken verifier in the saved omission tests. | Compare each of I22-11's negative control outcomes with the positive command and process exit. Distinguish an unavailable checker from a semantic re"
+  },
+  {
+   "file": "todo.md",
+   "line": 65,
+   "role": "queue",
+   "text": "| J22-11 | Make portability comparisons reproducible across machines. | For I22-03 and I22-11 report semantic equality separately from raw byte equality. Preserve raw evidence. Test temporary path changes, Python diagnostic suffixes, change"
+  },
+  {
+   "file": "todo.md",
+   "line": 88,
+   "role": "queue",
+   "text": "| I22-11 | Verify the H22-11 dependency list. | Omit each of the 15 files in a disposable copy. Classify import failures, missing inputs, semantic rejection, and success separately. Report necessary files for this command only. | Reviewed 2"
+  },
+  {
+   "file": "todo.md",
+   "line": 111,
+   "role": "queue",
+   "text": "| H22-11 | Make the older X253 evidence independently portable. | Verify the G22-11 deposit in a disposable checkout with no external scratch files. Check each label against its original digest and exercise a swapped source and an omitted p"
+  }
+ ]
+}

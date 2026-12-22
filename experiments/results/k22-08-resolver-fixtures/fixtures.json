@@ -1,0 +1,797 @@
+{
+ "summary": {
+  "seeds": [
+   0,
+   1
+  ],
+  "orders": [
+   "stored",
+   "reversed"
+  ],
+  "fixtures": 19,
+  "k22_as_expected": 19,
+  "all_constant": true,
+  "k22_outcomes": {
+   "unique": 5,
+   "missing": 1,
+   "duplicate path": 3,
+   "nonregular member": 3,
+   "only elsewhere": 1,
+   "loose and gzip copies": 2,
+   "manifest conflict": 3,
+   "ambiguous manifest": 1
+  },
+  "j22_02_ambiguous_choices": [
+   {
+    "fixture": "zip: proof only as a loose file next to the zip",
+    "j22_02": "unique",
+    "picked": [
+     "w.rup",
+     null
+    ],
+    "k22": "missing",
+    "k22_binding": "None"
+   },
+   {
+    "fixture": "tar: w.rup is a symlink to x.rup",
+    "j22_02": "unique",
+    "picked": [
+     "b.tar.gz",
+     "w.rup"
+    ],
+    "k22": "nonregular member",
+    "k22_binding": "None"
+   },
+   {
+    "fixture": "tar: w.rup is a hard link to x.rup",
+    "j22_02": "unique",
+    "picked": [
+     "b.tar.gz",
+     "w.rup"
+    ],
+    "k22": "nonregular member",
+    "k22_binding": "None"
+   },
+   {
+    "fixture": "tar: w.rup is a directory",
+    "j22_02": "unique",
+    "picked": [
+     "b.tar.gz",
+     "w.rup"
+    ],
+    "k22": "nonregular member",
+    "k22_binding": "None"
+   },
+   {
+    "fixture": "tar: proof only in an unrelated directory (a/ witness, b/w.rup)",
+    "j22_02": "unique",
+    "picked": [
+     "b.tar.gz",
+     "b/w.rup"
+    ],
+    "k22": "only elsewhere",
+    "k22_binding": "None"
+   },
+   {
+    "fixture": "tar: w.rup and w.rup.gz both beside the witness",
+    "j22_02": "unique",
+    "picked": [
+     "b.tar.gz",
+     "w.rup"
+    ],
+    "k22": "loose and gzip copies",
+    "k22_binding": "None"
+   },
+   {
+    "fixture": "tar: name route, manifest digest of w.rup differs from the member",
+    "j22_02": "unique",
+    "picked": [
+     "b.tar.gz",
+     "w.rup"
+    ],
+    "k22": "manifest conflict",
+    "k22_binding": "None"
+   },
+   {
+    "fixture": "plain: unrelated loose sibling w.rup, no manifest",
+    "j22_02": "unique",
+    "picked": [
+     "w.rup",
+     null
+    ],
+    "k22": "unique",
+    "k22_binding": "unbound"
+   },
+   {
+    "fixture": "plain: loose sibling w.rup, manifest digest differs",
+    "j22_02": "unique",
+    "picked": [
+     "w.rup",
+     null
+    ],
+    "k22": "manifest conflict",
+    "k22_binding": "None"
+   }
+  ],
+  "j22_02_misses": [
+   {
+    "fixture": "zip: proof beside the witness",
+    "j22_02": "missing",
+    "k22": "unique"
+   },
+   {
+    "fixture": "tar: only w.rup.gz beside the witness",
+    "j22_02": "missing",
+    "k22": "unique"
+   }
+  ],
+  "ledger_references": 9,
+  "preserved": 9,
+  "ledger_bindings": {
+   "unbound": 6,
+   "bound": 3
+  }
+ },
+ "fixtures": [
+  {
+   "fixture": "zip: proof beside the witness",
+   "expected": "unique",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": [
+    "unbound"
+   ],
+   "k22_pick": [
+    "a/w.rup"
+   ],
+   "k22_candidates": [
+    "a/w.rup"
+   ],
+   "j22_02": [
+    "missing"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "zip: proof only as a loose file next to the zip",
+   "expected": "missing",
+   "k22": [
+    "missing"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "w.rup",
+     null
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "zip: duplicate member name w.rup",
+   "expected": "duplicate path",
+   "k22": [
+    "duplicate path"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup",
+    "w.rup"
+   ],
+   "j22_02": [
+    "missing"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "tar: duplicate path 'w.rup' and './w.rup'",
+   "expected": "duplicate path",
+   "k22": [
+    "duplicate path"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup",
+    "w.rup"
+   ],
+   "j22_02": [
+    "multiple basenames"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "tar: duplicate path 'a/w.rup' and 'a//w.rup'",
+   "expected": "duplicate path",
+   "k22": [
+    "duplicate path"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "a/w.rup",
+    "a/w.rup"
+   ],
+   "j22_02": [
+    "multiple basenames"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "tar: w.rup is a symlink to x.rup",
+   "expected": "nonregular member",
+   "k22": [
+    "nonregular member"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup (symlink)"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "w.rup"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "tar: w.rup is a hard link to x.rup",
+   "expected": "nonregular member",
+   "k22": [
+    "nonregular member"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup (hardlink)"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "w.rup"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "tar: w.rup is a directory",
+   "expected": "nonregular member",
+   "k22": [
+    "nonregular member"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup (dir)"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "w.rup"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "tar: proof only in an unrelated directory (a/ witness, b/w.rup)",
+   "expected": "only elsewhere",
+   "k22": [
+    "only elsewhere"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "b/w.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "b/w.rup"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "tar: w.rup and w.rup.gz both beside the witness",
+   "expected": "loose and gzip copies",
+   "k22": [
+    "loose and gzip copies"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup",
+    "w.rup.gz"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "w.rup"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "tar: only w.rup.gz beside the witness",
+   "expected": "unique",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": [
+    "unbound"
+   ],
+   "k22_pick": [
+    "w.rup.gz"
+   ],
+   "k22_candidates": [
+    "w.rup.gz"
+   ],
+   "j22_02": [
+    "missing"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "tar: name route, manifest digest of w.rup differs from the member",
+   "expected": "manifest conflict",
+   "k22": [
+    "manifest conflict"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup",
+    "d047fbee3d1473aa70ec3900d826169af8d7a52fe5f8c660190f9770c97e4796"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "w.rup"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "tar: name route, manifest digest matches (bound)",
+   "expected": "unique",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": [
+    "bound"
+   ],
+   "k22_pick": [
+    "w.rup"
+   ],
+   "k22_candidates": [
+    "w.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "w.rup"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "tar: digest-named bundle, two manifests disagree",
+   "expected": "ambiguous manifest",
+   "k22": [
+    "ambiguous manifest"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "d047fbee3d1473aa70ec3900d826169af8d7a52fe5f8c660190f9770c97e4796",
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "j22_02": [
+    "ambiguous manifest"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "tar: digest-named bundle, manifest digest absent from the members",
+   "expected": "manifest conflict",
+   "k22": [
+    "manifest conflict"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "j22_02": [
+    "missing"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "tar: digest-named bundle, one name listed twice with one digest",
+   "expected": "unique",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": [
+    "bound"
+   ],
+   "k22_pick": [
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "k22_candidates": [
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "b.tar.gz",
+     "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  },
+  {
+   "fixture": "plain: unrelated loose sibling w.rup, no manifest",
+   "expected": "unique",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": [
+    "unbound"
+   ],
+   "k22_pick": [
+    "w.rup"
+   ],
+   "k22_candidates": [
+    "w.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "w.rup",
+     null
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "plain: loose sibling w.rup, manifest digest differs",
+   "expected": "manifest conflict",
+   "k22": [
+    "manifest conflict"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup",
+    "ed124fbf8ffd811c88b3cc955212778eacce7a20b83ad9c8e79a9729cfb9b0b9"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "j22_02_pick": [
+    [
+     "w.rup",
+     null
+    ]
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": true
+  },
+  {
+   "fixture": "plain: w.rup and w.rup.gz both",
+   "expected": "loose and gzip copies",
+   "k22": [
+    "loose and gzip copies"
+   ],
+   "k22_binding": [
+    "None"
+   ],
+   "k22_pick": [
+    null
+   ],
+   "k22_candidates": [
+    "w.rup",
+    "w.rup.gz"
+   ],
+   "j22_02": [
+    "multiple basenames"
+   ],
+   "j22_02_pick": [
+    null
+   ],
+   "as_expected": true,
+   "constant": true,
+   "j22_02_ambiguous_choice": false
+  }
+ ],
+ "ledger_references": [
+  {
+   "archive": "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz",
+   "witness": "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.cert.json",
+   "ledger_member": "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.rup",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "unbound",
+   "k22_member": [
+    "8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz",
+   "witness": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.cert.json",
+   "ledger_member": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.rup",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "unbound",
+   "k22_member": [
+    "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "witness": "fb14548ff1996a7d1abc84da15ab34f269b5a19d287579920494845f8f0728d7",
+   "ledger_member": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "bound",
+   "k22_member": [
+    "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12__v7k23.cert.json",
+   "ledger_member": "s12__v7k23.rup",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "unbound",
+   "k22_member": [
+    "s12__v7k23.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12_r0__v7k23.cert.json",
+   "ledger_member": "s12_r0__v7k23.rup",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "unbound",
+   "k22_member": [
+    "s12_r0__v7k23.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12_r1__v7k23.cert.json",
+   "ledger_member": "s12_r1__v7k23.rup",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "unbound",
+   "k22_member": [
+    "s12_r1__v7k23.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "witness": "s12_r2__v7k23.cert.json",
+   "ledger_member": "s12_r2__v7k23.rup",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "unbound",
+   "k22_member": [
+    "s12_r2__v7k23.rup"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "witness": "967b2e7bad94c2271143b547f53753b7c93e46f0f11a4147747bc0740a6cecdc",
+   "ledger_member": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "bound",
+   "k22_member": [
+    "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  },
+  {
+   "archive": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "witness": "3ce1990b4df7026c306ed3c9f3db618ffb558cef38b13dd2a682cc607aa7e94c",
+   "ledger_member": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8",
+   "k22": [
+    "unique"
+   ],
+   "k22_binding": "bound",
+   "k22_member": [
+    "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8"
+   ],
+   "j22_02": [
+    "unique"
+   ],
+   "preserved": true
+  }
+ ]
+}

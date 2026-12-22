@@ -10,7 +10,7 @@ counts only if it is accepted.
 Reported: per source of the 184-source union, bundle available / replay ok / answer agrees; per round coverage of the
 reporting set; SAT / UNSAT counts of covered and uncovered sources; the uncovered IDs; witnesses found for sources AJ5
 did not report. W6 is kept apart: the overlap of X253's source digests with W6's 3,500 is computed and must be empty.
-Run from the repository root: python3 -m experiments.claude_g22_11_aj5_replication SCRATCH
+Run from the repository root: python3 -m experiments.claude_g22_11_aj5_replication SCRATCH   (then: ... deposit SCRATCH)
 Written by Opus (Claude Opus 5.5) for todo.md task G22-11.
 """
 from hashlib import sha256
@@ -136,5 +136,51 @@ def main(scratch):
         print(b['source'], b['kind'], b['witness'].split('/')[-2:], b['accepted'], b['aj5_reported'], b['agrees_with_aj5'], b['replay'])
 
 
+def deposit(scratch):
+    """Addendum after the run: the accepted bundles live only in scratch; deposit them (source + witness + sidecar) as one
+    D21-14 digest-only bundle with a manifest, D21-14-check it, and replay each from the bundle bytes on a copy."""
+    import experiments.claude_d21_14_deposit_portability as D14
+    S = Path(scratch)
+    r = json.loads((OUT / 'run.json').read_text())
+    x253 = {q['id']: q for q in map(json.loads, open('experiments/results/x253-heldout13/j3/run.jsonl'))}
+    objs, man = {}, []
+    for b in r['bundles']:
+        if not b['accepted']:
+            continue
+        wp = Path(b['witness'].replace('SCRATCH', str(S)))
+        stem = wp.name[:-len('.cert.json')] if b['kind'] == 'cert' else wp.name[:-len('.model.json')]
+        src = (S / 'x253' / 'src' / f"{b['source']}.cnf").read_bytes()
+        assert sha256(src).hexdigest() == x253[b['source']]['sha256']
+        files = {'cnf': (f'{stem}.cnf', src), b['kind'] + '.json': (wp.name, wp.read_bytes())}
+        if b['sidecar']:
+            files['rup'] = (b['sidecar'], (wp.parent / b['sidecar']).read_bytes())
+        ent = dict(source=b['source'], witness=b['witness'], kind=b['kind'], aj5_reported=b['aj5_reported'], files={})
+        for role, (name, data) in files.items():
+            h = sha256(data).hexdigest()
+            objs[h] = data
+            ent['files'][role] = dict(name=name, sha256=h, size=len(data))
+        man.append(ent)
+    blob = D14.build([(h, objs[h], {}) for h in sorted(objs)])
+    (OUT / 'bundles.tar.gz').write_bytes(blob)
+    bsha = sha256(blob).hexdigest()
+    ok, why = D14.check((OUT / 'bundles.tar.gz').read_bytes(), {h: len(d) for h, d in objs.items()}, bsha)
+    rep = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        with tarfile.open(OUT / 'bundles.tar.gz') as tf:
+            data = {m.name: tf.extractfile(m).read() for m in tf.getmembers()}
+        for i, e in enumerate(man):
+            d = Path(tmp) / f'd{i}'
+            d.mkdir()
+            for f in e['files'].values():
+                (d / f['name']).write_bytes(data[f['sha256']])
+            w = next(f['name'] for role, f in e['files'].items() if role.endswith('.json'))
+            cmd = [sys.executable, 'verifier/verify_certificate_v11.py', str(d / w)] if e['kind'] == 'cert' else [sys.executable, '-c', MODEL, str(d / w)]
+            p = subprocess.run(cmd, capture_output=True, text=True)
+            rep[e['source'] + ':' + w] = (p.stdout.strip().splitlines() or [''])[-1][:60]
+    out = dict(bundle_sha256=bsha, bytes=len(blob), objects=len(objs), d21_14_check=ok, reason=why, replay_from_bundle=rep, entries=man)
+    (OUT / 'deposit.json').write_text(json.dumps(out, indent=1) + '\n')
+    print(json.dumps({k: v for k, v in out.items() if k != 'entries'}, indent=1))
+
+
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    deposit(sys.argv[2]) if sys.argv[1] == 'deposit' else main(*sys.argv[1:])

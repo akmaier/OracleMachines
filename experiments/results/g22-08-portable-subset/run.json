@@ -1,0 +1,110 @@
+{
+ "documented": 31,
+ "documented_digests_match_g22_03": true,
+ "archived": {
+  "output_summary_sha256": "008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed",
+  "d21_01_bundle_sha256": "3efbca59bb395adf4fa74c549d5fc0b17f4bd06af4b66cd626538b340f6168a3",
+  "d21_05_bundle_sha256": "6cb69c18ca65afaf5ba4356060d75fb4a6e2c7da8fb7f7dba13161ae1cb68e7d"
+ },
+ "head": "36d949ae3",
+ "files_in_arm": {
+  "full": 100934,
+  "portable": 31,
+  "omitted:experiments/claude_d21_03_child_cpu.py": 30,
+  "omitted:experiments/results/cnf-opus-dec17-review/evidence/99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2.cnf.gz": 30
+ },
+ "arms": {
+  "full": {
+   "verdict": "PASS",
+   "reason": null,
+   "summary_sha256": "008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed",
+   "bundle_sha256": {
+    "d21_01": "3efbca59bb395adf4fa74c549d5fc0b17f4bd06af4b66cd626538b340f6168a3",
+    "d21_05": "6cb69c18ca65afaf5ba4356060d75fb4a6e2c7da8fb7f7dba13161ae1cb68e7d"
+   },
+   "outcomes": {
+    "d20": {
+     "accepted": 90
+    },
+    "y20_18": {
+     "accepted": 199,
+     "no file": 1
+    }
+   }
+  },
+  "portable": {
+   "verdict": "PASS",
+   "reason": null,
+   "summary_sha256": "008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed",
+   "bundle_sha256": {
+    "d21_01": "3efbca59bb395adf4fa74c549d5fc0b17f4bd06af4b66cd626538b340f6168a3",
+    "d21_05": "6cb69c18ca65afaf5ba4356060d75fb4a6e2c7da8fb7f7dba13161ae1cb68e7d"
+   },
+   "outcomes": {
+    "d20": {
+     "accepted": 90
+    },
+    "y20_18": {
+     "accepted": 199,
+     "no file": 1
+    }
+   }
+  },
+  "omitted:experiments/claude_d21_03_child_cpu.py": {
+   "verdict": "FAIL",
+   "reason": "input missing: experiments/claude_d21_03_child_cpu.py",
+   "summary_sha256": null,
+   "bundle_sha256": {
+    "d21_01": "3efbca59bb395adf4fa74c549d5fc0b17f4bd06af4b66cd626538b340f6168a3",
+    "d21_05": "6cb69c18ca65afaf5ba4356060d75fb4a6e2c7da8fb7f7dba13161ae1cb68e7d"
+   },
+   "outcomes": {
+    "d20": null,
+    "y20_18": null
+   }
+  },
+  "omitted:experiments/results/cnf-opus-dec17-review/evidence/99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2.cnf.gz": {
+   "verdict": "FAIL",
+   "reason": "D20: missing object(s) for R19-02/02401_p0_v7k23",
+   "summary_sha256": null,
+   "bundle_sha256": {
+    "d21_01": "3efbca59bb395adf4fa74c549d5fc0b17f4bd06af4b66cd626538b340f6168a3",
+    "d21_05": "6cb69c18ca65afaf5ba4356060d75fb4a6e2c7da8fb7f7dba13161ae1cb68e7d"
+   },
+   "outcomes": {
+    "d20": null,
+    "y20_18": null
+   }
+  }
+ },
+ "comparison": {
+  "both_pass": true,
+  "output_digest_full_eq_archived": true,
+  "output_digest_portable_eq_archived": true,
+  "bundle_digests_eq_archived": {
+   "full": true,
+   "portable": true
+  },
+  "per_input": {
+   "d20_units": 90,
+   "y20_18_records": 200,
+   "differing": {
+    "d20": [],
+    "y20_18": []
+   },
+   "identical": true
+  }
+ },
+ "omitted": {
+  "experiments/claude_d21_03_child_cpu.py": {
+   "verdict": "FAIL",
+   "reason": "input missing: experiments/claude_d21_03_child_cpu.py",
+   "names_path": true
+  },
+  "experiments/results/cnf-opus-dec17-review/evidence/99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2.cnf.gz": {
+   "verdict": "FAIL",
+   "reason": "D20: missing object(s) for R19-02/02401_p0_v7k23",
+   "names_path": false
+  }
+ }
+}

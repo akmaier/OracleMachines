@@ -1,10 +1,8 @@
 {
  "queue_pin": "2117d88db",
  "rows": 12,
- "ready_for_review": 11,
- "incomplete": [
-  "K22-12"
- ],
+ "ready_for_review": 12,
+ "incomplete": [],
  "repository_only": [
   "K22-01",
   "K22-02",
@@ -16,20 +14,12 @@
   "K22-08",
   "K22-09",
   "K22-10",
-  "K22-11"
+  "K22-11",
+  "K22-12"
  ],
  "host_only": [],
  "all_paths_resolve": true,
- "unresolved": [
-  [
-   "K22-12",
-   "experiments/claude_k22_12_index.py"
-  ],
-  [
-   "K22-12",
-   "experiments/results/k22-12-index"
-  ]
- ],
+ "unresolved": [],
  "index": [
   {
    "id": "K22-01",
@@ -149,7 +139,7 @@
     "experiments/results/j22-12-index",
     "experiments/results/k22-01-verdict-parser/verdicts.json",
     "experiments/results/k22-02-control-reconcile/reconcile.json",
-    "glob:experiments/*.py (3197 tracked files)",
+    "glob:experiments/*.py (3198 tracked files)",
     "publications",
     "publications/alphaxiv/2026-12-22-v30/checks.json",
     "publications/alphaxiv/2026-12-22-v30/oraclemachines.tex",
@@ -556,8 +546,8 @@
   },
   {
    "id": "K22-12",
-   "status": "In progress",
-   "doc": null,
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-K22-12-index.md",
    "modules": [
     "experiments/claude_k22_12_index.py"
    ],
@@ -566,19 +556,22 @@
    ],
    "deposits": [],
    "dependencies": [],
-   "result_commits": [],
+   "result_commits": [
+    "a8c26e30b K22-12: pinned portable index of the K22 batch"
+   ],
    "mention_only_excluded": 1,
    "command": "python3 -m experiments.claude_k22_12_index\npython3 -m experiments.claude_k22_12_index verify",
    "limitations": [],
    "data": "repository only",
    "scratch_paths": [],
    "paths_resolve": {
-    "experiments/claude_k22_12_index.py": false,
-    "experiments/results/k22-12-index": false
+    "research/opus-results/2026-12-22-K22-12-index.md": true,
+    "experiments/claude_k22_12_index.py": true,
+    "experiments/results/k22-12-index": true
    },
-   "all_paths_resolve": false,
-   "incomplete": true
+   "all_paths_resolve": true,
+   "incomplete": false
   }
  ],
- "head": "68463d072"
+ "head": "a8c26e30b"
 }

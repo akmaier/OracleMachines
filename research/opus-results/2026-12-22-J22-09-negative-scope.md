@@ -25,8 +25,8 @@ This module is a separate scanner; H22-04 and I22-07 are unchanged. It looks for
 | Digests | Every 64-hex window in every leaf stream, in any letter case; the case of each hit is recorded. |
 | Source bytes | A leaf stream whose own sha256 is a wanted digest. |
 | JSON layouts | A leaf with a hit is parsed as one JSON document, or else as JSON lines. Every object, at any depth, is tested. |
-| Witness-shaped | An object naming the digest (any case) under `cnf_sha256`, `cnf`, `source_sha256`, `sha256` or `original_sha256`, and carrying a model (`true` list) or a certificate (`oracle-cert*` format, `kind` or `proof`). |
-| Usable | A witness-shaped object that is either `oracle-model-1` with a `true` list, or `oracle-cert-*` whose proof resolves uniquely beside it (J22-02's strict rule). |
+| Witness-shaped | A digest under `cnf_sha256`, `cnf`, `source_sha256`, `sha256` or `original_sha256`, plus a `true` list, an `oracle-cert` format prefix, a `proof` field or a `kind` of `rup`, `drat` or `lrat`. |
+| Usable flag | The scanner accepts an `oracle-model` prefix with a `true` list, or an `oracle-cert` prefix with a resolved proof. This flag only selects candidates. Archive names must be unique. For a loose file either the plain name or its gzip variant suffices, even if both exist. |
 
 ## Inert fixtures
 
@@ -75,7 +75,7 @@ The other five name fewer: `ac10-miss-cells/run.jsonl` (20), `x253-heldout13/j3/
 | Unreadable | **14** | the first part, `history.gz.part-0000`, of 14 split gzip files (`cnf-guard-*`, `cnf-probe-*`, `cnf-history-layers/full-{0,1}`, `cnf-stopped-origins`, `cnf-whole-pool-priority`). One part alone ends before the gzip end-of-stream marker. |
 
 The `parts` step joined each split file from its tracked parts in order, in memory, and scanned it as one stream:
-- 48 parts were joined into 14 files, about 1.99 GB decompressed in total;
+- 48 parts were joined into 14 files. The [review](2026-12-22-afternoon-review.md) counted 1,992,924,334 compressed bytes and 27,503,861,760 decompressed bytes. All 14 payloads have SQLite headers.
 - all 14 are readable when joined;
 - they contain **no mention, source bytes or witness** of any of the 154 digests.
 
@@ -87,10 +87,10 @@ For these 154 inputs, none of the cases I22-07 identified hides a witness in the
 - nested and `.bz2` / `.xz` containers;
 - split gzip files.
 
-The repository holds mentions in tables, the source bytes of 2 inputs, and no witness of any kind.
+The scan identified two original inputs and no witness-shaped object in its supported layouts. It searched the joined SQLite payloads for contiguous hexadecimal digest strings without decoding database rows.
 
 ## Limits
 
 - **Untested encodings.** A digest stored in another encoding, such as base64 or binary, would not be found.
 - **Key names.** A witness that names the digest under a key outside the listed ones would be missed.
-- **Size and depth.** Leaves over 512 MB and JSON documents over 64 MB are not parsed for witnesses. Nesting deeper than 4 levels is reported as unsupported; none occurs.
+- **Size and depth.** The 512 MiB input limit applies to individual files before unpacking. The JSON parser handles payloads of at most 64 MiB. The archive depth limit is four. The joined streams are scanned separately.

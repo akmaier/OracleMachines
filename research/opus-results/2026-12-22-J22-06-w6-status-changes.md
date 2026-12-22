@@ -49,7 +49,7 @@ Mentions: 19–42 tracked files name each digest (listed in `changes.json`). Non
 ## What the records establish
 
 - **The status changes are worker records only.**
-  - For 02535 and 02804, nothing in the repository holds a witness or the source bytes.
+  - For 02535 and 02804, this scan found neither a witness nor the source bytes in the supported layouts.
   - For 02403, 02871 and 02798, the retained witnesses are valid (all five replays accepted). Each comes from another run: the Dec 14 review's `v7k`; S19 / D17 / T19 `v7k23` / `v7k25` / `v7k27`; or W44.
   - None is bound to an X255 or X260 W6 trial or to their candidates `v7k22c` / `v7k22e` / `v7k22g`.
 - **No checker time exists for any of these trials.** The only time is the worker CPU of the X255 / X260 receipts. The 02403 witness has a worker time from its own Dec 14 trial (4.848 s), which is not X255's or X260's.
@@ -58,6 +58,6 @@ Mentions: 19–42 tracked files name each digest (listed in `changes.json`). Non
 
 ## Limits
 
-- **Tracked files only.** The X255 and X260 W6 harness wrote its certificates to a scratch work directory, and none of them was deposited.
+- **Tracked files only.** The X255 and X260 W6 harness wrote its certificates to a scratch work directory. The five retained witnesses have other recorded origins. The [review](2026-12-22-afternoon-review.md) found no link from any of them to an individual X255 or X260 call. Filename matching alone cannot establish that link.
 - **X259 is unknown.** Its W6 run stays unknown.
 - **Witness replays are not timings.** The replays record accept or reject only.

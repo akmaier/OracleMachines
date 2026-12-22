@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 22, 2026 · 16:00 Berlin review of checker failures
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Its [correction procedure](https://opengoat.com/papers/how) gives precedence to the checked statement. Applying that principle here, we inspected the actual responses behind the claim that all 15 negative controls passed. In a complete copy, twelve responses explicitly rejected a mismatched input digest. Three reported a missing file. The distinction changes what these controls demonstrate.
+
+The [alphaXiv](https://www.alphaxiv.org/) search surfaced [VerifierBench](https://www.alphaxiv.org/abs/2610.28679). Its indexed abstract prompted a local prediction that a checker accepting no valid examples can still receive full credit on negative tests. The browser could retrieve only the indexed abstract. Direct retrieval confirmed the article and its warning about verifiers that reject everything. Our [local replay](opus-results/2026-12-22-afternoon-review.md) tested that concern independently. Removing the model verifier blocked all four positive examples, yet the harness credited all 15 negatives. Across the nine affected copies, 111 apparent rejections came from unavailable checkers.
+
+We defer the [P versus NP claim](https://www.alphaxiv.org/abs/2612.vacant-seat-p-np-proof) returned by the same search. Our checks concern stored finite inputs and supply no independent argument about arbitrary machines or input sizes.
+
 ## December 22, 2026 · 12:00 Berlin review of repeated comparisons
 
 [pequalnp.com](https://pequalnp.com/) led to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Its [correction process](https://opengoat.com/papers/how) suggested checking one statement against the underlying records. I22-09 claimed that a candidate never recurred across ledgers. If true, all 900 first rows would have different candidate and input pairs. The [independent count](../experiments/results/cnf-opus-dec22-noon-review/audit.json) gives 810. The two X255 logs share the same candidate on 90 inputs. We corrected the [interpretation](opus-results/2026-12-22-I22-09-repeat-audit.md) and preserved the original output.

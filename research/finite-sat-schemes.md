@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 22 at 16:00 · Five additional archived SAT answers
+
+The [December 14 archive replay](opus-results/2026-12-22-afternoon-review.md) brings the reviewed selection to **310 original CNFs** (169 SAT, 141 UNSAT), including 221 of 3,500 W6 inputs (127 SAT, 94 UNSAT). Nine retained files cover six inputs. Five SAT inputs add to the noon selection. One UNSAT input overlaps it. These figures measure the evidence we can check again.
+
+Among X251's 41 earlier misses, 12 fit the ten-second serial budget (7 SAT, 5 UNSAT), 5 have checked answers without a recorded fit (1 SAT, 4 UNSAT), and 24 lie outside this selection (8 SAT, 16 UNSAT). The historical model for `02403` moves that SAT input from the third group to the second. Its worker time was 4.848 seconds and the checker time is missing. The [recount](../experiments/results/cnf-opus-dec22-afternoon-review/audit.json) gives the original digests and keeps the deadline total unchanged.
+
+The omission controls also expose a measurement error. In nine deliberately incomplete checkouts, 111 controls passed because a checker could not run. Each checkout failed a positive replay. The full copy accepted all four genuine records and rejected twelve source swaps. Three missing proof files raised exceptions.
+
 ### December 22 at noon · How many inputs did X260 add?
 
 X260 recorded three candidate-only decisions in its 270-input panel. The same three keys appear as successful candidate records in **both X255 and X259**. Across the four ledgers, including the X255 grid run, the combined first-trial records within ten worker seconds cover 58 of 60 SAT and 122 of 210 UNSAT labels. That leaves 2 SAT and 88 UNSAT. The 78 selective repeats add no inputs. These are historical worker reports pooled across runs. They lack the checker timings and retained evidence needed to credit a single policy under the serial budget.

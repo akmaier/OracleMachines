@@ -17,7 +17,7 @@ Each verifier call is classified from its exit status, last stdout line and stde
 | Class | Rule |
 |---|---|
 | accepted | exit 0 and the expected verdict line (H22-11's rule) |
-| **semantic rejection** | non-zero exit, a verdict line, no traceback or exception line |
+| **semantic rejection** | Fallback for nonzero exit and any nonempty last stdout line after testing the recognized error signatures. See the limitation below. |
 | **checker unavailable** | `ModuleNotFoundError` / `ImportError` / `No module named`, or the verifier script itself is missing (`…py': [Errno 2] No such file`) |
 | input missing (verifier exception) | the verifier ran and stopped on an absent input file (not a `.py`) |
 | crash | another traceback or exception line |
@@ -70,6 +70,8 @@ In every one of those nine copies, at least one positive replay fails and `all_r
 I22-11 classed the `v11` omission as "missing input". From the diagnostic, the missing file is the verifier script itself, so here it counts as checker unavailable.
 
 ## Limits
+
+- **December 22 review.** Every observed semantic rejection had exit 1 and an explicit CNF digest mismatch. The [independent recount](2026-12-22-afternoon-review.md) checks those exact outcomes. The producer's general fallback also labels exit 1 with `ACCEPT`, a signal with `checking`, and exit 2 with `unknown option` as semantic rejections. These three inert counterexamples preclude using the fallback as a general verdict parser.
 
 - **Only the stored diagnostics.** The classifier uses exit status, the last stdout line and 120 characters of stderr, which is all H22-11 keeps. A rejection message that happens to end in an exception-like line would be classed as a crash.
 - **The verifiers were not changed.** No verifier was modified to distinguish a missing proof from an invalid one.

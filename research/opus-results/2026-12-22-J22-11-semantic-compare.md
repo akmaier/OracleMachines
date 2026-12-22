@@ -14,7 +14,7 @@ The stored raw evidence is kept as it is. The reruns write into their own tempor
 
 **Raw equality** means the result bytes are identical.
 
-**Semantic equality** means the two results are equal after one fixed normalisation. It removes only what may legitimately differ between machines and runs:
+**Semantic equality** means the two results are equal after one fixed normalisation. Its intended targets include these differences between machines and runs.
 
 | Normalised | Example |
 |---|---|
@@ -24,7 +24,7 @@ The stored raw evidence is kept as it is. The reruns write into their own tempor
 | Python's suggestion suffix | `. Did you mean: 'verify_certificate_v7'?` → removed |
 | Traceback caret and excerpt lines; a left-truncated exception name | `duleNotFoundError: …` → `ModuleNotFoundError: …` (last line only) |
 
-Everything else is compared as stored: input IDs, outcome classes, exit statuses, counts, digests and accepted flags.
+The function transforms every string. In these examples it preserves the structured IDs, outcome classes, exit statuses, counts, digests and accepted flags.
 
 ## Fresh reruns against the stored results
 
@@ -53,6 +53,8 @@ Each test copies a stored result, changes one thing, and compares the copy with 
 All eight results are as required. Only the first two perturbations leave the semantic comparison equal, and raw equality fails for all four.
 
 ## Limits
+
+- **December 22 review.** The [reviewer's copy](2026-12-22-afternoon-review.md) reproduced the eight test outcomes. Prepending a conflicting line to a multiline error also left the normalised result equal. The function can discard substantive text before the last line. Inspect raw differences before drawing conclusions.
 
 - **Only these two outputs.** The normalisation is written for the two result files compared here. A new diagnostic form, such as a different interpreter message layout, would show as a semantic difference until it is added.
 - **What portability means here.** Both reruns ran on this host, in fresh copies with other temporary paths. A different Python version would change the suggestion and caret text, which is normalised, and might change exception wording, which is not normalised.

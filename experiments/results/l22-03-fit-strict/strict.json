@@ -1,0 +1,1565 @@
+{
+ "summary": {
+  "reproduction": {
+   "input": "02401",
+   "k22_05_group_stored": "fit",
+   "k22_05_group_witness_cleared": "fit",
+   "strict_group_witness_cleared": "outside"
+  },
+  "fixtures": 31,
+  "fixtures_ok": 31,
+  "fixtures_where_k22_05_fits_but_strict_does_not": [
+   "02401: witness map cleared",
+   "02582: witness map cleared",
+   "02401: source role removed",
+   "02401: source role of another original",
+   "02401: model digest malformed",
+   "02582: model.json instead of cert.json",
+   "02582: certificate bytes not located",
+   "02401: worker negative",
+   "02401: worker string",
+   "02401: checker negative",
+   "02401: checker string",
+   "02401: key repeated, identical row",
+   "02401: key repeated, conflicting checker"
+  ],
+  "fixtures_where_k22_05_raises": {
+   "02401: worker NaN": "raises InvalidOperation",
+   "02401: worker bool": "raises InvalidOperation",
+   "02401: checker NaN": "raises InvalidOperation",
+   "02401: checker bool": "raises InvalidOperation"
+  },
+  "stored_calls": 91,
+  "k22_05_fits": 41,
+  "strict_fits": 41,
+  "disagreements": [],
+  "groups": {
+   "outside -> outside": 24,
+   "fit -> fit": 12,
+   "checked without fit -> checked without fit": 5
+  },
+  "no_fit_reasons": {
+   "checker missing": 37,
+   "not completed": 17,
+   "total > 10.0": 13,
+   "missing role model.json": 2
+  },
+  "certificates_indexed": 40
+ },
+ "fixtures": [
+  {
+   "fixture": "stored 02401 call (control)",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": true,
+   "reasons": [],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "stored 02582 call (control)",
+   "input": "02582",
+   "call": "02582__v7k23",
+   "k22_05_fits": true,
+   "strict_fits": true,
+   "reasons": [],
+   "total": "9.279",
+   "ok": true
+  },
+  {
+   "fixture": "02401: witness map cleared",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "missing role model.json"
+   ],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "02582: witness map cleared",
+   "input": "02582",
+   "call": "02582__v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "missing role cert.json"
+   ],
+   "total": "9.279",
+   "ok": true
+  },
+  {
+   "fixture": "02401: source role removed",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "source digest missing"
+   ],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "02401: source role of another original",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "source digest mismatch"
+   ],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "02401: model digest malformed",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "malformed digest for model.json"
+   ],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "02582: model.json instead of cert.json",
+   "input": "02582",
+   "call": "02582__v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "missing role cert.json",
+    "unexpected role model.json for a UNSAT input"
+   ],
+   "total": "9.279",
+   "ok": true
+  },
+  {
+   "fixture": "02582: certificate copy naming proof 'w.rup', no rup role",
+   "input": "02582",
+   "call": "02582__v7k23",
+   "strict_fits": false,
+   "reasons": [
+    "missing role rup"
+   ],
+   "ok": true
+  },
+  {
+   "fixture": "02582: the same with a rup role present",
+   "input": "02582",
+   "call": "02582__v7k23",
+   "strict_fits": true,
+   "reasons": [],
+   "ok": true
+  },
+  {
+   "fixture": "02582: certificate bytes not located",
+   "input": "02582",
+   "call": "02582__v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "certificate bytes not located: named files unknown"
+   ],
+   "total": "9.279",
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker reading removed",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "worker missing"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker negative",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "worker negative"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker NaN",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": "raises InvalidOperation",
+   "strict_fits": false,
+   "reasons": [
+    "worker not finite"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker inf",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "worker not finite"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker bool",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": "raises InvalidOperation",
+   "strict_fits": false,
+   "reasons": [
+    "worker not a number"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker string",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "worker not a number"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: checker reading removed",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "checker missing"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: checker negative",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "checker negative"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: checker NaN",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": "raises InvalidOperation",
+   "strict_fits": false,
+   "reasons": [
+    "checker not finite"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: checker inf",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "checker not finite"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: checker bool",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": "raises InvalidOperation",
+   "strict_fits": false,
+   "reasons": [
+    "checker not a number"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: checker string",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "checker not a number"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: readings removed",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "readings unbound: no receipt"
+   ],
+   "total": null,
+   "ok": true
+  },
+  {
+   "fixture": "02401: not completed",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "not completed"
+   ],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "02401: key repeated, identical row",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "key repeated (2 rows)"
+   ],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "02401: key repeated, conflicting checker",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": false,
+   "reasons": [
+    "key repeated (2 rows)"
+   ],
+   "total": "4.902",
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker 9.943 + checker 0.057 = exactly 10.0",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": true,
+   "reasons": [],
+   "total": "10.000",
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker 9.944 + checker 0.057 = 10.001",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "total 10.001 > 10.0"
+   ],
+   "total": "10.001",
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker 5.0 + checker 5.0000001",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": false,
+   "strict_fits": false,
+   "reasons": [
+    "total 10.0000001 > 10.0"
+   ],
+   "total": "10.0000001",
+   "ok": true
+  },
+  {
+   "fixture": "02401: worker 0.1 + checker 9.9 (binary sum 10.0)",
+   "input": "02401",
+   "call": "02401_p0_v7k23",
+   "k22_05_fits": true,
+   "strict_fits": true,
+   "reasons": [],
+   "total": "10.0",
+   "ok": true
+  }
+ ],
+ "inputs": [
+  {
+   "w6_id": "02186",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02188",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02189",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02235",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02298",
+   "label": "UNSAT",
+   "k22_05_group": "checked without fit",
+   "strict_group": "checked without fit",
+   "calls": [
+    {
+     "run": "S19-02",
+     "call": "02298__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "S19-02",
+     "call": "02298__v7k23t",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "S19-02",
+     "call": "02298__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 11.148 > 10.0"
+     ],
+     "total": "11.148"
+    }
+   ]
+  },
+  {
+   "w6_id": "02401",
+   "label": "SAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "R19-02",
+     "call": "02401_p0_v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "4.902"
+    }
+   ]
+  },
+  {
+   "w6_id": "02403",
+   "label": "SAT",
+   "k22_05_group": "checked without fit",
+   "strict_group": "checked without fit",
+   "calls": [
+    {
+     "run": "Dec 14 review (check_w6.py)",
+     "call": "02403__v7",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "missing role model.json",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "Dec 14 review (check_w6.py)",
+     "call": "02403__v7j",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "missing role model.json",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "Dec 14 review (check_w6.py)",
+     "call": "02403__v7k",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02498",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": [
+    {
+     "run": "AJ11",
+     "call": "02498__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "AJ11",
+     "call": "02498__v7k23t",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "AJ11",
+     "call": "02498__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02502",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02524",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02526",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02532",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02534",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02535",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02542",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02582",
+   "label": "UNSAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "D17-02",
+     "call": "02582__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "D17-02",
+     "call": "02582__v7k23t",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 12.156 > 10.0"
+     ],
+     "total": "12.156"
+    },
+    {
+     "run": "S19-02",
+     "call": "02582__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.279"
+    },
+    {
+     "run": "S19-02",
+     "call": "02582__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "8.317"
+    },
+    {
+     "run": "S19-02",
+     "call": "02582__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 11.359 > 10.0"
+     ],
+     "total": "11.359"
+    },
+    {
+     "run": "Dec 14 review (check_w6.py)",
+     "call": "02582__v7",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "Dec 14 review (check_w6.py)",
+     "call": "02582__v7j",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "Dec 14 review (check_w6.py)",
+     "call": "02582__v7k",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02583",
+   "label": "SAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "D17-02",
+     "call": "02583__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "4.054"
+    },
+    {
+     "run": "S19-02",
+     "call": "02583__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "3.013"
+    },
+    {
+     "run": "S19-02",
+     "call": "02583__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "3.012"
+    },
+    {
+     "run": "S19-02",
+     "call": "02583__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "2.862"
+    },
+    {
+     "run": "S19-07",
+     "call": "02583__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02583__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "S19-07",
+     "call": "02583__v7k27",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02583__v7k27",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02774",
+   "label": "UNSAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "S19-02",
+     "call": "02774__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.693"
+    },
+    {
+     "run": "S19-02",
+     "call": "02774__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.717"
+    },
+    {
+     "run": "S19-02",
+     "call": "02774__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.711"
+    }
+   ]
+  },
+  {
+   "w6_id": "02776",
+   "label": "UNSAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "S19-02",
+     "call": "02776__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.465"
+    },
+    {
+     "run": "S19-02",
+     "call": "02776__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.695"
+    },
+    {
+     "run": "S19-02",
+     "call": "02776__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.739"
+    }
+   ]
+  },
+  {
+   "w6_id": "02798",
+   "label": "UNSAT",
+   "k22_05_group": "checked without fit",
+   "strict_group": "checked without fit",
+   "calls": [
+    {
+     "run": "S19-02",
+     "call": "02798__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 10.158 > 10.0"
+     ],
+     "total": "10.158"
+    },
+    {
+     "run": "S19-02",
+     "call": "02798__v7k23t",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 10.897 > 10.0"
+     ],
+     "total": "10.897"
+    },
+    {
+     "run": "S19-02",
+     "call": "02798__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02806",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02807",
+   "label": "SAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "D17-02",
+     "call": "02807__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "4.813"
+    },
+    {
+     "run": "S19-02",
+     "call": "02807__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "3.400"
+    },
+    {
+     "run": "D17-01",
+     "call": "02807_p0_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "5.405"
+    },
+    {
+     "run": "D17-01",
+     "call": "02807_p1_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "5.312"
+    },
+    {
+     "run": "D17-01",
+     "call": "02807_p2_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "5.22"
+    },
+    {
+     "run": "D17-01",
+     "call": "02807_p3_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "5.227"
+    },
+    {
+     "run": "S19-07",
+     "call": "02807__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02807__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "S19-07",
+     "call": "02807__v7k27",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02807__v7k27",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02830",
+   "label": "UNSAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "D17-02",
+     "call": "02830__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 11.923 > 10.0"
+     ],
+     "total": "11.923"
+    },
+    {
+     "run": "D17-02",
+     "call": "02830__v7k23t",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "S19-02",
+     "call": "02830__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "8.547"
+    },
+    {
+     "run": "S19-02",
+     "call": "02830__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.263"
+    },
+    {
+     "run": "S19-02",
+     "call": "02830__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.644"
+    }
+   ]
+  },
+  {
+   "w6_id": "02838",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "02870",
+   "label": "UNSAT",
+   "k22_05_group": "checked without fit",
+   "strict_group": "checked without fit",
+   "calls": [
+    {
+     "run": "S19-02",
+     "call": "02870__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 11.765 > 10.0"
+     ],
+     "total": "11.765"
+    },
+    {
+     "run": "S19-02",
+     "call": "02870__v7k23t",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 12.024 > 10.0"
+     ],
+     "total": "12.024"
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p0_v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 10.847 > 10.0"
+     ],
+     "total": "10.847"
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p0_v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p1_v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p1_v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 11.755 > 10.0"
+     ],
+     "total": "11.755"
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p2_v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 11.77 > 10.0"
+     ],
+     "total": "11.77"
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p2_v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p3_v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "R19-02",
+     "call": "02870_p3_v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 11.740 > 10.0"
+     ],
+     "total": "11.740"
+    }
+   ]
+  },
+  {
+   "w6_id": "02871",
+   "label": "SAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "D17-02",
+     "call": "02871__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "5.335"
+    },
+    {
+     "run": "S19-02",
+     "call": "02871__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.835"
+    },
+    {
+     "run": "S19-02",
+     "call": "02871__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "3.819"
+    },
+    {
+     "run": "S19-07",
+     "call": "02871__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02871__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "S19-07",
+     "call": "02871__v7k27",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02871__v7k27",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02894",
+   "label": "UNSAT",
+   "k22_05_group": "checked without fit",
+   "strict_group": "checked without fit",
+   "calls": [
+    {
+     "run": "AJ11",
+     "call": "02894__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "total 13.586 > 10.0"
+     ],
+     "total": "13.586"
+    },
+    {
+     "run": "AJ11",
+     "call": "02894__v7k23t",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "AJ11",
+     "call": "02894__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02895",
+   "label": "SAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "D17-02",
+     "call": "02895__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "4.920"
+    },
+    {
+     "run": "S19-02",
+     "call": "02895__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "8.534"
+    },
+    {
+     "run": "S19-02",
+     "call": "02895__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "8.659"
+    },
+    {
+     "run": "S19-02",
+     "call": "02895__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "3.564"
+    },
+    {
+     "run": "S19-07",
+     "call": "02895__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02895__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02902",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": [
+    {
+     "run": "AJ11",
+     "call": "02902__v7k23",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "not completed",
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02903",
+   "label": "SAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "D17-02",
+     "call": "02903__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.140"
+    },
+    {
+     "run": "S19-02",
+     "call": "02903__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "4.196"
+    },
+    {
+     "run": "D17-01",
+     "call": "02903_p0_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.424"
+    },
+    {
+     "run": "D17-01",
+     "call": "02903_p1_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.605"
+    },
+    {
+     "run": "D17-01",
+     "call": "02903_p2_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.777"
+    },
+    {
+     "run": "D17-01",
+     "call": "02903_p3_v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "6.501"
+    },
+    {
+     "run": "S19-07",
+     "call": "02903__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    },
+    {
+     "run": "T19-24-S19-07",
+     "call": "02903__v7k25",
+     "k22_05_fits": false,
+     "strict_fits": false,
+     "reasons": [
+      "checker missing"
+     ],
+     "total": null
+    }
+   ]
+  },
+  {
+   "w6_id": "02910",
+   "label": "UNSAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "S19-02",
+     "call": "02910__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.263"
+    },
+    {
+     "run": "S19-02",
+     "call": "02910__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.255"
+    },
+    {
+     "run": "S19-02",
+     "call": "02910__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.253"
+    }
+   ]
+  },
+  {
+   "w6_id": "03080",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03116",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03118",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03171",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03172",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03189",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03190",
+   "label": "SAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03201",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03231",
+   "label": "UNSAT",
+   "k22_05_group": "outside",
+   "strict_group": "outside",
+   "calls": []
+  },
+  {
+   "w6_id": "03446",
+   "label": "SAT",
+   "k22_05_group": "fit",
+   "strict_group": "fit",
+   "calls": [
+    {
+     "run": "S19-02",
+     "call": "03446__v7k23",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.255"
+    },
+    {
+     "run": "S19-02",
+     "call": "03446__v7k23t",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.266"
+    },
+    {
+     "run": "S19-02",
+     "call": "03446__v7k25",
+     "k22_05_fits": true,
+     "strict_fits": true,
+     "reasons": [],
+     "total": "9.300"
+    }
+   ]
+  }
+ ]
+}

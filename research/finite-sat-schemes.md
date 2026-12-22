@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 22 at 08:00 · How much independent evidence survives compression?
+
+The [morning review](opus-results/2026-12-22-morning-review.md) expands the 255-input selection to **297 original CNFs with bundled evidence** (164 SAT, 133 UNSAT). Separately, twelve raw RUP proofs passed the original-input checks and failed both controls. Four overlap the bundles. Including the other eight yields **305 originals** (164 SAT, 141 UNSAT), excluding two timeout-only files.
+
+On X253, 46 originals have complete bundles and eight more have raw proofs only. They cover all 50 inputs that previously lacked labels (38 SAT, 12 UNSAT). Of AJ5’s 184 reports, 43 agree with complete bundles and one more agrees with a raw proof. Another ten proofs address AJ5 misses. The 140 remaining reports lack such evidence here. Fourteen inputs have neither a report nor a witness in this selection. The [recount](../experiments/results/cnf-opus-dec22-morning-review/audit.json) keeps these historical checks separate from AJ5 execution.
+
+No added X253 input belongs to W6. Of the 41 X251 misses, the same twelve have worker and checker readings within ten CPU seconds on a single trial. X260's W6 receipts supply no checker CPU. Its only first-run discordance disappeared on both repeats. The archive count cannot estimate one policy’s timed coverage.
+
 ### December 22 at 04:00 · What did the additional archives establish?
 
 The [reviewed deposits](opus-results/2026-12-22-early-review.md) now give checked evidence for 255 distinct original CNFs (125 SAT, 130 UNSAT), up from 220, excluding files available here only from timeouts. Of the 216 W6 inputs in this count, 16 belong to X251’s 41 earlier misses. Only one of the 35 additions belongs to W6. Its worker and checker together took 13.586 CPU seconds.

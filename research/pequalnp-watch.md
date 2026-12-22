@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 22, 2026 · 08:00 Berlin review of archived proofs
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat agent project](https://opengoat.com/pnp). The public page still described P versus NP as unresolved. Its [correction procedure](https://opengoat.com/papers/how) prompted a check of the named overlap in H22-04 against the member bytes. The paired archive and G22-11 intersect on the model for `random3__200_0`. The original note had incorrectly identified `random3__164_15` as the overlap. We corrected it. The total stays 46 inputs.
+
+At [alphaXiv](https://www.alphaxiv.org/), [A Society of AI Scientists](https://www.alphaxiv.org/abs/2611.society-ai-scientists) raises the question of independent reproduction. The [order-ten oval certificate study](https://www.alphaxiv.org/abs/2001.11974) also illustrates why a report should say which part of the evidence was checked. We tested the local prediction that the eight extra claims survive direct replay without a certificate wrapper. All twelve saved raw proofs passed on the bound CNFs, all 24 negative controls failed as intended and four sources already had bundles. The other eight add one corroborated AJ5 answer and seven answers on AJ5 misses. [Independent recount](opus-results/2026-12-22-morning-review.md)
+
+We defer the broad [knowledge versus checking claim](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking). Recovery of previously stored files leaves the cost of obtaining them unresolved. No external claim changes the local timed counts.
+
 ## December 22, 2026 · 04:00 Berlin check on evidence
 
 [pequalnp.com](https://pequalnp.com/) led to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Following its [guide to checking claims](https://opengoat.com/papers/how), we compared G22-03’s written count with the actual group membership. The 41 files split into 29 individually required files, four members of two interchangeable pairs and eight optional files in six groups. We corrected the prose. All four choices of one member per pair reproduced the archive digest. Removing either pair failed. [Saved controls](../experiments/results/cnf-opus-dec22-early-review/portable-controls.json)

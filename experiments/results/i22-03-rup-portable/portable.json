@@ -1,0 +1,354 @@
+{
+ "summary": {
+  "minimal_copy_files": 30,
+  "check_saved_identical": true,
+  "classifier_ok": 12,
+  "sat_controls_rejected": 12,
+  "bare_controls_rejected": 12,
+  "faults": 11,
+  "faults_as_expected": 11,
+  "check_saved_on_faults": {
+   "truncated gzip": [
+    1,
+    "EOFError: Compressed file ended before the end-of-stream marker was re"
+   ],
+   "flipped gzip byte": [
+    1,
+    "gzip.BadGzipFile: CRC check failed"
+   ],
+   "not gzip": [
+    1,
+    "gzip.BadGzipFile: Not a gzipped file (b'-1')"
+   ],
+   "missing .cnf": [
+    1,
+    "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/"
+   ],
+   "missing .rup.gz": [
+    1,
+    "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/"
+   ],
+   "missing proof-audit.jsonl": [
+    1,
+    "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/"
+   ],
+   "missing verifier/verify_certificate.py": [
+    1,
+    "ModuleNotFoundError: No module named 'verifier.verify_certificate'"
+   ],
+   "source edited (comment line appended)": [
+    1,
+    "AssertionError"
+   ],
+   "proof of another source, audit unchanged": [
+    1,
+    "AssertionError"
+   ],
+   "proof of another source, audit row describes it": [
+    1,
+    "AssertionError"
+   ],
+   "same proof recompressed at level 1 (positive)": [
+    0,
+    ""
+   ]
+  }
+ },
+ "baseline": {
+  "files": 30,
+  "check_saved": {
+   "rc": 0,
+   "identical_to_proof_checks": true,
+   "error": ""
+  },
+  "classifier": {
+   "ok": 12,
+   "sat_control_rejected": 12,
+   "bare_empty_rejected": 12,
+   "rows": [
+    {
+     "id": "random3__164_15",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_1",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_11",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_12",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_15",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_2",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_20",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_22",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_24",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_5",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_6",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    },
+    {
+     "id": "random3__200_7",
+     "outcome": "ok",
+     "sat_control_rejected": true,
+     "bare_empty_rejected": true
+    }
+   ]
+  }
+ },
+ "faults": [
+  {
+   "fault": "truncated gzip",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "corrupt compression",
+   "classified": "corrupt compression",
+   "as_expected": true,
+   "detail": "EOFError: Compressed file ended before the end-of-stream marker was reached",
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "EOFError: Compressed file ended before the end-of-stream marker was reached",
+    "identical": false
+   }
+  },
+  {
+   "fault": "flipped gzip byte",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "corrupt compression",
+   "classified": "corrupt compression",
+   "as_expected": true,
+   "detail": "BadGzipFile: CRC check failed",
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "gzip.BadGzipFile: CRC check failed",
+    "identical": false
+   }
+  },
+  {
+   "fault": "not gzip",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "corrupt compression",
+   "classified": "corrupt compression",
+   "as_expected": true,
+   "detail": "BadGzipFile: Not a gzipped file (b'-1')",
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "gzip.BadGzipFile: Not a gzipped file (b'-1')",
+    "identical": false
+   }
+  },
+  {
+   "fault": "missing .cnf",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "missing file",
+   "classified": "missing file",
+   "as_expected": true,
+   "detail": [
+    "random3__164_15.cnf"
+   ],
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpiyau79fm/f3/experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf'",
+    "identical": false
+   }
+  },
+  {
+   "fault": "missing .rup.gz",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "missing file",
+   "classified": "missing file",
+   "as_expected": true,
+   "detail": [
+    "random3__164_15.rup.gz"
+   ],
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpiyau79fm/f4/experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz'",
+    "identical": false
+   }
+  },
+  {
+   "fault": "missing proof-audit.jsonl",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "missing file",
+   "classified": "missing file",
+   "as_expected": true,
+   "detail": "proof-audit.jsonl",
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpiyau79fm/f5/experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl'",
+    "identical": false
+   }
+  },
+  {
+   "fault": "missing verifier/verify_certificate.py",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "missing file",
+   "classified": "missing file",
+   "as_expected": true,
+   "detail": "ModuleNotFoundError: No module named 'verifier.verify_certificate'",
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "ModuleNotFoundError: No module named 'verifier.verify_certificate'",
+    "identical": false
+   }
+  },
+  {
+   "fault": "source edited (comment line appended)",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "digest mismatch",
+   "classified": "digest mismatch",
+   "as_expected": true,
+   "detail": [
+    "source"
+   ],
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "AssertionError",
+    "identical": false
+   }
+  },
+  {
+   "fault": "proof of another source, audit unchanged",
+   "target": "random3__164_15",
+   "donor": "random3__200_1",
+   "expected": "digest mismatch",
+   "classified": "digest mismatch",
+   "as_expected": true,
+   "detail": [
+    "proof"
+   ],
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "AssertionError",
+    "identical": false
+   }
+  },
+  {
+   "fault": "proof of another source, audit row describes it",
+   "target": "random3__164_15",
+   "donor": "random3__200_1",
+   "expected": "invalid proof",
+   "classified": "invalid proof",
+   "as_expected": true,
+   "detail": "check_rup: lemma not RUP: [-111, 10, 21, 5, 27, 22, -167]",
+   "controls": null,
+   "check_saved": {
+    "rc": 1,
+    "error": "AssertionError",
+    "identical": false
+   }
+  },
+  {
+   "fault": "same proof recompressed at level 1 (positive)",
+   "target": "random3__164_15",
+   "donor": null,
+   "expected": "ok",
+   "classified": "ok",
+   "as_expected": true,
+   "detail": null,
+   "controls": {
+    "sat": true,
+    "bare": true
+   },
+   "check_saved": {
+    "rc": 0,
+    "error": "",
+    "identical": true
+   }
+  }
+ ],
+ "dependencies": [
+  "experiments/claude_i22_03_rup_portable.py",
+  "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+  "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+  "experiments/results/cnf-opus-dec16-noon/proof-checks.json",
+  "verifier/verify_model.py",
+  "verifier/verify_certificate.py",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_1.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_1.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_11.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_11.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_15.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_15.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_2.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_2.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_20.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_20.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_5.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_5.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_6.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_6.rup.gz",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_7.cnf",
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_7.rup.gz"
+ ]
+}

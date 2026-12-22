@@ -1,0 +1,338 @@
+{
+ "clone_head": "59404db26",
+ "checkout": {
+  "d21_14_check": true,
+  "reason": null,
+  "entries": [
+   {
+    "source": "random3__200_0",
+    "original_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+    "kind": "model",
+    "label": "SAT",
+    "cnf_equals_original": true,
+    "witness_binds_original": true,
+    "x253_truth": null,
+    "agrees_with_x253_truth": null,
+    "aj5_reported": [
+     "True"
+    ],
+    "agrees_with_aj5": true,
+    "replay": {
+     "rc": 0,
+     "last": "None",
+     "err": "",
+     "accepted": true
+    }
+   },
+   {
+    "source": "random3__164_15",
+    "original_sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+    "kind": "cert",
+    "label": "UNSAT",
+    "cnf_equals_original": true,
+    "witness_binds_original": true,
+    "x253_truth": null,
+    "agrees_with_x253_truth": null,
+    "aj5_reported": null,
+    "agrees_with_aj5": null,
+    "replay": {
+     "rc": 0,
+     "last": "ACCEPT",
+     "err": "",
+     "accepted": true
+    }
+   },
+   {
+    "source": "random3__200_22",
+    "original_sha256": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4",
+    "kind": "cert",
+    "label": "UNSAT",
+    "cnf_equals_original": true,
+    "witness_binds_original": true,
+    "x253_truth": null,
+    "agrees_with_x253_truth": null,
+    "aj5_reported": null,
+    "agrees_with_aj5": null,
+    "replay": {
+     "rc": 0,
+     "last": "ACCEPT",
+     "err": "",
+     "accepted": true
+    }
+   },
+   {
+    "source": "random3__200_24",
+    "original_sha256": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191",
+    "kind": "cert",
+    "label": "UNSAT",
+    "cnf_equals_original": true,
+    "witness_binds_original": true,
+    "x253_truth": null,
+    "agrees_with_x253_truth": null,
+    "aj5_reported": null,
+    "agrees_with_aj5": null,
+    "replay": {
+     "rc": 0,
+     "last": "ACCEPT",
+     "err": "",
+     "accepted": true
+    }
+   }
+  ],
+  "controls": [
+   {
+    "control": "swapped source",
+    "witness": "random3__200_0",
+    "source_from": "random3__164_15",
+    "result": {
+     "rc": 1,
+     "last": "cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_0",
+    "source_from": "random3__200_22",
+    "result": {
+     "rc": 1,
+     "last": "cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_0",
+    "source_from": "random3__200_24",
+    "result": {
+     "rc": 1,
+     "last": "cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__164_15",
+    "source_from": "random3__200_0",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__164_15",
+    "source_from": "random3__200_22",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__164_15",
+    "source_from": "random3__200_24",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "omitted proof",
+    "witness": "random3__164_15",
+    "result": {
+     "rc": 1,
+     "last": "",
+     "err": ": [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpp6w5nxs2/o1/unsat_valid.rup'",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_22",
+    "source_from": "random3__200_0",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_22",
+    "source_from": "random3__164_15",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_22",
+    "source_from": "random3__200_24",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "omitted proof",
+    "witness": "random3__200_22",
+    "result": {
+     "rc": 1,
+     "last": "",
+     "err": "rrno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpp6w5nxs2/o2/random3__200_22.rup'",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_24",
+    "source_from": "random3__200_0",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_24",
+    "source_from": "random3__164_15",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "swapped source",
+    "witness": "random3__200_24",
+    "source_from": "random3__200_22",
+    "result": {
+     "rc": 1,
+     "last": "REJECT: cnf hash mismatch",
+     "err": "",
+     "accepted": false
+    },
+    "ok": true
+   },
+   {
+    "control": "omitted proof",
+    "witness": "random3__200_24",
+    "result": {
+     "rc": 1,
+     "last": "",
+     "err": "rrno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpp6w5nxs2/o3/random3__200_24.rup'",
+     "accepted": false
+    },
+    "ok": true
+   }
+  ],
+  "all_replayed": true,
+  "all_labels_bound": true,
+  "controls_ok": true,
+  "controls_n": 15
+ },
+ "clone": {
+  "rc": 0,
+  "same_as_checkout": true,
+  "err": ""
+ },
+ "minimal_copy": {
+  "files": [
+   "experiments/claude_d21_14_deposit_portability.py",
+   "experiments/claude_h22_11_x253_portable.py",
+   "experiments/results/aj5-hashseed-audit/run.jsonl",
+   "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "experiments/results/g22-11-aj5-replication/deposit.json",
+   "experiments/results/x253-heldout13/j3/run.jsonl",
+   "verifier/verify_certificate.py",
+   "verifier/verify_certificate_v10.py",
+   "verifier/verify_certificate_v11.py",
+   "verifier/verify_certificate_v4.py",
+   "verifier/verify_certificate_v6.py",
+   "verifier/verify_certificate_v7.py",
+   "verifier/verify_certificate_v8.py",
+   "verifier/verify_certificate_v9.py",
+   "verifier/verify_model.py"
+  ],
+  "n": 15,
+  "rc": 0,
+  "same_as_checkout": true,
+  "err": ""
+ },
+ "omission_control": {
+  "omitted": "verifier/verify_certificate_v8.py",
+  "rc": 0,
+  "failed": true,
+  "replays": [
+   [
+    "random3__200_0",
+    true,
+    ""
+   ],
+   [
+    "random3__164_15",
+    false,
+    " No module named 'verify_certificate_v8'. Did you mean: 'verify_certificate_v7'?"
+   ],
+   [
+    "random3__200_22",
+    false,
+    " No module named 'verify_certificate_v8'. Did you mean: 'verify_certificate_v7'?"
+   ],
+   [
+    "random3__200_24",
+    false,
+    " No module named 'verify_certificate_v8'. Did you mean: 'verify_certificate_v7'?"
+   ]
+  ],
+  "err": ""
+ },
+ "gaps_in_g22_11": [
+  "both reproduce commands (scan, deposit) need SCRATCH; no repository-only re-check of the deposit existed",
+  "deposit.json records replay_from_bundle as the last stdout line only; random3__200_0 shows \"None\" (verify_model's ok reason), not a verdict word",
+  "the deposit does not list its verifier dependencies (v11 imports v10 -> v9 -> v8 -> v7 -> v6 -> v4 -> verify_certificate, and verify_model)"
+ ],
+ "summary": {
+  "entries": 4,
+  "replayed": 4,
+  "labels_bound": true,
+  "d21_14": true,
+  "controls": 15,
+  "controls_ok": true,
+  "clone_same": true,
+  "minimal_same": true,
+  "omission_fails": true
+ }
+}

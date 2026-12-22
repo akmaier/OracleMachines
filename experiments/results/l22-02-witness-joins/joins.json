@@ -1,0 +1,3596 @@
+{
+ "summary": {
+  "sets": 13,
+  "originals": 12,
+  "fitting_calls": 41,
+  "manifests": {
+   "D20-01 inventory": 91,
+   "D20-02 r1902-receipts": 18,
+   "D20-03 witness identity": 16,
+   "D20-05 replay index": 183,
+   "D20-10 T19-24 links": 32,
+   "F21-04 original inventory": 618,
+   "D21-01 deposit manifest": 126
+  },
+  "witness_bytes_stored": 13,
+  "source_bytes_stored": 13,
+  "stored_at": {
+   "experiments/results/d21-01-deposit/objects.tar.gz": 11,
+   "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz": 1,
+   "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz": 1
+  },
+  "source_stored_at": {
+   "experiments/results/cnf-opus-dec17-review/evidence/99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2.cnf.gz": 1,
+   "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz": 1,
+   "experiments/results/d21-01-deposit/objects.tar.gz": 9,
+   "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da.cnf.gz": 1,
+   "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849.cnf.gz": 1
+  },
+  "source_in_d21_01_manifest": 9,
+  "witness_in_d21_01_manifest": 11,
+  "units_sharing_witness_bytes": {
+   "02401 f3c65672": 1,
+   "02582 2d34805d": 5,
+   "02583 49bc558f": 4,
+   "02583 8bfcc530": 4,
+   "02774 61741ce9": 3,
+   "02776 c6330441": 3,
+   "02807 d6cdb32c": 9,
+   "02830 5b6f4570": 5,
+   "02871 8b5e9a44": 5,
+   "02895 dbda771e": 6,
+   "02903 5a7f5a91": 9,
+   "02910 91727e2b": 3,
+   "03446 a1b11476": 3
+  },
+  "sets_reused_by_several_units": 12,
+  "fitting_calls_whose_receipt_names_witness": 0,
+  "fitting_calls_whose_receipt_names_source": 9,
+  "fitting_calls_with_conflict": 0,
+  "units_with_conflict_in_join": [],
+  "d21_01_member_mismatches": [],
+  "d21_01_listed_without_member": [],
+  "explicit": {
+   "02583": {
+    "models": [
+     {
+      "model": "49bc558f3bad5a2375eedd170bbe612a58a3a26b453258eed7b63703b416fe2e",
+      "fitting_calls": [
+       "S19-02/02583__v7k23",
+       "S19-02/02583__v7k23t"
+      ],
+      "units": [
+       "S19-02/02583__v7k23",
+       "S19-02/02583__v7k23t",
+       "S19-07/02583__v7k27",
+       "T19-24-S19-07/02583__v7k27"
+      ],
+      "verify_model_own_source": {
+       "exit": 0,
+       "last": "{\"total\": 1, \"failed\": 0}",
+       "stderr": ""
+      }
+     },
+     {
+      "model": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42",
+      "fitting_calls": [
+       "D17-02/02583__v7k25",
+       "S19-02/02583__v7k25"
+      ],
+      "units": [
+       "D17-02/02583__v7k25",
+       "S19-02/02583__v7k25",
+       "S19-07/02583__v7k25",
+       "T19-24-S19-07/02583__v7k25"
+      ],
+      "verify_model_own_source": {
+       "exit": 0,
+       "last": "{\"total\": 1, \"failed\": 0}",
+       "stderr": ""
+      }
+     }
+    ],
+    "same_cnf_sha256": true,
+    "variables_assigned_differently": 37964,
+    "units_with_either_model": [
+     "D17-02/02583__v7k25",
+     "S19-02/02583__v7k23",
+     "S19-02/02583__v7k23t",
+     "S19-02/02583__v7k25",
+     "S19-07/02583__v7k25",
+     "S19-07/02583__v7k27",
+     "T19-24-S19-07/02583__v7k25",
+     "T19-24-S19-07/02583__v7k27"
+    ]
+   },
+   "02401": {
+    "fitting_calls": [
+     "R19-02/02401_p0_v7k23"
+    ],
+    "units_with_same_witness_bytes": [
+     "R19-02/02401_p0_v7k23"
+    ],
+    "records": [
+     {
+      "manifest": "D20-02 r1902-receipts",
+      "unit": "R19-02/02401_p0_v7k23",
+      "where": "$.rows[0].files.model.json"
+     },
+     {
+      "manifest": "D20-05 replay index",
+      "unit": "R19-02/02401_p0_v7k23",
+      "where": "$.units[45].files.model.json (d20-02/R19-02/02401_p0_v7k23.model.json)"
+     },
+     {
+      "manifest": "F21-04 original inventory",
+      "unit": "R19-02/02401_p0_v7k23",
+      "where": "trial D20 (at inventory D20-02 (after the call))"
+     },
+     {
+      "manifest": "D21-01 deposit manifest",
+      "unit": "R19-02/02401_p0_v7k23",
+      "where": "$.objects[38]"
+     }
+    ],
+    "receipt_names_digest": {
+     "R19-02/02401_p0_v7k23": {
+      "model.json": false,
+      "cnf": true
+     }
+    }
+   }
+  },
+  "tests": [
+   {
+    "test": "manifests and deposit objects in reversed order",
+    "ok": true
+   },
+   {
+    "test": "conflicting manifest copy: one 02583 model also assigned to S19-02/02583__v7k23",
+    "conflicting_units": [
+     "S19-02/02583__v7k23"
+    ],
+    "changed_units": [
+     "S19-02/02583__v7k23"
+    ],
+    "ok": true
+   },
+   {
+    "test": "manifest copy with 02401's model digest replaced (member bytes unchanged)",
+    "unmatched_objects": [
+     "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "ok": true
+   }
+  ]
+ },
+ "sets": [
+  {
+   "w6_id": "02401",
+   "source": "99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2",
+   "witness": {
+    "model.json": "f3c656728b549572d3e4831cab9dcfe5754083abf032184855a2e9f20bfde29a"
+   },
+   "fitting_calls": [
+    "R19-02/02401_p0_v7k23"
+   ],
+   "units_with_same_witness_bytes": [
+    "R19-02/02401_p0_v7k23"
+   ],
+   "reused_across_units": 1,
+   "fitting_units_in_join": {
+    "R19-02/02401_p0_v7k23": {
+     "model.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "R19-02/02401_p0_v7k23": {
+     "model.json": false,
+     "cnf": true
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2",
+     "units_naming_digest": [
+      "R19-02/02401_p0_v7k23"
+     ],
+     "records": [
+      {
+       "manifest": "D20-02 r1902-receipts",
+       "unit": "R19-02/02401_p0_v7k23",
+       "where": "$.rows[0].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "R19-02/02401_p0_v7k23",
+       "where": "$.units[45].files.cnf (d20-02/R19-02/02401_p0_v7k23.cnf)"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-02 r1902-receipts": 1,
+      "D20-05 replay index": 1
+     },
+     "d21_01_object": null,
+     "stored_at": "experiments/results/cnf-opus-dec17-review/evidence/99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2.cnf.gz",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "f3c656728b549572d3e4831cab9dcfe5754083abf032184855a2e9f20bfde29a",
+     "units_naming_digest": [
+      "R19-02/02401_p0_v7k23"
+     ],
+     "records": [
+      {
+       "manifest": "D20-02 r1902-receipts",
+       "unit": "R19-02/02401_p0_v7k23",
+       "where": "$.rows[0].files.model.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "R19-02/02401_p0_v7k23",
+       "where": "$.units[45].files.model.json (d20-02/R19-02/02401_p0_v7k23.model.json)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "R19-02/02401_p0_v7k23",
+       "where": "trial D20 (at inventory D20-02 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "R19-02/02401_p0_v7k23",
+       "where": "$.objects[38]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-02 r1902-receipts": 1,
+      "D20-05 replay index": 1,
+      "F21-04 original inventory": 1,
+      "D21-01 deposit manifest": 1
+     },
+     "d21_01_object": {
+      "index": 38,
+      "units": [
+       "R19-02/02401_p0_v7k23"
+      ],
+      "roles": [
+       "model.json"
+      ],
+      "bytes": 2151
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:f3c656728b549572d3e4831cab9dcfe5754083abf032184855a2e9f20bfde29a",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02582",
+   "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "witness": {
+    "cert.json": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223"
+   },
+   "fitting_calls": [
+    "S19-02/02582__v7k23",
+    "S19-02/02582__v7k23t"
+   ],
+   "units_with_same_witness_bytes": [
+    "D17-02/02582__v7k23",
+    "D17-02/02582__v7k23t",
+    "S19-02/02582__v7k23",
+    "S19-02/02582__v7k23t",
+    "S19-02/02582__v7k25"
+   ],
+   "reused_across_units": 5,
+   "fitting_units_in_join": {
+    "S19-02/02582__v7k23": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02582__v7k23t": {
+     "cert.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "S19-02/02582__v7k23": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02582__v7k23t": {
+     "cert.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cert.json": {
+     "digest": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+     "units_naming_digest": [
+      "D17-02/02582__v7k23",
+      "D17-02/02582__v7k23t",
+      "S19-02/02582__v7k23",
+      "S19-02/02582__v7k23t",
+      "S19-02/02582__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02582__v7k23",
+       "where": "$.rows[4].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02582__v7k23t",
+       "where": "$.rows[5].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02582__v7k23",
+       "where": "$.rows[42].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02582__v7k23t",
+       "where": "$.rows[43].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02582__v7k25",
+       "where": "$.rows[44].files.cert.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02582__v7k23",
+       "where": "$.units[0].files.cert.json (d20-01/D17-02/02582__v7k23.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02582__v7k23t",
+       "where": "$.units[1].files.cert.json (d20-01/D17-02/02582__v7k23t.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02582__v7k23",
+       "where": "$.units[12].files.cert.json (d20-01/S19-02/02582__v7k23.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02582__v7k23t",
+       "where": "$.units[13].files.cert.json (d20-01/S19-02/02582__v7k23t.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02582__v7k25",
+       "where": "$.units[14].files.cert.json (d20-01/S19-02/02582__v7k25.cert.json)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02582__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02582__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02582__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02582__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02582__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02582__v7k23",
+       "where": "$.objects[2]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02582__v7k23t",
+       "where": "$.objects[2]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02582__v7k23",
+       "where": "$.objects[2]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02582__v7k23t",
+       "where": "$.objects[2]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02582__v7k25",
+       "where": "$.objects[2]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 5,
+      "D20-05 replay index": 5,
+      "F21-04 original inventory": 5,
+      "D21-01 deposit manifest": 5
+     },
+     "d21_01_object": {
+      "index": 2,
+      "units": [
+       "D17-02/02582__v7k23",
+       "D17-02/02582__v7k23t",
+       "S19-02/02582__v7k23",
+       "S19-02/02582__v7k23t",
+       "S19-02/02582__v7k25"
+      ],
+      "roles": [
+       "cert.json"
+      ],
+      "bytes": 4824115
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+     "stored_bytes_match": true
+    },
+    "cnf": {
+     "digest": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+     "units_naming_digest": [
+      "D17-02/02582__v7k23",
+      "D17-02/02582__v7k23t",
+      "S19-02/02582__v7k23",
+      "S19-02/02582__v7k23t",
+      "S19-02/02582__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02582__v7k23",
+       "where": "$.rows[4].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02582__v7k23t",
+       "where": "$.rows[5].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02582__v7k23",
+       "where": "$.rows[42].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02582__v7k23t",
+       "where": "$.rows[43].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02582__v7k25",
+       "where": "$.rows[44].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02582__v7k23",
+       "where": "$.units[0].files.cnf (d20-01/D17-02/02582__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02582__v7k23t",
+       "where": "$.units[1].files.cnf (d20-01/D17-02/02582__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02582__v7k23",
+       "where": "$.units[12].files.cnf (d20-01/S19-02/02582__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02582__v7k23t",
+       "where": "$.units[13].files.cnf (d20-01/S19-02/02582__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02582__v7k25",
+       "where": "$.units[14].files.cnf (d20-01/S19-02/02582__v7k25.cnf)"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 5,
+      "D20-05 replay index": 5
+     },
+     "d21_01_object": null,
+     "stored_at": "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz:02582.cnf",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02583",
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "witness": {
+    "model.json": "49bc558f3bad5a2375eedd170bbe612a58a3a26b453258eed7b63703b416fe2e"
+   },
+   "fitting_calls": [
+    "S19-02/02583__v7k23",
+    "S19-02/02583__v7k23t"
+   ],
+   "units_with_same_witness_bytes": [
+    "S19-02/02583__v7k23",
+    "S19-02/02583__v7k23t",
+    "S19-07/02583__v7k27",
+    "T19-24-S19-07/02583__v7k27"
+   ],
+   "reused_across_units": 4,
+   "fitting_units_in_join": {
+    "S19-02/02583__v7k23": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02583__v7k23t": {
+     "model.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "S19-02/02583__v7k23": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02583__v7k23t": {
+     "model.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+     "units_naming_digest": [
+      "D17-02/02583__v7k25",
+      "S19-02/02583__v7k23",
+      "S19-02/02583__v7k23t",
+      "S19-02/02583__v7k25",
+      "S19-07/02583__v7k25",
+      "S19-07/02583__v7k27",
+      "T19-24-S19-07/02583__v7k25",
+      "T19-24-S19-07/02583__v7k27"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.rows[9].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.rows[45].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.rows[46].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.rows[47].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.units[2].files.cnf (d20-01/D17-02/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.units[15].files.cnf (d20-01/S19-02/02583__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.units[16].files.cnf (d20-01/S19-02/02583__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.units[17].files.cnf (d20-01/S19-02/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.units[71].files.cnf (d20-10/S19-07/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.units[72].files.cnf (d20-10/T19-24-S19-07/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.units[73].files.cnf (d20-10/S19-07/02583__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.units[74].files.cnf (d20-10/T19-24-S19-07/02583__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.s19_07[2].original.files.cnf (mtime 2026-12-19T12:08:31)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.s19_07[2].rerun.files.cnf (mtime 2026-12-20T03:14:22)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.s19_07[3].original.files.cnf (mtime 2026-12-19T12:08:37)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.s19_07[3].rerun.files.cnf (mtime 2026-12-20T03:14:29)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.objects[18]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 4,
+      "D20-05 replay index": 8,
+      "D20-10 T19-24 links": 4,
+      "D21-01 deposit manifest": 8
+     },
+     "d21_01_object": {
+      "index": 18,
+      "units": [
+       "D17-02/02583__v7k25",
+       "S19-02/02583__v7k23",
+       "S19-02/02583__v7k23t",
+       "S19-02/02583__v7k25",
+       "S19-07/02583__v7k25",
+       "S19-07/02583__v7k27",
+       "T19-24-S19-07/02583__v7k25",
+       "T19-24-S19-07/02583__v7k27"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 4089418
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "49bc558f3bad5a2375eedd170bbe612a58a3a26b453258eed7b63703b416fe2e",
+     "units_naming_digest": [
+      "S19-02/02583__v7k23",
+      "S19-02/02583__v7k23t",
+      "S19-07/02583__v7k27",
+      "T19-24-S19-07/02583__v7k27"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.rows[45].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.rows[46].files.model.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.units[15].files.model.json (d20-01/S19-02/02583__v7k23.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.units[16].files.model.json (d20-01/S19-02/02583__v7k23t.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.units[73].files.model.json (d20-10/S19-07/02583__v7k27.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.units[74].files.model.json (d20-10/T19-24-S19-07/02583__v7k27.model.json)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.s19_07[3].original.files.model.json (mtime 2026-12-19T12:08:37)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.s19_07[3].rerun.files.model.json (mtime 2026-12-20T03:14:29)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02583__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-07/02583__v7k27",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.objects[6]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.objects[6]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.objects[6]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.objects[6]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 2,
+      "D20-05 replay index": 4,
+      "D20-10 T19-24 links": 2,
+      "F21-04 original inventory": 4,
+      "D21-01 deposit manifest": 4
+     },
+     "d21_01_object": {
+      "index": 6,
+      "units": [
+       "S19-02/02583__v7k23",
+       "S19-02/02583__v7k23t",
+       "S19-07/02583__v7k27",
+       "T19-24-S19-07/02583__v7k27"
+      ],
+      "roles": [
+       "model.json"
+      ],
+      "bytes": 379614
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:49bc558f3bad5a2375eedd170bbe612a58a3a26b453258eed7b63703b416fe2e",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02583",
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "witness": {
+    "model.json": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+   },
+   "fitting_calls": [
+    "D17-02/02583__v7k25",
+    "S19-02/02583__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "D17-02/02583__v7k25",
+    "S19-02/02583__v7k25",
+    "S19-07/02583__v7k25",
+    "T19-24-S19-07/02583__v7k25"
+   ],
+   "reused_across_units": 4,
+   "fitting_units_in_join": {
+    "D17-02/02583__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02583__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "D17-02/02583__v7k25": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02583__v7k25": {
+     "model.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+     "units_naming_digest": [
+      "D17-02/02583__v7k25",
+      "S19-02/02583__v7k23",
+      "S19-02/02583__v7k23t",
+      "S19-02/02583__v7k25",
+      "S19-07/02583__v7k25",
+      "S19-07/02583__v7k27",
+      "T19-24-S19-07/02583__v7k25",
+      "T19-24-S19-07/02583__v7k27"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.rows[9].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.rows[45].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.rows[46].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.rows[47].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.units[2].files.cnf (d20-01/D17-02/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.units[15].files.cnf (d20-01/S19-02/02583__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.units[16].files.cnf (d20-01/S19-02/02583__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.units[17].files.cnf (d20-01/S19-02/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.units[71].files.cnf (d20-10/S19-07/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.units[72].files.cnf (d20-10/T19-24-S19-07/02583__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.units[73].files.cnf (d20-10/S19-07/02583__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.units[74].files.cnf (d20-10/T19-24-S19-07/02583__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.s19_07[2].original.files.cnf (mtime 2026-12-19T12:08:31)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.s19_07[2].rerun.files.cnf (mtime 2026-12-20T03:14:22)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.s19_07[3].original.files.cnf (mtime 2026-12-19T12:08:37)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.s19_07[3].rerun.files.cnf (mtime 2026-12-20T03:14:29)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k23",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k23t",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02583__v7k27",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.objects[18]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02583__v7k27",
+       "where": "$.objects[18]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 4,
+      "D20-05 replay index": 8,
+      "D20-10 T19-24 links": 4,
+      "D21-01 deposit manifest": 8
+     },
+     "d21_01_object": {
+      "index": 18,
+      "units": [
+       "D17-02/02583__v7k25",
+       "S19-02/02583__v7k23",
+       "S19-02/02583__v7k23t",
+       "S19-02/02583__v7k25",
+       "S19-07/02583__v7k25",
+       "S19-07/02583__v7k27",
+       "T19-24-S19-07/02583__v7k25",
+       "T19-24-S19-07/02583__v7k27"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 4089418
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42",
+     "units_naming_digest": [
+      "D17-02/02583__v7k25",
+      "S19-02/02583__v7k25",
+      "S19-07/02583__v7k25",
+      "T19-24-S19-07/02583__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.rows[9].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.rows[47].files.model.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.units[2].files.model.json (d20-01/D17-02/02583__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.units[17].files.model.json (d20-01/S19-02/02583__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.units[71].files.model.json (d20-10/S19-07/02583__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.units[72].files.model.json (d20-10/T19-24-S19-07/02583__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.s19_07[2].original.files.model.json (mtime 2026-12-19T12:08:31)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.s19_07[2].rerun.files.model.json (mtime 2026-12-20T03:14:22)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02583__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02583__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-07/02583__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02583__v7k25",
+       "where": "$.objects[15]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02583__v7k25",
+       "where": "$.objects[15]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02583__v7k25",
+       "where": "$.objects[15]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02583__v7k25",
+       "where": "$.objects[15]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 2,
+      "D20-05 replay index": 4,
+      "D20-10 T19-24 links": 2,
+      "F21-04 original inventory": 4,
+      "D21-01 deposit manifest": 4
+     },
+     "d21_01_object": {
+      "index": 15,
+      "units": [
+       "D17-02/02583__v7k25",
+       "S19-02/02583__v7k25",
+       "S19-07/02583__v7k25",
+       "T19-24-S19-07/02583__v7k25"
+      ],
+      "roles": [
+       "model.json"
+      ],
+      "bytes": 369078
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02774",
+   "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+   "witness": {
+    "cert.json": "61741ce9b593fd8ecdd50167d2fa0d142d7f5784eae6e350b7b8696f3255d8a8"
+   },
+   "fitting_calls": [
+    "S19-02/02774__v7k23",
+    "S19-02/02774__v7k23t",
+    "S19-02/02774__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "S19-02/02774__v7k23",
+    "S19-02/02774__v7k23t",
+    "S19-02/02774__v7k25"
+   ],
+   "reused_across_units": 3,
+   "fitting_units_in_join": {
+    "S19-02/02774__v7k23": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02774__v7k23t": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02774__v7k25": {
+     "cert.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "S19-02/02774__v7k23": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02774__v7k23t": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02774__v7k25": {
+     "cert.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cert.json": {
+     "digest": "61741ce9b593fd8ecdd50167d2fa0d142d7f5784eae6e350b7b8696f3255d8a8",
+     "units_naming_digest": [
+      "S19-02/02774__v7k23",
+      "S19-02/02774__v7k23t",
+      "S19-02/02774__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02774__v7k23",
+       "where": "$.rows[48].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02774__v7k23t",
+       "where": "$.rows[49].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02774__v7k25",
+       "where": "$.rows[50].files.cert.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02774__v7k23",
+       "where": "$.units[18].files.cert.json (d20-01/S19-02/02774__v7k23.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02774__v7k23t",
+       "where": "$.units[19].files.cert.json (d20-01/S19-02/02774__v7k23t.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02774__v7k25",
+       "where": "$.units[20].files.cert.json (d20-01/S19-02/02774__v7k25.cert.json)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02774__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02774__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02774__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02774__v7k23",
+       "where": "$.objects[9]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02774__v7k23t",
+       "where": "$.objects[9]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02774__v7k25",
+       "where": "$.objects[9]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "F21-04 original inventory": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 9,
+      "units": [
+       "S19-02/02774__v7k23",
+       "S19-02/02774__v7k23t",
+       "S19-02/02774__v7k25"
+      ],
+      "roles": [
+       "cert.json"
+      ],
+      "bytes": 333769
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:61741ce9b593fd8ecdd50167d2fa0d142d7f5784eae6e350b7b8696f3255d8a8",
+     "stored_bytes_match": true
+    },
+    "cnf": {
+     "digest": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+     "units_naming_digest": [
+      "S19-02/02774__v7k23",
+      "S19-02/02774__v7k23t",
+      "S19-02/02774__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02774__v7k23",
+       "where": "$.rows[48].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02774__v7k23t",
+       "where": "$.rows[49].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02774__v7k25",
+       "where": "$.rows[50].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02774__v7k23",
+       "where": "$.units[18].files.cnf (d20-01/S19-02/02774__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02774__v7k23t",
+       "where": "$.units[19].files.cnf (d20-01/S19-02/02774__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02774__v7k25",
+       "where": "$.units[20].files.cnf (d20-01/S19-02/02774__v7k25.cnf)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02774__v7k23",
+       "where": "$.objects[13]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02774__v7k23t",
+       "where": "$.objects[13]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02774__v7k25",
+       "where": "$.objects[13]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 13,
+      "units": [
+       "S19-02/02774__v7k23",
+       "S19-02/02774__v7k23t",
+       "S19-02/02774__v7k25"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 199274
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02776",
+   "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+   "witness": {
+    "cert.json": "c6330441fe3aef9b1e5f36947ac93f115b01a0fcb730d69fd309e1919904980e"
+   },
+   "fitting_calls": [
+    "S19-02/02776__v7k23",
+    "S19-02/02776__v7k23t",
+    "S19-02/02776__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "S19-02/02776__v7k23",
+    "S19-02/02776__v7k23t",
+    "S19-02/02776__v7k25"
+   ],
+   "reused_across_units": 3,
+   "fitting_units_in_join": {
+    "S19-02/02776__v7k23": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02776__v7k23t": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02776__v7k25": {
+     "cert.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "S19-02/02776__v7k23": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02776__v7k23t": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02776__v7k25": {
+     "cert.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cert.json": {
+     "digest": "c6330441fe3aef9b1e5f36947ac93f115b01a0fcb730d69fd309e1919904980e",
+     "units_naming_digest": [
+      "S19-02/02776__v7k23",
+      "S19-02/02776__v7k23t",
+      "S19-02/02776__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02776__v7k23",
+       "where": "$.rows[51].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02776__v7k23t",
+       "where": "$.rows[52].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02776__v7k25",
+       "where": "$.rows[53].files.cert.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02776__v7k23",
+       "where": "$.units[21].files.cert.json (d20-01/S19-02/02776__v7k23.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02776__v7k23t",
+       "where": "$.units[22].files.cert.json (d20-01/S19-02/02776__v7k23t.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02776__v7k25",
+       "where": "$.units[23].files.cert.json (d20-01/S19-02/02776__v7k25.cert.json)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02776__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02776__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02776__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02776__v7k23",
+       "where": "$.objects[31]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02776__v7k23t",
+       "where": "$.objects[31]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02776__v7k25",
+       "where": "$.objects[31]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "F21-04 original inventory": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 31,
+      "units": [
+       "S19-02/02776__v7k23",
+       "S19-02/02776__v7k23t",
+       "S19-02/02776__v7k25"
+      ],
+      "roles": [
+       "cert.json"
+      ],
+      "bytes": 286999
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:c6330441fe3aef9b1e5f36947ac93f115b01a0fcb730d69fd309e1919904980e",
+     "stored_bytes_match": true
+    },
+    "cnf": {
+     "digest": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+     "units_naming_digest": [
+      "S19-02/02776__v7k23",
+      "S19-02/02776__v7k23t",
+      "S19-02/02776__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02776__v7k23",
+       "where": "$.rows[51].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02776__v7k23t",
+       "where": "$.rows[52].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02776__v7k25",
+       "where": "$.rows[53].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02776__v7k23",
+       "where": "$.units[21].files.cnf (d20-01/S19-02/02776__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02776__v7k23t",
+       "where": "$.units[22].files.cnf (d20-01/S19-02/02776__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02776__v7k25",
+       "where": "$.units[23].files.cnf (d20-01/S19-02/02776__v7k25.cnf)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02776__v7k23",
+       "where": "$.objects[3]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02776__v7k23t",
+       "where": "$.objects[3]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02776__v7k25",
+       "where": "$.objects[3]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 3,
+      "units": [
+       "S19-02/02776__v7k23",
+       "S19-02/02776__v7k23t",
+       "S19-02/02776__v7k25"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 184684
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02807",
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "witness": {
+    "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+   },
+   "fitting_calls": [
+    "D17-01/02807_p0_v7k25",
+    "D17-01/02807_p1_v7k25",
+    "D17-01/02807_p2_v7k25",
+    "D17-01/02807_p3_v7k25",
+    "D17-02/02807__v7k25",
+    "S19-02/02807__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "D17-01/02807_p0_v7k25",
+    "D17-01/02807_p1_v7k25",
+    "D17-01/02807_p2_v7k25",
+    "D17-01/02807_p3_v7k25",
+    "D17-02/02807__v7k25",
+    "Dec 17 evidence/02807__v7k25",
+    "S19-02/02807__v7k25",
+    "S19-07/02807__v7k25",
+    "T19-24-S19-07/02807__v7k25"
+   ],
+   "reused_across_units": 9,
+   "fitting_units_in_join": {
+    "D17-02/02807__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02807__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "D17-01/02807_p0_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    },
+    "D17-01/02807_p1_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    },
+    "D17-01/02807_p2_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    },
+    "D17-01/02807_p3_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "D17-02/02807__v7k25": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02807__v7k25": {
+     "model.json": false,
+     "cnf": false
+    },
+    "D17-01/02807_p0_v7k25": {
+     "model.json": false,
+     "cnf": true
+    },
+    "D17-01/02807_p1_v7k25": {
+     "model.json": false,
+     "cnf": true
+    },
+    "D17-01/02807_p2_v7k25": {
+     "model.json": false,
+     "cnf": true
+    },
+    "D17-01/02807_p3_v7k25": {
+     "model.json": false,
+     "cnf": true
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+     "units_naming_digest": [
+      "D17-02/02807__v7k25",
+      "S19-02/02807__v7k25",
+      "S19-07/02807__v7k25",
+      "S19-07/02807__v7k27",
+      "T19-24-S19-07/02807__v7k25",
+      "T19-24-S19-07/02807__v7k27"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02807__v7k25",
+       "where": "$.rows[19].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02807__v7k25",
+       "where": "$.rows[57].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02807__v7k25",
+       "where": "$.units[3].files.cnf (d20-01/D17-02/02807__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02807__v7k25",
+       "where": "$.units[27].files.cnf (d20-01/S19-02/02807__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02807__v7k25",
+       "where": "$.units[75].files.cnf (d20-10/S19-07/02807__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02807__v7k25",
+       "where": "$.units[76].files.cnf (d20-10/T19-24-S19-07/02807__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02807__v7k27",
+       "where": "$.units[77].files.cnf (d20-10/S19-07/02807__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02807__v7k27",
+       "where": "$.units[78].files.cnf (d20-10/T19-24-S19-07/02807__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02807__v7k25",
+       "where": "$.s19_07[5].original.files.cnf (mtime 2026-12-19T12:08:55)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02807__v7k25",
+       "where": "$.s19_07[5].rerun.files.cnf (mtime 2026-12-20T03:14:46)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02807__v7k27",
+       "where": "$.s19_07[6].original.files.cnf (mtime 2026-12-19T12:09:01)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02807__v7k27",
+       "where": "$.s19_07[6].rerun.files.cnf (mtime 2026-12-20T03:14:53)"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 2,
+      "D20-05 replay index": 6,
+      "D20-10 T19-24 links": 4
+     },
+     "d21_01_object": null,
+     "stored_at": "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da.cnf.gz",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda",
+     "units_naming_digest": [
+      "D17-01/02807_p0_v7k25",
+      "D17-01/02807_p1_v7k25",
+      "D17-01/02807_p2_v7k25",
+      "D17-01/02807_p3_v7k25",
+      "D17-02/02807__v7k25",
+      "Dec 17 evidence/02807__v7k25",
+      "S19-02/02807__v7k25",
+      "S19-07/02807__v7k25",
+      "T19-24-S19-07/02807__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02807__v7k25",
+       "where": "$.rows[19].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02807__v7k25",
+       "where": "$.rows[57].files.model.json"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02807_p0_v7k25",
+       "where": "$.rows[0].repeat (02807_p0_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02807__v7k25",
+       "where": "$.rows[0].archive (1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02807_p1_v7k25",
+       "where": "$.rows[1].repeat (02807_p1_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02807__v7k25",
+       "where": "$.rows[1].archive (1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02807_p2_v7k25",
+       "where": "$.rows[2].repeat (02807_p2_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02807__v7k25",
+       "where": "$.rows[2].archive (1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02807_p3_v7k25",
+       "where": "$.rows[3].repeat (02807_p3_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02807__v7k25",
+       "where": "$.rows[3].archive (1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02807__v7k25",
+       "where": "$.units[3].files.model.json (d20-01/D17-02/02807__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02807__v7k25",
+       "where": "$.units[27].files.model.json (d20-01/S19-02/02807__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02807_p0_v7k25",
+       "where": "$.units[54].files.model.json (d20-03/D17-01/02807_p0_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02807_p1_v7k25",
+       "where": "$.units[55].files.model.json (d20-03/D17-01/02807_p1_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02807_p2_v7k25",
+       "where": "$.units[56].files.model.json (d20-03/D17-01/02807_p2_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02807_p3_v7k25",
+       "where": "$.units[57].files.model.json (d20-03/D17-01/02807_p3_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02807__v7k25",
+       "where": "$.units[75].files.model.json (d20-10/S19-07/02807__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02807__v7k25",
+       "where": "$.units[76].files.model.json (d20-10/T19-24-S19-07/02807__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02807__v7k25",
+       "where": "$.s19_07[5].original.files.model.json (mtime 2026-12-19T12:08:55)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02807__v7k25",
+       "where": "$.s19_07[5].rerun.files.model.json (mtime 2026-12-20T03:14:46)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02807__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02807__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02807_p0_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02807_p1_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02807_p2_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02807_p3_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-07/02807__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "T19-24-S19-07/02807__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 2,
+      "D20-03 witness identity": 8,
+      "D20-05 replay index": 8,
+      "D20-10 T19-24 links": 2,
+      "F21-04 original inventory": 8
+     },
+     "d21_01_object": null,
+     "stored_at": "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02830",
+   "source": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+   "witness": {
+    "cert.json": "5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa"
+   },
+   "fitting_calls": [
+    "S19-02/02830__v7k23",
+    "S19-02/02830__v7k23t",
+    "S19-02/02830__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "D17-02/02830__v7k23",
+    "D17-02/02830__v7k23t",
+    "S19-02/02830__v7k23",
+    "S19-02/02830__v7k23t",
+    "S19-02/02830__v7k25"
+   ],
+   "reused_across_units": 5,
+   "fitting_units_in_join": {
+    "S19-02/02830__v7k23": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02830__v7k23t": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02830__v7k25": {
+     "cert.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "S19-02/02830__v7k23": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02830__v7k23t": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02830__v7k25": {
+     "cert.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cert.json": {
+     "digest": "5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa",
+     "units_naming_digest": [
+      "D17-02/02830__v7k23",
+      "D17-02/02830__v7k23t",
+      "S19-02/02830__v7k23",
+      "S19-02/02830__v7k23t",
+      "S19-02/02830__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02830__v7k23",
+       "where": "$.rows[20].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02830__v7k23t",
+       "where": "$.rows[21].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02830__v7k23",
+       "where": "$.rows[58].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02830__v7k23t",
+       "where": "$.rows[59].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02830__v7k25",
+       "where": "$.rows[60].files.cert.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02830__v7k23",
+       "where": "$.units[4].files.cert.json (d20-01/D17-02/02830__v7k23.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02830__v7k23t",
+       "where": "$.units[5].files.cert.json (d20-01/D17-02/02830__v7k23t.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02830__v7k23",
+       "where": "$.units[28].files.cert.json (d20-01/S19-02/02830__v7k23.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02830__v7k23t",
+       "where": "$.units[29].files.cert.json (d20-01/S19-02/02830__v7k23t.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02830__v7k25",
+       "where": "$.units[30].files.cert.json (d20-01/S19-02/02830__v7k25.cert.json)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02830__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02830__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02830__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02830__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02830__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02830__v7k23",
+       "where": "$.objects[8]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02830__v7k23t",
+       "where": "$.objects[8]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02830__v7k23",
+       "where": "$.objects[8]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02830__v7k23t",
+       "where": "$.objects[8]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02830__v7k25",
+       "where": "$.objects[8]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 5,
+      "D20-05 replay index": 5,
+      "F21-04 original inventory": 5,
+      "D21-01 deposit manifest": 5
+     },
+     "d21_01_object": {
+      "index": 8,
+      "units": [
+       "D17-02/02830__v7k23",
+       "D17-02/02830__v7k23t",
+       "S19-02/02830__v7k23",
+       "S19-02/02830__v7k23t",
+       "S19-02/02830__v7k25"
+      ],
+      "roles": [
+       "cert.json"
+      ],
+      "bytes": 2857738
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa",
+     "stored_bytes_match": true
+    },
+    "cnf": {
+     "digest": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+     "units_naming_digest": [
+      "D17-02/02830__v7k23",
+      "D17-02/02830__v7k23t",
+      "S19-02/02830__v7k23",
+      "S19-02/02830__v7k23t",
+      "S19-02/02830__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02830__v7k23",
+       "where": "$.rows[20].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02830__v7k23t",
+       "where": "$.rows[21].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02830__v7k23",
+       "where": "$.rows[58].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02830__v7k23t",
+       "where": "$.rows[59].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02830__v7k25",
+       "where": "$.rows[60].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02830__v7k23",
+       "where": "$.units[4].files.cnf (d20-01/D17-02/02830__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02830__v7k23t",
+       "where": "$.units[5].files.cnf (d20-01/D17-02/02830__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02830__v7k23",
+       "where": "$.units[28].files.cnf (d20-01/S19-02/02830__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02830__v7k23t",
+       "where": "$.units[29].files.cnf (d20-01/S19-02/02830__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02830__v7k25",
+       "where": "$.units[30].files.cnf (d20-01/S19-02/02830__v7k25.cnf)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02830__v7k23",
+       "where": "$.objects[39]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02830__v7k23t",
+       "where": "$.objects[39]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02830__v7k23",
+       "where": "$.objects[39]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02830__v7k23t",
+       "where": "$.objects[39]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02830__v7k25",
+       "where": "$.objects[39]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 5,
+      "D20-05 replay index": 5,
+      "D21-01 deposit manifest": 5
+     },
+     "d21_01_object": {
+      "index": 39,
+      "units": [
+       "D17-02/02830__v7k23",
+       "D17-02/02830__v7k23t",
+       "S19-02/02830__v7k23",
+       "S19-02/02830__v7k23t",
+       "S19-02/02830__v7k25"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 2382581
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02871",
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "witness": {
+    "model.json": "8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+   },
+   "fitting_calls": [
+    "D17-02/02871__v7k25",
+    "S19-02/02871__v7k23",
+    "S19-02/02871__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "D17-02/02871__v7k25",
+    "S19-02/02871__v7k23",
+    "S19-02/02871__v7k25",
+    "S19-07/02871__v7k25",
+    "T19-24-S19-07/02871__v7k25"
+   ],
+   "reused_across_units": 5,
+   "fitting_units_in_join": {
+    "D17-02/02871__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02871__v7k23": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02871__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "D17-02/02871__v7k25": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02871__v7k23": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02871__v7k25": {
+     "model.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+     "units_naming_digest": [
+      "D17-02/02871__v7k25",
+      "S19-02/02871__v7k23",
+      "S19-02/02871__v7k25",
+      "S19-07/02871__v7k25",
+      "S19-07/02871__v7k27",
+      "T19-24-S19-07/02871__v7k25",
+      "T19-24-S19-07/02871__v7k27"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02871__v7k25",
+       "where": "$.rows[27].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02871__v7k23",
+       "where": "$.rows[63].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02871__v7k25",
+       "where": "$.rows[65].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02871__v7k25",
+       "where": "$.units[6].files.cnf (d20-01/D17-02/02871__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02871__v7k23",
+       "where": "$.units[33].files.cnf (d20-01/S19-02/02871__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02871__v7k25",
+       "where": "$.units[34].files.cnf (d20-01/S19-02/02871__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02871__v7k25",
+       "where": "$.units[79].files.cnf (d20-10/S19-07/02871__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02871__v7k25",
+       "where": "$.units[80].files.cnf (d20-10/T19-24-S19-07/02871__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02871__v7k27",
+       "where": "$.units[81].files.cnf (d20-10/S19-07/02871__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02871__v7k27",
+       "where": "$.units[82].files.cnf (d20-10/T19-24-S19-07/02871__v7k27.cnf)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02871__v7k25",
+       "where": "$.s19_07[8].original.files.cnf (mtime 2026-12-19T12:09:19)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02871__v7k25",
+       "where": "$.s19_07[8].rerun.files.cnf (mtime 2026-12-20T03:15:10)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02871__v7k27",
+       "where": "$.s19_07[9].original.files.cnf (mtime 2026-12-19T12:09:27)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02871__v7k27",
+       "where": "$.s19_07[9].rerun.files.cnf (mtime 2026-12-20T03:15:17)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02871__v7k25",
+       "where": "$.objects[35]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02871__v7k23",
+       "where": "$.objects[35]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02871__v7k25",
+       "where": "$.objects[35]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02871__v7k25",
+       "where": "$.objects[35]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02871__v7k27",
+       "where": "$.objects[35]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02871__v7k25",
+       "where": "$.objects[35]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02871__v7k27",
+       "where": "$.objects[35]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 7,
+      "D20-10 T19-24 links": 4,
+      "D21-01 deposit manifest": 7
+     },
+     "d21_01_object": {
+      "index": 35,
+      "units": [
+       "D17-02/02871__v7k25",
+       "S19-02/02871__v7k23",
+       "S19-02/02871__v7k25",
+       "S19-07/02871__v7k25",
+       "S19-07/02871__v7k27",
+       "T19-24-S19-07/02871__v7k25",
+       "T19-24-S19-07/02871__v7k27"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 5975553
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0",
+     "units_naming_digest": [
+      "D17-02/02871__v7k25",
+      "S19-02/02871__v7k23",
+      "S19-02/02871__v7k25",
+      "S19-07/02871__v7k25",
+      "T19-24-S19-07/02871__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02871__v7k25",
+       "where": "$.rows[27].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02871__v7k23",
+       "where": "$.rows[63].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02871__v7k25",
+       "where": "$.rows[65].files.model.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02871__v7k25",
+       "where": "$.units[6].files.model.json (d20-01/D17-02/02871__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02871__v7k23",
+       "where": "$.units[33].files.model.json (d20-01/S19-02/02871__v7k23.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02871__v7k25",
+       "where": "$.units[34].files.model.json (d20-01/S19-02/02871__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02871__v7k25",
+       "where": "$.units[79].files.model.json (d20-10/S19-07/02871__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02871__v7k25",
+       "where": "$.units[80].files.model.json (d20-10/T19-24-S19-07/02871__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02871__v7k25",
+       "where": "$.s19_07[8].original.files.model.json (mtime 2026-12-19T12:09:19)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02871__v7k25",
+       "where": "$.s19_07[8].rerun.files.model.json (mtime 2026-12-20T03:15:10)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02871__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02871__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02871__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-07/02871__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "T19-24-S19-07/02871__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02871__v7k25",
+       "where": "$.objects[14]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02871__v7k23",
+       "where": "$.objects[14]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02871__v7k25",
+       "where": "$.objects[14]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02871__v7k25",
+       "where": "$.objects[14]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02871__v7k25",
+       "where": "$.objects[14]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 5,
+      "D20-10 T19-24 links": 2,
+      "F21-04 original inventory": 5,
+      "D21-01 deposit manifest": 5
+     },
+     "d21_01_object": {
+      "index": 14,
+      "units": [
+       "D17-02/02871__v7k25",
+       "S19-02/02871__v7k23",
+       "S19-02/02871__v7k25",
+       "S19-07/02871__v7k25",
+       "T19-24-S19-07/02871__v7k25"
+      ],
+      "roles": [
+       "model.json"
+      ],
+      "bytes": 232009
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02895",
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "witness": {
+    "model.json": "dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+   },
+   "fitting_calls": [
+    "D17-02/02895__v7k25",
+    "S19-02/02895__v7k23",
+    "S19-02/02895__v7k23t",
+    "S19-02/02895__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "D17-02/02895__v7k25",
+    "S19-02/02895__v7k23",
+    "S19-02/02895__v7k23t",
+    "S19-02/02895__v7k25",
+    "S19-07/02895__v7k25",
+    "T19-24-S19-07/02895__v7k25"
+   ],
+   "reused_across_units": 6,
+   "fitting_units_in_join": {
+    "D17-02/02895__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02895__v7k23": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02895__v7k23t": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02895__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "D17-02/02895__v7k25": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02895__v7k23": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02895__v7k23t": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02895__v7k25": {
+     "model.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+     "units_naming_digest": [
+      "D17-02/02895__v7k25",
+      "S19-02/02895__v7k23",
+      "S19-02/02895__v7k23t",
+      "S19-02/02895__v7k25",
+      "S19-07/02895__v7k25",
+      "T19-24-S19-07/02895__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02895__v7k25",
+       "where": "$.rows[30].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02895__v7k23",
+       "where": "$.rows[66].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02895__v7k23t",
+       "where": "$.rows[67].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02895__v7k25",
+       "where": "$.rows[68].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02895__v7k25",
+       "where": "$.units[7].files.cnf (d20-01/D17-02/02895__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02895__v7k23",
+       "where": "$.units[35].files.cnf (d20-01/S19-02/02895__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02895__v7k23t",
+       "where": "$.units[36].files.cnf (d20-01/S19-02/02895__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02895__v7k25",
+       "where": "$.units[37].files.cnf (d20-01/S19-02/02895__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02895__v7k25",
+       "where": "$.units[83].files.cnf (d20-10/S19-07/02895__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02895__v7k25",
+       "where": "$.units[84].files.cnf (d20-10/T19-24-S19-07/02895__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02895__v7k25",
+       "where": "$.s19_07[15].original.files.cnf (mtime 2026-12-19T12:10:30)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02895__v7k25",
+       "where": "$.s19_07[15].rerun.files.cnf (mtime 2026-12-20T03:16:20)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02895__v7k25",
+       "where": "$.objects[0]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02895__v7k23",
+       "where": "$.objects[0]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02895__v7k23t",
+       "where": "$.objects[0]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02895__v7k25",
+       "where": "$.objects[0]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02895__v7k25",
+       "where": "$.objects[0]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02895__v7k25",
+       "where": "$.objects[0]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 4,
+      "D20-05 replay index": 6,
+      "D20-10 T19-24 links": 2,
+      "D21-01 deposit manifest": 6
+     },
+     "d21_01_object": {
+      "index": 0,
+      "units": [
+       "D17-02/02895__v7k25",
+       "S19-02/02895__v7k23",
+       "S19-02/02895__v7k23t",
+       "S19-02/02895__v7k25",
+       "S19-07/02895__v7k25",
+       "T19-24-S19-07/02895__v7k25"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 6394981
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c",
+     "units_naming_digest": [
+      "D17-02/02895__v7k25",
+      "S19-02/02895__v7k23",
+      "S19-02/02895__v7k23t",
+      "S19-02/02895__v7k25",
+      "S19-07/02895__v7k25",
+      "T19-24-S19-07/02895__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02895__v7k25",
+       "where": "$.rows[30].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02895__v7k23",
+       "where": "$.rows[66].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02895__v7k23t",
+       "where": "$.rows[67].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02895__v7k25",
+       "where": "$.rows[68].files.model.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02895__v7k25",
+       "where": "$.units[7].files.model.json (d20-01/D17-02/02895__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02895__v7k23",
+       "where": "$.units[35].files.model.json (d20-01/S19-02/02895__v7k23.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02895__v7k23t",
+       "where": "$.units[36].files.model.json (d20-01/S19-02/02895__v7k23t.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02895__v7k25",
+       "where": "$.units[37].files.model.json (d20-01/S19-02/02895__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02895__v7k25",
+       "where": "$.units[83].files.model.json (d20-10/S19-07/02895__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02895__v7k25",
+       "where": "$.units[84].files.model.json (d20-10/T19-24-S19-07/02895__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02895__v7k25",
+       "where": "$.s19_07[15].original.files.model.json (mtime 2026-12-19T12:10:30)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02895__v7k25",
+       "where": "$.s19_07[15].rerun.files.model.json (mtime 2026-12-20T03:16:20)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02895__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02895__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02895__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02895__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-07/02895__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "T19-24-S19-07/02895__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "D17-02/02895__v7k25",
+       "where": "$.objects[34]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02895__v7k23",
+       "where": "$.objects[34]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02895__v7k23t",
+       "where": "$.objects[34]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02895__v7k25",
+       "where": "$.objects[34]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-07/02895__v7k25",
+       "where": "$.objects[34]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "T19-24-S19-07/02895__v7k25",
+       "where": "$.objects[34]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 4,
+      "D20-05 replay index": 6,
+      "D20-10 T19-24 links": 2,
+      "F21-04 original inventory": 6,
+      "D21-01 deposit manifest": 6
+     },
+     "d21_01_object": {
+      "index": 34,
+      "units": [
+       "D17-02/02895__v7k25",
+       "S19-02/02895__v7k23",
+       "S19-02/02895__v7k23t",
+       "S19-02/02895__v7k25",
+       "S19-07/02895__v7k25",
+       "T19-24-S19-07/02895__v7k25"
+      ],
+      "roles": [
+       "model.json"
+      ],
+      "bytes": 11145
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02903",
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "witness": {
+    "model.json": "5a7f5a916720fec17fc610427c2b9fc9c54bafb1f757ad349cc4aed2f84e0b86"
+   },
+   "fitting_calls": [
+    "D17-01/02903_p0_v7k25",
+    "D17-01/02903_p1_v7k25",
+    "D17-01/02903_p2_v7k25",
+    "D17-01/02903_p3_v7k25",
+    "D17-02/02903__v7k25",
+    "S19-02/02903__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "D17-01/02903_p0_v7k25",
+    "D17-01/02903_p1_v7k25",
+    "D17-01/02903_p2_v7k25",
+    "D17-01/02903_p3_v7k25",
+    "D17-02/02903__v7k25",
+    "Dec 17 evidence/02903__v7k25",
+    "S19-02/02903__v7k25",
+    "S19-07/02903__v7k25",
+    "T19-24-S19-07/02903__v7k25"
+   ],
+   "reused_across_units": 9,
+   "fitting_units_in_join": {
+    "D17-02/02903__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02903__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "D17-01/02903_p0_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    },
+    "D17-01/02903_p1_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    },
+    "D17-01/02903_p2_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    },
+    "D17-01/02903_p3_v7k25": {
+     "model.json": "single",
+     "cnf": null
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "D17-02/02903__v7k25": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/02903__v7k25": {
+     "model.json": false,
+     "cnf": false
+    },
+    "D17-01/02903_p0_v7k25": {
+     "model.json": false,
+     "cnf": true
+    },
+    "D17-01/02903_p1_v7k25": {
+     "model.json": false,
+     "cnf": true
+    },
+    "D17-01/02903_p2_v7k25": {
+     "model.json": false,
+     "cnf": true
+    },
+    "D17-01/02903_p3_v7k25": {
+     "model.json": false,
+     "cnf": true
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+     "units_naming_digest": [
+      "D17-02/02903__v7k25",
+      "S19-02/02903__v7k25",
+      "S19-07/02903__v7k25",
+      "T19-24-S19-07/02903__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02903__v7k25",
+       "where": "$.rows[31].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02903__v7k25",
+       "where": "$.rows[69].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02903__v7k25",
+       "where": "$.units[8].files.cnf (d20-01/D17-02/02903__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02903__v7k25",
+       "where": "$.units[38].files.cnf (d20-01/S19-02/02903__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02903__v7k25",
+       "where": "$.units[85].files.cnf (d20-10/S19-07/02903__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02903__v7k25",
+       "where": "$.units[86].files.cnf (d20-10/T19-24-S19-07/02903__v7k25.cnf)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02903__v7k25",
+       "where": "$.s19_07[18].original.files.cnf (mtime 2026-12-19T12:11:00)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02903__v7k25",
+       "where": "$.s19_07[18].rerun.files.cnf (mtime 2026-12-20T03:16:49)"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 2,
+      "D20-05 replay index": 4,
+      "D20-10 T19-24 links": 2
+     },
+     "d21_01_object": null,
+     "stored_at": "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849.cnf.gz",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "5a7f5a916720fec17fc610427c2b9fc9c54bafb1f757ad349cc4aed2f84e0b86",
+     "units_naming_digest": [
+      "D17-01/02903_p0_v7k25",
+      "D17-01/02903_p1_v7k25",
+      "D17-01/02903_p2_v7k25",
+      "D17-01/02903_p3_v7k25",
+      "D17-02/02903__v7k25",
+      "Dec 17 evidence/02903__v7k25",
+      "S19-02/02903__v7k25",
+      "S19-07/02903__v7k25",
+      "T19-24-S19-07/02903__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "D17-02/02903__v7k25",
+       "where": "$.rows[31].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02903__v7k25",
+       "where": "$.rows[69].files.model.json"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02903_p0_v7k25",
+       "where": "$.rows[4].repeat (02903_p0_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02903__v7k25",
+       "where": "$.rows[4].archive (13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02903_p1_v7k25",
+       "where": "$.rows[5].repeat (02903_p1_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02903__v7k25",
+       "where": "$.rows[5].archive (13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02903_p2_v7k25",
+       "where": "$.rows[6].repeat (02903_p2_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02903__v7k25",
+       "where": "$.rows[6].archive (13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "D17-01/02903_p3_v7k25",
+       "where": "$.rows[7].repeat (02903_p3_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-03 witness identity",
+       "unit": "Dec 17 evidence/02903__v7k25",
+       "where": "$.rows[7].archive (13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-02/02903__v7k25",
+       "where": "$.units[8].files.model.json (d20-01/D17-02/02903__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02903__v7k25",
+       "where": "$.units[38].files.model.json (d20-01/S19-02/02903__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02903_p0_v7k25",
+       "where": "$.units[58].files.model.json (d20-03/D17-01/02903_p0_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02903_p1_v7k25",
+       "where": "$.units[59].files.model.json (d20-03/D17-01/02903_p1_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02903_p2_v7k25",
+       "where": "$.units[60].files.model.json (d20-03/D17-01/02903_p2_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "D17-01/02903_p3_v7k25",
+       "where": "$.units[61].files.model.json (d20-03/D17-01/02903_p3_v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-07/02903__v7k25",
+       "where": "$.units[85].files.model.json (d20-10/S19-07/02903__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "T19-24-S19-07/02903__v7k25",
+       "where": "$.units[86].files.model.json (d20-10/T19-24-S19-07/02903__v7k25.model.json)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "S19-07/02903__v7k25",
+       "where": "$.s19_07[18].original.files.model.json (mtime 2026-12-19T12:11:00)"
+      },
+      {
+       "manifest": "D20-10 T19-24 links",
+       "unit": "T19-24-S19-07/02903__v7k25",
+       "where": "$.s19_07[18].rerun.files.model.json (mtime 2026-12-20T03:16:49)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-02/02903__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02903__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02903_p0_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02903_p1_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02903_p2_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "D17-01/02903_p3_v7k25",
+       "where": "trial D20 (at inventory D20-03 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-07/02903__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "T19-24-S19-07/02903__v7k25",
+       "where": "trial D20 (at inventory D20-10 (after the call))"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 2,
+      "D20-03 witness identity": 8,
+      "D20-05 replay index": 8,
+      "D20-10 T19-24 links": 2,
+      "F21-04 original inventory": 8
+     },
+     "d21_01_object": null,
+     "stored_at": "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "02910",
+   "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+   "witness": {
+    "cert.json": "91727e2bd9ffcecca5814826137dfc939cdfebcac5e63c0e0b48b10b3c5e408d"
+   },
+   "fitting_calls": [
+    "S19-02/02910__v7k23",
+    "S19-02/02910__v7k23t",
+    "S19-02/02910__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "S19-02/02910__v7k23",
+    "S19-02/02910__v7k23t",
+    "S19-02/02910__v7k25"
+   ],
+   "reused_across_units": 3,
+   "fitting_units_in_join": {
+    "S19-02/02910__v7k23": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02910__v7k23t": {
+     "cert.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/02910__v7k25": {
+     "cert.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "S19-02/02910__v7k23": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02910__v7k23t": {
+     "cert.json": false,
+     "cnf": false
+    },
+    "S19-02/02910__v7k25": {
+     "cert.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cert.json": {
+     "digest": "91727e2bd9ffcecca5814826137dfc939cdfebcac5e63c0e0b48b10b3c5e408d",
+     "units_naming_digest": [
+      "S19-02/02910__v7k23",
+      "S19-02/02910__v7k23t",
+      "S19-02/02910__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02910__v7k23",
+       "where": "$.rows[70].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02910__v7k23t",
+       "where": "$.rows[71].files.cert.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02910__v7k25",
+       "where": "$.rows[72].files.cert.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02910__v7k23",
+       "where": "$.units[39].files.cert.json (d20-01/S19-02/02910__v7k23.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02910__v7k23t",
+       "where": "$.units[40].files.cert.json (d20-01/S19-02/02910__v7k23t.cert.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02910__v7k25",
+       "where": "$.units[41].files.cert.json (d20-01/S19-02/02910__v7k25.cert.json)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02910__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02910__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/02910__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02910__v7k23",
+       "where": "$.objects[17]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02910__v7k23t",
+       "where": "$.objects[17]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02910__v7k25",
+       "where": "$.objects[17]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "F21-04 original inventory": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 17,
+      "units": [
+       "S19-02/02910__v7k23",
+       "S19-02/02910__v7k23t",
+       "S19-02/02910__v7k25"
+      ],
+      "roles": [
+       "cert.json"
+      ],
+      "bytes": 239987
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:91727e2bd9ffcecca5814826137dfc939cdfebcac5e63c0e0b48b10b3c5e408d",
+     "stored_bytes_match": true
+    },
+    "cnf": {
+     "digest": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+     "units_naming_digest": [
+      "S19-02/02910__v7k23",
+      "S19-02/02910__v7k23t",
+      "S19-02/02910__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02910__v7k23",
+       "where": "$.rows[70].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02910__v7k23t",
+       "where": "$.rows[71].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/02910__v7k25",
+       "where": "$.rows[72].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02910__v7k23",
+       "where": "$.units[39].files.cnf (d20-01/S19-02/02910__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02910__v7k23t",
+       "where": "$.units[40].files.cnf (d20-01/S19-02/02910__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/02910__v7k25",
+       "where": "$.units[41].files.cnf (d20-01/S19-02/02910__v7k25.cnf)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02910__v7k23",
+       "where": "$.objects[41]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02910__v7k23t",
+       "where": "$.objects[41]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/02910__v7k25",
+       "where": "$.objects[41]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 41,
+      "units": [
+       "S19-02/02910__v7k23",
+       "S19-02/02910__v7k23t",
+       "S19-02/02910__v7k25"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 131420
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+     "stored_bytes_match": true
+    }
+   }
+  },
+  {
+   "w6_id": "03446",
+   "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+   "witness": {
+    "model.json": "a1b11476add771142b8ae790620b96e0b7a7f8a4da4b239f61f43d984d4f5d91"
+   },
+   "fitting_calls": [
+    "S19-02/03446__v7k23",
+    "S19-02/03446__v7k23t",
+    "S19-02/03446__v7k25"
+   ],
+   "units_with_same_witness_bytes": [
+    "S19-02/03446__v7k23",
+    "S19-02/03446__v7k23t",
+    "S19-02/03446__v7k25"
+   ],
+   "reused_across_units": 3,
+   "fitting_units_in_join": {
+    "S19-02/03446__v7k23": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/03446__v7k23t": {
+     "model.json": "single",
+     "cnf": "single"
+    },
+    "S19-02/03446__v7k25": {
+     "model.json": "single",
+     "cnf": "single"
+    }
+   },
+   "conflicts": {},
+   "receipt_names_digest": {
+    "S19-02/03446__v7k23": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/03446__v7k23t": {
+     "model.json": false,
+     "cnf": false
+    },
+    "S19-02/03446__v7k25": {
+     "model.json": false,
+     "cnf": false
+    }
+   },
+   "digests": {
+    "cnf": {
+     "digest": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+     "units_naming_digest": [
+      "S19-02/03446__v7k23",
+      "S19-02/03446__v7k23t",
+      "S19-02/03446__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/03446__v7k23",
+       "where": "$.rows[73].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/03446__v7k23t",
+       "where": "$.rows[74].files.cnf"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/03446__v7k25",
+       "where": "$.rows[75].files.cnf"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/03446__v7k23",
+       "where": "$.units[42].files.cnf (d20-01/S19-02/03446__v7k23.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/03446__v7k23t",
+       "where": "$.units[43].files.cnf (d20-01/S19-02/03446__v7k23t.cnf)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/03446__v7k25",
+       "where": "$.units[44].files.cnf (d20-01/S19-02/03446__v7k25.cnf)"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/03446__v7k23",
+       "where": "$.objects[21]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/03446__v7k23t",
+       "where": "$.objects[21]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/03446__v7k25",
+       "where": "$.objects[21]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 21,
+      "units": [
+       "S19-02/03446__v7k23",
+       "S19-02/03446__v7k23t",
+       "S19-02/03446__v7k25"
+      ],
+      "roles": [
+       "cnf"
+      ],
+      "bytes": 129053
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+     "stored_bytes_match": true
+    },
+    "model.json": {
+     "digest": "a1b11476add771142b8ae790620b96e0b7a7f8a4da4b239f61f43d984d4f5d91",
+     "units_naming_digest": [
+      "S19-02/03446__v7k23",
+      "S19-02/03446__v7k23t",
+      "S19-02/03446__v7k25"
+     ],
+     "records": [
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/03446__v7k23",
+       "where": "$.rows[73].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/03446__v7k23t",
+       "where": "$.rows[74].files.model.json"
+      },
+      {
+       "manifest": "D20-01 inventory",
+       "unit": "S19-02/03446__v7k25",
+       "where": "$.rows[75].files.model.json"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/03446__v7k23",
+       "where": "$.units[42].files.model.json (d20-01/S19-02/03446__v7k23.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/03446__v7k23t",
+       "where": "$.units[43].files.model.json (d20-01/S19-02/03446__v7k23t.model.json)"
+      },
+      {
+       "manifest": "D20-05 replay index",
+       "unit": "S19-02/03446__v7k25",
+       "where": "$.units[44].files.model.json (d20-01/S19-02/03446__v7k25.model.json)"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/03446__v7k23",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/03446__v7k23t",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "F21-04 original inventory",
+       "unit": "S19-02/03446__v7k25",
+       "where": "trial D20 (at inventory D20-01 (after the call))"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/03446__v7k23",
+       "where": "$.objects[24]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/03446__v7k23t",
+       "where": "$.objects[24]"
+      },
+      {
+       "manifest": "D21-01 deposit manifest",
+       "unit": "S19-02/03446__v7k25",
+       "where": "$.objects[24]"
+      }
+     ],
+     "records_by_manifest": {
+      "D20-01 inventory": 3,
+      "D20-05 replay index": 3,
+      "F21-04 original inventory": 3,
+      "D21-01 deposit manifest": 3
+     },
+     "d21_01_object": {
+      "index": 24,
+      "units": [
+       "S19-02/03446__v7k23",
+       "S19-02/03446__v7k23t",
+       "S19-02/03446__v7k25"
+      ],
+      "roles": [
+       "model.json"
+      ],
+      "bytes": 997
+     },
+     "stored_at": "experiments/results/d21-01-deposit/objects.tar.gz:a1b11476add771142b8ae790620b96e0b7a7f8a4da4b239f61f43d984d4f5d91",
+     "stored_bytes_match": true
+    }
+   }
+  }
+ ]
+}

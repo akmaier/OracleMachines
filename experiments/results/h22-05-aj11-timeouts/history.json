@@ -1,0 +1,554 @@
+{
+ "summary": {
+  "files": 6,
+  "sources": [
+   "02498",
+   "02894",
+   "02902"
+  ],
+  "cert_equal_to_v20_22": {
+   "02498__v7k23": true,
+   "02498__v7k23t": true,
+   "02498__v7k25": true,
+   "02894__v7k23t": false,
+   "02894__v7k25": false,
+   "02902__v7k23": false
+  },
+  "cnf_equal_to_v20_22": {
+   "02498__v7k23": true,
+   "02498__v7k23t": true,
+   "02498__v7k25": true,
+   "02894__v7k23t": true,
+   "02894__v7k25": true,
+   "02902__v7k23": true
+  },
+  "cert_equal_to_aj11_success": {
+   "02498__v7k23": false,
+   "02498__v7k23t": false,
+   "02498__v7k25": false,
+   "02894__v7k23t": true,
+   "02894__v7k25": true,
+   "02902__v7k23": false
+  },
+  "distinct_cert_digests": 3,
+  "all_in_tracked_bundle": true,
+  "receipts": {
+   "02498__v7k23": "timeout 10.0",
+   "02498__v7k23t": "timeout 10.0",
+   "02498__v7k25": "timeout 10.0",
+   "02894__v7k23t": "timeout 10.0",
+   "02894__v7k25": "timeout 10.0",
+   "02902__v7k23": "timeout 10.0"
+  },
+  "write_time_recorded": 0,
+  "deadline_credit": 0,
+  "commits": {
+   "aj11": {
+    "first": "21c4b873f 2026-12-21T19:23:45+01:00",
+    "last": "21c4b873f 2026-12-21T19:23:45+01:00"
+   },
+   "v20_22": {
+    "first": "39a1f3a3e 2026-12-20T04:43:17+01:00",
+    "last": "39a1f3a3e 2026-12-20T04:43:17+01:00"
+   },
+   "f21_06": {
+    "first": "1bd7c5845 2026-12-21T20:32:54+01:00",
+    "last": "1bd7c5845 2026-12-21T20:32:54+01:00"
+   },
+   "d21_13": {
+    "first": "c06b43477 2026-12-21T16:30:40+01:00",
+    "last": "c06b43477 2026-12-21T16:30:40+01:00"
+   },
+   "g22_02": {
+    "first": "021622cf3 2026-12-22T00:59:00+01:00",
+    "last": "021622cf3 2026-12-22T00:59:00+01:00"
+   }
+  },
+  "inventory_entries": {
+   "f21_06": 6,
+   "d21_13_same_source": 6
+  }
+ },
+ "rows": [
+  {
+   "tag": "02498__v7k23",
+   "source": "02498",
+   "arm": "v7k23",
+   "bytes": {
+    "files": {
+     "cert.json": {
+      "sha256": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+      "size": 2588854
+     },
+     "cnf": {
+      "sha256": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+      "size": 2008567
+     }
+    },
+    "equality": {
+     "cert.json": {
+      "other_aj11": [
+       "AJ11 02498__v7k23t (timeout)",
+       "AJ11 02498__v7k25 (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02498.cert.json",
+       "sha256": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "size": 2588854,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     },
+     "cnf": {
+      "other_aj11": [
+       "AJ11 02498__v7k23t (timeout)",
+       "AJ11 02498__v7k25 (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02498.cnf",
+       "sha256": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+       "size": 2008567,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     }
+    }
+   },
+   "timestamps": {
+    "f21_06_mtime_before_result_commit": {
+     "cert.json": true,
+     "cnf": true
+    },
+    "aj11_call_waited_s": 10.2,
+    "aj11_load_at_start": 3.82,
+    "write_time_recorded": false,
+    "note": "waited / load are the pre-call load wait, not a write time; the flag only says the file existed before the AJ11 results commit"
+   },
+   "receipts": {
+    "aj11": {
+     "result": "timeout",
+     "worker_cpu": 10.0,
+     "replay": null,
+     "checker_cpu": null
+    },
+    "f21_06": {
+     "cls": "timeout, leftover files (no credit)",
+     "digest_first_measured": "now (after the call)",
+     "replay_now": "ok",
+     "replay_now_v4_fast": "ok"
+    },
+    "v20_22": {
+     "result": "certificate",
+     "construct_cpu": 9.8,
+     "clocked": false,
+     "v4_fast": {
+      "certificate": "02498.cert.json",
+      "verified": true,
+      "reason": null,
+      "cpu": 6.308
+     }
+    }
+   },
+   "deadline_credit": false
+  },
+  {
+   "tag": "02498__v7k23t",
+   "source": "02498",
+   "arm": "v7k23t",
+   "bytes": {
+    "files": {
+     "cnf": {
+      "sha256": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+      "size": 2008567
+     },
+     "cert.json": {
+      "sha256": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+      "size": 2588854
+     }
+    },
+    "equality": {
+     "cnf": {
+      "other_aj11": [
+       "AJ11 02498__v7k23 (timeout)",
+       "AJ11 02498__v7k25 (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02498.cnf",
+       "sha256": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+       "size": 2008567,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     },
+     "cert.json": {
+      "other_aj11": [
+       "AJ11 02498__v7k23 (timeout)",
+       "AJ11 02498__v7k25 (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02498.cert.json",
+       "sha256": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "size": 2588854,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     }
+    }
+   },
+   "timestamps": {
+    "f21_06_mtime_before_result_commit": {
+     "cnf": true,
+     "cert.json": true
+    },
+    "aj11_call_waited_s": 310.4,
+    "aj11_load_at_start": 4.49,
+    "write_time_recorded": false,
+    "note": "waited / load are the pre-call load wait, not a write time; the flag only says the file existed before the AJ11 results commit"
+   },
+   "receipts": {
+    "aj11": {
+     "result": "timeout",
+     "worker_cpu": 10.0,
+     "replay": null,
+     "checker_cpu": null
+    },
+    "f21_06": {
+     "cls": "timeout, leftover files (no credit)",
+     "digest_first_measured": "now (after the call)",
+     "replay_now": "ok",
+     "replay_now_v4_fast": "ok"
+    },
+    "v20_22": {
+     "result": "certificate",
+     "construct_cpu": 9.8,
+     "clocked": false,
+     "v4_fast": {
+      "certificate": "02498.cert.json",
+      "verified": true,
+      "reason": null,
+      "cpu": 6.308
+     }
+    }
+   },
+   "deadline_credit": false
+  },
+  {
+   "tag": "02498__v7k25",
+   "source": "02498",
+   "arm": "v7k25",
+   "bytes": {
+    "files": {
+     "cert.json": {
+      "sha256": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+      "size": 2588854
+     },
+     "cnf": {
+      "sha256": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+      "size": 2008567
+     }
+    },
+    "equality": {
+     "cert.json": {
+      "other_aj11": [
+       "AJ11 02498__v7k23 (timeout)",
+       "AJ11 02498__v7k23t (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02498.cert.json",
+       "sha256": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "size": 2588854,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     },
+     "cnf": {
+      "other_aj11": [
+       "AJ11 02498__v7k23 (timeout)",
+       "AJ11 02498__v7k23t (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02498.cnf",
+       "sha256": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+       "size": 2008567,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     }
+    }
+   },
+   "timestamps": {
+    "f21_06_mtime_before_result_commit": {
+     "cert.json": true,
+     "cnf": true
+    },
+    "aj11_call_waited_s": 310.5,
+    "aj11_load_at_start": 4.22,
+    "write_time_recorded": false,
+    "note": "waited / load are the pre-call load wait, not a write time; the flag only says the file existed before the AJ11 results commit"
+   },
+   "receipts": {
+    "aj11": {
+     "result": "timeout",
+     "worker_cpu": 10.0,
+     "replay": null,
+     "checker_cpu": null
+    },
+    "f21_06": {
+     "cls": "timeout, leftover files (no credit)",
+     "digest_first_measured": "now (after the call)",
+     "replay_now": "ok",
+     "replay_now_v4_fast": "ok"
+    },
+    "v20_22": {
+     "result": "certificate",
+     "construct_cpu": 9.8,
+     "clocked": false,
+     "v4_fast": {
+      "certificate": "02498.cert.json",
+      "verified": true,
+      "reason": null,
+      "cpu": 6.308
+     }
+    }
+   },
+   "deadline_credit": false
+  },
+  {
+   "tag": "02894__v7k23t",
+   "source": "02894",
+   "arm": "v7k23t",
+   "bytes": {
+    "files": {
+     "cert.json": {
+      "sha256": "a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637",
+      "size": 8741998
+     },
+     "cnf": {
+      "sha256": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db",
+      "size": 6417959
+     }
+    },
+    "equality": {
+     "cert.json": {
+      "other_aj11": [
+       "AJ11 02894__v7k23 (success)",
+       "AJ11 02894__v7k25 (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02894.cert.json",
+       "sha256": "a3a008672ccbecf9dc9f56e2f22c64a1bb3694819c42a75ab18aab58ae1643f1",
+       "size": 7556338,
+       "equal": false
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     },
+     "cnf": {
+      "other_aj11": [
+       "AJ11 02894__v7k23 (success)",
+       "AJ11 02894__v7k25 (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02894.cnf",
+       "sha256": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db",
+       "size": 6417959,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     }
+    }
+   },
+   "timestamps": {
+    "f21_06_mtime_before_result_commit": {
+     "cert.json": true,
+     "cnf": true
+    },
+    "aj11_call_waited_s": 20.1,
+    "aj11_load_at_start": 3.95,
+    "write_time_recorded": false,
+    "note": "waited / load are the pre-call load wait, not a write time; the flag only says the file existed before the AJ11 results commit"
+   },
+   "receipts": {
+    "aj11": {
+     "result": "timeout",
+     "worker_cpu": 10.0,
+     "replay": null,
+     "checker_cpu": null
+    },
+    "f21_06": {
+     "cls": "timeout, leftover files (no credit)",
+     "digest_first_measured": "now (after the call)",
+     "replay_now": "ok",
+     "replay_now_v4_fast": "ok"
+    },
+    "v20_22": {
+     "result": "certificate",
+     "construct_cpu": 44.1,
+     "clocked": false,
+     "v4_fast": {
+      "certificate": "02894.cert.json",
+      "verified": true,
+      "reason": null,
+      "cpu": 2.327
+     }
+    }
+   },
+   "deadline_credit": false
+  },
+  {
+   "tag": "02894__v7k25",
+   "source": "02894",
+   "arm": "v7k25",
+   "bytes": {
+    "files": {
+     "cnf": {
+      "sha256": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db",
+      "size": 6417959
+     },
+     "cert.json": {
+      "sha256": "a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637",
+      "size": 8741998
+     }
+    },
+    "equality": {
+     "cnf": {
+      "other_aj11": [
+       "AJ11 02894__v7k23 (success)",
+       "AJ11 02894__v7k23t (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02894.cnf",
+       "sha256": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db",
+       "size": 6417959,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     },
+     "cert.json": {
+      "other_aj11": [
+       "AJ11 02894__v7k23 (success)",
+       "AJ11 02894__v7k23t (timeout)"
+      ],
+      "v20_22_object": {
+       "path": "v2022/02894.cert.json",
+       "sha256": "a3a008672ccbecf9dc9f56e2f22c64a1bb3694819c42a75ab18aab58ae1643f1",
+       "size": 7556338,
+       "equal": false
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     }
+    }
+   },
+   "timestamps": {
+    "f21_06_mtime_before_result_commit": {
+     "cnf": true,
+     "cert.json": true
+    },
+    "aj11_call_waited_s": 15.1,
+    "aj11_load_at_start": 3.96,
+    "write_time_recorded": false,
+    "note": "waited / load are the pre-call load wait, not a write time; the flag only says the file existed before the AJ11 results commit"
+   },
+   "receipts": {
+    "aj11": {
+     "result": "timeout",
+     "worker_cpu": 10.0,
+     "replay": null,
+     "checker_cpu": null
+    },
+    "f21_06": {
+     "cls": "timeout, leftover files (no credit)",
+     "digest_first_measured": "now (after the call)",
+     "replay_now": "ok",
+     "replay_now_v4_fast": "ok"
+    },
+    "v20_22": {
+     "result": "certificate",
+     "construct_cpu": 44.1,
+     "clocked": false,
+     "v4_fast": {
+      "certificate": "02894.cert.json",
+      "verified": true,
+      "reason": null,
+      "cpu": 2.327
+     }
+    }
+   },
+   "deadline_credit": false
+  },
+  {
+   "tag": "02902__v7k23",
+   "source": "02902",
+   "arm": "v7k23",
+   "bytes": {
+    "files": {
+     "cert.json": {
+      "sha256": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+      "size": 11518401
+     },
+     "cnf": {
+      "sha256": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef",
+      "size": 7953255
+     }
+    },
+    "equality": {
+     "cert.json": {
+      "other_aj11": [],
+      "v20_22_object": {
+       "path": "v2022/02902.cert.json",
+       "sha256": "51f1dd1ed6d7c428660ab53f42eaf923ef540165cf46cb54041c5b67724eaf43",
+       "size": 9753778,
+       "equal": false
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     },
+     "cnf": {
+      "other_aj11": [],
+      "v20_22_object": {
+       "path": "v2022/02902.cnf",
+       "sha256": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef",
+       "size": 7953255,
+       "equal": true
+      },
+      "in_tracked_bundle": "leftovers.tar.gz"
+     }
+    }
+   },
+   "timestamps": {
+    "f21_06_mtime_before_result_commit": {
+     "cert.json": true,
+     "cnf": true
+    },
+    "aj11_call_waited_s": 110.2,
+    "aj11_load_at_start": 3.95,
+    "write_time_recorded": false,
+    "note": "waited / load are the pre-call load wait, not a write time; the flag only says the file existed before the AJ11 results commit"
+   },
+   "receipts": {
+    "aj11": {
+     "result": "timeout",
+     "worker_cpu": 10.0,
+     "replay": null,
+     "checker_cpu": null
+    },
+    "f21_06": {
+     "cls": "timeout, leftover files (no credit)",
+     "digest_first_measured": "now (after the call)",
+     "replay_now": "ok",
+     "replay_now_v4_fast": "ok"
+    },
+    "v20_22": {
+     "result": "certificate",
+     "construct_cpu": 137.0,
+     "clocked": false,
+     "v4_fast": {
+      "certificate": "02902.cert.json",
+      "verified": true,
+      "reason": null,
+      "cpu": 3.078
+     }
+    }
+   },
+   "deadline_credit": false
+  }
+ ]
+}

@@ -6,8 +6,10 @@ extracted to disk) and every stream is:
   hashed (sha256 of its bytes)          -> 'source bytes' hit when it equals an X253 source digest;
   scanned for 64-hex strings            -> 'mention' hit when one is an X253 source digest (manifests, ledgers, witnesses);
   parsed as JSON when it is a JSON file under 64 MB and mentions a digest
-                                        -> 'witness' hit when its top-level cnf_sha256 is an X253 digest (kind model /
-                                           certificate, sidecar named in 'proof').
+                                        -> 'witness' hit when its top-level cnf_sha256 is an X253 digest and its 'format'
+                                           is oracle-model-* (model) or oracle-cert-* (certificate; sidecar named in
+                                           'proof'). Every complete candidate is replayed; a source is complete when one
+                                           of them is accepted.
 Every tracked uncompressed file is read the same way (hashed, scanned, small JSON parsed).
 Per X253 source: complete replayable bundle (witness + source bytes + every named sidecar, all tracked, replayed on a
 COPY with the unchanged verifier: v11 / verify_model) > partial witness (a witness whose bundle lacks a role, or does not
@@ -82,8 +84,9 @@ def stream(name, fobj, keep_json):
         if buf is not None:
             try:
                 j = json.loads(b''.join(buf))
-                if isinstance(j, dict) and j.get('cnf_sha256') == s:
-                    r.update(hit='witness', kind='certificate' if ('proof' in j or 'clauses' in j or 'steps' in j or j.get('answer') is False) else 'model',
+                fmt = j.get('format') if isinstance(j, dict) else None
+                if isinstance(j, dict) and j.get('cnf_sha256') == s and isinstance(fmt, str) and fmt.startswith(('oracle-model', 'oracle-cert')):
+                    r.update(hit='witness', kind='model' if fmt.startswith('oracle-model') else 'certificate', format=fmt,
                              proof=j.get('proof') if isinstance(j.get('proof'), str) else None, keys=sorted(j)[:12])
             except (ValueError, UnicodeDecodeError, MemoryError):
                 pass
@@ -312,18 +315,24 @@ def main(workers=4):
             e = per.get(d, dict(source_bytes=[], mentions=[], witnesses=[]))
             for w in e['witnesses']:
                 resolve_sidecar(w, tracked_set)
-            status, roles, rep = 'none', {}, None
+            status, roles, rep, cands = 'none', {}, None, []
             if e['witnesses']:
-                status, roles, w = bundle_for(d, e['witnesses'], sources)
-                if status == 'complete':
-                    sub = Path(tmp) / sid
-                    sub.mkdir()
-                    rep = replay(roles, w, sources[d][0], roles.get('sidecar'), sub)
-                    if not rep['ok']:
-                        status = 'partial (does not replay)'
+                for w in e['witnesses']:
+                    st, rl, _ = bundle_for(d, [w], sources)
+                    c = dict(witness=w['where'], kind=w['kind'], format=w.get('format'), status=st)
+                    if st == 'complete':
+                        sub = Path(tmp) / f"{sid}_{len(cands)}"
+                        sub.mkdir()
+                        c['replay'] = replay(rl, w, sources[d][0], rl.get('sidecar'), sub)
+                        if c['replay']['ok'] and status != 'complete':
+                            status, roles, rep = 'complete', rl, c['replay']
+                    cands.append(c)
+                if status != 'complete':
+                    sts = [c['status'] for c in cands]
+                    status = 'partial (does not replay)' if 'complete' in sts else sorted(sts)[0]
             elif e['source_bytes'] or e['mentions']:
                 status = 'source-only hit'
-            rows.append(dict(id=sid, sha256=d, status=status, roles=roles, replay=rep,
+            rows.append(dict(id=sid, sha256=d, status=status, roles=roles, replay=rep, candidates=cands,
                              source_bytes=e['source_bytes'], witnesses=e['witnesses'],
                              mention_files=sorted({m[0] for m in e['mentions']})))
         t = tests(tmp)

@@ -493,5 +493,18 @@
    "incomplete": false
   }
  ],
- "head": "9116049dd"
+ "head": "dfcdbfd2b",
+ "verify": {
+  "head": "dfcdbfd2b",
+  "paths_checked": 84,
+  "missing": [],
+  "self_reproduces": true,
+  "differs_from_tracked_only_in": [
+   [
+    "I22-12",
+    "result_commits"
+   ]
+  ],
+  "note": "the tracked index cannot list the commit that stores it, so its own I22-12 result_commits lag by that commit; self_reproduces compares the clone build with a checkout build at the same HEAD"
+ }
 }

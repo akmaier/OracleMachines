@@ -88,7 +88,7 @@ On 02804, v7k22c's shape slice did not finish in the clock at all, while v7k22g'
 
 **Not adopted as is:** +3 stable wphp gains on grid / panels, −2 stable on W6.
 
-**The data point to a narrower gate:** widen the step-2b test only when `artificial_split` holds, i.e. only when shape-first will run *with* the ordering. That keeps every gain here, which are all `shape_first+canon` on renamed inputs. On W6's unrenamed bubble sources it falls back to v7k22g's order. This is a different arm and is not measured here. It is added to the queue as X258.
+**The data point to a narrower gate:** widen the step-2b test only when `artificial_split` holds, i.e. only when shape-first will run *with* the ordering. That keeps every gain here, which are all `shape_first+canon` on renamed inputs. On W6's unrenamed bubble sources it falls back to v7k22g's order. This is a different arm and is not measured here. It is added to the queue as X259.
 
 **On the earlier diagnosis:** X249's correction to X246 ("the tree / construct time before shape+canon is not waste") needs revising. The time before shape+canon is waste on renamed commander / bubble inputs, because shape+canon with the ordering applied up front is faster.
 

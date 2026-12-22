@@ -1,0 +1,697 @@
+{
+ "summary": {
+  "new_tests": 26,
+  "new_tests_as_expected": 26,
+  "k22_10_disagrees": [
+   {
+    "test": "I22-03: key absent vs empty array",
+    "k22_10": "equal",
+    "structural": "different"
+   },
+   {
+    "test": "I22-03: empty array vs empty object",
+    "k22_10": "equal",
+    "structural": "different"
+   },
+   {
+    "test": "I22-03: key absent vs empty object",
+    "k22_10": "equal",
+    "structural": "different"
+   },
+   {
+    "test": "I22-03: empty object added inside faults[0]",
+    "k22_10": "equal",
+    "structural": "different"
+   },
+   {
+    "test": "I22-11: key absent vs empty array",
+    "k22_10": "equal",
+    "structural": "different"
+   },
+   {
+    "test": "I22-11: empty array vs empty object",
+    "k22_10": "equal",
+    "structural": "different"
+   },
+   {
+    "test": "I22-11: key absent vs empty object",
+    "k22_10": "equal",
+    "structural": "different"
+   },
+   {
+    "test": "I22-11: empty object added inside rows[0]",
+    "k22_10": "equal",
+    "structural": "different"
+   }
+  ],
+  "earlier_tests": 16,
+  "earlier_as_expected": 16,
+  "k22_10_boolean_test_input": {
+   "path": "I22-11 rows[0].labels_bound",
+   "stored": null,
+   "note": "K22-10 flips this with `not`, so its boolean test changes null to true (a type change)"
+  },
+  "earlier_indeterminate_preserved": [
+   "left-truncated tail 'otFoundError: ...' against full FileNotFoundError",
+   "left-truncated tail 'otFoundError: ...' against full ModuleNotFoundError"
+  ],
+  "rules": {
+   "object_key_order": "not compared",
+   "array_order": "compared; same entries reordered = moved entries",
+   "types": "object, array, string, integer, float, boolean, null; boolean is not integer, 1 is not 1.0",
+   "diagnostics": "K22-10's declared fields and field_verdict(), unchanged"
+  }
+ },
+ "tests": [
+  {
+   "test": "I22-03: key absent vs empty array",
+   "result": "I22-03",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "array",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: empty array vs empty object",
+   "result": "I22-03",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "array",
+     "b": "object",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: key absent vs empty object",
+   "result": "I22-03",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "object",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: key absent vs null",
+   "result": "I22-03",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "null",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: null vs empty string",
+   "result": "I22-03",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "null",
+     "b": "string",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: null vs 0",
+   "result": "I22-03",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "null",
+     "b": "integer",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: null vs false",
+   "result": "I22-03",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "null",
+     "b": "boolean",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: two faults entries swapped (moved entries)",
+   "result": "I22-03",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "faults"
+     ],
+     "kind": "moved entries",
+     "positions": [
+      0,
+      1
+     ],
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: empty object added inside faults[0]",
+   "result": "I22-03",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "faults",
+      0,
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "object",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: summary keys reordered",
+   "result": "I22-03",
+   "k22_10": "equal",
+   "structural": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "differences": []
+  },
+  {
+   "test": "I22-11: key absent vs empty array",
+   "result": "I22-11",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "array",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: empty array vs empty object",
+   "result": "I22-11",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "array",
+     "b": "object",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: key absent vs empty object",
+   "result": "I22-11",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "object",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: key absent vs null",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "null",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: null vs empty string",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "null",
+     "b": "string",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: null vs 0",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "null",
+     "b": "integer",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: null vs false",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "null",
+     "b": "boolean",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: two rows entries swapped (moved entries)",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "rows"
+     ],
+     "kind": "moved entries",
+     "positions": [
+      0,
+      1
+     ],
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: empty object added inside rows[0]",
+   "result": "I22-11",
+   "k22_10": "equal",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "rows",
+      0,
+      "added"
+     ],
+     "kind": "missing key",
+     "side": "a",
+     "value_kind": "object",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: summary keys reordered",
+   "result": "I22-11",
+   "k22_10": "equal",
+   "structural": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "differences": []
+  },
+  {
+   "test": "I22-11: boolean flipped (rows[6].labels_bound, a stored boolean)",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "rows",
+      6,
+      "labels_bound"
+     ],
+     "kind": "leaf",
+     "a": true,
+     "b": false,
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: boolean flipped (baseline.classifier.rows[0].bare_empty_rejected)",
+   "result": "I22-03",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "baseline",
+      "classifier",
+      "rows",
+      0,
+      "bare_empty_rejected"
+     ],
+     "kind": "leaf",
+     "a": true,
+     "b": false,
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: 1 vs true",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "integer",
+     "b": "boolean",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-11: 1 vs 1.0",
+   "result": "I22-11",
+   "k22_10": "different",
+   "structural": "different",
+   "expected": "different",
+   "as_expected": true,
+   "differences": [
+    {
+     "path": [
+      "added"
+     ],
+     "kind": "type",
+     "a": "integer",
+     "b": "float",
+     "verdict": "different"
+    }
+   ]
+  },
+  {
+   "test": "I22-03: stored result against itself",
+   "result": "I22-03",
+   "k22_10": "equal",
+   "structural": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "differences": []
+  },
+  {
+   "test": "I22-11: stored result against itself",
+   "result": "I22-11",
+   "k22_10": "equal",
+   "structural": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "differences": []
+  }
+ ],
+ "earlier": [
+  {
+   "test": "conflicting earlier line before the exception line",
+   "result": "I22-03",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "left-truncated tail 'otFoundError: ...' against full FileNotFoundError",
+   "result": "I22-11",
+   "expected": "indeterminate",
+   "k22_10": "indeterminate",
+   "structural": "indeterminate",
+   "as_expected": true,
+   "indeterminate_fields": [
+    [
+     "rows",
+     6,
+     "failed_replays",
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "test": "left-truncated tail 'otFoundError: ...' against full ModuleNotFoundError",
+   "result": "I22-11",
+   "expected": "indeterminate",
+   "k22_10": "indeterminate",
+   "structural": "indeterminate",
+   "as_expected": true,
+   "indeterminate_fields": [
+    [
+     "rows",
+     6,
+     "failed_replays",
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "test": "full FileNotFoundError against full ModuleNotFoundError",
+   "result": "I22-11",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "multi-line structured ID field (exact), first ID changed",
+   "result": "I22-11",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "multi-line structured ID in a diagnostic field, first ID changed",
+   "result": "I22-11",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "boolean flag flipped (labels_bound)",
+   "result": "I22-11",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "option flag changed inside a diagnostic",
+   "result": "I22-11",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: temporary path changed",
+   "result": "I22-03",
+   "expected": "equal",
+   "k22_10": "equal",
+   "structural": "equal",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: Python diagnostic suffix added or removed",
+   "result": "I22-03",
+   "expected": "equal",
+   "k22_10": "equal",
+   "structural": "equal",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: input ID changed",
+   "result": "I22-03",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: exit status changed",
+   "result": "I22-03",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: temporary path changed",
+   "result": "I22-11",
+   "expected": "equal",
+   "k22_10": "equal",
+   "structural": "equal",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: Python diagnostic suffix added or removed",
+   "result": "I22-11",
+   "expected": "equal",
+   "k22_10": "equal",
+   "structural": "equal",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: input ID changed",
+   "result": "I22-11",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  },
+  {
+   "test": "J22-11 perturbation: exit status changed",
+   "result": "I22-11",
+   "expected": "different",
+   "k22_10": "different",
+   "structural": "different",
+   "as_expected": true,
+   "indeterminate_fields": []
+  }
+ ]
+}

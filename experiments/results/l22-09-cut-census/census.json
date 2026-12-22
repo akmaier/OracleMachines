@@ -1,0 +1,1524 @@
+{
+ "summary": {
+  "census": {
+   "instances": 80,
+   "by_result_cut_cap_state": {
+    "I22-03 / right cut at 200 / complete": 10,
+    "I22-03 / right cut at 200 / empty": 1,
+    "I22-03 / right cut at 70 / at cap, start visible": 4,
+    "I22-03 / right cut at 70 / complete": 6,
+    "I22-03 / right cut at 70 / empty": 1,
+    "I22-11 / left cut at 90 / at cap, start missing": 28,
+    "I22-11 / right cut at 200 / complete": 21,
+    "I22-11 / right cut at 200 / empty": 9
+   },
+   "complete_exceptions": 16,
+   "exception_line_visible_at_cap": 8,
+   "at_cap": 32
+  },
+  "k22_10_rerun_regrade": {
+   "fields": 6,
+   "by_cut_cap_and_verdict": {
+    "I22-03 / right cut at 200 / K22-10 equal after normalisation / strict equal (complete)": 3,
+    "I22-11 / left cut at 90 / K22-10 equal after normalisation / strict equal stored text at a cut": 3
+   },
+   "changed": [
+    {
+     "result": "I22-11",
+     "path": [
+      "rows",
+      14,
+      "failed_replays",
+      0,
+      2
+     ],
+     "k22_10": "equal after normalisation",
+     "strict": "equal stored text at a cut",
+     "lengths": [
+      90,
+      90
+     ]
+    },
+    {
+     "result": "I22-11",
+     "path": [
+      "rows",
+      14,
+      "failed_replays",
+      1,
+      2
+     ],
+     "k22_10": "equal after normalisation",
+     "strict": "equal stored text at a cut",
+     "lengths": [
+      90,
+      90
+     ]
+    },
+    {
+     "result": "I22-11",
+     "path": [
+      "rows",
+      14,
+      "failed_replays",
+      2,
+      2
+     ],
+     "k22_10": "equal after normalisation",
+     "strict": "equal stored text at a cut",
+     "lengths": [
+      90,
+      90
+     ]
+    }
+   ]
+  },
+  "inert": [
+   {
+    "case": "left cut at 90: FileNotFoundError and ModuleNotFoundError with the same path give one stored suffix",
+    "k22_10": "equal",
+    "strict": "equal stored text at a cut"
+   },
+   {
+    "case": "left cut at 90, hosts with temporary roots of different length (the window shifts)",
+    "k22_10": "indeterminate",
+    "strict": "indeterminate"
+   },
+   {
+    "case": "left cut at 90, different text after the cut point",
+    "k22_10": "different",
+    "strict": "different"
+   },
+   {
+    "case": "right cut at 200: a complete message against the same start cut at the cap",
+    "k22_10": "indeterminate",
+    "strict": "indeterminate"
+   },
+   {
+    "case": "two complete messages, macOS temporary roots differ (/var/folders/<xy>/<id>/T/...)",
+    "k22_10": "equal after normalisation",
+    "strict": "equal (complete)"
+   },
+   {
+    "case": "two complete messages, another copy directory (omit14 / omit15) inside the copy root: erased by the copy-root rule",
+    "k22_10": "equal after normalisation",
+    "strict": "equal (complete)"
+   },
+   {
+    "case": "two complete messages, temporary paths only",
+    "k22_10": "equal after normalisation",
+    "strict": "equal (complete)"
+   }
+  ]
+ },
+ "census": [
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "truncated gzip",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 70,
+   "state": "at cap, start visible",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "flipped gzip byte",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 34,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "not gzip",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 44,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "missing .cnf",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 70,
+   "state": "at cap, start visible",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "missing .rup.gz",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 70,
+   "state": "at cap, start visible",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "missing proof-audit.jsonl",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 70,
+   "state": "at cap, start visible",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "missing verifier/verify_certificate.py",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 66,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "source edited (comment line appended)",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 14,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "proof of another source, audit unchanged",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 14,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "proof of another source, audit row describes it",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 14,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "summary",
+    "check_saved_on_faults",
+    "same proof recompressed at level 1 (positive)",
+    1
+   ],
+   "cut": "right",
+   "cap": 70,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    0,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 75,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    1,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 34,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    2,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 44,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    3,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 196,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    4,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 199,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    5,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 187,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    6,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 66,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    7,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 14,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    8,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 14,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    9,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 14,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    10,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    0,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 98,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    0,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 98,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    1,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 142,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    1,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 142,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    2,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 113,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    2,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 113,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    3,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 115,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    3,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 115,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    4,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 105,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    4,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 105,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    5,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 106,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    5,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 106,
+   "state": "complete",
+   "exception_line_visible": true,
+   "complete_exception": true
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    6,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    6,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    6,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    6,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    6,
+    "failed_replays",
+    3,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": true,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    6,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    7,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    7,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    7,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    7,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    7,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    8,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    8,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    8,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    8,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    8,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    9,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    9,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    9,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    9,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    9,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    10,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    10,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    10,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    10,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    10,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    11,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    11,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    11,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    11,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    11,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    12,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    12,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    12,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    12,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    12,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    13,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 56,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    13,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    13,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    13,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    13,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "detail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 68,
+   "state": "complete",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "length": 90,
+   "state": "at cap, start missing",
+   "exception_line_visible": false,
+   "complete_exception": false
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "stderr_tail"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "length": 0,
+   "state": "empty",
+   "exception_line_visible": false,
+   "complete_exception": false
+  }
+ ],
+ "regrade": [
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    3,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "lengths": [
+    196,
+    196
+   ],
+   "k22_10": "equal after normalisation",
+   "strict": "equal (complete)",
+   "exception_line_visible": [
+    true,
+    true
+   ]
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    4,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "lengths": [
+    199,
+    199
+   ],
+   "k22_10": "equal after normalisation",
+   "strict": "equal (complete)",
+   "exception_line_visible": [
+    true,
+    true
+   ]
+  },
+  {
+   "result": "I22-03",
+   "path": [
+    "faults",
+    5,
+    "check_saved",
+    "error"
+   ],
+   "cut": "right",
+   "cap": 200,
+   "lengths": [
+    187,
+    187
+   ],
+   "k22_10": "equal after normalisation",
+   "strict": "equal (complete)",
+   "exception_line_visible": [
+    true,
+    true
+   ]
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "failed_replays",
+    0,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "lengths": [
+    90,
+    90
+   ],
+   "k22_10": "equal after normalisation",
+   "strict": "equal stored text at a cut",
+   "exception_line_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "failed_replays",
+    1,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "lengths": [
+    90,
+    90
+   ],
+   "k22_10": "equal after normalisation",
+   "strict": "equal stored text at a cut",
+   "exception_line_visible": [
+    false,
+    false
+   ]
+  },
+  {
+   "result": "I22-11",
+   "path": [
+    "rows",
+    14,
+    "failed_replays",
+    2,
+    2
+   ],
+   "cut": "left",
+   "cap": 90,
+   "lengths": [
+    90,
+    90
+   ],
+   "k22_10": "equal after normalisation",
+   "strict": "equal stored text at a cut",
+   "exception_line_visible": [
+    false,
+    false
+   ]
+  }
+ ],
+ "inert": [
+  {
+   "case": "left cut at 90: FileNotFoundError and ModuleNotFoundError with the same path give one stored suffix",
+   "cut": "left",
+   "cap": 90,
+   "a": " No such file or directory: '/var/T/tmpABCDEFGH/omit14/verifier/verify_certificate_v11.py'",
+   "b": " No such file or directory: '/var/T/tmpABCDEFGH/omit14/verifier/verify_certificate_v11.py'",
+   "k22_10": "equal",
+   "strict": "equal stored text at a cut",
+   "expected_strict": "equal stored text at a cut",
+   "ok": true
+  },
+  {
+   "case": "left cut at 90, hosts with temporary roots of different length (the window shifts)",
+   "cut": "left",
+   "cap": 90,
+   "a": "ectory: '/private/var/folders/xy/aaaaaaaa/T/tmp/omit14/verifier/verify_certificate_v11.py'",
+   "b": "/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/T/tmp/omit14/verifier/verify_certificate_v11.py'",
+   "k22_10": "indeterminate",
+   "strict": "indeterminate",
+   "expected_strict": "indeterminate",
+   "ok": true
+  },
+  {
+   "case": "left cut at 90, different text after the cut point",
+   "cut": "left",
+   "cap": 90,
+   "a": "ivate/var/folders/xy/aaaaaaaa/T/tmp/omit14/verifier/verify_certificate_v11.py' (attempt 1)",
+   "b": "/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/T/tmp/omit14/verifier/verify_certificate_v11.py'",
+   "k22_10": "different",
+   "strict": "different",
+   "expected_strict": "different",
+   "ok": true
+  },
+  {
+   "case": "right cut at 200: a complete message against the same start cut at the cap",
+   "cut": "right",
+   "cap": 200,
+   "a": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/xy/aaaaaaaa/T/tmp/omit14/verifier/verify_certificate_v11.py'",
+   "b": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/xy/aaaaaaaa/T/tmp/omit14/verifier/verify_certificate_v11.py' while replaying xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "k22_10": "indeterminate",
+   "strict": "indeterminate",
+   "expected_strict": "indeterminate",
+   "ok": true
+  },
+  {
+   "case": "two complete messages, macOS temporary roots differ (/var/folders/<xy>/<id>/T/...)",
+   "cut": "right",
+   "cap": 200,
+   "a": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/xy/aaaaaaaa/T/tmp/omit14/verifier/verify_certificate_v11.py'",
+   "b": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/xy/bbbbbbbb/T/tmp/omit14/verifier/verify_certificate_v11.py'",
+   "k22_10": "equal after normalisation",
+   "strict": "equal (complete)",
+   "expected_strict": "equal (complete)",
+   "ok": true
+  },
+  {
+   "case": "two complete messages, another copy directory (omit14 / omit15) inside the copy root: erased by the copy-root rule",
+   "cut": "right",
+   "cap": 200,
+   "a": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/xy/aaaaaaaa/T/tmp/omit14/verifier/verify_certificate_v11.py'",
+   "b": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/xy/aaaaaaaa/T/tmp/omit15/verifier/verify_certificate_v11.py'",
+   "k22_10": "equal after normalisation",
+   "strict": "equal (complete)",
+   "expected_strict": "equal (complete)",
+   "ok": true
+  },
+  {
+   "case": "two complete messages, temporary paths only",
+   "cut": "right",
+   "cap": 200,
+   "a": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpAAAA/x.rup'",
+   "b": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpBBBB/x.rup'",
+   "k22_10": "equal after normalisation",
+   "strict": "equal (complete)",
+   "expected_strict": "equal (complete)",
+   "ok": true
+  }
+ ]
+}

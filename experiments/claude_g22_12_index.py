@@ -6,7 +6,8 @@ block of the doc; required data: 'repository only' when no command needs SCRATCH
 the scratch subpaths the doc names; deposits: the *.tar.gz bundles under the row's result directory. Path check: every
 listed path must be tracked at HEAD (so it resolves in a clean clone); `verify` additionally clones HEAD into a
 temporary directory and checks every path there, then runs this index module inside the clone and compares its output
-with the tracked index (the index reproduces itself).
+with a build in the checkout at the same HEAD; differences from the tracked index are listed (only its own G22-12
+result commits can lag: the tracked index cannot list the commit that stores it).
 Output: experiments/results/g22-12-index/index.json and research/opus-results/2026-12-22-G22-12-index.md (generated).
 Run from the repository root: python3 -m experiments.claude_g22_12_index          (regenerate)
                               python3 -m experiments.claude_g22_12_index verify   (fresh-clone path check + self-reproduction)
@@ -96,7 +97,8 @@ def write(out):
     if 'verify' in out:
         v = out['verify']
         md += ['## Fresh-checkout verification', '', f"Clone of `{v['head']}`: paths checked {v['paths_checked']}, missing {len(v['missing'])}; "
-               f"index regenerated inside the clone equals the tracked index (ignoring `head` / `verify`): **{v['self_reproduces']}**.", '']
+               f"index regenerated inside the clone equals the index built in the checkout at the same HEAD: **{v['self_reproduces']}**; "
+               f"it differs from the tracked index only in {v['differs_from_tracked_only_in']} (the tracked index cannot list the commit that stores it).", '']
     DOC.write_text('\n'.join(md) + '\n')
 
 
@@ -111,7 +113,13 @@ def verify():
         sys.path.insert(0, str(c))
         again = build(cwd=c)
     strip = lambda d: {k: v for k, v in d.items() if k not in ('head', 'verify')}
-    tracked['verify'] = dict(head=head, paths_checked=len(paths), missing=missing, self_reproduces=strip(again) == strip(tracked))
+    here = build()                                    # the same HEAD, built in this checkout
+    diff = [(r1['id'], k) for r1, r2 in zip(strip(tracked)['index'], again['index']) for k in r1 if r1[k] != r2.get(k)]
+    tracked['verify'] = dict(head=head, paths_checked=len(paths), missing=missing,
+                             self_reproduces=strip(again) == strip(here),
+                             differs_from_tracked_only_in=diff,
+                             note='the tracked index cannot list the commit that stores it, so its own G22-12 result_commits lag by '
+                                  'that commit; self_reproduces compares the clone build with a checkout build at the same HEAD')
     write(tracked)
     print(json.dumps(tracked['verify'], indent=1))
 

@@ -1,0 +1,2590 @@
+{
+ "summary": {
+  "controls": 271,
+  "positives": 9,
+  "negatives": 262,
+  "by_class": {
+   "unavailable checker": 111,
+   "incorrect binding": 64,
+   "explicit rejection on an intact, correctly bound input (by description)": 31,
+   "incorrect binding (by description)": 24,
+   "explicit rejection on an intact, correctly bound input": 16,
+   "missing file": 12,
+   "digest check": 2,
+   "other failure": 2
+  },
+  "by_class_and_evidence": {
+   "digest check / transcript": 2,
+   "explicit rejection on an intact, correctly bound input / transcript": 16,
+   "explicit rejection on an intact, correctly bound input (by description) / flag only": 31,
+   "incorrect binding / transcript": 64,
+   "incorrect binding (by description) / flag only": 24,
+   "missing file / transcript": 12,
+   "other failure / transcript": 2,
+   "unavailable checker / transcript": 111
+  },
+  "by_source": {
+   "D20-05: incorrect binding": 1,
+   "D20-05: missing file": 1,
+   "D21-02: digest check": 1,
+   "D21-02: incorrect binding": 2,
+   "D21-02: missing file": 2,
+   "D21-06: incorrect binding": 4,
+   "Dec 16 noon: explicit rejection on an intact, correctly bound input (by description)": 12,
+   "Dec 16 noon: incorrect binding (by description)": 12,
+   "Dec 17 review: explicit rejection on an intact, correctly bound input (by description)": 7,
+   "E21-03: digest check": 1,
+   "E21-03: explicit rejection on an intact, correctly bound input": 1,
+   "E21-03: missing file": 2,
+   "E21-03: other failure": 2,
+   "H22-07: incorrect binding": 1,
+   "H22-07: missing file": 1,
+   "H22-11: incorrect binding": 12,
+   "H22-11: missing file": 3,
+   "I22-03: explicit rejection on an intact, correctly bound input (by description)": 12,
+   "I22-03: incorrect binding (by description)": 12,
+   "K22-01 / L22-06: incorrect binding": 36,
+   "K22-01 / L22-06: missing file": 3,
+   "K22-01 / L22-06: unavailable checker": 111,
+   "K22-06: incorrect binding": 4,
+   "W1: explicit rejection on an intact, correctly bound input": 15,
+   "evening review: incorrect binding": 4
+  },
+  "unclassified": [],
+  "intact_rejections_with_transcript": [
+   {
+    "source": "E21-03",
+    "description": "checker rejection (model with one true variable set false; source intact)",
+    "response": "clause 1 falsified"
+   },
+   {
+    "source": "W1",
+    "description": "crafted forgery: lin_negated_overlap.cert.json",
+    "response": "groups must have pairwise disjoint variables"
+   },
+   {
+    "source": "W1",
+    "description": "crafted forgery: lin_repeated_group.cert.json",
+    "response": "repeated group in a vertex"
+   },
+   {
+    "source": "W1",
+    "description": "crafted forgery: lin_repeated_var.cert.json",
+    "response": "repeated variable inside a group"
+   },
+   {
+    "source": "W1",
+    "description": "review counterexample: nonbinary-rhs.cert.json",
+    "response": "right-hand side 2 is not a bit"
+   },
+   {
+    "source": "W1",
+    "description": "signed renaming + shuffle: nonbinary-rhs__renamed0.cert.json",
+    "response": "right-hand side 3 is not a bit"
+   },
+   {
+    "source": "W1",
+    "description": "signed renaming + shuffle: nonbinary-rhs__renamed1.cert.json",
+    "response": "right-hand side 2 is not a bit"
+   },
+   {
+    "source": "W1",
+    "description": "signed renaming + shuffle: nonbinary-rhs__renamed2.cert.json",
+    "response": "right-hand side 2 is not a bit"
+   },
+   {
+    "source": "W1",
+    "description": "review counterexample: shared-literal.cert.json",
+    "response": "groups must have pairwise disjoint variables"
+   },
+   {
+    "source": "W1",
+    "description": "signed renaming + shuffle: shared-literal__renamed0.cert.json",
+    "response": "groups must have pairwise disjoint variables"
+   },
+   {
+    "source": "W1",
+    "description": "signed renaming + shuffle: shared-literal__renamed1.cert.json",
+    "response": "groups must have pairwise disjoint variables"
+   },
+   {
+    "source": "W1",
+    "description": "signed renaming + shuffle: shared-literal__renamed2.cert.json",
+    "response": "groups must have pairwise disjoint variables"
+   },
+   {
+    "source": "W1",
+    "description": "crafted forgery: xor_repeated_var.cert.json",
+    "response": "repeated variable"
+   },
+   {
+    "source": "W1",
+    "description": "crafted forgery: xor_rhs_bool.cert.json",
+    "response": "right-hand side True is not a bit"
+   },
+   {
+    "source": "W1",
+    "description": "crafted forgery: xor_rhs_minus1.cert.json",
+    "response": "right-hand side -1 is not a bit"
+   },
+   {
+    "source": "W1",
+    "description": "crafted forgery: xor_var_zero.cert.json",
+    "response": "equation variables must be positive integers"
+   }
+  ],
+  "intact_rejections_flag_only": {
+   "Dec 16 noon": 12,
+   "I22-03": 12,
+   "Dec 17 review": 7
+  },
+  "dec17_checks_json_counts": {
+   "false_models_rejected": 7,
+   "model": 7,
+   "timeout_receipts": 14,
+   "cert": 2
+  },
+  "evidence_rule": "a class from a transcript needs the stored response text; flag-only rows are classed by their description and reported apart"
+ },
+ "controls": [
+  {
+   "source": "D20-05",
+   "path": "d20-05-replay-index/verify.json $.negative_controls",
+   "description": "missing sidecar (R19-01 rup proof removed)",
+   "response": "ileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpxbzf5iat/neg_sidecar/d9748eb30378b8eb__v7k23__0.rup'",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "D20-05",
+   "path": "d20-05-replay-index/verify.json $.negative_controls",
+   "description": "mismatched input (02582 certificate with the 02830 source)",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "description": "D20-05 built-in: mismatched input (02582 certificate with the 02830 source)",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "description": "D20-05 built-in: missing sidecar (R19-01 rup proof removed)",
+   "response": "^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpdzjvhc5w/neg0/d9748eb30378b8eb__v7k23__0.rup'",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "description": "damaged contents (one bit of a deposited certificate)",
+   "response": "ValueError: object 5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa does not match its digest",
+   "evidence": "transcript",
+   "cls": "digest check",
+   "note": null
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "description": "missing sidecar (materialised, rup file deleted)",
+   "response": "^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmp3dh7zfbc/c_side/d9748eb30378b8eb__v7k23__0.rup'",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "description": "swapped CNF",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "description": "damaged input (SAT, 00003)",
+   "response": "cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": "\"damaged input\": the source bytes were changed, so the response is a hash mismatch"
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "description": "swapped witness (SAT: 00003 witness, 00051 source)",
+   "response": "cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": "\"damaged input\": the source bytes were changed, so the response is a hash mismatch"
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "description": "damaged input (UNSAT, 00054)",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": "\"damaged input\": the source bytes were changed, so the response is a hash mismatch"
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "description": "swapped witness (UNSAT: 00054 witness, 00134 source)",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": "\"damaged input\": the source bytes were changed, so the response is a hash mismatch"
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "description": "missing sidecar (rup removed from the unit)",
+   "response": "sidecar proof=d9748eb30378b8eb__v7k23__0.rup absent (unavailable; checker not run)",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "description": "missing object (certificate deleted from the object store)",
+   "response": "object 2d34805d4dd5 absent",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "description": "digest failure (one bit flipped in a certificate object)",
+   "response": "object 2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223 does not match its digest",
+   "evidence": "transcript",
+   "cls": "digest check",
+   "note": null
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "description": "checker rejection (model with one true variable set false; source intact)",
+   "response": "clause 1 falsified",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": null
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "description": "checker crash (certificate JSON is a list)",
+   "response": "AttributeError: 'list' object has no attribute 'get'",
+   "evidence": "transcript",
+   "cls": "other failure",
+   "note": null
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "description": "timeout (largest certificate, 0.05 s deadline)",
+   "response": "killed at 0.05 s (child CPU 0.051)",
+   "evidence": "transcript",
+   "cls": "other failure",
+   "note": null
+  },
+  {
+   "source": "H22-07",
+   "path": "h22-07-v4fast-protocol/run.json $.real_controls",
+   "description": "valid certificate copy",
+   "response": "{\"certificate\": \"02894__v7k23.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": 2.337}\n{\"total\": 1, \"failed\": 0}",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "H22-07",
+   "path": "h22-07-v4fast-protocol/run.json $.real_controls",
+   "description": "copy with flipped cnf_sha256",
+   "response": "{\"certificate\": \"02894__v7k23.cert.json\", \"verified\": false, \"reason\": \"cnf hash mismatch\", \"cpu\": 0.228}\n{\"total\": 1, \"failed\": 1}",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-07",
+   "path": "h22-07-v4fast-protocol/run.json $.real_controls",
+   "description": "copy without its cnf",
+   "response": "{\"certificate\": \"02894__v7k23.cert.json\", \"verified\": false, \"reason\": \"error: FileNotFoundError(2, 'No such file or directory')\", \"cpu\": 0.212}\n{\"total\": 1, \"failed\": 1}",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": " | : [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpp6w5nxs2/o1/unsat_valid.rup'",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": " | rrno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpp6w5nxs2/o2/random3__200_22.rup'",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": " | rrno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpp6w5nxs2/o3/random3__200_24.rup'",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "FileNotFoundError ... .rup (stderr, L22-06: proof file missing)",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "FileNotFoundError ... .rup (stderr, L22-06: proof file missing)",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "FileNotFoundError ... .rup (stderr, L22-06: proof file missing)",
+   "evidence": "transcript",
+   "cls": "missing file",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[0]",
+   "description": "swapped source: random3__200_0 <- random3__164_15",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[1]",
+   "description": "swapped source: random3__200_0 <- random3__200_22",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[2]",
+   "description": "swapped source: random3__200_0 <- random3__200_24",
+   "response": "cnf hash mismatch (documented rejection, L22-06)",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[3]",
+   "description": "swapped source: random3__164_15 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[4]",
+   "description": "swapped source: random3__164_15 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[5]",
+   "description": "swapped source: random3__164_15 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[6]",
+   "description": "omitted proof: random3__164_15 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[7]",
+   "description": "swapped source: random3__200_22 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[8]",
+   "description": "swapped source: random3__200_22 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[9]",
+   "description": "swapped source: random3__200_22 <- random3__200_24",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[10]",
+   "description": "omitted proof: random3__200_22 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[11]",
+   "description": "swapped source: random3__200_24 <- random3__200_0",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[12]",
+   "description": "swapped source: random3__200_24 <- random3__164_15",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[13]",
+   "description": "swapped source: random3__200_24 <- random3__200_22",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[14]",
+   "description": "omitted proof: random3__200_24 <- None",
+   "response": "No module named ... (stderr, L22-06: checker unavailable)",
+   "evidence": "transcript",
+   "cls": "unavailable checker",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[0]",
+   "description": "02498 verify_certificate_v4.py own source",
+   "response": "{\"total\": 1, \"failed\": 0}",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[1]",
+   "description": "02498 verify_certificate_v11.py own source",
+   "response": "ACCEPT",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[2]",
+   "description": "02498 verify_certificate_v4.py swapped source (wphp_adder_4_64)",
+   "response": "{\"total\": 1, \"failed\": 1}",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[3]",
+   "description": "02498 verify_certificate_v11.py swapped source (wphp_adder_4_64)",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[4]",
+   "description": "02902 verify_certificate_v4.py own source",
+   "response": "{\"total\": 1, \"failed\": 0}",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[5]",
+   "description": "02902 verify_certificate_v11.py own source",
+   "response": "ACCEPT",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[6]",
+   "description": "02902 verify_certificate_v4.py swapped source (wphp_3_8)",
+   "response": "{\"total\": 1, \"failed\": 1}",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[7]",
+   "description": "02902 verify_certificate_v11.py swapped source (wphp_3_8)",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[0]",
+   "description": "02498 certificate on 02902 (v4): swapped source",
+   "response": "{\"total\": 1, \"failed\": 1}",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[1]",
+   "description": "02498 certificate on 02902 (v11): swapped source",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[2]",
+   "description": "02498 certificate on 02498 (v4)",
+   "response": "{\"total\": 1, \"failed\": 0}",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[3]",
+   "description": "02498 certificate on 02498 (v11)",
+   "response": "ACCEPT",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[0]",
+   "description": "02902 certificate on 02902 (v4)",
+   "response": "{\"total\": 1, \"failed\": 0}",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[1]",
+   "description": "02902 certificate on 02902 (v11)",
+   "response": "ACCEPT",
+   "evidence": "transcript",
+   "cls": "positive",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[2]",
+   "description": "02902 certificate on 02498 (v4): swapped source",
+   "response": "{\"total\": 1, \"failed\": 1}",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[3]",
+   "description": "02902 certificate on 02498 (v11): swapped source",
+   "response": "REJECT: cnf hash mismatch",
+   "evidence": "transcript",
+   "cls": "incorrect binding",
+   "note": null
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[0]",
+   "description": "crafted forgery: lin_negated_overlap.cert.json",
+   "response": "groups must have pairwise disjoint variables",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[1]",
+   "description": "crafted forgery: lin_repeated_group.cert.json",
+   "response": "repeated group in a vertex",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[2]",
+   "description": "crafted forgery: lin_repeated_var.cert.json",
+   "response": "repeated variable inside a group",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[3]",
+   "description": "review counterexample: nonbinary-rhs.cert.json",
+   "response": "right-hand side 2 is not a bit",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[4]",
+   "description": "signed renaming + shuffle: nonbinary-rhs__renamed0.cert.json",
+   "response": "right-hand side 3 is not a bit",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[5]",
+   "description": "signed renaming + shuffle: nonbinary-rhs__renamed1.cert.json",
+   "response": "right-hand side 2 is not a bit",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[6]",
+   "description": "signed renaming + shuffle: nonbinary-rhs__renamed2.cert.json",
+   "response": "right-hand side 2 is not a bit",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[7]",
+   "description": "review counterexample: shared-literal.cert.json",
+   "response": "groups must have pairwise disjoint variables",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[8]",
+   "description": "signed renaming + shuffle: shared-literal__renamed0.cert.json",
+   "response": "groups must have pairwise disjoint variables",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[9]",
+   "description": "signed renaming + shuffle: shared-literal__renamed1.cert.json",
+   "response": "groups must have pairwise disjoint variables",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[10]",
+   "description": "signed renaming + shuffle: shared-literal__renamed2.cert.json",
+   "response": "groups must have pairwise disjoint variables",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[11]",
+   "description": "crafted forgery: xor_repeated_var.cert.json",
+   "response": "repeated variable",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[12]",
+   "description": "crafted forgery: xor_rhs_bool.cert.json",
+   "response": "right-hand side True is not a bit",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[13]",
+   "description": "crafted forgery: xor_rhs_minus1.cert.json",
+   "response": "right-hand side -1 is not a bit",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[14]",
+   "description": "crafted forgery: xor_var_zero.cert.json",
+   "response": "equation variables must be positive integers",
+   "evidence": "transcript",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "note": "binding read from the tracked files: the certificate's cnf_sha256 equals the sha256 of the .cnf beside it"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [0].sat_control_rejected",
+   "description": "random3__164_15: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [0].bare_empty_rejected",
+   "description": "random3__164_15: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [1].sat_control_rejected",
+   "description": "random3__200_1: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [1].bare_empty_rejected",
+   "description": "random3__200_1: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [2].sat_control_rejected",
+   "description": "random3__200_11: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [2].bare_empty_rejected",
+   "description": "random3__200_11: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [3].sat_control_rejected",
+   "description": "random3__200_12: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [3].bare_empty_rejected",
+   "description": "random3__200_12: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [4].sat_control_rejected",
+   "description": "random3__200_15: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [4].bare_empty_rejected",
+   "description": "random3__200_15: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [5].sat_control_rejected",
+   "description": "random3__200_2: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [5].bare_empty_rejected",
+   "description": "random3__200_2: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [6].sat_control_rejected",
+   "description": "random3__200_20: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [6].bare_empty_rejected",
+   "description": "random3__200_20: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [7].sat_control_rejected",
+   "description": "random3__200_22: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [7].bare_empty_rejected",
+   "description": "random3__200_22: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [8].sat_control_rejected",
+   "description": "random3__200_24: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [8].bare_empty_rejected",
+   "description": "random3__200_24: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [9].sat_control_rejected",
+   "description": "random3__200_5: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [9].bare_empty_rejected",
+   "description": "random3__200_5: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [10].sat_control_rejected",
+   "description": "random3__200_6: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [10].bare_empty_rejected",
+   "description": "random3__200_6: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [11].sat_control_rejected",
+   "description": "random3__200_7: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": "a subset is a different formula: the control tests that the proof is tied to its clauses"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [11].bare_empty_rejected",
+   "description": "random3__200_7: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[0].sat_control_rejected",
+   "description": "random3__164_15: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[0].bare_empty_rejected",
+   "description": "random3__164_15: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[1].sat_control_rejected",
+   "description": "random3__200_1: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[1].bare_empty_rejected",
+   "description": "random3__200_1: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[2].sat_control_rejected",
+   "description": "random3__200_11: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[2].bare_empty_rejected",
+   "description": "random3__200_11: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[3].sat_control_rejected",
+   "description": "random3__200_12: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[3].bare_empty_rejected",
+   "description": "random3__200_12: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[4].sat_control_rejected",
+   "description": "random3__200_15: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[4].bare_empty_rejected",
+   "description": "random3__200_15: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[5].sat_control_rejected",
+   "description": "random3__200_2: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[5].bare_empty_rejected",
+   "description": "random3__200_2: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[6].sat_control_rejected",
+   "description": "random3__200_20: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[6].bare_empty_rejected",
+   "description": "random3__200_20: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[7].sat_control_rejected",
+   "description": "random3__200_22: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[7].bare_empty_rejected",
+   "description": "random3__200_22: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[8].sat_control_rejected",
+   "description": "random3__200_24: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[8].bare_empty_rejected",
+   "description": "random3__200_24: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[9].sat_control_rejected",
+   "description": "random3__200_5: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[9].bare_empty_rejected",
+   "description": "random3__200_5: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[10].sat_control_rejected",
+   "description": "random3__200_6: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[10].bare_empty_rejected",
+   "description": "random3__200_6: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[11].sat_control_rejected",
+   "description": "random3__200_7: proof checked against a satisfiable subset of its source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "incorrect binding (by description)",
+   "note": null
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[11].bare_empty_rejected",
+   "description": "random3__200_7: bare empty-clause proof on its own source",
+   "response": "True",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ac17.jsonl line 7",
+   "description": "ddcd9d38650cdd29 v7k23t: all-false assignment on its own source",
+   "response": "rejected",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ac17.jsonl line 8",
+   "description": "ddcd9d38650cdd29 v7k23: all-false assignment on its own source",
+   "response": "rejected",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ac17.jsonl line 9",
+   "description": "ddcd9d38650cdd29 v7j: all-false assignment on its own source",
+   "response": "rejected",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 1",
+   "description": "02807 v7k23: all-false assignment on its own source",
+   "response": "rejected",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 2",
+   "description": "02807 v7k25: all-false assignment on its own source",
+   "response": "rejected",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 3",
+   "description": "02903 v7k25: all-false assignment on its own source",
+   "response": "rejected",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 4",
+   "description": "02903 v7k23: all-false assignment on its own source",
+   "response": "rejected",
+   "evidence": "flag only",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "note": null
+  }
+ ]
+}

@@ -1,0 +1,3516 @@
+{
+ "summary": {
+  "inputs": 154,
+  "files_scanned": 101127,
+  "streams": 117133,
+  "inputs_with_mentions": 154,
+  "inputs_with_upper_or_mixed_case": [],
+  "mention_cases": {
+   "lower": 968
+  },
+  "inputs_with_source_bytes": 2,
+  "source_byte_locations": 2,
+  "inputs_with_witness_shaped": [],
+  "inputs_with_usable_witness": [],
+  "by_prior": {
+   "SAT": {
+    "inputs": 42,
+    "with_source_bytes": 1,
+    "with_mentions": 42
+   },
+   "UNSAT": {
+    "inputs": 112,
+    "with_source_bytes": 1,
+    "with_mentions": 112
+   }
+  },
+  "unsupported": {},
+  "unreadable": 14,
+  "fixtures": {
+   "n": 19,
+   "as_expected": 19
+  }
+ },
+ "fixtures": [
+  {
+   "fixture": "lower-case digest, plain JSON",
+   "file": "w.model.json",
+   "expected": {
+    "witness": 1,
+    "usable": 1,
+    "cases": [
+     "lower"
+    ]
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "upper-case digest",
+   "file": "u.model.json",
+   "expected": {
+    "witness": 1,
+    "usable": 1,
+    "cases": [
+     "upper"
+    ]
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "upper"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "mixed-case digest",
+   "file": "m.model.json",
+   "expected": {
+    "witness": 1,
+    "usable": 1,
+    "cases": [
+     "mixed"
+    ]
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "mixed"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "nested JSON (rows: [witness])",
+   "file": "n.json",
+   "expected": {
+    "witness": 1,
+    "usable": 1,
+    "nested": true
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": true,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "JSON lines",
+   "file": "w.jsonl",
+   "expected": {
+    "witness": 2,
+    "usable": 2,
+    "layout": "jsonl"
+   },
+   "observed": {
+    "witness": 2,
+    "usable": 2,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "jsonl"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": ".txt holding a witness",
+   "file": "w.txt",
+   "expected": {
+    "witness": 1,
+    "usable": 1
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "mention only (no witness payload)",
+   "file": "r.json",
+   "expected": {
+    "witness": 0,
+    "mentions": 1
+   },
+   "observed": {
+    "witness": 0,
+    "usable": 0,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": []
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "source bytes",
+   "file": "w.cnf",
+   "expected": {
+    "source": 1
+   },
+   "observed": {
+    "witness": 0,
+    "usable": 0,
+    "mentions": 0,
+    "source": 1,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [],
+    "nested": false,
+    "layout": []
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "tar in tar",
+   "file": "tt.tar",
+   "expected": {
+    "witness": 1,
+    "usable": 1
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "gzip in tar",
+   "file": "gt.tar",
+   "expected": {
+    "witness": 1,
+    "usable": 1
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "zip in tar.gz",
+   "file": "zt.tar.gz",
+   "expected": {
+    "witness": 1,
+    "usable": 1
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "bz2",
+   "file": "w.model.json.bz2",
+   "expected": {
+    "witness": 1,
+    "usable": 1
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "xz",
+   "file": "w.model.json.xz",
+   "expected": {
+    "witness": 1,
+    "usable": 1
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "certificate with its proof beside it in a tar",
+   "file": "c.tar",
+   "expected": {
+    "witness": 1,
+    "usable": 1
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 1,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "certificate without its proof",
+   "file": "c2.tar",
+   "expected": {
+    "witness": 1,
+    "usable": 0
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 0,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "certificate with two same-basename proofs",
+   "file": "c3.tar",
+   "expected": {
+    "witness": 1,
+    "usable": 0
+   },
+   "observed": {
+    "witness": 1,
+    "usable": 0,
+    "mentions": 1,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 0,
+    "cases": [
+     "lower"
+    ],
+    "nested": false,
+    "layout": [
+     "json"
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "7z magic",
+   "file": "x.7z",
+   "expected": {
+    "unsupported": 1
+   },
+   "observed": {
+    "witness": 0,
+    "usable": 0,
+    "mentions": 0,
+    "source": 0,
+    "unsupported": 1,
+    "unreadable": 0,
+    "cases": [],
+    "nested": false,
+    "layout": []
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "truncated gzip",
+   "file": "t.json.gz",
+   "expected": {
+    "unreadable": 1
+   },
+   "observed": {
+    "witness": 0,
+    "usable": 0,
+    "mentions": 0,
+    "source": 0,
+    "unsupported": 0,
+    "unreadable": 1,
+    "cases": [],
+    "nested": false,
+    "layout": []
+   },
+   "as_expected": true
+  },
+  {
+   "fixture": "depth 5 nesting",
+   "file": "deep.tar",
+   "expected": {
+    "unsupported": 1
+   },
+   "observed": {
+    "witness": 0,
+    "usable": 0,
+    "mentions": 0,
+    "source": 0,
+    "unsupported": 1,
+    "unreadable": 0,
+    "cases": [],
+    "nested": false,
+    "layout": []
+   },
+   "as_expected": true
+  }
+ ],
+ "unsupported": [],
+ "unreadable": [
+  {
+   "where": "experiments/results/cnf-guard-closure/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-guard-frontier/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-guard-interactions/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-guard-probe-census/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-guard-probe-selection/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-guard-support/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-history-layers/full-0/parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-history-layers/full-1/parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-probe-binary-census/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-probe-binary-lazy/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-probe-handoff/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-probe-lifetime/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-stopped-origins/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  },
+  {
+   "where": "experiments/results/cnf-whole-pool-priority/union-parts/history.gz.part-0000",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+  }
+ ],
+ "inputs": {
+  "0e35cfc5dbefea9d0e376ba2c1a933adb5aecbddcda6173d9cdfb8bce0bab437": {
+   "id": "shaped_hall__unsat_400_0.5_0",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 7
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "69f3d11397f35fa1f6725fe4f30e9f13d4fefc90c8cbbe1f9f344b820c266e53": {
+   "id": "shaped_hall__sat_400_0.5_0",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "47d1e7016b5b28056eea17517fd9fefa718de5e10a1cdff9a59fa78878520a0f": {
+   "id": "shaped_hall__unsat_400_0.5_1",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "30cdf56fc703254b56aad58144e984850111e51542033c8f522f3f0677e04a1f": {
+   "id": "shaped_hall__sat_400_0.5_1",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "c9807be24f448ac61a71e2af20dd2629acb96b3e9d493cac6afc8387e110a41d": {
+   "id": "shaped_hall__unsat_400_0.5_2",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "47db4ab396819502b6315de59c73cef423d46c253fa044bddc22ed612d754884": {
+   "id": "shaped_hall__sat_400_0.5_2",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "8d730a0e1b918d7184bb0c5d015fa505c9787d52bc917d3da42458bc76cdb54e": {
+   "id": "shaped_hall__unsat_400_0.5_3",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "f0cdf1a1a2db2d3e4ef06f87ac316063425f611bda4b26b7740f2d331added9d": {
+   "id": "shaped_hall__sat_400_0.5_3",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "65505a1215591eade26e944e88cc931bcda8ff5da8fd9ab57e5a5c2a449b8bd5": {
+   "id": "shaped_hall__unsat_245_2_0",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "2e6dac36692a04f81b9ee52a064f8ea739d078b9b8595ee19ae607fa45b46649": {
+   "id": "shaped_hall__sat_245_2_0",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "4f4811cf2a0c7f2ac0a27e823cf8955662a6527a92f200a59532079ebec60890": {
+   "id": "shaped_hall__unsat_245_2_1",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "fec5cb5557e1a91e0136abc2d0276dd987d18f481f51a9cc73fa6cfb096a6061": {
+   "id": "shaped_hall__sat_245_2_1",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "b340347c4222a2604ebe63079889cbdf1f22947e9ba55796e9208d36cfbcbbec": {
+   "id": "shaped_hall__unsat_245_2_2",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "4405e2e7d6b182ed6a51d123365ddc7743c0a15d27ea4521ab1d59f3350e5093": {
+   "id": "shaped_hall__sat_245_2_2",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "adbe707ade9147ed1f8297d446f7cf1d4b8281188bfc7e893060e4ec2cf35937": {
+   "id": "shaped_hall__unsat_245_2_3",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "75be2c335c62fdc127a1c0c3ede60f96bc3aa4ba95bea515e97aab86f1db4075": {
+   "id": "shaped_hall__sat_245_2_3",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "171a0d170941d2dfbc2bf2e4475fe407170ed1074df148f9139f97fdc38c30cd": {
+   "id": "shaped_hall__unsat_345_2_0",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a7e90a1e64b92e0fc054010682caa3e08bc903d1b225098479fd2cac9bc1a784": {
+   "id": "shaped_hall__sat_345_2_0",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "2f18bdffcb0b5829044ded4ae5ba6e1c5ed62cd6ab92ec3a7822fdd89ad7b003": {
+   "id": "shaped_hall__unsat_345_2_1",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "9943f379fb711e8952e37212d4e282d0c773023f3b26f68c0b8769837e21d4ee": {
+   "id": "shaped_hall__sat_345_2_1",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "ac0a7d7360ea5f8a51cf2d15537f35d816ba6553bf8557ff04b228b3f609ddc1": {
+   "id": "shaped_hall__unsat_345_2_2",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "2ccd271d6c6784ab7ff6094afeb6959ed5b73aa0d0d615ece9ad775898a27d55": {
+   "id": "shaped_hall__sat_345_2_2",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 10
+   },
+   "mention_files": [
+    "experiments/claude_ac6_partial_matching.py",
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/manifest.json",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz|gunzip!2ccd271d6c6784ab7ff6094afeb6959ed5b73aa0d0d615ece9ad775898a27d55"
+   ],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "e26ab993de84027873a047b4bc881af7aa676eb4a36f35168499618b23d9dadc": {
+   "id": "shaped_hall__unsat_345_2_3",
+   "family": "shaped_hall",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "58e3c1ce0cff260a2b1fb0cae297fb01ee2a989771a420a1235d548f3fc5df4f": {
+   "id": "shaped_hall__sat_345_2_3",
+   "family": "shaped_hall",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "7bf2b4ea5c7556b1bdb4e2078ed533d2ad345d1e11ba696c202d30d378b4ec99": {
+   "id": "planted3__525_0",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "6dddca4d6353ac41bcf6cf6e3adea963de33d92dd8c78562491c9a7c76e260d3": {
+   "id": "planted3__525_1",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "f23f8e206d78b8b781b8580f05840515ba6d9a21bb931c0e341283e5b9414a42": {
+   "id": "planted3__525_2",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "cfb6032b266c1db986e16bad883a0ddccc8a1a0c93725e42b8bd1eee5e1c0aeb": {
+   "id": "planted3__525_3",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "cf52cf449c64fda73d769263b47db73d18ec99f8e5fb28b30902f7e266f9dac1": {
+   "id": "planted3__525_4",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "836bce878ede477f3afb3d5f0c250e27ed999c97e4f58a61af75ad84e4ce4b89": {
+   "id": "planted3__525_5",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "132d21f4485c9d0f22c8b03580a0a46f4c209db7d3c4c5265ed8743912fcf77e": {
+   "id": "planted3__525_6",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "d495e71b7c3120a7819ecd1c57d3726142390a50b5902958c7841e77037f5e13": {
+   "id": "planted3__525_7",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "d236612bd0b8998ee1faadad661b4f84fef8f6f098485bc559672191987272a7": {
+   "id": "planted3__525_8",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "75e03a00e17d6780e3da84080216a31ad01be2e69e0fc2af0985f275b7359df4": {
+   "id": "planted3__525_9",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "22928a1963be1ed2d73ffd58d8959a6cca6058a90d77cdd35eebd1b2c11ee987": {
+   "id": "planted3__525_10",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "c83b5ad6697e51510fdbfa1f5c01bea09077455b30035fdefe3ffc9b9c11459f": {
+   "id": "planted3__525_11",
+   "family": "planted3",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a597ad2e88705d463571c1120341881e7876582b9d2237cd262fcd81f861752b": {
+   "id": "php_mix__2_9_0",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 7
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "2ed30e16da936eb0c3a65800af0d67b3be0508c041c1c949795376173f4cca3d": {
+   "id": "php_mix__2_9_1",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "0fbcbfd6891e5258e56df8206d338bffc07ef74471c9f88951183ae2915a679b": {
+   "id": "php_mix__2_9_2",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "383b5de2fc2803403abb4e98c2bc0907001bc70263dc85a2bad345a1b9972697": {
+   "id": "php_mix__2_9_3",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "ebc4d37e5fb6bf4e4af569f1743d7324c96ae867525c6dea50aef785d8cd4f4c": {
+   "id": "php_mix__2_9_4",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "5c42068c956799e9db8f114afe9baa0595ffcea2e0b4ba35bde0cceca080ab20": {
+   "id": "php_mix__2_35_0",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "273812a87ed46b51c50c9d7008cc47eb20f16273a852fb6644978e3559bfaf63": {
+   "id": "php_mix__2_35_1",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "86fa1c3e9e95395cacab1745a1f672beff307571ebcf2d56fe4e4b73d1ffbfb6": {
+   "id": "php_mix__2_35_2",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "180f48810888ac1612a31cd4b95f9af80416d0ddeb4779d74382f2498a98ecd0": {
+   "id": "php_mix__2_35_3",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "8a36fc33c8ccbe1b5abb05ec97ef2b43c420fbf5b9c449a4645fefb88abad01b": {
+   "id": "php_mix__2_35_4",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a84f02e56cda0724cc4cf4410ff3a6f68e614ea85828f7286fda248762d7a06f": {
+   "id": "php_mix__3_9_0",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "985e7ac629b5ce7da9fc64adfb5df806ff82ad76a7f09addc2b59f1c4cb1456a": {
+   "id": "php_mix__3_9_1",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "15cac6a80ee8d616c40ab9dc878c9a95c6f512fc3ce80ecb042e3a70186a6443": {
+   "id": "php_mix__3_9_2",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "85152adc568471d5c136beb44c7acc3cc38fe37ed47b3e9fb4c0e587555ca94f": {
+   "id": "php_mix__3_9_3",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a9191f4d370bf809cf4e0d408a1e386517f709dd8f60adcc9d9e7d569a874659": {
+   "id": "php_mix__3_9_4",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "6a92862b91f939ac5fa4be33c26033e027e2f3eb23f0c096278e7795857d5237": {
+   "id": "php_mix__3_35_0",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 9
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/ac13-php-cache/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "e8c15add77de3c6e10e70181c03beeed0182c721d23e90686d302385ede08107": {
+   "id": "php_mix__3_35_1",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 9
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/ac13-php-cache/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "2b3840678614f7b9e564cf4254c10184e9859391859bdff43de42c84814dbff8": {
+   "id": "php_mix__3_35_2",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 9
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/ac13-php-cache/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "46cab2a7940bae5d54976614c62018cc21b8b2dda5c9e39853e35d5adfd4a547": {
+   "id": "php_mix__3_35_3",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 9
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/ac13-php-cache/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "67e8497a5be0b7bc5f5e412d08a1ce4c538d6f07c74e0dc9fb1ae4d62a464532": {
+   "id": "php_mix__3_35_4",
+   "family": "php_mix",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 9
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/ac13-php-cache/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "e13ef5d0e32d25702bc74112d4e7dfbe3571ff14c55a422677609e303abe8741": {
+   "id": "parity__230_0_verbatim",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "d3c2a27cffdaee0f5112cbfec4eea53f672f4c42e7af1224d3c179043b2be30b": {
+   "id": "parity__230_0_rowequiv",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "aaf31f8dec70fc83f87c4b549685b4404e5ae8c5922aa665035d3db841db2318": {
+   "id": "parity__230_1_verbatim",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "1511b3269055cc27724e3433bd64f52cb04a6aa798110d385112617602dee705": {
+   "id": "parity__230_1_rowequiv",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "568bef53f520a85f7ed61b980575d25e5cdad7eca2377fc0ffeddb3a157a066f": {
+   "id": "parity__230_2_verbatim",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "4cb2bcdbe6da8510c183d78bf1d26c0d4376e449b3dcaf01afaaf19956a32c28": {
+   "id": "parity__230_2_rowequiv",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "c0ae046b0d36e77f84d2bbe8b61d440f11d4c65153ad5c010ac1872f4b90c5e8": {
+   "id": "parity__230_3_verbatim",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a687cbbbc7f00bb0841ad65a6b21c50bf79cc7f94ca8e01d8d32ee6b28440209": {
+   "id": "parity__230_3_rowequiv",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "952b899d762b455b836b114213171819b4ce177835e38a26cc5d6719ac8acf40": {
+   "id": "parity__230_4_verbatim",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "d35e049b18e467837d1db36bb08fb8768c31a223bd0f420f000b611c64735650": {
+   "id": "parity__230_4_rowequiv",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "bcd8d96b04a0dddf2562b5aeed4c371c03cac1e74b2411bbc3b38dd13bff6749": {
+   "id": "parity__230_5_verbatim",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "95e8bc9101937032c64b9b33c3739e34b654e615a251402caf78ca4329fb4bab": {
+   "id": "parity__230_5_rowequiv",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "aa5140bb0509a9b4c3bd92156f1e471605abad7669e248f4d34966ebae6ead34": {
+   "id": "parity__230_6_verbatim",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "d4b2f65e81d726ef17f0a46b7475d2c1e25ef6ba4a0e53998834471cb2ad8ecb": {
+   "id": "parity__230_6_rowequiv",
+   "family": "parity",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "c0e911ad1faaba936a81fe1dc60f49d09e6943035484a760bdf0d351a3ea1e8f": {
+   "id": "mod3_onehot__84_0",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "684a163d90d2c356cee735be842c7d62ad05e589603423edbdef6956018dced1": {
+   "id": "mod3_onehot__84_1",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "8a11f9312221b942ab3d0902f120d11f42308dd66fa7e734bef46d8e3533f5a0": {
+   "id": "mod3_onehot__84_2",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "1ad25003eb866471022d636934b96813225be1636abcd0ffbca1a6d755d2cc6e": {
+   "id": "mod3_onehot__84_3",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "8da90376445d793fad5304e6dcd6b89bd97f8c95d3a1d7b739fdde1ce126bbb4": {
+   "id": "mod3_onehot__84_4",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "3eaa2cd2ceda4f4e92951d70fc71cd46acf0ca9ce376300a18ab944c11e4dc3d": {
+   "id": "mod3_onehot__112_0",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "0628d34fd29929f738f52ebaa2b5e88c2471a8a69162edc2641806d7bffd6c8a": {
+   "id": "mod3_onehot__112_1",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "cf3eac96c91a9aa76d93d7552b58afc20b5fb55b6c9e9ea608cef6b844d98c3c": {
+   "id": "mod3_onehot__112_2",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "73ce4761c28183310d9a79425fc9d307f4b21194e6c41ca56239491eb456a71c": {
+   "id": "mod3_onehot__112_3",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "9120563a8f6f57d663fc64d770d8e3921e9241e33e67aee58c399eb1eb1d5335": {
+   "id": "mod3_onehot__112_4",
+   "family": "mod3_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "8d303c853bb765c0fe7f87f83190387a10f011316598008770e45d1406d413ac": {
+   "id": "mod5_onehot__64_0",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "3a18b4b8df050afd45c1981f4a61c0ba074223d6e143c3858b1bbbdc64112a67": {
+   "id": "mod5_onehot__64_1",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "b8c97aaafcbf1f5dc2574a3b2f2db6d057f34a6c6a888c4f3efafbb965c928f8": {
+   "id": "mod5_onehot__64_2",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "b22b9ff067205b66a5b9e3647ec98fd123e5be01ab60dfb90601cc0fa463458e": {
+   "id": "mod5_onehot__64_3",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "1e3f799105fc202a4c50a93cdadad3c3f136192eb3656abade339a0fc7bc8aad": {
+   "id": "mod5_onehot__64_4",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "1c8ba9082894c82c6e775f9052b415075e62588740f8b837e2b34772e05e89a9": {
+   "id": "mod5_onehot__98_0",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "82339df9dff6a1c66100285fda4bae6a5ca17b4da4907f9a93d6e1bc4b98436c": {
+   "id": "mod5_onehot__98_1",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "e2ddc5963f18e29003366df771b09497007da018ca881c9ec1fce212985aba83": {
+   "id": "mod5_onehot__98_2",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "df6d29ebef18dd7b5df7de31c80c8d2bc4390b63b18d9cc7494b59bbc5e1458f": {
+   "id": "mod5_onehot__98_3",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "6a7b056bd82af41b7353168d7f870c33b11e2f57ea1f101ae1c92adb10f3a757": {
+   "id": "mod5_onehot__98_4",
+   "family": "mod5_onehot",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "62b5c820f7ca6c575cec40151cf922212272de05dadaec28816413612a55299b": {
+   "id": "mod3_compact__160_0_verbatim",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "632a76458cfd631a9155f885798d4305de2bf7604cd9fd32ca796c205536c5cb": {
+   "id": "mod5_compact__140_0_verbatim",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "eb478e15ce76a176dfd8ff1a41126aa1629a5a767df19d468bf43ae839c9cb05": {
+   "id": "mod3_compact__160_0_rowequiv",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "49ebbf2ec8750bcb65e41934173d85879b608bb033d0400ca5f19f80d81a9612": {
+   "id": "mod5_compact__140_0_rowequiv",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "7843c74562568b8a883e7b0f7912ffaf4a838afe2af071ecf1bf8e0d8ee82d9c": {
+   "id": "mod3_compact__160_1_verbatim",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "99521af2c93f4f154ca2c1ef921dee2df3501b6c6921c14f4c7345fbd2feb145": {
+   "id": "mod5_compact__140_1_verbatim",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "abb3923a5444c69207a8fe5bda45be66f5c54105d439817430159aca1babd578": {
+   "id": "mod3_compact__160_1_rowequiv",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "dbf1d751276ed8a369d9aed23e0593b6b390e0d6d6d57ce7722297d18342e9c7": {
+   "id": "mod5_compact__140_1_rowequiv",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "b6911474ac402c642b9db6b2022a5fd3aaa4d479343ed4608ab1dc6efdec84f3": {
+   "id": "mod3_compact__160_2_verbatim",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "d5ecf4b340652075e5f1f0f7a53426592752e1d0ef5ac41452bd87c94da5fa46": {
+   "id": "mod5_compact__140_2_verbatim",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "6a28f76ed187e6d7bb71678bf0ecaa3f122eff739d79cba88854b2c5ee5a9d82": {
+   "id": "mod3_compact__160_2_rowequiv",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "efac067d70440e050a2026c1ecb9b6311c94c3ebee42c0b8d1f5df82ee60e2ec": {
+   "id": "mod5_compact__140_2_rowequiv",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "1590de4d62b9618cec13b9fcabb34a7470dae8f60a6efaa0af02db3d968300ba": {
+   "id": "mod3_compact__160_3_verbatim",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "3fba494eb374c695fe20406a79f68e5ae79147de8332ac1089006291e8d06b5f": {
+   "id": "mod5_compact__140_3_verbatim",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "843dfa10a95dd2f2ef610b4fd2b30b593ef332e8527040d538dd22f5a0ba6853": {
+   "id": "mod3_compact__160_3_rowequiv",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "df0ef932c96b78ad534b6d96f5be1b9b93793c1228212cbf3f815cf4196c493b": {
+   "id": "mod5_compact__140_3_rowequiv",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a32348cf4669d9a67e5c412f92f4fdedca6148c349c2bdb0f449ec9ca707610c": {
+   "id": "mod3_compact__160_4_verbatim",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "67574bc494f1063c0a053c57bfdc247eeed43204858cb21142accf36dd219b13": {
+   "id": "mod5_compact__140_4_verbatim",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "0b0be386de09698b2eb5c8cb6ee18025db9a3b19feebc16b3ee0f0fac6e9fcd7": {
+   "id": "mod3_compact__160_4_rowequiv",
+   "family": "mod3_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "3c2e8878661353befd459582dc7ff26f1ce990ac0a47acafeab88758e4c697aa": {
+   "id": "mod5_compact__140_4_rowequiv",
+   "family": "mod5_compact",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a8371026c936d84acd4ced7589ae51e36b68f548517ef11972d3f2eef0632e2f": {
+   "id": "adder_chain__cla_10_unsat_plain",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "c9fb805758ebc20ec0ba965946b23b3e3b4e033601bc8dcfd02ce19c9ffe66c8": {
+   "id": "adder_chain__cla_10_sat_plain",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "7e4d8b05cd287c3e0154a923187e137d83c195935eb303e7ba482943130dbbd1": {
+   "id": "adder_chain__csel_10_unsat_plain",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "1fb96da0f1fc523bd98e280a91e975e730edf82c536cf97dafe94fa6cd02b104": {
+   "id": "adder_chain__csel_10_sat_plain",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "e3c6fb17fb6e3c191b3a6187e363ed4c1bed8676ee627d6456bda532ebbff5f4": {
+   "id": "adder_chain__cla_10_unsat_renamed",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "738a25748d79f289630c577bb60f39a3db563a5ddef199871d2992d3c196a825": {
+   "id": "adder_chain__cla_10_sat_renamed",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "5beefc86ebd53105fae4e2e13d45fb2792b6723b84dd19ec0a0e1fe2228676c5": {
+   "id": "adder_chain__csel_10_unsat_renamed",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "41b5e0f2aa720e3b065059804e11aa1ead2041229b3ab6928d34877eb32ac560": {
+   "id": "adder_chain__csel_10_sat_renamed",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "97ab8d5a021720a136c655dd2bce4b54fb52376139b8b45f5f6121789c4cff5d": {
+   "id": "adder_chain__ripple_14_unsat_plain",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "914294ea8fc5c6be4e6074c53745e4af883ab988c5611002e144a2c2bae33bd2": {
+   "id": "adder_chain__ripple_14_sat_plain",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "1af510fcd230d5a7c8b8b8d6f8e658419637edb9b690a4aa433144dffdfb8a96": {
+   "id": "adder_chain__cla_14_unsat_plain",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "b6d8ec089495f553de66f375a500e1e9092cebd66aa95d3628ae4edcd17d555b": {
+   "id": "adder_chain__cla_14_sat_plain",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "bcbc6e2198893aca41d360d40c48bbdd0e155ac50a4d335bf3e977d4cdcab71b": {
+   "id": "adder_chain__csel_14_unsat_plain",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "2cc6d84215b0a3191bf04190028d9f201437a67a5d57c41104910e28717ff080": {
+   "id": "adder_chain__csel_14_sat_plain",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "9af4200dbc9b003bf1e05cde09f39de8391f0f762a6b72f8dd110dbf2521dab7": {
+   "id": "adder_chain__ripple_14_unsat_renamed",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "0728411c3c282548575d63bd325d476cc940283cff130d11c677dd1a24fdc4cc": {
+   "id": "adder_chain__ripple_14_sat_renamed",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "382858599249e9abfcfe9598e5159523826fffc1e8580de305186178e8d2719f": {
+   "id": "adder_chain__cla_14_unsat_renamed",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "b6ded90d6ceae5794782be03c70991fedd434060b71c949be6ab79f623e3a567": {
+   "id": "adder_chain__cla_14_sat_renamed",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "9781f0a48b1bc81d17cc131b6ad356c2f6a8c29d5bbb1c3d565fe4b834524abf": {
+   "id": "adder_chain__csel_14_unsat_renamed",
+   "family": "adder_chain",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "9bf7173f952413d5bdcae9fe981272d37b7518ae986dfc37f7a59396690048b3": {
+   "id": "adder_chain__csel_14_sat_renamed",
+   "family": "adder_chain",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "28bdde39dd2f0b5a7c0bee1cf9b97ef9b7bcbd5bc4bcdfff7500f643a22ade9e": {
+   "id": "ordering__52_transformed",
+   "family": "ordering",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 7
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "f8c2dbeb11b9ceb86501cb4920caf3543cbf75dc943ccdba40594f059f0b8420": {
+   "id": "ordering__52_renamed",
+   "family": "ordering",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "2275764e2d5e5d4457e6d2dac51f3e2442a0396f898dae7aebc4b7e24e32eed4": {
+   "id": "ordering__160_transformed",
+   "family": "ordering",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "f5f1de34a47bcfe168e030ade0377139e80877edc4c77183137c25ef91bf643b": {
+   "id": "ordering__160_renamed",
+   "family": "ordering",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "e1492463a974ed137d751c1306ae2613cf672130b9021c43b2cccf54fd95020a": {
+   "id": "ordering__155_drop_pred",
+   "family": "ordering",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "bac9321be5f5b1136490237f7d1368f4c33213596f3881f944bb9ea3dbb3ae1a": {
+   "id": "ordering__160_drop_pred",
+   "family": "ordering",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "c7e06eb949f4f751eb2318a58cc2cdb2ddf84ab2b09323405a999a25c5577bc9": {
+   "id": "wphp__sinz_3_20",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 7
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "e26f3a92af3a660cc4df66730bfd1f0dfd88487d10026bb3c2d7afec718f8088": {
+   "id": "wphp__sinz_sat_3_20",
+   "family": "wphp",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "61c6be9a5c67e0b2d9f5e11004f1adf6e3e4e5a76780ba90252dfe41d8af04ae": {
+   "id": "wphp__sinz_3_116",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 9
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/manifest.json",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz|gunzip!61c6be9a5c67e0b2d9f5e11004f1adf6e3e4e5a76780ba90252dfe41d8af04ae"
+   ],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "5af3d056922f148313331ba57860c7c16856b053f7b310146b01d5d56172232c": {
+   "id": "wphp__totalizer_3_20",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "bb0473736e9d5022237c95ffba1b9cfafef1f7cd3ced589dd3c66f87a1b223a8": {
+   "id": "wphp__totalizer_sat_3_20",
+   "family": "wphp",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "9e013e9b215b0525846391d042c2af2d0e3973a34aa47205fbefd4c91480f324": {
+   "id": "wphp__totalizer_3_116",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "04860d491514b42d9034a8d17eb5f0f48721bc9c4c36d279780964be90d2f5b7": {
+   "id": "wphp__commander_2_20",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "55d78b64576839b28a08517c2ede06dd00b7bcf8fb5afc549d12a549078c5c61": {
+   "id": "wphp__commander_sat_2_20",
+   "family": "wphp",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "a31b0df09c2fed7fb9c7063fe52c4bad9a62d23ad71e239aff4ad0c66c8edca6": {
+   "id": "wphp__commander_2_116",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "538b925e132d27438dcbbdb498b83d5f63b5f7c9a079975bd2c9e168ffe1f566": {
+   "id": "wphp__order_3_20",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "911816c12c30f118e785c96fd26e1cc1528afaffb21b6b9d1e2d59245598083b": {
+   "id": "wphp__order_sat_3_20",
+   "family": "wphp",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "72a7a0a20451eaf64fe497d1ce5fc1bf63837c8c4691e669529f062b720a0bfa": {
+   "id": "wphp__order_3_116",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "6569c4fa40796063e24ee7a700dd4ea0facfe379dccb6e318abf5b2a329fbc55": {
+   "id": "wphp__bubble_2_20",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "88de49b48c900f9af1823e2c54e955f612d93f901dd2e8b7974a8ca47c080471": {
+   "id": "wphp__bubble_sat_2_20",
+   "family": "wphp",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "cf0ca05fd2832209b01f1183645e7e9b6f4206ade2963dc52b66d6a774f93051": {
+   "id": "wphp__bubble_2_116",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "23918d8c93ab0e1cc4fe997b8f1fb1d2676badb8d7898d0e15b49a5a77039aa6": {
+   "id": "wphp__adder_3_20",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "d4b3d4a1d16962500cdfdbb58411b6c48ddb60271271281d23448426adeb5fd2": {
+   "id": "wphp__adder_sat_3_20",
+   "family": "wphp",
+   "prior": "SAT",
+   "mentions": {
+    "lower": 6
+   },
+   "mention_files": [
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  },
+  "7da9005eef9cc559dd95a595c9de98b1c28cd5a6bb2eea563d3ccb648a4ae94d": {
+   "id": "wphp__adder_3_116",
+   "family": "wphp",
+   "prior": "UNSAT",
+   "mentions": {
+    "lower": 8
+   },
+   "mention_files": [
+    "experiments/results/ac10-miss-cells/run.jsonl",
+    "experiments/results/g22-01-aj5-witnesses/inventory.jsonl",
+    "experiments/results/h22-04-x253-scope/scope.json",
+    "experiments/results/i22-01-x253-table/table.csv",
+    "experiments/results/i22-01-x253-table/table.json",
+    "experiments/results/i22-06-aj5-uncorroborated/records.json",
+    "experiments/results/x253-heldout13/j3/run.json",
+    "experiments/results/x253-heldout13/j3/run.jsonl"
+   ],
+   "source_bytes": [],
+   "witness_shaped": [],
+   "usable": []
+  }
+ }
+}

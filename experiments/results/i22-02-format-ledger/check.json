@@ -1,0 +1,87 @@
+{
+ "summary": {
+  "records": 92,
+  "formats": {
+   "oracle-model-1": 81,
+   "oracle-cert-1": 9,
+   "oracle-cert-11": 2
+  },
+  "kinds": {
+   "model": 81,
+   "certificate": 11
+  },
+  "by_archive": {
+   "experiments/results/cnf-opus-dec16-review/ripple-replays.tar.gz": 8,
+   "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz": 80,
+   "experiments/results/g22-11-aj5-replication/bundles.tar.gz": 4
+  },
+  "distinct_witnesses": 53,
+  "inputs": 46,
+  "integrity": {
+   "witness_equals_scan_digest": 92,
+   "kind_equals_scan_kind": 92,
+   "scan_format_null": 92,
+   "cnf_sha256_equals_original": 92,
+   "source_member_equals_original": 92,
+   "certificates_with_proof": 9,
+   "models_with_proof": 0
+  },
+  "round_trip": {
+   "parsed_equal": true,
+   "reserialised_identical": true,
+   "second_pass_equal": true,
+   "ledger_sha256": "35184849d7328a0a34663e1a10a141cfccbecb0d8521acc6317d72611138ed57"
+  },
+  "review": {
+   "review_records": 92,
+   "ledger_records": 92,
+   "agree": {
+    "present": 92,
+    "format": 92,
+    "verdict": 92,
+    "witness": 92,
+    "proof": 92,
+    "source": 92
+   },
+   "review_keys_not_in_ledger": 0,
+   "disagreements": 0
+  },
+  "controls_ok": true,
+  "scan_preserved": {
+   "sha256": "5e89c34a39eb2f5426a9ff6ad5b4e2d88ae3479408fb4916f0ea640a85d45c2c",
+   "unchanged": true
+  },
+  "cause": "experiments/claude_h22_04_x253_scope.py main(): per-digest witness records built as dict(where, kind, proof, size, sha256) without format; candidates then read w.get(\"format\") = None"
+ },
+ "review_disagreements": [],
+ "controls": {
+  "format flipped (cert-11 -> cert-1 or reverse)": {
+   "rejected": true,
+   "reasons": [
+    "record differs: adder_chain__ripple_10_unsat_plain 8d0e247cab34fa009c64028c1d04659bcb230c536d59a06d213dd64e9de9bd00v7j.cert.json fields ['format']"
+   ]
+  },
+  "witness digest altered": {
+   "rejected": true,
+   "reasons": [
+    "record differs: adder_chain__ripple_10_sat_plain 37cfc1f46fb348cbc916465204196778a17dc1796dd7d9c845f6d55e2f08cabev7j.model.json fields ['witness_sha256']"
+   ]
+  },
+  "record dropped": {
+   "rejected": true,
+   "reasons": [
+    "key sets differ: 0 extra, 1 missing"
+   ]
+  },
+  "record duplicated": {
+   "rejected": true,
+   "reasons": [
+    "duplicate record key"
+   ]
+  },
+  "unchanged copy (positive control)": {
+   "rejected": false,
+   "reasons": []
+  }
+ }
+}

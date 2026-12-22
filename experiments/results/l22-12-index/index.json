@@ -1,10 +1,8 @@
 {
  "queue_pin": "ba35e9b0f",
  "rows": 12,
- "ready_for_review": 11,
- "incomplete": [
-  "L22-12"
- ],
+ "ready_for_review": 12,
+ "incomplete": [],
  "repository_only": [
   "L22-01",
   "L22-02",
@@ -16,7 +14,8 @@
   "L22-08",
   "L22-09",
   "L22-10",
-  "L22-11"
+  "L22-11",
+  "L22-12"
  ],
  "host_only": [],
  "depends_on_checkout_history": [
@@ -26,20 +25,9 @@
   "L22-11",
   "L22-12"
  ],
- "rerun_not_stated_byte_identical": [
-  "L22-12"
- ],
+ "rerun_not_stated_byte_identical": [],
  "all_paths_resolve": true,
- "unresolved": [
-  [
-   "L22-12",
-   "experiments/claude_l22_12_index.py"
-  ],
-  [
-   "L22-12",
-   "experiments/results/l22-12-index"
-  ]
- ],
+ "unresolved": [],
  "index": [
   {
    "id": "L22-01",
@@ -67,7 +55,7 @@
     "experiments/results/r19-02-low-load/runs.jsonl",
     "experiments/results/s19-02-quiet/runs.jsonl",
     "experiments/results/x251-php-table/w6/run.jsonl",
-    "glob:experiments/results/*.json (76829 tracked files)",
+    "glob:experiments/results/*.json (76830 tracked files)",
     "glob:experiments/results/*.jsonl (663 tracked files)"
    ],
    "result_commits": [
@@ -296,7 +284,7 @@
     "experiments/results/x251-php-table/w6/run.jsonl",
     "experiments/results/x255-canon-shape-first/w6/run.jsonl",
     "experiments/results/x260-lazy-split/w6/run.jsonl",
-    "glob:experiments/results/*.json (76829 tracked files)",
+    "glob:experiments/results/*.json (76830 tracked files)",
     "glob:experiments/results/*.jsonl (663 tracked files)"
    ],
    "result_commits": [
@@ -600,8 +588,8 @@
    "reads_git_state": [
     "claude_l22_12_index.py"
    ],
-   "status": "In progress",
-   "doc": null,
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-L22-12-index.md",
    "modules": [
     "experiments/claude_l22_12_index.py"
    ],
@@ -610,20 +598,23 @@
    ],
    "deposits": [],
    "dependencies": [],
-   "result_commits": [],
+   "result_commits": [
+    "8e2180e71 L22-12: pinned portable index of the L22 batch"
+   ],
    "mention_only_excluded": 1,
    "command": "python3 -m experiments.claude_l22_12_index\npython3 -m experiments.claude_l22_12_index verify",
    "limitations": [],
-   "rerun": "not stated",
+   "rerun": "byte-identical (stated in the doc)",
    "data": "repository only",
    "scratch_paths": [],
    "paths_resolve": {
-    "experiments/claude_l22_12_index.py": false,
-    "experiments/results/l22-12-index": false
+    "research/opus-results/2026-12-22-L22-12-index.md": true,
+    "experiments/claude_l22_12_index.py": true,
+    "experiments/results/l22-12-index": true
    },
-   "all_paths_resolve": false,
-   "incomplete": true
+   "all_paths_resolve": true,
+   "incomplete": false
   }
  ],
- "head": "03a216e50"
+ "head": "8e2180e71"
 }

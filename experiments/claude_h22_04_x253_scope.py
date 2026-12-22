@@ -361,5 +361,38 @@ def main(workers=4):
     print(json.dumps(dict(summary={k: v for k, v in summ.items() if k != 'files_with_any_hit'}, scan_boundaries=bounds, tests=t), indent=1))
 
 
+def bare():
+    """Addendum (no rescan): bare proofs -- a source plus a raw RUP proof without an oracle certificate wrapper, which
+    the witness rule above (a JSON with format oracle-*) cannot see. Read from scope.json and the tracked dec16-noon
+    proofs/ directory with its review check record (proof-checks.json); no project verifier can replay them as they are."""
+    sc = json.loads((OUT / 'scope.json').read_text())
+    st = {r['id']: r['status'] for r in sc['rows']}
+    ids = x253()
+    byid = {v: k for k, v in ids.items()}
+    aj5 = {}
+    for l in open(R / 'aj5-hashseed-audit/run.jsonl'):
+        r = json.loads(l)
+        for a in ('v7k23r2', 'v7k23'):
+            if r[a]['result'] == 'certified':
+                aj5.setdefault(r['id'], set()).add(r[a]['answer'])
+    d = R / 'cnf-opus-dec16-noon'
+    rows = []
+    for c in json.loads((d / 'proof-checks.json').read_text()):
+        b = (d / 'proofs' / f"{c['id']}.cnf").read_bytes()
+        rows.append(dict(id=c['id'], cnf_equals_original=hashlib.sha256(b).hexdigest() == byid[c['id']] == c['sha256'],
+                         proof=f"proofs/{c['id']}.rup.gz", review_check=dict(positive=c['positive'], sat_control_rejected=c['sat_control_rejected'],
+                                                                          bare_empty_rejected=c['bare_empty_rejected']),
+                         scan_status=st[c['id']], only_bare=st[c['id']] != 'complete',
+                         aj5_reported=sorted(map(str, aj5[c['id']])) if c['id'] in aj5 else None))
+    out = dict(bare_proofs=len(rows), sources_with_only_a_bare_proof=[r['id'] for r in rows if r['only_bare']],
+               of_which_aj5_reported=[r['id'] for r in rows if r['only_bare'] and r['aj5_reported']],
+               checker='the review\'s own RUP check (cnf-opus-dec16-noon/random_proofs.py), not an unchanged project verifier', rows=rows)
+    (OUT / 'bare.json').write_text(json.dumps(out, indent=1) + '\n')
+    print(json.dumps({k: v for k, v in out.items() if k != 'rows'}, indent=1))
+
+
 if __name__ == '__main__':
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
+    if sys.argv[1:] == ['bare']:
+        bare()
+    else:
+        main(int(sys.argv[1]) if len(sys.argv) > 1 else 4)

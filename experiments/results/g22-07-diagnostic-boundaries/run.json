@@ -1,0 +1,558 @@
+{
+ "summary": {
+  "fixtures": 24,
+  "strict_matches_intended": 24,
+  "f21_02_mislabels": [
+   "exit 0 without output",
+   "exit 1 without output",
+   "rejection with Traceback word on stderr",
+   "sys.exit with message",
+   "stderr message, exit 1",
+   "unconventional exit 3",
+   "invalid invocation: missing script",
+   "invalid invocation: bad option"
+  ],
+  "process_failures_f21_02_calls_rejection": [
+   "exit 1 without output",
+   "sys.exit with message",
+   "stderr message, exit 1",
+   "unconventional exit 3",
+   "invalid invocation: missing script",
+   "invalid invocation: bad option"
+  ],
+  "rejections_f21_02_calls_crash": [
+   "rejection with Traceback word on stderr"
+  ],
+  "accepted_without_verdict": [
+   "exit 0 without output"
+  ]
+ },
+ "rows": [
+  {
+   "fixture": "accept v11-style",
+   "intended": "accepted",
+   "f21_02": {
+    "outcome": "accepted",
+    "detail": "ACCEPT",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "accepted",
+    "detail": "ACCEPT"
+   },
+   "raw": {
+    "exit": 0,
+    "killed": false,
+    "stdout_last": "ACCEPT",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "accept model-style",
+   "intended": "accepted",
+   "f21_02": {
+    "outcome": "accepted",
+    "detail": "None",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "accepted",
+    "detail": "None"
+   },
+   "raw": {
+    "exit": 0,
+    "killed": false,
+    "stdout_last": "None",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "exit 0 without output",
+   "intended": "process failure",
+   "f21_02": {
+    "outcome": "accepted",
+    "detail": "",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "process failure",
+    "detail": "exit 0 without the acceptance line ('')"
+   },
+   "raw": {
+    "exit": 0,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "exit 1 without output",
+   "intended": "process failure",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "process failure",
+    "detail": "exit 1 without a verdict line"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "rejection v11-style",
+   "intended": "semantic rejection",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "REJECT: step 3 not RUP",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "semantic rejection",
+    "detail": "REJECT: step 3 not RUP"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "REJECT: step 3 not RUP",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "rejection model-style",
+   "intended": "semantic rejection",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "clause 3 falsified",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "semantic rejection",
+    "detail": "clause 3 falsified"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "clause 3 falsified",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "rejection naming Traceback on stdout",
+   "intended": "semantic rejection",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "REJECT: Traceback of step 3 is not a resolution chain",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "semantic rejection",
+    "detail": "REJECT: Traceback of step 3 is not a resolution chain"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "REJECT: Traceback of step 3 is not a resolution chain",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "rejection with Traceback word on stderr",
+   "intended": "semantic rejection",
+   "f21_02": {
+    "outcome": "checker crash",
+    "detail": "note: Traceback field ignored",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "semantic rejection",
+    "detail": "REJECT: step 3 not RUP"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "REJECT: step 3 not RUP",
+    "stderr_last": "note: Traceback field ignored"
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "exception",
+   "intended": "checker crash",
+   "f21_02": {
+    "outcome": "checker crash",
+    "detail": "RuntimeError: fixture exception",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "checker crash",
+    "detail": "RuntimeError: fixture exception"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": "RuntimeError: fixture exception"
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "exception after a REJECT line",
+   "intended": "checker crash",
+   "f21_02": {
+    "outcome": "checker crash",
+    "detail": "ValueError: late failure",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "checker crash",
+    "detail": "ValueError: late failure"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "REJECT: partial",
+    "stderr_last": "ValueError: late failure"
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "sys.exit with message",
+   "intended": "process failure",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "fatal: cannot read proof",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "process failure",
+    "detail": "exit 1 without a verdict line (stderr: 'fatal: cannot read proof')"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": "fatal: cannot read proof"
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "stderr message, exit 1",
+   "intended": "process failure",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "cannot open input",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "process failure",
+    "detail": "exit 1 without a verdict line (stderr: 'cannot open input')"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": "cannot open input"
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "unconventional exit 3",
+   "intended": "process failure",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "process failure",
+    "detail": "exit 3"
+   },
+   "raw": {
+    "exit": 3,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "invalid invocation: missing script",
+   "intended": "invalid invocation",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "/usr/local/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "invalid invocation",
+    "detail": "/usr/local/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Pytho"
+   },
+   "raw": {
+    "exit": 2,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": "/usr/local/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/"
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "invalid invocation: bad option",
+   "intended": "invalid invocation",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "Try `python -h' for more information.",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "invalid invocation",
+    "detail": "Unknown option: -Z\nusage: /usr/local/Cellar/python@3.15/3.15.1/Frameworks/Python.framework/Versions/3.15/Resources/Pytho"
+   },
+   "raw": {
+    "exit": 2,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": "Try `python -h' for more information."
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": true,
+   "strict_ok": true
+  },
+  {
+   "fixture": "invalid invocation: missing executable",
+   "intended": "invalid invocation",
+   "f21_02": {
+    "outcome": "exception escaped check_once",
+    "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/nonexistent/g22-07/python'",
+    "launches": null
+   },
+   "strict": {
+    "outcome": "invalid invocation",
+    "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/nonexistent/g22-07/python'"
+   },
+   "raw": {
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "signal SIGABRT",
+   "intended": "signal",
+   "f21_02": {
+    "outcome": "signal",
+    "detail": "terminated by signal 6",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "signal",
+    "detail": "signal 6"
+   },
+   "raw": {
+    "exit": -6,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "signal SIGSEGV",
+   "intended": "signal",
+   "f21_02": {
+    "outcome": "signal",
+    "detail": "terminated by signal 11",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "signal",
+    "detail": "signal 11"
+   },
+   "raw": {
+    "exit": -11,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "signal SIGTERM",
+   "intended": "signal",
+   "f21_02": {
+    "outcome": "signal",
+    "detail": "terminated by signal 15",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "signal",
+    "detail": "signal 15"
+   },
+   "raw": {
+    "exit": -15,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "timeout",
+   "intended": "timeout",
+   "f21_02": {
+    "outcome": "timeout",
+    "detail": "killed at 0.5 s",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "timeout",
+    "detail": "killed at the deadline"
+   },
+   "raw": {
+    "exit": -9,
+    "killed": true,
+    "stdout_last": "",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "verify_model: valid model",
+   "intended": "accepted",
+   "f21_02": {
+    "outcome": "accepted",
+    "detail": "None",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "accepted",
+    "detail": "None"
+   },
+   "raw": {
+    "exit": 0,
+    "killed": false,
+    "stdout_last": "None",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "verify_model: falsified clause",
+   "intended": "semantic rejection",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "clause 2 falsified",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "semantic rejection",
+    "detail": "clause 2 falsified"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "clause 2 falsified",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "verify_model: wrong cnf hash",
+   "intended": "semantic rejection",
+   "f21_02": {
+    "outcome": "checker rejection",
+    "detail": "cnf hash mismatch",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "semantic rejection",
+    "detail": "cnf hash mismatch"
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "cnf hash mismatch",
+    "stderr_last": ""
+   },
+   "f21_02_counts_as_rejection": true,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  },
+  {
+   "fixture": "v11: JSON that is not a certificate",
+   "intended": "checker crash",
+   "f21_02": {
+    "outcome": "checker crash",
+    "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmp66kcpgly/x.cnf'",
+    "launches": 1
+   },
+   "strict": {
+    "outcome": "checker crash",
+    "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmp66kcpgly/x."
+   },
+   "raw": {
+    "exit": 1,
+    "killed": false,
+    "stdout_last": "",
+    "stderr_last": "FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/7b/wbkld299357cwdmv1ywhzytr000"
+   },
+   "f21_02_counts_as_rejection": false,
+   "f21_02_mislabel": false,
+   "strict_ok": true
+  }
+ ]
+}

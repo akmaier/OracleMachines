@@ -1,0 +1,942 @@
+{
+ "summary": {
+  "copies": 16,
+  "wrapper_failures": [
+   "experiments/claude_d21_14_deposit_portability.py",
+   "experiments/claude_h22_11_x253_portable.py",
+   "experiments/results/aj5-hashseed-audit/run.jsonl",
+   "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "experiments/results/g22-11-aj5-replication/deposit.json",
+   "experiments/results/x253-heldout13/j3/run.jsonl"
+  ],
+  "table": {
+   "full copy": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "3/3",
+     "raw": 12,
+     "defensible": 9,
+     "causes": {
+      "digest mismatch": 9,
+      "missing proof": 3
+     }
+    }
+   },
+   "experiments/claude_h22_11_x253_portable.py": null,
+   "experiments/claude_d21_14_deposit_portability.py": null,
+   "experiments/results/g22-11-aj5-replication/deposit.json": null,
+   "experiments/results/g22-11-aj5-replication/bundles.tar.gz": null,
+   "experiments/results/x253-heldout13/j3/run.jsonl": null,
+   "experiments/results/aj5-hashseed-audit/run.jsonl": null,
+   "verifier/verify_model.py": {
+    "model": {
+     "pos": "0/1",
+     "raw": 3,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate_v4.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate_v6.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate_v7.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate_v8.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate_v9.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate_v10.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "verifier/verify_certificate_v11.py": {
+    "model": {
+     "pos": "1/1",
+     "raw": 3,
+     "defensible": 3,
+     "causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "pos": "0/3",
+     "raw": 12,
+     "defensible": 0,
+     "causes": {
+      "unavailable checker": 12
+     }
+    }
+   }
+  },
+  "full_copy": {
+   "raw": 15,
+   "defensible": 12
+  },
+  "omissions": {
+   "copies_completed": 9,
+   "raw": 135,
+   "defensible": 24,
+   "model": {
+    "raw": 27,
+    "defensible": 24
+   },
+   "cert": {
+    "raw": 108,
+    "defensible": 0
+   }
+  },
+  "causes_all_completed": {
+   "cert / digest mismatch": 9,
+   "cert / missing proof": 3,
+   "cert / unavailable checker": 108,
+   "model / digest mismatch": 27,
+   "model / unavailable checker": 3
+  },
+  "explicit_invalid_proof_negatives": 0,
+  "stored_records": {
+   "n": 150,
+   "agree_with_full_capture": 138,
+   "undecided_or_different": 12,
+   "undecided_by": {
+    "unavailable checker -> None": 12
+   }
+  },
+  "stored_cannot_establish": [
+   "that a rejection was the only stdout line: J22-10 keeps the last line only, so all digest-mismatch rejections are consistent but unconfirmed (K22-01)",
+   "the cause of a failure whose stderr tail (100 characters) has lost the exception name or path, listed under undecided",
+   "which positive and which negative ran against the same checker files: H22-11 / I22-11 store no per-call checker path or digest; the pairing here rests on the copy layout rebuilt by J22-10 / K22-01",
+   "rejection of a logically invalid proof: every explicit rejection is a cnf hash mismatch, decided before the proof is read (verify_certificate.verify and verify_model.verify check the digest first); no control supplies a bound source with an invalid proof",
+   "I22-11 stored only outcome classes and changed-control counts per omission, no diagnostics at all"
+  ]
+ },
+ "copies": [
+  {
+   "copy": "full copy",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 3,
+     "positive_failure_causes": {},
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "digest mismatch": 9,
+      "missing proof": 3
+     },
+     "by_control": {
+      "omitted proof": {
+       "missing proof": 3
+      },
+      "swapped source": {
+       "digest mismatch": 9
+      }
+     },
+     "defensible_total": 9,
+     "stored_causes": {
+      "digest mismatch": 9,
+      "missing proof": 3
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 12
+  },
+  {
+   "copy": "experiments/claude_h22_11_x253_portable.py",
+   "check_completed": false,
+   "wrapper_failure": true,
+   "error": "ModuleNotFoundError(\"No module named 'experiments.claude_h22_11_x253_portable'\", name='experiments.claude_h22_11_x253_portable')",
+   "per_checker": null
+  },
+  {
+   "copy": "experiments/claude_d21_14_deposit_portability.py",
+   "check_completed": false,
+   "wrapper_failure": true,
+   "error": "ModuleNotFoundError(\"No module named 'experiments.claude_d21_14_deposit_portability'\", name='experiments.claude_d21_14_deposit_portability')",
+   "per_checker": null
+  },
+  {
+   "copy": "experiments/results/g22-11-aj5-replication/deposit.json",
+   "check_completed": false,
+   "wrapper_failure": true,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "per_checker": null
+  },
+  {
+   "copy": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "check_completed": false,
+   "wrapper_failure": true,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "per_checker": null
+  },
+  {
+   "copy": "experiments/results/x253-heldout13/j3/run.jsonl",
+   "check_completed": false,
+   "wrapper_failure": true,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "per_checker": null
+  },
+  {
+   "copy": "experiments/results/aj5-hashseed-audit/run.jsonl",
+   "check_completed": false,
+   "wrapper_failure": true,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "per_checker": null
+  },
+  {
+   "copy": "verifier/verify_model.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 1
+     },
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "unavailable checker": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "unavailable checker": 3
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 0
+  },
+  {
+   "copy": "verifier/verify_certificate.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  },
+  {
+   "copy": "verifier/verify_certificate_v4.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  },
+  {
+   "copy": "verifier/verify_certificate_v6.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  },
+  {
+   "copy": "verifier/verify_certificate_v7.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  },
+  {
+   "copy": "verifier/verify_certificate_v8.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  },
+  {
+   "copy": "verifier/verify_certificate_v9.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  },
+  {
+   "copy": "verifier/verify_certificate_v10.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "unavailable checker": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "check_completed": true,
+   "wrapper_failure": false,
+   "per_checker": {
+    "model": {
+     "positives": 1,
+     "positives_accepted": 1,
+     "positive_failure_causes": {},
+     "negatives": 3,
+     "raw_total": 3,
+     "causes": {
+      "digest mismatch": 3
+     },
+     "by_control": {
+      "swapped source": {
+       "digest mismatch": 3
+      }
+     },
+     "defensible_total": 3,
+     "stored_causes": {
+      "digest mismatch": 3
+     }
+    },
+    "cert": {
+     "positives": 3,
+     "positives_accepted": 0,
+     "positive_failure_causes": {
+      "unavailable checker": 3
+     },
+     "negatives": 12,
+     "raw_total": 12,
+     "causes": {
+      "unavailable checker": 12
+     },
+     "by_control": {
+      "omitted proof": {
+       "unavailable checker": 3
+      },
+      "swapped source": {
+       "unavailable checker": 9
+      }
+     },
+     "defensible_total": 0,
+     "stored_causes": {
+      "None": 12
+     }
+    }
+   },
+   "raw_total": 15,
+   "defensible_total": 3
+  }
+ ],
+ "undecided": [
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__164_15",
+   "source_from": "random3__200_0",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__164_15",
+   "source_from": "random3__200_22",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__164_15",
+   "source_from": "random3__200_24",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "omitted proof",
+   "witness": "random3__164_15",
+   "source_from": null,
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__200_22",
+   "source_from": "random3__200_0",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__200_22",
+   "source_from": "random3__164_15",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__200_22",
+   "source_from": "random3__200_24",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "omitted proof",
+   "witness": "random3__200_22",
+   "source_from": null,
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__200_24",
+   "source_from": "random3__200_0",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__200_24",
+   "source_from": "random3__164_15",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "swapped source",
+   "witness": "random3__200_24",
+   "source_from": "random3__200_22",
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "kind": "cert",
+   "control": "omitted proof",
+   "witness": "random3__200_24",
+   "source_from": null,
+   "full_capture": "unavailable checker",
+   "stored": null,
+   "stored_err_tail": "<tmp>/c15/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+   "stored_last": ""
+  }
+ ]
+}

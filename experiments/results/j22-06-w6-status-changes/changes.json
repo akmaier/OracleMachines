@@ -1,0 +1,1169 @@
+{
+ "summary": {
+  "inputs": {
+   "02403": {
+    "name": "sat_400_4_0",
+    "sha256": "5b8fd609ce6e4c3ee7d3f1107d8dd5c96dcc3c5666f5b41200e39cc74bd74a9c",
+    "first_cells": {
+     "X255": "neither",
+     "X260": "reference only"
+    },
+    "reference_first_changes": true,
+    "reference_first_changes_strict": true,
+    "certified_over_cap": [],
+    "checker_fields": [],
+    "source_bytes": 1,
+    "witnesses": 1,
+    "distinct_witness_digests": 1,
+    "index_producers": [],
+    "witness_bound_to_a_w6_trial": false
+   },
+   "02871": {
+    "name": "wphp_order_sat_4_64",
+    "sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+    "first_cells": {
+     "X255": "neither",
+     "X260": "both"
+    },
+    "reference_first_changes": true,
+    "reference_first_changes_strict": true,
+    "certified_over_cap": [],
+    "checker_fields": [],
+    "source_bytes": 1,
+    "witnesses": 2,
+    "distinct_witness_digests": 2,
+    "index_producers": [
+     "D17-02 02871__v7k25",
+     "S19-02 02871__v7k23",
+     "S19-02 02871__v7k25",
+     "S19-07 02871__v7k25",
+     "S19-07 02871__v7k27",
+     "T19-24-S19-07 02871__v7k25",
+     "T19-24-S19-07 02871__v7k27"
+    ],
+    "witness_bound_to_a_w6_trial": false
+   },
+   "02535": {
+    "name": "wphp_subset_sat_5_4",
+    "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+    "first_cells": {
+     "X255": "both",
+     "X260": "both"
+    },
+    "reference_first_changes": false,
+    "reference_first_changes_strict": true,
+    "certified_over_cap": [
+     [
+      "X255",
+      "first",
+      "v7k17",
+      10.014
+     ]
+    ],
+    "checker_fields": [],
+    "source_bytes": 0,
+    "witnesses": 0,
+    "distinct_witness_digests": 0,
+    "index_producers": [],
+    "witness_bound_to_a_w6_trial": false
+   },
+   "02798": {
+    "name": "wphp_bubble_3_64",
+    "sha256": "fd052689fb6d4191257246327ffe84f0014aeb9050fc1b87a1357fac4140a6ac",
+    "first_cells": {
+     "X255": "reference only",
+     "X260": "both"
+    },
+    "reference_first_changes": false,
+    "reference_first_changes_strict": false,
+    "certified_over_cap": [],
+    "checker_fields": [],
+    "source_bytes": 1,
+    "witnesses": 2,
+    "distinct_witness_digests": 2,
+    "index_producers": [
+     "S19-02 02798__v7k23",
+     "S19-02 02798__v7k23t",
+     "S19-02 02798__v7k25"
+    ],
+    "witness_bound_to_a_w6_trial": false
+   },
+   "02804": {
+    "name": "wphp_bubble_4_32",
+    "sha256": "c7b6e3e1d52b26bea4e19260ddef344d52a446b443c0b57e44164a842fd3e4bd",
+    "first_cells": {
+     "X255": "reference only",
+     "X260": "both"
+    },
+    "reference_first_changes": false,
+    "reference_first_changes_strict": false,
+    "certified_over_cap": [],
+    "checker_fields": [],
+    "source_bytes": 0,
+    "witnesses": 0,
+    "distinct_witness_digests": 0,
+    "index_producers": [],
+    "witness_bound_to_a_w6_trial": false
+   }
+  },
+  "scanned_files": 101113,
+  "scan_errors": 0,
+  "X259": "unknown: W6 run stopped after 1,120 of 3,500 sources, partial log deleted; no rows enter this audit",
+  "X259_w6_directory_present": false
+ },
+ "inputs": {
+  "02403": {
+   "sha256": "5b8fd609ce6e4c3ee7d3f1107d8dd5c96dcc3c5666f5b41200e39cc74bd74a9c",
+   "trials": [
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x260_lazy_split",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "probsat",
+     "cpu": 0.79,
+     "answer": true
+    },
+    {
+     "ledger": "X260",
+     "trial": "repeat 0",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x260_lazy_split",
+     "digest_binding": "by id via X260 run.jsonl (replay row has no digest)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "probsat",
+     "cpu": 0.767,
+     "answer": true
+    },
+    {
+     "ledger": "X260",
+     "trial": "repeat 0",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "by id via X260 run.jsonl (replay row has no digest)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "probsat",
+     "cpu": 0.776,
+     "answer": true
+    },
+    {
+     "ledger": "X260",
+     "trial": "repeat 1",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x260_lazy_split",
+     "digest_binding": "by id via X260 run.jsonl (replay row has no digest)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "probsat",
+     "cpu": 0.755,
+     "answer": true
+    },
+    {
+     "ledger": "X260",
+     "trial": "repeat 1",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "by id via X260 run.jsonl (replay row has no digest)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "probsat",
+     "cpu": 0.768,
+     "answer": true
+    }
+   ],
+   "first_cells": {
+    "X255": "neither",
+    "X260": "reference only"
+   },
+   "outcomes_by_rule": {
+    "recorded": {
+     "v7k18a": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       false,
+       true,
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       true,
+       true,
+       true
+      ]
+     }
+    },
+    "strict": {
+     "v7k18a": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       false,
+       true,
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       true,
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "reference_first_changes": true,
+   "reference_first_changes_strict": true,
+   "checker_fields": [],
+   "certified_over_cap": [],
+   "retained": {
+    "source_bytes": [
+     "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz!02403.cnf"
+    ],
+    "witnesses": [
+     {
+      "where": "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz!02403__v7k.model.json",
+      "kind": "model",
+      "proof": null,
+      "size": 2151,
+      "sha256": "700dfe172f088ff721fe6a583846e5d39c01e53c79e069647a8bba1264517bf0",
+      "index_records": [],
+      "names_w6_trial": false
+     }
+    ],
+    "distinct_witness_digests": 1,
+    "mentions": 26,
+    "mention_files": [
+     "experiments/results/aa1-w6-transfer/run.jsonl",
+     "experiments/results/af3-hall-seeds/run.json",
+     "experiments/results/ag1-complement-ledger/ledger.jsonl",
+     "experiments/results/cnf-opus-dec14-review/w6-audit.json",
+     "experiments/results/cnf-opus-dec16-noon/audit.json",
+     "experiments/results/cnf-opus-dec20-review/audit.json",
+     "experiments/results/d21-10-x251-misses/run.json",
+     "experiments/results/h22-03-x251-misses/misses.json",
+     "experiments/results/x149-v7k-w6/run.jsonl",
+     "experiments/results/x171-v7k10-w6/run.jsonl",
+     "experiments/results/x175-v7k11/w6/run.jsonl",
+     "experiments/results/x194-w6/run.jsonl",
+     "experiments/results/x201-v7k12/w6/run.jsonl",
+     "experiments/results/x21-open-census/run.json",
+     "experiments/results/x214-v7k14/w6/run.jsonl",
+     "experiments/results/x227-v7k16/w6/run.jsonl",
+     "experiments/results/x232-bubble-pre/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/b/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/w6/run.jsonl",
+     "experiments/results/x248-gate-slice/w6/run.jsonl",
+     "experiments/results/x251-php-table/w6/run.jsonl",
+     "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+     "experiments/results/x260-lazy-split/w6/run.jsonl",
+     "experiments/results/y3-identity-join/sources.jsonl",
+     "experiments/results/y3-identity-join/x105-joined.jsonl",
+     "experiments/results/y4-complement/run.jsonl"
+    ],
+    "in_i22_05_index": false,
+    "index_label": null,
+    "index_producers": [],
+    "witness_bound_to_a_w6_trial": false
+   }
+  },
+  "02871": {
+   "sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "trials": [
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x260_lazy_split",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 8.399,
+     "answer": true
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "pair_first_pair",
+     "cpu": 8.378,
+     "answer": true
+    }
+   ],
+   "first_cells": {
+    "X255": "neither",
+    "X260": "both"
+   },
+   "outcomes_by_rule": {
+    "recorded": {
+     "v7k18a": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       true
+      ]
+     }
+    },
+    "strict": {
+     "v7k18a": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       true
+      ]
+     }
+    }
+   },
+   "reference_first_changes": true,
+   "reference_first_changes_strict": true,
+   "checker_fields": [],
+   "certified_over_cap": [],
+   "retained": {
+    "source_bytes": [
+     "experiments/results/d21-01-deposit/objects.tar.gz!e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585"
+    ],
+    "witnesses": [
+     {
+      "where": "experiments/results/d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0",
+      "kind": "model",
+      "proof": null,
+      "size": 232009,
+      "sha256": "8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0",
+      "index_records": [
+       {
+        "evidence": "F21-04 / D20",
+        "run": "D17-02",
+        "call": "02871__v7k25",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 (D17-02 replay)",
+        "result": "accepted (E21-11 fresh)"
+       },
+       {
+        "evidence": "F21-04 / D20",
+        "run": "S19-02",
+        "call": "02871__v7k23",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 (D17-02 module via T19-24 stage d1702)",
+        "result": "accepted (E21-11 fresh)"
+       },
+       {
+        "evidence": "F21-04 / D20",
+        "run": "S19-02",
+        "call": "02871__v7k25",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 (D17-02 module via T19-24 stage d1702)",
+        "result": "accepted (E21-11 fresh)"
+       },
+       {
+        "evidence": "F21-04 / D20",
+        "run": "S19-07",
+        "call": "02871__v7k25",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 / verify_model (x207 replay)",
+        "result": "accepted (E21-11 fresh)"
+       },
+       {
+        "evidence": "F21-04 / D20",
+        "run": "T19-24-S19-07",
+        "call": "02871__v7k25",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 / verify_model (x207 replay)",
+        "result": "accepted (E21-11 fresh)"
+       }
+      ],
+      "names_w6_trial": false
+     },
+     {
+      "where": "experiments/results/d21-01-deposit/objects.tar.gz!c5d595945914ce42adf0ee9e787c6b552fb0b82db171992acfe8bca04fa8583c",
+      "kind": "model",
+      "proof": null,
+      "size": 232012,
+      "sha256": "c5d595945914ce42adf0ee9e787c6b552fb0b82db171992acfe8bca04fa8583c",
+      "index_records": [
+       {
+        "evidence": "F21-04 / D20",
+        "run": "S19-07",
+        "call": "02871__v7k27",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 / verify_model (x207 replay)",
+        "result": "accepted (E21-11 fresh)"
+       },
+       {
+        "evidence": "F21-04 / D20",
+        "run": "T19-24-S19-07",
+        "call": "02871__v7k27",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 / verify_model (x207 replay)",
+        "result": "accepted (E21-11 fresh)"
+       }
+      ],
+      "names_w6_trial": false
+     }
+    ],
+    "distinct_witness_digests": 2,
+    "mentions": 41,
+    "mention_files": [
+     "experiments/results/aa1-w6-transfer/run.jsonl",
+     "experiments/results/ag1-complement-ledger/ledger.jsonl",
+     "experiments/results/cnf-opus-dec16-noon/audit.json",
+     "experiments/results/cnf-opus-dec20-review/audit.json",
+     "experiments/results/cnf-opus-dec21-review/replayed.json",
+     "experiments/results/d20-01-inventory/inventory.json",
+     "experiments/results/d20-05-replay-index/index.json",
+     "experiments/results/d20-10-t1924-links/run.json",
+     "experiments/results/d21-01-deposit/manifest.json",
+     "experiments/results/d21-07-cache-keys/crosswalk.json",
+     "experiments/results/d21-10-x251-misses/run.json",
+     "experiments/results/e21-05-originals-w6/run.json",
+     "experiments/results/e21-06-evidence-ledger/ledger.json",
+     "experiments/results/f21-04-original-inventory/inventory.json",
+     "experiments/results/f21-05-full-membership/members.json",
+     "experiments/results/g22-10-first-hashing/run.json",
+     "experiments/results/h22-01-execution-digests/ledger.json",
+     "experiments/results/h22-02-crosswalk/crosswalk.json",
+     "experiments/results/h22-03-x251-misses/misses.json",
+     "experiments/results/i22-05-aggregate-index/index.csv",
+     "experiments/results/i22-05-aggregate-index/index.json",
+     "experiments/results/i22-10-role-sets/role-sets.json",
+     "experiments/results/k20-20-exit-records/runs.jsonl",
+     "experiments/results/x1-one-clock/run.jsonl",
+     "experiments/results/x149-v7k-w6/run.jsonl",
+     "experiments/results/x171-v7k10-w6/run.jsonl",
+     "experiments/results/x175-v7k11/w6/run.jsonl",
+     "experiments/results/x191-tree-decline/run.jsonl",
+     "experiments/results/x194-w6/run.jsonl",
+     "experiments/results/x201-v7k12/w6/run.jsonl",
+     "experiments/results/x214-v7k14/w6/run.jsonl",
+     "experiments/results/x227-v7k16/w6/run.jsonl",
+     "experiments/results/x232-bubble-pre/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/b/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/w6/run.jsonl",
+     "experiments/results/x248-gate-slice/w6/run.jsonl",
+     "experiments/results/x251-php-table/w6/run.jsonl",
+     "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+     "experiments/results/x260-lazy-split/w6/run.jsonl",
+     "experiments/results/y3-identity-join/sources.jsonl",
+     "experiments/results/y3-identity-join/x105-joined.jsonl"
+    ],
+    "in_i22_05_index": true,
+    "index_label": "SAT",
+    "index_producers": [
+     "D17-02 02871__v7k25",
+     "S19-02 02871__v7k23",
+     "S19-02 02871__v7k25",
+     "S19-07 02871__v7k25",
+     "S19-07 02871__v7k27",
+     "T19-24-S19-07 02871__v7k25",
+     "T19-24-S19-07 02871__v7k27"
+    ],
+    "witness_bound_to_a_w6_trial": false
+   }
+  },
+  "02535": {
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "trials": [
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.92,
+     "answer": true
+    },
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 10.014,
+     "answer": true
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x260_lazy_split",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.683,
+     "answer": true
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.689,
+     "answer": true
+    }
+   ],
+   "first_cells": {
+    "X255": "both",
+    "X260": "both"
+   },
+   "outcomes_by_rule": {
+    "recorded": {
+     "v7k18a": {
+      "X255": [
+       true
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       true
+      ],
+      "X260": [
+       true
+      ]
+     }
+    },
+    "strict": {
+     "v7k18a": {
+      "X255": [
+       true
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       false
+      ],
+      "X260": [
+       true
+      ]
+     }
+    }
+   },
+   "reference_first_changes": false,
+   "reference_first_changes_strict": true,
+   "checker_fields": [],
+   "certified_over_cap": [
+    [
+     "X255",
+     "first",
+     "v7k17",
+     10.014
+    ]
+   ],
+   "retained": {
+    "source_bytes": [],
+    "witnesses": [],
+    "distinct_witness_digests": 0,
+    "mentions": 24,
+    "mention_files": [
+     "experiments/results/aa1-w6-transfer/run.jsonl",
+     "experiments/results/ag1-complement-ledger/ledger.jsonl",
+     "experiments/results/cnf-opus-dec16-noon/audit.json",
+     "experiments/results/cnf-opus-dec20-review/audit.json",
+     "experiments/results/d21-10-x251-misses/run.json",
+     "experiments/results/h22-03-x251-misses/misses.json",
+     "experiments/results/x1-one-clock/run.jsonl",
+     "experiments/results/x149-v7k-w6/run.jsonl",
+     "experiments/results/x171-v7k10-w6/run.jsonl",
+     "experiments/results/x175-v7k11/w6/run.jsonl",
+     "experiments/results/x191-tree-decline/run.jsonl",
+     "experiments/results/x194-w6/run.jsonl",
+     "experiments/results/x201-v7k12/w6/run.jsonl",
+     "experiments/results/x214-v7k14/w6/run.jsonl",
+     "experiments/results/x227-v7k16/w6/run.jsonl",
+     "experiments/results/x232-bubble-pre/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/b/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/w6/run.jsonl",
+     "experiments/results/x248-gate-slice/w6/run.jsonl",
+     "experiments/results/x251-php-table/w6/run.jsonl",
+     "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+     "experiments/results/x260-lazy-split/w6/run.jsonl",
+     "experiments/results/y3-identity-join/sources.jsonl",
+     "experiments/results/y3-identity-join/x105-joined.jsonl"
+    ],
+    "in_i22_05_index": false,
+    "index_label": null,
+    "index_producers": [],
+    "witness_bound_to_a_w6_trial": false
+   }
+  },
+  "02798": {
+   "sha256": "fd052689fb6d4191257246327ffe84f0014aeb9050fc1b87a1357fac4140a6ac",
+   "trials": [
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 8.857,
+     "answer": false
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 0",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 0,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 0",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 8.25,
+     "answer": false
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 1",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 1,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 1",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 8.061,
+     "answer": false
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x260_lazy_split",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 8.485,
+     "answer": false
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 8.103,
+     "answer": false
+    }
+   ],
+   "first_cells": {
+    "X255": "reference only",
+    "X260": "both"
+   },
+   "outcomes_by_rule": {
+    "recorded": {
+     "v7k18a": {
+      "X255": [
+       false,
+       false,
+       false
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       true,
+       true,
+       true
+      ],
+      "X260": [
+       true
+      ]
+     }
+    },
+    "strict": {
+     "v7k18a": {
+      "X255": [
+       false,
+       false,
+       false
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       true,
+       true,
+       true
+      ],
+      "X260": [
+       true
+      ]
+     }
+    }
+   },
+   "reference_first_changes": false,
+   "reference_first_changes_strict": false,
+   "checker_fields": [],
+   "certified_over_cap": [],
+   "retained": {
+    "source_bytes": [
+     "experiments/results/w44-bubble-proof/certs/bubble_3_64.cnf"
+    ],
+    "witnesses": [
+     {
+      "where": "experiments/results/d21-01-deposit/objects.tar.gz!86e70cb9519cbc65693567a69f1219863f3f567ec74dc3dcac02f1950974efee",
+      "kind": "certificate",
+      "proof": null,
+      "size": 3065633,
+      "sha256": "86e70cb9519cbc65693567a69f1219863f3f567ec74dc3dcac02f1950974efee",
+      "index_records": [
+       {
+        "evidence": "F21-04 / D20",
+        "run": "S19-02",
+        "call": "02798__v7k23",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 (D17-02 module via T19-24 stage d1702)",
+        "result": "accepted (E21-11 fresh)"
+       },
+       {
+        "evidence": "F21-04 / D20",
+        "run": "S19-02",
+        "call": "02798__v7k23t",
+        "status": "success",
+        "timeout": false,
+        "verifier": "v11 (D17-02 module via T19-24 stage d1702)",
+        "result": "accepted (E21-11 fresh)"
+       },
+       {
+        "evidence": "F21-04 / D20",
+        "run": "S19-02",
+        "call": "02798__v7k25",
+        "status": "timeout artifact",
+        "timeout": true,
+        "verifier": "v11 (D17-02 module via T19-24 stage d1702)",
+        "result": "accepted (E21-11 fresh)"
+       }
+      ],
+      "names_w6_trial": false
+     },
+     {
+      "where": "experiments/results/w44-bubble-proof/certs/bubble_3_64.cert.json",
+      "kind": "certificate",
+      "proof": null,
+      "size": 3064625,
+      "sha256": "69fb089745d301bbe5616b178107bdb0b85ca422a0883eff29e0d434b9497c4a",
+      "index_records": [],
+      "names_w6_trial": false
+     }
+    ],
+    "distinct_witness_digests": 2,
+    "mentions": 42,
+    "mention_files": [
+     "experiments/results/aa1-w6-transfer/run.jsonl",
+     "experiments/results/ag1-complement-ledger/ledger.jsonl",
+     "experiments/results/cnf-opus-dec16-noon/audit.json",
+     "experiments/results/cnf-opus-dec20-review/audit.json",
+     "experiments/results/cnf-opus-dec21-review/replayed.json",
+     "experiments/results/d20-01-inventory/inventory.json",
+     "experiments/results/d20-05-replay-index/index.json",
+     "experiments/results/d21-07-cache-keys/crosswalk.json",
+     "experiments/results/d21-08-timeouts/run.json",
+     "experiments/results/d21-10-x251-misses/run.json",
+     "experiments/results/d21-13-v20-retention/objects.json",
+     "experiments/results/e21-05-originals-w6/run.json",
+     "experiments/results/e21-06-evidence-ledger/ledger.json",
+     "experiments/results/f21-04-original-inventory/inventory.json",
+     "experiments/results/f21-05-full-membership/members.json",
+     "experiments/results/f21-06-check-files/run.json",
+     "experiments/results/f21-09-dependencies/deps.json",
+     "experiments/results/g22-03-offline-deps/deps.json",
+     "experiments/results/g22-06-z2023-links/run.json",
+     "experiments/results/h22-02-crosswalk/crosswalk.json",
+     "experiments/results/h22-03-x251-misses/misses.json",
+     "experiments/results/i22-05-aggregate-index/index.csv",
+     "experiments/results/i22-05-aggregate-index/index.json",
+     "experiments/results/i22-10-role-sets/role-sets.json",
+     "experiments/results/x149-v7k-w6/run.jsonl",
+     "experiments/results/x171-v7k10-w6/run.jsonl",
+     "experiments/results/x175-v7k11/w6/run.jsonl",
+     "experiments/results/x191-tree-decline/run.jsonl",
+     "experiments/results/x194-w6/run.jsonl",
+     "experiments/results/x201-v7k12/w6/run.jsonl",
+     "experiments/results/x21-open-census/run.json",
+     "experiments/results/x214-v7k14/w6/run.jsonl",
+     "experiments/results/x227-v7k16/w6/run.jsonl",
+     "experiments/results/x232-bubble-pre/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/b/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/w6/run.jsonl",
+     "experiments/results/x248-gate-slice/w6/run.jsonl",
+     "experiments/results/x251-php-table/w6/run.jsonl",
+     "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+     "experiments/results/x260-lazy-split/w6/run.jsonl",
+     "experiments/results/y3-identity-join/sources.jsonl",
+     "experiments/results/y3-identity-join/x105-joined.jsonl"
+    ],
+    "in_i22_05_index": true,
+    "index_label": "UNSAT",
+    "index_producers": [
+     "S19-02 02798__v7k23",
+     "S19-02 02798__v7k23t",
+     "S19-02 02798__v7k25"
+    ],
+    "witness_bound_to_a_w6_trial": false
+   }
+  },
+  "02804": {
+   "sha256": "c7b6e3e1d52b26bea4e19260ddef344d52a446b443c0b57e44164a842fd3e4bd",
+   "trials": [
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 3.982,
+     "answer": false
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 0",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 0,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 0",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 3.622,
+     "answer": false
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 1",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x255_canon_shape_first",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 1,
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "answer": null,
+     "stderr": null
+    },
+    {
+     "ledger": "X255",
+     "trial": "repeat 1",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "by id via X255 run.jsonl (replay row has no digest)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 3.607,
+     "answer": false
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k18a",
+     "module": "experiments.claude_x260_lazy_split",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 0,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 3.723,
+     "answer": false
+    },
+    {
+     "ledger": "X260",
+     "trial": "first",
+     "arm": "v7k17",
+     "module": "experiments.claude_x248_gate_slice",
+     "digest_binding": "direct (bytes_sha256 in the row)",
+     "arm_position": 1,
+     "result": "certified",
+     "route": "construct",
+     "cpu": 3.623,
+     "answer": false
+    }
+   ],
+   "first_cells": {
+    "X255": "reference only",
+    "X260": "both"
+   },
+   "outcomes_by_rule": {
+    "recorded": {
+     "v7k18a": {
+      "X255": [
+       false,
+       false,
+       false
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       true,
+       true,
+       true
+      ],
+      "X260": [
+       true
+      ]
+     }
+    },
+    "strict": {
+     "v7k18a": {
+      "X255": [
+       false,
+       false,
+       false
+      ],
+      "X260": [
+       true
+      ]
+     },
+     "v7k17": {
+      "X255": [
+       true,
+       true,
+       true
+      ],
+      "X260": [
+       true
+      ]
+     }
+    }
+   },
+   "reference_first_changes": false,
+   "reference_first_changes_strict": false,
+   "checker_fields": [],
+   "certified_over_cap": [],
+   "retained": {
+    "source_bytes": [],
+    "witnesses": [],
+    "distinct_witness_digests": 0,
+    "mentions": 19,
+    "mention_files": [
+     "experiments/results/aa1-w6-transfer/run.jsonl",
+     "experiments/results/x149-v7k-w6/run.jsonl",
+     "experiments/results/x171-v7k10-w6/run.jsonl",
+     "experiments/results/x175-v7k11/w6/run.jsonl",
+     "experiments/results/x191-tree-decline/run.jsonl",
+     "experiments/results/x194-w6/run.jsonl",
+     "experiments/results/x201-v7k12/w6/run.jsonl",
+     "experiments/results/x21-open-census/run.json",
+     "experiments/results/x214-v7k14/w6/run.jsonl",
+     "experiments/results/x227-v7k16/w6/run.jsonl",
+     "experiments/results/x232-bubble-pre/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/b/w6/run.jsonl",
+     "experiments/results/x238-v7k18a/w6/run.jsonl",
+     "experiments/results/x248-gate-slice/w6/run.jsonl",
+     "experiments/results/x251-php-table/w6/run.jsonl",
+     "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+     "experiments/results/x260-lazy-split/w6/run.jsonl",
+     "experiments/results/y3-identity-join/sources.jsonl",
+     "experiments/results/y3-identity-join/x105-joined.jsonl"
+    ],
+    "in_i22_05_index": false,
+    "index_label": null,
+    "index_producers": [],
+    "witness_bound_to_a_w6_trial": false
+   }
+  }
+ },
+ "scan_errors": []
+}

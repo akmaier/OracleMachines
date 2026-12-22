@@ -50,6 +50,16 @@ if _log:
         finally:
             _busy[0] = False
     sys.addaudithook(_hook)
+    import atexit
+
+    def _mods():                                     # imports are not 'open' events: record every loaded module's file
+        _busy[0] = True
+        for m in list(sys.modules.values()):
+            f = getattr(m, '__file__', None)
+            if f:
+                _f.write(os.path.abspath(f) + '\n')
+        _f.flush()
+    atexit.register(_mods)
 '''
 
 
@@ -120,6 +130,7 @@ def main():
     assert r0['rc'] == 0, r0
     ok_run = lambda r: r['rc'] == 0 and exp in r['out']
     pos = run_in_copy(files)
+    assert ok_run(pos), ('the READ set alone does not reproduce the run; leave-one-out would be meaningless', pos)
     with ThreadPoolExecutor(4) as ex:
         loo = dict(zip(files, ex.map(lambda f: run_in_copy(files, skip={f}), files)))
     req = [f for f in files if not ok_run(loo[f])]

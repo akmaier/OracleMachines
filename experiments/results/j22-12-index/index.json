@@ -556,5 +556,18 @@
    "incomplete": false
   }
  ],
- "head": "0545a7a2f"
+ "head": "786cac3e2",
+ "verify": {
+  "head": "786cac3e2",
+  "paths_checked": 77,
+  "missing": [],
+  "self_reproduces": true,
+  "differs_from_tracked_only_in": [
+   [
+    "J22-12",
+    "result_commits"
+   ]
+  ],
+  "note": "the tracked index cannot list the commit that stores it, so its own J22-12 result_commits lag by that commit; self_reproduces compares the clone build with a checkout build at the same HEAD"
+ }
 }

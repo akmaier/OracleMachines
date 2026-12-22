@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 22 at noon · How many inputs did X260 add?
+
+X260 recorded three candidate-only decisions in its 270-input panel. The same three keys appear as successful candidate records in **both X255 and X259**. Across the four ledgers, including the X255 grid run, the combined first-trial records within ten worker seconds cover 58 of 60 SAT and 122 of 210 UNSAT labels. That leaves 2 SAT and 88 UNSAT. The 78 selective repeats add no inputs. These are historical worker reports pooled across runs. They lack the checker timings and retained evidence needed to credit a single policy under the serial budget.
+
+The [noon review](opus-results/2026-12-22-noon-review.md) corrects the candidate count to 810 distinct candidate and input pairs in 900 first comparisons. The [file recount](../experiments/results/cnf-opus-dec22-noon-review/audit.json) verifies 1,275 locations for the 723 distinct content digests. Checked coverage stays at 305 originals, including 216 in W6. Of 41 earlier X251 misses, twelve still have a recorded worker plus checker fit (7 SAT, 5 UNSAT).
+
 ### December 22 at 08:00 · How much independent evidence survives compression?
 
 The [morning review](opus-results/2026-12-22-morning-review.md) expands the 255-input selection to **297 original CNFs with bundled evidence** (164 SAT, 133 UNSAT). Separately, twelve raw RUP proofs passed the original-input checks and failed both controls. Four overlap the bundles. Including the other eight yields **305 originals** (164 SAT, 141 UNSAT), excluding two timeout-only files.

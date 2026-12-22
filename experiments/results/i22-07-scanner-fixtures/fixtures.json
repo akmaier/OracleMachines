@@ -1,0 +1,706 @@
+{
+ "summary": {
+  "fixtures": 34,
+  "as_expected": 34,
+  "not_as_expected": [],
+  "by_observed": {
+   "found": 9,
+   "downgraded": 12,
+   "silent skip": 6,
+   "mention found": 1,
+   "exception": 4,
+   "ambiguous": 1,
+   "reported": 1
+  },
+  "silent_skips": [
+   "tar.bz2 (not a scanned extension)",
+   "tar member named digest.json.gz (gzip inside tar)",
+   "tar.gz inside tar.gz",
+   "deflated zip inside tar.gz",
+   "json.gz member inside tar.gz",
+   "digest in upper case"
+  ],
+  "downgraded": [
+   "witness nested inside a JSON object (rows: [witness])",
+   "plain .jsonl with the witness as a line",
+   "plain .txt with witness bytes",
+   "plain file without extension",
+   "tar member .model (no .json)",
+   "zip member named by its 64-hex digest",
+   "JSON of 64 MiB + 1 byte",
+   "stored zip inside tar.gz",
+   "uncompressed .tar as a plain file",
+   "truncated JSON",
+   "non-UTF-8 byte inside JSON",
+   "top-level JSON list"
+  ],
+  "exceptions": [
+   [
+    "gzip truncated",
+    "EOFError: Compressed file ended before the end-of-stream marker was reached"
+   ],
+   [
+    "tar.gz truncated after the first member",
+    "EOFError: Compressed file ended before the end-of-stream marker was reached"
+   ],
+   [
+    "zip with a damaged central directory",
+    "BadZipFile: File is not a zip file"
+   ],
+   [
+    "not gzip but named .gz",
+    "BadGzipFile: Not a gzipped file (b'{\"')"
+   ]
+  ],
+  "ambiguous": [
+   "two w.cert.json + two w.rup in a/ and b/ of one tar"
+  ],
+  "exposure_in_tracked_files": {
+   "tracked": 101066,
+   "embedded_x253_witnesses_not_top_level": {},
+   "scanned_compressed": 14463,
+   "other_compressed_or_tar": [],
+   "json_over_64MiB": [],
+   "nested_archive_members": {
+    "n": 0,
+    "examples": []
+   },
+   "jsonl_files": 663
+  }
+ },
+ "fixture_digest": "8049df191ce11e17ddec0f949d1045b3c4f1f7ef162a9877a2e29bfe00b5dd11",
+ "rows": [
+  {
+   "group": "filename filter",
+   "fixture": "plain .json witness",
+   "file": "w.model.json",
+   "size": 126,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "plain .cert.json + .rup sidecar",
+   "file": "w.cert.json",
+   "size": 142,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "plain .json.gz witness",
+   "file": "w.model.json.gz",
+   "size": 128,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "gzip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "witness nested inside a JSON object (rows: [witness])",
+   "file": "n.model.json",
+   "size": 138,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "plain .jsonl with the witness as a line",
+   "file": "w.jsonl",
+   "size": 127,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "plain .txt with witness bytes",
+   "file": "w.txt",
+   "size": 126,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "plain file without extension",
+   "file": "w",
+   "size": 126,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "tar member .model.json",
+   "file": "a.tar.gz",
+   "size": 251,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "source bytes",
+     1
+    ],
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 2,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "filename filter",
+   "fixture": "tar member .model (no .json)",
+   "file": "b.tar.gz",
+   "size": 246,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ],
+    [
+     "source bytes",
+     1
+    ]
+   ],
+   "streams": 2,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "filename filter",
+   "fixture": "tgz extension",
+   "file": "c.tgz",
+   "size": 251,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "source bytes",
+     1
+    ],
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 2,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "filename filter",
+   "fixture": "zip member .model.json",
+   "file": "d.zip",
+   "size": 357,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "source bytes",
+     1
+    ],
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 2,
+   "kind": "zip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "filename filter",
+   "fixture": "tar.bz2 (not a scanned extension)",
+   "file": "e.tar.bz2",
+   "size": 256,
+   "expected": "silent skip",
+   "observed": "silent skip",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "digest-named member",
+   "fixture": "tar member named by its 64-hex digest",
+   "file": "f.tar.gz",
+   "size": 278,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "source bytes",
+     1
+    ],
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 2,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "digest-named member",
+   "fixture": "zip member named by its 64-hex digest",
+   "file": "g.zip",
+   "size": 579,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ],
+    [
+     "source bytes",
+     1
+    ]
+   ],
+   "streams": 2,
+   "kind": "zip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "digest-named member",
+   "fixture": "tar member named digest.json.gz (gzip inside tar)",
+   "file": "h.tar.gz",
+   "size": 325,
+   "expected": "silent skip",
+   "observed": "silent skip",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "size threshold",
+   "fixture": "JSON of exactly 64 MiB",
+   "file": "big64.model.json",
+   "size": 67108864,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "size threshold",
+   "fixture": "JSON of 64 MiB + 1 byte",
+   "file": "big65.model.json",
+   "size": 67108865,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "size threshold",
+   "fixture": "digest across the 4 MiB read boundary",
+   "file": "mid.txt",
+   "size": 4194404,
+   "expected": "mention found",
+   "observed": "mention found",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "nested member",
+   "fixture": "tar.gz inside tar.gz",
+   "file": "n1.tar.gz",
+   "size": 387,
+   "expected": "silent skip",
+   "observed": "silent skip",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "nested member",
+   "fixture": "stored zip inside tar.gz",
+   "file": "n2.tar.gz",
+   "size": 281,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "nested member",
+   "fixture": "deflated zip inside tar.gz",
+   "file": "n2d.tar.gz",
+   "size": 316,
+   "expected": "silent skip",
+   "observed": "silent skip",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "nested member",
+   "fixture": "uncompressed .tar as a plain file",
+   "file": "n3.tar",
+   "size": 10240,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "plain",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "nested member",
+   "fixture": "json.gz member inside tar.gz",
+   "file": "n4.tar.gz",
+   "size": 269,
+   "expected": "silent skip",
+   "observed": "silent skip",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "tar",
+   "error": null,
+   "duplicate_members": []
+  },
+  {
+   "group": "invalid JSON in valid gzip",
+   "fixture": "truncated JSON",
+   "file": "j1.model.json.gz",
+   "size": 123,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "gzip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "invalid JSON in valid gzip",
+   "fixture": "non-UTF-8 byte inside JSON",
+   "file": "j2.model.json.gz",
+   "size": 135,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "gzip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "invalid JSON in valid gzip",
+   "fixture": "UTF-8 BOM before JSON",
+   "file": "j3.model.json.gz",
+   "size": 136,
+   "expected": "found",
+   "observed": "found",
+   "as_expected": true,
+   "hits": [
+    [
+     "witness",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "gzip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "invalid JSON in valid gzip",
+   "fixture": "top-level JSON list",
+   "file": "j4.model.json.gz",
+   "size": 130,
+   "expected": "downgraded",
+   "observed": "downgraded",
+   "as_expected": true,
+   "hits": [
+    [
+     "mention",
+     1
+    ]
+   ],
+   "streams": 1,
+   "kind": "gzip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "invalid JSON in valid gzip",
+   "fixture": "digest in upper case",
+   "file": "j5.model.json.gz",
+   "size": 134,
+   "expected": "silent skip",
+   "observed": "silent skip",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "gzip",
+   "error": null,
+   "duplicate_members": null
+  },
+  {
+   "group": "corrupt container",
+   "fixture": "gzip truncated",
+   "file": "k1.model.json.gz",
+   "size": 20,
+   "expected": "exception",
+   "observed": "exception",
+   "as_expected": true,
+   "hits": [],
+   "streams": 0,
+   "kind": null,
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached",
+   "duplicate_members": null
+  },
+  {
+   "group": "corrupt container",
+   "fixture": "tar.gz truncated after the first member",
+   "file": "k2.tar.gz",
+   "size": 177,
+   "expected": "exception",
+   "observed": "exception",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "tar",
+   "error": "EOFError: Compressed file ended before the end-of-stream marker was reached",
+   "duplicate_members": null
+  },
+  {
+   "group": "corrupt container",
+   "fixture": "zip with a damaged central directory",
+   "file": "k3.zip",
+   "size": 238,
+   "expected": "exception",
+   "observed": "exception",
+   "as_expected": true,
+   "hits": [],
+   "streams": 0,
+   "kind": "zip",
+   "error": "BadZipFile: File is not a zip file",
+   "duplicate_members": null
+  },
+  {
+   "group": "corrupt container",
+   "fixture": "not gzip but named .gz",
+   "file": "k4.model.json.gz",
+   "size": 126,
+   "expected": "exception",
+   "observed": "exception",
+   "as_expected": true,
+   "hits": [],
+   "streams": 1,
+   "kind": "gzip",
+   "error": "BadGzipFile: Not a gzipped file (b'{\"')",
+   "duplicate_members": null
+  },
+  {
+   "group": "ambiguous basename",
+   "fixture": "two w.cert.json + two w.rup in a/ and b/ of one tar",
+   "file": "amb.tar.gz",
+   "expected": "ambiguous",
+   "observed": "ambiguous",
+   "picks": [
+    {
+     "witness": "a/w.cert.json",
+     "picked": "a/w.rup"
+    },
+    {
+     "witness": "b/w.cert.json",
+     "picked": "a/w.rup"
+    }
+   ],
+   "as_expected": true,
+   "hits": [
+    [
+     "source bytes",
+     1
+    ],
+    [
+     "witness",
+     2
+    ]
+   ],
+   "error": null
+  },
+  {
+   "group": "ambiguous basename",
+   "fixture": "duplicate member name, different bytes",
+   "file": "dup.tar.gz",
+   "expected": "reported",
+   "observed": "reported",
+   "as_expected": true,
+   "witness_hits": 2,
+   "distinct_witness_digests": 2,
+   "hits": [
+    [
+     "source bytes",
+     1
+    ],
+    [
+     "witness",
+     2
+    ]
+   ],
+   "error": null
+  }
+ ]
+}

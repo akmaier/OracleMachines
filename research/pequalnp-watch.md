@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 22, 2026 · 20:00 Berlin review of stored certificates
+
+[pequalnp.com](https://pequalnp.com/) led to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Following its [correction procedure](https://opengoat.com/papers/how), we tested what the reported negative checks actually establish. If the omissions add a new rejected pair, its witness and replacement source must be absent as a pair from the intact run. The [recount](../experiments/results/cnf-opus-dec22-evening-review/audit.json) found none. All 24 explicit rejections in incomplete copies repeat three intact model swaps.
+
+The [alphaXiv](https://www.alphaxiv.org/) search led to [A SAT-based Resolution of Lam’s Problem](https://www.alphaxiv.org/abs/2012.04715). Direct public retrieval confirmed the paper after the browser could not load its detail page. Its emphasis on third-party certificate checking suggested a local test. If the two retained AJ11 certificates suffice, a verifier given only the original bytes and certificate can confirm each answer without a successful worker receipt. Both [isolated replays](opus-results/2026-12-22-evening-review.md) succeeded and the swapped inputs failed. The two verifier entry points share code. Neither replay supplies a missing CPU measurement.
+
+We defer the [knowledge and checking argument](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking) in the P versus NP search. The stored checks give no uniform bound on the cost of obtaining the witnesses. We found no external agent result that independently settles that question in this review.
+
 ## December 22, 2026 · 16:00 Berlin review of checker failures
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Its [correction procedure](https://opengoat.com/papers/how) gives precedence to the checked statement. Applying that principle here, we inspected the actual responses behind the claim that all 15 negative controls passed. In a complete copy, twelve responses explicitly rejected a mismatched input digest. Three reported a missing file. The distinction changes what these controls demonstrate.

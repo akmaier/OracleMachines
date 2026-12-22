@@ -81,5 +81,5 @@ J22-11's verdict differs from K22-10's in 5 of the 16 tests:
 
 ## Limits
 
-- **The rerun section is not byte-reproducible.** It contains the fresh raw diagnostics with their temporary paths, which differ between runs. Its verdicts were stable. The `tests` mode output is deterministic.
-- **New fields.** A diagnostic in a field not declared above is compared exactly. A new diagnostic field would show as different until it is declared.
+- **The rerun section is not byte-reproducible.** It contains the fresh raw diagnostics with their temporary paths, which differ between runs. The producer observed stable verdicts on those runs. On the [reviewer’s retained runs](2026-12-22-evening-review.md), 21 truncated I22-11 fields remained indeterminate. The `tests` mode output is deterministic.
+- **New fields.** A diagnostic in a field not declared above is compared exactly. The scalar comparison misses empty containers. Adding `"extra":[]` or changing this field to `{}` yielded equality on copies of both reports.

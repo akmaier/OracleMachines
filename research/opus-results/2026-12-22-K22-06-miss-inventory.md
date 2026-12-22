@@ -17,7 +17,7 @@ The 24 inputs are K22-05's *outside* group: 8 SAT and 16 UNSAT, each identified 
 
 | Step | Rule |
 |---|---|
-| scan | J22-09's scanner, unchanged: containers recognised from their bytes, nesting to depth 4, any letter case, source bytes, witness-shaped JSON in any layout. It ran over all 101,128 tracked files, with the 14 split gzip files scanned joined from their 48 parts (117,162 streams in all). There were 0 unreadable and 0 unsupported streams. |
+| scan | J22-09's scanner, unchanged: containers recognised from their bytes, nesting to depth 4, any letter case, source bytes, witness-shaped JSON in any layout. The scan covered 101,128 nonsplit paths plus 48 parts joined into 14 gzip streams (117,162 streams including nested members). There were 0 unreadable and 0 unsupported streams. |
 | records | every JSON or JSON-lines object in a file with a mention that names a wanted digest, with its result, status and answer fields |
 | names | tracked paths whose file name contains the W6 id or the instance name; such a hit is ambiguous unless the file carries the digest |
 | pairs | exact source bytes and a complete witness (a model, or a certificate without a separate proof file) both tracked. Each pair is replayed in an empty temporary directory by the unchanged verifier scripts, run by absolute path under `python -I`, with a swapped-source control. |
@@ -44,7 +44,7 @@ The 24 inputs are K22-05's *outside* group: 8 SAT and 16 UNSAT, each identified 
 
 Both certificates are valid for their exact original bytes. They still add no completed call. Their records are timeouts (H22-05, I22-05's timeout-only exclusions), so the inputs stay outside the selection as K22-05 classed them. The certificate establishes the UNSAT label, but no timing or call credit.
 
-**The other 22 inputs.** No source bytes and no witness exist in the tracked files. What the records hold:
+**The other 22 inputs.** The scanner located no source bytes or witness for these inputs within the formats and nesting depth tested. The table describes the records it found.
 
 | Kind | Inputs |
 |---|---|

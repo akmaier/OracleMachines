@@ -26,7 +26,7 @@ Three other files hold only aggregate counts with no per-item identity, so no fi
 - A model, or an inline `capacity_hall` / `oracle-cert-4` certificate, needs the source and the witness.
 - A `rup` certificate also needs its proof, which must resolve uniquely beside it.
 
-Every tracked file was scanned once with J22-09's unchanged scanner: 101,134 files, the 14 split gzip files joined, 0 unreadable. The scan looked for the content sha256 of all 371 declared source digests and 257 declared witness digests.
+J22-09's scanner covered 101,134 nonsplit paths plus 48 parts joined into 14 gzip streams. It reported no unreadable files. The scan looked for the content sha256 of all 371 declared source digests and 257 declared witness digests.
 
 ## Result
 
@@ -44,7 +44,7 @@ Every tracked file was scanned once with J22-09's unchanged scanner: 101,134 fil
 | Declared sources | **6** of 371, all from the Dec 14 deposit |
 | Declared witnesses | **13** of 257: the Dec 14 deposit's 6, plus 7 in the Dec 13 `new-refutations.tar.gz` |
 
-The Dec 13 `new-refutations.tar.gz` holds six `capacity_hall` certificates (`H2` / `H3_k3_n32_unsat_{0,1,2}__v7j`) and one `rup` certificate (`R_n200_15_base__v7j`). That certificate's proof, `R_n200_15_base__v7j.rup` (`fb345715…`), resolves uniquely beside it. All 7 match their declared witness digests. **None of their sources is tracked**, so the seven declarations stay unresolved. The deposit's other 276 `x127` declarations and all 81 `x4` declarations have neither source nor witness tracked.
+The Dec 13 `new-refutations.tar.gz` holds six `capacity_hall` certificates (`H2` / `H3_k3_n32_unsat_{0,1,2}__v7j`) and one `rup` certificate (`R_n200_15_base__v7j`). That certificate's proof, `R_n200_15_base__v7j.rup` (`fb345715…`), resolves uniquely beside it. All 7 match their declared witness digests. The scanner located none of their sources, so the seven declarations stay unresolved. It found neither source nor witness for the other 276 `x127` declarations and all 81 `x4` declarations.
 
 ## Prior overlap
 
@@ -73,4 +73,4 @@ Neither counts as an extra input or witness.
 
 - **No validity check.** The audit checks presence and content digests. The 9 resolved Dec 14 declarations were replayed by the afternoon review. The 7 tracked Dec 13 witnesses cannot be replayed without their sources.
 - **Scanner limits.** The limits of J22-09's scanner apply (K22-09). A digest stored in another encoding would not be found.
-- **No byte-identity rerun.** The audit was run once (30 min).
+- **Review at `d59a718d9`.** The reviewer repeated the whole-payload digest scan. All 682 records matched. The count of nonsplit paths had increased by five.

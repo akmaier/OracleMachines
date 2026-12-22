@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 22 at 20:00 · A checked answer can survive a timeout
+
+The [evening replay](opus-results/2026-12-22-evening-review.md) checked two more UNSAT answers, `02498` and `02902`, from four AJ11 timeout records. The completed-call selection remains **310** originals (169 SAT, 141 UNSAT), including 221 W6 inputs. Including the two checked files from timeouts gives **312** originals (169 SAT, 143 UNSAT), including 223 W6 inputs. No timeout earns a completion or a timing credit.
+
+Among X251’s 41 misses, 12 have a recorded serial fit within ten CPU seconds, five have completed evidence without a fit, two have only a checked file after timeout and 22 lack a checked file (8 SAT, 14 UNSAT). The 41 fitting calls on those 12 originals refer to 13 distinct sets of witness files. Nine receipts include an input digest and none includes a witness digest. The [recount](../experiments/results/cnf-opus-dec22-evening-review/audit.json) keeps these historical timings separate from verification of the bytes retained later.
+
+On the separate checker controls, 36 explicit rejections reduce to twelve distinct source swaps. All twelve occur in the intact copy. The other 114 negative calls failed to give a verdict.
+
 ### December 22 at 16:00 · Five additional archived SAT answers
 
 The [December 14 archive replay](opus-results/2026-12-22-afternoon-review.md) brings the reviewed selection to **310 original CNFs** (169 SAT, 141 UNSAT), including 221 of 3,500 W6 inputs (127 SAT, 94 UNSAT). Nine retained files cover six inputs. Five SAT inputs add to the noon selection. One UNSAT input overlaps it. These figures measure the evidence we can check again.

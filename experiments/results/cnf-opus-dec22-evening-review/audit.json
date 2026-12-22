@@ -1,0 +1,251 @@
+{
+  "controls": {
+    "distinct": 12,
+    "errors": {
+      "missing_proof": 3,
+      "unavailable": 111,
+      "wrapper": 6
+    },
+    "explicit": 36,
+    "swaps": [
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__200_0",
+        "witness": "random3__164_15"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__200_22",
+        "witness": "random3__164_15"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__200_24",
+        "witness": "random3__164_15"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__164_15",
+        "witness": "random3__200_22"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__200_0",
+        "witness": "random3__200_22"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__200_24",
+        "witness": "random3__200_22"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__164_15",
+        "witness": "random3__200_24"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__200_0",
+        "witness": "random3__200_24"
+      },
+      {
+        "kind": "cert",
+        "occurrences": 1,
+        "replacement": "random3__200_22",
+        "witness": "random3__200_24"
+      },
+      {
+        "kind": "model",
+        "occurrences": 9,
+        "replacement": "random3__164_15",
+        "witness": "random3__200_0"
+      },
+      {
+        "kind": "model",
+        "occurrences": 9,
+        "replacement": "random3__200_22",
+        "witness": "random3__200_0"
+      },
+      {
+        "kind": "model",
+        "occurrences": 9,
+        "replacement": "random3__200_24",
+        "witness": "random3__200_0"
+      }
+    ]
+  },
+  "coverage": {
+    "completed": {
+      "SAT": 169,
+      "UNSAT": 141
+    },
+    "fitted_witness_sets": 13,
+    "inclusive": {
+      "SAT": 169,
+      "UNSAT": 143
+    },
+    "misses": {
+      "completed_without_fit": {
+        "counts": {
+          "SAT": 1,
+          "UNSAT": 4
+        },
+        "ids": [
+          "02298",
+          "02403",
+          "02798",
+          "02870",
+          "02894"
+        ]
+      },
+      "no_checked_artifact": {
+        "counts": {
+          "SAT": 8,
+          "UNSAT": 14
+        },
+        "ids": [
+          "02186",
+          "02188",
+          "02189",
+          "02235",
+          "02502",
+          "02524",
+          "02526",
+          "02532",
+          "02534",
+          "02535",
+          "02542",
+          "02806",
+          "02838",
+          "03080",
+          "03116",
+          "03118",
+          "03171",
+          "03172",
+          "03189",
+          "03190",
+          "03201",
+          "03231"
+        ]
+      },
+      "recorded_fit": {
+        "counts": {
+          "SAT": 7,
+          "UNSAT": 5
+        },
+        "ids": [
+          "02401",
+          "02582",
+          "02583",
+          "02774",
+          "02776",
+          "02807",
+          "02830",
+          "02871",
+          "02895",
+          "02903",
+          "02910",
+          "03446"
+        ]
+      },
+      "timeout_only": {
+        "counts": {
+          "UNSAT": 2
+        },
+        "ids": [
+          "02498",
+          "02902"
+        ]
+      }
+    },
+    "receipt_source_hashes": 9,
+    "receipt_witness_hashes": 0,
+    "recorded_fit_calls": 41,
+    "timeout_replays": {
+      "02498": {
+        "certificate": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+        "checks": [
+          {
+            "exit": 1,
+            "input": "02902",
+            "response": "{\"total\": 1, \"failed\": 1}",
+            "verifier": "v4"
+          },
+          {
+            "exit": 1,
+            "input": "02902",
+            "response": "REJECT: cnf hash mismatch",
+            "verifier": "v11"
+          },
+          {
+            "exit": 0,
+            "input": "02498",
+            "response": "{\"total\": 1, \"failed\": 0}",
+            "verifier": "v4"
+          },
+          {
+            "exit": 0,
+            "input": "02498",
+            "response": "ACCEPT",
+            "verifier": "v11"
+          }
+        ],
+        "receipts": [
+          "02498__v7k23",
+          "02498__v7k23t",
+          "02498__v7k25"
+        ],
+        "source": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "02902": {
+        "certificate": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+        "checks": [
+          {
+            "exit": 0,
+            "input": "02902",
+            "response": "{\"total\": 1, \"failed\": 0}",
+            "verifier": "v4"
+          },
+          {
+            "exit": 0,
+            "input": "02902",
+            "response": "ACCEPT",
+            "verifier": "v11"
+          },
+          {
+            "exit": 1,
+            "input": "02498",
+            "response": "{\"total\": 1, \"failed\": 1}",
+            "verifier": "v4"
+          },
+          {
+            "exit": 1,
+            "input": "02498",
+            "response": "REJECT: cnf hash mismatch",
+            "verifier": "v11"
+          }
+        ],
+        "receipts": [
+          "02902__v7k23"
+        ],
+        "source": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+      }
+    },
+    "w6_completed": {
+      "SAT": 127,
+      "UNSAT": 94
+    },
+    "w6_inclusive": {
+      "SAT": 127,
+      "UNSAT": 96
+    }
+  }
+}

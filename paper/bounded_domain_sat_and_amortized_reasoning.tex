@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{17ebc138}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{85052ece}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24503,6 +24503,57 @@ checker. For each of two pairs of interchangeable files, either member
 sufficed. All four selections reproduced the full checkout's 289
 acceptances and one missing file. Omitting either pair broke replay.
 \href{https://github.com/akmaier/OracleMachines/tree/a9634e39/experiments/results/cnf-opus-dec22-early-review}{Recount and offline replay controls.}
+
+\subsection{How many comparisons were repeated?}
+
+Consider a panel of 270 inputs with 60 SAT and 210 UNSAT labels.
+In one run, X260, only the candidate reported success on three inputs.
+On each of these inputs the candidate succeeded again and the reference
+timed out again in both repeats. How much does that add to the union
+of the earlier reports?
+
+We linked the panel keys to the original input digests through the
+manifests selected by the test harness. The receipts themselves omit
+the digests. The 270 keys map to 270 distinct digests. Two manifests
+match one group of 18 keys and agree on every digest in that group.
+The four logs contain the following first comparisons.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Log & Both & Candidate only & Reference only & Neither \\
+\midrule
+X255 grid & 52 & 2 & 0 & 36 \\
+X255 full & 176 & 4 & 0 & 90 \\
+X259 & 147 & 3 & 27 & 93 \\
+X260 & 174 & 3 & 0 & 93 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Adding the rows gives 900 comparisons. The two X255 logs used the
+same candidate on all 90 grid inputs. This leaves 810 distinct pairs
+of candidate and input. Each of the 39 first disagreements triggered
+two further comparisons within its log. None of the 861 agreements
+did. These 78 repeats concern 32 inputs and cannot estimate repeat
+reliability across the panel.
+
+Both earlier candidates, in X255 and X259, already reported success on
+all three inputs in question. Across all logs the reference succeeded
+on zero of nine trials for the first input, one of seven for the second
+and three of twelve for the third. The last three readings were
+9.981, 10.019 and 10.031 worker CPU seconds. Only the first of those
+three fits a strict ten-second worker limit.
+\href{https://github.com/akmaier/OracleMachines/blob/85052ece/research/opus-results/2026-12-22-noon-review.md}{Input identities and repeat counts.}
+
+Pooling the first reports within that worker limit gives 58 SAT and
+122 UNSAT inputs. X260 added no input to this union. Including the
+selective repeats raises the reference count from 176 to 177 and
+leaves the union at 180. Two SAT and 88 UNSAT inputs remain outside it.
+Each input had several opportunities across the logs, and the receipts
+lack checker times. These counts therefore give no increase in verified
+coverage under a single ten-second budget including checking.
+\href{https://github.com/akmaier/OracleMachines/tree/85052ece/experiments/results/cnf-opus-dec22-noon-review}{Independent recount and file checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

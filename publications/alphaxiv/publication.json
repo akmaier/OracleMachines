@@ -1,5 +1,5 @@
 {
-  "ai_disclosure": "publications/alphaxiv/2026-12-22-v28/ai-disclosure.json",
+  "ai_disclosure": "publications/alphaxiv/2026-12-22-v29/ai-disclosure.json",
   "authors": [
     "Andreas Maier",
     "GPT Astra (OpenAI AI research assistant)"
@@ -7,167 +7,237 @@
   "automation_id": "continue-oraclemachines-gap-work",
   "checks": {
     "added_proof_blocks": 0,
-    "added_subsections": 0,
+    "added_subsections": 1,
     "experiment_counts": {
-      "X253": {
-        "complete": {
-          "checked": {
-            "SAT": 40,
-            "UNSAT": 6,
-            "total": 46
-          },
-          "checked_misses": {
-            "SAT": 0,
-            "UNSAT": 3,
-            "total": 3
-          },
-          "corroborated": {
-            "SAT": 40,
-            "UNSAT": 3,
-            "total": 43
-          },
-          "neither_by_prior_label": {
-            "SAT": 2,
-            "UNSAT": 12,
-            "unknown": 7
-          },
-          "reported_only": {
-            "SAT": 40,
-            "UNSAT": 101,
-            "total": 141
-          }
+      "deposits": {
+        "archives": 12,
+        "completed_sets": 346,
+        "credited": {
+          "SAT": 164,
+          "UNSAT": 141
         },
-        "distinct_witness_files": 53,
-        "including_raw": {
-          "checked": {
-            "SAT": 40,
-            "UNSAT": 14,
-            "total": 54
-          },
-          "checked_misses": {
-            "SAT": 0,
-            "UNSAT": 10,
-            "total": 10
-          },
-          "corroborated": {
-            "SAT": 40,
-            "UNSAT": 4,
-            "total": 44
-          },
-          "neither_by_prior_label": {
-            "SAT": 2,
-            "UNSAT": 12
-          },
-          "reported_only": {
-            "SAT": 40,
-            "UNSAT": 100,
-            "total": 140
-          }
+        "digests": 723,
+        "locations": 1275,
+        "members": 1242,
+        "references": {
+          "cnf-opus-dec16-noon": 12,
+          "h22-02-crosswalk": 557,
+          "i22-02-format-ledger": 92
         },
-        "previously_unlabelled": {
-          "SAT": 38,
-          "UNSAT": 12,
-          "total": 50
-        },
-        "raw_already_covered": [
-          "random3__164_15",
-          "random3__200_12",
-          "random3__200_22",
-          "random3__200_24"
-        ],
-        "raw_only": [
-          "random3__200_1",
-          "random3__200_11",
-          "random3__200_15",
-          "random3__200_2",
-          "random3__200_20",
-          "random3__200_5",
-          "random3__200_6",
-          "random3__200_7"
-        ],
-        "raw_only_reported": [
-          "random3__200_2"
-        ],
-        "reports": {
-          "SAT": 80,
-          "UNSAT": 104,
-          "total": 184
-        },
-        "same_proof_bytes": [
-          "random3__164_15",
-          "random3__200_22",
-          "random3__200_24"
-        ]
+        "repeated_digests": 544,
+        "shared_sets": 4,
+        "source_only": 1,
+        "timeout_on_completed": 6,
+        "timeout_only": 2
       },
-      "X260_receipts": {
-        "W6_checker_readings": 0,
-        "W6_first": {
-          "both": {
-            "SAT": 1938,
+      "panels": {
+        "by_ledger": {
+          "X255": {
+            "first": {
+              "both": 176,
+              "candidate": 4,
+              "neither": 90
+            },
+            "rows": 278,
+            "worker_10s": {
+              "both": 176,
+              "candidate": 4,
+              "neither": 90
+            }
+          },
+          "X255 grid": {
+            "first": {
+              "both": 52,
+              "candidate": 2,
+              "neither": 36
+            },
+            "rows": 94,
+            "worker_10s": {
+              "both": 52,
+              "candidate": 2,
+              "neither": 36
+            }
+          },
+          "X259": {
+            "first": {
+              "both": 147,
+              "candidate": 3,
+              "neither": 93,
+              "reference": 27
+            },
+            "rows": 330,
+            "worker_10s": {
+              "both": 147,
+              "candidate": 3,
+              "neither": 93,
+              "reference": 27
+            }
+          },
+          "X260": {
+            "first": {
+              "both": 174,
+              "candidate": 3,
+              "neither": 93
+            },
+            "rows": 276,
+            "worker_10s": {
+              "both": 174,
+              "candidate": 3,
+              "neither": 93
+            }
+          }
+        },
+        "distinct_candidate_input_pairs": 810,
+        "exceptions": {
+          "x195:wphp__bubble_2_80": {
+            "digest": "2cada908f55c6d28cc4e9fde410740defb7f1282c18028dcffb635dad28236f9",
+            "earlier_candidate_first": [
+              "X255",
+              "X259"
+            ],
+            "reference_success_cpu": [],
+            "reference_trials": 9,
+            "x260_candidate_only": true
+          },
+          "x211:wphp__totalizer_3_88": {
+            "digest": "5844ada05c8811325a7b74f4fb321eebab6432d34a28a881a2f06e683abce7c8",
+            "earlier_candidate_first": [
+              "X255"
+            ],
+            "reference_success_cpu": [
+              9.708
+            ],
+            "reference_trials": 3,
+            "x260_candidate_only": false
+          },
+          "x215:wphp__commander_3_52": {
+            "digest": "fa3800271945906ab049827aa14146b1b60d969c525272fb8fb4f3401c176dd9",
+            "earlier_candidate_first": [
+              "X255",
+              "X259"
+            ],
+            "reference_success_cpu": [
+              9.368
+            ],
+            "reference_trials": 7,
+            "x260_candidate_only": true
+          },
+          "x246:bubble_2_80": {
+            "digest": "885085038b715adf767b620dcd57afe94afa1e58fcfdac52fcb6cfed1111c8f8",
+            "earlier_candidate_first": [
+              "X255 grid",
+              "X255",
+              "X259"
+            ],
+            "reference_success_cpu": [
+              9.981,
+              10.019,
+              10.031
+            ],
+            "reference_trials": 12,
+            "x260_candidate_only": true
+          }
+        },
+        "first_rows": 900,
+        "inputs": {
+          "SAT": 60,
+          "UNSAT": 210
+        },
+        "pooled_worker_10s": {
+          "all_SAT": {
+            "any": 58,
+            "any_candidate": 58,
+            "neither": 2,
+            "reference": 58,
+            "unique_to_X260_candidate": 0
+          },
+          "all_UNSAT": {
+            "any": 122,
+            "any_candidate": 122,
+            "neither": 88,
+            "reference": 119,
+            "unique_to_X260_candidate": 0
+          },
+          "first_SAT": {
+            "any": 58,
+            "any_candidate": 58,
+            "neither": 2,
+            "reference": 58,
+            "unique_to_X260_candidate": 0
+          },
+          "first_UNSAT": {
+            "any": 122,
+            "any_candidate": 122,
+            "neither": 88,
+            "reference": 118,
+            "unique_to_X260_candidate": 0
+          }
+        },
+        "repeated_grid_rows": {
+          "candidate_same_cpu": 37,
+          "candidate_same_status": 94,
+          "reference_same_cpu": 40,
+          "reference_same_status": 93
+        },
+        "selective_rows": 78,
+        "selectively_repeated_inputs": 32
+      },
+      "w6": {
+        "credited": {
+          "SAT": 122,
+          "UNSAT": 94
+        },
+        "reference_changed": [
+          "02403",
+          "02871"
+        ],
+        "x255-canon-shape-first": {
+          "first": {
+            "both": 3470,
+            "neither": 28,
+            "reference": 2
+          },
+          "union_worker_10s": {
+            "SAT": 1937,
             "UNSAT": 1535
           },
-          "neither": {
-            "SAT": 10,
-            "UNSAT": 16
-          },
-          "reference_only": {
-            "SAT": 1
+          "worker_10s": {
+            "both": 3469,
+            "candidate": 1,
+            "neither": 28,
+            "reference": 2
           }
         },
-        "W6_repeat_source": "02403",
-        "panels_first": {
-          "both": 174,
-          "candidate_only": 3,
-          "neither": 93
+        "x260-lazy-split": {
+          "first": {
+            "both": 3473,
+            "neither": 26,
+            "reference": 1
+          },
+          "union_worker_10s": {
+            "SAT": 1939,
+            "UNSAT": 1535
+          },
+          "worker_10s": {
+            "both": 3473,
+            "neither": 26,
+            "reference": 1
+          }
         }
       },
-      "reviewed_sources": {
-        "H22_02_role_sets": {
-          "all_records": 288,
-          "excluding_timeouts": 285,
-          "with_witness": 287
+      "x253": {
+        "cells": {
+          "checked_miss": 10,
+          "checked_reported": 44,
+          "unchecked_miss": 14,
+          "unchecked_reported": 140
         },
-        "W6": 216,
-        "complete": {
-          "SAT": 164,
-          "UNSAT": 133,
-          "total": 297
-        },
-        "earlier": {
-          "SAT": 125,
-          "UNSAT": 130,
-          "total": 255
-        },
-        "including_raw": {
-          "SAT": 164,
-          "UNSAT": 141,
-          "total": 305
-        },
-        "timeout_only_excluded": 2
-      },
-      "timing": {
-        "X251": {
-          "fit": {
-            "SAT": 7,
-            "UNSAT": 5
-          },
-          "no witness here": {
-            "SAT": 9,
-            "UNSAT": 14
-          },
-          "other completed": {
-            "UNSAT": 4
-          },
-          "timeout only": {
-            "UNSAT": 2
-          }
-        },
-        "digest_coverage": {
-          "all": 2,
-          "json_only": 2,
-          "none": 12
-        },
-        "fitting_W6_calls": 41
+        "distinct_proofs": 15,
+        "flat_archives": 3,
+        "unchecked_replay_strings": {
+          "cert:ok": 600,
+          "model:ok": 237
+        }
       }
     },
     "final_latex_warnings_or_bad_boxes": 0,
@@ -178,37 +248,37 @@
   },
   "credential_file": "alphaxiv.org",
   "live_verification": {
-    "path": "publications/alphaxiv/2026-12-22-v28/live-verification.json",
-    "sha256": "72447ce113a2216297935dcacec357a040ce8a1903a48f4b434216fcb05b4cf2"
+    "path": "publications/alphaxiv/2026-12-22-v29/live-verification.json",
+    "sha256": "561c702d03123c695b86826456ca300caa83301ef9187d522879dc550a87169c"
   },
   "manuscript_source": {
-    "path": "publications/alphaxiv/2026-12-22-v28/oraclemachines.tex",
-    "sha256": "aeaafabfbd2470c6555044c1fa80f888bbf15ab2c62a0a1529bb9b13270ffd06"
+    "path": "publications/alphaxiv/2026-12-22-v29/oraclemachines.tex",
+    "sha256": "56d33983633edd488ed2208f43fcd60931c4d561fe5966b9f67e7e01aa2a1179"
   },
   "pdf": {
-    "path": "publications/alphaxiv/2026-12-22-v28/oraclemachines.pdf",
-    "sha256": "14ff1503072d1820640a225f11bfc15e331cd48fc6d153abd57502567901a7db"
+    "path": "publications/alphaxiv/2026-12-22-v29/oraclemachines.pdf",
+    "sha256": "08c448ec5e23d1c6095e893c3b6b7aaafd2063a89bc68f54fd221bebb35fd658"
   },
   "previous_publication": {
-    "path": "publications/alphaxiv/2026-12-22-v27/publication.json",
-    "sha256": "8681529a95c8def9f65fffa8c31ead44279c85b8674cbf3984ab33ca8526e5ee"
+    "path": "publications/alphaxiv/2026-12-22-v28/publication.json",
+    "sha256": "1c68636403dfae0791b709167be788f76bbf33f96adb20cee5984844d4fd3697"
   },
   "published_date": "2026-12-22",
-  "published_version": 28,
-  "published_version_label": "v28",
-  "research_checkpoint": "17ebc138",
-  "research_checkpoint_full": "17ebc138e540c4fc2e8885d6bc2fe7c33e593d13",
-  "response": "publications/alphaxiv/2026-12-22-v28/submission-result.json",
+  "published_version": 29,
+  "published_version_label": "v29",
+  "research_checkpoint": "85052ece",
+  "research_checkpoint_full": "85052eceb03ad82d33cca87299a12ed3d4626810",
+  "response": "publications/alphaxiv/2026-12-22-v29/submission-result.json",
   "scheduled_local_time": "12:00",
   "status": "published",
-  "submission": "publications/alphaxiv/2026-12-22-v28/submission.json",
+  "submission": "publications/alphaxiv/2026-12-22-v29/submission.json",
   "timezone": "Europe/Berlin",
   "track": "AI Track",
   "update_policy": "Publish a new version of this same paper when verified research changes; exclude unfinished work.",
   "url": "https://www.alphaxiv.org/abs/2611.bounded-domain-sat-compiled-knowledge-amortized-reasoning",
   "validation": {
-    "path": "publications/alphaxiv/2026-12-22-v28/checks.json",
-    "sha256": "9f44900eec81072a0b4ab39a3efc8ef4f6faf80fd0fb310ba53a80140ea05b99"
+    "path": "publications/alphaxiv/2026-12-22-v29/checks.json",
+    "sha256": "2fb33b36334caedbfb445afbc88bfbb93afc9f1064defe447e311bd57e5111cf"
   },
-  "verified_at": "2026-12-22T07:17:04.597313+00:00"
+  "verified_at": "2026-12-22T11:10:47.719834+00:00"
 }

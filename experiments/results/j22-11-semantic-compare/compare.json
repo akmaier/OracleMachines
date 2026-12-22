@@ -1,0 +1,195 @@
+{
+ "summary": {
+  "rerun": {
+   "I22-03": {
+    "raw_equal": false,
+    "raw_field_differences": 3,
+    "semantic_equal": true
+   },
+   "I22-11": {
+    "raw_equal": false,
+    "raw_field_differences": 3,
+    "semantic_equal": true
+   }
+  },
+  "raw_only_fields": {
+   "I22-03": [
+    ".faults[3].check_saved.error",
+    ".faults[4].check_saved.error",
+    ".faults[5].check_saved.error"
+   ],
+   "I22-11": [
+    ".rows[14].failed_replays[0][2]",
+    ".rows[14].failed_replays[1][2]",
+    ".rows[14].failed_replays[2][2]"
+   ]
+  },
+  "semantic_differences": {
+   "I22-03": [],
+   "I22-11": []
+  },
+  "tests": {
+   "I22-03": {
+    "temporary path changed": [
+     false,
+     true,
+     true
+    ],
+    "Python diagnostic suffix added or removed": [
+     false,
+     true,
+     true
+    ],
+    "input ID changed": [
+     false,
+     false,
+     true
+    ],
+    "exit status changed": [
+     false,
+     false,
+     true
+    ]
+   },
+   "I22-11": {
+    "temporary path changed": [
+     false,
+     true,
+     true
+    ],
+    "Python diagnostic suffix added or removed": [
+     false,
+     true,
+     true
+    ],
+    "input ID changed": [
+     false,
+     false,
+     true
+    ],
+    "exit status changed": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  "stored_results_untouched": true
+ },
+ "rerun": {
+  "I22-03": {
+   "raw_equal": false,
+   "raw_field_differences": 3,
+   "semantic_equal": true,
+   "semantic_differences": [],
+   "raw_only_fields": [
+    ".faults[3].check_saved.error",
+    ".faults[4].check_saved.error",
+    ".faults[5].check_saved.error"
+   ]
+  },
+  "I22-11": {
+   "raw_equal": false,
+   "raw_field_differences": 3,
+   "semantic_equal": true,
+   "semantic_differences": [],
+   "raw_only_fields": [
+    ".rows[14].failed_replays[0][2]",
+    ".rows[14].failed_replays[1][2]",
+    ".rows[14].failed_replays[2][2]"
+   ]
+  }
+ },
+ "tests": {
+  "I22-03": {
+   "temporary path changed": {
+    "raw_equal": false,
+    "semantic_equal": true,
+    "expected_semantic_equal": true,
+    "as_expected": true,
+    "semantic_differences": []
+   },
+   "Python diagnostic suffix added or removed": {
+    "raw_equal": false,
+    "semantic_equal": true,
+    "expected_semantic_equal": true,
+    "as_expected": true,
+    "semantic_differences": []
+   },
+   "input ID changed": {
+    "raw_equal": false,
+    "semantic_equal": false,
+    "expected_semantic_equal": false,
+    "as_expected": true,
+    "semantic_differences": [
+     ".baseline.classifier.rows[0].id"
+    ]
+   },
+   "exit status changed": {
+    "raw_equal": false,
+    "semantic_equal": false,
+    "expected_semantic_equal": false,
+    "as_expected": true,
+    "semantic_differences": [
+     ".baseline.check_saved.rc"
+    ]
+   }
+  },
+  "I22-11": {
+   "temporary path changed": {
+    "raw_equal": false,
+    "semantic_equal": true,
+    "expected_semantic_equal": true,
+    "as_expected": true,
+    "semantic_differences": []
+   },
+   "Python diagnostic suffix added or removed": {
+    "raw_equal": false,
+    "semantic_equal": true,
+    "expected_semantic_equal": true,
+    "as_expected": true,
+    "semantic_differences": []
+   },
+   "input ID changed": {
+    "raw_equal": false,
+    "semantic_equal": false,
+    "expected_semantic_equal": false,
+    "as_expected": true,
+    "semantic_differences": [
+     ".rows[6].failed_replays[0][0]"
+    ]
+   },
+   "exit status changed": {
+    "raw_equal": false,
+    "semantic_equal": false,
+    "expected_semantic_equal": false,
+    "as_expected": true,
+    "semantic_differences": [
+     ".rows[0].rc"
+    ]
+   }
+  }
+ },
+ "normalisation": {
+  "paths": [
+   "[^\\s'\\\"]*(?:/T/tmp\\w+|/tmp/tmp\\w+)",
+   "[^\\s'\\\"]*/(?=(?:verifier|experiments)/)",
+   "(?:^|(?<=\\s))/\\S*/python[\\d.]*: "
+  ],
+  "suggestion": "\\. Did you mean: '[^']*'\\?",
+  "exception_line": "(\\w*)(Error|Exception|BadGzipFile)(: |$)",
+  "known_exception_names": [
+   "ModuleNotFoundError",
+   "FileNotFoundError",
+   "ImportError",
+   "EOFError",
+   "AssertionError",
+   "ValueError",
+   "OSError",
+   "BadGzipFile",
+   "ZeroDivisionError",
+   "KeyError",
+   "TypeError"
+  ]
+ }
+}

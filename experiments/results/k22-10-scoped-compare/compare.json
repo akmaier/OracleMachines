@@ -1,0 +1,388 @@
+{
+ "summary": {
+  "rerun": {
+   "I22-03": {
+    "raw_equal": false,
+    "verdict": "equal",
+    "by_verdict": {
+     "equal after normalisation": 3
+    },
+    "j22_11": "equal"
+   },
+   "I22-11": {
+    "raw_equal": false,
+    "verdict": "equal",
+    "by_verdict": {
+     "equal after normalisation": 3
+    },
+    "j22_11": "equal"
+   }
+  },
+  "tests": 16,
+  "tests_as_expected": 16,
+  "j22_11_differs_from_k22_10": [
+   {
+    "test": "conflicting earlier line before the exception line",
+    "k22_10": "different",
+    "j22_11": "equal"
+   },
+   {
+    "test": "left-truncated tail 'otFoundError: ...' against full FileNotFoundError",
+    "k22_10": "indeterminate",
+    "j22_11": "different"
+   },
+   {
+    "test": "left-truncated tail 'otFoundError: ...' against full ModuleNotFoundError",
+    "k22_10": "indeterminate",
+    "j22_11": "equal"
+   },
+   {
+    "test": "multi-line structured ID field (exact), first ID changed",
+    "k22_10": "different",
+    "j22_11": "equal"
+   },
+   {
+    "test": "multi-line structured ID in a diagnostic field, first ID changed",
+    "k22_10": "different",
+    "j22_11": "equal"
+   }
+  ],
+  "diagnostic_fields": [
+   {
+    "result": "I22-03",
+    "path": [
+     "faults",
+     "int",
+     "check_saved",
+     "error"
+    ],
+    "truncation": "right",
+    "cap": 200
+   },
+   {
+    "result": "I22-03",
+    "path": [
+     "summary",
+     "check_saved_on_faults",
+     "str",
+     1
+    ],
+    "truncation": "right",
+    "cap": 70
+   },
+   {
+    "result": "I22-11",
+    "path": [
+     "rows",
+     "int",
+     "stderr_tail"
+    ],
+    "truncation": "right",
+    "cap": 200
+   },
+   {
+    "result": "I22-11",
+    "path": [
+     "rows",
+     "int",
+     "detail"
+    ],
+    "truncation": "right",
+    "cap": 200
+   },
+   {
+    "result": "I22-11",
+    "path": [
+     "rows",
+     "int",
+     "failed_replays",
+     "int",
+     2
+    ],
+    "truncation": "left",
+    "cap": 90
+   }
+  ],
+  "stored_results_untouched": true
+ },
+ "rerun": {
+  "I22-03": {
+   "raw_equal": false,
+   "verdict": "equal",
+   "fields_not_raw_equal": 3,
+   "by_verdict": {
+    "equal after normalisation": 3
+   },
+   "fields": [
+    {
+     "path": [
+      "faults",
+      3,
+      "check_saved",
+      "error"
+     ],
+     "kind": "diagnostic",
+     "truncation": "right",
+     "verdict": "equal after normalisation",
+     "a": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpiyau79fm/f3/experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf'",
+     "b": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpb1av1b4x/f3/experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf'",
+     "changed_lines": []
+    },
+    {
+     "path": [
+      "faults",
+      4,
+      "check_saved",
+      "error"
+     ],
+     "kind": "diagnostic",
+     "truncation": "right",
+     "verdict": "equal after normalisation",
+     "a": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpiyau79fm/f4/experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz'",
+     "b": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpb1av1b4x/f4/experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz'",
+     "changed_lines": []
+    },
+    {
+     "path": [
+      "faults",
+      5,
+      "check_saved",
+      "error"
+     ],
+     "kind": "diagnostic",
+     "truncation": "right",
+     "verdict": "equal after normalisation",
+     "a": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpiyau79fm/f5/experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl'",
+     "b": "FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/7b/wbkld299357cwdmv1ywhzytr0000gn/T/tmpb1av1b4x/f5/experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl'",
+     "changed_lines": []
+    }
+   ]
+  },
+  "I22-11": {
+   "raw_equal": false,
+   "verdict": "equal",
+   "fields_not_raw_equal": 3,
+   "by_verdict": {
+    "equal after normalisation": 3
+   },
+   "fields": [
+    {
+     "path": [
+      "rows",
+      14,
+      "failed_replays",
+      0,
+      2
+     ],
+     "kind": "diagnostic",
+     "truncation": "left",
+     "verdict": "equal after normalisation",
+     "a": "mp6586pk5g/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+     "b": "mp_2h35g9l/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+     "changed_lines": []
+    },
+    {
+     "path": [
+      "rows",
+      14,
+      "failed_replays",
+      1,
+      2
+     ],
+     "kind": "diagnostic",
+     "truncation": "left",
+     "verdict": "equal after normalisation",
+     "a": "mp6586pk5g/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+     "b": "mp_2h35g9l/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+     "changed_lines": []
+    },
+    {
+     "path": [
+      "rows",
+      14,
+      "failed_replays",
+      2,
+      2
+     ],
+     "kind": "diagnostic",
+     "truncation": "left",
+     "verdict": "equal after normalisation",
+     "a": "mp6586pk5g/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+     "b": "mp_2h35g9l/omit14/verifier/verify_certificate_v11.py': [Errno 2] No such file or directory",
+     "changed_lines": []
+    }
+   ]
+  }
+ },
+ "tests": [
+  {
+   "test": "conflicting earlier line before the exception line",
+   "result": "I22-03",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "equal",
+   "changed_lines": [
+    "+ REJECT: proof accepted"
+   ]
+  },
+  {
+   "test": "left-truncated tail 'otFoundError: ...' against full FileNotFoundError",
+   "result": "I22-11",
+   "verdict": "indeterminate",
+   "expected": "indeterminate",
+   "as_expected": true,
+   "j22_11": "different",
+   "changed_lines": [
+    "- otFoundError: [Errno 2] No such file or directory: '<tmp>/wwwwwwwwwwwwwwwwwwww.rup'",
+    "+ FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/wwwwwwwwwwwwwwwwwwww.rup'"
+   ]
+  },
+  {
+   "test": "left-truncated tail 'otFoundError: ...' against full ModuleNotFoundError",
+   "result": "I22-11",
+   "verdict": "indeterminate",
+   "expected": "indeterminate",
+   "as_expected": true,
+   "j22_11": "equal",
+   "changed_lines": [
+    "- otFoundError: [Errno 2] No such file or directory: '<tmp>/wwwwwwwwwwwwwwwwwwww.rup'",
+    "+ ModuleNotFoundError: [Errno 2] No such file or directory: '<tmp>/wwwwwwwwwwwwwwwwwwww.rup'"
+   ]
+  },
+  {
+   "test": "full FileNotFoundError against full ModuleNotFoundError",
+   "result": "I22-11",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "different",
+   "changed_lines": [
+    "- ModuleNotFoundError: [Errno 2] No such file or directory: '<tmp>/wwwwwwwwwwwwwwwwwwww.rup'",
+    "+ FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/wwwwwwwwwwwwwwwwwwww.rup'"
+   ]
+  },
+  {
+   "test": "multi-line structured ID field (exact), first ID changed",
+   "result": "I22-11",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "equal",
+   "changed_lines": []
+  },
+  {
+   "test": "multi-line structured ID in a diagnostic field, first ID changed",
+   "result": "I22-11",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "equal",
+   "changed_lines": [
+    "- random3__200_1",
+    "+ random3__200_9"
+   ]
+  },
+  {
+   "test": "boolean flag flipped (labels_bound)",
+   "result": "I22-11",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "different",
+   "changed_lines": []
+  },
+  {
+   "test": "option flag changed inside a diagnostic",
+   "result": "I22-11",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "different",
+   "changed_lines": [
+    "- <python>: error: unrecognized arguments: --strict",
+    "+ <python>: error: unrecognized arguments: --fast"
+   ]
+  },
+  {
+   "test": "J22-11 perturbation: temporary path changed",
+   "result": "I22-03",
+   "verdict": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "j22_11": "equal",
+   "raw_equal": false,
+   "changed_lines": []
+  },
+  {
+   "test": "J22-11 perturbation: Python diagnostic suffix added or removed",
+   "result": "I22-03",
+   "verdict": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "j22_11": "equal",
+   "raw_equal": false,
+   "changed_lines": []
+  },
+  {
+   "test": "J22-11 perturbation: input ID changed",
+   "result": "I22-03",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "different",
+   "raw_equal": false,
+   "changed_lines": []
+  },
+  {
+   "test": "J22-11 perturbation: exit status changed",
+   "result": "I22-03",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "different",
+   "raw_equal": false,
+   "changed_lines": []
+  },
+  {
+   "test": "J22-11 perturbation: temporary path changed",
+   "result": "I22-11",
+   "verdict": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "j22_11": "equal",
+   "raw_equal": false,
+   "changed_lines": []
+  },
+  {
+   "test": "J22-11 perturbation: Python diagnostic suffix added or removed",
+   "result": "I22-11",
+   "verdict": "equal",
+   "expected": "equal",
+   "as_expected": true,
+   "j22_11": "equal",
+   "raw_equal": false,
+   "changed_lines": []
+  },
+  {
+   "test": "J22-11 perturbation: input ID changed",
+   "result": "I22-11",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "different",
+   "raw_equal": false,
+   "changed_lines": []
+  },
+  {
+   "test": "J22-11 perturbation: exit status changed",
+   "result": "I22-11",
+   "verdict": "different",
+   "expected": "different",
+   "as_expected": true,
+   "j22_11": "different",
+   "raw_equal": false,
+   "changed_lines": []
+  }
+ ]
+}

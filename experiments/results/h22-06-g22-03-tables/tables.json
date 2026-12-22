@@ -1,0 +1,233 @@
+{
+ "table": {
+  "traced": 41,
+  "individually_required": 29,
+  "required_groups": 2,
+  "required_group_files": 4,
+  "required_group_sizes": [
+   2,
+   2
+  ],
+  "optional_groups": 6,
+  "optional_group_files": 8,
+  "optional_group_sizes": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   3
+  ],
+  "minimal_portable_set": 31,
+  "not_individually_required": 12
+ },
+ "table_matches_corrected_text": {
+  "traced": true,
+  "individually_required": true,
+  "required_groups": true,
+  "required_group_files": true,
+  "optional_groups": true,
+  "optional_group_files": true,
+  "minimal_portable_set": true
+ },
+ "doc_phrases_present": {
+  "41 files are read": true,
+  "29 required": true,
+  "eight more files in six optional groups": true,
+  "minimal portable set of 31 files": true,
+  "Two groups are required as a group": true
+ },
+ "partition_and_consistency_problems": [],
+ "partition_ok": true,
+ "fixtures": {
+  "duplicated member": {
+   "detected": true,
+   "problems": [
+    "a file appears in two groups or twice in one group: experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz"
+   ]
+  },
+  "missing member": {
+   "detected": true,
+   "problems": [
+    "groups do not cover exactly the merely-read files: missing ['experiments/results/cnf-opus-dec17-review/evidence/ddcd9d38650cdd29466053543c2e05d8d70bd1abd6fe42e05bdceb2c4df612df_v7k23t.model.json.gz'], extra []"
+   ]
+  },
+  "misclassified member (required group relabelled merely read)": {
+   "detected": true,
+   "problems": [
+    "group 5a7f5a91 labelled 'merely read' but its removal failed"
+   ]
+  },
+  "misclassified member (group member listed as individually required)": {
+   "detected": true,
+   "problems": [
+    "groups do not cover exactly the merely-read files: missing [], extra ['experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz']",
+    "a required file is also in a group",
+    "required but its leave-one-out passed: experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+    "minimal portable set is not required + one member of each required group"
+   ]
+  }
+ },
+ "fixtures_all_detected": true,
+ "saved_review_controls": {
+  "substitutions": {
+   "pair_choice_0": {
+    "files": [
+     "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+     "37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k23.cert.json.gz"
+    ],
+    "paths": 31,
+    "verdict": "PASS",
+    "digest_ok": true
+   },
+   "pair_choice_1": {
+    "files": [
+     "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+     "37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k25.cert.json.gz"
+    ],
+    "paths": 31,
+    "verdict": "PASS",
+    "digest_ok": true
+   },
+   "pair_choice_2": {
+    "files": [
+     "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz",
+     "37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k23.cert.json.gz"
+    ],
+    "paths": 31,
+    "verdict": "PASS",
+    "digest_ok": true
+   },
+   "pair_choice_3": {
+    "files": [
+     "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz",
+     "37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k25.cert.json.gz"
+    ],
+    "paths": 31,
+    "verdict": "PASS",
+    "digest_ok": true
+   }
+  },
+  "substitutions_cover_all_four_choices": true,
+  "omissions": {
+   "omit_first_pair": {
+    "kept": [
+     "37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k23.cert.json.gz"
+    ],
+    "paths": 30,
+    "verdict": "FAIL",
+    "reason": "D20: missing object(s) for D17-02/02903__v7k25, S19-02/02903__v7k25, D17-01/02903_p0_v7k25, D17-01/02903_p1_v7k25, D17-0"
+   },
+   "omit_second_pair": {
+    "kept": [
+     "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz"
+    ],
+    "paths": 30,
+    "verdict": "FAIL",
+    "reason": "D20: missing object(s) for S19-02/02870__v7k23, S19-02/02870__v7k23t, R19-02/02870_p0_v7k23, R19-02/02870_p0_v7k25, R19-"
+   },
+   "required": {
+    "kept": [],
+    "paths": 29,
+    "verdict": "FAIL",
+    "reason": "D20: missing object(s) for D17-02/02903__v7k25, S19-02/02870__v7k23, S19-02/02870__v7k23t, S19-02/02903__v7k25, R19-02/0"
+   }
+  },
+  "all_substitutions_pass": true,
+  "all_omissions_fail": true
+ },
+ "groups": [
+  {
+   "content_sha256": "5a7f5a916720fec17fc610427c2b9fc9c54bafb1f757ad349cc4aed2f84e0b86",
+   "status": "required as a group (any one member suffices)",
+   "files": [
+    "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+    "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz"
+   ],
+   "removal": {
+    "ok": false,
+    "out": "FAIL D20: missing object(s) for D17-02/02903__v7k25, S19-02/02903__v7k25, D17-01/02903_p0_v7k25, D17-01/02903_p1_v7k25, D17-01/02903_p2_v7k25, D17-01/02903_p3_v"
+   }
+  },
+  {
+   "content_sha256": "08d034b9ec362e0975acf5e0d76bf4cadaa7585e129a8654e6eee3c84ab139d6",
+   "status": "required as a group (any one member suffices)",
+   "files": [
+    "37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k23.cert.json.gz",
+    "37c1e7612d521f7030c0ab0af2dba2136de40a3a0ced4fd6cea41211dfb7e9d2_v7k25.cert.json.gz"
+   ],
+   "removal": {
+    "ok": false,
+    "out": "FAIL D20: missing object(s) for S19-02/02870__v7k23, S19-02/02870__v7k23t, R19-02/02870_p0_v7k23, R19-02/02870_p0_v7k25, R19-02/02870_p1_v7k25, R19-02/02870_p1_"
+   }
+  },
+  {
+   "content_sha256": "68d5e8e0a80290578c083204ecf8d0093c749633d9d988a882b377924d345fc4",
+   "status": "merely read",
+   "files": [
+    "68d5e8e0a80290578c083204ecf8d0093c749633d9d988a882b377924d345fc4.cnf.gz"
+   ],
+   "removal": {
+    "ok": true,
+    "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\":"
+   }
+  },
+  {
+   "content_sha256": "8b29994f70a00608f9089157067476a641729e5a7475047d15aa56a7469b2f50",
+   "status": "merely read",
+   "files": [
+    "8b29994f70a00608f9089157067476a641729e5a7475047d15aa56a7469b2f50.cnf.gz"
+   ],
+   "removal": {
+    "ok": true,
+    "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\":"
+   }
+  },
+  {
+   "content_sha256": "c2a47e57b294a3806bc0b339ceeb35cf2e7a8c8d0634a113706e4429480509b5",
+   "status": "merely read",
+   "files": [
+    "c2a47e57b294a3806bc0b339ceeb35cf2e7a8c8d0634a113706e4429480509b5.cnf.gz"
+   ],
+   "removal": {
+    "ok": true,
+    "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\":"
+   }
+  },
+  {
+   "content_sha256": "c384dff26c3784f3a2a05c8da3affd8af87d9a5cd828eef3278d66a0a93bca9f",
+   "status": "merely read",
+   "files": [
+    "c384dff26c3784f3a2a05c8da3affd8af87d9a5cd828eef3278d66a0a93bca9f.cnf.gz"
+   ],
+   "removal": {
+    "ok": true,
+    "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\":"
+   }
+  },
+  {
+   "content_sha256": "ddcd9d38650cdd29466053543c2e05d8d70bd1abd6fe42e05bdceb2c4df612df",
+   "status": "merely read",
+   "files": [
+    "ddcd9d38650cdd29466053543c2e05d8d70bd1abd6fe42e05bdceb2c4df612df.cnf.gz"
+   ],
+   "removal": {
+    "ok": true,
+    "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\":"
+   }
+  },
+  {
+   "content_sha256": "9c0fb54303aea4398debe350dcd0badd0f283bbed07463e72f22e191f5910c80",
+   "status": "merely read",
+   "files": [
+    "ddcd9d38650cdd29466053543c2e05d8d70bd1abd6fe42e05bdceb2c4df612df_v7j.model.json.gz",
+    "ddcd9d38650cdd29466053543c2e05d8d70bd1abd6fe42e05bdceb2c4df612df_v7k23.model.json.gz",
+    "ddcd9d38650cdd29466053543c2e05d8d70bd1abd6fe42e05bdceb2c4df612df_v7k23t.model.json.gz"
+   ],
+   "removal": {
+    "ok": true,
+    "out": "PASS {\"inputs\": 12, \"output_summary_sha256\": \"008d9d6f027d4bbe1c92d9ac16f5f46ce4cf08c889437dc3bb5dc417c85191ed\", \"d20\": {\"accepted\": 90}, \"y20_18\": {\"accepted\":"
+   }
+  }
+ ]
+}

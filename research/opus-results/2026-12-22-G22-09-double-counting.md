@@ -43,7 +43,7 @@ The two K20-22 / Y20-18 sources without a shared bundle:
 | `d9748eb3…__v7k23__0` | `e493bfb8…` | `c9337aef…` |
 | `d9748eb3…__v7j__0` | `9a64c4e8…` | `c9337aef…` |
 
-The RUP proof is byte-identical in all nine. The 159-byte certificates differ because each names its own call's sidecar file. Counted by exact role set, these are 9 bundles but only 1 proof. Counted by original CNF, they are 1 input.
+The RUP proof is byte-identical in all nine. The certificates (165–168 bytes, `oracle-cert-1`) differ only in the `proof` field, which names each call's own sidecar file, e.g. `d9748eb30378b8eb__v7j__0.rup`. Counted by exact role set, these are 9 bundles but only 1 proof. Counted by original CNF, they are 1 input.
 
 The full call list is in `run.json` → `example_same_source_different_witnesses`.
 

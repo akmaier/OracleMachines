@@ -1,0 +1,2251 @@
+{
+ "summary": {
+  "copies": 16,
+  "wrapper_failures": 6,
+  "negative_calls": 150,
+  "explicit_rejections": 36,
+  "unknown": 114,
+  "accepted_negatives": 0,
+  "unknown_why": {
+   "stderr only": 114
+  },
+  "unknown_stderr": {
+   "proof file missing": 3,
+   "checker unavailable": 111
+  },
+  "unique_pairs": 12,
+  "pair_occurrences": {
+   "H22-11 random3__200_0 <- random3__164_15": 9,
+   "H22-11 random3__200_0 <- random3__200_22": 9,
+   "H22-11 random3__200_0 <- random3__200_24": 9,
+   "verifier/verify_certificate_v11.py random3__164_15 <- random3__200_0": 1,
+   "verifier/verify_certificate_v11.py random3__164_15 <- random3__200_22": 1,
+   "verifier/verify_certificate_v11.py random3__164_15 <- random3__200_24": 1,
+   "verifier/verify_certificate_v11.py random3__200_22 <- random3__164_15": 1,
+   "verifier/verify_certificate_v11.py random3__200_22 <- random3__200_0": 1,
+   "verifier/verify_certificate_v11.py random3__200_22 <- random3__200_24": 1,
+   "verifier/verify_certificate_v11.py random3__200_24 <- random3__164_15": 1,
+   "verifier/verify_certificate_v11.py random3__200_24 <- random3__200_0": 1,
+   "verifier/verify_certificate_v11.py random3__200_24 <- random3__200_22": 1
+  },
+  "pairs_by_checker_and_copies": {
+   "H22-11 x9": 3,
+   "verifier/verify_certificate_v11.py x1": 9
+  },
+  "pairs_in_full_copy": 12,
+  "duplicate_swaps": {},
+  "agrees_with_k22_01": 150,
+  "evening_review": {
+   "explicit": 36,
+   "distinct": 12,
+   "errors": {
+    "missing_proof": 3,
+    "unavailable": 111,
+    "wrapper": 6
+   },
+   "agrees": true
+  },
+  "fixtures": [
+   {
+    "fixture": "control: full copy, certificate swap",
+    "verdict": "reject",
+    "why": "documented rejection",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "control: full copy, model swap",
+    "verdict": "reject",
+    "why": "documented rejection",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "unknown kind ('drat')",
+    "verdict": "unknown",
+    "why": "no checker identity",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "exchanged protocol: certificate transcript with the model checker's 'cnf hash mismatch'",
+    "verdict": "unknown",
+    "why": "other protocol's response",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "exchanged protocol: model transcript with 'REJECT: cnf hash mismatch'",
+    "verdict": "unknown",
+    "why": "other protocol's response",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "absent positive: the certificate positive for this witness removed",
+    "verdict": "unknown",
+    "why": "no accepted positive for this checker and witness in this copy",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "positive present but its exit is 1",
+    "verdict": "unknown",
+    "why": "no accepted positive for this checker and witness in this copy",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "duplicate swap within one copy",
+    "verdict": "reject",
+    "duplicates": [
+     [
+      "verifier/verify_certificate_v11.py (CLI)",
+      "random3__164_15",
+      "random3__200_0",
+      2
+     ]
+    ],
+    "unique_pairs": 12,
+    "ok": true
+   },
+   {
+    "fixture": "mixed stdout and stderr",
+    "verdict": "unknown",
+    "why": "mixed stdout and stderr",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "REJECT line with exit 0",
+    "verdict": "unknown",
+    "why": "rejection with exit 0",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "ACCEPT on a negative",
+    "verdict": "accepted (control failed)",
+    "why": "documented acceptance",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "extra stdout line before REJECT",
+    "verdict": "unknown",
+    "why": "not exactly one stdout line",
+    "duplicates": [],
+    "ok": true
+   },
+   {
+    "fixture": "not a swap: source_from equals the witness",
+    "verdict": "unknown",
+    "why": "not a swapped-source call",
+    "duplicates": [],
+    "ok": true
+   }
+  ]
+ },
+ "checkers": {
+  "cert": "verifier/verify_certificate_v11.py (CLI)",
+  "model": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()"
+ },
+ "copies": [
+  {
+   "copy": "full copy",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "cert",
+     "random3__164_15"
+    ],
+    [
+     "cert",
+     "random3__200_22"
+    ],
+    [
+     "cert",
+     "random3__200_24"
+    ],
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 12,
+    "unknown": 3
+   },
+   "unknown_why": {
+    "stderr only": 3
+   },
+   "unknown_stderr": {
+    "proof file missing": 3
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "proof file missing",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "proof file missing",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "proof file missing",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "experiments/claude_h22_11_x253_portable.py",
+   "check_completed": false,
+   "error": "ModuleNotFoundError(\"No module named 'experiments.claude_h22_11_x253_portable'\", name='experiments.claude_h22_11_x253_portable')",
+   "accepted_positives": [],
+   "verdicts": {},
+   "unknown_why": {},
+   "unknown_stderr": {},
+   "negatives": []
+  },
+  {
+   "copy": "experiments/claude_d21_14_deposit_portability.py",
+   "check_completed": false,
+   "error": "ModuleNotFoundError(\"No module named 'experiments.claude_d21_14_deposit_portability'\", name='experiments.claude_d21_14_deposit_portability')",
+   "accepted_positives": [],
+   "verdicts": {},
+   "unknown_why": {},
+   "unknown_stderr": {},
+   "negatives": []
+  },
+  {
+   "copy": "experiments/results/g22-11-aj5-replication/deposit.json",
+   "check_completed": false,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "accepted_positives": [],
+   "verdicts": {},
+   "unknown_why": {},
+   "unknown_stderr": {},
+   "negatives": []
+  },
+  {
+   "copy": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+   "check_completed": false,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "accepted_positives": [],
+   "verdicts": {},
+   "unknown_why": {},
+   "unknown_stderr": {},
+   "negatives": []
+  },
+  {
+   "copy": "experiments/results/x253-heldout13/j3/run.jsonl",
+   "check_completed": false,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "accepted_positives": [],
+   "verdicts": {},
+   "unknown_why": {},
+   "unknown_stderr": {},
+   "negatives": []
+  },
+  {
+   "copy": "experiments/results/aj5-hashseed-audit/run.jsonl",
+   "check_completed": false,
+   "error": "FileNotFoundError(2, 'No such file or directory')",
+   "accepted_positives": [],
+   "verdicts": {},
+   "unknown_why": {},
+   "unknown_stderr": {},
+   "negatives": []
+  },
+  {
+   "copy": "verifier/verify_model.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [],
+   "verdicts": {
+    "unknown": 15
+   },
+   "unknown_why": {
+    "stderr only": 15
+   },
+   "unknown_stderr": {
+    "checker unavailable": 15
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate_v4.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate_v6.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate_v7.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate_v8.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate_v9.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate_v10.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  },
+  {
+   "copy": "verifier/verify_certificate_v11.py",
+   "check_completed": true,
+   "error": null,
+   "accepted_positives": [
+    [
+     "model",
+     "random3__200_0"
+    ]
+   ],
+   "verdicts": {
+    "reject": 3,
+    "unknown": 12
+   },
+   "unknown_why": {
+    "stderr only": 12
+   },
+   "unknown_stderr": {
+    "checker unavailable": 12
+   },
+   "negatives": [
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "model",
+     "checker": "H22-11 MODEL one-liner around verifier/verify_model.py's verify()",
+     "witness": "random3__200_0",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "reject",
+     "why": "documented rejection",
+     "stderr_class": null,
+     "k22_01_verdict": "reject",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__164_15",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": "random3__200_24",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_22",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_0",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__164_15",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": "random3__200_22",
+     "role": "swapped source",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    },
+    {
+     "kind": "cert",
+     "checker": "verifier/verify_certificate_v11.py (CLI)",
+     "witness": "random3__200_24",
+     "source_from": null,
+     "role": "omitted proof",
+     "verdict": "unknown",
+     "why": "stderr only",
+     "stderr_class": "checker unavailable",
+     "k22_01_verdict": "unknown",
+     "h22_11_counted_ok": true
+    }
+   ]
+  }
+ ]
+}

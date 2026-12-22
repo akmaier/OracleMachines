@@ -1,0 +1,6970 @@
+{
+ "summary": {
+  "match": {
+   "rows": [
+    94,
+    94
+   ],
+   "matched": 94,
+   "only_in_run1": [],
+   "only_in_run2": [],
+   "duplicate_keys_run1": [],
+   "duplicate_keys_run2": [],
+   "repeat_rule_run1": [],
+   "repeat_rule_run2": []
+  },
+  "all_rows": {
+   "candidate": {
+    "result equal": 94,
+    "route equal": 94,
+    "cpu equal": 37,
+    "replay equal": 94,
+    "stderr equal": 94,
+    "status equal": 94,
+    "both certified": 58,
+    "both certified, cpu equal": 1,
+    "both timeout": 36,
+    "same field set": 94
+   },
+   "reference": {
+    "result equal": 93,
+    "route equal": 93,
+    "cpu equal": 40,
+    "replay equal": 93,
+    "stderr equal": 93,
+    "status equal": 93,
+    "both certified": 53,
+    "both certified, cpu equal": 0,
+    "both timeout": 40,
+    "same field set": 93
+   }
+  },
+  "by_scope": {
+   "first": {
+    "candidate": {
+     "result equal": 90,
+     "route equal": 90,
+     "cpu equal": 37,
+     "replay equal": 90,
+     "stderr equal": 90,
+     "status equal": 90,
+     "both certified": 54,
+     "both certified, cpu equal": 1,
+     "both timeout": 36,
+     "same field set": 90
+    },
+    "reference": {
+     "result equal": 90,
+     "route equal": 90,
+     "cpu equal": 38,
+     "replay equal": 90,
+     "stderr equal": 90,
+     "status equal": 90,
+     "both certified": 52,
+     "both certified, cpu equal": 0,
+     "both timeout": 38,
+     "same field set": 90
+    }
+   },
+   "repeat": {
+    "candidate": {
+     "result equal": 4,
+     "route equal": 4,
+     "cpu equal": 0,
+     "replay equal": 4,
+     "stderr equal": 4,
+     "status equal": 4,
+     "both certified": 4,
+     "both certified, cpu equal": 0,
+     "both timeout": 0,
+     "same field set": 4
+    },
+    "reference": {
+     "result equal": 3,
+     "route equal": 3,
+     "cpu equal": 2,
+     "replay equal": 3,
+     "stderr equal": 3,
+     "status equal": 3,
+     "both certified": 1,
+     "both certified, cpu equal": 0,
+     "both timeout": 2,
+     "same field set": 3
+    }
+   }
+  },
+  "status_differences": [
+   {
+    "key": "x246:bubble_2_80",
+    "run": "_r1",
+    "role": "reference",
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 10.031,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "arm_order": [
+     [
+      "v7k22g",
+      "v7k22c"
+     ],
+     [
+      "v7k22g",
+      "v7k22c"
+     ]
+    ]
+   }
+  ],
+  "explanation": {
+   "key": "x246:bubble_2_80",
+   "run": "_r1",
+   "run1": {
+    "result": "certified",
+    "route": "shape+canon",
+    "cpu": 10.031,
+    "replay": "cert:ok",
+    "stderr": "absent"
+   },
+   "run2": {
+    "result": "timeout",
+    "route": null,
+    "cpu": 10.0,
+    "replay": "absent",
+    "stderr": null
+   },
+   "reference_trials_on_key": [
+    {
+     "log": "run1",
+     "run": "",
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "stderr": null,
+     "replay": "absent"
+    },
+    {
+     "log": "run2",
+     "run": "",
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "stderr": null,
+     "replay": "absent"
+    },
+    {
+     "log": "run1",
+     "run": "_r0",
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 9.981,
+     "stderr": "absent",
+     "replay": "cert:ok"
+    },
+    {
+     "log": "run2",
+     "run": "_r0",
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 10.019,
+     "stderr": "absent",
+     "replay": "cert:ok"
+    },
+    {
+     "log": "run1",
+     "run": "_r1",
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 10.031,
+     "stderr": "absent",
+     "replay": "cert:ok"
+    },
+    {
+     "log": "run2",
+     "run": "_r1",
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "stderr": null,
+     "replay": "absent"
+    }
+   ],
+   "certified_cpu_on_key": [
+    9.981,
+    10.019,
+    10.031
+   ],
+   "timeout_cpu_on_key": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "recorded_reading": "grid run 1 records the reference certified at 10.031 s worker CPU (route shape+canon, replay cert:ok); the second log records a timeout at the 10.0 s cap with no route and stderr null. The key's other reference trials: timeouts at 10.0 on both first trials, certified at 9.981 (run 1 _r0) and 10.019 (run 2 _r0). Every certified reading on this key lies within 0.031 s of the cap, and two exceed 10.0 s; the logs record no load, wall time or limit field that separates the two outcomes. The candidate certified on all six trials (7.591 - 7.963 s)."
+  },
+  "cpu_differences": {
+   "rows_with_any_cpu_difference": 58,
+   "receipts_with_cpu_difference": {
+    "candidate": 57,
+    "reference": 54
+   }
+  },
+  "arm_order_same": 94,
+  "fixtures": {
+   "omitted_repeat": {
+    "removed": [
+     "x246",
+     "bubble_2_80",
+     "_r1"
+    ],
+    "only_in_run1": [
+     [
+      "x246",
+      "bubble_2_80",
+      "_r1"
+     ]
+    ],
+    "repeat_rule_run2": [
+     {
+      "key": "x246:bubble_2_80",
+      "discordant": true,
+      "repeats": [
+       "_r0"
+      ]
+     }
+    ],
+    "detected": true
+   },
+   "duplicate_key": {
+    "duplicated": [
+     "x246",
+     "sinz_2_32",
+     ""
+    ],
+    "duplicate_keys_run2": [
+     [
+      "x246",
+      "sinz_2_32",
+      ""
+     ]
+    ],
+    "detected": true
+   },
+   "stored_logs": {
+    "duplicate_keys": 0,
+    "omitted": 0,
+    "repeat_rule_violations": 0
+   }
+  }
+ },
+ "cpu_differences": [
+  {
+   "key": "x246:adder_2_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.854,
+   "run2": 2.803
+  },
+  {
+   "key": "x246:adder_2_32",
+   "run": "",
+   "role": "reference",
+   "run1": 2.839,
+   "run2": 2.888
+  },
+  {
+   "key": "x246:adder_2_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 6.785,
+   "run2": 6.695
+  },
+  {
+   "key": "x246:adder_2_48",
+   "run": "",
+   "role": "reference",
+   "run1": 6.777,
+   "run2": 6.547
+  },
+  {
+   "key": "x246:adder_3_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.262,
+   "run2": 5.248
+  },
+  {
+   "key": "x246:adder_3_32",
+   "run": "",
+   "role": "reference",
+   "run1": 5.277,
+   "run2": 5.257
+  },
+  {
+   "key": "x246:bubble_2_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.648,
+   "run2": 1.619
+  },
+  {
+   "key": "x246:bubble_2_32",
+   "run": "",
+   "role": "reference",
+   "run1": 2.049,
+   "run2": 1.947
+  },
+  {
+   "key": "x246:bubble_2_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 3.098,
+   "run2": 3.003
+  },
+  {
+   "key": "x246:bubble_2_48",
+   "run": "",
+   "role": "reference",
+   "run1": 4.006,
+   "run2": 3.904
+  },
+  {
+   "key": "x246:bubble_2_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.377,
+   "run2": 5.199
+  },
+  {
+   "key": "x246:bubble_2_64",
+   "run": "",
+   "role": "reference",
+   "run1": 6.883,
+   "run2": 6.808
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 7.963,
+   "run2": 7.814
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "_r0",
+   "role": "candidate",
+   "run1": 7.637,
+   "run2": 7.861
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "_r0",
+   "role": "reference",
+   "run1": 9.981,
+   "run2": 10.019
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "_r1",
+   "role": "candidate",
+   "run1": 7.591,
+   "run2": 7.668
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "_r1",
+   "role": "reference",
+   "run1": 10.031,
+   "run2": 10.0
+  },
+  {
+   "key": "x246:bubble_3_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 4.121,
+   "run2": 4.119
+  },
+  {
+   "key": "x246:bubble_3_32",
+   "run": "",
+   "role": "reference",
+   "run1": 5.048,
+   "run2": 4.913
+  },
+  {
+   "key": "x246:bubble_3_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 9.457,
+   "run2": 9.333
+  },
+  {
+   "key": "x246:bubble_3_48",
+   "run": "_r0",
+   "role": "candidate",
+   "run1": 9.174,
+   "run2": 9.176
+  },
+  {
+   "key": "x246:bubble_3_48",
+   "run": "_r1",
+   "role": "candidate",
+   "run1": 8.607,
+   "run2": 9.081
+  },
+  {
+   "key": "x246:commander_2_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.069,
+   "run2": 1.092
+  },
+  {
+   "key": "x246:commander_2_32",
+   "run": "",
+   "role": "reference",
+   "run1": 1.311,
+   "run2": 1.323
+  },
+  {
+   "key": "x246:commander_2_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.909,
+   "run2": 1.935
+  },
+  {
+   "key": "x246:commander_2_48",
+   "run": "",
+   "role": "reference",
+   "run1": 2.528,
+   "run2": 2.55
+  },
+  {
+   "key": "x246:commander_2_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.991,
+   "run2": 3.04
+  },
+  {
+   "key": "x246:commander_2_64",
+   "run": "",
+   "role": "reference",
+   "run1": 4.039,
+   "run2": 4.204
+  },
+  {
+   "key": "x246:commander_2_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.252,
+   "run2": 5.192
+  },
+  {
+   "key": "x246:commander_2_80",
+   "run": "",
+   "role": "reference",
+   "run1": 6.921,
+   "run2": 6.93
+  },
+  {
+   "key": "x246:commander_2_96",
+   "run": "",
+   "role": "candidate",
+   "run1": 6.884,
+   "run2": 7.062
+  },
+  {
+   "key": "x246:commander_2_96",
+   "run": "",
+   "role": "reference",
+   "run1": 9.292,
+   "run2": 9.337
+  },
+  {
+   "key": "x246:commander_3_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 3.238,
+   "run2": 3.232
+  },
+  {
+   "key": "x246:commander_3_32",
+   "run": "",
+   "role": "reference",
+   "run1": 3.782,
+   "run2": 3.742
+  },
+  {
+   "key": "x246:commander_3_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 6.754,
+   "run2": 6.712
+  },
+  {
+   "key": "x246:commander_3_48",
+   "run": "",
+   "role": "reference",
+   "run1": 7.902,
+   "run2": 7.807
+  },
+  {
+   "key": "x246:commander_4_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 7.46,
+   "run2": 7.44
+  },
+  {
+   "key": "x246:commander_4_32",
+   "run": "",
+   "role": "reference",
+   "run1": 8.367,
+   "run2": 8.418
+  },
+  {
+   "key": "x246:order_2_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 0.969,
+   "run2": 0.943
+  },
+  {
+   "key": "x246:order_2_32",
+   "run": "",
+   "role": "reference",
+   "run1": 0.969,
+   "run2": 0.957
+  },
+  {
+   "key": "x246:order_2_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.623,
+   "run2": 1.6
+  },
+  {
+   "key": "x246:order_2_48",
+   "run": "",
+   "role": "reference",
+   "run1": 1.624,
+   "run2": 1.603
+  },
+  {
+   "key": "x246:order_2_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.806,
+   "run2": 2.832
+  },
+  {
+   "key": "x246:order_2_64",
+   "run": "",
+   "role": "reference",
+   "run1": 2.839,
+   "run2": 2.803
+  },
+  {
+   "key": "x246:order_2_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 4.224,
+   "run2": 4.196
+  },
+  {
+   "key": "x246:order_2_80",
+   "run": "",
+   "role": "reference",
+   "run1": 4.311,
+   "run2": 4.149
+  },
+  {
+   "key": "x246:order_2_96",
+   "run": "",
+   "role": "candidate",
+   "run1": 6.196,
+   "run2": 5.997
+  },
+  {
+   "key": "x246:order_2_96",
+   "run": "",
+   "role": "reference",
+   "run1": 6.188,
+   "run2": 6.077
+  },
+  {
+   "key": "x246:order_3_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.589,
+   "run2": 1.551
+  },
+  {
+   "key": "x246:order_3_32",
+   "run": "",
+   "role": "reference",
+   "run1": 1.567,
+   "run2": 1.538
+  },
+  {
+   "key": "x246:order_3_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 3.295,
+   "run2": 3.188
+  },
+  {
+   "key": "x246:order_3_48",
+   "run": "",
+   "role": "reference",
+   "run1": 3.412,
+   "run2": 3.211
+  },
+  {
+   "key": "x246:order_3_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.901,
+   "run2": 5.728
+  },
+  {
+   "key": "x246:order_3_64",
+   "run": "",
+   "role": "reference",
+   "run1": 5.883,
+   "run2": 5.852
+  },
+  {
+   "key": "x246:order_3_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 9.149,
+   "run2": 8.876
+  },
+  {
+   "key": "x246:order_3_80",
+   "run": "",
+   "role": "reference",
+   "run1": 9.191,
+   "run2": 8.971
+  },
+  {
+   "key": "x246:order_4_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.62,
+   "run2": 2.511
+  },
+  {
+   "key": "x246:order_4_32",
+   "run": "",
+   "role": "reference",
+   "run1": 2.572,
+   "run2": 2.5
+  },
+  {
+   "key": "x246:order_4_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.815,
+   "run2": 5.691
+  },
+  {
+   "key": "x246:order_4_48",
+   "run": "",
+   "role": "reference",
+   "run1": 5.794,
+   "run2": 5.705
+  },
+  {
+   "key": "x246:sinz_2_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 0.704,
+   "run2": 0.681
+  },
+  {
+   "key": "x246:sinz_2_32",
+   "run": "",
+   "role": "reference",
+   "run1": 0.708,
+   "run2": 0.685
+  },
+  {
+   "key": "x246:sinz_2_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 0.991,
+   "run2": 1.036
+  },
+  {
+   "key": "x246:sinz_2_48",
+   "run": "",
+   "role": "reference",
+   "run1": 0.985,
+   "run2": 0.966
+  },
+  {
+   "key": "x246:sinz_2_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.511,
+   "run2": 1.571
+  },
+  {
+   "key": "x246:sinz_2_64",
+   "run": "",
+   "role": "reference",
+   "run1": 1.511,
+   "run2": 1.548
+  },
+  {
+   "key": "x246:sinz_2_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.175,
+   "run2": 2.221
+  },
+  {
+   "key": "x246:sinz_2_80",
+   "run": "",
+   "role": "reference",
+   "run1": 2.154,
+   "run2": 2.187
+  },
+  {
+   "key": "x246:sinz_2_96",
+   "run": "",
+   "role": "candidate",
+   "run1": 3.134,
+   "run2": 3.17
+  },
+  {
+   "key": "x246:sinz_2_96",
+   "run": "",
+   "role": "reference",
+   "run1": 3.092,
+   "run2": 3.191
+  },
+  {
+   "key": "x246:sinz_3_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.033,
+   "run2": 1.063
+  },
+  {
+   "key": "x246:sinz_3_32",
+   "run": "",
+   "role": "reference",
+   "run1": 1.072,
+   "run2": 1.06
+  },
+  {
+   "key": "x246:sinz_3_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.806,
+   "run2": 1.873
+  },
+  {
+   "key": "x246:sinz_3_48",
+   "run": "",
+   "role": "reference",
+   "run1": 1.824,
+   "run2": 1.882
+  },
+  {
+   "key": "x246:sinz_3_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.896,
+   "run2": 3.002
+  },
+  {
+   "key": "x246:sinz_3_64",
+   "run": "",
+   "role": "reference",
+   "run1": 2.908,
+   "run2": 3.006
+  },
+  {
+   "key": "x246:sinz_3_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 4.646,
+   "run2": 4.791
+  },
+  {
+   "key": "x246:sinz_3_80",
+   "run": "",
+   "role": "reference",
+   "run1": 4.616,
+   "run2": 4.771
+  },
+  {
+   "key": "x246:sinz_3_96",
+   "run": "",
+   "role": "candidate",
+   "run1": 6.867,
+   "run2": 6.944
+  },
+  {
+   "key": "x246:sinz_3_96",
+   "run": "",
+   "role": "reference",
+   "run1": 6.679,
+   "run2": 6.926
+  },
+  {
+   "key": "x246:sinz_4_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.526,
+   "run2": 1.587
+  },
+  {
+   "key": "x246:sinz_4_32",
+   "run": "",
+   "role": "reference",
+   "run1": 1.521,
+   "run2": 1.59
+  },
+  {
+   "key": "x246:sinz_4_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.905,
+   "run2": 3.063
+  },
+  {
+   "key": "x246:sinz_4_48",
+   "run": "",
+   "role": "reference",
+   "run1": 2.911,
+   "run2": 3.018
+  },
+  {
+   "key": "x246:sinz_4_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.212,
+   "run2": 5.462
+  },
+  {
+   "key": "x246:sinz_4_64",
+   "run": "",
+   "role": "reference",
+   "run1": 5.208,
+   "run2": 5.509
+  },
+  {
+   "key": "x246:sinz_4_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 8.266,
+   "run2": 8.414
+  },
+  {
+   "key": "x246:sinz_4_80",
+   "run": "",
+   "role": "reference",
+   "run1": 8.207,
+   "run2": 8.626
+  },
+  {
+   "key": "x246:totalizer_2_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 0.992,
+   "run2": 1.037
+  },
+  {
+   "key": "x246:totalizer_2_32",
+   "run": "",
+   "role": "reference",
+   "run1": 0.973,
+   "run2": 1.014
+  },
+  {
+   "key": "x246:totalizer_2_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.685,
+   "run2": 1.774
+  },
+  {
+   "key": "x246:totalizer_2_48",
+   "run": "",
+   "role": "reference",
+   "run1": 1.684,
+   "run2": 1.708
+  },
+  {
+   "key": "x246:totalizer_2_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.833,
+   "run2": 2.844
+  },
+  {
+   "key": "x246:totalizer_2_64",
+   "run": "",
+   "role": "reference",
+   "run1": 2.784,
+   "run2": 2.81
+  },
+  {
+   "key": "x246:totalizer_2_80",
+   "run": "",
+   "role": "candidate",
+   "run1": 4.275,
+   "run2": 4.164
+  },
+  {
+   "key": "x246:totalizer_2_80",
+   "run": "",
+   "role": "reference",
+   "run1": 4.146,
+   "run2": 4.144
+  },
+  {
+   "key": "x246:totalizer_2_96",
+   "run": "",
+   "role": "candidate",
+   "run1": 6.157,
+   "run2": 6.345
+  },
+  {
+   "key": "x246:totalizer_2_96",
+   "run": "",
+   "role": "reference",
+   "run1": 6.17,
+   "run2": 5.996
+  },
+  {
+   "key": "x246:totalizer_3_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 1.632,
+   "run2": 1.6
+  },
+  {
+   "key": "x246:totalizer_3_32",
+   "run": "",
+   "role": "reference",
+   "run1": 1.594,
+   "run2": 1.566
+  },
+  {
+   "key": "x246:totalizer_3_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 3.021,
+   "run2": 3.105
+  },
+  {
+   "key": "x246:totalizer_3_48",
+   "run": "",
+   "role": "reference",
+   "run1": 3.024,
+   "run2": 3.028
+  },
+  {
+   "key": "x246:totalizer_3_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.464,
+   "run2": 5.565
+  },
+  {
+   "key": "x246:totalizer_3_64",
+   "run": "",
+   "role": "reference",
+   "run1": 5.387,
+   "run2": 5.38
+  },
+  {
+   "key": "x246:totalizer_3_80",
+   "run": "",
+   "role": "reference",
+   "run1": 8.129,
+   "run2": 8.081
+  },
+  {
+   "key": "x246:totalizer_4_32",
+   "run": "",
+   "role": "candidate",
+   "run1": 2.603,
+   "run2": 2.614
+  },
+  {
+   "key": "x246:totalizer_4_32",
+   "run": "",
+   "role": "reference",
+   "run1": 2.591,
+   "run2": 2.59
+  },
+  {
+   "key": "x246:totalizer_4_48",
+   "run": "",
+   "role": "candidate",
+   "run1": 5.447,
+   "run2": 5.396
+  },
+  {
+   "key": "x246:totalizer_4_48",
+   "run": "",
+   "role": "reference",
+   "run1": 5.139,
+   "run2": 5.316
+  },
+  {
+   "key": "x246:totalizer_4_64",
+   "run": "",
+   "role": "candidate",
+   "run1": 9.095,
+   "run2": 9.456
+  },
+  {
+   "key": "x246:totalizer_4_64",
+   "run": "",
+   "role": "reference",
+   "run1": 9.303,
+   "run2": 9.412
+  }
+ ],
+ "pairs": [
+  {
+   "key": "x246:adder_2_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 2.854,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 2.803,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 2.839,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 2.888,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_2_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 6.785,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 6.695,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 6.777,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 6.547,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_2_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_2_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_2_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_3_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 5.262,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 5.248,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 5.277,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree_binary+canon",
+     "cpu": 5.257,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_3_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_3_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_3_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_3_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_4_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_4_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_4_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_4_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:adder_4_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_2_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 1.648,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 1.619,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 2.049,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 1.947,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_2_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 3.098,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 3.003,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 4.006,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 3.904,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_2_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 5.377,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 5.199,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 6.883,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 6.808,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.963,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.814,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "_r0",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.637,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.861,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 9.981,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 10.019,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_2_80",
+   "run": "_r1",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.591,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.668,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 10.031,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": false,
+     "route": false,
+     "cpu": false,
+     "replay": false,
+     "stderr": false
+    },
+    "fields_equal": false
+   }
+  },
+  {
+   "key": "x246:bubble_2_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_3_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 4.121,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 4.119,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 5.048,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 4.913,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_3_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 9.457,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 9.333,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_3_48",
+   "run": "_r0",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 9.174,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 9.176,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_3_48",
+   "run": "_r1",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 8.607,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 9.081,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_3_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_3_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_3_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_4_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_4_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_4_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_4_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:bubble_4_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_2_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 1.069,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 1.092,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 1.311,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 1.323,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_2_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 1.909,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 1.935,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 2.528,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 2.55,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_2_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 2.991,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 3.04,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 4.039,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 4.204,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_2_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 5.252,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 5.192,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 6.921,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 6.93,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_2_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 6.884,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.062,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 9.292,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 9.337,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_3_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 3.238,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 3.232,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 3.782,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 3.742,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_3_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 6.754,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 6.712,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 7.902,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 7.807,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_3_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_3_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_3_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_4_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.46,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape_first+canon",
+     "cpu": 7.44,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 8.367,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "shape+canon",
+     "cpu": 8.418,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_4_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_4_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_4_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:commander_4_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_2_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.969,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.943,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.969,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.957,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_2_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.623,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.6,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.624,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.603,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_2_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.806,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.832,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.839,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.803,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_2_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.224,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.196,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.311,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.149,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_2_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 6.196,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.997,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 6.188,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 6.077,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_3_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.589,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.551,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.567,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.538,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_3_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.295,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.188,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.412,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.211,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_3_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.901,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.728,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.883,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.852,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_3_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 9.149,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 8.876,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 9.191,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 8.971,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_3_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_4_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.62,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.511,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.572,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.5,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_4_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.815,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.691,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.794,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.705,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_4_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_4_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:order_4_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_2_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.704,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.681,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.708,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.685,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_2_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.991,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.036,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.985,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 0.966,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_2_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.511,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.571,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.511,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.548,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_2_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.175,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.221,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.154,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.187,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_2_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.134,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.17,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.092,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.191,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_3_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.033,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.063,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.072,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.06,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_3_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.806,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.873,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.824,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.882,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_3_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.896,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.002,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.908,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.006,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_3_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.646,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.791,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.616,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 4.771,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_3_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 6.867,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 6.944,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 6.679,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 6.926,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_4_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.526,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.587,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.521,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 1.59,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_4_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.905,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.063,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 2.911,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 3.018,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_4_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.212,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.462,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.208,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 5.509,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_4_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 8.266,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 8.414,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 8.207,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "family_shape",
+     "cpu": 8.626,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:sinz_4_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_2_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 0.992,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.037,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 0.973,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.014,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_2_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.685,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.774,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.684,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.708,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_2_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.833,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.844,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.784,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.81,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_2_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 4.275,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 4.164,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 4.146,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 4.144,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_2_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 6.157,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 6.345,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 6.17,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.996,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_3_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.632,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.6,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.594,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 1.566,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_3_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 3.021,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 3.105,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 3.024,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 3.028,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_3_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.464,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.565,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.387,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.38,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_3_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 8.189,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 8.189,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 8.129,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 8.081,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_3_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_4_32",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.603,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.614,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.591,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 2.59,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_4_48",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.447,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.396,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.139,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 5.316,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_4_64",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 9.095,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 9.456,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 9.303,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "run2": {
+     "result": "certified",
+     "route": "tree+canon",
+     "cpu": 9.412,
+     "replay": "cert:ok",
+     "stderr": "absent"
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": false,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_4_80",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22c",
+     "v7k22g"
+    ],
+    [
+     "v7k22c",
+     "v7k22g"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  },
+  {
+   "key": "x246:totalizer_4_96",
+   "run": "",
+   "truth_equal": true,
+   "arm_order": [
+    [
+     "v7k22g",
+     "v7k22c"
+    ],
+    [
+     "v7k22g",
+     "v7k22c"
+    ]
+   ],
+   "candidate": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   },
+   "reference": {
+    "run1": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "run2": {
+     "result": "timeout",
+     "route": null,
+     "cpu": 10.0,
+     "replay": "absent",
+     "stderr": null
+    },
+    "equal": {
+     "result": true,
+     "route": true,
+     "cpu": true,
+     "replay": true,
+     "stderr": true
+    },
+    "fields_equal": true
+   }
+  }
+ ]
+}

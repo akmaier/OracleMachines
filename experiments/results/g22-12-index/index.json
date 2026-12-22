@@ -1,0 +1,386 @@
+{
+ "queue_pin": "d2972da6b",
+ "rows": 12,
+ "ready_for_review": 12,
+ "repository_only": [
+  "G22-03",
+  "G22-05",
+  "G22-07",
+  "G22-08",
+  "G22-09",
+  "G22-10",
+  "G22-12"
+ ],
+ "host_only": [
+  "G22-01",
+  "G22-02",
+  "G22-04",
+  "G22-06",
+  "G22-11"
+ ],
+ "all_paths_resolve": false,
+ "unresolved": [
+  [
+   "G22-12",
+   "research/opus-results/2026-12-22-G22-12-index.md"
+  ],
+  [
+   "G22-12",
+   "experiments/results/g22-12-index"
+  ]
+ ],
+ "index": [
+  {
+   "id": "G22-01",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-01-aj5-witnesses.md",
+   "modules": [
+    "experiments/claude_g22_01_aj5_witnesses.py"
+   ],
+   "results": [
+    "experiments/results/g22-01-aj5-witnesses"
+   ],
+   "deposits": [
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz"
+   ],
+   "result_commits": [
+    "3aaee75ea G22-01: AJ5 witness inventory (none kept at execution) and focus-source deposit",
+    "08ada8a72 G22-01: claim; freeze inventory / deposit module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_01_aj5_witnesses SCRATCH SCRATCH/aj5   # SCRATCH/x253/src needed (regenerable); ~5 s",
+   "data": "host-only (SCRATCH)",
+   "scratch_paths": [
+    "SCRATCH/aj5",
+    "SCRATCH/x253/src"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-01-aj5-witnesses.md": true,
+    "experiments/claude_g22_01_aj5_witnesses.py": true,
+    "experiments/results/g22-01-aj5-witnesses": true,
+    "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-02",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-02-unlinked-successes.md",
+   "modules": [
+    "experiments/claude_g22_02_unlinked_successes.py"
+   ],
+   "results": [
+    "experiments/results/g22-02-unlinked-successes"
+   ],
+   "deposits": [
+    "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz",
+    "experiments/results/g22-02-unlinked-successes/successes.tar.gz"
+   ],
+   "result_commits": [
+    "91865e0d3 G22-02: clone replay and write-up",
+    "021622cf3 G22-02: success and leftover bundles (digest-only, separate) with manifest",
+    "1be88b2fd G22-02: claim; freeze module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_02_unlinked_successes build SCRATCH   # host only: SCRATCH/aj11, SCRATCH/z2023 (already deposited)\npython3 -m experiments.claude_g22_02_unlinked_successes clone           # repository only",
+   "data": "host-only (SCRATCH)",
+   "scratch_paths": [
+    "SCRATCH/aj11",
+    "SCRATCH/z2023"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-02-unlinked-successes.md": true,
+    "experiments/claude_g22_02_unlinked_successes.py": true,
+    "experiments/results/g22-02-unlinked-successes": true,
+    "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz": true,
+    "experiments/results/g22-02-unlinked-successes/successes.tar.gz": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-03",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-03-offline-deps.md",
+   "modules": [
+    "experiments/claude_g22_03_offline_deps.py"
+   ],
+   "results": [
+    "experiments/results/g22-03-offline-deps"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "3d2390ced G22-03: joint duplicate-group check, minimal portable set (31) and write-up",
+    "e89bcc126 G22-03: first-run results (leave-one-out) and the joint addendum for byte-identical groups, frozen before it runs",
+    "b7b1f0e8b G22-03: trace imported modules too (atexit sys.modules per process); abort if the read set alone fails",
+    "94e473248 G22-03: claim; freeze traced leave-one-out dependency module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_03_offline_deps          # trace + leave-one-out + controls, ~25 min (keep the checkout unchanged meanwhile)\npython3 -m experiments.claude_g22_03_offline_deps joint    # duplicate groups and the minimal portable set, ~5 min",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-03-offline-deps.md": true,
+    "experiments/claude_g22_03_offline_deps.py": true,
+    "experiments/results/g22-03-offline-deps": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-04",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-04-k2013-retention.md",
+   "modules": [
+    "experiments/claude_g22_04_k2013_retention.py"
+   ],
+   "results": [
+    "experiments/results/g22-04-k2013-retention"
+   ],
+   "deposits": [
+    "experiments/results/g22-04-k2013-retention/k2013-objects.tar.gz"
+   ],
+   "result_commits": [
+    "6b63371f0 G22-04: clone replay 41 / 41 and write-up",
+    "36951e838 G22-04: K20-13 digest-only bundle and manifest (41 complete calls)",
+    "d348af84a G22-04: claim; freeze retention module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_04_k2013_retention build SCRATCH   # needs SCRATCH/k2013 (host only; already deposited)\npython3 -m experiments.claude_g22_04_k2013_retention clone           # repository only: clean clone, D21-14 check, v13 replay",
+   "data": "host-only (SCRATCH)",
+   "scratch_paths": [
+    "SCRATCH/k2013"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-04-k2013-retention.md": true,
+    "experiments/claude_g22_04_k2013_retention.py": true,
+    "experiments/results/g22-04-k2013-retention": true,
+    "experiments/results/g22-04-k2013-retention/k2013-objects.tar.gz": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-05",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-05-aj5-labels.md",
+   "modules": [
+    "experiments/claude_g22_05_aj5_labels.py"
+   ],
+   "results": [
+    "experiments/results/g22-05-aj5-labels"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "47712def0 G22-05: AJ5 reconciled with labels, sign agreement, strict cutoff, the 234 entries",
+    "9fda61d67 G22-05: claim; freeze label reconciliation module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_05_aj5_labels   # repository only, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-05-aj5-labels.md": true,
+    "experiments/claude_g22_05_aj5_labels.py": true,
+    "experiments/results/g22-05-aj5-labels": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-06",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-06-z2023-links.md",
+   "modules": [
+    "experiments/claude_g22_06_z2023_links.py"
+   ],
+   "results": [
+    "experiments/results/g22-06-z2023-links"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "b0d485d2c G22-06: exact role-set links for all 21 Z20-23 successes, ablation, trial / source / bundle counts",
+    "1f8431840 G22-06: include E21-01's K20-21 / K20-22 units in the archive list (first run omitted them; its output is not kept)",
+    "49ee6b2b0 G22-06: claim; freeze exact role-set linking module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_06_z2023_links SCRATCH   # tracked records + SCRATCH/z2023 for the 'still equal' column",
+   "data": "host-only (SCRATCH)",
+   "scratch_paths": [
+    "SCRATCH/z2023"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-06-z2023-links.md": true,
+    "experiments/claude_g22_06_z2023_links.py": true,
+    "experiments/results/g22-06-z2023-links": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-07",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-07-diagnostic-boundaries.md",
+   "modules": [
+    "experiments/claude_g22_07_diagnostic_boundaries.py"
+   ],
+   "results": [
+    "experiments/results/g22-07-diagnostic-boundaries"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "00922c2dd G22-07: diagnostic boundaries of F21-02 on inert children; strict exit convention",
+    "b31e6bded G22-07: claim; freeze boundary fixtures and strict exit convention"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_07_diagnostic_boundaries   # repository only, ~10 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-07-diagnostic-boundaries.md": true,
+    "experiments/claude_g22_07_diagnostic_boundaries.py": true,
+    "experiments/results/g22-07-diagnostic-boundaries": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-08",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-08-portable-subset.md",
+   "modules": [
+    "experiments/claude_g22_08_portable_subset.py"
+   ],
+   "results": [
+    "experiments/results/g22-08-portable-subset"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "5053ef1fb G22-08: portable subset reproduces the full replay; omitted-dependency controls",
+    "36d949ae3 G22-08: claim; freeze portable-subset comparison"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_08_portable_subset   # repository only, ~4 min",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-08-portable-subset.md": true,
+    "experiments/claude_g22_08_portable_subset.py": true,
+    "experiments/results/g22-08-portable-subset": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-09",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-09-double-counting.md",
+   "modules": [
+    "experiments/claude_g22_09_double_counting.py"
+   ],
+   "results": [
+    "experiments/results/g22-09-double-counting"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "2640c533c G22-09: correct the certificate size in the example (165-168 bytes; proof field names the call's sidecar)",
+    "38c19bb15 G22-09: double-counting audit of the 502-call table; distinct-check definitions reconciled",
+    "eaad5fc2c G22-09: claim; freeze double-counting audit"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_09_double_counting   # repository only, < 1 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-09-double-counting.md": true,
+    "experiments/claude_g22_09_double_counting.py": true,
+    "experiments/results/g22-09-double-counting": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-10",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-10-first-hashing.md",
+   "modules": [
+    "experiments/claude_g22_10_first_hashing.py"
+   ],
+   "results": [
+    "experiments/results/g22-10-first-hashing"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "50ab2552a G22-10: first hashing vs checking for the 16 serial-fit originals",
+    "b9d9a576e G22-10: claim; freeze first-hashing trace"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_10_first_hashing   # repository only, < 2 s",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-10-first-hashing.md": true,
+    "experiments/claude_g22_10_first_hashing.py": true,
+    "experiments/results/g22-10-first-hashing": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-11",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-11-aj5-replication.md",
+   "modules": [
+    "experiments/claude_g22_11_aj5_replication.py"
+   ],
+   "results": [
+    "experiments/results/g22-11-aj5-replication"
+   ],
+   "deposits": [
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz"
+   ],
+   "result_commits": [
+    "5699471d8 G22-11: deposit of the four accepted bundles and write-up",
+    "c42a5ee5a G22-11: run result (1 / 184 replayable); deposit addendum frozen before it runs",
+    "85f98a088 G22-11: replace the system grep (too slow) with a chunked cnf_sha256 scan, before any result was kept",
+    "814d164b0 G22-11: claim; freeze replication-bound module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_11_aj5_replication SCRATCH           # host scan; needs SCRATCH/x253/src (regenerable)\npython3 -m experiments.claude_g22_11_aj5_replication deposit SCRATCH   # builds the deposit from the same scratch files",
+   "data": "host-only (SCRATCH)",
+   "scratch_paths": [
+    "SCRATCH/x253/src"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-11-aj5-replication.md": true,
+    "experiments/claude_g22_11_aj5_replication.py": true,
+    "experiments/results/g22-11-aj5-replication": true,
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz": true
+   },
+   "all_paths_resolve": true
+  },
+  {
+   "id": "G22-12",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-G22-12-index.md",
+   "modules": [
+    "experiments/claude_g22_12_index.py"
+   ],
+   "results": [
+    "experiments/results/g22-12-index"
+   ],
+   "deposits": [],
+   "result_commits": [
+    "bc58f20df G22-12: claim; freeze index module"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_g22_12_index\npython3 -m experiments.claude_g22_12_index verify",
+   "data": "repository only",
+   "scratch_paths": [
+    "SCRATCH/aj11",
+    "SCRATCH/aj5",
+    "SCRATCH/k2013",
+    "SCRATCH/x253/src",
+    "SCRATCH/z2023"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-G22-12-index.md": false,
+    "experiments/claude_g22_12_index.py": true,
+    "experiments/results/g22-12-index": false
+   },
+   "all_paths_resolve": false
+  }
+ ],
+ "head": "bc58f20df"
+}

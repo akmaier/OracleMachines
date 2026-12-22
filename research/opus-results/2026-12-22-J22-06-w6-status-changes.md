@@ -55,3 +55,9 @@ Mentions: 19–42 tracked files name each digest (listed in `changes.json`). Non
 - **No checker time exists for any of these trials.** The only time is the worker CPU of the X255 / X260 receipts. The 02403 witness has a worker time from its own Dec 14 trial (4.848 s), which is not X255's or X260's.
 - **The two reference changes (02403, 02871) cannot be separated by the records.** 02403's reference timed out at 10.0 s in X255 and certified in 0.79 s in X260, and X260 repeated the result twice. 02871 changed on both arms at once. These records hold nothing (load, seed or environment) that tells these outcomes apart.
 - **02535 differs only under a strict cutoff.** X255's reference reading of 10.014 s is above the 10 s cap.
+
+## Limits
+
+- **Tracked files only.** The X255 and X260 W6 harness wrote its certificates to a scratch work directory, and none of them was deposited.
+- **X259 is unknown.** Its W6 run stays unknown.
+- **Witness replays are not timings.** The replays record accept or reject only.

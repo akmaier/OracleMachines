@@ -1,0 +1,567 @@
+{
+ "queue_pin": "85052eceb",
+ "rows": 12,
+ "ready_for_review": 12,
+ "incomplete": [],
+ "repository_only": [
+  "J22-01",
+  "J22-02",
+  "J22-03",
+  "J22-04",
+  "J22-05",
+  "J22-06",
+  "J22-07",
+  "J22-08",
+  "J22-09",
+  "J22-10",
+  "J22-11",
+  "J22-12"
+ ],
+ "host_only": [],
+ "all_paths_resolve": false,
+ "unresolved": [
+  [
+   "J22-12",
+   "research/opus-results/2026-12-22-J22-12-index.md"
+  ],
+  [
+   "J22-12",
+   "experiments/claude_j22_12_index.py"
+  ],
+  [
+   "J22-12",
+   "experiments/results/j22-12-index"
+  ]
+ ],
+ "index": [
+  {
+   "id": "J22-01",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-01-repeat-recount.md",
+   "modules": [
+    "experiments/claude_j22_01_repeat_recount.py"
+   ],
+   "results": [
+    "experiments/results/j22-01-repeat-recount"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_x249_shape_first.py",
+    "experiments/claude_x255_canon_shape_first.py",
+    "experiments/claude_x259_split_gated.py",
+    "experiments/claude_x260_lazy_split.py",
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json",
+    "experiments/results/i22-08-x260-panel-identity/identity.json",
+    "experiments/results/i22-09-repeat-audit/repeats.json",
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/w6",
+    "experiments/results/x259-split-gated/panels.jsonl",
+    "experiments/results/x260-lazy-split/panels.jsonl",
+    "experiments/results/x260-lazy-split/w6"
+   ],
+   "result_commits": [
+    "cc31ce9be J22-01: repeat recount with receipt-derived arms (90 candidate repeats, 810 pairs)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_01_repeat_recount     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Module identity is by import path only.** The receipts carry no module digest or commit. Whether the two X255 logs ran byte-identical `v7k22c` code is not established by the records.",
+    "**Panel digests come from manifests.** They are taken from I22-08's manifest map, not from the receipts (J22-04 checks that binding).",
+    "**Statuses, not CPU.** Outcome agreement is compared on the certified/not status of first rows only. CPU values are not compared here."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-01-repeat-recount.md": true,
+    "experiments/claude_j22_01_repeat_recount.py": true,
+    "experiments/results/j22-01-repeat-recount": true,
+    "experiments/claude_x249_shape_first.py": true,
+    "experiments/claude_x255_canon_shape_first.py": true,
+    "experiments/claude_x259_split_gated.py": true,
+    "experiments/claude_x260_lazy_split.py": true,
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json": true,
+    "experiments/results/i22-08-x260-panel-identity/identity.json": true,
+    "experiments/results/i22-09-repeat-audit/repeats.json": true,
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/w6": true,
+    "experiments/results/x259-split-gated/panels.jsonl": true,
+    "experiments/results/x260-lazy-split/panels.jsonl": true,
+    "experiments/results/x260-lazy-split/w6": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-02",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-02-strict-sidecar.md",
+   "modules": [
+    "experiments/claude_j22_02_strict_sidecar.py"
+   ],
+   "results": [
+    "experiments/results/j22-02-strict-sidecar"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_h22_04_x253_scope.py",
+    "experiments/claude_i22_07_scanner_fixtures.py",
+    "experiments/results/i22-02-format-ledger/ledger.json"
+   ],
+   "result_commits": [
+    "6f6f131fc J22-02: strict sidecar resolver rejects ambiguous proof names (9/9 references preserved)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_02_strict_sidecar     # about 2 s; a rerun is byte-identical",
+   "limitations": [
+    "**Routes.** Only the three routes of H22-04 are covered.\n  - A zip member is still looked for next to the zip, exactly as in H22-04. No in-zip route was added.\n  - `<name>` and `<name>.gz` are treated as two candidates even when they decompress to the same bytes.",
+    "**No directory resolution.** A proof name is matched by basename, as before. The resolver does not prefer the certificate's own directory, so `a/w.cert.json` with `a/w.rup` and `b/w.rup` is rejected rather than resolved.",
+    "**Scope of the check.** The repository was not rescanned. Only the fixtures and the nine ledger references were resolved."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-02-strict-sidecar.md": true,
+    "experiments/claude_j22_02_strict_sidecar.py": true,
+    "experiments/results/j22-02-strict-sidecar": true,
+    "experiments/claude_h22_04_x253_scope.py": true,
+    "experiments/claude_i22_07_scanner_fixtures.py": true,
+    "experiments/results/i22-02-format-ledger/ledger.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-03",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-03-panel-union.md",
+   "modules": [
+    "experiments/claude_j22_03_panel_union.py"
+   ],
+   "results": [
+    "experiments/results/j22-03-panel-union"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json",
+    "experiments/results/i22-08-x260-panel-identity/identity.json",
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/panels.jsonl",
+    "experiments/results/x259-split-gated/panels.jsonl",
+    "experiments/results/x260-lazy-split/panels.jsonl"
+   ],
+   "result_commits": [
+    "704088fee J22-03: panel union from raw rows (180, no X260-only inputs, 0 checker readings)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_03_panel_union     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Panel digests come from manifests.** They are taken from I22-08's manifest map, not from the receipts (J22-04).",
+    "**Worker CPU is the harness's own reading.** The strict rule applies 10.0 s to it. There is no independent clock and no checker time.",
+    "**Union means any reported success.** The union pools opportunities across ledgers and arms, so it is not the coverage of one policy."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-03-panel-union.md": true,
+    "experiments/claude_j22_03_panel_union.py": true,
+    "experiments/results/j22-03-panel-union": true,
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json": true,
+    "experiments/results/i22-08-x260-panel-identity/identity.json": true,
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/panels.jsonl": true,
+    "experiments/results/x259-split-gated/panels.jsonl": true,
+    "experiments/results/x260-lazy-split/panels.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-04",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-04-receipt-binding.md",
+   "modules": [
+    "experiments/claude_j22_04_receipt_binding.py"
+   ],
+   "results": [
+    "experiments/results/j22-04-receipt-binding"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_i22_08_x260_panel_identity.py",
+    "experiments/claude_x240_v7k19.py",
+    "experiments/claude_x248_gate_slice.py",
+    "experiments/claude_x249_shape_first.py",
+    "experiments/claude_x255_canon_shape_first.py",
+    "experiments/claude_x259_split_gated.py",
+    "experiments/claude_x260_lazy_split.py",
+    "experiments/results/i22-08-x260-panel-identity/identity.json",
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+    "experiments/results/x259-split-gated/panels.jsonl",
+    "experiments/results/x260-lazy-split/panels.json",
+    "experiments/results/x260-lazy-split/panels.jsonl",
+    "experiments/results/x260-lazy-split/w6/run.jsonl",
+    "glob:experiments/results/*run.jsonl (481 tracked files)",
+    "research/opus-results/2026-12-22-X255-canon-shape-first.md",
+    "research/opus-results/2026-12-22-X259-split-gated.md",
+    "research/opus-results/2026-12-22-X260-lazy-split.md"
+   ],
+   "result_commits": [
+    "60e34648c J22-04: panel receipt identities are manifest-dependent; X243 manifest disagreement detected"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_04_receipt_binding     # about 80 s (two disposable I22-08 runs); a rerun is byte-identical",
+   "limitations": [
+    "**The bytes the harness read are not recorded.**\n  - The binding shows which tracked manifest a receipt key can come from, and that the harness code would have asserted those digests.\n  - It does not show that the assertion ran: assertions may have been disabled with `-O`, and the source directories (`DIR`) are scratch.",
+    "**The elided command arguments are inferred.** They rest on the set prefix and the id list. Each of those eight sets has a single candidate manifest today.",
+    "**Grid run 1 has no documented command.** Its harness is inferred from the module and the X255 note."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-04-receipt-binding.md": true,
+    "experiments/claude_j22_04_receipt_binding.py": true,
+    "experiments/results/j22-04-receipt-binding": true,
+    "experiments/claude_i22_08_x260_panel_identity.py": true,
+    "experiments/claude_x240_v7k19.py": true,
+    "experiments/claude_x248_gate_slice.py": true,
+    "experiments/claude_x249_shape_first.py": true,
+    "experiments/claude_x255_canon_shape_first.py": true,
+    "experiments/claude_x259_split_gated.py": true,
+    "experiments/claude_x260_lazy_split.py": true,
+    "experiments/results/i22-08-x260-panel-identity/identity.json": true,
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/w6/run.jsonl": true,
+    "experiments/results/x259-split-gated/panels.jsonl": true,
+    "experiments/results/x260-lazy-split/panels.json": true,
+    "experiments/results/x260-lazy-split/panels.jsonl": true,
+    "experiments/results/x260-lazy-split/w6/run.jsonl": true,
+    "research/opus-results/2026-12-22-X255-canon-shape-first.md": true,
+    "research/opus-results/2026-12-22-X259-split-gated.md": true,
+    "research/opus-results/2026-12-22-X260-lazy-split.md": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-05",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-05-x255-grid-duplicates.md",
+   "modules": [
+    "experiments/claude_j22_05_x255_grid_duplicates.py"
+   ],
+   "results": [
+    "experiments/results/j22-05-x255-grid-duplicates"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl",
+    "experiments/results/x255-canon-shape-first/panels.jsonl"
+   ],
+   "result_commits": [
+    "221c132ec J22-05: X255 grid logs reconciled row by row (94/94; one reference repeat on the cap)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_05_x255_grid_duplicates     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Only the two X255 grid logs.** The X255 log's other 180 panel keys have no second X255 log to match against.",
+    "**CPU differences are reported, not explained.** The receipts record no load, wall time or limit field."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-05-x255-grid-duplicates.md": true,
+    "experiments/claude_j22_05_x255_grid_duplicates.py": true,
+    "experiments/results/j22-05-x255-grid-duplicates": true,
+    "experiments/results/x255-canon-shape-first/grid-run1/panels.jsonl": true,
+    "experiments/results/x255-canon-shape-first/panels.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-06",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-06-w6-status-changes.md",
+   "modules": [
+    "experiments/claude_j22_06_w6_status_changes.py"
+   ],
+   "results": [
+    "experiments/results/j22-06-w6-status-changes"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_h22_04_x253_scope.py",
+    "experiments/claude_x255_canon_shape_first.py",
+    "experiments/claude_x260_lazy_split.py",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/x255-canon-shape-first/w6",
+    "experiments/results/x260-lazy-split/w6",
+    "verifier/verify_certificate_v11.py"
+   ],
+   "result_commits": [
+    "8750fa4ab J22-06: W6 status changes are worker records; retained witnesses come from other runs"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_06_w6_status_changes          # scan of all tracked files, about 20 min on 4 workers\npython3 -m experiments.claude_j22_06_w6_status_changes verify   # witness replays, about 5 s",
+   "limitations": [
+    "**Tracked files only.** The X255 and X260 W6 harness wrote its certificates to a scratch work directory, and none of them was deposited.",
+    "**X259 is unknown.** Its W6 run stays unknown.",
+    "**Witness replays are not timings.** The replays record accept or reject only."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-06-w6-status-changes.md": true,
+    "experiments/claude_j22_06_w6_status_changes.py": true,
+    "experiments/results/j22-06-w6-status-changes": true,
+    "experiments/claude_h22_04_x253_scope.py": true,
+    "experiments/claude_x255_canon_shape_first.py": true,
+    "experiments/claude_x260_lazy_split.py": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true,
+    "experiments/results/x255-canon-shape-first/w6": true,
+    "experiments/results/x260-lazy-split/w6": true,
+    "verifier/verify_certificate_v11.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-07",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-07-typed-locations.md",
+   "modules": [
+    "experiments/claude_j22_07_typed_locations.py"
+   ],
+   "results": [
+    "experiments/results/j22-07-typed-locations"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json",
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+    "experiments/results/i22-05-aggregate-index/index.json"
+   ],
+   "result_commits": [
+    "c5a0d886c J22-07: typed location records for I22-05 (1,275 ok; recompression, missing member, mismatch detected)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_07_typed_locations     # about 5 s; a rerun is byte-identical",
+   "limitations": [
+    "**Only what I22-05 lists.** Other members of the same archives are not recorded. The zip and bare-tar layer paths are implemented but no listed location uses them.",
+    "**Single gzip members.** A gzip file is decompressed as one stream. Multi-member gzip files are handled by Python's `gzip`, but none occur here."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-07-typed-locations.md": true,
+    "experiments/claude_j22_07_typed_locations.py": true,
+    "experiments/results/j22-07-typed-locations": true,
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json": true,
+    "experiments/results/g22-11-aj5-replication/bundles.tar.gz": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-08",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-08-set-overlap.md",
+   "modules": [
+    "experiments/claude_j22_08_set_overlap.py"
+   ],
+   "results": [
+    "experiments/results/j22-08-set-overlap"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec16-noon",
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+    "experiments/results/cnf-opus-dec16-noon/proof-checks.json",
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json",
+    "experiments/results/h22-02-crosswalk/crosswalk.json",
+    "experiments/results/i22-02-format-ledger/ledger.json",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/j22-07-typed-locations/locations.json"
+   ],
+   "result_commits": [
+    "1e5682bda J22-08: record / set / input overlap from the underlying files (346 + 2 + 1, 305 inputs)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_08_set_overlap     # about 1.5 s; a rerun is byte-identical",
+   "limitations": [
+    "**Three record files.** Only the three record files above are counted.",
+    "**Labels.** The labels of the 92 X253 archive witnesses come from the morning review's `checked.json`, and those of the 12 raw proofs from `proof-checks.json`.",
+    "**Digest checks.** Each digest was re-hashed at one deposit location. J22-07 checks every location."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-08-set-overlap.md": true,
+    "experiments/claude_j22_08_set_overlap.py": true,
+    "experiments/results/j22-08-set-overlap": true,
+    "experiments/results/cnf-opus-dec16-noon": true,
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl": true,
+    "experiments/results/cnf-opus-dec16-noon/proof-checks.json": true,
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json": true,
+    "experiments/results/cnf-opus-dec22-noon-review/audit.json": true,
+    "experiments/results/h22-02-crosswalk/crosswalk.json": true,
+    "experiments/results/i22-02-format-ledger/ledger.json": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true,
+    "experiments/results/j22-07-typed-locations/locations.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-09",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-09-negative-scope.md",
+   "modules": [
+    "experiments/claude_j22_09_negative_scope.py"
+   ],
+   "results": [
+    "experiments/results/j22-09-negative-scope"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/i22-01-x253-table/table.json"
+   ],
+   "result_commits": [
+    "0877dd021 J22-09: wider scan finds no witness in any layout for the 154 unchecked X253 inputs"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_09_negative_scope          # all tracked files, about 20 min on 4 workers\npython3 -m experiments.claude_j22_09_negative_scope parts    # the split gzip files joined from their parts, about 10 min",
+   "limitations": [
+    "**Untested encodings.** A digest stored in another encoding, such as base64 or binary, would not be found.",
+    "**Key names.** A witness that names the digest under a key outside the listed ones would be missed.",
+    "**Size and depth.** Leaves over 512 MB and JSON documents over 64 MB are not parsed for witnesses. Nesting deeper than 4 levels is reported as unsupported; none occurs."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-09-negative-scope.md": true,
+    "experiments/claude_j22_09_negative_scope.py": true,
+    "experiments/results/j22-09-negative-scope": true,
+    "experiments/results/i22-01-x253-table/table.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-10",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-10-control-diagnostics.md",
+   "modules": [
+    "experiments/claude_j22_10_control_diagnostics.py"
+   ],
+   "results": [
+    "experiments/results/j22-10-control-diagnostics"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_d21_14_deposit_portability.py",
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/results/i22-11-dependency-omission/omission.json",
+    "verifier/verify_certificate_v11.py",
+    "verifier/verify_model.py"
+   ],
+   "result_commits": [
+    "98c18e54c J22-10: control diagnostics show 111 negative controls counted ok with no working checker"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_10_control_diagnostics     # about 45 s; a rerun is byte-identical",
+   "limitations": [
+    "**Only the stored diagnostics.** The classifier uses exit status, the last stdout line and 120 characters of stderr, which is all H22-11 keeps. A rejection message that happens to end in an exception-like line would be classed as a crash.",
+    "**The verifiers were not changed.** No verifier was modified to distinguish a missing proof from an invalid one."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-10-control-diagnostics.md": true,
+    "experiments/claude_j22_10_control_diagnostics.py": true,
+    "experiments/results/j22-10-control-diagnostics": true,
+    "experiments/claude_d21_14_deposit_portability.py": true,
+    "experiments/claude_h22_11_x253_portable.py": true,
+    "experiments/results/i22-11-dependency-omission/omission.json": true,
+    "verifier/verify_certificate_v11.py": true,
+    "verifier/verify_model.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-11",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-11-semantic-compare.md",
+   "modules": [
+    "experiments/claude_j22_11_semantic_compare.py"
+   ],
+   "results": [
+    "experiments/results/j22-11-semantic-compare"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_i22_11_dependency_omission.py",
+    "experiments/results/i22-03-rup-portable/portable.json",
+    "experiments/results/i22-11-dependency-omission/omission.json"
+   ],
+   "result_commits": [
+    "a445c2e24 J22-11: semantic vs raw equality for I22-03 / I22-11 reruns"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_11_semantic_compare     # about 18 min (I22-03 'run' + I22-11 in copies)",
+   "limitations": [
+    "**Only these two outputs.** The normalisation is written for the two result files compared here. A new diagnostic form, such as a different interpreter message layout, would show as a semantic difference until it is added.",
+    "**What portability means here.** Both reruns ran on this host, in fresh copies with other temporary paths. A different Python version would change the suggestion and caret text, which is normalised, and might change exception wording, which is not normalised."
+   ],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-11-semantic-compare.md": true,
+    "experiments/claude_j22_11_semantic_compare.py": true,
+    "experiments/results/j22-11-semantic-compare": true,
+    "experiments/claude_h22_11_x253_portable.py": true,
+    "experiments/claude_i22_11_dependency_omission.py": true,
+    "experiments/results/i22-03-rup-portable/portable.json": true,
+    "experiments/results/i22-11-dependency-omission/omission.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "J22-12",
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-22-J22-12-index.md",
+   "modules": [
+    "experiments/claude_j22_12_index.py"
+   ],
+   "results": [
+    "experiments/results/j22-12-index"
+   ],
+   "deposits": [],
+   "dependencies": [],
+   "result_commits": [],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_j22_12_index\npython3 -m experiments.claude_j22_12_index verify",
+   "limitations": [],
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-22-J22-12-index.md": false,
+    "experiments/claude_j22_12_index.py": false,
+    "experiments/results/j22-12-index": false
+   },
+   "all_paths_resolve": false,
+   "incomplete": false
+  }
+ ],
+ "head": "b17a7ee5e"
+}

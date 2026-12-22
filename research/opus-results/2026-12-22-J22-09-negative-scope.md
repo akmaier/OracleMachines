@@ -87,6 +87,10 @@ For these 154 inputs, none of the cases I22-07 identified hides a witness in the
 - nested and `.bz2` / `.xz` containers;
 - split gzip files.
 
-The repository holds mentions in tables, the source bytes of 2 inputs, and no witness of any kind. A layout outside the tested set would still be missed:
-- a digest stored in another encoding, such as base64 or binary;
-- a witness without one of the listed key names.
+The repository holds mentions in tables, the source bytes of 2 inputs, and no witness of any kind.
+
+## Limits
+
+- **Untested encodings.** A digest stored in another encoding, such as base64 or binary, would not be found.
+- **Key names.** A witness that names the digest under a key outside the listed ones would be missed.
+- **Size and depth.** Leaves over 512 MB and JSON documents over 64 MB are not parsed for witnesses. Nesting deeper than 4 levels is reported as unsupported; none occurs.

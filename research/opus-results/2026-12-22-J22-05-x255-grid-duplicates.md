@@ -82,3 +82,8 @@ Every certified reading lies within 0.031 s of the cap, and two exceed 10.0 s. T
 ## Relation to the noon review
 
 The review reported that all 94 candidate outcomes agree, that worker CPU differs on 57 rows, and that one reference repeat changes status. These figures reproduce, with one difference in what is counted. The 57 is the number of candidate receipts whose CPU differs. Counting both arms, 58 rows differ, and the reference has 54 differing receipts.
+
+## Limits
+
+- **Only the two X255 grid logs.** The X255 log's other 180 panel keys have no second X255 log to match against.
+- **CPU differences are reported, not explained.** The receipts record no load, wall time or limit field.

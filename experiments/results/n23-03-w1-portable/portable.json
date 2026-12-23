@@ -1,0 +1,1847 @@
+{
+ "summary": {
+  "pin": "8ba2ec2ebfab08bed189d88796ffa2118e0b5316",
+  "exported_paths": 16,
+  "tracked_data_inputs": 14,
+  "records": 271,
+  "by_class": {
+   "digest check": 2,
+   "explicit rejection of the witness, source binding not recorded": 15,
+   "explicit rejection on an intact, correctly bound input": 1,
+   "explicit rejection on an intact, correctly bound input (by description)": 31,
+   "incorrect binding": 64,
+   "incorrect binding (by description)": 24,
+   "missing file": 12,
+   "other failure": 2,
+   "positive": 9,
+   "unavailable checker": 111
+  },
+  "by_source": {
+   "D20-05": 2,
+   "D21-02": 5,
+   "D21-06": 4,
+   "Dec 16 noon": 24,
+   "Dec 17 review": 7,
+   "E21-03": 6,
+   "H22-07": 3,
+   "H22-11": 15,
+   "I22-03": 24,
+   "K22-01 / L22-06": 150,
+   "K22-06": 8,
+   "W1": 15,
+   "evening review": 8
+  },
+  "w1_by_l22_07_class": {
+   "explicit rejection of the witness, source binding not recorded": 15
+  },
+  "w1_by_binding": {
+   "unavailable: not tracked: pair": 15
+  },
+  "intact_rejections_with_transcript": [
+   "E21-03"
+  ],
+  "fixtures_ok": 5,
+  "fixtures": 5
+ },
+ "exported": [
+  "experiments/claude_l22_07_control_scope.py",
+  "experiments/results/cnf-opus-dec16-noon/proof-checks.json",
+  "experiments/results/cnf-opus-dec17-review/ac17.jsonl",
+  "experiments/results/cnf-opus-dec17-review/ag1.jsonl",
+  "experiments/results/cnf-opus-dec22-evening-review/audit.json",
+  "experiments/results/d20-05-replay-index/verify.json",
+  "experiments/results/d21-02-validate/run.json",
+  "experiments/results/d21-06-y2018-audit/run.json",
+  "experiments/results/e21-03-replay-wrapper/run.json",
+  "experiments/results/h22-07-v4fast-protocol/run.json",
+  "experiments/results/h22-11-x253-portable/portable.json",
+  "experiments/results/i22-03-rup-portable/portable.json",
+  "experiments/results/k22-06-miss-inventory/inventory.json",
+  "experiments/results/l22-06-checker-identity/identity.json",
+  "experiments/results/w1-checker-fix/.gitignore",
+  "experiments/results/w1-checker-fix/run.json"
+ ],
+ "w1_bindings": [
+  {
+   "name": "lin_negated_overlap.cert.json",
+   "kind": "crafted forgery",
+   "stored_reason": "groups must have pairwise disjoint variables",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "lin_repeated_group.cert.json",
+   "kind": "crafted forgery",
+   "stored_reason": "repeated group in a vertex",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "lin_repeated_var.cert.json",
+   "kind": "crafted forgery",
+   "stored_reason": "repeated variable inside a group",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "nonbinary-rhs.cert.json",
+   "kind": "review counterexample",
+   "stored_reason": "right-hand side 2 is not a bit",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "nonbinary-rhs__renamed0.cert.json",
+   "kind": "signed renaming + shuffle",
+   "stored_reason": "right-hand side 3 is not a bit",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "nonbinary-rhs__renamed1.cert.json",
+   "kind": "signed renaming + shuffle",
+   "stored_reason": "right-hand side 2 is not a bit",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "nonbinary-rhs__renamed2.cert.json",
+   "kind": "signed renaming + shuffle",
+   "stored_reason": "right-hand side 2 is not a bit",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "shared-literal.cert.json",
+   "kind": "review counterexample",
+   "stored_reason": "groups must have pairwise disjoint variables",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "shared-literal__renamed0.cert.json",
+   "kind": "signed renaming + shuffle",
+   "stored_reason": "groups must have pairwise disjoint variables",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "shared-literal__renamed1.cert.json",
+   "kind": "signed renaming + shuffle",
+   "stored_reason": "groups must have pairwise disjoint variables",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "shared-literal__renamed2.cert.json",
+   "kind": "signed renaming + shuffle",
+   "stored_reason": "groups must have pairwise disjoint variables",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "xor_repeated_var.cert.json",
+   "kind": "crafted forgery",
+   "stored_reason": "repeated variable",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "xor_rhs_bool.cert.json",
+   "kind": "crafted forgery",
+   "stored_reason": "right-hand side True is not a bit",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "xor_rhs_minus1.cert.json",
+   "kind": "crafted forgery",
+   "stored_reason": "right-hand side -1 is not a bit",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  },
+  {
+   "name": "xor_var_zero.cert.json",
+   "kind": "crafted forgery",
+   "stored_reason": "equation variables must be positive integers",
+   "accepted": false,
+   "binding": "unavailable: not tracked: pair"
+  }
+ ],
+ "fixtures": [
+  {
+   "fixture": "no host directory given",
+   "host_classes": null,
+   "diagnostic": null,
+   "repository_counts_unchanged": true,
+   "ok": true
+  },
+  {
+   "fixture": "missing directory",
+   "host_classes": {
+    "unavailable: directory absent": 15
+   },
+   "diagnostic": "host directory absent (no such path); host comparison skipped, repository counts unaffected",
+   "repository_counts_unchanged": true,
+   "ok": true
+  },
+  {
+   "fixture": "empty directory",
+   "host_classes": {
+    "unavailable: absent on host: pair": 15
+   },
+   "diagnostic": null,
+   "repository_counts_unchanged": true,
+   "ok": true
+  },
+  {
+   "fixture": "inert partial pair (certificate only)",
+   "host_classes": {
+    "unavailable: absent on host: .cnf": 1,
+    "unavailable: absent on host: pair": 14
+   },
+   "diagnostic": null,
+   "repository_counts_unchanged": true,
+   "ok": true
+  },
+  {
+   "fixture": "inert complete pairs (one bound, one digest differs)",
+   "host_classes": {
+    "bound": 1,
+    "digest differs": 1,
+    "unavailable: absent on host: pair": 13
+   },
+   "diagnostic": null,
+   "repository_counts_unchanged": true,
+   "ok": true
+  }
+ ],
+ "records": [
+  {
+   "source": "D20-05",
+   "path": "d20-05-replay-index/verify.json $.negative_controls",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D20-05",
+   "path": "d20-05-replay-index/verify.json $.negative_controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "cls": "digest check",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-02",
+   "path": "d21-02-validate/run.json $.controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "D21-06",
+   "path": "d21-06-y2018-audit/run.json $.controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "cls": "digest check",
+   "evidence": "transcript"
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "cls": "explicit rejection on an intact, correctly bound input",
+   "evidence": "transcript"
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "cls": "other failure",
+   "evidence": "transcript"
+  },
+  {
+   "source": "E21-03",
+   "path": "e21-03-replay-wrapper/run.json $.controls",
+   "cls": "other failure",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-07",
+   "path": "h22-07-v4fast-protocol/run.json $.real_controls",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-07",
+   "path": "h22-07-v4fast-protocol/run.json $.real_controls",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-07",
+   "path": "h22-07-v4fast-protocol/run.json $.real_controls",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[3]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[4]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[5]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[6]",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[7]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[8]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[9]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[10]",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[11]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[12]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[13]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "H22-11",
+   "path": "h22-11-x253-portable/portable.json $.checkout.controls[14]",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[3]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[4]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[5]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[6]",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[7]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[8]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[9]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[10]",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[11]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[12]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[13]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json full copy negatives[14]",
+   "cls": "missing file",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[0]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[1]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[2]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_model.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v4.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v6.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v7.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v8.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v9.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v10.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[3]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[4]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[5]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[6]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[7]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[8]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[9]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[10]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[11]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[12]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[13]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-01 / L22-06",
+   "path": "l22-06-checker-identity/identity.json verifier/verify_certificate_v11.py negatives[14]",
+   "cls": "unavailable checker",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[0]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[1]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[3]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[4]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[5]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[6]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "K22-06",
+   "path": "k22-06-miss-inventory/inventory.json $.replays[7]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[0]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[1]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[2]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02498.checks[3]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[0]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[1]",
+   "cls": "positive",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[2]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "evening review",
+   "path": "cnf-opus-dec22-evening-review/audit.json $.coverage.timeout_replays.02902.checks[3]",
+   "cls": "incorrect binding",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[0]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[1]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[2]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[3]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[4]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[5]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[6]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[7]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[8]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[9]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[10]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[11]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[12]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[13]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "W1",
+   "path": "w1-checker-fix/run.json $.controls[14]",
+   "cls": "explicit rejection of the witness, source binding not recorded",
+   "evidence": "transcript"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [0].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [0].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [1].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [1].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [2].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [2].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [3].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [3].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [4].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [4].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [5].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [5].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [6].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [6].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [7].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [7].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [8].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [8].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [9].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [9].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [10].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [10].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [11].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 16 noon",
+   "path": "cnf-opus-dec16-noon/proof-checks.json [11].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[0].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[0].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[1].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[1].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[2].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[2].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[3].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[3].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[4].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[4].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[5].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[5].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[6].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[6].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[7].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[7].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[8].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[8].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[9].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[9].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[10].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[10].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[11].sat_control_rejected",
+   "cls": "incorrect binding (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "I22-03",
+   "path": "i22-03-rup-portable/portable.json $.baseline.classifier.rows[11].bare_empty_rejected",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ac17.jsonl line 7",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ac17.jsonl line 8",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ac17.jsonl line 9",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 1",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 2",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 3",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  },
+  {
+   "source": "Dec 17 review",
+   "path": "cnf-opus-dec17-review/ag1.jsonl line 4",
+   "cls": "explicit rejection on an intact, correctly bound input (by description)",
+   "evidence": "flag only"
+  }
+ ]
+}

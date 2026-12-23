@@ -1,0 +1,4005 @@
+{
+ "summary": {
+  "rows_read": 134,
+  "later_copies": 112,
+  "references_in_copies": 122,
+  "reference_outcomes": {
+   "resolved": 122
+  },
+  "copy_status": {
+   "resolved": 112
+  },
+  "copies_by_producer": {
+   "d20-01-inventory": 63,
+   "d20-02-r1902-receipts": 1,
+   "d21-12-stage-receipts": 28,
+   "d21-08-timeouts": 2,
+   "d20-10-t1924-links": 10,
+   "d20-03-witness-identity": 8
+  },
+  "outside_rows": 22,
+  "outside_references": 22,
+  "agree_with_m23_07": 112,
+  "targets_distinct": 85,
+  "targets_by_log": {
+   "experiments/results/d17-02-budget/runs.jsonl": 32,
+   "experiments/results/s19-02-quiet/runs.jsonl": 61,
+   "experiments/results/r19-02-low-load/runs.jsonl": 1,
+   "experiments/results/s19-07-wphp-sat/run.json": 10,
+   "experiments/results/t19-24-quiet/s19-07/run.json": 10,
+   "experiments/results/d17-01-ag1-repeats/runs.jsonl": 8
+  },
+  "d20_10": {
+   "rows": 10,
+   "references": 20,
+   "resolved_both": 10,
+   "rerun_kinds": {
+    "fresh worker call (own process, own work directory)": 10
+   },
+   "inputs": [
+    "02583",
+    "02807",
+    "02871",
+    "02895",
+    "02903"
+   ],
+   "fit": 0
+  },
+  "qualifying_copy": {
+   "file": "experiments/results/d20-02-r1902-receipts/run.json",
+   "at": "$.rows[0]",
+   "target": "experiments/results/r19-02-low-load/runs.jsonl line 1 $"
+  },
+  "counts": {
+   "executions": 142,
+   "qualifying": 71,
+   "originals": 12
+  },
+  "controls": [
+   {
+    "control": "ambiguous copy: the qualifying copy's R19-02 target duplicated in its log",
+    "changed": 1,
+    "counts": {
+     "lower": {
+      "executions": 142,
+      "qualifying": 71,
+      "originals": 12
+     },
+     "upper": {
+      "executions": 143,
+      "qualifying": 72,
+      "originals": 12
+     }
+    }
+   },
+   {
+    "control": "ambiguous copy: one D20-10 S19-07 target duplicated",
+    "changed": 1,
+    "counts": {
+     "lower": {
+      "executions": 142,
+      "qualifying": 71,
+      "originals": 12
+     },
+     "upper": {
+      "executions": 143,
+      "qualifying": 71,
+      "originals": 12
+     }
+    }
+   },
+   {
+    "control": "missing target: the qualifying copy's R19-02 target removed",
+    "changed": 1,
+    "counts": {
+     "executions": 141,
+     "qualifying": 70,
+     "originals": 11
+    }
+   },
+   {
+    "control": "missing target: one D20-10 T19-24 target removed",
+    "changed": 1,
+    "counts": {
+     "executions": 141,
+     "qualifying": 71,
+     "originals": 12
+    }
+   }
+  ]
+ },
+ "controls": [
+  {
+   "control": "ambiguous copy: the qualifying copy's R19-02 target duplicated in its log",
+   "changed_copies": [
+    {
+     "file": "experiments/results/d20-02-r1902-receipts/run.json",
+     "at": "$.rows[0]",
+     "producer": "d20-02-r1902-receipts",
+     "w6_id": "02401",
+     "fit": true,
+     "status": "ambiguous",
+     "was": "resolved"
+    }
+   ],
+   "counts": {
+    "lower": {
+     "executions": 142,
+     "qualifying": 71,
+     "originals": 12
+    },
+    "upper": {
+     "executions": 143,
+     "qualifying": 72,
+     "originals": 12
+    }
+   },
+   "resolved_copies": 111
+  },
+  {
+   "control": "ambiguous copy: one D20-10 S19-07 target duplicated",
+   "changed_copies": [
+    {
+     "file": "experiments/results/d20-10-t1924-links/run.json",
+     "at": "$.s19_07[0]",
+     "producer": "d20-10-t1924-links",
+     "w6_id": "02583",
+     "fit": false,
+     "status": "ambiguous",
+     "was": "resolved"
+    }
+   ],
+   "counts": {
+    "lower": {
+     "executions": 142,
+     "qualifying": 71,
+     "originals": 12
+    },
+    "upper": {
+     "executions": 143,
+     "qualifying": 71,
+     "originals": 12
+    }
+   },
+   "resolved_copies": 111
+  },
+  {
+   "control": "missing target: the qualifying copy's R19-02 target removed",
+   "changed_copies": [
+    {
+     "file": "experiments/results/d20-02-r1902-receipts/run.json",
+     "at": "$.rows[0]",
+     "producer": "d20-02-r1902-receipts",
+     "w6_id": "02401",
+     "fit": true,
+     "status": "missing target",
+     "was": "resolved"
+    }
+   ],
+   "counts": {
+    "executions": 141,
+    "qualifying": 70,
+    "originals": 11
+   },
+   "resolved_copies": 111
+  },
+  {
+   "control": "missing target: one D20-10 T19-24 target removed",
+   "changed_copies": [
+    {
+     "file": "experiments/results/d20-10-t1924-links/run.json",
+     "at": "$.s19_07[0]",
+     "producer": "d20-10-t1924-links",
+     "w6_id": "02583",
+     "fit": false,
+     "status": "missing target",
+     "was": "resolved"
+    }
+   ],
+   "counts": {
+    "executions": 141,
+    "qualifying": 71,
+    "originals": 12
+   },
+   "resolved_copies": 111
+  }
+ ],
+ "copies": [
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[3]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02401",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 4 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02401",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 4 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[41]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02401",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 4 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02401",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 4 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-02-r1902-receipts/run.json",
+   "at": "$.rows[0]",
+   "producer": "d20-02-r1902-receipts",
+   "w6_id": "02401",
+   "fit": true,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/r19-02-low-load/runs.jsonl line 1 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "R19-02",
+      "id": "02401",
+      "arm": "v7k23",
+      "pair": 0,
+      "worker": 4.845
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/r19-02-low-load/runs.jsonl line 1 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[3]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02401",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 4 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02401",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 4 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[42]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 5 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02582",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.972
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 5 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[43]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 6 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02582",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 5.947
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 6 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[4]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 5 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02582",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 5 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[5]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 6 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02582",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 8.846
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 6 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.summary.first[0]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 6 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02582",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 8.846
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 6 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.summary.first[2]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 5 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02582",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.972
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 5 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.summary.first[3]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 6 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02582",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 5.947
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 6 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-08-timeouts/run.json",
+   "at": "$.timeouts[0]",
+   "producer": "d21-08-timeouts",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 5 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02582",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 5 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[4]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 5 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02582",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.972
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 5 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[5]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 6 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02582",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 5.947
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 6 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[45]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 8 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02583",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 2.632
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 8 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[46]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 9 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02583",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 2.633
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 9 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[47]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 10 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02583",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 2.486
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 10 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[7]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 8 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02583",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 8 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[8]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 9 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02583",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 9 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[9]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 10 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02583",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.574
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 10 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[0]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[0]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[0]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02583",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[0]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02583",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[0]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[1]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[1]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[1]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02583",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[1]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02583",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[1]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[2]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[2]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[2]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02583",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.95
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[2]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02583",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.142
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[2]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[7]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 8 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02583",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 2.632
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 8 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[8]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 9 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02583",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 2.633
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 9 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[9]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 10 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02583",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 2.486
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 10 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[10]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 11 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02774",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 11 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[11]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 12 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02774",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 12 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[12]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 13 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02774",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 13 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[48]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 11 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02774",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.069
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 11 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[49]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 12 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02774",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 6.093
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 12 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[50]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 13 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02774",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 6.082
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 13 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[10]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 11 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02774",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.069
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 11 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[11]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 12 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02774",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 6.093
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 12 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[12]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 13 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02774",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 6.082
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 13 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[13]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 14 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02776",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 14 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[14]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 15 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02776",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 15 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[15]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 16 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02776",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 16 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[51]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 14 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02776",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 5.891
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 14 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[52]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 15 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02776",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 6.093
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 15 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[53]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 16 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02776",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 6.136
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 16 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[13]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 14 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02776",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 5.891
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 14 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[14]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 15 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02776",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 6.093
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 15 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[15]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 16 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02776",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 6.136
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 16 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[19]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 20 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.279
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 20 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[57]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 20 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 2.988
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 20 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[0]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 10 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": 0,
+      "worker": 4.808
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 10 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[1]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 11 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": 1,
+      "worker": 4.715
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 11 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[2]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 14 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": 2,
+      "worker": 4.66
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 14 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[3]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 15 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": 3,
+      "worker": 4.616
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 15 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[5]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[5]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[5]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.483
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[5]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.273
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[5]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[19]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02807",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 20 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02807",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 2.988
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 20 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[20]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 21 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02830",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 9.942
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 21 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[21]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 22 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02830",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 22 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[22]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 23 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02830",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 23 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[58]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 21 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 7.12
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 21 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[59]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 22 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 7.849
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 22 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[60]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 23 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 8.249
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 23 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.summary.first[1]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 21 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02830",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 9.942
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 21 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.summary.first[5]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 21 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 7.12
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 21 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.summary.first[6]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 22 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 7.849
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 22 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.summary.first[7]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 23 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 8.249
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 23 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-08-timeouts/run.json",
+   "at": "$.timeouts[1]",
+   "producer": "d21-08-timeouts",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 22 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02830",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 22 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[20]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 21 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 7.12
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 21 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[21]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 22 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 7.849
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 22 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[22]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 23 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02830",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 8.249
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 23 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[25]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 26 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02871",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 26 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[27]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 28 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02871",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.62
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 28 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[63]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 26 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02871",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 9.272
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 26 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[65]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 28 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02871",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.277
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 28 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[10]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[10]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[10]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02871",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[10]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02871",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[10]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[8]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[8]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[8]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02871",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.796
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[8]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02871",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.693
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[8]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[25]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 26 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02871",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 9.272
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 26 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[27]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 28 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02871",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.277
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 28 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[28]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 29 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02895",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 29 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[29]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 30 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02895",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 30 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[30]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 31 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02895",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.236
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 31 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[66]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 29 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02895",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 8.012
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 29 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[67]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 30 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02895",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 8.138
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 30 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[68]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 31 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02895",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.024
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 31 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[13]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[13]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[13]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02895",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[13]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02895",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[13]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[14]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[14]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[14]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02895",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[14]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02895",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[14]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[15]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[15]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[15]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02895",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.461
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[15]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02895",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.206
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[15]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[28]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 29 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02895",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 8.012
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 29 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[29]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 30 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02895",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 8.138
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 30 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[30]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 31 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02895",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.024
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 31 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[31]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 32 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 5.196
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 32 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[69]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 32 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.561
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 32 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[4]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 26 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": 0,
+      "worker": 5.542
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 26 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[5]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 27 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": 1,
+      "worker": 5.705
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 27 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[6]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 30 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": 2,
+      "worker": 5.807
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 30 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-03-witness-identity/run.json",
+   "at": "$.rows[7]",
+   "producer": "d20-03-witness-identity",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-01-ag1-repeats/runs.jsonl line 31 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-01",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": 3,
+      "worker": 5.562
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-01-ag1-repeats/runs.jsonl line 31 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-10-t1924-links/run.json",
+   "at": "$.s19_07[18]",
+   "producer": "d20-10-t1924-links",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-07-wphp-sat/run.json $[18]",
+    "experiments/results/t19-24-quiet/s19-07/run.json $[18]"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-07",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 5.355
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-07-wphp-sat/run.json $[18]",
+     "readings_differ": []
+    },
+    {
+     "claim": {
+      "run": "T19-24",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 4.909
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/t19-24-quiet/s19-07/run.json $[18]",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": "fresh worker call (own process, own work directory)",
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[31]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02903",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 32 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02903",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 3.561
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 32 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[32]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 33 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02910",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 33 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[33]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 34 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02910",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 34 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[34]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 35 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "02910",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 35 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[70]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 33 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02910",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 8.952
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 33 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[71]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 34 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02910",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 8.944
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 34 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[72]",
+   "producer": "d20-01-inventory",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 35 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02910",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 8.932
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 35 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[32]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 33 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02910",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 8.952
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 33 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[33]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 34 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02910",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 8.944
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 34 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[34]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 35 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "02910",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 8.932
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 35 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[35]",
+   "producer": "d20-01-inventory",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 36 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "03446",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 36 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[36]",
+   "producer": "d20-01-inventory",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 37 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "03446",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 37 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[37]",
+   "producer": "d20-01-inventory",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/d17-02-budget/runs.jsonl line 38 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "D17-02",
+      "id": "03446",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 10.0
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/d17-02-budget/runs.jsonl line 38 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[73]",
+   "producer": "d20-01-inventory",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 36 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "03446",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 9.192
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 36 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[74]",
+   "producer": "d20-01-inventory",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 37 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "03446",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 9.201
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 37 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-01-inventory/inventory.json",
+   "at": "$.rows[75]",
+   "producer": "d20-01-inventory",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 38 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "03446",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 9.237
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 38 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[35]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 36 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "03446",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 9.192
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 36 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[36]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 37 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "03446",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 9.201
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 37 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d21-12-stage-receipts/run.json",
+   "at": "$.rows[37]",
+   "producer": "d21-12-stage-receipts",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "later copy",
+   "m23_07_copy_of": [
+    "experiments/results/s19-02-quiet/runs.jsonl line 38 $"
+   ],
+   "references": [
+    {
+     "claim": {
+      "run": "S19-02",
+      "id": "03446",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 9.237
+     },
+     "outcome": "resolved",
+     "target": "experiments/results/s19-02-quiet/runs.jsonl line 38 $",
+     "readings_differ": []
+    }
+   ],
+   "status": "resolved",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  }
+ ],
+ "outside": [
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[3]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02401",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02401",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 5.739
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.S19-02.imputations[2]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02401",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02401",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 5.739
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[4]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02582",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02582",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.763
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[6]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02583",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 2.636
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[7]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02583",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02583",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 2.669
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[10]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02774",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 6.361
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[8]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02774",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.361
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[9]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02774",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02774",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 6.298
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[11]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02776",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 6.109
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[12]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02776",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 6.04
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[13]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02776",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02776",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 6.207
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[17]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02830",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 7.676
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[18]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02830",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02830",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 8.128
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[21]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02871",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02871",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 3.045
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[23]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02895",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 7.976
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[24]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02895",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02895",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 7.804
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[25]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02910",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 8.936
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[26]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02910",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 8.974
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[27]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "02910",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "02910",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 8.93
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[28]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "03446",
+      "arm": "v7k23",
+      "pair": null,
+      "worker": 9.321
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[29]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "03446",
+      "arm": "v7k23t",
+      "pair": null,
+      "worker": 9.387
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  },
+  {
+   "file": "experiments/results/d20-07-upper-audit/imputations.json",
+   "at": "$.D17-02.imputations[30]",
+   "producer": "d20-07-upper-audit",
+   "w6_id": "03446",
+   "fit": false,
+   "m23_07_identity": "copy of an execution outside these logs",
+   "m23_07_copy_of": [],
+   "references": [
+    {
+     "claim": {
+      "run": "AG1 (ag1_worker_cpu; checker imputed)",
+      "id": "03446",
+      "arm": "v7k25",
+      "pair": null,
+      "worker": 9.295
+     },
+     "outcome": "outside these logs (AG1 (ag1_worker_cpu; checker imputed))"
+    }
+   ],
+   "status": "outside these logs",
+   "rerun_kind": null,
+   "agrees_with_m23_07": true
+  }
+ ]
+}

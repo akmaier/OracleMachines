@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a36b8926}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9486ff79}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24687,6 +24687,46 @@ clause. Fifteen other records preserve rejection messages, but the
 repository excludes their control files. We could not independently
 check that those certificates were paired with their stated inputs.
 \href{https://github.com/akmaier/OracleMachines/blob/a36b8926/research/opus-results/2026-12-23-noon-review.md}{Control evidence and limitations.}
+
+\subsection{How many inputs do the records describe?}
+
+A verifier label can refer to an earlier check. In our index, 18
+references on six SAT inputs name a certificate verifier but point
+to models. If we insist on agreement with that label, we count 309
+inputs with completed calls and 311 when we include files left by
+timeouts. We retrieved the original input and model for each of the
+18 references, checked their digests and ran the model checker
+separately. All seven distinct models passed.
+
+Five of the six inputs already had other qualifying records. For
+input \texttt{03446}, all three references carried the inconsistent
+label. A model from a completed call agrees with the independent
+replay. This one input brings the counts to 310 and 312. Replacing
+the model digest by an empty string on copies of three other records
+left the status check positive. We therefore require the file check
+before drawing a conclusion from a success label.
+\href{https://github.com/akmaier/OracleMachines/blob/9486ff79/research/opus-results/2026-12-23-afternoon-review.md}{Verifier labels and control records.}
+
+Repetition affects timing counts as well. For the twelve earlier
+W6 misses with qualifying times we traced 276 records to 142
+executions, 112 rows copying earlier measurements and 22 rows
+referring outside the logs. One copy retained both times. Of 72
+records within ten CPU seconds, 71 describe separate executions.
+These include 41 original calls and 30 repeats. They still cover
+the same twelve inputs.
+
+For the other two groups the evidence differs. On four inputs,
+twelve executions recorded a witness digest. Each matched the
+deposited witness. On 200 inputs the timing log recorded input
+identifiers. The later deposit contains all 200 input files, and
+each model or certificate names the digest of its input. The
+witness digests were first measured after the calls. One total
+was 10.135 CPU seconds, leaving 199 within budget. The three
+groups therefore still account for $12+4+199=215$ distinct
+inputs across runs. Four short times in a separate historical
+log include checking in memory but omit a separate check of the
+written proof. We give those subtotals no additional credit.
+\href{https://github.com/akmaier/OracleMachines/tree/9486ff79/experiments/results/cnf-opus-dec23-afternoon-review}{Reproducible checks on the archived records.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

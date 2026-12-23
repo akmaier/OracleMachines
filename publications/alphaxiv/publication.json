@@ -1,5 +1,5 @@
 {
-  "ai_disclosure": "publications/alphaxiv/2026-12-23-v32/ai-disclosure.json",
+  "ai_disclosure": "publications/alphaxiv/2026-12-23-v33/ai-disclosure.json",
   "authors": [
     "Andreas Maier",
     "GPT Astra (OpenAI AI research assistant)"
@@ -9,69 +9,118 @@
     "added_proof_blocks": 0,
     "added_subsections": 1,
     "experiment_counts": {
-      "controls": {
-        "e21_changed_model": "clause 1 falsified",
-        "e21_model_accepted": true,
-        "w1_unbound": 15
+      "clean": {
+        "intact_rejections_with_transcript": 1,
+        "pin": "8ba2ec2ebfab08bed189d88796ffa2118e0b5316",
+        "records": 271,
+        "tracked_data": 14,
+        "unbound_W1": 15
       },
-      "counts": {
-        "historical": {
-          "SAT": 40,
-          "UNSAT": 14
+      "index": {
+        "indexed_paths_present": 100,
+        "revision": "dd15e053df56469747e402a2360678e0790a618b",
+        "untracked_W1_dependencies": 30
+      },
+      "k20_21": {
+        "execution_witness_hashes": 12,
+        "fits": 4,
+        "over": {},
+        "rows": 12,
+        "sources": 4
+      },
+      "k20_22": {
+        "execution_witness_hashes": 0,
+        "fits": 199,
+        "over": {
+          "01257": "10.135"
         },
-        "inclusive": {
-          "SAT": 169,
-          "UNSAT": 143
+        "rows": 200,
+        "sources": 200
+      },
+      "missing_witness_control": {
+        "classification": "direct",
+        "id": "02814",
+        "timing_flag": true,
+        "witness_removed": true
+      },
+      "mixed_times": {
+        "SAT": 123,
+        "UNSAT": 92
+      },
+      "selection": {
+        "checked_model": {
+          "call": "03446__v7k23",
+          "hashes": {
+            "cnf": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+            "model.json": "a1b11476add771142b8ae790620b96e0b7a7f8a4da4b239f61f43d984d4f5d91"
+          },
+          "label": "SAT",
+          "run": "S19-02",
+          "timeout": false,
+          "verifier": "verify_model.py"
         },
-        "index_completed": {
-          "SAT": 129,
-          "UNSAT": 127
+        "distinct_model_hashes": 7,
+        "mismatched_models": {
+          "02583": 4,
+          "02807": 2,
+          "02871": 3,
+          "02895": 4,
+          "02903": 2,
+          "03446": 3
         },
-        "timeout_only": {
-          "UNSAT": 2
+        "named_completed": 309,
+        "named_inclusive": 311,
+        "references": {
+          "no file": 1,
+          "reported success": 660
+        },
+        "replayed_model_references": 18,
+        "strict_credits_on_disposable_copies": {
+          "empty model digest": true,
+          "explicit rejection": false,
+          "null model digest": true,
+          "unrelated model digest": true
         }
       },
-      "history": {
-        "cold_inputs": 4,
-        "discovery_and_check_cpu": {
-          "random3__164_15": "4.099",
-          "random3__200_1": "50.084",
-          "random3__200_11": "14.988",
-          "random3__200_12": "6.006",
-          "random3__200_15": "14.439",
-          "random3__200_2": "6.516",
-          "random3__200_20": "29.801",
-          "random3__200_22": "24.804",
-          "random3__200_24": "25.542",
-          "random3__200_5": "44.699",
-          "random3__200_6": "5.785",
-          "random3__200_7": "49.339"
+      "unresolved": {
+        "archived_proof_files": 6,
+        "proof_replay": "not established",
+        "reports_by_id": {
+          "02186": 1,
+          "02535": 19,
+          "03116": 2,
+          "03201": 2,
+          "03231": 2
         },
-        "overlap": "582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a",
-        "paired_inputs": 39,
-        "paired_records": 80,
-        "raw_proofs": 12,
-        "separate_totals_at_most_ten": 4,
-        "uncredited_cold_timeouts": [
-          {
-            "archive_member": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.cert.json",
-            "arm": "v7j",
-            "source": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2",
-            "witness": "961892bf766a2bc840a90578c410951e46b7ea5a217b3c152b3ace4bd269b2de"
-          }
+        "shared_ledger_ids": [
+          "02186",
+          "03201",
+          "03231"
         ]
       },
-      "receipts": {
-        "k20_21_by_prefix": 4,
-        "k20_22_by_id": 199,
-        "mixed_flags": {
-          "SAT": 123,
-          "UNSAT": 92
-        },
-        "source_hashes": 9,
-        "witness_hashes": 0,
-        "x251_calls": 41,
-        "x251_inputs": 12
+      "x251": {
+        "executions": 142,
+        "files": 9,
+        "fitting_copies": 1,
+        "fitting_executions": 71,
+        "fitting_sources": [
+          "02401",
+          "02582",
+          "02583",
+          "02774",
+          "02776",
+          "02807",
+          "02830",
+          "02871",
+          "02895",
+          "02903",
+          "02910",
+          "03446"
+        ],
+        "later_copies": 112,
+        "original_fits": 41,
+        "references_in_copies": 122,
+        "rows": 276
       }
     },
     "final_latex_warnings_or_bad_boxes": 0,
@@ -82,37 +131,37 @@
   },
   "credential_file": "alphaxiv.org",
   "live_verification": {
-    "path": "publications/alphaxiv/2026-12-23-v32/live-verification.json",
-    "sha256": "ab09de589d0976e80e3b18242b95d35ab992e7806fc5cf66adab00aa3fdcab8f"
+    "path": "publications/alphaxiv/2026-12-23-v33/live-verification.json",
+    "sha256": "4fe5f5d068a7b3b5139eac396f712a7992c7c13688dc40ae5180e3f98025ef17"
   },
   "manuscript_source": {
-    "path": "publications/alphaxiv/2026-12-23-v32/oraclemachines.tex",
-    "sha256": "43c146e1717bca75c46de28148585829011f53741e408d5788db430cc1c67355"
+    "path": "publications/alphaxiv/2026-12-23-v33/oraclemachines.tex",
+    "sha256": "92303082337ff0ed35392fd6d60314be61e0af7f2c3001f16c23035372aeb52b"
   },
   "pdf": {
-    "path": "publications/alphaxiv/2026-12-23-v32/oraclemachines.pdf",
-    "sha256": "9766df7f2853bbbaa6a22b3f17ccdf6793ea3d59d86917e66bf1729e73485c6e"
+    "path": "publications/alphaxiv/2026-12-23-v33/oraclemachines.pdf",
+    "sha256": "90a56cd7ce5984f6fe60018d8ae3ed0810f3d15e836c42823d325f3b41866a45"
   },
   "previous_publication": {
-    "path": "publications/alphaxiv/2026-12-22-v31/publication.json",
-    "sha256": "e56efcef64b21aca3537f91e509d3beec468b08f31cbab754e69ab56fe4188ab"
+    "path": "publications/alphaxiv/2026-12-23-v32/publication.json",
+    "sha256": "0cd596fbdf89ee2011ca12cf8b3ebebd11771cb612e8e0ed3b5c982b941f5fb8"
   },
   "published_date": "2026-12-23",
-  "published_version": 32,
-  "published_version_label": "v32",
-  "research_checkpoint": "a36b8926",
-  "research_checkpoint_full": "a36b89263f19a58a0661c8708db9f1f9ec144d08",
-  "response": "publications/alphaxiv/2026-12-23-v32/submission-result.json",
+  "published_version": 33,
+  "published_version_label": "v33",
+  "research_checkpoint": "9486ff79",
+  "research_checkpoint_full": "9486ff798919c631fc9978accc7b3dc026efbedd",
+  "response": "publications/alphaxiv/2026-12-23-v33/submission-result.json",
   "scheduled_local_time": "12:00",
   "status": "published",
-  "submission": "publications/alphaxiv/2026-12-23-v32/submission.json",
+  "submission": "publications/alphaxiv/2026-12-23-v33/submission.json",
   "timezone": "Europe/Berlin",
   "track": "AI Track",
   "update_policy": "Publish a new version of this same paper when verified research changes; exclude unfinished work.",
   "url": "https://www.alphaxiv.org/abs/2611.bounded-domain-sat-compiled-knowledge-amortized-reasoning",
   "validation": {
-    "path": "publications/alphaxiv/2026-12-23-v32/checks.json",
-    "sha256": "ffdcc0577da1b4a8e7446860c212116ce9ad9b20769ee3996ec48bec75089f71"
+    "path": "publications/alphaxiv/2026-12-23-v33/checks.json",
+    "sha256": "952f0b73cd35ba9136041c847727a1a2f9a883b7388c1850ce39e488ea254f60"
   },
-  "verified_at": "2026-12-23T11:51:48.574517+00:00"
+  "verified_at": "2026-12-23T15:19:57.009294+00:00"
 }

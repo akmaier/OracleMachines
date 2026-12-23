@@ -1,0 +1,1441 @@
+{
+ "summary": {
+  "proofs": 12,
+  "same_proof_length_in_both": 12,
+  "dec16_sums_at_most_10": [
+   {
+    "id": "random3__164_15",
+    "sum": "4.099",
+    "margin": "5.901",
+    "ac1_sum": "11.06"
+   },
+   {
+    "id": "random3__200_12",
+    "sum": "6.006",
+    "margin": "3.994",
+    "ac1_sum": "19.13"
+   },
+   {
+    "id": "random3__200_2",
+    "sum": "6.516",
+    "margin": "3.484",
+    "ac1_sum": "20.86"
+   },
+   {
+    "id": "random3__200_6",
+    "sum": "5.785",
+    "margin": "4.215",
+    "ac1_sum": "19.29"
+   }
+  ],
+  "ac1_sums_at_most_10": 0,
+  "ratio_range": [
+   "2.70",
+   "3.33"
+  ],
+  "measured_vs_unmeasured": {
+   "Dec 16 noon replay": [
+    {
+     "phase": "source regeneration (rng, clauses, dimacs) and source hash",
+     "measured": false
+    },
+    {
+     "phase": "discovery: cdcl(clauses, Counter()) on in-memory clauses",
+     "measured": "discovery_cpu"
+    },
+    {
+     "phase": "RUP check: check_rup(normalize(clauses), lines) on the in-memory proof (normalize included)",
+     "measured": "check_cpu"
+    },
+    {
+     "phase": "proof serialization, proof hash, gzip compression, .rup.gz and .cnf writes, result row",
+     "measured": false
+    },
+    {
+     "phase": "process start, imports, pool dispatch; later check_saved.py re-check of the written bytes",
+     "measured": false
+    }
+   ],
+   "AC1 (original run)": [
+    {
+     "phase": "file read, source hash, DIMACS parse (read_dimacs), row setup",
+     "measured": false
+    },
+    {
+     "phase": "discovery: V93.run_slice(V89.cdcl) with its 600 s slice wrapper (the model branch is not taken for this arm)",
+     "measured": "discovery_cpu"
+    },
+    {
+     "phase": "RUP check: check_rup(normalize(cnf), proof) on the in-memory proof",
+     "measured": "check_cpu"
+    },
+    {
+     "phase": "proof serialization and writing",
+     "measured": false
+    },
+    {
+     "phase": "process start, imports (inside arm(), before t0), Pool(3) dispatch",
+     "measured": false
+    }
+   ]
+  },
+  "reconciliation": [
+   "worker CPU (D17-02) is the whole worker process: start, parse, route, solve, emission (serialization and writing) and in-process verification",
+   "the Dec 16 sums cover only the solve call and an in-process RUP check on the in-memory proof: no process start, parse, serialization or write",
+   "checker CPU (D17-02) is a separate verifier process on the written artifact; no such process was timed for these proofs (check_saved.py records none)",
+   "the Dec 16 check_cpu is therefore an in-process verification, not the independent checker term",
+   "the two producers time the same proof lengths on different runs and disagree by the ratio range above; they are kept apart"
+  ]
+ },
+ "phases": {
+  "Dec 16 noon replay": [
+   {
+    "phase": "source regeneration (rng, clauses, dimacs) and source hash",
+    "measured": false,
+    "statements": [
+     "sid, digest, proof_lines, dest = entry",
+     "n, index = map(int, sid.split('__')[1].split('_'))",
+     "ratio = {164: 4.0, 200: 4.26}[n]",
+     "rng = random.Random(f'x253:rand:{n}:{index}')",
+     "clauses = [tuple((v if rng.random() < 0.5 else -v for v in rng.sample(range(1, n + 1), 3))) for _ in range(round(ratio * n))]",
+     "raw = dimacs(clauses)",
+     "assert hashlib.sha256(raw).hexdigest() == digest"
+    ]
+   },
+   {
+    "phase": "discovery: cdcl(clauses, Counter()) on in-memory clauses",
+    "measured": "discovery_cpu",
+    "statements": [
+     "verdict, lines = cdcl(clauses, collections.Counter())"
+    ]
+   },
+   {
+    "phase": "RUP check: check_rup(normalize(clauses), lines) on the in-memory proof (normalize included)",
+    "measured": "check_cpu",
+    "statements": [
+     "assert verdict == 'UNSAT' and len(lines) == proof_lines and (not lines[-1])",
+     "checked, why = check_rup(normalize(clauses), lines)"
+    ]
+   },
+   {
+    "phase": "proof serialization, proof hash, gzip compression, .rup.gz and .cnf writes, result row",
+    "measured": false,
+    "statements": [
+     "assert checked, why",
+     "proof = ''.join((' '.join(map(str, line)) + ' 0\\n' for line in lines)).encode()",
+     "(dest / (sid + '.rup.gz')).write_bytes(gzip.compress(proof, mtime=0))",
+     "(dest / (sid + '.cnf')).write_bytes(raw)",
+     "return dict(id=sid, sha256=digest, proof_sha256=hashlib.sha256(proof).hexdigest(), lines=len(lines), discovery_cpu=round(solved - start, 3),"
+    ]
+   },
+   {
+    "phase": "process start, imports, pool dispatch; later check_saved.py re-check of the written bytes",
+    "measured": false,
+    "statements": [
+     "(outside replay(); ProcessPoolExecutor(4) children; check_saved.py records no CPU)"
+    ]
+   }
+  ],
+  "AC1 (original run)": [
+   {
+    "phase": "file read, source hash, DIMACS parse (read_dimacs), row setup",
+    "measured": false,
+    "statements": [
+     "sid, path, kind, work = cfg",
+     "raw = Path(path).read_bytes()",
+     "h = hashlib.sha256(raw).hexdigest()",
+     "cnf = [tuple(c) for c in VM.read_dimacs(raw)]",
+     "row = dict(id=sid, sha256=h, arm=kind)"
+    ]
+   },
+   {
+    "phase": "discovery: V93.run_slice(V89.cdcl) with its 600 s slice wrapper (the model branch is not taken for this arm)",
+    "measured": "discovery_cpu",
+    "statements": [
+     "if kind == 'model':",
+     "try:",
+     "r = V93.run_slice(lambda: V89.cdcl(cnf, Counter()), CAP)",
+     "r = None"
+    ]
+   },
+   {
+    "phase": "RUP check: check_rup(normalize(cnf), proof) on the in-memory proof",
+    "measured": "check_cpu",
+    "statements": [
+     "if r[0] == 'SAT':",
+     "ok, why = VC.check_rup(VC.normalize([list(c) for c in cnf]), [list(c) for c in r[1]])"
+    ]
+   },
+   {
+    "phase": "proof serialization and writing",
+    "measured": false,
+    "statements": [
+     "(none: the cdcl UNSAT branch writes no proof file)"
+    ]
+   },
+   {
+    "phase": "process start, imports (inside arm(), before t0), Pool(3) dispatch",
+    "measured": false,
+    "statements": [
+     "sys.path.insert(0, 'verifier')",
+     "import experiments.claude_v89_fast_cdcl as V89",
+     "import experiments.claude_v93_cdcl_slice as V93",
+     "import experiments.claude_x160_weighted_probsat as X160",
+     "import verify_certificate as VC",
+     "import verify_model as VM"
+    ]
+   }
+  ]
+ },
+ "definition": {
+  "file": "experiments/claude_d17_02_budget.py",
+  "docstring": [
+   "D17-02: which AG1 certificates fit a ten-second budget that includes independent checking? For each of AG1's 15",
+   "accepted sources and every arm that accepted it in AG1 (38 source-arm pairs; arms v7k23 = claude_x257_cdcl_first,",
+   "v7k23t = claude_x251_php_table, v7k25 = claude_af12_v7k25), the arm's worker is run on the regenerated original bytes",
+   "(SCRATCH/w6/src, sha256 checked against AG1's ledger) with its event stream kept: solver CPU = CPU at the route's emit",
+   "stage minus the route stage start (or the final CPU when no stage events exist), emission = verify-stage CPU minus emit",
+   "stage CPU, in-process verification = final CPU minus verify-stage CPU; worker CPU = the final event's CPU (the worker's",
+   "whole process). The returned artifact is then replayed in a separate process (v11 / verify_model) and its CPU measured.",
+   "Fit: worker CPU + independent checker CPU <= 10 s. Lower count = pairs certified now that fit; upper count = lower +",
+   "pairs not certified now whose AG1 worker CPU plus the checker CPU measured here (or, if missing, 0) would fit."
+  ],
+  "worker": [
+   {
+    "line": 35,
+    "depth": 0,
+    "header": false,
+    "text": "route = fin.get('route') if fin else None",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "fin.get"
+    ]
+   },
+   {
+    "line": 36,
+    "depth": 0,
+    "header": false,
+    "text": "st = {e['stage']: e['cpu'] for e in ev if 'stage' in e}",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": []
+   },
+   {
+    "line": 37,
+    "depth": 0,
+    "header": false,
+    "text": "t_route = st.get(f'route_{route}')",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "st.get"
+    ]
+   },
+   {
+    "line": 38,
+    "depth": 0,
+    "header": false,
+    "text": "t_emit = st.get(f'emit_{route}')",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "st.get"
+    ]
+   },
+   {
+    "line": 39,
+    "depth": 0,
+    "header": false,
+    "text": "t_ver = st.get(f'verify_{route}')",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "st.get"
+    ]
+   },
+   {
+    "line": 40,
+    "depth": 0,
+    "header": false,
+    "text": "out = dict(route=route, worker_cpu=fin['cpu'] if fin else 10.0)",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "dict"
+    ]
+   },
+   {
+    "line": 41,
+    "depth": 0,
+    "header": true,
+    "text": "if t_emit is not None and t_ver is not None:",
+    "timer_read": false,
+    "if_body_lines": [
+     42
+    ],
+    "after_timer_reads": 0,
+    "calls": []
+   },
+   {
+    "line": 42,
+    "depth": 1,
+    "header": false,
+    "text": "out.update(solve_cpu=round(t_emit - (t_route or 0), 3), emission_cpu=round(t_ver - t_emit, 3), inprocess_verify_cpu=round(fin['cpu'] - t_ver",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "out.update",
+     "round"
+    ]
+   },
+   {
+    "line": 44,
+    "depth": 1,
+    "header": false,
+    "text": "out.update(solve_cpu=None, emission_cpu=None, inprocess_verify_cpu=None, note='route without stage events (gate route): only worker CPU')",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "out.update"
+    ]
+   },
+   {
+    "line": 45,
+    "depth": 0,
+    "header": false,
+    "text": "return out",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": []
+   }
+  ],
+  "checker": [
+   {
+    "line": 49,
+    "depth": 0,
+    "header": false,
+    "text": "import experiments.claude_x207_replay_v8 as R",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": []
+   },
+   {
+    "line": 50,
+    "depth": 0,
+    "header": false,
+    "text": "r0 = resource.getrusage(resource.RUSAGE_CHILDREN)",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "resource.getrusage"
+    ]
+   },
+   {
+    "line": 51,
+    "depth": 0,
+    "header": false,
+    "text": "out = R.replay(certs, tag, verifier='verifier/verify_certificate_v11.py')",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "R.replay"
+    ]
+   },
+   {
+    "line": 52,
+    "depth": 0,
+    "header": false,
+    "text": "r1 = resource.getrusage(resource.RUSAGE_CHILDREN)",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "resource.getrusage"
+    ]
+   },
+   {
+    "line": 53,
+    "depth": 0,
+    "header": false,
+    "text": "return (out, round(r1.ru_utime - r0.ru_utime + r1.ru_stime - r0.ru_stime, 3))",
+    "timer_read": false,
+    "if_body_lines": [],
+    "after_timer_reads": 0,
+    "calls": [
+     "round"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "random3__164_15",
+   "input": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+   "proof_lines": {
+    "dec16": 9066,
+    "ac1": 9066
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 1.596,
+    "check_cpu": 2.503,
+    "sum": "4.099",
+    "at_most_10": true,
+    "margin_to_10": "5.901"
+   },
+   "ac1": {
+    "discovery_cpu": 4.04,
+    "check_cpu": 7.02,
+    "sum": "11.06",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "2.70"
+  },
+  {
+   "id": "random3__200_1",
+   "input": "77b43143c97248d5a49193d00a2659ef06b35ed6f4e1ccf443c94c7ee98092e2",
+   "proof_lines": {
+    "dec16": 35967,
+    "ac1": 35967
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 18.038,
+    "check_cpu": 32.046,
+    "sum": "50.084",
+    "at_most_10": false,
+    "margin_to_10": "-40.084"
+   },
+   "ac1": {
+    "discovery_cpu": 52.75,
+    "check_cpu": 99.95,
+    "sum": "152.70",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.05"
+  },
+  {
+   "id": "random3__200_11",
+   "input": "807cf9ed79fd986c036098fcfd5441fc2b13e5f95e5290799b04dd98db6eb8ec",
+   "proof_lines": {
+    "dec16": 20317,
+    "ac1": 20317
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 5.773,
+    "check_cpu": 9.215,
+    "sum": "14.988",
+    "at_most_10": false,
+    "margin_to_10": "-4.988"
+   },
+   "ac1": {
+    "discovery_cpu": 17.96,
+    "check_cpu": 31.0,
+    "sum": "48.96",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.27"
+  },
+  {
+   "id": "random3__200_12",
+   "input": "582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a",
+   "proof_lines": {
+    "dec16": 12085,
+    "ac1": 12085
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 2.304,
+    "check_cpu": 3.702,
+    "sum": "6.006",
+    "at_most_10": true,
+    "margin_to_10": "3.994"
+   },
+   "ac1": {
+    "discovery_cpu": 7.14,
+    "check_cpu": 11.99,
+    "sum": "19.13",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.19"
+  },
+  {
+   "id": "random3__200_15",
+   "input": "96903570e62d4fd93ce4fa2290a58a97d8a41342e851358afe2dcfc2cd942f69",
+   "proof_lines": {
+    "dec16": 20015,
+    "ac1": 20015
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 5.266,
+    "check_cpu": 9.173,
+    "sum": "14.439",
+    "at_most_10": false,
+    "margin_to_10": "-4.439"
+   },
+   "ac1": {
+    "discovery_cpu": 16.82,
+    "check_cpu": 29.81,
+    "sum": "46.63",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.23"
+  },
+  {
+   "id": "random3__200_2",
+   "input": "7a44aed1993142bd9e72e12520179b331118259596a5262a899cd803fafb2557",
+   "proof_lines": {
+    "dec16": 13222,
+    "ac1": 13222
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 2.4,
+    "check_cpu": 4.116,
+    "sum": "6.516",
+    "at_most_10": true,
+    "margin_to_10": "3.484"
+   },
+   "ac1": {
+    "discovery_cpu": 7.77,
+    "check_cpu": 13.09,
+    "sum": "20.86",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.20"
+  },
+  {
+   "id": "random3__200_20",
+   "input": "eb505a81cfea891f5ff18123aed52d74709458d510ed0781511f54544055667f",
+   "proof_lines": {
+    "dec16": 27693,
+    "ac1": 27693
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 11.184,
+    "check_cpu": 18.617,
+    "sum": "29.801",
+    "at_most_10": false,
+    "margin_to_10": "-19.801"
+   },
+   "ac1": {
+    "discovery_cpu": 31.42,
+    "check_cpu": 55.88,
+    "sum": "87.30",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "2.93"
+  },
+  {
+   "id": "random3__200_22",
+   "input": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4",
+   "proof_lines": {
+    "dec16": 24861,
+    "ac1": 24861
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 9.32,
+    "check_cpu": 15.484,
+    "sum": "24.804",
+    "at_most_10": false,
+    "margin_to_10": "-14.804"
+   },
+   "ac1": {
+    "discovery_cpu": 26.21,
+    "check_cpu": 46.03,
+    "sum": "72.24",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "2.91"
+  },
+  {
+   "id": "random3__200_24",
+   "input": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191",
+   "proof_lines": {
+    "dec16": 25185,
+    "ac1": 25185
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 9.773,
+    "check_cpu": 15.769,
+    "sum": "25.542",
+    "at_most_10": false,
+    "margin_to_10": "-15.542"
+   },
+   "ac1": {
+    "discovery_cpu": 28.45,
+    "check_cpu": 52.31,
+    "sum": "80.76",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.16"
+  },
+  {
+   "id": "random3__200_5",
+   "input": "d4e83554e20bb7347ca3dbf2fca269dff5fa224a89a15a7f355ac8dcf5f1f7ec",
+   "proof_lines": {
+    "dec16": 35919,
+    "ac1": 35919
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 16.811,
+    "check_cpu": 27.888,
+    "sum": "44.699",
+    "at_most_10": false,
+    "margin_to_10": "-34.699"
+   },
+   "ac1": {
+    "discovery_cpu": 49.1,
+    "check_cpu": 87.76,
+    "sum": "136.86",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.06"
+  },
+  {
+   "id": "random3__200_6",
+   "input": "98850873766c9ae8a747c959549ef951332299b3194b828e3902ca70db25d1f9",
+   "proof_lines": {
+    "dec16": 12638,
+    "ac1": 12638
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 2.225,
+    "check_cpu": 3.56,
+    "sum": "5.785",
+    "at_most_10": true,
+    "margin_to_10": "4.215"
+   },
+   "ac1": {
+    "discovery_cpu": 7.12,
+    "check_cpu": 12.17,
+    "sum": "19.29",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "3.33"
+  },
+  {
+   "id": "random3__200_7",
+   "input": "b1cf98e3ffec5da918157feb6aeab87529ee1004fb2142b697682236a3c9c954",
+   "proof_lines": {
+    "dec16": 35612,
+    "ac1": 35612
+   },
+   "same_length": true,
+   "dec16": {
+    "discovery_cpu": 18.586,
+    "check_cpu": 30.753,
+    "sum": "49.339",
+    "at_most_10": false,
+    "margin_to_10": "-39.339"
+   },
+   "ac1": {
+    "discovery_cpu": 52.91,
+    "check_cpu": 94.11,
+    "sum": "147.02",
+    "at_most_10": false
+   },
+   "ratio_ac1_to_dec16": "2.98"
+  }
+ ],
+ "traces": {
+  "Dec 16 noon replay": {
+   "file": "experiments/results/cnf-opus-dec16-noon/random_proofs.py",
+   "function": "replay",
+   "timer_lines": [
+    25,
+    27,
+    30
+   ],
+   "statements": [
+    {
+     "line": 18,
+     "depth": 0,
+     "header": false,
+     "text": "sid, digest, proof_lines, dest = entry",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 19,
+     "depth": 0,
+     "header": false,
+     "text": "n, index = map(int, sid.split('__')[1].split('_'))",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "map",
+      "sid.split",
+      "sid.split('__')[1].split"
+     ]
+    },
+    {
+     "line": 20,
+     "depth": 0,
+     "header": false,
+     "text": "ratio = {164: 4.0, 200: 4.26}[n]",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 21,
+     "depth": 0,
+     "header": false,
+     "text": "rng = random.Random(f'x253:rand:{n}:{index}')",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "random.Random"
+     ]
+    },
+    {
+     "line": 22,
+     "depth": 0,
+     "header": false,
+     "text": "clauses = [tuple((v if rng.random() < 0.5 else -v for v in rng.sample(range(1, n + 1), 3))) for _ in range(round(ratio * n))]",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "range",
+      "rng.random",
+      "rng.sample",
+      "round",
+      "tuple"
+     ]
+    },
+    {
+     "line": 23,
+     "depth": 0,
+     "header": false,
+     "text": "raw = dimacs(clauses)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "dimacs"
+     ]
+    },
+    {
+     "line": 24,
+     "depth": 0,
+     "header": false,
+     "text": "assert hashlib.sha256(raw).hexdigest() == digest",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "hashlib.sha256",
+      "hashlib.sha256(raw).hexdigest"
+     ]
+    },
+    {
+     "line": 25,
+     "depth": 0,
+     "header": false,
+     "text": "start = time.process_time()",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 26,
+     "depth": 0,
+     "header": false,
+     "text": "verdict, lines = cdcl(clauses, collections.Counter())",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 1,
+     "calls": [
+      "cdcl",
+      "collections.Counter"
+     ]
+    },
+    {
+     "line": 27,
+     "depth": 0,
+     "header": false,
+     "text": "solved = time.process_time()",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 1,
+     "calls": []
+    },
+    {
+     "line": 28,
+     "depth": 0,
+     "header": false,
+     "text": "assert verdict == 'UNSAT' and len(lines) == proof_lines and (not lines[-1])",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": [
+      "len"
+     ]
+    },
+    {
+     "line": 29,
+     "depth": 0,
+     "header": false,
+     "text": "checked, why = check_rup(normalize(clauses), lines)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": [
+      "check_rup",
+      "normalize"
+     ]
+    },
+    {
+     "line": 30,
+     "depth": 0,
+     "header": false,
+     "text": "end = time.process_time()",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": []
+    },
+    {
+     "line": 31,
+     "depth": 0,
+     "header": false,
+     "text": "assert checked, why",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 3,
+     "calls": []
+    },
+    {
+     "line": 32,
+     "depth": 0,
+     "header": false,
+     "text": "proof = ''.join((' '.join(map(str, line)) + ' 0\\n' for line in lines)).encode()",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 3,
+     "calls": [
+      "' '.join",
+      "''.join",
+      "''.join((' '.join(map(str, line)) + ' 0\\n' for line in lines)).encode",
+      "map"
+     ]
+    },
+    {
+     "line": 33,
+     "depth": 0,
+     "header": false,
+     "text": "(dest / (sid + '.rup.gz')).write_bytes(gzip.compress(proof, mtime=0))",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 3,
+     "calls": [
+      "(dest / (sid + '.rup.gz')).write_bytes",
+      "gzip.compress"
+     ]
+    },
+    {
+     "line": 34,
+     "depth": 0,
+     "header": false,
+     "text": "(dest / (sid + '.cnf')).write_bytes(raw)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 3,
+     "calls": [
+      "(dest / (sid + '.cnf')).write_bytes"
+     ]
+    },
+    {
+     "line": 35,
+     "depth": 0,
+     "header": false,
+     "text": "return dict(id=sid, sha256=digest, proof_sha256=hashlib.sha256(proof).hexdigest(), lines=len(lines), discovery_cpu=round(solved - start, 3),",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 3,
+     "calls": [
+      "dict",
+      "hashlib.sha256",
+      "hashlib.sha256(proof).hexdigest",
+      "len",
+      "round"
+     ]
+    }
+   ]
+  },
+  "AC1 (original run)": {
+   "file": "experiments/claude_ac1_random_misses.py",
+   "function": "arm",
+   "timer_lines": [
+    42,
+    45,
+    53,
+    55,
+    61,
+    65,
+    72,
+    75
+   ],
+   "statements": [
+    {
+     "line": 31,
+     "depth": 0,
+     "header": false,
+     "text": "sid, path, kind, work = cfg",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 32,
+     "depth": 0,
+     "header": false,
+     "text": "sys.path.insert(0, 'verifier')",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "sys.path.insert"
+     ]
+    },
+    {
+     "line": 33,
+     "depth": 0,
+     "header": false,
+     "text": "import experiments.claude_v89_fast_cdcl as V89",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 34,
+     "depth": 0,
+     "header": false,
+     "text": "import experiments.claude_v93_cdcl_slice as V93",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 35,
+     "depth": 0,
+     "header": false,
+     "text": "import experiments.claude_x160_weighted_probsat as X160",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 36,
+     "depth": 0,
+     "header": false,
+     "text": "import verify_certificate as VC",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 37,
+     "depth": 0,
+     "header": false,
+     "text": "import verify_model as VM",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 38,
+     "depth": 0,
+     "header": false,
+     "text": "raw = Path(path).read_bytes()",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "Path",
+      "Path(path).read_bytes"
+     ]
+    },
+    {
+     "line": 39,
+     "depth": 0,
+     "header": false,
+     "text": "h = hashlib.sha256(raw).hexdigest()",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "hashlib.sha256",
+      "hashlib.sha256(raw).hexdigest"
+     ]
+    },
+    {
+     "line": 40,
+     "depth": 0,
+     "header": false,
+     "text": "cnf = [tuple(c) for c in VM.read_dimacs(raw)]",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "VM.read_dimacs",
+      "tuple"
+     ]
+    },
+    {
+     "line": 41,
+     "depth": 0,
+     "header": false,
+     "text": "row = dict(id=sid, sha256=h, arm=kind)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": [
+      "dict"
+     ]
+    },
+    {
+     "line": 42,
+     "depth": 0,
+     "header": false,
+     "text": "t0 = time.process_time()",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 0,
+     "calls": []
+    },
+    {
+     "line": 43,
+     "depth": 0,
+     "header": true,
+     "text": "if kind == 'model':",
+     "timer_read": false,
+     "if_body_lines": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+     ],
+     "after_timer_reads": 1,
+     "calls": []
+    },
+    {
+     "line": 44,
+     "depth": 1,
+     "header": false,
+     "text": "model, _ = X160.wprobsat(cnf, [1] * len(cnf), random.Random(f'ac1:{h}'), t0 + CAP, True)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 1,
+     "calls": [
+      "X160.wprobsat",
+      "len",
+      "random.Random"
+     ]
+    },
+    {
+     "line": 45,
+     "depth": 1,
+     "header": false,
+     "text": "row['discovery_cpu'] = round(time.process_time() - t0, 2)",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 1,
+     "calls": [
+      "round"
+     ]
+    },
+    {
+     "line": 46,
+     "depth": 1,
+     "header": true,
+     "text": "if model is None:",
+     "timer_read": false,
+     "if_body_lines": [
+      47,
+      48
+     ],
+     "after_timer_reads": 2,
+     "calls": []
+    },
+    {
+     "line": 47,
+     "depth": 2,
+     "header": false,
+     "text": "row['result'] = 'none'",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": []
+    },
+    {
+     "line": 48,
+     "depth": 2,
+     "header": false,
+     "text": "return row",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": []
+    },
+    {
+     "line": 49,
+     "depth": 1,
+     "header": false,
+     "text": "d = Path(work)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": [
+      "Path"
+     ]
+    },
+    {
+     "line": 50,
+     "depth": 1,
+     "header": false,
+     "text": "(d / f'{h[:16]}.cnf').write_bytes(raw)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": [
+      "(d / f'{h[:16]}.cnf').write_bytes"
+     ]
+    },
+    {
+     "line": 51,
+     "depth": 1,
+     "header": false,
+     "text": "p = d / f'{h[:16]}.model.json'",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": []
+    },
+    {
+     "line": 52,
+     "depth": 1,
+     "header": false,
+     "text": "p.write_text(json.dumps(dict(format='oracle-model-1', cnf_sha256=h, true=sorted((v for v, b in model.items() if b)))))",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": [
+      "dict",
+      "json.dumps",
+      "model.items",
+      "p.write_text",
+      "sorted"
+     ]
+    },
+    {
+     "line": 53,
+     "depth": 1,
+     "header": false,
+     "text": "t1 = time.process_time()",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 2,
+     "calls": []
+    },
+    {
+     "line": 54,
+     "depth": 1,
+     "header": false,
+     "text": "ok, why = VM.verify(p)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 3,
+     "calls": [
+      "VM.verify"
+     ]
+    },
+    {
+     "line": 55,
+     "depth": 1,
+     "header": false,
+     "text": "row.update(result='SAT' if ok else f'model rejected {why}', check_cpu=round(time.process_time() - t1, 2))",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 3,
+     "calls": [
+      "round",
+      "row.update"
+     ]
+    },
+    {
+     "line": 56,
+     "depth": 1,
+     "header": false,
+     "text": "return row",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 4,
+     "calls": []
+    },
+    {
+     "line": 57,
+     "depth": 0,
+     "header": true,
+     "text": "try:",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 4,
+     "calls": []
+    },
+    {
+     "line": 58,
+     "depth": 1,
+     "header": false,
+     "text": "r = V93.run_slice(lambda: V89.cdcl(cnf, Counter()), CAP)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 4,
+     "calls": [
+      "Counter",
+      "V89.cdcl",
+      "V93.run_slice"
+     ]
+    },
+    {
+     "line": 60,
+     "depth": 1,
+     "header": false,
+     "text": "r = None",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 4,
+     "calls": []
+    },
+    {
+     "line": 61,
+     "depth": 0,
+     "header": false,
+     "text": "row['discovery_cpu'] = round(time.process_time() - t0, 2)",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 4,
+     "calls": [
+      "round"
+     ]
+    },
+    {
+     "line": 62,
+     "depth": 0,
+     "header": true,
+     "text": "if r is None:",
+     "timer_read": false,
+     "if_body_lines": [
+      63,
+      64
+     ],
+     "after_timer_reads": 5,
+     "calls": []
+    },
+    {
+     "line": 63,
+     "depth": 1,
+     "header": false,
+     "text": "row['result'] = 'none'",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 5,
+     "calls": []
+    },
+    {
+     "line": 64,
+     "depth": 1,
+     "header": false,
+     "text": "return row",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 5,
+     "calls": []
+    },
+    {
+     "line": 65,
+     "depth": 0,
+     "header": false,
+     "text": "t1 = time.process_time()",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 5,
+     "calls": []
+    },
+    {
+     "line": 66,
+     "depth": 0,
+     "header": true,
+     "text": "if r[0] == 'SAT':",
+     "timer_read": false,
+     "if_body_lines": [
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+     ],
+     "after_timer_reads": 6,
+     "calls": []
+    },
+    {
+     "line": 67,
+     "depth": 1,
+     "header": false,
+     "text": "d = Path(work)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 6,
+     "calls": [
+      "Path"
+     ]
+    },
+    {
+     "line": 68,
+     "depth": 1,
+     "header": false,
+     "text": "(d / f'{h[:16]}.cnf').write_bytes(raw)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 6,
+     "calls": [
+      "(d / f'{h[:16]}.cnf').write_bytes"
+     ]
+    },
+    {
+     "line": 69,
+     "depth": 1,
+     "header": false,
+     "text": "p = d / f'{h[:16]}.cdclmodel.json'",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 6,
+     "calls": []
+    },
+    {
+     "line": 70,
+     "depth": 1,
+     "header": false,
+     "text": "p.write_text(json.dumps(dict(format='oracle-model-1', cnf_sha256=h, true=sorted((v for v, b in r[1].items() if b)))))",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 6,
+     "calls": [
+      "dict",
+      "json.dumps",
+      "p.write_text",
+      "r[1].items",
+      "sorted"
+     ]
+    },
+    {
+     "line": 71,
+     "depth": 1,
+     "header": false,
+     "text": "ok, why = VM.verify(p)",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 6,
+     "calls": [
+      "VM.verify"
+     ]
+    },
+    {
+     "line": 72,
+     "depth": 1,
+     "header": false,
+     "text": "row.update(result='SAT' if ok else f'model rejected {why}', check_cpu=round(time.process_time() - t1, 2))",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 6,
+     "calls": [
+      "round",
+      "row.update"
+     ]
+    },
+    {
+     "line": 74,
+     "depth": 1,
+     "header": false,
+     "text": "ok, why = VC.check_rup(VC.normalize([list(c) for c in cnf]), [list(c) for c in r[1]])",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 7,
+     "calls": [
+      "VC.check_rup",
+      "VC.normalize",
+      "list"
+     ]
+    },
+    {
+     "line": 75,
+     "depth": 1,
+     "header": false,
+     "text": "row.update(result='UNSAT' if ok else f'proof rejected {why}', proof_lines=len(r[1]), check_cpu=round(time.process_time() - t1, 2))",
+     "timer_read": true,
+     "if_body_lines": [],
+     "after_timer_reads": 7,
+     "calls": [
+      "len",
+      "round",
+      "row.update"
+     ]
+    },
+    {
+     "line": 76,
+     "depth": 0,
+     "header": false,
+     "text": "return row",
+     "timer_read": false,
+     "if_body_lines": [],
+     "after_timer_reads": 8,
+     "calls": []
+    }
+   ]
+  }
+ }
+}

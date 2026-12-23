@@ -1,0 +1,776 @@
+{
+ "summary": {
+  "pin": "dd15e053df56469747e402a2360678e0790a618b",
+  "index_paths": 100,
+  "index_paths_by_type": {
+   "blob": 62,
+   "tree": 38
+  },
+  "index_rows_labelled_repository_only": [
+   "M23-01",
+   "M23-02",
+   "M23-03",
+   "M23-04",
+   "M23-05",
+   "M23-06",
+   "M23-07",
+   "M23-08",
+   "M23-09",
+   "M23-10",
+   "M23-11"
+  ],
+  "demonstration": {
+   "M23-02": {
+    "full": "completed",
+    "declared": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/d20-05-replay-index/verify.json' | at experiments/claude_l22_07_control_scope.py:40; __init__.py:976; __init__.py:970",
+    "traced": "FileNotFoundError: [Errno 2] No such file or directory: '<clone>/experiments/results/w1-checker-fix/negative-controls' | at <string>:42; experiments/claude_m23_02_w1_clean.py:176; shutil.py:652",
+    "traced_output_differs": null
+   },
+   "M23-08": {
+    "full": "completed",
+    "declared": "completed",
+    "traced": "completed",
+    "traced_output_differs": 13
+   },
+   "M23-11": {
+    "full": "completed",
+    "declared": "CalledProcessError: Command ['<python>', '-I', '-c', '\\nimport importlib, json, os, sys\\nroot, mod, out, log = sys.argv[1:5]\\nsys.path.insert(0, root)\\nev = []\\ndef hook(name, args):\\n    | at <string>:44; experiments/claude_m23_11_read_paths.py:97; subprocess.py:692",
+    "traced": "completed",
+    "traced_output_differs": 250
+   }
+  },
+  "imports_not_declared": {
+   "M23-11": [
+    "experiments/claude_d21_14_deposit_portability.py",
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_j22_11_semantic_compare.py",
+    "experiments/claude_k22_10_scoped_compare.py",
+    "experiments/claude_l22_07_control_scope.py",
+    "experiments/claude_l22_09_cut_census.py",
+    "experiments/claude_l22_10_deposit_reconcile.py"
+   ]
+  },
+  "git_subcommands": {
+   "M23-02": [
+    "add",
+    "archive",
+    "cat-file",
+    "check-ignore",
+    "init",
+    "ls-tree",
+    "rev-parse",
+    "show",
+    "status"
+   ],
+   "M23-06": [
+    "grep",
+    "ls-tree",
+    "rev-parse",
+    "show"
+   ],
+   "M23-08": [
+    "cat-file",
+    "grep",
+    "ls-tree",
+    "show"
+   ],
+   "M23-09": [
+    "grep",
+    "ls-tree",
+    "show"
+   ],
+   "M23-11": [
+    "check-ignore",
+    "log",
+    "ls-files",
+    "merge-base",
+    "rev-parse",
+    "status"
+   ],
+   "M23-12": [
+    "clone",
+    "log",
+    "ls-files",
+    "ls-tree",
+    "rev-parse",
+    "show"
+   ]
+  }
+ },
+ "path_check": {
+  "experiments/claude_ac1_random_misses.py": "blob",
+  "experiments/claude_ah3_checked_refutations.py": "blob",
+  "experiments/claude_ai3_offline_refutations.py": "blob",
+  "experiments/claude_aj3_random_250_1.py": "blob",
+  "experiments/claude_d17_02_budget.py": "blob",
+  "experiments/claude_l22_04_selection_reconcile.py": "blob",
+  "experiments/claude_l22_07_control_scope.py": "blob",
+  "experiments/claude_m23_01_acceptance.py": "blob",
+  "experiments/claude_m23_02_w1_clean.py": "blob",
+  "experiments/claude_m23_03_historical_ledger.py": "blob",
+  "experiments/claude_m23_04_proof_timing_scope.py": "blob",
+  "experiments/claude_m23_05_k20_22_provenance.py": "blob",
+  "experiments/claude_m23_06_k20_21_prefix.py": "blob",
+  "experiments/claude_m23_07_call_identity.py": "blob",
+  "experiments/claude_m23_08_name_only_proofs.py": "blob",
+  "experiments/claude_m23_09_success_trace.py": "blob",
+  "experiments/claude_m23_10_rup_outcomes.py": "blob",
+  "experiments/claude_m23_11_read_paths.py": "blob",
+  "experiments/claude_m23_12_index.py": "blob",
+  "experiments/results/ac1-random-misses/run.jsonl": "blob",
+  "experiments/results/ag1-complement-ledger": "tree",
+  "experiments/results/ag1-complement-ledger/ledger.jsonl": "blob",
+  "experiments/results/ah3-checked-refutations": "tree",
+  "experiments/results/ah3-checked-refutations/02186.rup.gz": "blob",
+  "experiments/results/ah3-checked-refutations/03201.rup.gz": "blob",
+  "experiments/results/ah3-checked-refutations/03231.rup.gz": "blob",
+  "experiments/results/ai3-offline-refutations": "tree",
+  "experiments/results/ai3-offline-refutations/02189_v89_shuffle_1.rup.gz": "blob",
+  "experiments/results/ai3-offline-refutations/02235_v89_shuffle_1.rup.gz": "blob",
+  "experiments/results/aj3-random-250-1": "tree",
+  "experiments/results/aj3-random-250-1/02188_v36.rup.gz": "blob",
+  "experiments/results/cdcl": "tree",
+  "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz": "blob",
+  "experiments/results/cnf-opus-dec16-noon": "tree",
+  "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl": "blob",
+  "experiments/results/cnf-opus-dec16-noon/random_proofs.py": "blob",
+  "experiments/results/cnf-opus-dec16-review": "tree",
+  "experiments/results/cnf-opus-dec20-c7-audit/audit.json": "blob",
+  "experiments/results/cnf-opus-dec22-morning-review/checked.json": "blob",
+  "experiments/results/d17-01-ag1-repeats": "tree",
+  "experiments/results/d17-02-budget": "tree",
+  "experiments/results/d20-01-inventory": "tree",
+  "experiments/results/d20-02-r1902-receipts": "tree",
+  "experiments/results/d20-03-witness-identity": "tree",
+  "experiments/results/d20-07-upper-audit": "tree",
+  "experiments/results/d20-10-t1924-links": "tree",
+  "experiments/results/d20-10-t1924-links/run.json": "blob",
+  "experiments/results/d21-05-y2018-deposit/index.json": "blob",
+  "experiments/results/d21-08-timeouts": "tree",
+  "experiments/results/d21-12-stage-receipts": "tree",
+  "experiments/results/e21-01-timer-deposit/index.json": "blob",
+  "experiments/results/e21-01-timer-deposit/k20-21.tar.gz": "blob",
+  "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz": "blob",
+  "experiments/results/g22-11-aj5-replication": "tree",
+  "experiments/results/i22-05-aggregate-index/index.json": "blob",
+  "experiments/results/k20-20-exit-records": "tree",
+  "experiments/results/k20-21-r1908-fresh/run.json": "blob",
+  "experiments/results/k20-22-replay-cpu/run.json": "blob",
+  "experiments/results/k22-04-dec14-index/index.json": "blob",
+  "experiments/results/k22-07-deposit-audit/audit.json": "blob",
+  "experiments/results/l20-05-v7k56": "tree",
+  "experiments/results/l22-01-receipt-reread/reread.json": "blob",
+  "experiments/results/l22-04-selection-reconcile/selection.json": "blob",
+  "experiments/results/l22-05-miss-trace/trace.json": "blob",
+  "experiments/results/l22-07-control-scope/scope.json": "blob",
+  "experiments/results/l22-09-cut-census/census.json": "blob",
+  "experiments/results/l22-10-deposit-reconcile/reconcile.json": "blob",
+  "experiments/results/l22-12-index/index.json": "blob",
+  "experiments/results/m23-01-acceptance": "tree",
+  "experiments/results/m23-02-w1-clean": "tree",
+  "experiments/results/m23-03-historical-ledger": "tree",
+  "experiments/results/m23-04-proof-timing-scope": "tree",
+  "experiments/results/m23-05-k20-22-provenance": "tree",
+  "experiments/results/m23-06-k20-21-prefix": "tree",
+  "experiments/results/m23-07-call-identity": "tree",
+  "experiments/results/m23-08-name-only-proofs": "tree",
+  "experiments/results/m23-09-success-trace": "tree",
+  "experiments/results/m23-10-rup-outcomes": "tree",
+  "experiments/results/m23-11-read-paths": "tree",
+  "experiments/results/m23-12-index": "tree",
+  "experiments/results/r19-02-low-load": "tree",
+  "experiments/results/r19-08-skyscrapers9/manifest.json": "blob",
+  "experiments/results/s19-02-quiet": "tree",
+  "experiments/results/s19-07-wphp-sat": "tree",
+  "experiments/results/t19-15-23": "tree",
+  "experiments/results/t19-24-quiet": "tree",
+  "experiments/results/w1-checker-fix": "tree",
+  "experiments/results/x251-php-table/w6/run.jsonl": "blob",
+  "research/opus-results/2026-12-23-M23-01-acceptance.md": "blob",
+  "research/opus-results/2026-12-23-M23-02-w1-clean.md": "blob",
+  "research/opus-results/2026-12-23-M23-03-historical-ledger.md": "blob",
+  "research/opus-results/2026-12-23-M23-04-proof-timing-scope.md": "blob",
+  "research/opus-results/2026-12-23-M23-05-k20-22-provenance.md": "blob",
+  "research/opus-results/2026-12-23-M23-06-k20-21-prefix.md": "blob",
+  "research/opus-results/2026-12-23-M23-07-call-identity.md": "blob",
+  "research/opus-results/2026-12-23-M23-08-name-only-proofs.md": "blob",
+  "research/opus-results/2026-12-23-M23-09-success-trace.md": "blob",
+  "research/opus-results/2026-12-23-M23-10-rup-outcomes.md": "blob",
+  "research/opus-results/2026-12-23-M23-11-read-paths.md": "blob",
+  "verifier": "tree"
+ },
+ "static": {
+  "M23-01": {
+   "declared": [
+    "experiments/claude_l22_04_selection_reconcile.py",
+    "experiments/claude_m23_01_acceptance.py",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/k22-04-dec14-index/index.json",
+    "experiments/results/x251-php-table/w6/run.jsonl"
+   ],
+   "imported_repository_modules": [
+    "experiments/claude_l22_04_selection_reconcile.py"
+   ],
+   "imports_not_declared": [],
+   "git_subcommands": [],
+   "commits_named": [],
+   "index_data": "repository only",
+   "index_implicit": []
+  },
+  "M23-02": {
+   "declared": [
+    "experiments/claude_l22_07_control_scope.py",
+    "experiments/claude_m23_02_w1_clean.py",
+    "experiments/results/w1-checker-fix"
+   ],
+   "imported_repository_modules": [
+    "experiments/claude_l22_07_control_scope.py"
+   ],
+   "imports_not_declared": [],
+   "git_subcommands": [
+    "add",
+    "archive",
+    "cat-file",
+    "check-ignore",
+    "init",
+    "ls-tree",
+    "rev-parse",
+    "show",
+    "status"
+   ],
+   "commits_named": [
+    "8ba2ec2eb"
+   ],
+   "index_data": "repository only",
+   "index_implicit": [
+    "git archive (clean tree)",
+    "git check-ignore (ignore rules)",
+    "git ls-tree / ls-files",
+    "git rev-parse (records a commit of the checkout)",
+    "git show at a commit",
+    "runs other modules in child processes",
+    "temporary directory"
+   ]
+  },
+  "M23-03": {
+   "declared": [
+    "experiments/claude_m23_03_historical_ledger.py",
+    "experiments/results/cnf-opus-dec16-noon",
+    "experiments/results/cnf-opus-dec16-review",
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+    "experiments/results/g22-11-aj5-replication",
+    "experiments/results/l22-04-selection-reconcile/selection.json"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [],
+   "commits_named": [],
+   "index_data": "repository only",
+   "index_implicit": []
+  },
+  "M23-04": {
+   "declared": [
+    "experiments/claude_ac1_random_misses.py",
+    "experiments/claude_d17_02_budget.py",
+    "experiments/claude_m23_04_proof_timing_scope.py",
+    "experiments/results/ac1-random-misses/run.jsonl",
+    "experiments/results/cdcl",
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+    "experiments/results/cnf-opus-dec16-noon/random_proofs.py"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [],
+   "commits_named": [],
+   "index_data": "repository only",
+   "index_implicit": []
+  },
+  "M23-05": {
+   "declared": [
+    "experiments/claude_m23_05_k20_22_provenance.py",
+    "experiments/results/cnf-opus-dec20-c7-audit/audit.json",
+    "experiments/results/d21-05-y2018-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz",
+    "experiments/results/k20-22-replay-cpu/run.json",
+    "experiments/results/x251-php-table/w6/run.jsonl"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [],
+   "commits_named": [],
+   "index_data": "repository only",
+   "index_implicit": []
+  },
+  "M23-06": {
+   "declared": [
+    "experiments/claude_m23_06_k20_21_prefix.py",
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz",
+    "experiments/results/k20-21-r1908-fresh/run.json",
+    "experiments/results/l22-04-selection-reconcile/selection.json",
+    "experiments/results/r19-08-skyscrapers9/manifest.json"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [
+    "grep",
+    "ls-tree",
+    "rev-parse",
+    "show"
+   ],
+   "commits_named": [
+    "84c63e0b7"
+   ],
+   "index_data": "repository only",
+   "index_implicit": [
+    "git grep over a tree (whole repository read)",
+    "git ls-tree / ls-files",
+    "git rev-parse (records a commit of the checkout)",
+    "git show at a commit"
+   ]
+  },
+  "M23-07": {
+   "declared": [
+    "experiments/claude_m23_07_call_identity.py",
+    "experiments/results/d17-01-ag1-repeats",
+    "experiments/results/d17-02-budget",
+    "experiments/results/d20-01-inventory",
+    "experiments/results/d20-02-r1902-receipts",
+    "experiments/results/d20-03-witness-identity",
+    "experiments/results/d20-07-upper-audit",
+    "experiments/results/d20-10-t1924-links",
+    "experiments/results/d20-10-t1924-links/run.json",
+    "experiments/results/d21-08-timeouts",
+    "experiments/results/d21-12-stage-receipts",
+    "experiments/results/k20-20-exit-records",
+    "experiments/results/l20-05-v7k56",
+    "experiments/results/l22-01-receipt-reread/reread.json",
+    "experiments/results/r19-02-low-load",
+    "experiments/results/s19-02-quiet",
+    "experiments/results/s19-07-wphp-sat",
+    "experiments/results/t19-15-23",
+    "experiments/results/t19-24-quiet"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [],
+   "commits_named": [],
+   "index_data": "repository only",
+   "index_implicit": []
+  },
+  "M23-08": {
+   "declared": [
+    "experiments/claude_ah3_checked_refutations.py",
+    "experiments/claude_ai3_offline_refutations.py",
+    "experiments/claude_aj3_random_250_1.py",
+    "experiments/claude_m23_08_name_only_proofs.py",
+    "experiments/results/ag1-complement-ledger",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl",
+    "experiments/results/ah3-checked-refutations",
+    "experiments/results/ah3-checked-refutations/02186.rup.gz",
+    "experiments/results/ah3-checked-refutations/03201.rup.gz",
+    "experiments/results/ah3-checked-refutations/03231.rup.gz",
+    "experiments/results/ai3-offline-refutations",
+    "experiments/results/ai3-offline-refutations/02189_v89_shuffle_1.rup.gz",
+    "experiments/results/ai3-offline-refutations/02235_v89_shuffle_1.rup.gz",
+    "experiments/results/aj3-random-250-1",
+    "experiments/results/aj3-random-250-1/02188_v36.rup.gz"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [
+    "cat-file",
+    "grep",
+    "ls-tree",
+    "show"
+   ],
+   "commits_named": [
+    "13abc9407",
+    "201eab4cb",
+    "6d4060ffc",
+    "7efa77aa1",
+    "b1f6065e0"
+   ],
+   "index_data": "repository only",
+   "index_implicit": [
+    "git grep over a tree (whole repository read)",
+    "git ls-tree / ls-files",
+    "git show at a commit",
+    "host path taken from a record"
+   ]
+  },
+  "M23-09": {
+   "declared": [
+    "experiments/claude_m23_09_success_trace.py",
+    "experiments/results/l22-05-miss-trace/trace.json"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [
+    "grep",
+    "ls-tree",
+    "show"
+   ],
+   "commits_named": [
+    "201eab4cb"
+   ],
+   "index_data": "repository only",
+   "index_implicit": [
+    "git grep over a tree (whole repository read)",
+    "git ls-tree / ls-files",
+    "git show at a commit"
+   ]
+  },
+  "M23-10": {
+   "declared": [
+    "experiments/claude_m23_10_rup_outcomes.py",
+    "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz",
+    "experiments/results/k22-07-deposit-audit/audit.json"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [],
+   "commits_named": [],
+   "index_data": "repository only",
+   "index_implicit": []
+  },
+  "M23-11": {
+   "declared": [
+    "experiments/claude_m23_11_read_paths.py",
+    "experiments/results/l22-07-control-scope/scope.json",
+    "experiments/results/l22-09-cut-census/census.json",
+    "experiments/results/l22-10-deposit-reconcile/reconcile.json",
+    "experiments/results/l22-12-index/index.json",
+    "verifier"
+   ],
+   "imported_repository_modules": [
+    "experiments/claude_d21_14_deposit_portability.py",
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_j22_11_semantic_compare.py",
+    "experiments/claude_k22_10_scoped_compare.py",
+    "experiments/claude_l22_07_control_scope.py",
+    "experiments/claude_l22_09_cut_census.py",
+    "experiments/claude_l22_10_deposit_reconcile.py"
+   ],
+   "imports_not_declared": [
+    "experiments/claude_d21_14_deposit_portability.py",
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_j22_11_semantic_compare.py",
+    "experiments/claude_k22_10_scoped_compare.py",
+    "experiments/claude_l22_07_control_scope.py",
+    "experiments/claude_l22_09_cut_census.py",
+    "experiments/claude_l22_10_deposit_reconcile.py"
+   ],
+   "git_subcommands": [
+    "check-ignore",
+    "log",
+    "ls-files",
+    "merge-base",
+    "rev-parse",
+    "status"
+   ],
+   "commits_named": [
+    "8b90f84c1",
+    "b95a3e7ec",
+    "d2545181d"
+   ],
+   "index_data": "repository only",
+   "index_implicit": [
+    "git check-ignore (ignore rules)",
+    "git log / rev-list (history)",
+    "git ls-tree / ls-files",
+    "git rev-parse (records a commit of the checkout)",
+    "runs other modules in child processes",
+    "temporary directory"
+   ]
+  },
+  "M23-12": {
+   "declared": [
+    "experiments/claude_m23_12_index.py"
+   ],
+   "imported_repository_modules": [],
+   "imports_not_declared": [],
+   "git_subcommands": [
+    "clone",
+    "log",
+    "ls-files",
+    "ls-tree",
+    "rev-parse",
+    "show"
+   ],
+   "commits_named": [
+    "a36b89263"
+   ],
+   "index_data": "repository only",
+   "index_implicit": [
+    "git log / rev-list (history)",
+    "git ls-tree / ls-files",
+    "git rev-parse (records a commit of the checkout)",
+    "git show at a commit",
+    "runs other modules in child processes",
+    "temporary directory"
+   ]
+  }
+ },
+ "demonstration": {
+  "M23-02": {
+   "full": {
+    "status": "completed",
+    "tracked_reads": 29,
+    "not_tracked_reads": [
+     "experiments/results/w1-checker-fix/negative-controls",
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cnf"
+    ],
+    "host_reads": 0,
+    "host_read_kinds": {},
+    "staging_names": 42,
+    "git": {
+     "git rev-parse": 3,
+     "git show": 92,
+     "git ls-tree": 1,
+     "git check-ignore": 60,
+     "git archive": 1,
+     "git init": 1,
+     "git add": 2,
+     "git -c": 2,
+     "git status": 1,
+     "git cat-file": 30
+    },
+    "children": [
+     "-I",
+     "tar"
+    ],
+    "modules": [
+     "experiments/claude_l22_07_control_scope.py",
+     "experiments/claude_m23_02_w1_clean.py"
+    ]
+   },
+   "declared": {
+    "paths": 4,
+    "status": "FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/d20-05-replay-index/verify.json' | at experiments/claude_l22_07_control_scope.py:40; __init__.py:976; __init__.py:970",
+    "refused_host_paths": 0,
+    "refused_kinds": {},
+    "missing_in_clone": [],
+    "output_vs_full": null
+   },
+   "traced": {
+    "paths": 19,
+    "status": "FileNotFoundError: [Errno 2] No such file or directory: '<clone>/experiments/results/w1-checker-fix/negative-controls' | at <string>:42; experiments/claude_m23_02_w1_clean.py:176; shutil.py:652",
+    "refused_host_paths": 0,
+    "refused_kinds": {},
+    "missing_in_clone": [
+     "experiments/results/w1-checker-fix/negative-controls"
+    ],
+    "output_vs_full": null
+   }
+  },
+  "M23-08": {
+   "full": {
+    "status": "completed",
+    "tracked_reads": 0,
+    "not_tracked_reads": [],
+    "host_reads": 6,
+    "host_read_kinds": {
+     "scratch under /tmp": 6
+    },
+    "staging_names": 0,
+    "git": {
+     "git show": 37,
+     "git ls-tree": 4,
+     "git cat-file": 10,
+     "git grep": 1
+    },
+    "children": [],
+    "modules": [
+     "experiments/claude_m23_08_name_only_proofs.py"
+    ]
+   },
+   "declared": {
+    "paths": 16,
+    "status": "completed",
+    "refused_host_paths": 6,
+    "refused_kinds": {
+     "scratch under /tmp": 6
+    },
+    "missing_in_clone": [],
+    "output_vs_full": {
+     "leaves_differing": 13,
+     "by_top_level": {
+      "files": 12,
+      "summary": 1
+     },
+     "first": [
+      ".files[0].host_only_source.present",
+      ".files[0].host_only_source.sha256_matches_ledger",
+      ".files[1].host_only_source.present",
+      ".files[1].host_only_source.sha256_matches_ledger",
+      ".files[2].host_only_source.present",
+      ".files[2].host_only_source.sha256_matches_ledger",
+      ".files[3].host_only_source.present",
+      ".files[3].host_only_source.sha256_matches_ledger",
+      ".files[4].host_only_source.present",
+      ".files[4].host_only_source.sha256_matches_ledger",
+      ".files[5].host_only_source.present",
+      ".files[5].host_only_source.sha256_matches_ledger"
+     ]
+    }
+   },
+   "traced": {
+    "paths": 16,
+    "status": "completed",
+    "refused_host_paths": 6,
+    "refused_kinds": {
+     "scratch under /tmp": 6
+    },
+    "missing_in_clone": [],
+    "output_vs_full": {
+     "leaves_differing": 13,
+     "by_top_level": {
+      "files": 12,
+      "summary": 1
+     },
+     "first": [
+      ".files[0].host_only_source.present",
+      ".files[0].host_only_source.sha256_matches_ledger",
+      ".files[1].host_only_source.present",
+      ".files[1].host_only_source.sha256_matches_ledger",
+      ".files[2].host_only_source.present",
+      ".files[2].host_only_source.sha256_matches_ledger",
+      ".files[3].host_only_source.present",
+      ".files[3].host_only_source.sha256_matches_ledger",
+      ".files[4].host_only_source.present",
+      ".files[4].host_only_source.sha256_matches_ledger",
+      ".files[5].host_only_source.present",
+      ".files[5].host_only_source.sha256_matches_ledger"
+     ]
+    }
+   }
+  },
+  "M23-11": {
+   "full": {
+    "status": "completed",
+    "tracked_reads": 47,
+    "not_tracked_reads": [
+     "experiments/results/w1-checker-fix/negative-controls",
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cnf"
+    ],
+    "host_reads": 1,
+    "host_read_kinds": {
+     "other": 1
+    },
+    "staging_names": 1,
+    "git": {
+     "git rev-parse": 1,
+     "git status": 1,
+     "git ls-files": 1,
+     "git log": 26,
+     "git merge-base": 26,
+     "git check-ignore": 30
+    },
+    "children": [
+     "-I"
+    ],
+    "modules": [
+     "experiments/claude_m23_11_read_paths.py"
+    ]
+   },
+   "declared": {
+    "paths": 7,
+    "status": "CalledProcessError: Command ['<python>', '-I', '-c', '\\nimport importlib, json, os, sys\\nroot, mod, out, log = sys.argv[1:5]\\nsys.path.insert(0, root)\\nev = []\\ndef hook(name, args):\\n    | at <string>:44; experiments/claude_m23_11_read_paths.py:97; subprocess.py:692",
+    "refused_host_paths": 0,
+    "refused_kinds": {},
+    "missing_in_clone": [],
+    "output_vs_full": null
+   },
+   "traced": {
+    "paths": 32,
+    "status": "completed",
+    "refused_host_paths": 0,
+    "refused_kinds": {},
+    "missing_in_clone": [
+     "experiments/results/w1-checker-fix/negative-controls"
+    ],
+    "output_vs_full": {
+     "leaves_differing": 250,
+     "by_top_level": {
+      "audits": 188,
+      "summary": 62
+     },
+     "first": [
+      ".audits.L22-07.data_by_state.absent",
+      ".audits.L22-07.data_by_state.ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+      ".audits.L22-07.data_reads",
+      ".audits.L22-07.implicit_or_missing[10]",
+      ".audits.L22-07.implicit_or_missing[11]",
+      ".audits.L22-07.implicit_or_missing[12]",
+      ".audits.L22-07.implicit_or_missing[13]",
+      ".audits.L22-07.implicit_or_missing[14]",
+      ".audits.L22-07.implicit_or_missing[15]",
+      ".audits.L22-07.implicit_or_missing[16]",
+      ".audits.L22-07.implicit_or_missing[17]",
+      ".audits.L22-07.implicit_or_missing[18]"
+     ]
+    }
+   }
+  }
+ }
+}

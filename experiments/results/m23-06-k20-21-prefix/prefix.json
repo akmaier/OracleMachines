@@ -1,0 +1,736 @@
+{
+ "summary": {
+  "pin": "84c63e0b72094df30ab1b789abd3038a8bd3fcca",
+  "prefixes": {
+   "4779d39ea2f2b052": {
+    "manifest": "unique",
+    "selection_312": "unique",
+    "archive": "unique",
+    "archive_distinct_digests": 1,
+    "archive_locations": 35
+   },
+   "992c071e4b8fe218": {
+    "manifest": "unique",
+    "selection_312": "unique",
+    "archive": "unique",
+    "archive_distinct_digests": 1,
+    "archive_locations": 37
+   },
+   "a2e7b37318bada8d": {
+    "manifest": "unique",
+    "selection_312": "unique",
+    "archive": "unique",
+    "archive_distinct_digests": 1,
+    "archive_locations": 37
+   },
+   "abd18d3ca409479a": {
+    "manifest": "unique",
+    "selection_312": "unique",
+    "archive": "unique",
+    "archive_distinct_digests": 1,
+    "archive_locations": 24
+   }
+  },
+  "receipts": 12,
+  "witness_matches_execution_record": 12,
+  "witness_cnf_sha256_is_manifest": 12,
+  "work_cnf_is_manifest": 12,
+  "required_complete": 12,
+  "certificates": 6,
+  "certificates_with_named_proof_present": 6,
+  "totals_match": 12,
+  "fit": 12,
+  "by_prefix": {
+   "4779d39ea2f2b052": {
+    "calls": 3,
+    "fit": 3,
+    "witnesses": [
+     "f551d1e137ca8f8e"
+    ],
+    "proofs": []
+   },
+   "992c071e4b8fe218": {
+    "calls": 3,
+    "fit": 3,
+    "witnesses": [
+     "1af6505eef633142",
+     "6e9b68e88eea128f",
+     "d171a0bba21e96a5"
+    ],
+    "proofs": [
+     "7e1334269441754e"
+    ]
+   },
+   "a2e7b37318bada8d": {
+    "calls": 3,
+    "fit": 3,
+    "witnesses": [
+     "1ad82a09f40a5675",
+     "e2cf32776b6461fb",
+     "fd32965fb91f4ceb"
+    ],
+    "proofs": [
+     "ef9ffc613bf01988"
+    ]
+   },
+   "abd18d3ca409479a": {
+    "calls": 3,
+    "fit": 3,
+    "witnesses": [
+     "746721103e20d604"
+    ],
+    "proofs": []
+   }
+  },
+  "originals_with_a_fit": 4,
+  "tests": [
+   {
+    "test": "inert collision in a manifest copy (4779d39ea2f2b052 + 48 f)",
+    "states": {
+     "4779d39ea2f2b052": "ambiguous",
+     "992c071e4b8fe218": "unique",
+     "a2e7b37318bada8d": "unique",
+     "abd18d3ca409479a": "unique"
+    },
+    "ok": true
+   },
+   {
+    "test": "the same extra digest in a copy of the 312-original selection",
+    "states": {
+     "4779d39ea2f2b052": "ambiguous",
+     "992c071e4b8fe218": "unique",
+     "a2e7b37318bada8d": "unique",
+     "abd18d3ca409479a": "unique"
+    },
+    "ok": true
+   },
+   {
+    "test": "the real manifest and selection joins are unique for every prefix",
+    "ok": true
+   }
+  ]
+ },
+ "prefixes": {
+  "4779d39ea2f2b052": {
+   "manifest": {
+    "state": "unique",
+    "digests": [
+     "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6"
+    ]
+   },
+   "selection_312": {
+    "state": "unique",
+    "digests": [
+     "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6"
+    ]
+   },
+   "archive": {
+    "distinct_digests": 1,
+    "digests": {
+     "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6": 35
+    },
+    "state": "unique"
+   }
+  },
+  "992c071e4b8fe218": {
+   "manifest": {
+    "state": "unique",
+    "digests": [
+     "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9"
+    ]
+   },
+   "selection_312": {
+    "state": "unique",
+    "digests": [
+     "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9"
+    ]
+   },
+   "archive": {
+    "distinct_digests": 1,
+    "digests": {
+     "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9": 37
+    },
+    "state": "unique"
+   }
+  },
+  "a2e7b37318bada8d": {
+   "manifest": {
+    "state": "unique",
+    "digests": [
+     "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1"
+    ]
+   },
+   "selection_312": {
+    "state": "unique",
+    "digests": [
+     "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1"
+    ]
+   },
+   "archive": {
+    "distinct_digests": 1,
+    "digests": {
+     "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1": 37
+    },
+    "state": "unique"
+   }
+  },
+  "abd18d3ca409479a": {
+   "manifest": {
+    "state": "unique",
+    "digests": [
+     "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667"
+    ]
+   },
+   "selection_312": {
+    "state": "unique",
+    "digests": [
+     "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667"
+    ]
+   },
+   "archive": {
+    "distinct_digests": 1,
+    "digests": {
+     "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667": 24
+    },
+    "state": "unique"
+   }
+  }
+ },
+ "archive_locations": {
+  "4779d39ea2f2b052": {
+   "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6": [
+    "experiments/results/cnf-opus-dec21-review/replayed.json",
+    "experiments/results/cnf-opus-dec23-noon-review/replay.json",
+    "experiments/results/d20-05-replay-index/index.json",
+    "experiments/results/d20-10-t1924-links/run.json",
+    "experiments/results/d21-01-deposit/manifest.json",
+    "experiments/results/d21-01-deposit/objects.tar.gz!4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6 (bytes)",
+    "experiments/results/d21-01-deposit/objects.tar.gz!4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6 (name)",
+    "experiments/results/d21-01-deposit/objects.tar.gz!f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722 (body)",
+    "experiments/results/d21-07-cache-keys/crosswalk.json",
+    "experiments/results/d21-13-v20-retention/objects.json",
+    "experiments/results/d21-13-v20-retention/run.json",
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6 (bytes)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6 (name)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722 (body)",
+    "experiments/results/e21-05-originals-w6/run.json",
+    "experiments/results/e21-06-evidence-ledger/ledger.json",
+    "experiments/results/e21-10-priority-recheck/run.json",
+    "experiments/results/f21-04-original-inventory/inventory.json",
+    "experiments/results/f21-05-full-membership/members.json",
+    "experiments/results/f21-06-check-files/run.json",
+    "experiments/results/g22-06-z2023-links/run.json",
+    "experiments/results/g22-10-first-hashing/run.json",
+    "experiments/results/h22-01-execution-digests/ledger.json",
+    "experiments/results/h22-02-crosswalk/crosswalk.json",
+    "experiments/results/i22-05-aggregate-index/index.csv",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/i22-10-role-sets/role-sets.json",
+    "experiments/results/j22-07-typed-locations/check.json",
+    "experiments/results/j22-07-typed-locations/locations.json",
+    "experiments/results/l22-04-selection-reconcile/selection.csv",
+    "experiments/results/l22-04-selection-reconcile/selection.json",
+    "experiments/results/m23-01-acceptance/acceptance.json",
+    "experiments/results/r19-08-skyscrapers9/manifest.json",
+    "experiments/results/t19-24-quiet/r19-08/manifest.json"
+   ]
+  },
+  "992c071e4b8fe218": {
+   "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9": [
+    "experiments/results/cnf-opus-dec21-review/replayed.json",
+    "experiments/results/cnf-opus-dec23-noon-review/replay.json",
+    "experiments/results/d20-05-replay-index/index.json",
+    "experiments/results/d20-10-t1924-links/run.json",
+    "experiments/results/d21-01-deposit/manifest.json",
+    "experiments/results/d21-01-deposit/objects.tar.gz!8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e (body)",
+    "experiments/results/d21-01-deposit/objects.tar.gz!992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9 (bytes)",
+    "experiments/results/d21-01-deposit/objects.tar.gz!992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9 (name)",
+    "experiments/results/d21-07-cache-keys/crosswalk.json",
+    "experiments/results/d21-13-v20-retention/objects.json",
+    "experiments/results/d21-13-v20-retention/run.json",
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f (body)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!6e9b68e88eea128f716d8f1e2b7da58d11350ba62e307c39a8535f0e59a1f219 (body)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9 (bytes)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9 (name)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!d171a0bba21e96a501c007b906592da1be6d0a1f24f3470a5e2f67e18a228635 (body)",
+    "experiments/results/e21-05-originals-w6/run.json",
+    "experiments/results/e21-06-evidence-ledger/ledger.json",
+    "experiments/results/e21-10-priority-recheck/run.json",
+    "experiments/results/f21-04-original-inventory/inventory.json",
+    "experiments/results/f21-05-full-membership/members.json",
+    "experiments/results/f21-06-check-files/run.json",
+    "experiments/results/g22-06-z2023-links/run.json",
+    "experiments/results/g22-10-first-hashing/run.json",
+    "experiments/results/h22-01-execution-digests/ledger.json",
+    "experiments/results/h22-02-crosswalk/crosswalk.json",
+    "experiments/results/i22-05-aggregate-index/index.csv",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/i22-10-role-sets/role-sets.json",
+    "experiments/results/j22-07-typed-locations/check.json",
+    "experiments/results/j22-07-typed-locations/locations.json",
+    "experiments/results/l22-04-selection-reconcile/selection.csv",
+    "experiments/results/l22-04-selection-reconcile/selection.json",
+    "experiments/results/m23-01-acceptance/acceptance.json",
+    "experiments/results/r19-08-skyscrapers9/manifest.json",
+    "experiments/results/t19-24-quiet/r19-08/manifest.json"
+   ]
+  },
+  "a2e7b37318bada8d": {
+   "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1": [
+    "experiments/results/cnf-opus-dec21-review/replayed.json",
+    "experiments/results/cnf-opus-dec23-noon-review/replay.json",
+    "experiments/results/d20-05-replay-index/index.json",
+    "experiments/results/d20-10-t1924-links/run.json",
+    "experiments/results/d21-01-deposit/manifest.json",
+    "experiments/results/d21-01-deposit/objects.tar.gz!6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c (body)",
+    "experiments/results/d21-01-deposit/objects.tar.gz!a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1 (bytes)",
+    "experiments/results/d21-01-deposit/objects.tar.gz!a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1 (name)",
+    "experiments/results/d21-07-cache-keys/crosswalk.json",
+    "experiments/results/d21-13-v20-retention/objects.json",
+    "experiments/results/d21-13-v20-retention/run.json",
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!1ad82a09f40a5675f4789973ffbb9c0ed498ff845d7b6961326af17014702007 (body)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1 (bytes)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1 (name)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966 (body)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!fd32965fb91f4ceb07433cd7bd36c9b6499816aa089bbde1ac0affe7611374cf (body)",
+    "experiments/results/e21-05-originals-w6/run.json",
+    "experiments/results/e21-06-evidence-ledger/ledger.json",
+    "experiments/results/e21-10-priority-recheck/run.json",
+    "experiments/results/f21-04-original-inventory/inventory.json",
+    "experiments/results/f21-05-full-membership/members.json",
+    "experiments/results/f21-06-check-files/run.json",
+    "experiments/results/g22-06-z2023-links/run.json",
+    "experiments/results/g22-10-first-hashing/run.json",
+    "experiments/results/h22-01-execution-digests/ledger.json",
+    "experiments/results/h22-02-crosswalk/crosswalk.json",
+    "experiments/results/i22-05-aggregate-index/index.csv",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/i22-10-role-sets/role-sets.json",
+    "experiments/results/j22-07-typed-locations/check.json",
+    "experiments/results/j22-07-typed-locations/locations.json",
+    "experiments/results/l22-04-selection-reconcile/selection.csv",
+    "experiments/results/l22-04-selection-reconcile/selection.json",
+    "experiments/results/m23-01-acceptance/acceptance.json",
+    "experiments/results/r19-08-skyscrapers9/manifest.json",
+    "experiments/results/t19-24-quiet/r19-08/manifest.json"
+   ]
+  },
+  "abd18d3ca409479a": {
+   "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667": [
+    "experiments/claude_m23_01_acceptance.py",
+    "experiments/results/cnf-opus-dec23-noon-review/replay.json",
+    "experiments/results/d20-10-t1924-links/run.json",
+    "experiments/results/d21-13-v20-retention/objects.json",
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00 (body)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667 (bytes)",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667 (name)",
+    "experiments/results/f21-04-original-inventory/inventory.json",
+    "experiments/results/f21-06-check-files/run.json",
+    "experiments/results/g22-06-z2023-links/run.json",
+    "experiments/results/g22-10-first-hashing/run.json",
+    "experiments/results/h22-01-execution-digests/ledger.json",
+    "experiments/results/h22-02-crosswalk/crosswalk.json",
+    "experiments/results/i22-05-aggregate-index/index.csv",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/i22-10-role-sets/role-sets.json",
+    "experiments/results/j22-07-typed-locations/check.json",
+    "experiments/results/j22-07-typed-locations/locations.json",
+    "experiments/results/l22-04-selection-reconcile/selection.csv",
+    "experiments/results/l22-04-selection-reconcile/selection.json",
+    "experiments/results/m23-01-acceptance/acceptance.json",
+    "experiments/results/r19-08-skyscrapers9/manifest.json",
+    "experiments/results/t19-24-quiet/r19-08/manifest.json"
+   ]
+  }
+ },
+ "receipts": [
+  {
+   "tag": "abd18d3ca409479a_0",
+   "prefix": "abd18d3ca409479a",
+   "kind": "true_clues",
+   "result": "certified",
+   "replay": "model:ok",
+   "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "witness_role": "model.json",
+   "witness_recorded_at_execution": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+   "witness_bundle_rehash": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": null,
+   "proof_sha256": null,
+   "proof_bundle_rehash_ok": null,
+   "required": [
+    "cnf",
+    "model.json"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)"
+   },
+   "cpu": 9.613,
+   "checker_cpu": 0.164,
+   "total": "9.777",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "a2e7b37318bada8d_0",
+   "prefix": "a2e7b37318bada8d",
+   "kind": "changed_clue",
+   "result": "certified",
+   "replay": "cert:ok",
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "witness_role": "cert.json",
+   "witness_recorded_at_execution": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+   "witness_bundle_rehash": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": "a2e7b37318bada8d_0.rup",
+   "proof_sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+   "proof_bundle_rehash_ok": true,
+   "required": [
+    "cnf",
+    "cert.json",
+    "proof"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)",
+    "proof": "first measured after the call (E21-01)"
+   },
+   "cpu": 8.943,
+   "checker_cpu": 0.582,
+   "total": "9.525",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "4779d39ea2f2b052_0",
+   "prefix": "4779d39ea2f2b052",
+   "kind": "true_clues",
+   "result": "certified",
+   "replay": "model:ok",
+   "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "witness_role": "model.json",
+   "witness_recorded_at_execution": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+   "witness_bundle_rehash": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": null,
+   "proof_sha256": null,
+   "proof_bundle_rehash_ok": null,
+   "required": [
+    "cnf",
+    "model.json"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)"
+   },
+   "cpu": 9.311,
+   "checker_cpu": 0.159,
+   "total": "9.470",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "992c071e4b8fe218_0",
+   "prefix": "992c071e4b8fe218",
+   "kind": "changed_clue",
+   "result": "certified",
+   "replay": "cert:ok",
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "witness_role": "cert.json",
+   "witness_recorded_at_execution": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+   "witness_bundle_rehash": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": "992c071e4b8fe218_0.rup",
+   "proof_sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+   "proof_bundle_rehash_ok": true,
+   "required": [
+    "cnf",
+    "cert.json",
+    "proof"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)",
+    "proof": "first measured after the call (E21-01)"
+   },
+   "cpu": 9.063,
+   "checker_cpu": 0.615,
+   "total": "9.678",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "a2e7b37318bada8d_1",
+   "prefix": "a2e7b37318bada8d",
+   "kind": "changed_clue",
+   "result": "certified",
+   "replay": "cert:ok",
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "witness_role": "cert.json",
+   "witness_recorded_at_execution": "fd32965fb91f4ceb07433cd7bd36c9b6499816aa089bbde1ac0affe7611374cf",
+   "witness_bundle_rehash": "fd32965fb91f4ceb07433cd7bd36c9b6499816aa089bbde1ac0affe7611374cf",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": "a2e7b37318bada8d_1.rup",
+   "proof_sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+   "proof_bundle_rehash_ok": true,
+   "required": [
+    "cnf",
+    "cert.json",
+    "proof"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)",
+    "proof": "first measured after the call (E21-01)"
+   },
+   "cpu": 9.009,
+   "checker_cpu": 0.599,
+   "total": "9.608",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "4779d39ea2f2b052_1",
+   "prefix": "4779d39ea2f2b052",
+   "kind": "true_clues",
+   "result": "certified",
+   "replay": "model:ok",
+   "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "witness_role": "model.json",
+   "witness_recorded_at_execution": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+   "witness_bundle_rehash": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": null,
+   "proof_sha256": null,
+   "proof_bundle_rehash_ok": null,
+   "required": [
+    "cnf",
+    "model.json"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)"
+   },
+   "cpu": 9.344,
+   "checker_cpu": 0.157,
+   "total": "9.501",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "992c071e4b8fe218_1",
+   "prefix": "992c071e4b8fe218",
+   "kind": "changed_clue",
+   "result": "certified",
+   "replay": "cert:ok",
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "witness_role": "cert.json",
+   "witness_recorded_at_execution": "6e9b68e88eea128f716d8f1e2b7da58d11350ba62e307c39a8535f0e59a1f219",
+   "witness_bundle_rehash": "6e9b68e88eea128f716d8f1e2b7da58d11350ba62e307c39a8535f0e59a1f219",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": "992c071e4b8fe218_1.rup",
+   "proof_sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+   "proof_bundle_rehash_ok": true,
+   "required": [
+    "cnf",
+    "cert.json",
+    "proof"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)",
+    "proof": "first measured after the call (E21-01)"
+   },
+   "cpu": 8.924,
+   "checker_cpu": 0.603,
+   "total": "9.527",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "abd18d3ca409479a_1",
+   "prefix": "abd18d3ca409479a",
+   "kind": "true_clues",
+   "result": "certified",
+   "replay": "model:ok",
+   "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "witness_role": "model.json",
+   "witness_recorded_at_execution": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+   "witness_bundle_rehash": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": null,
+   "proof_sha256": null,
+   "proof_bundle_rehash_ok": null,
+   "required": [
+    "cnf",
+    "model.json"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)"
+   },
+   "cpu": 9.617,
+   "checker_cpu": 0.177,
+   "total": "9.794",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "4779d39ea2f2b052_2",
+   "prefix": "4779d39ea2f2b052",
+   "kind": "true_clues",
+   "result": "certified",
+   "replay": "model:ok",
+   "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "witness_role": "model.json",
+   "witness_recorded_at_execution": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+   "witness_bundle_rehash": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": null,
+   "proof_sha256": null,
+   "proof_bundle_rehash_ok": null,
+   "required": [
+    "cnf",
+    "model.json"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)"
+   },
+   "cpu": 9.318,
+   "checker_cpu": 0.171,
+   "total": "9.489",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "992c071e4b8fe218_2",
+   "prefix": "992c071e4b8fe218",
+   "kind": "changed_clue",
+   "result": "certified",
+   "replay": "cert:ok",
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "witness_role": "cert.json",
+   "witness_recorded_at_execution": "d171a0bba21e96a501c007b906592da1be6d0a1f24f3470a5e2f67e18a228635",
+   "witness_bundle_rehash": "d171a0bba21e96a501c007b906592da1be6d0a1f24f3470a5e2f67e18a228635",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": "992c071e4b8fe218_2.rup",
+   "proof_sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+   "proof_bundle_rehash_ok": true,
+   "required": [
+    "cnf",
+    "cert.json",
+    "proof"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)",
+    "proof": "first measured after the call (E21-01)"
+   },
+   "cpu": 8.927,
+   "checker_cpu": 0.591,
+   "total": "9.518",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "abd18d3ca409479a_2",
+   "prefix": "abd18d3ca409479a",
+   "kind": "true_clues",
+   "result": "certified",
+   "replay": "model:ok",
+   "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "witness_role": "model.json",
+   "witness_recorded_at_execution": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+   "witness_bundle_rehash": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": null,
+   "proof_sha256": null,
+   "proof_bundle_rehash_ok": null,
+   "required": [
+    "cnf",
+    "model.json"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)"
+   },
+   "cpu": 9.535,
+   "checker_cpu": 0.165,
+   "total": "9.700",
+   "total_matches": true,
+   "fit": true
+  },
+  {
+   "tag": "a2e7b37318bada8d_2",
+   "prefix": "a2e7b37318bada8d",
+   "kind": "changed_clue",
+   "result": "certified",
+   "replay": "cert:ok",
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "witness_role": "cert.json",
+   "witness_recorded_at_execution": "1ad82a09f40a5675f4789973ffbb9c0ed498ff845d7b6961326af17014702007",
+   "witness_bundle_rehash": "1ad82a09f40a5675f4789973ffbb9c0ed498ff845d7b6961326af17014702007",
+   "witness_matches_execution_record": true,
+   "witness_cnf_sha256_is_manifest": true,
+   "work_cnf_is_manifest": true,
+   "proof_named": "a2e7b37318bada8d_2.rup",
+   "proof_sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+   "proof_bundle_rehash_ok": true,
+   "required": [
+    "cnf",
+    "cert.json",
+    "proof"
+   ],
+   "missing": [],
+   "hash_timing": {
+    "source": "fixed before the call (manifest); work file hashed after (E21-01)",
+    "witness": "recorded at execution (row witness_sha256)",
+    "proof": "first measured after the call (E21-01)"
+   },
+   "cpu": 8.984,
+   "checker_cpu": 0.582,
+   "total": "9.566",
+   "total_matches": true,
+   "fit": true
+  }
+ ]
+}

@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 23 at noon · Which inputs have replayable answers?
+
+We [replayed all 312 originals](opus-results/2026-12-23-noon-review.md) in the reviewed deposits (169 SAT, 143 UNSAT). The index explicitly names completed calls on 256 inputs. We traced the 54 historical entries to December 16 logs, giving 310 inputs with completed evidence. Files from timeouts supply the other two answers. A valid certificate survived a timeout on a third input already covered by another completed call.
+
+The [recount](../experiments/results/cnf-opus-dec23-noon-review/audit.json) confirmed 215 originals with a qualifying pair of recorded times across separate runs. Timing conditions and input identifiers differ across runs. For the 41 earlier X251 misses, the count remains twelve within budget (7 SAT, 5 UNSAT), five with other completed evidence, two with only timeout files and 22 with no checked file (8 SAT, 14 UNSAT). Five of those 22 have success reports without the required files.
+
+Fifteen negative tests refer to files excluded from Git. We can reproduce the one remaining correctly bound model rejection in that group. We withheld the other fifteen from the count of independently bound controls.
+
 ### December 22 at 20:00 · A checked answer can survive a timeout
 
 The [evening replay](opus-results/2026-12-22-evening-review.md) checked two more UNSAT answers, `02498` and `02902`, from four AJ11 timeout records. The completed-call selection remains **310** originals (169 SAT, 141 UNSAT), including 221 W6 inputs. Including the two checked files from timeouts gives **312** originals (169 SAT, 143 UNSAT), including 223 W6 inputs. No timeout earns a completion or a timing credit.

@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 23, 2026 · 12:00 Berlin review of historical receipts
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat agent project](https://opengoat.com/pnp). Its [overview of verification](https://opengoat.com/pnp/cause) distinguishes submitted work from what the checker has accepted. We tested the corresponding local claim that a rejected witness loses credit. On a copy of the three references for `abd18d3c…`, substituting explicit rejection messages left L22-04’s completion and inclusion flags true. The [independent check](opus-results/2026-12-23-noon-review.md) confirmed the real model and identified the overly broad fallback in the accounting code.
+
+The [alphaXiv search](https://www.alphaxiv.org/) surfaced [Verified Certificates for the Ramsey problems](https://www.alphaxiv.org/abs/2502.06055). Its emphasis on independent checks suggested testing whether all 54 historical entries can be verified without the original workers. The [archive checks](opus-results/2026-12-23-noon-review.md) recovered 46 distinct inputs from 92 records and twelve from raw proofs with four in common. A separate check on the W1 negative controls failed to reproduce fifteen source bindings. Git excludes the required files.
+
+We deferred [Autonomous Code Evolution Meets NP-Completeness](https://www.alphaxiv.org/abs/2509.07367). Its agent-generated changes supply no measurement on these original inputs under the recorded budgets. The browser could retrieve only indexed results for both detail pages. Direct public retrieval confirmed their titles and descriptions. We also deferred [The Vacant Seat](https://www.alphaxiv.org/abs/2612.vacant-seat-p-np-proof). Equivalences between proposed formulations alone cannot turn these finite checks into a separation result.
+
 ## December 22, 2026 · 20:00 Berlin review of stored certificates
 
 [pequalnp.com](https://pequalnp.com/) led to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Following its [correction procedure](https://opengoat.com/papers/how), we tested what the reported negative checks actually establish. If the omissions add a new rejected pair, its witness and replacement source must be absent as a pair from the intact run. The [recount](../experiments/results/cnf-opus-dec22-evening-review/audit.json) found none. All 24 explicit rejections in incomplete copies repeat three intact model swaps.

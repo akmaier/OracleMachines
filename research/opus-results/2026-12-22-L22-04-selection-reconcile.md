@@ -94,6 +94,10 @@ The four refs resolve to two certificates. The bytes in the tar rehash to their 
 | conflicting label: a model role added to one ref of UNSAT original 01812 | only that row changes: labels SAT 1 / UNSAT 4, no verdict, out of both selections (309 / 311) |
 | refs and trials in reversed order | identical rows |
 
+## December 23 review
+
+The [independent replay](2026-12-23-noon-review.md) confirmed the two in-run answers and traced all 54 historical inputs to older records. The `in_completed` flag includes those 54. On a copy of the Skyscraper record, replacing all three verification results with explicit rejections still yielded in-run credit. This fallback requires correction before reuse on new records. We preserved the original output.
+
 ## Limits
 
 - **Recorded results.** *Replayed* means a recorded later acceptance. Apart from the two AJ11 certificates, no witness was re-verified here.

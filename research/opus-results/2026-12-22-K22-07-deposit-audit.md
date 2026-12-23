@@ -37,7 +37,7 @@ J22-09's scanner covered 101,134 nonsplit paths plus 48 parts joined into 14 gzi
 | missing source | 592 |
 | missing witness | 585 |
 | witness digest not declared (`maps.json`) | 228 |
-| missing proof (`rup`) | 115 |
+| Proof requirement unresolved (`rup`) | 115 |
 
 | Tracked files | Count |
 |---|---:|
@@ -45,6 +45,8 @@ J22-09's scanner covered 101,134 nonsplit paths plus 48 parts joined into 14 gzi
 | Declared witnesses | **13** of 257: the Dec 14 deposit's 6, plus 7 in the Dec 13 `new-refutations.tar.gz` |
 
 The Dec 13 `new-refutations.tar.gz` holds six `capacity_hall` certificates (`H2` / `H3_k3_n32_unsat_{0,1,2}__v7j`) and one `rup` certificate (`R_n200_15_base__v7j`). That certificate's proof, `R_n200_15_base__v7j.rup` (`fb345715…`), resolves uniquely beside it. All 7 match their declared witness digests. The scanner located none of their sources, so the seven declarations stay unresolved. It found neither source nor witness for the other 276 `x127` declarations and all 81 `x4` declarations.
+
+The [December 23 recheck](2026-12-22-L22-10-deposit-reconcile.md) found 114 kind-only declarations and one unavailable certificate among those 115. The original JSON label `missing proof` cannot establish that a specific required proof file is missing.
 
 ## Prior overlap
 

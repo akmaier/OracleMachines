@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 23 December 2026}
+\date{8 November 2026; publication revision 24 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{b083562b}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{17c3ff41}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24776,6 +24776,58 @@ The digest identified the new file correctly. Only the proof
 check established whether it supported this particular answer.
 \href{https://github.com/akmaier/OracleMachines/blob/b083562b/research/opus-results/2026-12-23-evening-review.md}{Review and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/b083562b/experiments/results/cnf-opus-dec23-evening-review}{Call records and replay checks.}
+
+\subsection{Which file did the timed run identify?}
+
+Consider the four inputs for which the producing log records a
+witness digest. Each input has three calls. On the two SAT inputs
+the six log entries identify the model files. On the two UNSAT inputs
+the six log entries identify certificates. Each certificate gives
+a filename for a separate proof by reverse unit propagation (RUP).
+The digest of that proof comes from a later deposit. We can
+check the deposited proof today. The original log alone cannot
+tell us which bytes occupied that filename during the timed run.
+
+We repeated the substitution control across the wider archive.
+Of 661 references, 153 require an external proof. The remaining
+508 comprise 362 model references, 145 certificates without an
+external proof and one input alone. Grouping by the digests of
+all required files gives 100 distinct bundles with external
+proofs on 79 UNSAT inputs. Each row below counts one test per
+bundle in each condition.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+How the proof is named & Original accepted & Substitution rejected & File missing \\
+\midrule
+Filename in certificate & 88 & 88 & 88 \\
+Index entry alone & 12 & 12 & 12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We used one proof from a different input for each substitution,
+updating its digest and location on a copy. The file audit still
+credited all 100 copies. The proof checkers rejected every
+substitution. When we removed the proof, the file audit withheld
+credit and the checker reported a file error. The error and the
+rejection both returned exit status one. Counting rejections
+from that status alone would double the count in this control.
+
+We also checked the 283 timing records selected for the earlier
+comparison. The largest sum within budget was 9.835 seconds.
+The single sum above budget was 10.135 seconds. Allowing one
+millisecond of rounding error in either direction leaves all
+classifications unchanged. This check assumes rounding each of
+two readings to the nearest millisecond. It cannot separate
+concurrent work. Within this selection, serial records cover
+16 of the 215 inputs (9 SAT and 7 UNSAT). For the other 199,
+the parent process measured CPU across children while three
+threads could issue work. The recorded checker time may include
+another child's CPU. These checks add no new inputs to the union.
+\href{https://github.com/akmaier/OracleMachines/blob/17c3ff41/research/opus-results/2026-12-24-midnight-review.md}{Review and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/17c3ff41/experiments/results/cnf-opus-dec24-midnight-review}{File and timing checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

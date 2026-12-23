@@ -1,0 +1,135 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec24-midnight-review/audit.json",
+      "sha256": "0142465a4e35f5daf122d50ab695796c398523a768f43c707e1ab29e1f86d846"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec24-midnight-review/audit.py",
+      "sha256": "5c41d28498f52529fd07f5b5b10e58ff7bdd9b23ed7e7864fd39a5528b9f0f9b"
+    },
+    {
+      "path": "research/opus-results/2026-12-24-midnight-review.md",
+      "sha256": "aeaa84ffdf155ab59231f6aea84f56f32faddb853feedff81f197f4df4dabfe8"
+    },
+    {
+      "path": "experiments/results/o23-08-portable-manifest/manifest.json",
+      "sha256": "498a87884da3096b2310d04d83e01d9c8638236092bf264feffa221379a8cc88"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    },
+    {
+      "path": "experiments/results/o23-01-proof-binding/binding.json",
+      "sha256": "886b61b6efeeb5a35c3e189f34f946ad730762dd769661fc3ddb6517a1b93f6f"
+    },
+    {
+      "path": "experiments/results/o23-02-bundle-provenance/provenance.json",
+      "sha256": "83fc4c6f1e5ce1772ac0cabf5c58f3fc88bc027229c4ba700bafabd16bc7a71a"
+    },
+    {
+      "path": "experiments/results/o23-03-malformed/malformed.json",
+      "sha256": "9463b3fced82ecfb7f6b1c0373772c65c93cf207e15cc567edd5f29f374cca49"
+    },
+    {
+      "path": "experiments/results/o23-04-unindexed-repeats/repeats.json",
+      "sha256": "72c3b502b9fa914c4f7076726e044248c569e0837e078be4dd68dc758d15448e"
+    },
+    {
+      "path": "experiments/results/o23-05-timing-fields/fields.json",
+      "sha256": "3e425f7adf3db0a5e2d2dcfd5c75c3e2cf100d08edf30b6c6513d1856fc97794"
+    },
+    {
+      "path": "experiments/results/o23-06-phase-breakdown/phases.json",
+      "sha256": "3f78b1855427c9df3b2f070f5ee009271ea792030c8d5409d1bd1d39d615b260"
+    },
+    {
+      "path": "experiments/results/o23-07-boundary-precision/boundary.json",
+      "sha256": "15284fb72206af44a8b3eadc1f5a781c2cecf13c45215bf6c566de16c2374fb5"
+    }
+  ],
+  "experiment_counts": {
+    "answers": {
+      "SAT": 169,
+      "UNSAT": 143
+    },
+    "controls": {
+      "missing_file_errors": 100,
+      "original_accepted": 100,
+      "substituted_rejected": 100
+    },
+    "distinct_bundles": 220,
+    "distinct_locations": 938,
+    "distinct_proof_files": 80,
+    "fits": 282,
+    "indexed_references_with_rup": 153,
+    "indexed_references_without_rup": {
+      "cert.json": 145,
+      "input_only": 1,
+      "model.json": 362
+    },
+    "ledger_entries": 252,
+    "location_references": 1023,
+    "logged_digest_calls": {
+      "SAT": 6,
+      "UNSAT": 6
+    },
+    "logged_digest_inputs": {
+      "SAT": 2,
+      "UNSAT": 2
+    },
+    "malformed": {
+      "credit_false": 32,
+      "credited_unchanged_controls": 4,
+      "exceptions": 12
+    },
+    "maximum_fit": "9.835",
+    "minimum_over": "10.135",
+    "only_rup_sources": 65,
+    "partial_phase_residual_range": [
+      "0.921",
+      "5.944"
+    ],
+    "phase_inputs": {
+      "SAT": 1,
+      "UNSAT": 3
+    },
+    "proof_bundles": {
+      "check_rup": 12,
+      "v11": 76,
+      "v13": 12
+    },
+    "proof_sources": 79,
+    "repeated_calls_including_first": 46,
+    "reviewed": "521fc2f22",
+    "selected_rows": 283,
+    "serial_in_selection": {
+      "SAT": 9,
+      "UNSAT": 7
+    },
+    "stored_totals": 249,
+    "timed": {
+      "SAT": 123,
+      "UNSAT": 92
+    },
+    "unindexed": 30
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "One cross-input substitution per bundle. Missing proof files produced file errors. Six logged certificate digests identify only the certificate. Later deposits support verification but cannot recover contemporaneous proof digests. The rounding check applies only to the 283 selected records. Child CPU readings for 200 concurrent records can include sibling work.",
+  "pages": 460,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "17c3ff414486098ef997d27ab4fc7030507f47f9",
+  "revised_subsections": [],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    452,
+    453,
+    460
+  ]
+}

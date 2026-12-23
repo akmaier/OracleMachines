@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 22 December 2026}
+\date{8 November 2026; publication revision 23 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ba35e9b0}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a36b8926}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24633,6 +24633,60 @@ digest. None contains a witness digest. We can match the recorded
 worker and checker times by run and call, but the link to the files
 we checked depends on a later inventory.
 \href{https://github.com/akmaier/OracleMachines/tree/ba35e9b0/experiments/results/cnf-opus-dec22-evening-review}{Timeout replays and receipt checks.}
+
+\subsection{Can we reproduce all 312 answers from the retained files?}
+
+We checked one answer for every original input in the selection.
+All 312 passed. We counted inputs by the digest of the original
+CNF bytes. The index distinguishes three sources of evidence.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Record in the index & SAT & UNSAT & Total \\
+\midrule
+Explicitly completed call & 129 & 127 & 256 \\
+Historical witness reference & 40 & 14 & 54 \\
+Timeout records only & 0 & 2 & 2 \\
+\midrule
+Distinct original inputs & 169 & 143 & 312 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first and last rows of evidence we verified the source
+and witness digests, including any separate proof, and ran the
+recorded checker on the retained files in isolation. This gave
+129 model checks and 129 certificate checks. Two inputs had
+previously relied on checks made during the original runs.
+Both passed the separate replay.
+
+The middle row required a second step. We could verify all 54
+answers from the files, but did an earlier call actually finish?
+The original logs show 80 successful calls on 39 inputs. A separate
+proof log covers twelve inputs, one already among the 39. Four
+more inputs have successful calls in a third log. Thus the original
+records support $39+12-1+4=54$ distinct inputs, accounting for
+the difference between 256 directly indexed completions and the
+310 reported above. On one of the four additional inputs, a
+certificate survived a timeout. We credited a different call
+with a recorded completion and a matching certificate.
+\href{https://github.com/akmaier/OracleMachines/tree/a36b8926/experiments/results/cnf-opus-dec23-noon-review}{Replay ledger and receipt checks.}
+
+Across the collection, 215 inputs have at least one recorded pair
+of worker and checker times within ten CPU seconds. Of these, 199
+come from a separate replay run joined by input identifier, four
+from runs joined by a digest prefix, and twelve from the earlier
+W6 misses. The runs used different conditions. This count cannot
+measure the coverage of one policy under a common budget.
+
+The control records illustrate a further limit. We reproduced one
+model rejection by switching a single true variable to false.
+The original passed and the modified model falsified the first
+clause. Fifteen other records preserve rejection messages, but the
+repository excludes their control files. We could not independently
+check that those certificates were paired with their stated inputs.
+\href{https://github.com/akmaier/OracleMachines/blob/a36b8926/research/opus-results/2026-12-23-noon-review.md}{Control evidence and limitations.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

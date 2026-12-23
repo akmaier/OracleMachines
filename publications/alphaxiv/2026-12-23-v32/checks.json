@@ -1,0 +1,171 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec23-noon-review/audit.json",
+      "sha256": "ce5bef20a22b794ab4e896bc3508a2821f7000a41766b54224f7e8d5ad0f286f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-noon-review/audit.py",
+      "sha256": "1d7ffbd624b478d1efa0bcd7c4ff77421f1ecf94a5fb402d044d4c5115eaf8c6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-noon-review/replay.py",
+      "sha256": "5649af175363722b5bd5087b43551088cbfae55641850e4062d4a364377a9059"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-noon-review/replay.json",
+      "sha256": "9bf9c56cde0ee556bb7c96faebd497a7224dc5cfebdc3f8b8d174bc8b0165b10"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/paired-receipts.json",
+      "sha256": "ded263ce04224020cf288864c0281a7420579347dd55343c5ffe45368a4eac85"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/paired.jsonl",
+      "sha256": "046dae9c4914a7d4522eded09e370bb82dbca9806a561c41f160ee9e8b995352"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+      "sha256": "77f95361f69e1fdc68c1e1a41f26cb3a5998fe68149f85232781b5fd7c285379"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/proof-checks.json",
+      "sha256": "cfab529b5865229e5e0388120e864bced1ff0653b9bede5e335aaed59d2ce249"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+      "sha256": "e160e7bd83b9f9f8598eb77219816e59ce3075c409e4e37911b40d1a402a8e34"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec16-review/review.json",
+      "sha256": "84f7aaff7c23b353daaf0ec4c13ab3324b26b087ee1e60f73fc0b3a9632ad86f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+      "sha256": "f0dcb8cb49194379fe431657a01b80e69241b646b483c669a72f0f84bdcbcb5f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec22-morning-review/verify_archives.py",
+      "sha256": "e16177fc53220f2aab257434c1f436746682e8742ae91d1084b0ca145c40cf59"
+    },
+    {
+      "path": "experiments/results/i22-05-aggregate-index/index.json",
+      "sha256": "62615a6394e2df4879540297e8781f6759fc8d55d43e7bf2ed48759efd0a1bba"
+    },
+    {
+      "path": "experiments/results/k22-04-dec14-index/index.json",
+      "sha256": "15ccc3248d64fa99afde758957462cdf3380341171358eb196f84646fe309069"
+    },
+    {
+      "path": "experiments/results/l22-01-receipt-reread/reread.json",
+      "sha256": "c314ea841a5aef0dd051aff5d76f28a4ae51d1ac4e581093e96d7f5587cc51aa"
+    },
+    {
+      "path": "experiments/results/l22-04-selection-reconcile/selection.json",
+      "sha256": "5dd74dba9accf00ee75edc732d60d22f2dae38dc68f52dbd89bd18c89e12ca50"
+    },
+    {
+      "path": "experiments/results/k20-21-r1908-fresh/run.json",
+      "sha256": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00"
+    },
+    {
+      "path": "experiments/results/k20-22-replay-cpu/run.json",
+      "sha256": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886"
+    },
+    {
+      "path": "experiments/results/w1-checker-fix/.gitignore",
+      "sha256": "9e1c698115dc639f34fa5f811ec643a1dc4d5beabdc850e4cae7d56ce6fdaa7a"
+    },
+    {
+      "path": "experiments/results/w1-checker-fix/run.json",
+      "sha256": "60de482354cd3027aa4aa27c420cc0f858747b2cd691830a598a83bd97ddb5b0"
+    },
+    {
+      "path": "research/opus-results/2026-12-23-noon-review.md",
+      "sha256": "e1173ffd30f58943fe529a06adc9fe7d49e8170e5f5bd00f54135066ca1c15c9"
+    }
+  ],
+  "experiment_counts": {
+    "controls": {
+      "e21_changed_model": "clause 1 falsified",
+      "e21_model_accepted": true,
+      "w1_unbound": 15
+    },
+    "counts": {
+      "historical": {
+        "SAT": 40,
+        "UNSAT": 14
+      },
+      "inclusive": {
+        "SAT": 169,
+        "UNSAT": 143
+      },
+      "index_completed": {
+        "SAT": 129,
+        "UNSAT": 127
+      },
+      "timeout_only": {
+        "UNSAT": 2
+      }
+    },
+    "history": {
+      "cold_inputs": 4,
+      "discovery_and_check_cpu": {
+        "random3__164_15": "4.099",
+        "random3__200_1": "50.084",
+        "random3__200_11": "14.988",
+        "random3__200_12": "6.006",
+        "random3__200_15": "14.439",
+        "random3__200_2": "6.516",
+        "random3__200_20": "29.801",
+        "random3__200_22": "24.804",
+        "random3__200_24": "25.542",
+        "random3__200_5": "44.699",
+        "random3__200_6": "5.785",
+        "random3__200_7": "49.339"
+      },
+      "overlap": "582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a",
+      "paired_inputs": 39,
+      "paired_records": 80,
+      "raw_proofs": 12,
+      "separate_totals_at_most_ten": 4,
+      "uncredited_cold_timeouts": [
+        {
+          "archive_member": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2v7j.cert.json",
+          "arm": "v7j",
+          "source": "7d5620fff97bc1756ad3542e665b0e9fb87b4732b9315ce0932c980af2617dd2",
+          "witness": "961892bf766a2bc840a90578c410951e46b7ea5a217b3c152b3ace4bd269b2de"
+        }
+      ]
+    },
+    "receipts": {
+      "k20_21_by_prefix": 4,
+      "k20_22_by_id": 199,
+      "mixed_flags": {
+        "SAT": 123,
+        "UNSAT": 92
+      },
+      "source_hashes": 9,
+      "witness_hashes": 0,
+      "x251_calls": 41,
+      "x251_inputs": 12
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Verification of archived files gives no new timing credit. The 215 timing flags aggregate separate runs and use inferred joins. W1 control files are excluded from Git.",
+  "pages": 459,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "a36b89263f19a58a0661c8708db9f1f9ec144d08",
+  "revised_subsections": [],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    450,
+    451,
+    459
+  ]
+}

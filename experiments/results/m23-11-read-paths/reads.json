@@ -1,0 +1,866 @@
+{
+ "summary": {
+  "pin": "4f7049aa657c80f4f80ff06cebda8f2f9b454288",
+  "tracked_tree_clean": true,
+  "audits": {
+   "L22-07": {
+    "code_imported": [
+     "experiments/claude_l22_07_control_scope.py"
+    ],
+    "code_not_declared": [],
+    "data_reads": 45,
+    "data_by_state": {
+     "tracked": 15,
+     "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)": 30
+    },
+    "declared_not_read": [],
+    "read_not_declared": [
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cnf"
+    ],
+    "implicit_or_missing": [
+     ".",
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cnf",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cert.json",
+     "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cnf"
+    ],
+    "added_after_result_commit": [],
+    "subprocesses": {},
+    "outside_repository": {
+     "interpreter or site-packages": 9,
+     "temporary directory": 2
+    },
+    "output_in_tmp_equals_tracked": true
+   },
+   "L22-09": {
+    "code_imported": [
+     "experiments/claude_h22_11_x253_portable.py",
+     "experiments/claude_j22_11_semantic_compare.py",
+     "experiments/claude_k22_10_scoped_compare.py",
+     "experiments/claude_l22_09_cut_census.py"
+    ],
+    "code_not_declared": [
+     "experiments/claude_h22_11_x253_portable.py",
+     "experiments/claude_j22_11_semantic_compare.py"
+    ],
+    "data_reads": 3,
+    "data_by_state": {
+     "tracked": 3
+    },
+    "declared_not_read": [],
+    "read_not_declared": [],
+    "implicit_or_missing": [
+     "."
+    ],
+    "added_after_result_commit": [],
+    "subprocesses": {},
+    "outside_repository": {
+     "interpreter or site-packages": 64,
+     "temporary directory": 2
+    },
+    "output_in_tmp_equals_tracked": true
+   },
+   "L22-10": {
+    "code_imported": [
+     "experiments/claude_l22_10_deposit_reconcile.py"
+    ],
+    "code_not_declared": [],
+    "data_reads": 2,
+    "data_by_state": {
+     "tracked": 2
+    },
+    "declared_not_read": [],
+    "read_not_declared": [],
+    "implicit_or_missing": [
+     "."
+    ],
+    "added_after_result_commit": [],
+    "subprocesses": {
+     "git rev-list": 3,
+     "git ls-tree": 16,
+     "git log": 16
+    },
+    "outside_repository": {
+     "interpreter or site-packages": 56,
+     "temporary directory": 2
+    },
+    "output_in_tmp_equals_tracked": true
+   }
+  }
+ },
+ "audits": {
+  "L22-07": {
+   "module": "experiments.claude_l22_07_control_scope",
+   "result_commit": "d2545181d",
+   "declared": [
+    "experiments/claude_l22_07_control_scope.py",
+    "experiments/results/cnf-opus-dec16-noon/proof-checks.json",
+    "experiments/results/cnf-opus-dec17-review",
+    "experiments/results/cnf-opus-dec17-review/checks.json",
+    "experiments/results/cnf-opus-dec22-evening-review/audit.json",
+    "experiments/results/d20-05-replay-index/verify.json",
+    "experiments/results/d21-02-validate/run.json",
+    "experiments/results/d21-06-y2018-audit/run.json",
+    "experiments/results/e21-03-replay-wrapper/run.json",
+    "experiments/results/h22-07-v4fast-protocol/run.json",
+    "experiments/results/h22-11-x253-portable/portable.json",
+    "experiments/results/i22-03-rup-portable/portable.json",
+    "experiments/results/k22-06-miss-inventory/inventory.json",
+    "experiments/results/l22-06-checker-identity/identity.json",
+    "experiments/results/w1-checker-fix/run.json"
+   ],
+   "reads": {
+    ".": {
+     "how": [
+      "import scan"
+     ],
+     "state": "directory (implicit)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments": {
+     "how": [
+      "import scan"
+     ],
+     "state": "directory",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/claude_l22_07_control_scope.py": {
+     "how": [
+      "import"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/cnf-opus-dec16-noon/proof-checks.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/cnf-opus-dec17-review/ac17.jsonl": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/cnf-opus-dec17-review/ag1.jsonl": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/cnf-opus-dec17-review/checks.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/cnf-opus-dec22-evening-review/audit.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/d20-05-replay-index/verify.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/d21-02-validate/run.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/d21-06-y2018-audit/run.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/e21-03-replay-wrapper/run.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/h22-07-v4fast-protocol/run.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/h22-11-x253-portable/portable.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/i22-03-rup-portable/portable.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/k22-06-miss-inventory/inventory.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/l22-06-checker-identity/identity.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cert.json": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cnf": {
+     "how": [
+      "open",
+      "stat"
+     ],
+     "state": "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/results/w1-checker-fix/run.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    }
+   },
+   "code_imported": [
+    "experiments/claude_l22_07_control_scope.py"
+   ],
+   "import_scans": [
+    ".",
+    "experiments"
+   ],
+   "code_not_declared": [],
+   "data_reads": 45,
+   "data_by_state": {
+    "tracked": 15,
+    "ignored (experiments/results/w1-checker-fix/.gitignore:1:negative-controls/)": 30
+   },
+   "declared_not_read": [],
+   "read_not_declared": [
+    "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cnf"
+   ],
+   "implicit_or_missing": [
+    ".",
+    "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/lin_negated_overlap.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_group.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/lin_repeated_var.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed0.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed1.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/nonbinary-rhs__renamed2.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed0.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed1.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/shared-literal__renamed2.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_repeated_var.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_bool.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_rhs_minus1.cnf",
+    "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cert.json",
+    "experiments/results/w1-checker-fix/negative-controls/xor_var_zero.cnf"
+   ],
+   "added_after_result_commit": [],
+   "subprocesses": {},
+   "outside_repository": {
+    "interpreter or site-packages": 9,
+    "temporary directory": 2
+   },
+   "output_in_tmp_equals_tracked": true
+  },
+  "L22-09": {
+   "module": "experiments.claude_l22_09_cut_census",
+   "result_commit": "8b90f84c1",
+   "declared": [
+    "experiments/claude_k22_10_scoped_compare.py",
+    "experiments/claude_l22_09_cut_census.py",
+    "experiments/results/i22-03-rup-portable/portable.json",
+    "experiments/results/i22-11-dependency-omission/omission.json",
+    "experiments/results/k22-10-scoped-compare/compare.json"
+   ],
+   "reads": {
+    ".": {
+     "how": [
+      "import scan"
+     ],
+     "state": "directory (implicit)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments": {
+     "how": [
+      "import scan"
+     ],
+     "state": "directory",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/claude_h22_11_x253_portable.py": {
+     "how": [
+      "import"
+     ],
+     "state": "tracked",
+     "declared": false,
+     "added_after_result_commit": false
+    },
+    "experiments/claude_j22_11_semantic_compare.py": {
+     "how": [
+      "import"
+     ],
+     "state": "tracked",
+     "declared": false,
+     "added_after_result_commit": false
+    },
+    "experiments/claude_k22_10_scoped_compare.py": {
+     "how": [
+      "import"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/claude_l22_09_cut_census.py": {
+     "how": [
+      "import"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/i22-03-rup-portable/portable.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/i22-11-dependency-omission/omission.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/k22-10-scoped-compare/compare.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    }
+   },
+   "code_imported": [
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_j22_11_semantic_compare.py",
+    "experiments/claude_k22_10_scoped_compare.py",
+    "experiments/claude_l22_09_cut_census.py"
+   ],
+   "import_scans": [
+    ".",
+    "experiments"
+   ],
+   "code_not_declared": [
+    "experiments/claude_h22_11_x253_portable.py",
+    "experiments/claude_j22_11_semantic_compare.py"
+   ],
+   "data_reads": 3,
+   "data_by_state": {
+    "tracked": 3
+   },
+   "declared_not_read": [],
+   "read_not_declared": [],
+   "implicit_or_missing": [
+    "."
+   ],
+   "added_after_result_commit": [],
+   "subprocesses": {},
+   "outside_repository": {
+    "interpreter or site-packages": 64,
+    "temporary directory": 2
+   },
+   "output_in_tmp_equals_tracked": true
+  },
+  "L22-10": {
+   "module": "experiments.claude_l22_10_deposit_reconcile",
+   "result_commit": "b95a3e7ec",
+   "declared": [
+    "experiments/claude_l22_10_deposit_reconcile.py",
+    "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz",
+    "experiments/results/k22-07-deposit-audit",
+    "experiments/results/k22-07-deposit-audit/audit.json"
+   ],
+   "reads": {
+    ".": {
+     "how": [
+      "import scan"
+     ],
+     "state": "directory (implicit)",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments": {
+     "how": [
+      "import scan"
+     ],
+     "state": "directory",
+     "declared": false,
+     "added_after_result_commit": null
+    },
+    "experiments/claude_l22_10_deposit_reconcile.py": {
+     "how": [
+      "import"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    },
+    "experiments/results/k22-07-deposit-audit/audit.json": {
+     "how": [
+      "open"
+     ],
+     "state": "tracked",
+     "declared": true,
+     "added_after_result_commit": false
+    }
+   },
+   "code_imported": [
+    "experiments/claude_l22_10_deposit_reconcile.py"
+   ],
+   "import_scans": [
+    ".",
+    "experiments"
+   ],
+   "code_not_declared": [],
+   "data_reads": 2,
+   "data_by_state": {
+    "tracked": 2
+   },
+   "declared_not_read": [],
+   "read_not_declared": [],
+   "implicit_or_missing": [
+    "."
+   ],
+   "added_after_result_commit": [],
+   "subprocesses": {
+    "git rev-list": 3,
+    "git ls-tree": 16,
+    "git log": 16
+   },
+   "outside_repository": {
+    "interpreter or site-packages": 56,
+    "temporary directory": 2
+   },
+   "output_in_tmp_equals_tracked": true
+  }
+ }
+}

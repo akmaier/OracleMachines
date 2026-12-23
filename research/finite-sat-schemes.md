@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 23 at 16:00 · Which counts survive checking the records?
+
+The [afternoon review](opus-results/2026-12-23-afternoon-review.md) confirmed the same 312 answers (169 SAT, 143 UNSAT). Taking the named verifier literally gives 309 completions and 311 answers including timeout files. The 18 inconsistent references concern six SAT inputs. We checked all seven distinct models. Only `03446` depended on the correction. With the verified model, 310 inputs have completed evidence (169 SAT, 141 UNSAT) and two UNSAT inputs have files only after timeouts.
+
+The [timing audit](../experiments/results/cnf-opus-dec23-afternoon-review/audit.json) reproduced 215 inputs across different runs (123 SAT, 92 UNSAT). Of the 41 earlier X251 misses, twelve have qualifying times (7 SAT, 5 UNSAT). Counting repeats yields 71 qualifying executions on those same twelve. Five other misses have completed evidence, two have files only after timeouts and 22 still lack a checked file (8 SAT, 14 UNSAT). The four short December 16 proof subtotals omit an independent checker. We added no inputs to the timed union.
+
 ### December 23 at noon · Which inputs have replayable answers?
 
 We [replayed all 312 originals](opus-results/2026-12-23-noon-review.md) in the reviewed deposits (169 SAT, 143 UNSAT). The index explicitly names completed calls on 256 inputs. We traced the 54 historical entries to December 16 logs, giving 310 inputs with completed evidence. Files from timeouts supply the other two answers. A valid certificate survived a timeout on a third input already covered by another completed call.

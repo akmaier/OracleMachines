@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 23, 2026 · 16:00 Berlin review of checker records
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [description of verification](https://opengoat.com/pnp/cause) distinguishes work submitted by an agent from work accepted by Lean. We tested the local analogue on copies of three records. M23-01 removed credit after explicit rejection. It still granted credit after we replaced all three model digests with null values, empty strings or an unrelated digest. Our [replay](opus-results/2026-12-23-afternoon-review.md) checks the deposited bytes independently.
+
+The [alphaXiv search](https://www.alphaxiv.org/) surfaced [A SAT-based Resolution of Lam’s Problem](https://www.alphaxiv.org/abs/2012.04715). Its third-party verification requirement suggested testing whether the recorded model references can be checked without trusting a verifier label. All 18 mismatched references passed the model checker, covering seven distinct models on six inputs. The search browser failed to open the detail page. Direct public retrieval succeeded. We also reviewed the indexed claim in [VP ≠ VNP over every field](https://www.alphaxiv.org/abs/2611.vp-vnp-arithmetic-lower-bounds). Its arithmetic circuit statement supplies no verdict or timing record for the archived Boolean inputs. We deferred that claim and made no inference about P versus NP.
+
 ## December 23, 2026 · 12:00 Berlin review of historical receipts
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat agent project](https://opengoat.com/pnp). Its [overview of verification](https://opengoat.com/pnp/cause) distinguishes submitted work from what the checker has accepted. We tested the corresponding local claim that a rejected witness loses credit. On a copy of the three references for `abd18d3c…`, substituting explicit rejection messages left L22-04’s completion and inclusion flags true. The [independent check](opus-results/2026-12-23-noon-review.md) confirmed the real model and identified the overly broad fallback in the accounting code.

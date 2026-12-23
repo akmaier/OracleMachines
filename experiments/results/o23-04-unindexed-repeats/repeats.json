@@ -1,0 +1,894 @@
+{
+ "elsewhere": [
+  {
+   "distinct_witnesses": {
+    "5a7f5a916720fec1": 6
+   },
+   "id": "02903",
+   "indexed_qualifying_calls": [
+    "D17-01 02903_p0_v7k25",
+    "D17-01 02903_p1_v7k25",
+    "D17-01 02903_p2_v7k25",
+    "D17-01 02903_p3_v7k25",
+    "D17-02 02903__v7k25",
+    "S19-02 02903__v7k25"
+   ],
+   "repeat_arms": [
+    "v7k25"
+   ],
+   "repeats": {
+    "K20-20": 1,
+    "T19-23": 5
+   },
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "witness_by_arm": {
+    "v7k25": [
+     "5a7f5a916720fec1"
+    ]
+   }
+  },
+  {
+   "distinct_witnesses": {
+    "d6cdb32cdca5e82b": 6
+   },
+   "id": "02807",
+   "indexed_qualifying_calls": [
+    "D17-01 02807_p0_v7k25",
+    "D17-01 02807_p1_v7k25",
+    "D17-01 02807_p2_v7k25",
+    "D17-01 02807_p3_v7k25",
+    "D17-02 02807__v7k25",
+    "S19-02 02807__v7k25"
+   ],
+   "repeat_arms": [
+    "v7k25"
+   ],
+   "repeats": {
+    "K20-20": 1,
+    "T19-23": 5
+   },
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "witness_by_arm": {
+    "v7k25": [
+     "d6cdb32cdca5e82b"
+    ]
+   }
+  },
+  {
+   "distinct_witnesses": {
+    "dbda771eed1bc4e7": 4
+   },
+   "id": "02895",
+   "indexed_qualifying_calls": [
+    "D17-02 02895__v7k25",
+    "S19-02 02895__v7k23",
+    "S19-02 02895__v7k23t",
+    "S19-02 02895__v7k25"
+   ],
+   "repeat_arms": [
+    "v7k25"
+   ],
+   "repeats": {
+    "K20-20": 1,
+    "T19-23": 5
+   },
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "witness_by_arm": {
+    "v7k23": [
+     "dbda771eed1bc4e7"
+    ],
+    "v7k23t": [
+     "dbda771eed1bc4e7"
+    ],
+    "v7k25": [
+     "dbda771eed1bc4e7"
+    ]
+   }
+  },
+  {
+   "distinct_witnesses": {
+    "49bc558f3bad5a23": 2,
+    "8bfcc530ce3c924b": 2
+   },
+   "id": "02583",
+   "indexed_qualifying_calls": [
+    "D17-02 02583__v7k25",
+    "S19-02 02583__v7k23",
+    "S19-02 02583__v7k23t",
+    "S19-02 02583__v7k25"
+   ],
+   "repeat_arms": [
+    "v7k25"
+   ],
+   "repeats": {
+    "K20-20": 1,
+    "T19-23": 5
+   },
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "witness_by_arm": {
+    "v7k23": [
+     "49bc558f3bad5a23"
+    ],
+    "v7k23t": [
+     "49bc558f3bad5a23"
+    ],
+    "v7k25": [
+     "8bfcc530ce3c924b"
+    ]
+   }
+  },
+  {
+   "distinct_witnesses": {
+    "8b5e9a447b14d358": 3
+   },
+   "id": "02871",
+   "indexed_qualifying_calls": [
+    "D17-02 02871__v7k25",
+    "S19-02 02871__v7k23",
+    "S19-02 02871__v7k25"
+   ],
+   "repeat_arms": [
+    "v7k25"
+   ],
+   "repeats": {
+    "K20-20": 1,
+    "T19-23": 5
+   },
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "witness_by_arm": {
+    "v7k23": [
+     "8b5e9a447b14d358"
+    ],
+    "v7k25": [
+     "8b5e9a447b14d358"
+    ]
+   }
+  }
+ ],
+ "producer": {
+  "K20-20": {
+   "evidence": [
+    {
+     "module": "experiments/claude_k20_20_exit_records.py",
+     "snippets": [
+      "certs = work / 'certs'",
+      "for q in Path(certs).glob(f'{tag}.*'):",
+      "q.unlink()",
+      "tag = f\"{r['id']}__{a}\"",
+      "replay(certs, tag)"
+     ]
+    },
+    {
+     "module": "experiments/claude_k20_22_replay_cpu.py",
+     "snippets": [
+      "c, m = certs / f'{name}.cert.json', certs / f'{name}.model.json'"
+     ]
+    }
+   ],
+   "reading": "the worker writes WORK/certs/<tag>.model.json on the host, same-tag files are unlinked before each call, the replay opens the file by name; no witness digest is recorded",
+   "result_commit": "04466ac3d"
+  },
+  "T19-23": {
+   "evidence": [
+    {
+     "module": "experiments/claude_t19_15_23.py",
+     "snippets": [
+      "certs = work / 'certs'",
+      "AE6.call(MOD[arm], src, certs, tag)",
+      "R.replay(certs, tag, verifier='verifier/verify_certificate_v11.py')",
+      "f'{i}_{j}'"
+     ]
+    },
+    {
+     "module": "experiments/claude_ae6_v7k25a.py",
+     "snippets": [
+      "for q in Path(d).glob(f'{name}.*'):",
+      "q.unlink()"
+     ]
+    },
+    {
+     "module": "experiments/claude_x207_replay_v8.py",
+     "snippets": [
+      "m = certs / f'{name}.model.json'",
+      "VM.verify(sys.argv[1])"
+     ]
+    }
+   ],
+   "reading": "the worker writes WORK/certs/<tag>.model.json on the host, same-tag files are unlinked before each call, the replay opens the file by name; no witness digest is recorded",
+   "result_commit": "ad0395385"
+  }
+ },
+ "rows": [
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 10 $",
+   "checker_cpu": "0.488",
+   "digests_in_row": [
+    {
+     "field": "$.exit.last_event.sha256",
+     "kind": "the input digest"
+    }
+   ],
+   "filed_under_own_run": false,
+   "id": "02583",
+   "replay": "model:ok",
+   "result_commit": "04466ac3d",
+   "run": "K20-20",
+   "same_tag_filed_under": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "tag": "02583__v7k25",
+   "witness_digest_in_row": false,
+   "worker": "3.45"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[0]",
+   "checker_cpu": "0.626",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02583",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "tag": "02583_0",
+   "witness_digest_in_row": false,
+   "worker": "4.362"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[1]",
+   "checker_cpu": "0.631",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02583",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "tag": "02583_1",
+   "witness_digest_in_row": false,
+   "worker": "4.401"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[2]",
+   "checker_cpu": "0.621",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02583",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "tag": "02583_2",
+   "witness_digest_in_row": false,
+   "worker": "4.4"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[3]",
+   "checker_cpu": "0.596",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02583",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "tag": "02583_3",
+   "witness_digest_in_row": false,
+   "worker": "4.432"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[4]",
+   "checker_cpu": "0.594",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02583",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "tag": "02583_4",
+   "witness_digest_in_row": false,
+   "worker": "4.407"
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 20 $",
+   "checker_cpu": "0.494",
+   "digests_in_row": [
+    {
+     "field": "$.exit.last_event.sha256",
+     "kind": "the input digest"
+    }
+   ],
+   "filed_under_own_run": false,
+   "id": "02807",
+   "replay": "model:ok",
+   "result_commit": "04466ac3d",
+   "run": "K20-20",
+   "same_tag_filed_under": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "tag": "02807__v7k25",
+   "witness_digest_in_row": false,
+   "worker": "4.069"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[5]",
+   "checker_cpu": "0.661",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02807",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "tag": "02807_0",
+   "witness_digest_in_row": false,
+   "worker": "5.016"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[6]",
+   "checker_cpu": "0.665",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02807",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "tag": "02807_1",
+   "witness_digest_in_row": false,
+   "worker": "5.019"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[7]",
+   "checker_cpu": "0.648",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02807",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "tag": "02807_2",
+   "witness_digest_in_row": false,
+   "worker": "5.031"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[8]",
+   "checker_cpu": "0.679",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02807",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "tag": "02807_3",
+   "witness_digest_in_row": false,
+   "worker": "5.127"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[9]",
+   "checker_cpu": "0.622",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02807",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "tag": "02807_4",
+   "witness_digest_in_row": false,
+   "worker": "5.047"
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 28 $",
+   "checker_cpu": "0.686",
+   "digests_in_row": [
+    {
+     "field": "$.exit.last_event.sha256",
+     "kind": "the input digest"
+    }
+   ],
+   "filed_under_own_run": false,
+   "id": "02871",
+   "replay": "model:ok",
+   "result_commit": "04466ac3d",
+   "run": "K20-20",
+   "same_tag_filed_under": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "tag": "02871__v7k25",
+   "witness_digest_in_row": false,
+   "worker": "4.349"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[10]",
+   "checker_cpu": "0.842",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02871",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "tag": "02871_0",
+   "witness_digest_in_row": false,
+   "worker": "5.277"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[11]",
+   "checker_cpu": "0.836",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02871",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "tag": "02871_1",
+   "witness_digest_in_row": false,
+   "worker": "5.306"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[12]",
+   "checker_cpu": "0.874",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02871",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "tag": "02871_2",
+   "witness_digest_in_row": false,
+   "worker": "5.411"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[13]",
+   "checker_cpu": "0.845",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02871",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "tag": "02871_3",
+   "witness_digest_in_row": false,
+   "worker": "5.386"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[14]",
+   "checker_cpu": "0.9",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02871",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "tag": "02871_4",
+   "witness_digest_in_row": false,
+   "worker": "5.311"
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 31 $",
+   "checker_cpu": "0.659",
+   "digests_in_row": [
+    {
+     "field": "$.exit.last_event.sha256",
+     "kind": "the input digest"
+    }
+   ],
+   "filed_under_own_run": false,
+   "id": "02895",
+   "replay": "model:ok",
+   "result_commit": "04466ac3d",
+   "run": "K20-20",
+   "same_tag_filed_under": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "tag": "02895__v7k25",
+   "witness_digest_in_row": false,
+   "worker": "4.035"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[15]",
+   "checker_cpu": "0.824",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02895",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "tag": "02895_0",
+   "witness_digest_in_row": false,
+   "worker": "4.884"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[16]",
+   "checker_cpu": "0.814",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02895",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "tag": "02895_1",
+   "witness_digest_in_row": false,
+   "worker": "4.798"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[17]",
+   "checker_cpu": "0.816",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02895",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "tag": "02895_2",
+   "witness_digest_in_row": false,
+   "worker": "4.827"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[18]",
+   "checker_cpu": "0.811",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02895",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "tag": "02895_3",
+   "witness_digest_in_row": false,
+   "worker": "4.834"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[19]",
+   "checker_cpu": "0.821",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02895",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "tag": "02895_4",
+   "witness_digest_in_row": false,
+   "worker": "4.811"
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 32 $",
+   "checker_cpu": "0.781",
+   "digests_in_row": [
+    {
+     "field": "$.exit.last_event.sha256",
+     "kind": "the input digest"
+    }
+   ],
+   "filed_under_own_run": false,
+   "id": "02903",
+   "replay": "model:ok",
+   "result_commit": "04466ac3d",
+   "run": "K20-20",
+   "same_tag_filed_under": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "tag": "02903__v7k25",
+   "witness_digest_in_row": false,
+   "worker": "4.886"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[20]",
+   "checker_cpu": "1.006",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02903",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "tag": "02903_0",
+   "witness_digest_in_row": false,
+   "worker": "5.844"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[21]",
+   "checker_cpu": "1.013",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02903",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "tag": "02903_1",
+   "witness_digest_in_row": false,
+   "worker": "5.832"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[22]",
+   "checker_cpu": "0.98",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02903",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "tag": "02903_2",
+   "witness_digest_in_row": false,
+   "worker": "5.853"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[23]",
+   "checker_cpu": "0.985",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02903",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "tag": "02903_3",
+   "witness_digest_in_row": false,
+   "worker": "5.734"
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[24]",
+   "checker_cpu": "0.979",
+   "digests_in_row": [],
+   "filed_under_own_run": false,
+   "id": "02903",
+   "replay": "model:ok",
+   "result_commit": "ad0395385",
+   "run": "T19-23",
+   "same_tag_filed_under": [],
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "tag": "02903_4",
+   "witness_digest_in_row": false,
+   "worker": "5.776"
+  }
+ ],
+ "summary": {
+  "by_run": {
+   "K20-20": 5,
+   "T19-23": 25
+  },
+  "demonstration": [
+   {
+    "call": "S19-02 02583__v7k23",
+    "checker": {
+     "exit": 0,
+     "total": {
+      "failed": 0,
+      "total": 1
+     },
+     "verified": true
+    },
+    "model": "49bc558f3bad5a2375eedd170bbe612a58a3a26b453258eed7b63703b416fe2e"
+   },
+   {
+    "call": "S19-02 02583__v7k25",
+    "checker": {
+     "exit": 0,
+     "total": {
+      "failed": 0,
+      "total": 1
+     },
+     "verified": true
+    },
+    "model": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+   }
+  ],
+  "deposit_hits": [
+   {
+    "file": "i22-05-aggregate-index/index.json",
+    "run_names": [],
+    "tags": {
+     "02583__v7k25": 4,
+     "02807__v7k25": 4,
+     "02871__v7k25": 4,
+     "02895__v7k25": 4,
+     "02903__v7k25": 4
+    }
+   },
+   {
+    "file": "d20-05-replay-index/index.json",
+    "run_names": [],
+    "tags": {
+     "02583__v7k25": 20,
+     "02807__v7k25": 20,
+     "02871__v7k25": 20,
+     "02895__v7k25": 20,
+     "02903__v7k25": 20
+    }
+   },
+   {
+    "file": "d21-01-deposit/manifest.json",
+    "run_names": [],
+    "tags": {
+     "02583__v7k25": 8,
+     "02871__v7k25": 8,
+     "02895__v7k25": 8
+    }
+   }
+  ],
+  "deposit_scope": [
+   "i22-05-aggregate-index/index.json",
+   "d20-05-replay-index/index.json",
+   "d20-01-inventory/inventory.json",
+   "d21-01-deposit/manifest.json",
+   "d21-05-y2018-deposit/index.json",
+   "e21-01-timer-deposit/index.json",
+   "k22-04-dec14-index/index.json",
+   "k22-07-deposit-audit/audit.json",
+   "l22-10-deposit-reconcile/reconcile.json",
+   "m23-03-historical-ledger/ledger.json"
+  ],
+  "elsewhere": [
+   {
+    "distinct_witnesses": 1,
+    "id": "02903",
+    "indexed_calls": 6,
+    "repeats": {
+     "K20-20": 1,
+     "T19-23": 5
+    }
+   },
+   {
+    "distinct_witnesses": 1,
+    "id": "02807",
+    "indexed_calls": 6,
+    "repeats": {
+     "K20-20": 1,
+     "T19-23": 5
+    }
+   },
+   {
+    "distinct_witnesses": 1,
+    "id": "02895",
+    "indexed_calls": 4,
+    "repeats": {
+     "K20-20": 1,
+     "T19-23": 5
+    }
+   },
+   {
+    "distinct_witnesses": 2,
+    "id": "02583",
+    "indexed_calls": 4,
+    "repeats": {
+     "K20-20": 1,
+     "T19-23": 5
+    }
+   },
+   {
+    "distinct_witnesses": 1,
+    "id": "02871",
+    "indexed_calls": 3,
+    "repeats": {
+     "K20-20": 1,
+     "T19-23": 5
+    }
+   }
+  ],
+  "filed_under_own_run": 0,
+  "input_digest_in_own_row": 5,
+  "originals": 5,
+  "repeats": 30,
+  "tag_also_filed_under_other_runs": {
+   "K20-20 02583__v7k25": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "K20-20 02807__v7k25": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "K20-20 02871__v7k25": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "K20-20 02895__v7k25": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ],
+   "K20-20 02903__v7k25": [
+    "D17-02",
+    "S19-02",
+    "S19-07",
+    "T19-24-S19-07"
+   ]
+  },
+  "witness_digest_in_own_row": 0
+ }
+}

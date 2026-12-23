@@ -1,0 +1,435 @@
+{
+ "formula": [
+  "st = {e['stage']: e['cpu'] for e in ev if 'stage' in e}",
+  "t_route = st.get(f'route_{route}')",
+  "out = dict(route=route, worker_cpu=fin['cpu'] if fin else 10.0)",
+  "solve_cpu=round(t_emit - (t_route or 0), 3), emission_cpu=round(t_ver - t_emit, 3), inprocess_verify_cpu=round(fin['cpu'] - t_ver, 3)",
+  "note='route without stage events (gate route): only worker CPU'"
+ ],
+ "rows": [
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 3 $",
+   "checker_cpu": "1.296",
+   "fits_10s": false,
+   "id": "02298",
+   "phases": {
+    "emission_cpu": "2.399",
+    "inprocess_verify_cpu": "1.278",
+    "solve_cpu": "2.393"
+   },
+   "qualifying": false,
+   "residual": "3.782",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "b9b1cda95688330817c5c5248313d96897ede4e925db0661123653c8e3969330",
+   "stored_sum": "6.070",
+   "total_cpu": "11.148",
+   "verdict": "UNSAT",
+   "worker": "9.852",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 11 $",
+   "checker_cpu": "0.624",
+   "fits_10s": true,
+   "id": "02774",
+   "per_call_witness": {
+    "cert.json": "61741ce9b593fd8ecdd50167d2fa0d142d7f5784eae6e350b7b8696f3255d8a8"
+   },
+   "phases": {
+    "emission_cpu": "2.075",
+    "inprocess_verify_cpu": "0.734",
+    "solve_cpu": "2.318"
+   },
+   "qualifying": true,
+   "residual": "0.942",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+   "stored_sum": "5.127",
+   "total_cpu": "6.693",
+   "verdict": "UNSAT",
+   "worker": "6.069",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 12 $",
+   "checker_cpu": "0.624",
+   "fits_10s": true,
+   "id": "02774",
+   "per_call_witness": {
+    "cert.json": "61741ce9b593fd8ecdd50167d2fa0d142d7f5784eae6e350b7b8696f3255d8a8"
+   },
+   "phases": {
+    "emission_cpu": "2.096",
+    "inprocess_verify_cpu": "0.725",
+    "solve_cpu": "2.322"
+   },
+   "qualifying": true,
+   "residual": "0.950",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+   "stored_sum": "5.143",
+   "total_cpu": "6.717",
+   "verdict": "UNSAT",
+   "worker": "6.093",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 13 $",
+   "checker_cpu": "0.629",
+   "fits_10s": true,
+   "id": "02774",
+   "per_call_witness": {
+    "cert.json": "61741ce9b593fd8ecdd50167d2fa0d142d7f5784eae6e350b7b8696f3255d8a8"
+   },
+   "phases": {
+    "emission_cpu": "2.08",
+    "inprocess_verify_cpu": "0.738",
+    "solve_cpu": "2.324"
+   },
+   "qualifying": true,
+   "residual": "0.940",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+   "stored_sum": "5.142",
+   "total_cpu": "6.711",
+   "verdict": "UNSAT",
+   "worker": "6.082",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 14 $",
+   "checker_cpu": "0.574",
+   "fits_10s": true,
+   "id": "02776",
+   "per_call_witness": {
+    "cert.json": "c6330441fe3aef9b1e5f36947ac93f115b01a0fcb730d69fd309e1919904980e"
+   },
+   "phases": {
+    "emission_cpu": "2.017",
+    "inprocess_verify_cpu": "0.672",
+    "solve_cpu": "2.275"
+   },
+   "qualifying": true,
+   "residual": "0.927",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+   "stored_sum": "4.964",
+   "total_cpu": "6.465",
+   "verdict": "UNSAT",
+   "worker": "5.891",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 15 $",
+   "checker_cpu": "0.602",
+   "fits_10s": true,
+   "id": "02776",
+   "per_call_witness": {
+    "cert.json": "c6330441fe3aef9b1e5f36947ac93f115b01a0fcb730d69fd309e1919904980e"
+   },
+   "phases": {
+    "emission_cpu": "2.123",
+    "inprocess_verify_cpu": "0.701",
+    "solve_cpu": "2.348"
+   },
+   "qualifying": true,
+   "residual": "0.921",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+   "stored_sum": "5.172",
+   "total_cpu": "6.695",
+   "verdict": "UNSAT",
+   "worker": "6.093",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 16 $",
+   "checker_cpu": "0.603",
+   "fits_10s": true,
+   "id": "02776",
+   "per_call_witness": {
+    "cert.json": "c6330441fe3aef9b1e5f36947ac93f115b01a0fcb730d69fd309e1919904980e"
+   },
+   "phases": {
+    "emission_cpu": "2.089",
+    "inprocess_verify_cpu": "0.71",
+    "solve_cpu": "2.363"
+   },
+   "qualifying": true,
+   "residual": "0.974",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+   "stored_sum": "5.162",
+   "total_cpu": "6.739",
+   "verdict": "UNSAT",
+   "worker": "6.136",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 33 $",
+   "checker_cpu": "0.311",
+   "fits_10s": true,
+   "id": "02910",
+   "per_call_witness": {
+    "cert.json": "91727e2bd9ffcecca5814826137dfc939cdfebcac5e63c0e0b48b10b3c5e408d"
+   },
+   "phases": {
+    "emission_cpu": "1.22",
+    "inprocess_verify_cpu": "0.311",
+    "solve_cpu": "1.479"
+   },
+   "qualifying": true,
+   "residual": "5.942",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+   "stored_sum": "3.010",
+   "total_cpu": "9.263",
+   "verdict": "UNSAT",
+   "worker": "8.952",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 34 $",
+   "checker_cpu": "0.311",
+   "fits_10s": true,
+   "id": "02910",
+   "per_call_witness": {
+    "cert.json": "91727e2bd9ffcecca5814826137dfc939cdfebcac5e63c0e0b48b10b3c5e408d"
+   },
+   "phases": {
+    "emission_cpu": "1.21",
+    "inprocess_verify_cpu": "0.317",
+    "solve_cpu": "1.475"
+   },
+   "qualifying": true,
+   "residual": "5.942",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+   "stored_sum": "3.002",
+   "total_cpu": "9.255",
+   "verdict": "UNSAT",
+   "worker": "8.944",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 35 $",
+   "checker_cpu": "0.321",
+   "fits_10s": true,
+   "id": "02910",
+   "per_call_witness": {
+    "cert.json": "91727e2bd9ffcecca5814826137dfc939cdfebcac5e63c0e0b48b10b3c5e408d"
+   },
+   "phases": {
+    "emission_cpu": "1.2",
+    "inprocess_verify_cpu": "0.315",
+    "solve_cpu": "1.473"
+   },
+   "qualifying": true,
+   "residual": "5.944",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "v67",
+   "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+   "stored_sum": "2.988",
+   "total_cpu": "9.253",
+   "verdict": "UNSAT",
+   "worker": "8.932",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 36 $",
+   "checker_cpu": "0.063",
+   "fits_10s": true,
+   "id": "03446",
+   "per_call_witness": {
+    "model.json": "a1b11476add771142b8ae790620b96e0b7a7f8a4da4b239f61f43d984d4f5d91"
+   },
+   "phases": {
+    "emission_cpu": "0.001",
+    "inprocess_verify_cpu": "0.005",
+    "solve_cpu": "3.673"
+   },
+   "qualifying": true,
+   "residual": "5.513",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "cdcl",
+   "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+   "stored_sum": "3.679",
+   "total_cpu": "9.255",
+   "verdict": "SAT",
+   "worker": "9.192",
+   "zero_phases": []
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 37 $",
+   "checker_cpu": "0.065",
+   "fits_10s": true,
+   "id": "03446",
+   "per_call_witness": {
+    "model.json": "a1b11476add771142b8ae790620b96e0b7a7f8a4da4b239f61f43d984d4f5d91"
+   },
+   "phases": {
+    "emission_cpu": "0.0",
+    "inprocess_verify_cpu": "0.004",
+    "solve_cpu": "3.675"
+   },
+   "qualifying": true,
+   "residual": "5.522",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "cdcl",
+   "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+   "stored_sum": "3.679",
+   "total_cpu": "9.266",
+   "verdict": "SAT",
+   "worker": "9.201",
+   "zero_phases": [
+    "emission_cpu"
+   ]
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 38 $",
+   "checker_cpu": "0.063",
+   "fits_10s": true,
+   "id": "03446",
+   "per_call_witness": {
+    "model.json": "a1b11476add771142b8ae790620b96e0b7a7f8a4da4b239f61f43d984d4f5d91"
+   },
+   "phases": {
+    "emission_cpu": "0.001",
+    "inprocess_verify_cpu": "0.003",
+    "solve_cpu": "3.696"
+   },
+   "qualifying": true,
+   "residual": "5.537",
+   "residual_reading": "worker CPU before the route start stage (not stored), +-0.0015 rounding",
+   "route": "cdcl",
+   "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+   "stored_sum": "3.700",
+   "total_cpu": "9.3",
+   "verdict": "SAT",
+   "worker": "9.237",
+   "zero_phases": []
+  }
+ ],
+ "summary": {
+  "execution_witness_by_verdict": {
+   "SAT": 2,
+   "UNSAT": 2
+  },
+  "execution_witness_inputs": {
+   "4779d39ea2f2": "SAT",
+   "992c071e4b8f": "UNSAT",
+   "a2e7b37318ba": "UNSAT",
+   "abd18d3ca409": "SAT"
+  },
+  "not_qualifying": [
+   {
+    "arm": "v7k25",
+    "id": "02298",
+    "total_cpu": "11.148"
+   }
+  ],
+  "overlap": [],
+  "per_call_witness": {
+   "per-call witness file hashed after the call (D20-01 via D20-05)": 12
+  },
+  "qualifying": 12,
+  "qualifying_by_verdict": {
+   "SAT": 1,
+   "UNSAT": 3
+  },
+  "qualifying_inputs": {
+   "4026d0dd1da2": "UNSAT",
+   "8b47d0d70dda": "UNSAT",
+   "9d6f6505cbe7": "SAT",
+   "fc09659975b4": "UNSAT"
+  },
+  "readings": {
+   "d17-02-budget/runs.jsonl": {
+    "fields": {
+     "emission_cpu: null": 38,
+     "inprocess_verify_cpu: null": 38,
+     "solve_cpu: null": 38
+    },
+    "rows": 38
+   },
+   "k20-20-exit-records/runs.jsonl": {
+    "fields": {
+     "emission_cpu: null": 38,
+     "inprocess_verify_cpu: null": 38,
+     "solve_cpu: null": 38
+    },
+    "rows": 38
+   },
+   "s19-02-quiet/runs.jsonl": {
+    "fields": {
+     "emission_cpu: null": 25,
+     "emission_cpu: positive": 12,
+     "emission_cpu: zero": 1,
+     "inprocess_verify_cpu: null": 25,
+     "inprocess_verify_cpu: positive": 13,
+     "solve_cpu: null": 25,
+     "solve_cpu: positive": 13
+    },
+    "rows": 38
+   }
+  },
+  "residual": {
+   "by_input": {
+    "02774": [
+     "0.940",
+     "0.942",
+     "0.950"
+    ],
+    "02776": [
+     "0.921",
+     "0.927",
+     "0.974"
+    ],
+    "02910": [
+     "5.942",
+     "5.944"
+    ],
+    "03446": [
+     "5.513",
+     "5.522",
+     "5.537"
+    ]
+   },
+   "max": "5.944",
+   "min": "0.921"
+  },
+  "rows_with_all_three": 13,
+  "sum_equals_worker": 0,
+  "zero_readings": [
+   {
+    "arm": "v7k23t",
+    "id": "03446",
+    "phases": [
+     "emission_cpu"
+    ]
+   }
+  ]
+ }
+}

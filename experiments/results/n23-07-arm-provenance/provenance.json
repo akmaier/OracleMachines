@@ -1,0 +1,1080 @@
+{
+ "summary": {
+  "pin": "ee1cb1eceb6acfd74f6adc1bf145d6aae09e5282",
+  "records": 26,
+  "arms": 42,
+  "files": 19,
+  "provenance": {
+   "documented execution": 40,
+   "documented copy": 1,
+   "documented copy (result only, no CPU)": 1
+  },
+  "by_input": {
+   "02186": {
+    "documented execution": 1
+   },
+   "02535": {
+    "documented execution": 30,
+    "documented copy": 1,
+    "documented copy (result only, no CPU)": 1
+   },
+   "03116": {
+    "documented execution": 5
+   },
+   "03201": {
+    "documented execution": 2
+   },
+   "03231": {
+    "documented execution": 2
+   }
+  },
+  "m23_09_vs_code": {
+   "copy / documented copy": 1,
+   "independent execution / documented execution": 40,
+   "no CPU reading (cannot be told apart) / documented copy (result only, no CPU)": 1
+  },
+  "m23_09_rule_recomputed_equals_stored": true,
+  "relabelled_keys": {
+   "x238-v7k18a/b/w6/run.jsonl": {
+    "v7k18a": "experiments.claude_x238b_v7k18b"
+   },
+   "x232-bubble-pre/w6/run.jsonl": {
+    "v7k18a": "experiments.claude_x232_bubble_pre",
+    "v7k17": "experiments.claude_x240_v7k19"
+   },
+   "x248-gate-slice/w6/run.jsonl": {
+    "v7k18a": "experiments.claude_x248_gate_slice",
+    "v7k17": "experiments.claude_x247_v7k21b"
+   },
+   "x255-canon-shape-first/w6/run.jsonl": {
+    "v7k18a": "experiments.claude_x255_canon_shape_first",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   },
+   "x260-lazy-split/w6/run.jsonl": {
+    "v7k18a": "experiments.claude_x260_lazy_split",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   }
+  },
+  "x238_link": {
+   "copy": {
+    "record": 2,
+    "file": "d21-10-x251-misses/run.json",
+    "at": "$.rows[13]",
+    "w6_id": "02535",
+    "commit": "2026-12-21T16:16:13+01:00",
+    "arm": "x238_v7k18a",
+    "cpu": 9.987,
+    "result": "certified (correct)",
+    "m23_09": "copy",
+    "provenance": "documented copy",
+    "detail": "copied from x238-v7k18a/w6/run.jsonl v7k18a (source cpu 9.987)",
+    "m23_09_rule_recomputed": "copy"
+   },
+   "producer": {
+    "producer": "experiments/claude_d21_10_x251_misses.py",
+    "runner": null,
+    "cls": "documented copy",
+    "evidence": {
+     "experiments/claude_d21_10_x251_misses.py": {
+      "jl('x238-v7k18a/w6/run.jsonl')": true,
+      "x238_v7k18a_cpu=x238[i]['v7k18a']['cpu']": true
+     }
+    },
+    "relabel": null,
+    "first_commit": "2b5941dca 2026-12-21",
+    "starts_workers": false
+   }
+  },
+  "x238_a_vs_b": [
+   {
+    "arm": "v7k17",
+    "file": "x238-v7k18a/b/w6/run.jsonl",
+    "cpu": 9.771,
+    "detail": "worker reported its own CPU"
+   },
+   {
+    "arm": "v7k18a",
+    "file": "x238-v7k18a/b/w6/run.jsonl",
+    "cpu": 9.805,
+    "detail": "worker experiments.claude_x238b_v7k18b (key 'v7k18a' inherited from X238's runner)"
+   },
+   {
+    "arm": "v7k17",
+    "file": "x238-v7k18a/w6/run.jsonl",
+    "cpu": 9.675,
+    "detail": "worker reported its own CPU"
+   },
+   {
+    "arm": "v7k18a",
+    "file": "x238-v7k18a/w6/run.jsonl",
+    "cpu": 9.987,
+    "detail": "worker reported its own CPU"
+   }
+  ],
+  "near_equal_independent": [
+   [
+    "aa1-w6-transfer/run.jsonl",
+    "v7",
+    8.563
+   ],
+   [
+    "aa1-w6-transfer/run.jsonl",
+    "v7j",
+    8.562
+   ],
+   [
+    "x149-v7k-w6/run.jsonl",
+    "v7j",
+    8.579
+   ],
+   [
+    "x149-v7k-w6/run.jsonl",
+    "v7k",
+    8.578
+   ]
+  ],
+  "controls": [
+   {
+    "control": "equal-time independent records: X149 v7k set to 9.987 (X238 v7k18a)",
+    "targets": [
+     {
+      "file": "d21-10-x251-misses/run.json",
+      "arm": "x238_v7k18a",
+      "cpu": 9.987,
+      "provenance": "documented copy",
+      "cpu_rule": "copy"
+     },
+     {
+      "file": "x149-v7k-w6/run.jsonl",
+      "arm": "v7k",
+      "cpu": 9.987,
+      "provenance": "documented execution",
+      "cpu_rule": "independent execution"
+     },
+     {
+      "file": "x238-v7k18a/w6/run.jsonl",
+      "arm": "v7k18a",
+      "cpu": 9.987,
+      "provenance": "documented execution",
+      "cpu_rule": "copy"
+     }
+    ],
+    "provenance_changed": []
+   },
+   {
+    "control": "rounded copy: D21-10 x238_v7k18a written as 9.99",
+    "targets": [
+     {
+      "file": "d21-10-x251-misses/run.json",
+      "arm": "x238_v7k18a",
+      "cpu": 9.99,
+      "provenance": "documented copy, value differs from source",
+      "cpu_rule": "independent execution"
+     },
+     {
+      "file": "x238-v7k18a/w6/run.jsonl",
+      "arm": "v7k18a",
+      "cpu": 9.987,
+      "provenance": "documented execution",
+      "cpu_rule": "independent execution"
+     }
+    ],
+    "provenance_changed": [
+     {
+      "file": "d21-10-x251-misses/run.json",
+      "arm": "x238_v7k18a",
+      "provenance": "documented copy, value differs from source"
+     }
+    ]
+   }
+  ]
+ },
+ "producers": {
+  "ab8-complement/run.jsonl": {
+   "producer": "experiments/claude_ab8_complement.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_ab8_complement.py": {
+     "'experiments.claude_ab8_complement', 'one'": true,
+     "ThreadPoolExecutor": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "2dbad9f32 2026-12-14",
+   "starts_workers": true
+  },
+  "x1-one-clock/run.jsonl": {
+   "producer": "experiments/claude_x1_one_clock.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x1_one_clock.py": {
+     "'experiments.claude_x1_one_clock', 'one'": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "a2efe4f84 2026-12-10",
+   "starts_workers": true
+  },
+  "y4-complement/run.jsonl": {
+   "producer": "experiments/claude_y4_complement.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_y4_complement.py": {
+     "'experiments.claude_y4_complement', 'one'": true,
+     "def call(arm, cnf_path, d)": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "de9efbfd6 2026-12-13",
+   "starts_workers": true
+  },
+  "aa1-w6-transfer/run.jsonl": {
+   "producer": "experiments/claude_aa1_w6_transfer.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_aa1_w6_transfer.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "d630c15a3 2026-12-13",
+   "starts_workers": true
+  },
+  "x149-v7k-w6/run.jsonl": {
+   "producer": "experiments/claude_x149_v7k_w6.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x149_v7k_w6.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "4b259bccf 2026-12-13",
+   "starts_workers": true
+  },
+  "x171-v7k10-w6/run.jsonl": {
+   "producer": "experiments/claude_x171_v7k10_w6.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x171_v7k10_w6.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "e4d2e94a7 2026-12-14",
+   "starts_workers": true
+  },
+  "x175-v7k11/w6/run.jsonl": {
+   "producer": "experiments/claude_x175_w6.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x175_w6.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "f88c2ac4d 2026-12-14",
+   "starts_workers": true
+  },
+  "x191-tree-decline/run.jsonl": {
+   "producer": "experiments/claude_x191_tree_decline.py",
+   "runner": "experiments/claude_x125_policy_v7i.py",
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x191_tree_decline.py": {
+     "V7J.call_full(": true
+    },
+    "experiments/claude_x125_policy_v7i.py": {
+     "subprocess.run(": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "db8b2f003 2026-12-14",
+   "starts_workers": true
+  },
+  "x194-w6/run.jsonl": {
+   "producer": "experiments/claude_x194_w6.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x194_w6.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "b3d1fb8cc 2026-12-14",
+   "starts_workers": true
+  },
+  "x201-v7k12/w6/run.jsonl": {
+   "producer": "experiments/claude_x201_w6.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x201_w6.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "ad69692ca 2026-12-14",
+   "starts_workers": true
+  },
+  "x214-v7k14/w6/run.jsonl": {
+   "producer": "experiments/claude_x214_w6.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x214_w6.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "536e1222f 2026-12-15",
+   "starts_workers": true
+  },
+  "x238-v7k18a/w6/run.jsonl": {
+   "producer": "experiments/claude_x238_w6.py",
+   "runner": null,
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x238_w6.py": {
+     "subprocess.run([sys.executable": true,
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "b9cb4124a 2026-12-15",
+   "starts_workers": true
+  },
+  "x238-v7k18a/b/w6/run.jsonl": {
+   "producer": "experiments/claude_x238b_v7k18b.py",
+   "runner": "experiments/claude_x238_w6.py",
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x238b_v7k18b.py": {
+     "W.ARMS['v7k18a'] = 'experiments.claude_x238b_v7k18b'": true,
+     "W.OUT = Path('experiments/results/x238-v7k18a/b/w6')": true
+    },
+    "experiments/claude_x238_w6.py": {
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": {
+    "v7k18a": "experiments.claude_x238b_v7k18b"
+   },
+   "first_commit": "8e55ad896 2026-12-15",
+   "starts_workers": true
+  },
+  "x232-bubble-pre/w6/run.jsonl": {
+   "producer": "experiments/claude_x232_bubble_pre.py",
+   "runner": "experiments/claude_x238_w6.py",
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x232_bubble_pre.py": {
+     "'v7k18a': 'experiments.claude_x232_bubble_pre'": true,
+     "'v7k17': 'experiments.claude_x240_v7k19'": true,
+     "W.OUT = Path('experiments/results/x232-bubble-pre/w6')": true
+    },
+    "experiments/claude_x238_w6.py": {
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": {
+    "v7k18a": "experiments.claude_x232_bubble_pre",
+    "v7k17": "experiments.claude_x240_v7k19"
+   },
+   "first_commit": "c22f96287 2026-12-15",
+   "starts_workers": true
+  },
+  "x248-gate-slice/w6/run.jsonl": {
+   "producer": "experiments/claude_x248_gate_slice.py",
+   "runner": "experiments/claude_x238_w6.py",
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x248_gate_slice.py": {
+     "W.ARMS.update({'v7k18a': 'experiments.claude_x248_gate_slice', 'v7k17': 'experiments.claude_x247_v7k21b'})": true
+    },
+    "experiments/claude_x238_w6.py": {
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": {
+    "v7k18a": "experiments.claude_x248_gate_slice",
+    "v7k17": "experiments.claude_x247_v7k21b"
+   },
+   "first_commit": "c53627e05 2026-12-15",
+   "starts_workers": true
+  },
+  "x255-canon-shape-first/w6/run.jsonl": {
+   "producer": "experiments/claude_x255_canon_shape_first.py",
+   "runner": "experiments/claude_x238_w6.py",
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x255_canon_shape_first.py": {
+     "W.ARMS.update({'v7k18a': 'experiments.claude_x255_canon_shape_first', 'v7k17': 'experiments.claude_x248_gate_slice'})": true
+    },
+    "experiments/claude_x238_w6.py": {
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": {
+    "v7k18a": "experiments.claude_x255_canon_shape_first",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   },
+   "first_commit": "7c54e37a8 2026-12-22",
+   "starts_workers": true
+  },
+  "x260-lazy-split/w6/run.jsonl": {
+   "producer": "experiments/claude_x260_lazy_split.py",
+   "runner": "experiments/claude_x238_w6.py",
+   "cls": "documented execution",
+   "evidence": {
+    "experiments/claude_x260_lazy_split.py": {
+     "W.ARMS.update({'v7k18a': 'experiments.claude_x260_lazy_split', 'v7k17': 'experiments.claude_x248_gate_slice'})": true
+    },
+    "experiments/claude_x238_w6.py": {
+     "cpu=fin['cpu']": true
+    }
+   },
+   "relabel": {
+    "v7k18a": "experiments.claude_x260_lazy_split",
+    "v7k17": "experiments.claude_x248_gate_slice"
+   },
+   "first_commit": "362c15c9e 2026-12-22",
+   "starts_workers": true
+  },
+  "d21-10-x251-misses/run.json": {
+   "producer": "experiments/claude_d21_10_x251_misses.py",
+   "runner": null,
+   "cls": "documented copy",
+   "evidence": {
+    "experiments/claude_d21_10_x251_misses.py": {
+     "jl('x238-v7k18a/w6/run.jsonl')": true,
+     "x238_v7k18a_cpu=x238[i]['v7k18a']['cpu']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "2b5941dca 2026-12-21",
+   "starts_workers": false
+  },
+  "y3-identity-join/x105-joined.jsonl": {
+   "producer": "experiments/claude_y3_identity_join.py",
+   "runner": null,
+   "cls": "documented copy",
+   "evidence": {
+    "experiments/claude_y3_identity_join.py": {
+     "open('experiments/results/x105-policy-v7/run.jsonl')": true,
+     "result=r['x105']['result']": true
+    }
+   },
+   "relabel": null,
+   "first_commit": "618491c39 2026-12-13",
+   "starts_workers": false
+  }
+ },
+ "arms": [
+  {
+   "record": 0,
+   "file": "ab8-complement/run.jsonl",
+   "at": "line 1 $",
+   "w6_id": "02186",
+   "commit": "2026-12-14T15:15:17+01:00",
+   "arm": "cdcl",
+   "cpu": 42.0,
+   "result": "refuted",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 1,
+   "file": "aa1-w6-transfer/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-13T13:51:22+01:00",
+   "arm": "v7",
+   "cpu": 8.563,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 1,
+   "file": "aa1-w6-transfer/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-13T13:51:22+01:00",
+   "arm": "v7j",
+   "cpu": 8.562,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 2,
+   "file": "d21-10-x251-misses/run.json",
+   "at": "$.rows[13]",
+   "w6_id": "02535",
+   "commit": "2026-12-21T16:16:13+01:00",
+   "arm": "x238_v7k18a",
+   "cpu": 9.987,
+   "result": "certified (correct)",
+   "m23_09": "copy",
+   "provenance": "documented copy",
+   "detail": "copied from x238-v7k18a/w6/run.jsonl v7k18a (source cpu 9.987)",
+   "m23_09_rule_recomputed": "copy"
+  },
+  {
+   "record": 3,
+   "file": "x1-one-clock/run.jsonl",
+   "at": "line 127 $",
+   "w6_id": "02535",
+   "commit": "2026-12-10T12:45:54+01:00",
+   "arm": "(record)",
+   "cpu": 8.884,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 4,
+   "file": "x1-one-clock/run.jsonl",
+   "at": "line 128 $",
+   "w6_id": "02535",
+   "commit": "2026-12-10T12:45:54+01:00",
+   "arm": "(record)",
+   "cpu": 8.879,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 5,
+   "file": "x1-one-clock/run.jsonl",
+   "at": "line 129 $",
+   "w6_id": "02535",
+   "commit": "2026-12-10T12:45:54+01:00",
+   "arm": "(record)",
+   "cpu": 2.733,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 6,
+   "file": "x149-v7k-w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-13T19:22:30+01:00",
+   "arm": "v7j",
+   "cpu": 8.579,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 6,
+   "file": "x149-v7k-w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-13T19:22:30+01:00",
+   "arm": "v7k",
+   "cpu": 8.578,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 7,
+   "file": "x171-v7k10-w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T03:21:10+01:00",
+   "arm": "v7j",
+   "cpu": 9.619,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 8,
+   "file": "x175-v7k11/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T05:44:26+01:00",
+   "arm": "v7j",
+   "cpu": 9.725,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 8,
+   "file": "x175-v7k11/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T05:44:26+01:00",
+   "arm": "v7k11",
+   "cpu": 9.945,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 9,
+   "file": "x191-tree-decline/run.jsonl",
+   "at": "line 28 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T18:05:41+01:00",
+   "arm": "v7j",
+   "cpu": 8.612,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 9,
+   "file": "x191-tree-decline/run.jsonl",
+   "at": "line 28 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T18:05:41+01:00",
+   "arm": "v7jf",
+   "cpu": 8.6,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 10,
+   "file": "x194-w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T20:12:16+01:00",
+   "arm": "v7j",
+   "cpu": 8.747,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 10,
+   "file": "x194-w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T20:12:16+01:00",
+   "arm": "v7k11tao",
+   "cpu": 9.831,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 11,
+   "file": "x201-v7k12/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T21:55:21+01:00",
+   "arm": "v7j",
+   "cpu": 8.595,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 11,
+   "file": "x201-v7k12/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-14T21:55:21+01:00",
+   "arm": "v7k12",
+   "cpu": 9.074,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 12,
+   "file": "x214-v7k14/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T02:31:08+01:00",
+   "arm": "v7j",
+   "cpu": 8.758,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 12,
+   "file": "x214-v7k14/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T02:31:08+01:00",
+   "arm": "v7k14",
+   "cpu": 9.717,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 13,
+   "file": "x232-bubble-pre/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T16:29:28+01:00",
+   "arm": "v7k17",
+   "cpu": 9.451,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x240_v7k19 (key 'v7k17' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 13,
+   "file": "x232-bubble-pre/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T16:29:28+01:00",
+   "arm": "v7k18a",
+   "cpu": 9.614,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x232_bubble_pre (key 'v7k18a' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 14,
+   "file": "x238-v7k18a/b/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T13:50:17+01:00",
+   "arm": "v7k17",
+   "cpu": 9.771,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 14,
+   "file": "x238-v7k18a/b/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T13:50:17+01:00",
+   "arm": "v7k18a",
+   "cpu": 9.805,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x238b_v7k18b (key 'v7k18a' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 15,
+   "file": "x238-v7k18a/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T12:02:06+01:00",
+   "arm": "v7k17",
+   "cpu": 9.675,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 15,
+   "file": "x238-v7k18a/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T12:02:06+01:00",
+   "arm": "v7k18a",
+   "cpu": 9.987,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 16,
+   "file": "x248-gate-slice/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T20:42:56+01:00",
+   "arm": "v7k17",
+   "cpu": 9.441,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x247_v7k21b (key 'v7k17' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 16,
+   "file": "x248-gate-slice/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-15T20:42:56+01:00",
+   "arm": "v7k18a",
+   "cpu": 9.511,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x248_gate_slice (key 'v7k18a' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 17,
+   "file": "x255-canon-shape-first/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-22T02:05:09+01:00",
+   "arm": "v7k17",
+   "cpu": 10.014,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x248_gate_slice (key 'v7k17' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 17,
+   "file": "x255-canon-shape-first/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-22T02:05:09+01:00",
+   "arm": "v7k18a",
+   "cpu": 9.92,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x255_canon_shape_first (key 'v7k18a' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 18,
+   "file": "x260-lazy-split/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-22T04:19:08+01:00",
+   "arm": "v7k17",
+   "cpu": 9.689,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x248_gate_slice (key 'v7k17' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 18,
+   "file": "x260-lazy-split/w6/run.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-22T04:19:08+01:00",
+   "arm": "v7k18a",
+   "cpu": 9.683,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker experiments.claude_x260_lazy_split (key 'v7k18a' inherited from X238's runner)",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 19,
+   "file": "y3-identity-join/x105-joined.jsonl",
+   "at": "line 2536 $",
+   "w6_id": "02535",
+   "commit": "2026-12-13T03:57:34+01:00",
+   "arm": "(record)",
+   "cpu": null,
+   "result": "certified",
+   "m23_09": "no CPU reading (cannot be told apart)",
+   "provenance": "documented copy (result only, no CPU)",
+   "detail": "X105 ledger result copied; no CPU field",
+   "m23_09_rule_recomputed": "no CPU reading"
+  },
+  {
+   "record": 20,
+   "file": "ab8-complement/run.jsonl",
+   "at": "line 35 $",
+   "w6_id": "03116",
+   "commit": "2026-12-14T15:15:17+01:00",
+   "arm": "cdcl",
+   "cpu": 6.25,
+   "result": "model",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 20,
+   "file": "ab8-complement/run.jsonl",
+   "at": "line 35 $",
+   "w6_id": "03116",
+   "commit": "2026-12-14T15:15:17+01:00",
+   "arm": "probsat",
+   "cpu": 56.78,
+   "result": "model",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 21,
+   "file": "y4-complement/run.jsonl",
+   "at": "line 39 $",
+   "w6_id": "03116",
+   "commit": "2026-12-13T01:57:40+01:00",
+   "arm": "cdcl",
+   "cpu": 6.893,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 21,
+   "file": "y4-complement/run.jsonl",
+   "at": "line 39 $",
+   "w6_id": "03116",
+   "commit": "2026-12-13T01:57:40+01:00",
+   "arm": "pair",
+   "cpu": 1.398,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 21,
+   "file": "y4-complement/run.jsonl",
+   "at": "line 39 $",
+   "w6_id": "03116",
+   "commit": "2026-12-13T01:57:40+01:00",
+   "arm": "ref",
+   "cpu": 6.675,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 22,
+   "file": "ab8-complement/run.jsonl",
+   "at": "line 41 $",
+   "w6_id": "03201",
+   "commit": "2026-12-14T15:15:17+01:00",
+   "arm": "cdcl",
+   "cpu": 6.02,
+   "result": "refuted",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 23,
+   "file": "y4-complement/run.jsonl",
+   "at": "line 45 $",
+   "w6_id": "03201",
+   "commit": "2026-12-13T01:57:40+01:00",
+   "arm": "ref",
+   "cpu": 18.975,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 24,
+   "file": "ab8-complement/run.jsonl",
+   "at": "line 42 $",
+   "w6_id": "03231",
+   "commit": "2026-12-14T15:15:17+01:00",
+   "arm": "cdcl",
+   "cpu": 6.01,
+   "result": "refuted",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  },
+  {
+   "record": 25,
+   "file": "y4-complement/run.jsonl",
+   "at": "line 46 $",
+   "w6_id": "03231",
+   "commit": "2026-12-13T01:57:40+01:00",
+   "arm": "ref",
+   "cpu": 19.113,
+   "result": "certified",
+   "m23_09": "independent execution",
+   "provenance": "documented execution",
+   "detail": "worker reported its own CPU",
+   "m23_09_rule_recomputed": "independent execution"
+  }
+ ]
+}

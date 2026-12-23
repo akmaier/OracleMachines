@@ -1,0 +1,140 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.py",
+      "sha256": "e36ef4e32490c75fbf71ef8f16fa2060faf5a6a2593dd71794a76dca943e4bbe"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/exports.json",
+      "sha256": "cc54cbac6b9e9f8d2a1594c7ffef80ecd84d54c0a0e11caf518d1666dc94004b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/exports.py",
+      "sha256": "ef29878b1640ee262ad4978ab4112e9dafade60031021c0059a057ca681fa525"
+    },
+    {
+      "path": "research/opus-results/2026-12-23-evening-review.md",
+      "sha256": "2f04d4c01d2e13bf22cda4976ea65c16e8818770734afb22d4010f9148b05be0"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-noon-review/replay.py",
+      "sha256": "5649af175363722b5bd5087b43551088cbfae55641850e4062d4a364377a9059"
+    },
+    {
+      "path": "experiments/results/n23-09-timing-records/records.json",
+      "sha256": "f89c27ffecef3d455d25ddba06a8d67892f08a0c746e40131418216446f24657"
+    },
+    {
+      "path": "experiments/results/n23-01-digest-validation/validation.json",
+      "sha256": "ab9629befa4821bee3239f26f894166bcedeadee5ba83af3790857b2bbe68c9e"
+    },
+    {
+      "path": "experiments/results/n23-05-k20-22-claims/claims.json",
+      "sha256": "4a842b8d70d0d863cf0c5b96a0cad0ae81d5f01f036a6a7e7bda967c1b5ce3da"
+    }
+  ],
+  "experiment_counts": {
+    "control": {
+      "original": {
+        "checked": "ACCEPT",
+        "credited": true,
+        "file_status": "verified file",
+        "fit": true,
+        "rup": "63436762c502ec11e6ff9daca1468d0d5ae15ccd23580b20c883bc2446f76a98"
+      },
+      "substituted": {
+        "checked": "REJECT: lemma not RUP: [1]",
+        "credited": true,
+        "file_status": "verified file",
+        "fit": true,
+        "rup": "791212db760c2d3d315036f08d9b2493128e88481585fe72f7306326b6af1fac"
+      }
+    },
+    "summary": {
+      "all_inputs": {
+        "total": 215,
+        "verdicts": {
+          "SAT": 123,
+          "UNSAT": 92
+        }
+      },
+      "both": {
+        "total": 0,
+        "verdicts": {}
+      },
+      "checked": {
+        "SAT": 147,
+        "UNSAT": 105
+      },
+      "distinct_bundles": 220,
+      "neither": {
+        "total": 207,
+        "verdicts": {
+          "SAT": 120,
+          "UNSAT": 87
+        }
+      },
+      "no_file": [
+        "Y20-18",
+        "02780"
+      ],
+      "no_reference": {
+        "K20-20": 5,
+        "T19-23": 25
+      },
+      "phase_digests": [
+        "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+        "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+        "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+        "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8"
+      ],
+      "phase_inputs": {
+        "total": 4,
+        "verdicts": {
+          "SAT": 1,
+          "UNSAT": 3
+        }
+      },
+      "rows": {
+        "fit": 282,
+        "phase_fields": 12,
+        "sum_only_in_audit": 34,
+        "witness_hash_in_log": 12
+      },
+      "witness_hash_digests": [
+        "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+        "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+        "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+        "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667"
+      ],
+      "witness_hash_inputs": {
+        "total": 4,
+        "verdicts": {
+          "SAT": 2,
+          "UNSAT": 2
+        }
+      }
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical timings from separate runs. Matches for 252 calls cover 215 originals. Thirty repeats have no matching index entry. No qualifying input has both detailed worker phases and an execution-time witness digest. Metadata checks alone credited a substituted proof that failed independent checking.",
+  "pages": 460,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "b083562be2f5383cf8418208c90b04f8cf8257bd",
+  "revised_subsections": [],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    451,
+    452,
+    460
+  ]
+}

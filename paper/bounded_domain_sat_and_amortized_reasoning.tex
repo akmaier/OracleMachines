@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9486ff79}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{b083562b}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24727,6 +24727,55 @@ inputs across runs. Four short times in a separate historical
 log include checking in memory but omit a separate check of the
 written proof. We give those subtotals no additional credit.
 \href{https://github.com/akmaier/OracleMachines/tree/9486ff79/experiments/results/cnf-opus-dec23-afternoon-review}{Reproducible checks on the archived records.}
+
+\subsection{Which timed calls have a witness we can check?}
+
+The 215 inputs above account for 282 calls within the recorded
+budget. For each call we looked up its run and call identifier,
+checked the original input digest and retrieved the associated
+files where available. We then ran the independent checker on
+each retained set of files. The last two columns count distinct
+original inputs with at least one successful check.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Group & Calls within budget & Calls with checked files & SAT inputs & UNSAT inputs \\
+\midrule
+K20-22 & 199 & 199 & 114 & 85 \\
+K20-21 & 12 & 12 & 2 & 2 \\
+Earlier W6 misses & 71 & 41 & 7 & 5 \\
+\midrule
+Total & 282 & 252 & 123 & 92 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 147 model checks and 105 certificate checks passed. Several
+calls left identical files. We counted 220 distinct combinations
+of input and witness digests, including separate proofs where
+required. For the other 30 calls we found no matching entry in
+the index. Each repeats an input with a checked answer from
+another call. We can therefore check an answer for each of the
+215 inputs. We cannot assign the files from one call to another.
+
+Each qualifying row gives worker and checker CPU times. For four
+inputs, the logs also separate solving, writing the result and
+checking it inside the worker. For four different inputs, the
+logs record the witness digest at execution. No input has both
+details. For the remaining 207, neither detail is available.
+Rechecking a later deposit cannot recover a missing measurement.
+
+A control shows why we check the files themselves. On a copy of
+the record for input \texttt{00675}, we replaced the proof with
+the one from \texttt{01846} and changed the recorded digest and
+location to match. The input and certificate stayed fixed.
+The file and timing audits still credited the copy. The independent
+checker accepted the original and rejected the replacement.
+The digest identified the new file correctly. Only the proof
+check established whether it supported this particular answer.
+\href{https://github.com/akmaier/OracleMachines/blob/b083562b/research/opus-results/2026-12-23-evening-review.md}{Review and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/b083562b/experiments/results/cnf-opus-dec23-evening-review}{Call records and replay checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

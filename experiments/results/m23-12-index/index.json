@@ -1,0 +1,717 @@
+{
+ "queue_pin": "a36b89263",
+ "rows": 12,
+ "ready_for_review": 11,
+ "incomplete": [
+  "M23-12"
+ ],
+ "repository_only": [
+  "M23-01",
+  "M23-02",
+  "M23-03",
+  "M23-04",
+  "M23-05",
+  "M23-06",
+  "M23-07",
+  "M23-08",
+  "M23-09",
+  "M23-10",
+  "M23-11"
+ ],
+ "host_only": [],
+ "depends_on_checkout_history": [
+  "M23-02",
+  "M23-06",
+  "M23-08",
+  "M23-09",
+  "M23-11",
+  "M23-12"
+ ],
+ "rerun_not_stated_byte_identical": [
+  "M23-12"
+ ],
+ "all_paths_resolve": true,
+ "unresolved": [
+  [
+   "M23-12",
+   "experiments/claude_m23_12_index.py"
+  ],
+  [
+   "M23-12",
+   "experiments/results/m23-12-index"
+  ]
+ ],
+ "index": [
+  {
+   "id": "M23-01",
+   "producer_revision": [
+    "bd1fac0e0"
+   ],
+   "implicit": {},
+   "reads_git_state": [],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-01-acceptance.md",
+   "modules": [
+    "experiments/claude_m23_01_acceptance.py"
+   ],
+   "results": [
+    "experiments/results/m23-01-acceptance"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_l22_04_selection_reconcile.py",
+    "experiments/results/i22-05-aggregate-index/index.json",
+    "experiments/results/k22-04-dec14-index/index.json",
+    "experiments/results/x251-php-table/w6/run.jsonl"
+   ],
+   "result_commits": [
+    "8ba2ec2eb M23-01: explicit-acceptance audit (309/311 by named protocol, 310/312 by E21-11 code); 17 fixtures"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_01_acceptance     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Recorded results only.** The rule grades what the records say. No witness was re-verified here. The noon review's replay is outside these inputs.",
+    "**Vocabulary is closed.** Any result text not listed in the rule is unrecognised and gets no credit. A new checker's success wording must be added explicitly.",
+    "**Protocol from the record.** The headline uses each ref's named verifier. The E21-11 sensitivity shows the one original that depends on this choice."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-01-acceptance.md": true,
+    "experiments/claude_m23_01_acceptance.py": true,
+    "experiments/results/m23-01-acceptance": true,
+    "experiments/claude_l22_04_selection_reconcile.py": true,
+    "experiments/results/i22-05-aggregate-index/index.json": true,
+    "experiments/results/k22-04-dec14-index/index.json": true,
+    "experiments/results/x251-php-table/w6/run.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-02",
+   "producer_revision": [
+    "8ba2ec2eb"
+   ],
+   "implicit": {
+    "pinned_commits": [
+     "8ba2ec2eb"
+    ],
+    "kinds": [
+     "git archive (clean tree)",
+     "git check-ignore (ignore rules)",
+     "git ls-tree / ls-files",
+     "git rev-parse (records a commit of the checkout)",
+     "git show at a commit",
+     "runs other modules in child processes",
+     "temporary directory"
+    ]
+   },
+   "reads_git_state": [
+    "claude_m23_02_w1_clean.py"
+   ],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-02-w1-clean.md",
+   "modules": [
+    "experiments/claude_m23_02_w1_clean.py"
+   ],
+   "results": [
+    "experiments/results/m23-02-w1-clean"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_l22_07_control_scope.py",
+    "experiments/results/w1-checker-fix"
+   ],
+   "result_commits": [
+    "2f70b32a2 M23-02: W1 controls from a clean checkout (1 intact bound + 15 unbound); ignored-file fixtures"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_02_w1_clean     # about 6 s; a rerun is byte-identical",
+   "limitations": [
+    "**Read tracing covers `open()` and `Path.stat()`.** Reads through `os.stat`, `os.path.exists` or a subprocess would not be seen. `collect()` uses neither.",
+    "**Host files are not evidence.** Their digests are listed but not credited. Restoring the binding needs the pairs committed, or their digests recorded by the producer."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-02-w1-clean.md": true,
+    "experiments/claude_m23_02_w1_clean.py": true,
+    "experiments/results/m23-02-w1-clean": true,
+    "experiments/claude_l22_07_control_scope.py": true,
+    "experiments/results/w1-checker-fix": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-03",
+   "producer_revision": [
+    "2f70b32a2"
+   ],
+   "implicit": {},
+   "reads_git_state": [],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-03-historical-ledger.md",
+   "modules": [
+    "experiments/claude_m23_03_historical_ledger.py"
+   ],
+   "results": [
+    "experiments/results/m23-03-historical-ledger"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec16-noon",
+    "experiments/results/cnf-opus-dec16-review",
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json",
+    "experiments/results/g22-11-aj5-replication",
+    "experiments/results/l22-04-selection-reconcile/selection.json"
+   ],
+   "result_commits": [
+    "30a923e05 M23-03: ledger of the 54 historical inputs; overlap reconciled both ways"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_03_historical_ledger     # about 2 s; a rerun is byte-identical",
+   "limitations": [
+    "**In-run and archive checks are recorded results.** Nothing was rerun here. The noon review reran the archive and raw-proof checkers.",
+    "**AJ5's own report is not a call record.** Its four bundles are joined to the 54 only by digest."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-03-historical-ledger.md": true,
+    "experiments/claude_m23_03_historical_ledger.py": true,
+    "experiments/results/m23-03-historical-ledger": true,
+    "experiments/results/cnf-opus-dec16-noon": true,
+    "experiments/results/cnf-opus-dec16-review": true,
+    "experiments/results/cnf-opus-dec22-morning-review/checked.json": true,
+    "experiments/results/g22-11-aj5-replication": true,
+    "experiments/results/l22-04-selection-reconcile/selection.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-04",
+   "producer_revision": [
+    "30a923e05"
+   ],
+   "implicit": {},
+   "reads_git_state": [],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-04-proof-timing-scope.md",
+   "modules": [
+    "experiments/claude_m23_04_proof_timing_scope.py"
+   ],
+   "results": [
+    "experiments/results/m23-04-proof-timing-scope"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_ac1_random_misses.py",
+    "experiments/claude_d17_02_budget.py",
+    "experiments/results/ac1-random-misses/run.jsonl",
+    "experiments/results/cdcl",
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+    "experiments/results/cnf-opus-dec16-noon/random_proofs.py"
+   ],
+   "result_commits": [
+    "45879add4 M23-04: phase scope of the twelve historical proof timings (Dec 16 replay vs AC1)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_04_proof_timing_scope     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**`process_time()`** counts only the calling process. Pool load and the host are not recorded in either log.",
+    "**Statement placement is by source position** within one straight-line function per producer. Code called from those statements (`cdcl`, `check_rup`, `run_slice`) is counted wholly inside the interval that contains it."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-04-proof-timing-scope.md": true,
+    "experiments/claude_m23_04_proof_timing_scope.py": true,
+    "experiments/results/m23-04-proof-timing-scope": true,
+    "experiments/claude_ac1_random_misses.py": true,
+    "experiments/claude_d17_02_budget.py": true,
+    "experiments/results/ac1-random-misses/run.jsonl": true,
+    "experiments/results/cdcl": true,
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl": true,
+    "experiments/results/cnf-opus-dec16-noon/random_proofs.py": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-05",
+   "producer_revision": [
+    "45879add4"
+   ],
+   "implicit": {},
+   "reads_git_state": [],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-05-k20-22-provenance.md",
+   "modules": [
+    "experiments/claude_m23_05_k20_22_provenance.py"
+   ],
+   "results": [
+    "experiments/results/m23-05-k20-22-provenance"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec20-c7-audit/audit.json",
+    "experiments/results/d21-05-y2018-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz",
+    "experiments/results/k20-22-replay-cpu/run.json",
+    "experiments/results/x251-php-table/w6/run.jsonl"
+   ],
+   "result_commits": [
+    "84c63e0b7 M23-05: K20-22 timing rows traced to digests (200 direct, 199 fit)"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_05_k20_22_provenance     # about 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Direct is not execution-time hashing of the source.** The work file was hashed after the call. The execution-time link is the witness's embedded `cnf_sha256`, and the witness bytes were also first hashed after the call. The mtimes show the files existed before the results commit, not that they are unchanged since execution.",
+    "**Timing is as recorded.** Totals and fits are recomputed from K20-22's stored readings. No call was rerun."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [
+    "SCRATCH/k2022/y2018/"
+   ],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-05-k20-22-provenance.md": true,
+    "experiments/claude_m23_05_k20_22_provenance.py": true,
+    "experiments/results/m23-05-k20-22-provenance": true,
+    "experiments/results/cnf-opus-dec20-c7-audit/audit.json": true,
+    "experiments/results/d21-05-y2018-deposit/index.json": true,
+    "experiments/results/e21-01-timer-deposit/index.json": true,
+    "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz": true,
+    "experiments/results/k20-22-replay-cpu/run.json": true,
+    "experiments/results/x251-php-table/w6/run.jsonl": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-06",
+   "producer_revision": [
+    "84c63e0b7"
+   ],
+   "implicit": {
+    "pinned_commits": [
+     "84c63e0b7"
+    ],
+    "kinds": [
+     "git grep over a tree (whole repository read)",
+     "git ls-tree / ls-files",
+     "git rev-parse (records a commit of the checkout)",
+     "git show at a commit"
+    ]
+   },
+   "reads_git_state": [
+    "claude_m23_06_k20_21_prefix.py"
+   ],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-06-k20-21-prefix.md",
+   "modules": [
+    "experiments/claude_m23_06_k20_21_prefix.py"
+   ],
+   "results": [
+    "experiments/results/m23-06-k20-21-prefix"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/e21-01-timer-deposit/index.json",
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz",
+    "experiments/results/k20-21-r1908-fresh/run.json",
+    "experiments/results/l22-04-selection-reconcile/selection.json",
+    "experiments/results/r19-08-skyscrapers9/manifest.json"
+   ],
+   "result_commits": [
+    "b5167e7ca M23-06: K20-21 prefix joins unique in manifest, selection and archive; receipts complete"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_06_k20_21_prefix     # about 4 min (one git grep at the pin); a rerun is byte-identical",
+   "limitations": [
+    "**The archive scope is the tracked tree at `84c63e0b7`.** Untracked, ignored or later files are outside it. Digests inside archives nested deeper than one level are not unpacked.",
+    "**The prefix is K20-21's only source key.** Uniqueness holds for these scopes now. A future file with a colliding prefix would make the join ambiguous, as the inert case shows."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-06-k20-21-prefix.md": true,
+    "experiments/claude_m23_06_k20_21_prefix.py": true,
+    "experiments/results/m23-06-k20-21-prefix": true,
+    "experiments/results/e21-01-timer-deposit/index.json": true,
+    "experiments/results/e21-01-timer-deposit/k20-21.tar.gz": true,
+    "experiments/results/k20-21-r1908-fresh/run.json": true,
+    "experiments/results/l22-04-selection-reconcile/selection.json": true,
+    "experiments/results/r19-08-skyscrapers9/manifest.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-07",
+   "producer_revision": [
+    "84c63e0b7"
+   ],
+   "implicit": {},
+   "reads_git_state": [],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-07-call-identity.md",
+   "modules": [
+    "experiments/claude_m23_07_call_identity.py"
+   ],
+   "results": [
+    "experiments/results/m23-07-call-identity"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/d17-01-ag1-repeats",
+    "experiments/results/d17-02-budget",
+    "experiments/results/d20-01-inventory",
+    "experiments/results/d20-02-r1902-receipts",
+    "experiments/results/d20-03-witness-identity",
+    "experiments/results/d20-07-upper-audit",
+    "experiments/results/d20-10-t1924-links",
+    "experiments/results/d20-10-t1924-links/run.json",
+    "experiments/results/d21-08-timeouts",
+    "experiments/results/d21-12-stage-receipts",
+    "experiments/results/k20-20-exit-records",
+    "experiments/results/l20-05-v7k56",
+    "experiments/results/l22-01-receipt-reread/reread.json",
+    "experiments/results/r19-02-low-load",
+    "experiments/results/s19-02-quiet",
+    "experiments/results/s19-07-wphp-sat",
+    "experiments/results/t19-15-23",
+    "experiments/results/t19-24-quiet"
+   ],
+   "result_commits": [
+    "201eab4cb M23-07: call identity across logs and copies (142 executions, 112 copies, 0 unresolved)"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_m23_07_call_identity     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Scope is L22-01's key set.** These are rows sharing `(id, pair, arm)` with a fitting call. Other arms of the same inputs that never fit are not in this universe.",
+    "**Execution versus ledger follows each producer's stated protocol.** A producer that re-recorded while claiming to run, or the reverse, would be misplaced. No such case appears in the matches."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-07-call-identity.md": true,
+    "experiments/claude_m23_07_call_identity.py": true,
+    "experiments/results/m23-07-call-identity": true,
+    "experiments/results/d17-01-ag1-repeats": true,
+    "experiments/results/d17-02-budget": true,
+    "experiments/results/d20-01-inventory": true,
+    "experiments/results/d20-02-r1902-receipts": true,
+    "experiments/results/d20-03-witness-identity": true,
+    "experiments/results/d20-07-upper-audit": true,
+    "experiments/results/d20-10-t1924-links": true,
+    "experiments/results/d20-10-t1924-links/run.json": true,
+    "experiments/results/d21-08-timeouts": true,
+    "experiments/results/d21-12-stage-receipts": true,
+    "experiments/results/k20-20-exit-records": true,
+    "experiments/results/l20-05-v7k56": true,
+    "experiments/results/l22-01-receipt-reread/reread.json": true,
+    "experiments/results/r19-02-low-load": true,
+    "experiments/results/s19-02-quiet": true,
+    "experiments/results/s19-07-wphp-sat": true,
+    "experiments/results/t19-15-23": true,
+    "experiments/results/t19-24-quiet": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-08",
+   "producer_revision": [
+    "201eab4cb"
+   ],
+   "implicit": {
+    "pinned_commits": [
+     "13abc9407",
+     "201eab4cb",
+     "6d4060ffc",
+     "7efa77aa1",
+     "b1f6065e0"
+    ],
+    "kinds": [
+     "git grep over a tree (whole repository read)",
+     "git ls-tree / ls-files",
+     "git show at a commit",
+     "host path taken from a record"
+    ]
+   },
+   "reads_git_state": [
+    "claude_m23_08_name_only_proofs.py"
+   ],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-08-name-only-proofs.md",
+   "modules": [
+    "experiments/claude_m23_08_name_only_proofs.py"
+   ],
+   "results": [
+    "experiments/results/m23-08-name-only-proofs"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/claude_ah3_checked_refutations.py",
+    "experiments/claude_ai3_offline_refutations.py",
+    "experiments/claude_aj3_random_250_1.py",
+    "experiments/results/ag1-complement-ledger",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl",
+    "experiments/results/ah3-checked-refutations",
+    "experiments/results/ah3-checked-refutations/02186.rup.gz",
+    "experiments/results/ah3-checked-refutations/03201.rup.gz",
+    "experiments/results/ah3-checked-refutations/03231.rup.gz",
+    "experiments/results/ai3-offline-refutations",
+    "experiments/results/ai3-offline-refutations/02189_v89_shuffle_1.rup.gz",
+    "experiments/results/ai3-offline-refutations/02235_v89_shuffle_1.rup.gz",
+    "experiments/results/aj3-random-250-1",
+    "experiments/results/aj3-random-250-1/02188_v36.rup.gz"
+   ],
+   "result_commits": [
+    "c99661532 M23-08: name-only proofs vs producer records; M23-09: 26 reported successes traced"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_08_name_only_proofs     # about 3 min (one git grep at the base); a rerun is byte-identical",
+   "limitations": [
+    "**Code assertions are not records.** That an assertion held is inferred from the run completing and logging rows. The assertion's input is not logged.",
+    "**Proof validity is not rechecked.** Both checkers' verdicts (`ref`, `arr`) are as logged. A recheck needs the source bytes, which the checkout lacks."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-08-name-only-proofs.md": true,
+    "experiments/claude_m23_08_name_only_proofs.py": true,
+    "experiments/results/m23-08-name-only-proofs": true,
+    "experiments/claude_ah3_checked_refutations.py": true,
+    "experiments/claude_ai3_offline_refutations.py": true,
+    "experiments/claude_aj3_random_250_1.py": true,
+    "experiments/results/ag1-complement-ledger": true,
+    "experiments/results/ag1-complement-ledger/ledger.jsonl": true,
+    "experiments/results/ah3-checked-refutations": true,
+    "experiments/results/ah3-checked-refutations/02186.rup.gz": true,
+    "experiments/results/ah3-checked-refutations/03201.rup.gz": true,
+    "experiments/results/ah3-checked-refutations/03231.rup.gz": true,
+    "experiments/results/ai3-offline-refutations": true,
+    "experiments/results/ai3-offline-refutations/02189_v89_shuffle_1.rup.gz": true,
+    "experiments/results/ai3-offline-refutations/02235_v89_shuffle_1.rup.gz": true,
+    "experiments/results/aj3-random-250-1": true,
+    "experiments/results/aj3-random-250-1/02188_v36.rup.gz": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-09",
+   "producer_revision": [
+    "201eab4cb"
+   ],
+   "implicit": {
+    "pinned_commits": [
+     "201eab4cb"
+    ],
+    "kinds": [
+     "git grep over a tree (whole repository read)",
+     "git ls-tree / ls-files",
+     "git show at a commit"
+    ]
+   },
+   "reads_git_state": [
+    "claude_m23_09_success_trace.py"
+   ],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-09-success-trace.md",
+   "modules": [
+    "experiments/claude_m23_09_success_trace.py"
+   ],
+   "results": [
+    "experiments/results/m23-09-success-trace"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/l22-05-miss-trace/trace.json"
+   ],
+   "result_commits": [
+    "c99661532 M23-08: name-only proofs vs producer records; M23-09: 26 reported successes traced"
+   ],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_09_success_trace     # about 3 min (one git grep at the base); a rerun is byte-identical",
+   "limitations": [
+    "**Copy detection relies on CPU readings.** Two executions with identical CPU to the millisecond would be merged. One without a CPU reading cannot be placed.",
+    "**Stored means in the tracked tree or located by L22-05.** No host files are used."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-09-success-trace.md": true,
+    "experiments/claude_m23_09_success_trace.py": true,
+    "experiments/results/m23-09-success-trace": true,
+    "experiments/results/l22-05-miss-trace/trace.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-10",
+   "producer_revision": [
+    "201eab4cb"
+   ],
+   "implicit": {},
+   "reads_git_state": [],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-10-rup-outcomes.md",
+   "modules": [
+    "experiments/claude_m23_10_rup_outcomes.py"
+   ],
+   "results": [
+    "experiments/results/m23-10-rup-outcomes"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz",
+    "experiments/results/k22-07-deposit-audit/audit.json"
+   ],
+   "result_commits": [
+    "2228037aa M23-10: RUP declarations by first unmet requirement (114/1/1), inert copies"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_m23_10_rup_outcomes     # < 1 s; a rerun is byte-identical",
+   "limitations": [
+    "**Located means located in these inventories.** That is K22-07's scan and the Dec 13 archive. Bytes elsewhere would move a declaration further.",
+    "**File verified would still need a checker run.** The outcome records the binding of certificate, proof and source. This round runs no checker, and no declaration reaches this outcome."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-10-rup-outcomes.md": true,
+    "experiments/claude_m23_10_rup_outcomes.py": true,
+    "experiments/results/m23-10-rup-outcomes": true,
+    "experiments/results/cnf-opus-dec13-review/new-refutations.tar.gz": true,
+    "experiments/results/k22-07-deposit-audit/audit.json": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-11",
+   "producer_revision": [
+    "4f7049aa6"
+   ],
+   "implicit": {
+    "pinned_commits": [
+     "8b90f84c1",
+     "b95a3e7ec",
+     "d2545181d"
+    ],
+    "kinds": [
+     "git check-ignore (ignore rules)",
+     "git log / rev-list (history)",
+     "git ls-tree / ls-files",
+     "git rev-parse (records a commit of the checkout)",
+     "runs other modules in child processes",
+     "temporary directory"
+    ]
+   },
+   "reads_git_state": [
+    "claude_m23_11_read_paths.py"
+   ],
+   "status": "Ready for review",
+   "doc": "research/opus-results/2026-12-23-M23-11-read-paths.md",
+   "modules": [
+    "experiments/claude_m23_11_read_paths.py"
+   ],
+   "results": [
+    "experiments/results/m23-11-read-paths"
+   ],
+   "deposits": [],
+   "dependencies": [
+    "experiments/results/l22-07-control-scope/scope.json",
+    "experiments/results/l22-09-cut-census/census.json",
+    "experiments/results/l22-10-deposit-reconcile/reconcile.json",
+    "experiments/results/l22-12-index/index.json",
+    "verifier"
+   ],
+   "result_commits": [
+    "6df92422e M23-11: declared inputs vs traced reads for L22-07, L22-09, L22-10"
+   ],
+   "mention_only_excluded": 0,
+   "command": "python3 -m experiments.claude_m23_11_read_paths     # about 10 s; a rerun at the same pin is byte-identical",
+   "limitations": [
+    "**The tracing covers this Python process.** That means `open`, listings and `stat`. What the git subprocesses read is not traced, only that they ran. Memory-mapped or C-level reads that bypass these calls would be missed. None of the three audits uses them.",
+    "**Declared means L22-12's index.** The audits' own docstrings list inputs in prose, and those were not parsed."
+   ],
+   "rerun": "byte-identical (stated in the doc)",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "research/opus-results/2026-12-23-M23-11-read-paths.md": true,
+    "experiments/claude_m23_11_read_paths.py": true,
+    "experiments/results/m23-11-read-paths": true,
+    "experiments/results/l22-07-control-scope/scope.json": true,
+    "experiments/results/l22-09-cut-census/census.json": true,
+    "experiments/results/l22-10-deposit-reconcile/reconcile.json": true,
+    "experiments/results/l22-12-index/index.json": true,
+    "verifier": true
+   },
+   "all_paths_resolve": true,
+   "incomplete": false
+  },
+  {
+   "id": "M23-12",
+   "producer_revision": [],
+   "implicit": {
+    "pinned_commits": [
+     "a36b89263"
+    ],
+    "kinds": [
+     "git log / rev-list (history)",
+     "git ls-tree / ls-files",
+     "git rev-parse (records a commit of the checkout)",
+     "git show at a commit",
+     "runs other modules in child processes",
+     "temporary directory"
+    ]
+   },
+   "reads_git_state": [
+    "claude_m23_12_index.py"
+   ],
+   "status": "In progress",
+   "doc": null,
+   "modules": [
+    "experiments/claude_m23_12_index.py"
+   ],
+   "results": [
+    "experiments/results/m23-12-index"
+   ],
+   "deposits": [],
+   "dependencies": [],
+   "result_commits": [],
+   "mention_only_excluded": 1,
+   "command": "python3 -m experiments.claude_m23_12_index\npython3 -m experiments.claude_m23_12_index verify",
+   "limitations": [],
+   "rerun": "not stated",
+   "data": "repository only",
+   "scratch_paths": [],
+   "paths_resolve": {
+    "experiments/claude_m23_12_index.py": false,
+    "experiments/results/m23-12-index": false
+   },
+   "all_paths_resolve": false,
+   "incomplete": true
+  }
+ ],
+ "head": "1d2e88a5f"
+}

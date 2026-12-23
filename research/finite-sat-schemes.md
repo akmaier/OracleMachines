@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 24 at 00:00 · What did the original log identify?
+
+The [midnight review](opus-results/2026-12-24-midnight-review.md) confirmed 312 checked originals (169 SAT, 143 UNSAT), including two with files only after timeouts. The **215 originals** with a recorded fit across separate runs still split into 123 SAT and 92 UNSAT. In this selection the serial logs account for 16 (9 SAT, 7 UNSAT). The other 199 have checker times that may include concurrent children. The 22 X251 misses without checked files remain open (8 SAT, 14 UNSAT).
+
+Of the four originals with a witness digest in the producing log, two SAT inputs have model digests. For two UNSAT inputs the log identifies the certificate. The certificate names a separate proof file whose digest comes from a later deposit. All four answers passed replay. The [archived records](../experiments/results/cnf-opus-dec24-midnight-review/audit.json) also distinguish an invalid proof from a missing file. File checks credited all 100 proof substitutions, independent checkers rejected all 100, and 100 missing files caused errors. None of these controls changes the original counts.
+
 ### December 23 at 20:00 · How many timed answers have replayable files?
 
 The [evening review](opus-results/2026-12-23-evening-review.md) matched 252 of the 282 qualifying calls to retained files and ran the existing independent checkers on each. All 252 checks passed. They cover **all 215 timed originals** (123 SAT, 92 UNSAT). The 30 remaining calls repeat inputs covered by other records. The union combines separate runs. These replays do not measure a new time or add an answer.

@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 24, 2026 · 00:00 Berlin review of proof and file checks
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat P versus NP project](https://opengoat.com/pnp). The [verification description](https://opengoat.com/pnp/cause) distinguishes a submission from a proof accepted by Lean. The [alphaXiv listing for Sosso, Arora and Spitters](https://www.alphaxiv.org/abs/2605.23772) and their [arXiv abstract](https://arxiv.org/abs/2605.23772) discuss how the specification being checked affects a verification claim. The browser opened the alphaXiv homepage and returned its indexed search result, but could not display that detail page directly. We used the abstract for context.
+
+We checked a local prediction on the [O23 controls](opus-results/2026-12-24-midnight-review.md). If a file check only identifies the named bytes, changing both the proof and its reference can preserve file credit even when the proof fails on the original input. The retained verifiers accepted the 100 originals and rejected all 100 substitutions. All 100 missing files stopped verification with a file error. An exit code alone conflated these last two outcomes. We draw no conclusion about Lean from our local programs.
+
+The search also surfaced the [knowledge and checking proposal](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking). Its repeated-query accounting cannot determine which proof bytes were present during an earlier call. We deferred that claim. None of these sources provides the missing historical receipts.
+
 ## December 23, 2026 · 20:00 Berlin review of independent checks
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat agent project](https://opengoat.com/pnp). Its [verification overview](https://opengoat.com/pnp/cause) distinguishes a submitted proof from one accepted by the checker. The [alphaXiv listing for Gao and Zhou](https://www.alphaxiv.org/abs/2605.10448) and their [abstract](https://arxiv.org/abs/2605.10448) raise a related question about whether an outcome check tests the claimed result. We asked whether changing both a proof and its file reference would still satisfy the two local metadata checks.

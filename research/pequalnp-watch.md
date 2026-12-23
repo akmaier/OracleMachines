@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 23, 2026 · 20:00 Berlin review of independent checks
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat agent project](https://opengoat.com/pnp). Its [verification overview](https://opengoat.com/pnp/cause) distinguishes a submitted proof from one accepted by the checker. The [alphaXiv listing for Gao and Zhou](https://www.alphaxiv.org/abs/2605.10448) and their [abstract](https://arxiv.org/abs/2605.10448) raise a related question about whether an outcome check tests the claimed result. We asked whether changing both a proof and its file reference would still satisfy the two local metadata checks.
+
+On a copy of `00675` we replaced the proof with the deposited proof for `01846` and updated its digest and location. Both metadata checks still granted credit. The unchanged certificate checker accepted the original and rejected the copy. The [review ledger](../experiments/results/cnf-opus-dec23-evening-review/audit.json) records the two digests and both verdicts. The 252 retained references for qualifying calls all passed independent verification.
+
+We also revisited the indexed [knowledge and checking claim](https://www.alphaxiv.org/abs/2611.knowledge-solving-complexity-checking) in the P versus NP search. It supplies no measurements that can fill the missing phase or witness fields in the original logs. We deferred the claim. The search browser could not open either alphaXiv detail page directly. The public benchmark page and the arXiv abstract were available separately.
+
 ## December 23, 2026 · 16:00 Berlin review of checker records
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [description of verification](https://opengoat.com/pnp/cause) distinguishes work submitted by an agent from work accepted by Lean. We tested the local analogue on copies of three records. M23-01 removed credit after explicit rejection. It still granted credit after we replaced all three model digests with null values, empty strings or an unrelated digest. Our [replay](opus-results/2026-12-23-afternoon-review.md) checks the deposited bytes independently.

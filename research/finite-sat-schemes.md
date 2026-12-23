@@ -10,6 +10,19 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 23 at 20:00 · How many timed answers have replayable files?
+
+The [evening review](opus-results/2026-12-23-evening-review.md) matched 252 of the 282 qualifying calls to retained files and ran the existing independent checkers on each. All 252 checks passed. They cover **all 215 timed originals** (123 SAT, 92 UNSAT). The 30 remaining calls repeat inputs covered by other records. The union combines separate runs. These replays do not measure a new time or add an answer.
+
+| Evidence in at least one qualifying log row | SAT | UNSAT | Originals |
+|---|---:|---:|---:|
+| All three worker phases, no witness digest | 1 | 3 | 4 |
+| Witness digest, no worker phases | 2 | 2 | 4 |
+| Both | 0 | 0 | 0 |
+| Neither | 120 | 87 | 207 |
+
+The [ledger](../experiments/results/cnf-opus-dec23-evening-review/audit.json) distinguishes reported timings from later checks. Every qualifying row records worker and checker CPU. A copied record with a substituted proof passed the file checks and failed independent verification. We retain the 312 checked answers, 310 completed originals and 22 X251 misses without checked files (8 SAT, 14 UNSAT).
+
 ### December 23 at 16:00 · Which counts survive checking the records?
 
 The [afternoon review](opus-results/2026-12-23-afternoon-review.md) confirmed the same 312 answers (169 SAT, 143 UNSAT). Taking the named verifier literally gives 309 completions and 311 answers including timeout files. The 18 inconsistent references concern six SAT inputs. We checked all seven distinct models. Only `03446` depended on the correction. With the verified model, 310 inputs have completed evidence (169 SAT, 141 UNSAT) and two UNSAT inputs have files only after timeouts.

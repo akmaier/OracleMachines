@@ -1,0 +1,1410 @@
+{
+ "summary": {
+  "records": 26,
+  "inputs": 5,
+  "exact_digest": 26,
+  "record_identity": {
+   "independent": 24,
+   "copy": 1,
+   "mixed: no CPU reading (cannot be told apart)": 1
+  },
+  "arm_identity": {
+   "independent execution": 40,
+   "copy": 1,
+   "no CPU reading (cannot be told apart)": 1
+  },
+  "copies": [
+   {
+    "file": "experiments/results/d21-10-x251-misses/run.json",
+    "at": "$.rows[13]",
+    "arm": "x238_v7k18a",
+    "copy_of": "experiments/results/x238-v7k18a/w6/run.jsonl line 2536 $ arm v7k18a (here named x238_v7k18a)"
+   }
+  ],
+  "certified_over_10_s": [
+   {
+    "file": "experiments/results/ab8-complement/run.jsonl",
+    "at": "line 1 $",
+    "arm": "cdcl",
+    "cpu": 42.0
+   },
+   {
+    "file": "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+    "at": "line 2536 $",
+    "arm": "v7k17",
+    "cpu": 10.014
+   },
+   {
+    "file": "experiments/results/ab8-complement/run.jsonl",
+    "at": "line 35 $",
+    "arm": "probsat",
+    "cpu": 56.78
+   },
+   {
+    "file": "experiments/results/y4-complement/run.jsonl",
+    "at": "line 45 $",
+    "arm": "ref",
+    "cpu": 18.975
+   },
+   {
+    "file": "experiments/results/y4-complement/run.jsonl",
+    "at": "line 46 $",
+    "arm": "ref",
+    "cpu": 19.113
+   }
+  ],
+  "artifacts": {
+   "digest: named only (bytes not located; L22-05 located no witness file for the 22 misses)": 2,
+   "path: named only (path not in the tracked tree)": 1
+  },
+  "per_input": {
+   "02186": {
+    "name": "random_200_2",
+    "records": 1,
+    "exact_digest": 1,
+    "earliest_exact": {
+     "file": "experiments/results/ab8-complement/run.jsonl",
+     "at": "line 1 $",
+     "commit": [
+      "2dbad9f32",
+      "2026-12-14T15:15:17+01:00"
+     ]
+    },
+    "record_identity": {
+     "independent": 1
+    },
+    "success_arms": 1,
+    "independent_arm_executions": 1,
+    "copied_arms": 0,
+    "artifacts_named": 0,
+    "artifacts_stored": 0
+   },
+   "02535": {
+    "name": "wphp_subset_sat_5_4",
+    "records": 19,
+    "exact_digest": 19,
+    "earliest_exact": {
+     "file": "experiments/results/x1-one-clock/run.jsonl",
+     "at": "line 127 $",
+     "commit": [
+      "a2efe4f84",
+      "2026-12-10T12:45:54+01:00"
+     ]
+    },
+    "record_identity": {
+     "independent": 17,
+     "mixed: no CPU reading (cannot be told apart)": 1,
+     "copy": 1
+    },
+    "success_arms": 32,
+    "independent_arm_executions": 30,
+    "copied_arms": 1,
+    "artifacts_named": 3,
+    "artifacts_stored": 0
+   },
+   "03116": {
+    "name": "exact4_sat_renamed_84",
+    "records": 2,
+    "exact_digest": 2,
+    "earliest_exact": {
+     "file": "experiments/results/y4-complement/run.jsonl",
+     "at": "line 39 $",
+     "commit": [
+      "de9efbfd6",
+      "2026-12-13T01:57:40+01:00"
+     ]
+    },
+    "record_identity": {
+     "independent": 2
+    },
+    "success_arms": 5,
+    "independent_arm_executions": 5,
+    "copied_arms": 0,
+    "artifacts_named": 0,
+    "artifacts_stored": 0
+   },
+   "03201": {
+    "name": "complete_q5_11",
+    "records": 2,
+    "exact_digest": 2,
+    "earliest_exact": {
+     "file": "experiments/results/y4-complement/run.jsonl",
+     "at": "line 45 $",
+     "commit": [
+      "de9efbfd6",
+      "2026-12-13T01:57:40+01:00"
+     ]
+    },
+    "record_identity": {
+     "independent": 2
+    },
+    "success_arms": 2,
+    "independent_arm_executions": 2,
+    "copied_arms": 0,
+    "artifacts_named": 0,
+    "artifacts_stored": 0
+   },
+   "03231": {
+    "name": "complete_q5_renamed_11",
+    "records": 2,
+    "exact_digest": 2,
+    "earliest_exact": {
+     "file": "experiments/results/y4-complement/run.jsonl",
+     "at": "line 46 $",
+     "commit": [
+      "de9efbfd6",
+      "2026-12-13T01:57:40+01:00"
+     ]
+    },
+    "record_identity": {
+     "independent": 2
+    },
+    "success_arms": 2,
+    "independent_arm_executions": 2,
+    "copied_arms": 0,
+    "artifacts_named": 0,
+    "artifacts_stored": 0
+   }
+  },
+  "remaining_misses": {
+   "total": 17,
+   "by_strongest": {
+    "reported success": 5,
+    "offline label": 5,
+    "timeout": 12
+   }
+  }
+ },
+ "records": [
+  {
+   "w6_id": "02186",
+   "name": "random_200_2",
+   "sha256": "9b8fc9a624339440d118b4f78b66884f4970614faaccbb3b95c7766f4cb2b860",
+   "file": "experiments/results/ab8-complement/run.jsonl",
+   "at": "line 1 $",
+   "first_commit": [
+    "2dbad9f32",
+    "2026-12-14T15:15:17+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "cdcl": "refuted"
+   },
+   "arms": {
+    "cdcl": {
+     "result": "refuted",
+     "route": null,
+     "cpu": 42.0,
+     "checker": 55.51,
+     "replay": null,
+     "lines": 44130,
+     "over_10_s": true,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/aa1-w6-transfer/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "d630c15a3",
+    "2026-12-13T13:51:22+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7": "certified",
+    "v7j": "certified"
+   },
+   "arms": {
+    "v7": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.563,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.562,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/d21-10-x251-misses/run.json",
+   "at": "$.rows[13]",
+   "first_commit": [
+    "2b5941dca",
+    "2026-12-21T16:16:13+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "hash"
+   ],
+   "reported": {
+    "x238_v7k18a": "certified (correct)"
+   },
+   "arms": {
+    "x238_v7k18a": {
+     "result": "certified (correct)",
+     "route": null,
+     "cpu": 9.987,
+     "checker": null,
+     "replay": "not recorded",
+     "lines": null,
+     "over_10_s": false,
+     "identity": "copy",
+     "copy_of": "experiments/results/x238-v7k18a/w6/run.jsonl line 2536 $ arm v7k18a (here named x238_v7k18a)"
+    }
+   },
+   "artifacts": [],
+   "identity": "copy"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x1-one-clock/run.jsonl",
+   "at": "line 127 $",
+   "first_commit": [
+    "a2efe4f84",
+    "2026-12-10T12:45:54+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "sha256"
+   ],
+   "reported": {
+    "(record)": "certified"
+   },
+   "arms": {
+    "(record)": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.884,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x1-one-clock/run.jsonl",
+   "at": "line 128 $",
+   "first_commit": [
+    "a2efe4f84",
+    "2026-12-10T12:45:54+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "sha256"
+   ],
+   "reported": {
+    "(record)": "certified"
+   },
+   "arms": {
+    "(record)": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.879,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x1-one-clock/run.jsonl",
+   "at": "line 129 $",
+   "first_commit": [
+    "a2efe4f84",
+    "2026-12-10T12:45:54+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "sha256"
+   ],
+   "reported": {
+    "(record)": "certified"
+   },
+   "arms": {
+    "(record)": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 2.733,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x149-v7k-w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "4b259bccf",
+    "2026-12-13T19:22:30+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7j": "certified",
+    "v7k": "certified"
+   },
+   "arms": {
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.579,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.578,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x171-v7k10-w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "e4d2e94a7",
+    "2026-12-14T03:21:10+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7j": "certified"
+   },
+   "arms": {
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.619,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x175-v7k11/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "f88c2ac4d",
+    "2026-12-14T05:44:26+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7j": "certified",
+    "v7k11": "certified"
+   },
+   "arms": {
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.725,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k11": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.945,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x191-tree-decline/run.jsonl",
+   "at": "line 28 $",
+   "first_commit": [
+    "db8b2f003",
+    "2026-12-14T18:05:41+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "sha256"
+   ],
+   "reported": {
+    "v7j": "certified",
+    "v7jf": "certified"
+   },
+   "arms": {
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.612,
+     "checker": null,
+     "replay": "model:ok",
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7jf": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.6,
+     "checker": null,
+     "replay": "model:ok",
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [
+    {
+     "field": "v7j.artifact_sha256",
+     "value": "f3b99a52bc65a2b3e0a873cd43082c862551f7052d4d8e555021b71a52aa1a29",
+     "kind": "digest",
+     "mentioned_in_tracked_text": [
+      "experiments/results/x191-tree-decline/run.jsonl"
+     ],
+     "stored": "named only (bytes not located; L22-05 located no witness file for the 22 misses)"
+    },
+    {
+     "field": "v7jf.artifact_sha256",
+     "value": "f3b99a52bc65a2b3e0a873cd43082c862551f7052d4d8e555021b71a52aa1a29",
+     "kind": "digest",
+     "mentioned_in_tracked_text": [
+      "experiments/results/x191-tree-decline/run.jsonl"
+     ],
+     "stored": "named only (bytes not located; L22-05 located no witness file for the 22 misses)"
+    }
+   ],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x194-w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "b3d1fb8cc",
+    "2026-12-14T20:12:16+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7j": "certified",
+    "v7k11tao": "certified"
+   },
+   "arms": {
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.747,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k11tao": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.831,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x201-v7k12/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "ad69692ca",
+    "2026-12-14T21:55:21+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7j": "certified",
+    "v7k12": "certified"
+   },
+   "arms": {
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.595,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k12": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.074,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x214-v7k14/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "536e1222f",
+    "2026-12-15T02:31:08+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7j": "certified",
+    "v7k14": "certified"
+   },
+   "arms": {
+    "v7j": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 8.758,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k14": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.717,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x232-bubble-pre/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "c22f96287",
+    "2026-12-15T16:29:28+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7k17": "certified",
+    "v7k18a": "certified"
+   },
+   "arms": {
+    "v7k17": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.451,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k18a": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.614,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x238-v7k18a/b/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "8e55ad896",
+    "2026-12-15T13:50:17+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7k17": "certified",
+    "v7k18a": "certified"
+   },
+   "arms": {
+    "v7k17": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.771,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k18a": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.805,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x238-v7k18a/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "b9cb4124a",
+    "2026-12-15T12:02:06+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7k17": "certified",
+    "v7k18a": "certified"
+   },
+   "arms": {
+    "v7k17": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.675,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k18a": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.987,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x248-gate-slice/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "c53627e05",
+    "2026-12-15T20:42:56+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7k17": "certified",
+    "v7k18a": "certified"
+   },
+   "arms": {
+    "v7k17": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.441,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k18a": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.511,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x255-canon-shape-first/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "7c54e37a8",
+    "2026-12-22T02:05:09+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7k17": "certified",
+    "v7k18a": "certified"
+   },
+   "arms": {
+    "v7k17": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 10.014,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": true,
+     "identity": "independent execution"
+    },
+    "v7k18a": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.92,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/x260-lazy-split/w6/run.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "362c15c9e",
+    "2026-12-22T04:19:08+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "v7k17": "certified",
+    "v7k18a": "certified"
+   },
+   "arms": {
+    "v7k17": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.689,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "v7k18a": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": 9.683,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "02535",
+   "name": "wphp_subset_sat_5_4",
+   "sha256": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575",
+   "file": "experiments/results/y3-identity-join/x105-joined.jsonl",
+   "at": "line 2536 $",
+   "first_commit": [
+    "618491c39",
+    "2026-12-13T03:57:34+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "byte_sha256"
+   ],
+   "reported": {
+    "(record)": "certified"
+   },
+   "arms": {
+    "(record)": {
+     "result": "certified",
+     "route": "cdcl",
+     "cpu": null,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "no CPU reading (cannot be told apart)"
+    }
+   },
+   "artifacts": [
+    {
+     "field": "artifact",
+     "value": "w6/certs_x105/02535__x105.cert.json",
+     "kind": "path",
+     "tracked_paths": [],
+     "stored": "named only (path not in the tracked tree)"
+    }
+   ],
+   "identity": "mixed: no CPU reading (cannot be told apart)"
+  },
+  {
+   "w6_id": "03116",
+   "name": "exact4_sat_renamed_84",
+   "sha256": "f7b1b1ad6a38b43f6dc09ba804470c42d4fa875a0ca8e0471465b3c8353aa238",
+   "file": "experiments/results/ab8-complement/run.jsonl",
+   "at": "line 35 $",
+   "first_commit": [
+    "2dbad9f32",
+    "2026-12-14T15:15:17+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "cdcl": "model",
+    "probsat": "model"
+   },
+   "arms": {
+    "cdcl": {
+     "result": "model",
+     "route": null,
+     "cpu": 6.25,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "probsat": {
+     "result": "model",
+     "route": null,
+     "cpu": 56.78,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": true,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "03116",
+   "name": "exact4_sat_renamed_84",
+   "sha256": "f7b1b1ad6a38b43f6dc09ba804470c42d4fa875a0ca8e0471465b3c8353aa238",
+   "file": "experiments/results/y4-complement/run.jsonl",
+   "at": "line 39 $",
+   "first_commit": [
+    "de9efbfd6",
+    "2026-12-13T01:57:40+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "sha256"
+   ],
+   "reported": {
+    "cdcl": "certified",
+    "pair": "certified",
+    "ref": "certified"
+   },
+   "arms": {
+    "cdcl": {
+     "result": "certified",
+     "route": null,
+     "cpu": 6.893,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "pair": {
+     "result": "certified",
+     "route": null,
+     "cpu": 1.398,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    },
+    "ref": {
+     "result": "certified",
+     "route": null,
+     "cpu": 6.675,
+     "checker": null,
+     "replay": null,
+     "lines": null,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "03201",
+   "name": "complete_q5_11",
+   "sha256": "6ac4e8679d89957c853ac7262a47398e329e9e78e0c32675c488888e72584e1f",
+   "file": "experiments/results/ab8-complement/run.jsonl",
+   "at": "line 41 $",
+   "first_commit": [
+    "2dbad9f32",
+    "2026-12-14T15:15:17+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "cdcl": "refuted"
+   },
+   "arms": {
+    "cdcl": {
+     "result": "refuted",
+     "route": null,
+     "cpu": 6.02,
+     "checker": 5.43,
+     "replay": null,
+     "lines": 2539,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "03201",
+   "name": "complete_q5_11",
+   "sha256": "6ac4e8679d89957c853ac7262a47398e329e9e78e0c32675c488888e72584e1f",
+   "file": "experiments/results/y4-complement/run.jsonl",
+   "at": "line 45 $",
+   "first_commit": [
+    "de9efbfd6",
+    "2026-12-13T01:57:40+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "sha256"
+   ],
+   "reported": {
+    "ref": "certified"
+   },
+   "arms": {
+    "ref": {
+     "result": "certified",
+     "route": null,
+     "cpu": 18.975,
+     "checker": null,
+     "replay": null,
+     "lines": 2539,
+     "over_10_s": true,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "03231",
+   "name": "complete_q5_renamed_11",
+   "sha256": "e32e7d4a87cd0418a38b2d774932d131bb2c8b03cb80b92b5355dc8f4879af02",
+   "file": "experiments/results/ab8-complement/run.jsonl",
+   "at": "line 42 $",
+   "first_commit": [
+    "2dbad9f32",
+    "2026-12-14T15:15:17+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "bytes_sha256"
+   ],
+   "reported": {
+    "cdcl": "refuted"
+   },
+   "arms": {
+    "cdcl": {
+     "result": "refuted",
+     "route": null,
+     "cpu": 6.01,
+     "checker": 6.73,
+     "replay": null,
+     "lines": 2725,
+     "over_10_s": false,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  },
+  {
+   "w6_id": "03231",
+   "name": "complete_q5_renamed_11",
+   "sha256": "e32e7d4a87cd0418a38b2d774932d131bb2c8b03cb80b92b5355dc8f4879af02",
+   "file": "experiments/results/y4-complement/run.jsonl",
+   "at": "line 46 $",
+   "first_commit": [
+    "de9efbfd6",
+    "2026-12-13T01:57:40+01:00"
+   ],
+   "exact_digest": true,
+   "digest_keys": [
+    "sha256"
+   ],
+   "reported": {
+    "ref": "certified"
+   },
+   "arms": {
+    "ref": {
+     "result": "certified",
+     "route": null,
+     "cpu": 19.113,
+     "checker": null,
+     "replay": null,
+     "lines": 2725,
+     "over_10_s": true,
+     "identity": "independent execution"
+    }
+   },
+   "artifacts": [],
+   "identity": "independent"
+  }
+ ],
+ "other_misses": [
+  {
+   "w6_id": "02188",
+   "name": "random_250_1",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "offline label",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02189",
+   "name": "random_250_2",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "offline label",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02235",
+   "name": "rand5_50",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "offline label",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02502",
+   "name": "wphp_4_5",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02524",
+   "name": "sched_4_200",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02526",
+   "name": "sched_4_400",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02532",
+   "name": "wphp_subset_4_4",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02534",
+   "name": "wphp_subset_5_4",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02542",
+   "name": "sched_subset_4_400",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02806",
+   "name": "wphp_bubble_4_64",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "02838",
+   "name": "wphp_commander_4_64",
+   "label": "UNSAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "03080",
+   "name": "exact4_sat_164",
+   "label": "SAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "03118",
+   "name": "exact4_sat_renamed_164",
+   "label": "SAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "03171",
+   "name": "random_sat_120",
+   "label": "SAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "offline label",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "03172",
+   "name": "random_sat_198",
+   "label": "SAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "03189",
+   "name": "random_sat_renamed_120",
+   "label": "SAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "offline label",
+    "timeout"
+   ]
+  },
+  {
+   "w6_id": "03190",
+   "name": "random_sat_renamed_198",
+   "label": "SAT",
+   "strongest": [
+    "declined / none / error",
+    "label only",
+    "no result field",
+    "timeout"
+   ]
+  }
+ ]
+}

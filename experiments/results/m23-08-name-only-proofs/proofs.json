@@ -1,0 +1,551 @@
+{
+ "summary": {
+  "base": "201eab4cb",
+  "files": 6,
+  "present_at_base": 6,
+  "lines_match_log": 6,
+  "well_formed": 6,
+  "logged_digest_fields": {
+   "AH3": [],
+   "AI3": [],
+   "AJ3": []
+  },
+  "code_sha256_assertions": {
+   "AH3": [
+    "assert hashlib.sha256(p.read_bytes()).hexdigest() == led[i]['sha256'], i"
+   ],
+   "AI3": [
+    "assert hashlib.sha256(p.read_bytes()).hexdigest() == led[i]['sha256'], i"
+   ],
+   "AJ3": []
+  },
+  "logged_unsat_rows": 10,
+  "logged_unsat_with_file_at_base": 6,
+  "logged_unsat_without_file": [
+   {
+    "task": "AI3",
+    "id": "02189",
+    "config": "v89_shuffle:0",
+    "lines": 91998
+   },
+   {
+    "task": "AI3",
+    "id": "02189",
+    "config": "v36",
+    "lines": 106448
+   },
+   {
+    "task": "AI3",
+    "id": "02235",
+    "config": "v89_shuffle:0",
+    "lines": 77439
+   },
+   {
+    "task": "AI3",
+    "id": "02235",
+    "config": "v36",
+    "lines": 82614
+   }
+  ],
+  "source_bytes_in_clean_checkout": 0,
+  "ledger_digest_in_tracked_text": {
+   "02186": 3,
+   "03201": 3,
+   "03231": 3,
+   "02189": 3,
+   "02235": 4,
+   "02188": 3
+  },
+  "host_only_sources_matching_ledger": 6
+ },
+ "producers": [
+  {
+   "task": "AH3",
+   "pin": "6d4060ffc",
+   "module": "experiments/claude_ah3_checked_refutations.py",
+   "code": {
+    "sha256_assertions": [
+     {
+      "line": 66,
+      "text": "assert hashlib.sha256(p.read_bytes()).hexdigest() == led[i]['sha256'], i"
+     }
+    ],
+    "proof_or_source_writes": [
+     "(OUT / f'{sid}.cnf').write_bytes(raw)",
+     "(OUT / f'{sid}.rup.gz').write_bytes(gzip.compress(''.join((' '.join(map(str, l)) + ' 0\\n' for l in lines)).encode(), mtime=0))"
+    ],
+    "ag1_ledger_read_at_lines": [
+     62
+    ]
+   },
+   "logged_rows": 6,
+   "logged_results": {
+    "UNSAT": 3,
+    "timeout (600 s)": 3
+   },
+   "logged_digest_fields": [],
+   "tracked_at_pin": [
+    "02186.rup.gz",
+    "03201.rup.gz",
+    "03231.rup.gz",
+    "run.json",
+    "run.jsonl"
+   ]
+  },
+  {
+   "task": "AI3",
+   "pin": "b1f6065e0",
+   "module": "experiments/claude_ai3_offline_refutations.py",
+   "code": {
+    "sha256_assertions": [
+     {
+      "line": 86,
+      "text": "assert hashlib.sha256(p.read_bytes()).hexdigest() == led[i]['sha256'], i"
+     }
+    ],
+    "proof_or_source_writes": [
+     "(OUT / f\"{sid}_{config.replace(':', '_')}.rup.gz\").write_bytes(gzip.compress(''.join((' '.join(map(str, l)) + ' 0\\n' for l in out)).encode(), mtime=0))"
+    ],
+    "ag1_ledger_read_at_lines": [
+     82
+    ]
+   },
+   "logged_rows": 9,
+   "logged_results": {
+    "timeout (1,200 s)": 3,
+    "UNSAT": 6
+   },
+   "logged_digest_fields": [],
+   "tracked_at_pin": [
+    "02189_v89_shuffle_1.rup.gz",
+    "02235_v89_shuffle_1.rup.gz",
+    "run.json",
+    "run.jsonl"
+   ]
+  },
+  {
+   "task": "AJ3",
+   "pin": "13abc9407",
+   "module": "experiments/claude_aj3_random_250_1.py",
+   "code": {
+    "sha256_assertions": [],
+    "proof_or_source_writes": [],
+    "ag1_ledger_read_at_lines": []
+   },
+   "logged_rows": 7,
+   "logged_results": {
+    "timeout": 6,
+    "UNSAT": 1
+   },
+   "logged_digest_fields": [],
+   "tracked_at_pin": [
+    "02188_v36.rup.gz",
+    "run.json",
+    "run.jsonl"
+   ]
+  }
+ ],
+ "logged_unsat": [
+  {
+   "task": "AH3",
+   "id": "02186",
+   "config": null,
+   "lines": 44130,
+   "file": "02186.rup.gz",
+   "at_pin": true,
+   "at_base": true,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AH3",
+   "id": "03201",
+   "config": null,
+   "lines": 2539,
+   "file": "03201.rup.gz",
+   "at_pin": true,
+   "at_base": true,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AH3",
+   "id": "03231",
+   "config": null,
+   "lines": 2725,
+   "file": "03231.rup.gz",
+   "at_pin": true,
+   "at_base": true,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AI3",
+   "id": "02189",
+   "config": "v89_shuffle:0",
+   "lines": 91998,
+   "file": "02189_v89_shuffle_0.rup.gz",
+   "at_pin": false,
+   "at_base": false,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AI3",
+   "id": "02189",
+   "config": "v89_shuffle:1",
+   "lines": 90754,
+   "file": "02189_v89_shuffle_1.rup.gz",
+   "at_pin": true,
+   "at_base": true,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AI3",
+   "id": "02189",
+   "config": "v36",
+   "lines": 106448,
+   "file": "02189_v36.rup.gz",
+   "at_pin": false,
+   "at_base": false,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AI3",
+   "id": "02235",
+   "config": "v89_shuffle:0",
+   "lines": 77439,
+   "file": "02235_v89_shuffle_0.rup.gz",
+   "at_pin": false,
+   "at_base": false,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AI3",
+   "id": "02235",
+   "config": "v89_shuffle:1",
+   "lines": 72819,
+   "file": "02235_v89_shuffle_1.rup.gz",
+   "at_pin": true,
+   "at_base": true,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AI3",
+   "id": "02235",
+   "config": "v36",
+   "lines": 82614,
+   "file": "02235_v36.rup.gz",
+   "at_pin": false,
+   "at_base": false,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  },
+  {
+   "task": "AJ3",
+   "id": "02188",
+   "config": "v36",
+   "lines": 196382,
+   "file": "02188_v36.rup.gz",
+   "at_pin": true,
+   "at_base": true,
+   "ref": [
+    true,
+    null
+   ],
+   "arr": [
+    true,
+    null
+   ]
+  }
+ ],
+ "files": [
+  {
+   "file": "experiments/results/ah3-checked-refutations/02186.rup.gz",
+   "task": "AH3",
+   "id": "02186",
+   "present_at_base": true,
+   "gz_sha256": "7c9be54fa3d1eba367b78c736cc9a3ffcfe7e3533c6f60464f454cc719717a19",
+   "proof_sha256": "9ea657a6d2d40d223287a8ff80de43d993127ac1b129965957c4353c39cdbf6b",
+   "lines": 44130,
+   "logged_lines": 44130,
+   "lines_match_log": true,
+   "well_formed": true,
+   "ends_with_empty_clause": true,
+   "logged_checkers": {
+    "ref": [
+     true,
+     null
+    ],
+    "arr": [
+     true,
+     null
+    ]
+   },
+   "ledger": {
+    "sha256": "9b8fc9a624339440d118b4f78b66884f4970614faaccbb3b95c7766f4cb2b860",
+    "name": "random_200_2",
+    "path": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/02186.cnf"
+   },
+   "host_only_source": {
+    "present": true,
+    "sha256_matches_ledger": true
+   },
+   "ledger_digest_in_tracked_text": [
+    "experiments/results/aa1-w6-transfer/run.jsonl",
+    "experiments/results/ab8-complement/run.jsonl",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl"
+   ],
+   "tracked_cnf_named_by_id": []
+  },
+  {
+   "file": "experiments/results/ah3-checked-refutations/03201.rup.gz",
+   "task": "AH3",
+   "id": "03201",
+   "present_at_base": true,
+   "gz_sha256": "2b720aaba13de1a4fb9fc79579d0d4318984db5595658586b33895a31a90f52c",
+   "proof_sha256": "e811c6cf2b8c892f5ab948ea646334b7c304baca050dc656c481dc34141f2d1c",
+   "lines": 2539,
+   "logged_lines": 2539,
+   "lines_match_log": true,
+   "well_formed": true,
+   "ends_with_empty_clause": true,
+   "logged_checkers": {
+    "ref": [
+     true,
+     null
+    ],
+    "arr": [
+     true,
+     null
+    ]
+   },
+   "ledger": {
+    "sha256": "6ac4e8679d89957c853ac7262a47398e329e9e78e0c32675c488888e72584e1f",
+    "name": "complete_q5_11",
+    "path": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03201.cnf"
+   },
+   "host_only_source": {
+    "present": true,
+    "sha256_matches_ledger": true
+   },
+   "ledger_digest_in_tracked_text": [
+    "experiments/results/aa1-w6-transfer/run.jsonl",
+    "experiments/results/ab8-complement/run.jsonl",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl"
+   ],
+   "tracked_cnf_named_by_id": []
+  },
+  {
+   "file": "experiments/results/ah3-checked-refutations/03231.rup.gz",
+   "task": "AH3",
+   "id": "03231",
+   "present_at_base": true,
+   "gz_sha256": "55db4d43fc71d7ed6430c5bf3e1e9c3d586a4cede945612141e8eaf6c7cedd38",
+   "proof_sha256": "96c2da5a3890a16819cba8affa5312232446bc9b1ff9d917f5bc33ee36f6fce9",
+   "lines": 2725,
+   "logged_lines": 2725,
+   "lines_match_log": true,
+   "well_formed": true,
+   "ends_with_empty_clause": true,
+   "logged_checkers": {
+    "ref": [
+     true,
+     null
+    ],
+    "arr": [
+     true,
+     null
+    ]
+   },
+   "ledger": {
+    "sha256": "e32e7d4a87cd0418a38b2d774932d131bb2c8b03cb80b92b5355dc8f4879af02",
+    "name": "complete_q5_renamed_11",
+    "path": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03231.cnf"
+   },
+   "host_only_source": {
+    "present": true,
+    "sha256_matches_ledger": true
+   },
+   "ledger_digest_in_tracked_text": [
+    "experiments/results/aa1-w6-transfer/run.jsonl",
+    "experiments/results/ab8-complement/run.jsonl",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl"
+   ],
+   "tracked_cnf_named_by_id": []
+  },
+  {
+   "file": "experiments/results/ai3-offline-refutations/02189_v89_shuffle_1.rup.gz",
+   "task": "AI3",
+   "id": "02189",
+   "present_at_base": true,
+   "gz_sha256": "c7d057cfabdf5067e225bf7e43597ca84c39818984f672d728490aa2cdd6428d",
+   "proof_sha256": "301eab0ea6d1196f04f1b88e8aa379afc1697d704e3028c5bab1d4f92fb28bd9",
+   "lines": 90754,
+   "logged_lines": 90754,
+   "lines_match_log": true,
+   "well_formed": true,
+   "ends_with_empty_clause": true,
+   "logged_checkers": {
+    "ref": [
+     true,
+     null
+    ],
+    "arr": [
+     true,
+     null
+    ]
+   },
+   "ledger": {
+    "sha256": "e2e4f807f846b015ea25c3385bde591732f3357f0eda1030cdf3971fe9c7490d",
+    "name": "random_250_2",
+    "path": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/02189.cnf"
+   },
+   "host_only_source": {
+    "present": true,
+    "sha256_matches_ledger": true
+   },
+   "ledger_digest_in_tracked_text": [
+    "experiments/results/aa1-w6-transfer/run.jsonl",
+    "experiments/results/ab8-complement/run.jsonl",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl"
+   ],
+   "tracked_cnf_named_by_id": []
+  },
+  {
+   "file": "experiments/results/ai3-offline-refutations/02235_v89_shuffle_1.rup.gz",
+   "task": "AI3",
+   "id": "02235",
+   "present_at_base": true,
+   "gz_sha256": "a81124969e46afca0f29b5a5c2f10df4fc503a09e35f36869b30c6798d2880ea",
+   "proof_sha256": "2da341a3e0870cba8afcec2578943d934a0820ed6616bd637c16c178d2341c3b",
+   "lines": 72819,
+   "logged_lines": 72819,
+   "lines_match_log": true,
+   "well_formed": true,
+   "ends_with_empty_clause": true,
+   "logged_checkers": {
+    "ref": [
+     true,
+     null
+    ],
+    "arr": [
+     true,
+     null
+    ]
+   },
+   "ledger": {
+    "sha256": "f17197c1f2ca4faf148193e34840c53b87689bc50b6c73f429d55366e3e19bc3",
+    "name": "rand5_50",
+    "path": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/02235.cnf"
+   },
+   "host_only_source": {
+    "present": true,
+    "sha256_matches_ledger": true
+   },
+   "ledger_digest_in_tracked_text": [
+    "experiments/results/aa1-w6-transfer/run.jsonl",
+    "experiments/results/ab14-guarded-union/run.jsonl",
+    "experiments/results/ab8-complement/run.jsonl",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl"
+   ],
+   "tracked_cnf_named_by_id": []
+  },
+  {
+   "file": "experiments/results/aj3-random-250-1/02188_v36.rup.gz",
+   "task": "AJ3",
+   "id": "02188",
+   "present_at_base": true,
+   "gz_sha256": "34e65a8632eeba3fa318dd927978fb1a92f638db53d2224e1758f331373db89b",
+   "proof_sha256": "a4237267b61fa20a86f6e2ccaa9434c88aa5d58ac124adad683d1a3668290081",
+   "lines": 196382,
+   "logged_lines": 196382,
+   "lines_match_log": true,
+   "well_formed": true,
+   "ends_with_empty_clause": true,
+   "logged_checkers": {
+    "ref": [
+     true,
+     null
+    ],
+    "arr": [
+     true,
+     null
+    ]
+   },
+   "ledger": {
+    "sha256": "41eb4febcc3f1e360fca4f6138fcacdddc90d1b7d98ee3ffbac09a86b6eddd54",
+    "name": "random_250_1",
+    "path": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/02188.cnf"
+   },
+   "host_only_source": {
+    "present": true,
+    "sha256_matches_ledger": true
+   },
+   "ledger_digest_in_tracked_text": [
+    "experiments/results/aa1-w6-transfer/run.jsonl",
+    "experiments/results/ab8-complement/run.jsonl",
+    "experiments/results/ag1-complement-ledger/ledger.jsonl"
+   ],
+   "tracked_cnf_named_by_id": []
+  }
+ ]
+}

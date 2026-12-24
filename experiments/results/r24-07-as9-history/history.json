@@ -1,0 +1,157 @@
+{
+ "copies": {
+  "Q24-03 digest swap (entries 0, 1)": {
+   "history_bytes_equal": false,
+   "history_fields": {
+    "count": 2,
+    "flagged": true,
+    "flags": [
+     "entry 0.sha256",
+     "entry 1.sha256"
+    ]
+   },
+   "name_prefix": {
+    "flagged": true,
+    "flags": [
+     "entry 0: name 6a7669fa5b44eb88 != sha256[:16] d550010639050966",
+     "entry 1: name d550010639050966 != sha256[:16] 6a7669fa5b44eb88"
+    ]
+   },
+   "q24_03_structural": {
+    "flagged": false,
+    "flags": []
+   },
+   "rows_with_another_digest_by_key": 12,
+   "silent_under": [
+    "Q24-03 structural"
+   ]
+  },
+  "Q24-03 whole-entry reorder (entries 0, 2)": {
+   "history_bytes_equal": false,
+   "history_fields": {
+    "count": 12,
+    "flagged": true,
+    "flags": [
+     "entry 0.canonical_sha256",
+     "entry 0.clues",
+     "entry 0.k",
+     "entry 0.n_clauses",
+     "entry 0.name",
+     "entry 0.sha256",
+     "entry 2.canonical_sha256",
+     "entry 2.clues",
+     "entry 2.k",
+     "entry 2.n_clauses",
+     "entry 2.name",
+     "entry 2.sha256"
+    ]
+   },
+   "name_prefix": {
+    "flagged": false,
+    "flags": []
+   },
+   "q24_03_structural": {
+    "flagged": true,
+    "flags": [
+     "row 0: key entry not at manifest position 0",
+     "row 1: key entry not at manifest position 0",
+     "row 2: key entry not at manifest position 0",
+     "row 3: key entry not at manifest position 0"
+    ]
+   },
+   "rows_with_another_digest_by_key": 0,
+   "silent_under": []
+  },
+  "label-preserving reorder (entries 0, 1 exchange identity fields)": {
+   "history_bytes_equal": false,
+   "history_fields": {
+    "count": 6,
+    "flagged": true,
+    "flags": [
+     "entry 0.canonical_sha256",
+     "entry 0.name",
+     "entry 0.sha256",
+     "entry 1.canonical_sha256",
+     "entry 1.name",
+     "entry 1.sha256"
+    ]
+   },
+   "name_prefix": {
+    "flagged": false,
+    "flags": []
+   },
+   "q24_03_structural": {
+    "flagged": false,
+    "flags": []
+   },
+   "rows_with_another_digest_by_key": 12,
+   "silent_under": [
+    "Q24-03 structural",
+    "name prefix"
+   ]
+  },
+  "original": {
+   "history_bytes_equal": true,
+   "history_fields": {
+    "count": 0,
+    "flagged": false,
+    "flags": []
+   },
+   "name_prefix": {
+    "flagged": false,
+    "flags": []
+   },
+   "q24_03_structural": {
+    "flagged": false,
+    "flags": []
+   },
+   "rows_with_another_digest_by_key": 0,
+   "silent_under": []
+  },
+  "suffix-only alteration (entry 5, last hex digit)": {
+   "history_bytes_equal": false,
+   "history_fields": {
+    "count": 1,
+    "flagged": true,
+    "flags": [
+     "entry 5.sha256"
+    ]
+   },
+   "name_prefix": {
+    "flagged": false,
+    "flags": []
+   },
+   "q24_03_structural": {
+    "flagged": false,
+    "flags": []
+   },
+   "rows_with_another_digest_by_key": 6,
+   "silent_under": [
+    "Q24-03 structural",
+    "name prefix"
+   ]
+  }
+ },
+ "manifest": {
+  "as9_producer_writes": "experiments/claude_as9_futoshiki_large.py @ 07577b15e: (d / f'{h[:16]}.cnf').write_bytes(raw)",
+  "committed": "2026-12-19T10:32:16+01:00",
+  "equal_at_run_revision": true,
+  "first_commit": "07577b15e",
+  "names_equal_digest_prefix": true,
+  "path": "experiments/results/as9-futoshiki-large/manifest.json",
+  "run_committed": "2026-12-19T13:26:27+01:00",
+  "run_revision": "ad0395385",
+  "sha256": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7"
+ },
+ "reading": {
+  "history_cannot_show": "that the file at SCRATCH/as9/src/<name>.cnf had the manifest digest when T19-15 read it: the producer does not hash it and the log holds no digest",
+  "history_detects": "any change of a manifest copy against the bytes committed before the run (07577b15e = ad0395385 = HEAD): all four alterations, including the two that pass the name-prefix rule and every Q24-03 structural check",
+  "name_prefix_detects": "a digest moved to an entry whose name it does not start (the Q24-03 swap), not a change after the 16-hex prefix and not name and digest moved together"
+ },
+ "worker": {
+  "log_holds_input_digest": false,
+  "t19_15_hashes_the_file_before_the_call": false,
+  "t19_15_reads": "experiments/claude_t19_15_23.py @ ad0395385: p = scratch / 'as9' / 'src' / f\"{m['name']}.cnf\"",
+  "where_the_read_bytes_were_recorded": "only in the witness each successful call wrote (cnf_sha256 computed by the worker from the bytes it read); those files were never deposited (Q24-01, R24-01: host only)"
+ }
+}

@@ -1,0 +1,348 @@
+{
+ "as9_outside": {
+  "calls": 72,
+  "certified": 60,
+  "inputs_certified": 10
+ },
+ "checks": {
+  "s24_06_all_damaged_refused": true,
+  "s24_07_first_replay": [
+   "E21-02 deposit validation (experiments/results/e21-02-timer-validate/run.json)",
+   "E21-02 deposit validation (experiments/results/e21-02-timer-validate/run.json)"
+  ]
+ },
+ "corrections": {
+  "controls": "noon archived controls 2 accepted + 5 unavailable = 7 (S24-06)",
+  "l22_04_labels": "02780 and abd18d3ca409479a: first independent replay Dec 21 17:18 (E21-02), before the in-run label (S24-07)",
+  "r24_05_scope": "28 references on 22 inputs outside the eight logs (R24-08)"
+ },
+ "denominators": {
+  "inventory_references": {
+   "SAT": 368,
+   "UNSAT": 302,
+   "note": "661 I22-05 refs + 9 Dec 14 trials",
+   "total": 670
+  },
+  "timed_originals": {
+   "SAT": 123,
+   "UNSAT": 92,
+   "total": 215
+  },
+  "timed_positions": {
+   "SAT": 177,
+   "UNSAT": 105,
+   "total": 282
+  },
+  "timing_keys": {
+   "collapsed": 5,
+   "positions_in_collapsed": 25,
+   "single": 257,
+   "total": 262
+  },
+  "unique_input_digests": {
+   "SAT": 169,
+   "UNSAT": 143,
+   "total": 312
+  }
+ },
+ "identification_of_timed_originals": {
+  "input digest: elsewhere in the producing record: file header": {
+   "SAT": 0,
+   "UNSAT": 0,
+   "total": 0
+  },
+  "input digest: producing row": {
+   "SAT": 3,
+   "UNSAT": 0,
+   "total": 3
+  },
+  "neither: short label": {
+   "SAT": 0,
+   "UNSAT": 0,
+   "total": 0
+  },
+  "neither: table + check": {
+   "SAT": 4,
+   "UNSAT": 4,
+   "total": 8
+  },
+  "neither: table only": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  },
+  "witness digest, every witness file identified": {
+   "SAT": 2,
+   "UNSAT": 1,
+   "total": 3
+  },
+  "witness digest, not every witness file identified": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  }
+ },
+ "identification_per_original": {
+  "input digest: elsewhere in the producing record: file header": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "input digest: producing row": {
+   "SAT": 41,
+   "UNSAT": 25,
+   "total": 66
+  },
+  "neither: short label": {
+   "SAT": 0,
+   "UNSAT": 5,
+   "total": 5
+  },
+  "neither: table + check": {
+   "SAT": 4,
+   "UNSAT": 10,
+   "total": 14
+  },
+  "neither: table only": {
+   "SAT": 115,
+   "UNSAT": 85,
+   "total": 200
+  },
+  "witness digest, every witness file identified": {
+   "SAT": 9,
+   "UNSAT": 15,
+   "total": 24
+  },
+  "witness digest, not every witness file identified": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  }
+ },
+ "join_on_source": {
+  "complete_and_timed": {
+   "SAT": 2,
+   "UNSAT": 1,
+   "total": 3
+  },
+  "extra_original": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+  "logged_and_timed": {
+   "SAT": 2,
+   "UNSAT": 3,
+   "total": 5
+  },
+  "why": "S24-02: complete witness on the Dec 14 trials (A), qualifying time on S19-02 (B, later inventory)"
+ },
+ "same_invocation": {
+  "complete": {
+   "calls": 33,
+   "originals": {
+    "SAT": 9,
+    "UNSAT": 15,
+    "total": 24
+   }
+  },
+  "complete_and_timed": {
+   "calls": 6,
+   "originals": {
+    "SAT": 2,
+    "UNSAT": 0,
+    "total": 2
+   },
+   "positions": [
+    "k20-21-r1908-fresh/run.json $.rows[0]",
+    "k20-21-r1908-fresh/run.json $.rows[10]",
+    "k20-21-r1908-fresh/run.json $.rows[2]",
+    "k20-21-r1908-fresh/run.json $.rows[5]",
+    "k20-21-r1908-fresh/run.json $.rows[7]",
+    "k20-21-r1908-fresh/run.json $.rows[8]"
+   ]
+  },
+  "logged": {
+   "calls": 40,
+   "originals": {
+    "SAT": 9,
+    "UNSAT": 17,
+    "total": 26
+   }
+  },
+  "logged_and_timed": {
+   "calls": 12,
+   "originals": {
+    "SAT": 2,
+    "UNSAT": 2,
+    "total": 4
+   }
+  }
+ },
+ "timed_positions_by_class": {
+  "certificate identified, separate proof not identified": {
+   "SAT": 0,
+   "UNSAT": 6,
+   "total": 6
+  },
+  "complete witness identified in the log": {
+   "SAT": 6,
+   "UNSAT": 0,
+   "total": 6
+  },
+  "no witness identified": {
+   "SAT": 30,
+   "UNSAT": 0,
+   "total": 30
+  },
+  "witness identified only by a later deposit": {
+   "SAT": 141,
+   "UNSAT": 99,
+   "total": 240
+  }
+ },
+ "timeout_files": {
+  "calls": [
+   {
+    "call": "02498__v7k23",
+    "cls": "table + check",
+    "result": "timeout",
+    "run": "AJ11"
+   },
+   {
+    "call": "02498__v7k23t",
+    "cls": "table + check",
+    "result": "timeout",
+    "run": "AJ11"
+   },
+   {
+    "call": "02498__v7k25",
+    "cls": "table + check",
+    "result": "timeout",
+    "run": "AJ11"
+   },
+   {
+    "call": "02902__v7k23",
+    "cls": "table + check",
+    "result": "timeout",
+    "run": "AJ11"
+   }
+  ],
+  "originals": [
+   "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef",
+   "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+  ],
+  "verdicts": [
+   "UNSAT",
+   "UNSAT"
+  ]
+ },
+ "unresolved": [
+  {
+   "link": "timed T19-23 positions with no identified witness and no retained file",
+   "n": 25,
+   "note": "identity fixed by position, row run and producer tag; the label join would attach other runs' models",
+   "row": "S24-01",
+   "unit": "positions"
+  },
+  {
+   "link": "timed K20-20 rows with no identified witness (tag shared with other runs)",
+   "n": 5,
+   "row": "O23-04, P24-08",
+   "unit": "positions"
+  },
+  {
+   "link": "timed positions whose witness is identified only by a later deposit",
+   "n": 240,
+   "row": "P24-08; S24-02 shows two of them (02582, S19-02) carry a different certificate from the complete Dec 14 one",
+   "unit": "positions"
+  },
+  {
+   "link": "timed K20-21 certificates without a digest of the separate proof",
+   "n": 6,
+   "row": "P24-01, Q24-06",
+   "unit": "positions"
+  },
+  {
+   "link": "witness-digest originals with a witness file not identified",
+   "n": 2,
+   "row": "noon review",
+   "unit": "originals"
+  },
+  {
+   "link": "input digest only in the file header, not the producing row",
+   "n": 1,
+   "row": "S24-03 (R19-01)",
+   "unit": "originals"
+  },
+  {
+   "link": "input named by a pre-run W6 id, file opened by name without hashing",
+   "n": 200,
+   "row": "S24-04 (Y20-18, K20-22)",
+   "unit": "originals"
+  },
+  {
+   "link": "input known only by a short generated label",
+   "n": 5,
+   "row": "S24-04 (K20-13 controls)",
+   "unit": "originals"
+  },
+  {
+   "link": "cross-run wrappers with no proof digest (proof itself bound)",
+   "n": 6,
+   "row": "S24-05",
+   "unit": "references"
+  },
+  {
+   "link": "X251 misses without a checked file",
+   "n": 22,
+   "row": "P24-08; S24-07 control 02186",
+   "unit": "inputs (outside the 312)"
+  },
+  {
+   "link": "AS9 successful timings without a replayable original",
+   "n": 60,
+   "row": "Q24-01, R24-01, R24-07",
+   "unit": "calls on 10 inputs (outside the 312)"
+  },
+  {
+   "link": "timed-out calls among the 219 neither originals",
+   "n": 11,
+   "row": "S24-04",
+   "unit": "calls"
+  }
+ ],
+ "x251_misses": {
+  "by_category": {
+   "files only after timeouts": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "in_312": 2,
+    "timed": 0,
+    "total": 2
+   },
+   "other completed evidence": {
+    "SAT": 1,
+    "UNSAT": 4,
+    "in_312": 5,
+    "timed": 0,
+    "total": 5
+   },
+   "qualifying timing (in the 215)": {
+    "SAT": 7,
+    "UNSAT": 5,
+    "in_312": 12,
+    "timed": 12,
+    "total": 12
+   },
+   "unavailable (no checked file)": {
+    "SAT": 8,
+    "UNSAT": 14,
+    "in_312": 0,
+    "timed": 0,
+    "total": 22
+   }
+  },
+  "inside_312_by_identification": {
+   "input digest: producing row": 4,
+   "neither: table + check": 13,
+   "witness digest, every witness file identified": 2
+  }
+ }
+}

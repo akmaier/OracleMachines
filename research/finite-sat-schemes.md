@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 24 at 04:00 · Which properties hold on the same call?
+
+The [review](opus-results/2026-12-24-early-review.md) matched 252 successful replays to 215 original inputs (123 SAT, 92 UNSAT). Of these, 16 inputs have a qualifying serial measurement and a successful replay of the same call. For two of the 16, both SAT, that call's log also identifies the entire witness. These six calls use the original input manifest. No qualifying row stores both a full input digest and every required witness digest.
+
+The [recount](../experiments/results/cnf-opus-dec24-early-review/audit.json) traced 60 additional successful timings to ten intended AS9 inputs (five SAT and five UNSAT). They lack independent replay in the reviewed deposits, so the checked total remains 312 (169 SAT, 143 UNSAT). Of the 41 X251 misses, 22 still lack a checked file (8 SAT, 14 UNSAT). The timing records combine separate runs.
+
 ### December 24 at 00:00 · What did the original log identify?
 
 The [midnight review](opus-results/2026-12-24-midnight-review.md) confirmed 312 checked originals (169 SAT, 143 UNSAT), including two with files only after timeouts. The **215 originals** with a recorded fit across separate runs still split into 123 SAT and 92 UNSAT. In this selection the serial logs account for 16 (9 SAT, 7 UNSAT). The other 199 have checker times that may include concurrent children. The 22 X251 misses without checked files remain open (8 SAT, 14 UNSAT).

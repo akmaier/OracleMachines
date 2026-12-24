@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 24, 2026 · 04:00 Berlin review of witness identity
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), whose [verification procedure](https://opengoat.com/pnp/cause) credits accepted Lean proofs. On alphaXiv, [Chang Liu's P versus NP preprint](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) distinguishes one witness satisfying several checks from different witnesses satisfying individual checks. We deferred its theoretical claims. The [KAPPA paper](https://www.alphaxiv.org/abs/2610.35596) by She and Wang describes separate review and replayable outcomes for individual statements in its [abstract](https://arxiv.org/abs/2610.35596).
+
+We tested a narrower question about our records. A successful replay of a deposited file need not identify the witness used during the timed call. The [local recount](opus-results/2026-12-24-early-review.md) matched 252 successful replays, but only six of their producing rows identify every witness file by digest. Those six require a separate input manifest. None of the 282 qualifying rows contains both the full source digest and a complete set of witness digests. The evidence supports a distinction about record keeping only.
+
+The search browser could read the Liu paper but failed to open the alphaXiv homepage and KAPPA page. Direct public retrieval succeeded for both, and the KAPPA abstract was available on arXiv.
+
 ## December 24, 2026 · 00:00 Berlin review of proof and file checks
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat P versus NP project](https://opengoat.com/pnp). The [verification description](https://opengoat.com/pnp/cause) distinguishes a submission from a proof accepted by Lean. The [alphaXiv listing for Sosso, Arora and Spitters](https://www.alphaxiv.org/abs/2605.23772) and their [arXiv abstract](https://arxiv.org/abs/2605.23772) discuss how the specification being checked affects a verification claim. The browser opened the alphaXiv homepage and returned its indexed search result, but could not display that detail page directly. We used the abstract for context.

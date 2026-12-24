@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{b51a6f20}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{04327df3}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24899,6 +24899,50 @@ earlier file inventory was unavailable at review time. We add
 no inputs to the checked count.
 \href{https://github.com/akmaier/OracleMachines/blob/d4d84f0a/research/opus-results/2026-12-24-early-review.md}{Review and limitations.}
 \href{https://github.com/akmaier/OracleMachines/tree/d4d84f0a/experiments/results/cnf-opus-dec24-early-review}{Recount of the archived records.}
+
+\subsection{Which archived answers can we reproduce?}
+
+We ran the checkers on at least one deposited answer for each
+of the 312 distinct input files in the wider archive. All 169 SAT
+and 143 UNSAT answers passed. For two UNSAT inputs the only
+available files came from timed-out calls. We count those answers
+separately from the 310 inputs with a completed call. The replay
+adds no inputs to the earlier timing comparison.
+
+We next asked which files the producing records identify by
+digest. We included separate review runs in the first two rows.
+For the last two rows the same call must also appear in the
+earlier ten-second selection. For a certificate that names a
+separate proof, complete identification requires both digests.
+Each row counts an input once even when several calls qualify.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Files identified by the producing record & Calls & SAT inputs & UNSAT inputs \\
+\midrule
+At least one witness file & 40 & 9 & 17 \\
+All required witness files & 33 & 9 & 15 \\
+At least one, with qualifying time & 12 & 2 & 2 \\
+All, with qualifying time & 6 & 2 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Input \texttt{02582} illustrates why the choice of call matters.
+Three review trials recorded the digest of one certificate.
+The later deposit associated with two qualifying timing records
+contains a different certificate for the same input. Both passed
+verification. Their parsed contents differ in the field
+\texttt{holes}. Pairing the review digest with the other calls'
+times would add a spurious third input to the last row.
+
+We kept log positions because five call names each occurred
+five times for the same input within one run. None of those
+repeated names contributed a match to the table.
+\href{https://github.com/akmaier/OracleMachines/blob/04327df3/research/opus-results/2026-12-24-noon-review.md}{Review and counting rules.}
+\href{https://github.com/akmaier/OracleMachines/tree/04327df3/experiments/results/cnf-opus-dec24-noon-review}{Reproduction and individual matches.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

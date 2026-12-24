@@ -1,0 +1,685 @@
+{
+ "accounting": {
+  "code": {
+   "D17-01": "f295b8ae9 experiments/claude_d17_01_ag1_repeats.py",
+   "D17-02": "c7684c9e2 experiments/claude_d17_02_budget.py",
+   "K20-21": "a66167408 experiments/claude_k20_21_r1908_fresh.py",
+   "K20-21 helper": "0643d399d experiments/claude_k20_22_replay_cpu.py",
+   "S19-02": "2227eda13 experiments/claude_d17_02_budget.py"
+  },
+  "e21_07_overlap_S3": [
+   0,
+   3
+  ],
+  "e21_07_serial_S3": [
+   12,
+   12
+  ]
+ },
+ "bound": "Recorded checker CPU only: 46 attributable serial readings on 14 shared file sets. The archived files were re-checked later (E21-02, E21-11, D21-06, E21-03, Dec 23 evening, noon review) without CPU readings, so the cost of verifying the archive as stored is not measured. No speedup from checking a shared set once is claimed.",
+ "later_checks_of_the_archive": {
+  "cnf-opus-dec23-evening-review/audit.json": "no CPU field",
+  "cnf-opus-dec24-noon-review/extra.json": "no CPU field",
+  "d21-06-y2018-audit/run.json": "no CPU field",
+  "e21-02-timer-validate/run.json": "no CPU field",
+  "e21-03-replay-wrapper/run.json": "no CPU field",
+  "e21-11-offline-check/expected.json": "no CPU field"
+ },
+ "matched_252": {
+  "pooled": 199,
+  "serial": 53
+ },
+ "qualifying_282": {
+  "pooled (K20-22), not attributable": 199,
+  "serial, attributable": 83
+ },
+ "readings": [
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.882",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 26 $",
+   "replay": "model:ok",
+   "tag": "02903_p0_v7k25",
+   "worker": "5.542"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.9",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 27 $",
+   "replay": "model:ok",
+   "tag": "02903_p1_v7k25",
+   "worker": "5.705"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.97",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 30 $",
+   "replay": "model:ok",
+   "tag": "02903_p2_v7k25",
+   "worker": "5.807"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.939",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 31 $",
+   "replay": "model:ok",
+   "tag": "02903_p3_v7k25",
+   "worker": "5.562"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-02",
+   "checker_cpu": "0.944",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-02-budget/runs.jsonl line 32 $",
+   "replay": "model:ok",
+   "tag": "02903__v7k25",
+   "worker": "5.196"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.635",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 32 $",
+   "replay": "model:ok",
+   "tag": "02903__v7k25",
+   "worker": "3.561"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.597",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 10 $",
+   "replay": "model:ok",
+   "tag": "02807_p0_v7k25",
+   "worker": "4.808"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.597",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 11 $",
+   "replay": "model:ok",
+   "tag": "02807_p1_v7k25",
+   "worker": "4.715"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.56",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 14 $",
+   "replay": "model:ok",
+   "tag": "02807_p2_v7k25",
+   "worker": "4.66"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-01",
+   "checker_cpu": "0.611",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 15 $",
+   "replay": "model:ok",
+   "tag": "02807_p3_v7k25",
+   "worker": "4.616"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-02",
+   "checker_cpu": "0.534",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-02-budget/runs.jsonl line 20 $",
+   "replay": "model:ok",
+   "tag": "02807__v7k25",
+   "worker": "4.279"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.412",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 20 $",
+   "replay": "model:ok",
+   "tag": "02807__v7k25",
+   "worker": "2.988"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-02",
+   "checker_cpu": "0.684",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-02-budget/runs.jsonl line 31 $",
+   "replay": "model:ok",
+   "tag": "02895__v7k25",
+   "worker": "4.236"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.522",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 29 $",
+   "replay": "model:ok",
+   "tag": "02895__v7k23",
+   "worker": "8.012"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.521",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 30 $",
+   "replay": "model:ok",
+   "tag": "02895__v7k23t",
+   "worker": "8.138"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.54",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 31 $",
+   "replay": "model:ok",
+   "tag": "02895__v7k25",
+   "worker": "3.024"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.574",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 14 $",
+   "replay": "cert:ok",
+   "tag": "02776__v7k23",
+   "worker": "5.891"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.602",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 15 $",
+   "replay": "cert:ok",
+   "tag": "02776__v7k23t",
+   "worker": "6.093"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.603",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 16 $",
+   "replay": "cert:ok",
+   "tag": "02776__v7k25",
+   "worker": "6.136"
+  },
+  {
+   "attributable": true,
+   "batch": "K20-21",
+   "checker_cpu": "0.159",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "k20-21-r1908-fresh/run.json $.rows[2]",
+   "replay": "model:ok",
+   "tag": "4779d39ea2f2b052_0",
+   "worker": "9.311"
+  },
+  {
+   "attributable": true,
+   "batch": "K20-21",
+   "checker_cpu": "0.157",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "k20-21-r1908-fresh/run.json $.rows[5]",
+   "replay": "model:ok",
+   "tag": "4779d39ea2f2b052_1",
+   "worker": "9.344"
+  },
+  {
+   "attributable": true,
+   "batch": "K20-21",
+   "checker_cpu": "0.171",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "k20-21-r1908-fresh/run.json $.rows[8]",
+   "replay": "model:ok",
+   "tag": "4779d39ea2f2b052_2",
+   "worker": "9.318"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.624",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 11 $",
+   "replay": "cert:ok",
+   "tag": "02774__v7k23",
+   "worker": "6.069"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.624",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 12 $",
+   "replay": "cert:ok",
+   "tag": "02774__v7k23t",
+   "worker": "6.093"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.629",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 13 $",
+   "replay": "cert:ok",
+   "tag": "02774__v7k25",
+   "worker": "6.082"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.063",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 36 $",
+   "replay": "model:ok",
+   "tag": "03446__v7k23",
+   "worker": "9.192"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.065",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 37 $",
+   "replay": "model:ok",
+   "tag": "03446__v7k23t",
+   "worker": "9.201"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.063",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 38 $",
+   "replay": "model:ok",
+   "tag": "03446__v7k25",
+   "worker": "9.237"
+  },
+  {
+   "attributable": true,
+   "batch": "K20-21",
+   "checker_cpu": "0.164",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "k20-21-r1908-fresh/run.json $.rows[0]",
+   "replay": "model:ok",
+   "tag": "abd18d3ca409479a_0",
+   "worker": "9.613"
+  },
+  {
+   "attributable": true,
+   "batch": "K20-21",
+   "checker_cpu": "0.177",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "k20-21-r1908-fresh/run.json $.rows[7]",
+   "replay": "model:ok",
+   "tag": "abd18d3ca409479a_1",
+   "worker": "9.617"
+  },
+  {
+   "attributable": true,
+   "batch": "K20-21",
+   "checker_cpu": "0.165",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "k20-21-r1908-fresh/run.json $.rows[10]",
+   "replay": "model:ok",
+   "tag": "abd18d3ca409479a_2",
+   "worker": "9.535"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-02",
+   "checker_cpu": "0.715",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-02-budget/runs.jsonl line 28 $",
+   "replay": "model:ok",
+   "tag": "02871__v7k25",
+   "worker": "4.62"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.563",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 26 $",
+   "replay": "model:ok",
+   "tag": "02871__v7k23",
+   "worker": "9.272"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.542",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 28 $",
+   "replay": "model:ok",
+   "tag": "02871__v7k25",
+   "worker": "3.277"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "1.427",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 21 $",
+   "replay": "cert:ok",
+   "tag": "02830__v7k23",
+   "worker": "7.12"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "1.414",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 22 $",
+   "replay": "cert:ok",
+   "tag": "02830__v7k23t",
+   "worker": "7.849"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "1.395",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 23 $",
+   "replay": "cert:ok",
+   "tag": "02830__v7k25",
+   "worker": "8.249"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.311",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 33 $",
+   "replay": "cert:ok",
+   "tag": "02910__v7k23",
+   "worker": "8.952"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.311",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 34 $",
+   "replay": "cert:ok",
+   "tag": "02910__v7k23t",
+   "worker": "8.944"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.321",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 35 $",
+   "replay": "cert:ok",
+   "tag": "02910__v7k25",
+   "worker": "8.932"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "2.307",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 5 $",
+   "replay": "cert:ok",
+   "tag": "02582__v7k23",
+   "worker": "6.972"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "2.37",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 6 $",
+   "replay": "cert:ok",
+   "tag": "02582__v7k23t",
+   "worker": "5.947"
+  },
+  {
+   "attributable": true,
+   "batch": "D17-02",
+   "checker_cpu": "0.48",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "d17-02-budget/runs.jsonl line 10 $",
+   "replay": "model:ok",
+   "tag": "02583__v7k25",
+   "worker": "3.574"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.376",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 10 $",
+   "replay": "model:ok",
+   "tag": "02583__v7k25",
+   "worker": "2.486"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.381",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 8 $",
+   "replay": "model:ok",
+   "tag": "02583__v7k23",
+   "worker": "2.632"
+  },
+  {
+   "attributable": true,
+   "batch": "S19-02",
+   "checker_cpu": "0.379",
+   "how": "serial: RUSAGE_CHILDREN difference around one checker subprocess (E21-07: S3 12/12 serial)",
+   "position": "s19-02-quiet/runs.jsonl line 9 $",
+   "replay": "model:ok",
+   "tag": "02583__v7k23t",
+   "worker": "2.633"
+  }
+ ],
+ "repeated_values": {
+  "across_the_46": {
+   "0.063": 2,
+   "0.311": 2,
+   "0.597": 2,
+   "0.624": 2
+  },
+  "reading": "each row took its own RUSAGE_CHILDREN difference around its own checker call (code asserted); equal values are separate measurements that coincide at millisecond resolution, not copies",
+  "sets_with_equal_values": 4,
+  "within_a_set": 8
+ },
+ "shared_sets": {
+  "attributable": 46,
+  "by_verdict": {
+   "SAT": "15.468",
+   "UNSAT": "13.512"
+  },
+  "checker_cpu_total": "28.980",
+  "missing": 0,
+  "per_set": [
+   {
+    "checker_max": "0.97",
+    "checker_min": "0.635",
+    "checker_sum": "5.270",
+    "equal_values": {},
+    "positions": 6,
+    "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+    "spread": "0.335",
+    "verdict": "SAT",
+    "witness": "5a7f5a916720fec1"
+   },
+   {
+    "checker_max": "0.611",
+    "checker_min": "0.412",
+    "checker_sum": "3.311",
+    "equal_values": {
+     "0.597": 2
+    },
+    "positions": 6,
+    "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+    "spread": "0.199",
+    "verdict": "SAT",
+    "witness": "d6cdb32cdca5e82b"
+   },
+   {
+    "checker_max": "0.684",
+    "checker_min": "0.521",
+    "checker_sum": "2.267",
+    "equal_values": {},
+    "positions": 4,
+    "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+    "spread": "0.163",
+    "verdict": "SAT",
+    "witness": "dbda771eed1bc4e7"
+   },
+   {
+    "checker_max": "0.603",
+    "checker_min": "0.574",
+    "checker_sum": "1.779",
+    "equal_values": {},
+    "positions": 3,
+    "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+    "spread": "0.029",
+    "verdict": "UNSAT",
+    "witness": "c6330441fe3aef9b"
+   },
+   {
+    "checker_max": "0.171",
+    "checker_min": "0.157",
+    "checker_sum": "0.487",
+    "equal_values": {},
+    "positions": 3,
+    "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+    "spread": "0.014",
+    "verdict": "SAT",
+    "witness": "f551d1e137ca8f8e"
+   },
+   {
+    "checker_max": "0.629",
+    "checker_min": "0.624",
+    "checker_sum": "1.877",
+    "equal_values": {
+     "0.624": 2
+    },
+    "positions": 3,
+    "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+    "spread": "0.005",
+    "verdict": "UNSAT",
+    "witness": "61741ce9b593fd8e"
+   },
+   {
+    "checker_max": "0.065",
+    "checker_min": "0.063",
+    "checker_sum": "0.191",
+    "equal_values": {
+     "0.063": 2
+    },
+    "positions": 3,
+    "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+    "spread": "0.002",
+    "verdict": "SAT",
+    "witness": "a1b11476add77114"
+   },
+   {
+    "checker_max": "0.177",
+    "checker_min": "0.164",
+    "checker_sum": "0.506",
+    "equal_values": {},
+    "positions": 3,
+    "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+    "spread": "0.013",
+    "verdict": "SAT",
+    "witness": "746721103e20d604"
+   },
+   {
+    "checker_max": "0.715",
+    "checker_min": "0.542",
+    "checker_sum": "1.820",
+    "equal_values": {},
+    "positions": 3,
+    "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+    "spread": "0.173",
+    "verdict": "SAT",
+    "witness": "8b5e9a447b14d358"
+   },
+   {
+    "checker_max": "1.427",
+    "checker_min": "1.395",
+    "checker_sum": "4.236",
+    "equal_values": {},
+    "positions": 3,
+    "source": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+    "spread": "0.032",
+    "verdict": "UNSAT",
+    "witness": "5b6f4570d5f012f9"
+   },
+   {
+    "checker_max": "0.321",
+    "checker_min": "0.311",
+    "checker_sum": "0.943",
+    "equal_values": {
+     "0.311": 2
+    },
+    "positions": 3,
+    "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+    "spread": "0.010",
+    "verdict": "UNSAT",
+    "witness": "91727e2bd9ffcecc"
+   },
+   {
+    "checker_max": "2.37",
+    "checker_min": "2.307",
+    "checker_sum": "4.677",
+    "equal_values": {},
+    "positions": 2,
+    "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+    "spread": "0.063",
+    "verdict": "UNSAT",
+    "witness": "2d34805d4dd59664"
+   },
+   {
+    "checker_max": "0.48",
+    "checker_min": "0.376",
+    "checker_sum": "0.856",
+    "equal_values": {},
+    "positions": 2,
+    "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+    "spread": "0.104",
+    "verdict": "SAT",
+    "witness": "8bfcc530ce3c924b"
+   },
+   {
+    "checker_max": "0.381",
+    "checker_min": "0.379",
+    "checker_sum": "0.760",
+    "equal_values": {},
+    "positions": 2,
+    "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+    "spread": "0.002",
+    "verdict": "SAT",
+    "witness": "49bc558f3bad5a23"
+   }
+  ],
+  "pooled": 0,
+  "positions": 46,
+  "sets": 14
+ }
+}

@@ -1,0 +1,6748 @@
+{
+ "chains": {
+  "04466ac3d claude_af12_v7k25": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_af12_v7k25.worker",
+     "claude_x257_cdcl_first.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 9,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 19,
+   "modules_with_say": 9,
+   "order": [
+    "claude_af12_v7k25.worker",
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 5,
+   "rlimit_cpu": {
+    "10, 11": 7,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 7
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "13f524a01 claude_af12_v7k25": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_af12_v7k25.worker",
+     "claude_x257_cdcl_first.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 9,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 19,
+   "modules_with_say": 9,
+   "order": [
+    "claude_af12_v7k25.worker",
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 8,
+   "rlimit_cpu": {
+    "10, 11": 7,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 7
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "19d14586c claude_x257_cdcl_first": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 8,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 18,
+   "modules_with_say": 8,
+   "order": [
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 1,
+   "rlimit_cpu": {
+    "10, 11": 6,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 6
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "ad0395385 claude_af12_v7k25": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_af12_v7k25.worker",
+     "claude_x257_cdcl_first.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 9,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 19,
+   "modules_with_say": 9,
+   "order": [
+    "claude_af12_v7k25.worker",
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 25,
+   "rlimit_cpu": {
+    "10, 11": 7,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 7
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "ce3bc2e98 claude_af12_v7k25": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_af12_v7k25.worker",
+     "claude_x257_cdcl_first.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 9,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 19,
+   "modules_with_say": 9,
+   "order": [
+    "claude_af12_v7k25.worker",
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 10,
+   "rlimit_cpu": {
+    "10, 11": 7,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 7
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "ce3bc2e98 claude_x251_php_table": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x251_php_table": [
+     "compile(",
+     "exec(",
+     "install(",
+     "install()"
+    ]
+   },
+   "edges": [
+    [
+     "claude_x251_php_table.worker",
+     "claude_x257_cdcl_first.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 8,
+    "difference from t0, 2 decimals": 1,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 19,
+   "modules_with_say": 8,
+   "order": [
+    "claude_x251_php_table.worker",
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 8,
+   "rlimit_cpu": {
+    "10, 11": 6,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 6
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "ce3bc2e98 claude_x257_cdcl_first": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 8,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 18,
+   "modules_with_say": 8,
+   "order": [
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 9,
+   "rlimit_cpu": {
+    "10, 11": 6,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 6
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "da8e5cc9f claude_x257_cdcl_first": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 8,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 18,
+   "modules_with_say": 8,
+   "order": [
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 12,
+   "rlimit_cpu": {
+    "10, 11": 6,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 6
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "e98aae10d claude_af12_v7k25": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_af12_v7k25.worker",
+     "claude_x257_cdcl_first.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 9,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 19,
+   "modules_with_say": 9,
+   "order": [
+    "claude_af12_v7k25.worker",
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 5,
+   "rlimit_cpu": {
+    "10, 11": 7,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 7
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  },
+  "e990a4ff9 claude_x257_cdcl_first": {
+   "absolute_event_clock_not_3_decimals": [],
+   "dynamic": {
+    "claude_x153_v7k6_portfolio": [
+     "install(",
+     "install()"
+    ],
+    "claude_x201_v7k12": [
+     "install(",
+     "install()"
+    ],
+    "claude_x214_v7k14": [
+     "install(",
+     "install()"
+    ],
+    "claude_x233_v67_share": [
+     "install("
+    ],
+    "claude_x238b_v7k18b": [
+     "install(",
+     "install()"
+    ],
+    "claude_x240_v7k19": [
+     "install(",
+     "install()"
+    ],
+    "claude_x247_v7k21": [
+     "compile(",
+     "exec("
+    ],
+    "claude_x248_gate_slice": [
+     "compile(",
+     "exec("
+    ]
+   },
+   "edges": [
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x257_cdcl_first.worker",
+     "claude_x248_gate_slice.worker"
+    ],
+    [
+     "claude_x248_gate_slice.worker",
+     "claude_x247_v7k21.worker_b"
+    ],
+    [
+     "claude_x247_v7k21.worker_b",
+     "claude_x243_v7k20.worker"
+    ],
+    [
+     "claude_x243_v7k20.worker",
+     "claude_x233_v67_share.worker"
+    ],
+    [
+     "claude_x233_v67_share.worker",
+     "claude_x240_v7k19.worker"
+    ],
+    [
+     "claude_x240_v7k19.worker",
+     "claude_x238b_v7k18b.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x238b_v7k18b.worker",
+     "claude_x220_probsat_first.worker"
+    ],
+    [
+     "claude_x212_tight_gate.worker",
+     "claude_x209_v7k13.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x1_one_clock.worker"
+    ],
+    [
+     "claude_x220_probsat_first.worker",
+     "claude_x214_v7k14.worker"
+    ],
+    [
+     "claude_x209_v7k13.worker",
+     "claude_x201_v7k12.worker"
+    ],
+    [
+     "claude_x214_v7k14.worker",
+     "claude_x212_tight_gate.worker"
+    ],
+    [
+     "claude_x201_v7k12.worker",
+     "claude_x172_policy.worker"
+    ],
+    [
+     "claude_x172_policy.worker",
+     "claude_x175_v7k11.worker"
+    ],
+    [
+     "claude_x175_v7k11.worker",
+     "claude_x153_v7k6_portfolio.worker"
+    ],
+    [
+     "claude_x153_v7k6_portfolio.worker",
+     "claude_aa17_cost_gate.worker"
+    ],
+    [
+     "claude_aa17_cost_gate.worker",
+     "claude_x125_policy_v7i.worker"
+    ],
+    [
+     "claude_x125_policy_v7i.worker",
+     "claude_x1_one_clock.worker"
+    ]
+   ],
+   "event_cpu_rounding": {
+    "absolute, 3 decimals": 8,
+    "difference from t0, 3 decimals": 32
+   },
+   "missing": [],
+   "modules": 18,
+   "modules_with_say": 8,
+   "order": [
+    "claude_x257_cdcl_first.worker",
+    "claude_x1_one_clock.worker",
+    "claude_x248_gate_slice.worker",
+    "claude_x247_v7k21.worker_b",
+    "claude_x243_v7k20.worker",
+    "claude_x233_v67_share.worker",
+    "claude_x240_v7k19.worker",
+    "claude_x238b_v7k18b.worker",
+    "claude_x212_tight_gate.worker",
+    "claude_x220_probsat_first.worker",
+    "claude_x209_v7k13.worker",
+    "claude_x214_v7k14.worker",
+    "claude_x201_v7k12.worker",
+    "claude_x172_policy.worker",
+    "claude_x175_v7k11.worker",
+    "claude_x153_v7k6_portfolio.worker",
+    "claude_aa17_cost_gate.worker",
+    "claude_x125_policy_v7i.worker"
+   ],
+   "other_cpu_readings": {},
+   "records": 200,
+   "rlimit_cpu": {
+    "10, 11": 6,
+    "LIMIT, LIMIT + 1": 2
+   },
+   "runtime_patches": {
+    "claude_aa17_cost_gate": [
+     "X125.random_cnf = lambda cnf: base(cnf) or len(cnf) <= T          # v7k: cost gate OR X125's gate"
+    ],
+    "claude_x125_policy_v7i": [
+     "X87.RULE[0] = 'first_largest'",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X53.SEED_MODE = mode",
+     "W116.recover = X98.recover                                # v6: batch leftover placement (X98)",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X60.holes_of = lambda c: (fam, holes)",
+     "X60.holes_of = base",
+     "X1.decide = decide"
+    ],
+    "claude_x201_v7k12": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X109.probsat = lambda cnf_, rng, say=None: X160.wprobsat(cnf_, [1] * len(cnf_), rng, float('inf",
+     "P.which_gate = X187.which_gate2"
+    ],
+    "claude_x209_v7k13": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x212_tight_gate": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data ="
+    ],
+    "claude_x214_v7k14": [
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "X87.RULE[0] = 'first_largest'",
+     "X60.holes_of = lambda c_: (fam, oh)",
+     "X208.family_hole = lambda e, k_, m: saved(e, k_, m) if e in X213.PRE_ENCS else None",
+     "X208.family_hole = saved",
+     "X208.family_class = fc",
+     "X60.holes_of = base",
+     "X208.family_class = full"
+    ],
+    "claude_x220_probsat_first": [
+     "X1.PLANS[policy] = [('probsat', FIRST)] + list(plan)",
+     "X1.worker = wrapped"
+    ],
+    "claude_x238b_v7k18b": [
+     "X236.PROBSAT_FULL[0] = True",
+     "X212.worker = X236.hall_worker",
+     "VM.read_dimacs = lambda data, *a, **kw: parsed if isinstance(data, (bytes, bytearray)) and data =",
+     "V95.detect = lambda c_, _d=d: _d",
+     "X204.direct = lambda c_, _m=m: _m",
+     "X198.recover_x198 = lambda c_, *a, _r=rec, **kw: _r"
+    ],
+    "claude_x247_v7k21": [
+     "X230.solve = X241.solve_wdeg",
+     "X230.solve = portfolio",
+     "X236.CSP = 6.5",
+     "X212.SLOT = 2.5"
+    ],
+    "claude_x248_gate_slice": [
+     "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))"
+    ],
+    "claude_x257_cdcl_first": [
+     "X1.PLANS[policy] = [('probsat', 0.3), ('cdcl', None)]",
+     "X1.worker = wrapped"
+    ]
+   },
+   "say_definitions": {
+    "def say(**kw):": 2,
+    "say = lambda **kw: print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)": 6
+   },
+   "stage_emitters": {
+    "claude_x1_one_clock": [
+     "emit_",
+     "import",
+     "route_",
+     "verify_"
+    ]
+   }
+  }
+ },
+ "k20_21": {
+  "copied_into_selection": false,
+  "copied_values": [
+   [
+    "r19_08",
+    "4779d39ea2f2b052",
+    "{\"cpu\": 10.0, \"result\": \"timeout\"}"
+   ],
+   [
+    "r19_08",
+    "992c071e4b8fe218",
+    "{\"cpu\": 9.702, \"result\": \"certified\"}"
+   ],
+   [
+    "r19_08",
+    "a2e7b37318bada8d",
+    "{\"cpu\": 9.801, \"result\": \"certified\"}"
+   ],
+   [
+    "r19_08",
+    "abd18d3ca409479a",
+    "{\"cpu\": 10.0, \"result\": \"timeout\"}"
+   ],
+   [
+    "t19_24",
+    "4779d39ea2f2b052",
+    "{\"cpu\": 9.517, \"result\": \"certified\"}"
+   ],
+   [
+    "t19_24",
+    "992c071e4b8fe218",
+    "{\"cpu\": 9.016, \"result\": \"certified\"}"
+   ],
+   [
+    "t19_24",
+    "a2e7b37318bada8d",
+    "{\"cpu\": 9.128, \"result\": \"certified\"}"
+   ],
+   [
+    "t19_24",
+    "abd18d3ca409479a",
+    "{\"cpu\": 10.0, \"result\": \"timeout\"}"
+   ]
+  ],
+  "copies": {
+   "r19_08: equal at result commit True, at HEAD True": 12,
+   "t19_24: equal at result commit True, at HEAD True": 12
+  },
+  "fields": {
+   "checker_cpu": "K20-22 replay(): round(RUSAGE_CHILDREN difference, 3) around the checker subprocess (serial here)",
+   "cpu": "AE6.call: the final event's cpu (round(time.process_time(), 3) in the worker); 10.0 on a kill, None on an error",
+   "fits_10s": "K20-22 call(): total <= 10.0 and replay.endswith('ok')",
+   "load": "K20-22 call(): round(os.getloadavg()[0], 1) before the call",
+   "r19_08.cpu": "copied from experiments/results/r19-08-skyscrapers9/eval.jsonl (an earlier run, December 19)",
+   "t19_24.cpu": "copied from experiments/results/t19-24-quiet/r19-08/eval.jsonl (an earlier run, December 20)",
+   "total": "K20-22 call(): round(cpu + checker_cpu, 3)",
+   "witness_sha256": "K20-21: sha256 of the witness file read after the call"
+  },
+  "stored_decimals": {
+   "checker_cpu: 3": 12,
+   "cpu: 3": 12,
+   "total: 1": 1,
+   "total: 2": 1,
+   "total: 3": 10
+  }
+ },
+ "parent": [
+  {
+   "commit": "ce3bc2e98",
+   "module": "experiments/claude_ae6_v7k25a.py",
+   "snippets": [
+    "fin = next((e for e in ev if 'final' in e), None)",
+    "return dict(result=fin['final'], route=fin.get('route'), cpu=fin['cpu'], answer=fin.get('answer'), pre_cpu=pre)",
+    "to = pr.returncode in (-24, -9, 152, 137)",
+    "return dict(result='timeout' if to else 'error', route=None, cpu=10.0 if to else None, answer=None, pre_cpu=pre,"
+   ]
+  },
+  {
+   "commit": "e98aae10d",
+   "module": "experiments/claude_d17_02_budget.py",
+   "snippets": [
+    "out = dict(route=route, worker_cpu=fin['cpu'] if fin else 10.0)",
+    "solve_cpu=round(t_emit - (t_route or 0), 3)",
+    "note='route without stage events (gate route): only worker CPU'"
+   ]
+  },
+  {
+   "commit": "e990a4ff9",
+   "module": "experiments/claude_k20_22_replay_cpu.py",
+   "snippets": [
+    "cpu = round(r1.ru_utime - r0.ru_utime + r1.ru_stime - r0.ru_stime, 3)",
+    "r['total'] = round(r['cpu'] + r['checker_cpu'], 3)",
+    "load = round(os.getloadavg()[0], 1)"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[0]",
+   "call": "02814",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[1]",
+   "call": "00569",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[2]",
+   "call": "01564",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[3]",
+   "call": "00461",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[4]",
+   "call": "02595",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[5]",
+   "call": "03259",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "transcript_onehot3",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[6]",
+   "call": "00454",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[7]",
+   "call": "03362",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[8]",
+   "call": "01060",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[9]",
+   "call": "00941",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[10]",
+   "call": "00877",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[11]",
+   "call": "02091",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[12]",
+   "call": "00890",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[13]",
+   "call": "01319",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[14]",
+   "call": "00051",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[15]",
+   "call": "02947",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[16]",
+   "call": "01784",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[17]",
+   "call": "03113",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[18]",
+   "call": "00054",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[19]",
+   "call": "01221",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[20]",
+   "call": "03215",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[21]",
+   "call": "02539",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[22]",
+   "call": "01463",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[23]",
+   "call": "00677",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[24]",
+   "call": "01033",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[25]",
+   "call": "00222",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[26]",
+   "call": "00871",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[27]",
+   "call": "02812",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[28]",
+   "call": "00857",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[29]",
+   "call": "02065",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[30]",
+   "call": "01405",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[31]",
+   "call": "00702",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[32]",
+   "call": "03161",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 1
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[33]",
+   "call": "03209",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[34]",
+   "call": "00095",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[35]",
+   "call": "03334",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[36]",
+   "call": "03010",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[37]",
+   "call": "00402",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[38]",
+   "call": "03054",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[39]",
+   "call": "00178",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[40]",
+   "call": "00288",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[41]",
+   "call": "03034",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[42]",
+   "call": "03120",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[43]",
+   "call": "00186",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[44]",
+   "call": "00415",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[45]",
+   "call": "01257",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": false,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[46]",
+   "call": "01934",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[47]",
+   "call": "00728",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[48]",
+   "call": "01979",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[49]",
+   "call": "03289",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[50]",
+   "call": "03225",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[51]",
+   "call": "02649",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[52]",
+   "call": "01204",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[53]",
+   "call": "03121",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[54]",
+   "call": "02493",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[55]",
+   "call": "00134",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[56]",
+   "call": "00987",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[57]",
+   "call": "02059",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[58]",
+   "call": "01665",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[59]",
+   "call": "01054",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[60]",
+   "call": "01035",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[61]",
+   "call": "02745",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[62]",
+   "call": "01105",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[63]",
+   "call": "03397",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[64]",
+   "call": "02081",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[65]",
+   "call": "01389",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[66]",
+   "call": "00352",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[67]",
+   "call": "03241",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[68]",
+   "call": "00158",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[69]",
+   "call": "01964",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[70]",
+   "call": "02773",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[71]",
+   "call": "01812",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[72]",
+   "call": "01976",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[73]",
+   "call": "03205",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[74]",
+   "call": "02331",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[75]",
+   "call": "00325",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[76]",
+   "call": "02222",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[77]",
+   "call": "01815",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[78]",
+   "call": "02609",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[79]",
+   "call": "00686",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[80]",
+   "call": "03281",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "transcript_onehot3",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[81]",
+   "call": "01134",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[82]",
+   "call": "01497",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[83]",
+   "call": "02930",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[84]",
+   "call": "03266",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[85]",
+   "call": "01864",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[86]",
+   "call": "02673",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[87]",
+   "call": "01846",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[88]",
+   "call": "02655",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[89]",
+   "call": "02753",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[90]",
+   "call": "02281",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[91]",
+   "call": "02036",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[92]",
+   "call": "02432",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[93]",
+   "call": "02139",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[94]",
+   "call": "01894",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[95]",
+   "call": "02006",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[96]",
+   "call": "02682",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[97]",
+   "call": "00766",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[98]",
+   "call": "03117",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[99]",
+   "call": "00891",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[100]",
+   "call": "02765",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[101]",
+   "call": "02032",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[102]",
+   "call": "00430",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[103]",
+   "call": "01654",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[104]",
+   "call": "00865",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[105]",
+   "call": "00551",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[106]",
+   "call": "02087",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[107]",
+   "call": "00746",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[108]",
+   "call": "00989",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[109]",
+   "call": "01759",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[110]",
+   "call": "01761",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[111]",
+   "call": "00206",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[112]",
+   "call": "02375",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "hall_csp",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[113]",
+   "call": "00084",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[114]",
+   "call": "02638",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[115]",
+   "call": "01528",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[116]",
+   "call": "03403",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[117]",
+   "call": "01475",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[118]",
+   "call": "02921",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[119]",
+   "call": "01014",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[120]",
+   "call": "02577",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[121]",
+   "call": "02080",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[122]",
+   "call": "01477",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[123]",
+   "call": "02253",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "transcript_parity",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[124]",
+   "call": "00220",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[125]",
+   "call": "02737",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[126]",
+   "call": "00400",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[127]",
+   "call": "00929",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[128]",
+   "call": "00121",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[129]",
+   "call": "00431",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[130]",
+   "call": "01719",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[131]",
+   "call": "01532",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[132]",
+   "call": "02039",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[133]",
+   "call": "03312",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[134]",
+   "call": "02712",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[135]",
+   "call": "01307",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[136]",
+   "call": "03396",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[137]",
+   "call": "03198",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[138]",
+   "call": "00263",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[139]",
+   "call": "02284",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[140]",
+   "call": "00586",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[141]",
+   "call": "00564",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[142]",
+   "call": "02450",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[143]",
+   "call": "00654",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[144]",
+   "call": "01172",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[145]",
+   "call": "02214",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[146]",
+   "call": "02083",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[147]",
+   "call": "01447",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[148]",
+   "call": "01749",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[149]",
+   "call": "00003",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[150]",
+   "call": "01811",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[151]",
+   "call": "03354",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[152]",
+   "call": "02160",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "transcript_parity",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[153]",
+   "call": "02762",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[154]",
+   "call": "00889",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[155]",
+   "call": "02589",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[156]",
+   "call": "00867",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[157]",
+   "call": "00297",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[158]",
+   "call": "02920",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[159]",
+   "call": "00633",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[160]",
+   "call": "01378",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[161]",
+   "call": "00179",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[162]",
+   "call": "01897",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[163]",
+   "call": "01643",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[164]",
+   "call": "00774",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[165]",
+   "call": "01398",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[166]",
+   "call": "02967",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[167]",
+   "call": "02275",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[168]",
+   "call": "02813",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[169]",
+   "call": "01136",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[170]",
+   "call": "02697",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[171]",
+   "call": "03295",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[172]",
+   "call": "01611",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[173]",
+   "call": "03049",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[174]",
+   "call": "02991",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "drop_pred_direct",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[175]",
+   "call": "02780",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[176]",
+   "call": "03246",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[177]",
+   "call": "02821",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[178]",
+   "call": "03418",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[179]",
+   "call": "00675",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[180]",
+   "call": "00489",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[181]",
+   "call": "02775",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[182]",
+   "call": "01730",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[183]",
+   "call": "02005",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[184]",
+   "call": "01211",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[185]",
+   "call": "03107",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[186]",
+   "call": "01802",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[187]",
+   "call": "00229",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[188]",
+   "call": "01776",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[189]",
+   "call": "03420",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[190]",
+   "call": "02734",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[191]",
+   "call": "02156",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[192]",
+   "call": "03119",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[193]",
+   "call": "00926",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[194]",
+   "call": "01351",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[195]",
+   "call": "03085",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[196]",
+   "call": "03141",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "w8",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[197]",
+   "call": "02867",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[198]",
+   "call": "00964",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "v67",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-22-replay-cpu/run.json $.y2018.rows[199]",
+   "call": "02485",
+   "commit": "e990a4ff9",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "probsat",
+   "run": "K20-22",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[0]",
+   "call": "abd18d3ca409479a_0",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[1]",
+   "call": "a2e7b37318bada8d_0",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[2]",
+   "call": "4779d39ea2f2b052_0",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[3]",
+   "call": "992c071e4b8fe218_0",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[4]",
+   "call": "a2e7b37318bada8d_1",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[5]",
+   "call": "4779d39ea2f2b052_1",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[6]",
+   "call": "992c071e4b8fe218_1",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[7]",
+   "call": "abd18d3ca409479a_1",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[8]",
+   "call": "4779d39ea2f2b052_2",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[9]",
+   "call": "992c071e4b8fe218_2",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[10]",
+   "call": "abd18d3ca409479a_2",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23 (fixed)",
+   "at": "k20-21-r1908-fresh/run.json $.rows[11]",
+   "call": "a2e7b37318bada8d_2",
+   "commit": "da8e5cc9f",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "K20-21",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "r19-02-low-load/runs.jsonl line 1 $",
+   "call": "02401_p0_v7k23",
+   "commit": "19d14586c",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "hall_csp",
+   "run": "R19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 5 $",
+   "call": "02582__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "family_shape",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 6 $",
+   "call": "02582__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "family_shape",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-02-budget/runs.jsonl line 10 $",
+   "call": "02583__v7k25",
+   "commit": "e98aae10d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 10 $",
+   "call": "02583__v7k25",
+   "commit": "04466ac3d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "K20-20",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 10 $",
+   "call": "02583__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 8 $",
+   "call": "02583__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 9 $",
+   "call": "02583__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "cdcl_first",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[0]",
+   "call": "02583__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[1]",
+   "call": "02583__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[2]",
+   "call": "02583__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 1
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[3]",
+   "call": "02583__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[4]",
+   "call": "02583__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 11 $",
+   "call": "02774__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 12 $",
+   "call": "02774__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 13 $",
+   "call": "02774__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 14 $",
+   "call": "02776__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 15 $",
+   "call": "02776__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 16 $",
+   "call": "02776__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 10 $",
+   "call": "02807_p0_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 11 $",
+   "call": "02807_p1_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 14 $",
+   "call": "02807_p2_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 15 $",
+   "call": "02807_p3_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-02-budget/runs.jsonl line 20 $",
+   "call": "02807__v7k25",
+   "commit": "e98aae10d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 20 $",
+   "call": "02807__v7k25",
+   "commit": "04466ac3d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "K20-20",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 20 $",
+   "call": "02807__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[5]",
+   "call": "02807__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[6]",
+   "call": "02807__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[7]",
+   "call": "02807__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[8]",
+   "call": "02807__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[9]",
+   "call": "02807__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 21 $",
+   "call": "02830__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "construct",
+   "run": "S19-02",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 22 $",
+   "call": "02830__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "construct",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 23 $",
+   "call": "02830__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "construct",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-02-budget/runs.jsonl line 28 $",
+   "call": "02871__v7k25",
+   "commit": "e98aae10d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-02",
+   "worker_decimals": 2
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 28 $",
+   "call": "02871__v7k25",
+   "commit": "04466ac3d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "K20-20",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 26 $",
+   "call": "02871__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "pair_first_pair",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 28 $",
+   "call": "02871__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[10]",
+   "call": "02871__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[11]",
+   "call": "02871__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[12]",
+   "call": "02871__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[13]",
+   "call": "02871__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[14]",
+   "call": "02871__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-02-budget/runs.jsonl line 31 $",
+   "call": "02895__v7k25",
+   "commit": "e98aae10d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 31 $",
+   "call": "02895__v7k25",
+   "commit": "04466ac3d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "K20-20",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 29 $",
+   "call": "02895__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "pair_first_pair",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 30 $",
+   "call": "02895__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "pair_first_pair",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 31 $",
+   "call": "02895__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[15]",
+   "call": "02895__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[16]",
+   "call": "02895__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[17]",
+   "call": "02895__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[18]",
+   "call": "02895__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[19]",
+   "call": "02895__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 26 $",
+   "call": "02903_p0_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 27 $",
+   "call": "02903_p1_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 30 $",
+   "call": "02903_p2_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-01-ag1-repeats/runs.jsonl line 31 $",
+   "call": "02903_p3_v7k25",
+   "commit": "13f524a01",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-01",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "d17-02-budget/runs.jsonl line 32 $",
+   "call": "02903__v7k25",
+   "commit": "e98aae10d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "D17-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "k20-20-exit-records/runs.jsonl line 32 $",
+   "call": "02903__v7k25",
+   "commit": "04466ac3d",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "K20-20",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 32 $",
+   "call": "02903__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "none recorded (gate route)",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[20]",
+   "call": "02903__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[21]",
+   "call": "02903__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[22]",
+   "call": "02903__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[23]",
+   "call": "02903__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "t19-15-23/run.json $.T19-23[24]",
+   "call": "02903__v7k25",
+   "commit": "ad0395385",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "no phase fields",
+   "result": "certified",
+   "route": "matching_model",
+   "run": "T19-23",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 33 $",
+   "call": "02910__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 34 $",
+   "call": "02910__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 35 $",
+   "call": "02910__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "v67",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23",
+   "at": "s19-02-quiet/runs.jsonl line 36 $",
+   "call": "03446__v7k23",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x257_cdcl_first",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k23t",
+   "at": "s19-02-quiet/runs.jsonl line 37 $",
+   "call": "03446__v7k23t",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_x251_php_table",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "S19-02",
+   "worker_decimals": 3
+  },
+  {
+   "arm": "v7k25",
+   "at": "s19-02-quiet/runs.jsonl line 38 $",
+   "call": "03446__v7k25",
+   "commit": "ce3bc2e98",
+   "default_worker_10": false,
+   "entry": "claude_af12_v7k25",
+   "fit": true,
+   "phases": "all recorded",
+   "result": "certified",
+   "route": "cdcl",
+   "run": "S19-02",
+   "worker_decimals": 3
+  }
+ ],
+ "summary": {
+  "by_arm": {
+   "04466ac3d v7k25": 5,
+   "13f524a01 v7k25": 8,
+   "19d14586c v7k23": 1,
+   "ad0395385 v7k25": 25,
+   "ce3bc2e98 v7k23": 9,
+   "ce3bc2e98 v7k23t": 8,
+   "ce3bc2e98 v7k25": 10,
+   "da8e5cc9f v7k23 (fixed)": 12,
+   "e98aae10d v7k25": 5,
+   "e990a4ff9 v7k23 (fixed)": 200
+  },
+  "chains": {
+   "04466ac3d claude_af12_v7k25": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 19,
+    "patched_modules": 11,
+    "records": 5,
+    "rlimit": {
+     "10, 11": 7,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 9,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "13f524a01 claude_af12_v7k25": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 19,
+    "patched_modules": 11,
+    "records": 8,
+    "rlimit": {
+     "10, 11": 7,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 9,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "19d14586c claude_x257_cdcl_first": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 18,
+    "patched_modules": 11,
+    "records": 1,
+    "rlimit": {
+     "10, 11": 6,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 8,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "ad0395385 claude_af12_v7k25": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 19,
+    "patched_modules": 11,
+    "records": 25,
+    "rlimit": {
+     "10, 11": 7,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 9,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "ce3bc2e98 claude_af12_v7k25": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 19,
+    "patched_modules": 11,
+    "records": 10,
+    "rlimit": {
+     "10, 11": 7,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 9,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "ce3bc2e98 claude_x251_php_table": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice",
+     "claude_x251_php_table"
+    ],
+    "missing": [],
+    "modules": 19,
+    "patched_modules": 11,
+    "records": 8,
+    "rlimit": {
+     "10, 11": 6,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 8,
+     "difference from t0, 2 decimals": 1,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "ce3bc2e98 claude_x257_cdcl_first": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 18,
+    "patched_modules": 11,
+    "records": 9,
+    "rlimit": {
+     "10, 11": 6,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 8,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "da8e5cc9f claude_x257_cdcl_first": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 18,
+    "patched_modules": 11,
+    "records": 12,
+    "rlimit": {
+     "10, 11": 6,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 8,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "e98aae10d claude_af12_v7k25": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 19,
+    "patched_modules": 11,
+    "records": 5,
+    "rlimit": {
+     "10, 11": 7,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 9,
+     "difference from t0, 3 decimals": 32
+    }
+   },
+   "e990a4ff9 claude_x257_cdcl_first": {
+    "absolute_not_3": [],
+    "dynamic": [
+     "claude_x153_v7k6_portfolio",
+     "claude_x201_v7k12",
+     "claude_x214_v7k14",
+     "claude_x233_v67_share",
+     "claude_x238b_v7k18b",
+     "claude_x240_v7k19",
+     "claude_x247_v7k21",
+     "claude_x248_gate_slice"
+    ],
+    "missing": [],
+    "modules": 18,
+    "patched_modules": 11,
+    "records": 200,
+    "rlimit": {
+     "10, 11": 6,
+     "LIMIT, LIMIT + 1": 2
+    },
+    "rounding": {
+     "absolute, 3 decimals": 8,
+     "difference from t0, 3 decimals": 32
+    }
+   }
+  },
+  "defaults_in_selection": 0,
+  "k20_21": {
+   "copies": {
+    "r19_08: equal at result commit True, at HEAD True": 12,
+    "t19_24: equal at result commit True, at HEAD True": 12
+   },
+   "stored_decimals": {
+    "checker_cpu: 3": 12,
+    "cpu: 3": 12,
+    "total: 1": 1,
+    "total: 2": 1,
+    "total: 3": 10
+   }
+  },
+  "records": 283,
+  "v7k23t_records": 8,
+  "v7k23t_routes": {
+   "cdcl (all recorded)": 1,
+   "cdcl_first (none recorded (gate route))": 1,
+   "construct (none recorded (gate route))": 1,
+   "family_shape (none recorded (gate route))": 1,
+   "pair_first_pair (none recorded (gate route))": 1,
+   "v67 (all recorded)": 3
+  },
+  "v7k23t_stage_emitters": {
+   "ce3bc2e98 cdcl": [
+    "claude_x1_one_clock"
+   ],
+   "ce3bc2e98 cdcl_first": [
+    "claude_x1_one_clock"
+   ],
+   "ce3bc2e98 construct": [
+    "claude_x1_one_clock"
+   ],
+   "ce3bc2e98 family_shape": [
+    "claude_x1_one_clock"
+   ],
+   "ce3bc2e98 pair_first_pair": [
+    "claude_x1_one_clock"
+   ],
+   "ce3bc2e98 v67": [
+    "claude_x1_one_clock"
+   ]
+  },
+  "worker_decimals": {
+   "1": 2,
+   "2": 24,
+   "3": 257
+  }
+ }
+}

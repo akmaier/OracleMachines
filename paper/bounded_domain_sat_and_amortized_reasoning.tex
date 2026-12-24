@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{17c3ff41}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d4d84f0a}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24828,6 +24828,55 @@ threads could issue work. The recorded checker time may include
 another child's CPU. These checks add no new inputs to the union.
 \href{https://github.com/akmaier/OracleMachines/blob/17c3ff41/research/opus-results/2026-12-24-midnight-review.md}{Review and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/17c3ff41/experiments/results/cnf-opus-dec24-midnight-review}{File and timing checks.}
+
+\subsection{Which checks refer to the same call?}
+
+Suppose a log gives a serial time for one call and we can
+verify a model from a different call on the same input.
+We have an answer and a time. Can we tell whether the timed call
+produced that model? We matched log positions and input digests
+before combining three observations. Did the producer run
+serially? Did its log identify every witness file by digest?
+Did an independent replay of the deposited files succeed?
+
+\begin{center}
+\begin{tabular}{lllrrr}
+\toprule
+Serial & Whole witness identified & Replay passed & Calls & SAT inputs & UNSAT inputs \\
+\midrule
+Yes & Yes & Yes & 6 & 2 & 0 \\
+Yes & No  & Yes & 47 & 7 & 7 \\
+No  & No  & Yes & 199 & 114 & 85 \\
+Yes & No  & No replay & 30 & 0 & 0 \\
+\midrule
+\multicolumn{3}{l}{Total} & 282 & 123 & 92 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two columns count each input once. The 30 calls without
+a replay repeat five inputs already counted in the second row.
+The six calls in the first row come from two SAT inputs, three
+calls each. Their producer checked the input against a manifest
+before the call and recorded the model digest afterwards.
+Only 14 of all 282 rows contain the full input digest. None of
+those 14 identifies the whole witness. Even the six calls in the
+first row therefore rely on an input manifest. All 215 inputs
+retain a checked answer.
+
+What did the earlier selection leave out? Across the eight logs
+we counted 480 rows. Of these, 342 record successful checks
+within ten CPU seconds and 17 record successes above that limit.
+The remaining rows record 92 timeouts and 29 deadline exits.
+All 60 successes within budget outside the earlier selection
+come from one series of Futoshiki puzzles. The manifest and
+recorded call order identify ten intended inputs, five SAT and
+five UNSAT, each with six successful calls. Two further puzzles
+account for twelve timeouts. We could identify the intended
+filenames but could not replay the successful calls from the
+reviewed deposits. We add no inputs to the checked count.
+\href{https://github.com/akmaier/OracleMachines/blob/d4d84f0a/research/opus-results/2026-12-24-early-review.md}{Review and limitations.}
+\href{https://github.com/akmaier/OracleMachines/tree/d4d84f0a/experiments/results/cnf-opus-dec24-early-review}{Recount of the archived records.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

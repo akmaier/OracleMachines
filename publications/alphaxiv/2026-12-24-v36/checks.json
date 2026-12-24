@@ -1,0 +1,140 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec24-early-review/audit.json",
+      "sha256": "93f55230ccd216a79f087df7cad2b21fe391cedcb1712ba38aa51659f007a9b1"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec24-early-review/audit.py",
+      "sha256": "bb3867816eb151c629db4316d5d9100f659b9a0e8c5c0d6f06af13c22979b683"
+    },
+    {
+      "path": "research/opus-results/2026-12-24-early-review.md",
+      "sha256": "39e3ae6240ff26a24e5c8f6447c857ed424f9a6eee0c9b82b699b8f80e7c6b86"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec24-midnight-review/audit.json",
+      "sha256": "0142465a4e35f5daf122d50ab695796c398523a768f43c707e1ab29e1f86d846"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    },
+    {
+      "path": "experiments/results/p24-01-log-witness/log_witness.json",
+      "sha256": "bba818a68c17de54d483fd17ba61bb42eae1679b696ddb938cd78d058e46494f"
+    },
+    {
+      "path": "experiments/results/p24-02-fit-outcome/fit_outcome.json",
+      "sha256": "bd3558144abd9fe53acb45c0aae558a445d731ec9f25137498db9753f98dab4a"
+    },
+    {
+      "path": "experiments/results/p24-03-serial-trace/serial_trace.json",
+      "sha256": "763dedca2942f162b52650d55e4b83459ef4bfd4365b4c59842e92602d7f7453"
+    },
+    {
+      "path": "experiments/results/p24-04-clock-trace/clock_trace.json",
+      "sha256": "ba6b8a581224ef8d1de819083e93d9e92fb2100438844cc2aac7183d817069e5"
+    },
+    {
+      "path": "experiments/results/p24-05-replay-diagnostics/diagnostics.json",
+      "sha256": "d7b1f82f300ead359c4e592045d34d9c7538d4448f741ebd70258936f7fb26f4"
+    },
+    {
+      "path": "experiments/results/p24-06-o23-03-denominators/denominators.json",
+      "sha256": "a62f1661e7b63c7250d4def16d7786851aaeed7cd3bad15244a05d6450ef9da2"
+    },
+    {
+      "path": "experiments/results/p24-07-manifest-scope/scope.json",
+      "sha256": "00055ffd69198c1d6bc6c334b5c4b845532374b0835ea66317de431891294783"
+    },
+    {
+      "path": "experiments/results/p24-08-unknowns/unknowns.json",
+      "sha256": "7f7d7722b0721d3b24983d133e752ad1b24fb4b98881f33ae337bdf5e687417b"
+    },
+    {
+      "path": "experiments/results/t19-15-23/run.json",
+      "sha256": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518"
+    },
+    {
+      "path": "experiments/results/as9-futoshiki-large/manifest.json",
+      "sha256": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7"
+    }
+  ],
+  "experiment_counts": {
+    "both_in_row": 0,
+    "complete_witness_in_row": 6,
+    "full_source_in_row": 14,
+    "reviewed": "3f53ba323",
+    "rows": {
+      "deadline": 29,
+      "fit": 342,
+      "over": 17,
+      "timeout": 92
+    },
+    "selected_calls": {
+      "a": {
+        "SAT": 30
+      },
+      "abc": {
+        "SAT": 6
+      },
+      "ac": {
+        "SAT": 27,
+        "UNSAT": 20
+      },
+      "c": {
+        "SAT": 114,
+        "UNSAT": 85
+      }
+    },
+    "selected_originals": {
+      "abc": {
+        "SAT": 2
+      },
+      "ac": {
+        "SAT": 7,
+        "UNSAT": 7
+      },
+      "c": {
+        "SAT": 114,
+        "UNSAT": 85
+      }
+    },
+    "t19_15_inputs": 12,
+    "x251_misses": {
+      "files only after timeouts": {
+        "UNSAT": 2
+      },
+      "other completed evidence": {
+        "SAT": 1,
+        "UNSAT": 4
+      },
+      "qualifying timing (in the 215)": {
+        "SAT": 7,
+        "UNSAT": 5
+      },
+      "unavailable (no checked file)": {
+        "SAT": 8,
+        "UNSAT": 14
+      }
+    }
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Six serial calls on two SAT inputs identify the entire witness and have independent replay. They rely on an input manifest. Full source and witness digests never coexist in one qualifying row. Sixty additional timings on ten intended AS9 inputs lack independent replay in the reviewed ledger and add no checked credit.",
+  "pages": 461,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "research_checkpoint": "d4d84f0ae2ee132d6e26dd1ff1008942d8457ebf",
+  "revised_subsections": [],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    452,
+    453,
+    461
+  ]
+}

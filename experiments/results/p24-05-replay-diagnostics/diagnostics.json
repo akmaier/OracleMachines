@@ -1,0 +1,743 @@
+{
+ "code": [
+  [
+   "e990a4ff9",
+   "experiments/claude_k20_22_replay_cpu.py",
+   "return f\"{kind}:{'ok' if pr.returncode == 0 else 'FAIL'}\", cpu, (pr.stdout.strip().splitlines() or [''])[-1][:120]"
+  ],
+  [
+   "e990a4ff9",
+   "experiments/claude_k20_22_replay_cpu.py",
+   "return 'missing', None, None"
+  ],
+  [
+   "e98aae10d",
+   "experiments/claude_x207_replay_v8.py",
+   "return 'cert:' + ('ok' if pr.returncode == 0 else 'FAIL ' + pr.stdout.strip()[:80])"
+  ],
+  [
+   "e98aae10d",
+   "experiments/claude_x207_replay_v8.py",
+   "return 'missing'"
+  ],
+  [
+   "e990a4ff9",
+   "experiments/claude_k20_22_replay_cpu.py",
+   "r['fits_10s'] = r['total'] <= 10.0 and r['replay'].endswith('ok')"
+  ]
+ ],
+ "examples": {
+  "bare": {
+   "cases": {
+    "harness timeout": {
+     "category": "harness timeout (no exit status)",
+     "exit": null,
+     "o23_01": null,
+     "stderr": "",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": false
+    },
+    "malformed witness": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "missing",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): ValueError: invalid literal for int() with base 10: b'x'",
+     "stderr": "ValueError: invalid literal for int() with base 10: b'x'",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "missing"
+    },
+    "missing proof file": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "missing",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): FileNotFoundError: [Errno 2] No such file or directory: 'w.rup'",
+     "stderr": "FileNotFoundError: [Errno 2] No such file or directory: 'w.rup'",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "missing"
+    },
+    "missing statement file": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "missing",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "stderr": "FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "missing"
+    },
+    "original": {
+     "category": "accept",
+     "exit": 0,
+     "k20_22_checker_out": "",
+     "k20_22_label": "missing",
+     "label_rule_ok": false,
+     "o23_01": "ACCEPT",
+     "stderr": "",
+     "stdout": "ACCEPT",
+     "stdout_first": "ACCEPT",
+     "traceback": false,
+     "x207_label": "missing"
+    },
+    "rejected (another input's proof)": {
+     "category": "rejection or error reported on stdout",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "missing",
+     "label_rule_ok": false,
+     "o23_01": "REJECT: lemma not RUP: [24, 11, 21, -139, 89, 18, 5, 20]",
+     "stderr": "",
+     "stdout": "REJECT: lemma not RUP: [24, 11, 21, -139, 89, 18, 5, 20]",
+     "stdout_first": "REJECT: lemma not RUP: [24, 11, 21, -139, 89, 18, 5, 20]",
+     "traceback": false,
+     "x207_label": "missing"
+    }
+   },
+   "donor_rup": "995e7b26f9ff699fe882c689abdb0589d5cc024e431f22d0c1935d8b99bcd7b4",
+   "ref": "cnf-opus-dec16-noon random3__200_22",
+   "source": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4"
+  },
+  "model": {
+   "cases": {
+    "harness timeout": {
+     "category": "harness timeout (no exit status)",
+     "exit": null,
+     "o23_01": null,
+     "stderr": "",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": false
+    },
+    "malformed witness": {
+     "category": "rejection or error reported on stdout",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "model:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): (no stderr)",
+     "stderr": "",
+     "stdout": "{\"total\": 1, \"failed\": 1}",
+     "stdout_first": "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"error: JSONDecodeError('Unterminated string starting at: line 1 column 44 (char 43)')\", \"cpu\": <cpu>}",
+     "traceback": false,
+     "x207_label": "model:FAIL "
+    },
+    "missing statement file": {
+     "category": "rejection or error reported on stdout",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "model:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): (no stderr)",
+     "stderr": "",
+     "stdout": "{\"total\": 1, \"failed\": 1}",
+     "stdout_first": "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"error: FileNotFoundError(2, 'No such file or directory')\", \"cpu\": <cpu>}",
+     "traceback": false,
+     "x207_label": "model:FAIL "
+    },
+    "missing witness file": {
+     "category": "rejection or error reported on stdout",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "missing",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): (no stderr)",
+     "stderr": "",
+     "stdout": "{\"total\": 1, \"failed\": 1}",
+     "stdout_first": "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"error: FileNotFoundError(2, 'No such file or directory')\", \"cpu\": <cpu>}",
+     "traceback": false,
+     "x207_label": "missing"
+    },
+    "original": {
+     "category": "accept",
+     "exit": 0,
+     "k20_22_checker_out": "None",
+     "k20_22_label": "model:ok",
+     "label_rule_ok": true,
+     "o23_01": "checker error (exit 0): (no stderr)",
+     "stderr": "",
+     "stdout": "{\"total\": 1, \"failed\": 0}",
+     "stdout_first": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": <cpu>}",
+     "traceback": false,
+     "x207_label": "model:ok"
+    },
+    "rejected (complemented assignment)": {
+     "category": "rejection or error reported on stdout",
+     "exit": 1,
+     "k20_22_checker_out": "clause 2 falsified",
+     "k20_22_label": "model:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): (no stderr)",
+     "stderr": "",
+     "stdout": "{\"total\": 1, \"failed\": 1}",
+     "stdout_first": "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"clause 2 falsified\", \"cpu\": <cpu>}",
+     "traceback": false,
+     "x207_label": "model:FAIL clause 2 falsified"
+    }
+   },
+   "ref": "K20-22 00569",
+   "source": "c6697412aeabbca66ce89d1448546705f08296d49a98de1ea239d446579fb45f"
+  },
+  "v11": {
+   "cases": {
+    "harness timeout": {
+     "category": "harness timeout (no exit status)",
+     "exit": null,
+     "o23_01": null,
+     "stderr": "",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": false
+    },
+    "malformed witness": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 43 (char 42)",
+     "stderr": "json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 43 (char 42)",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "cert:FAIL "
+    },
+    "missing proof file": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): FileNotFoundError: [Errno 2] No such file or directory: '01812.rup'",
+     "stderr": "FileNotFoundError: [Errno 2] No such file or directory: '01812.rup'",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "cert:FAIL "
+    },
+    "missing statement file": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "stderr": "FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "cert:FAIL "
+    },
+    "original": {
+     "category": "accept",
+     "exit": 0,
+     "k20_22_checker_out": "ACCEPT",
+     "k20_22_label": "cert:ok",
+     "label_rule_ok": true,
+     "o23_01": "ACCEPT",
+     "stderr": "",
+     "stdout": "ACCEPT",
+     "stdout_first": "ACCEPT",
+     "traceback": false,
+     "x207_label": "cert:ok"
+    },
+    "rejected (another input's proof)": {
+     "category": "rejection or error reported on stdout",
+     "exit": 1,
+     "k20_22_checker_out": "REJECT: lemma not RUP: [3, 605]",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "REJECT: lemma not RUP: [3, 605]",
+     "stderr": "",
+     "stdout": "REJECT: lemma not RUP: [3, 605]",
+     "stdout_first": "REJECT: lemma not RUP: [3, 605]",
+     "traceback": false,
+     "x207_label": "cert:FAIL REJECT: lemma not RUP: [3, 605]"
+    }
+   },
+   "donor_rup": "f9d85ee66824b567cbc4940715eae74808e20b3bae7184b2fd74397a1af650cc",
+   "ref": "Y20-18 01812",
+   "source": "060742ca41fabab56e1fc2ebb8bf34bb8442d485562588ec6ecd978e13942bf8"
+  },
+  "v13": {
+   "cases": {
+    "harness timeout": {
+     "category": "harness timeout (no exit status)",
+     "exit": null,
+     "o23_01": null,
+     "stderr": "",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": false
+    },
+    "malformed witness": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 79 (char 78)",
+     "stderr": "json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 79 (char 78)",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "cert:FAIL "
+    },
+    "missing proof file": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): FileNotFoundError: [Errno 2] No such file or directory: 'C7_j1_plain__v7k23.rup'",
+     "stderr": "FileNotFoundError: [Errno 2] No such file or directory: 'C7_j1_plain__v7k23.rup'",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "cert:FAIL "
+    },
+    "missing statement file": {
+     "category": "exception (traceback on stderr)",
+     "exit": 1,
+     "k20_22_checker_out": "",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "checker error (exit 1): FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "stderr": "FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "stdout": "",
+     "stdout_first": "",
+     "traceback": true,
+     "x207_label": "cert:FAIL "
+    },
+    "original": {
+     "category": "accept",
+     "exit": 0,
+     "k20_22_checker_out": "ACCEPT",
+     "k20_22_label": "cert:ok",
+     "label_rule_ok": true,
+     "o23_01": "ACCEPT",
+     "stderr": "",
+     "stdout": "ACCEPT",
+     "stdout_first": "ACCEPT",
+     "traceback": false,
+     "x207_label": "cert:ok"
+    },
+    "rejected (another input's proof)": {
+     "category": "rejection or error reported on stdout",
+     "exit": 1,
+     "k20_22_checker_out": "REJECT: lemma not RUP: [-21, 10, 12, 14, 16]",
+     "k20_22_label": "cert:FAIL",
+     "label_rule_ok": false,
+     "o23_01": "REJECT: lemma not RUP: [-21, 10, 12, 14, 16]",
+     "stderr": "",
+     "stdout": "REJECT: lemma not RUP: [-21, 10, 12, 14, 16]",
+     "stdout_first": "REJECT: lemma not RUP: [-21, 10, 12, 14, 16]",
+     "traceback": false,
+     "x207_label": "cert:FAIL REJECT: lemma not RUP: [-21, 10, 12, 14, 16]"
+    }
+   },
+   "donor_rup": "f39b5f307f0da0400fc3b1f2e345e93fe1f66455eb7d46c5db7b35a3ea273719",
+   "ref": "K20-13 C7_j1_plain__v7k23",
+   "source": "125b45fb32b97a0115177941a0b7148047b5383c57db51059deee8ea1a35a778"
+  }
+ },
+ "summary": {
+  "categories": {
+   "bare": {
+    "harness timeout": "harness timeout (no exit status)",
+    "malformed witness": "exception (traceback on stderr)",
+    "missing proof file": "exception (traceback on stderr)",
+    "missing statement file": "exception (traceback on stderr)",
+    "original": "accept",
+    "rejected (another input's proof)": "rejection or error reported on stdout"
+   },
+   "model": {
+    "harness timeout": "harness timeout (no exit status)",
+    "malformed witness": "rejection or error reported on stdout",
+    "missing statement file": "rejection or error reported on stdout",
+    "missing witness file": "rejection or error reported on stdout",
+    "original": "accept",
+    "rejected (complemented assignment)": "rejection or error reported on stdout"
+   },
+   "v11": {
+    "harness timeout": "harness timeout (no exit status)",
+    "malformed witness": "exception (traceback on stderr)",
+    "missing proof file": "exception (traceback on stderr)",
+    "missing statement file": "exception (traceback on stderr)",
+    "original": "accept",
+    "rejected (another input's proof)": "rejection or error reported on stdout"
+   },
+   "v13": {
+    "harness timeout": "harness timeout (no exit status)",
+    "malformed witness": "exception (traceback on stderr)",
+    "missing proof file": "exception (traceback on stderr)",
+    "missing statement file": "exception (traceback on stderr)",
+    "original": "accept",
+    "rejected (another input's proof)": "rejection or error reported on stdout"
+   }
+  },
+  "exits": {
+   "bare": {
+    "harness timeout": null,
+    "malformed witness": 1,
+    "missing proof file": 1,
+    "missing statement file": 1,
+    "original": 0,
+    "rejected (another input's proof)": 1
+   },
+   "model": {
+    "harness timeout": null,
+    "malformed witness": 1,
+    "missing statement file": 1,
+    "missing witness file": 1,
+    "original": 0,
+    "rejected (complemented assignment)": 1
+   },
+   "v11": {
+    "harness timeout": null,
+    "malformed witness": 1,
+    "missing proof file": 1,
+    "missing statement file": 1,
+    "original": 0,
+    "rejected (another input's proof)": 1
+   },
+   "v13": {
+    "harness timeout": null,
+    "malformed witness": 1,
+    "missing proof file": 1,
+    "missing statement file": 1,
+    "original": 0,
+    "rejected (another input's proof)": 1
+   }
+  },
+  "k20_22_labels": {
+   "bare": {
+    "malformed witness": "missing",
+    "missing proof file": "missing",
+    "missing statement file": "missing",
+    "original": "missing",
+    "rejected (another input's proof)": "missing"
+   },
+   "model": {
+    "malformed witness": "model:FAIL",
+    "missing statement file": "model:FAIL",
+    "missing witness file": "missing",
+    "original": "model:ok",
+    "rejected (complemented assignment)": "model:FAIL"
+   },
+   "v11": {
+    "malformed witness": "cert:FAIL",
+    "missing proof file": "cert:FAIL",
+    "missing statement file": "cert:FAIL",
+    "original": "cert:ok",
+    "rejected (another input's proof)": "cert:FAIL"
+   },
+   "v13": {
+    "malformed witness": "cert:FAIL",
+    "missing proof file": "cert:FAIL",
+    "missing statement file": "cert:FAIL",
+    "original": "cert:ok",
+    "rejected (another input's proof)": "cert:FAIL"
+   }
+  },
+  "o23_01_outcomes": {
+   "bare missing: checker error (exit 1)": 12,
+   "bare original: ACCEPT": 12,
+   "bare substituted: REJECT": 12,
+   "cert missing: checker error (exit 1)": 88,
+   "cert original: ACCEPT": 88,
+   "cert substituted: REJECT": 88
+  },
+  "o23_01_summary_keys": {
+   "bare": [
+    "checker error (exit 1)",
+    "REJECT"
+   ],
+   "cert": [
+    "checker error (exit 1)",
+    "REJECT"
+   ]
+  },
+  "rejection_equal_to": {
+   "bare": {
+    "K20-22 checker_out": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "K20-22 replay label": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "O23-01 outcome()": {
+     "distinct": 4,
+     "rejection_equal_to": []
+    },
+    "O23-01 summarize() key": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "X207 replay label": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "exit status": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "fit rule (endswith 'ok')": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "stderr present": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "stdout first line": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "stdout last line": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    }
+   },
+   "model": {
+    "K20-22 checker_out": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "K20-22 replay label": {
+     "distinct": 2,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing statement file"
+     ]
+    },
+    "O23-01 outcome()": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing statement file",
+      "missing witness file"
+     ]
+    },
+    "O23-01 summarize() key": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing statement file",
+      "missing witness file"
+     ]
+    },
+    "X207 replay label": {
+     "distinct": 3,
+     "rejection_equal_to": []
+    },
+    "exit status": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing statement file",
+      "missing witness file"
+     ]
+    },
+    "fit rule (endswith 'ok')": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing statement file",
+      "missing witness file"
+     ]
+    },
+    "stderr present": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing statement file",
+      "missing witness file"
+     ]
+    },
+    "stdout first line": {
+     "distinct": 3,
+     "rejection_equal_to": []
+    },
+    "stdout last line": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing statement file",
+      "missing witness file"
+     ]
+    }
+   },
+   "v11": {
+    "K20-22 checker_out": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "K20-22 replay label": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "O23-01 outcome()": {
+     "distinct": 4,
+     "rejection_equal_to": []
+    },
+    "O23-01 summarize() key": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "X207 replay label": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "exit status": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "fit rule (endswith 'ok')": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "stderr present": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "stdout first line": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "stdout last line": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    }
+   },
+   "v13": {
+    "K20-22 checker_out": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "K20-22 replay label": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "O23-01 outcome()": {
+     "distinct": 4,
+     "rejection_equal_to": []
+    },
+    "O23-01 summarize() key": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "X207 replay label": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "exit status": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "fit rule (endswith 'ok')": {
+     "distinct": 1,
+     "rejection_equal_to": [
+      "malformed witness",
+      "missing proof file",
+      "missing statement file"
+     ]
+    },
+    "stderr present": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "stdout first line": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    },
+    "stdout last line": {
+     "distinct": 2,
+     "rejection_equal_to": []
+    }
+   }
+  },
+  "x207_labels": {
+   "bare": {
+    "malformed witness": "missing",
+    "missing proof file": "missing",
+    "missing statement file": "missing",
+    "original": "missing",
+    "rejected (another input's proof)": "missing"
+   },
+   "model": {
+    "malformed witness": "model:FAIL ",
+    "missing statement file": "model:FAIL ",
+    "missing witness file": "missing",
+    "original": "model:ok",
+    "rejected (complemented assignment)": "model:FAIL clause 2 falsified"
+   },
+   "v11": {
+    "malformed witness": "cert:FAIL ",
+    "missing proof file": "cert:FAIL ",
+    "missing statement file": "cert:FAIL ",
+    "original": "cert:ok",
+    "rejected (another input's proof)": "cert:FAIL REJECT: lemma not RUP: [3, 605"
+   },
+   "v13": {
+    "malformed witness": "cert:FAIL ",
+    "missing proof file": "cert:FAIL ",
+    "missing statement file": "cert:FAIL ",
+    "original": "cert:ok",
+    "rejected (another input's proof)": "cert:FAIL REJECT: lemma not RUP: [-21, 1"
+   }
+  }
+ }
+}

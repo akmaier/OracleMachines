@@ -1,0 +1,309 @@
+{
+ "code": {
+  "offline child prints": "print(json.dumps(dict(result='SAT' if ok else 'model rejected', checked=ok, wall=wall)))",
+  "offline model checked": "ok = VM.verify(td / 'z.model.json')[0]",
+  "offline model written": "td = Path(tempfile.mkdtemp())\n        (td / 'z.cnf').write_bytes(raw)\n        (td / 'z.model.json').write_text(",
+  "parent keeps only the last event": "return dict(ev[-1], child_cpu=cpu)",
+  "portfolio work files": "nm = f\"{it['id']}__{a}\"",
+  "route child prints": "return out(result='SAT' if ok else 'model rejected', checked=ok)",
+  "route model written": "(td / 'm.model.json').write_text(json.dumps(dict(format='oracle-model-1', cnf_sha256=h, true=sorted(v for v, b in model.items() if b))))",
+  "route temp directory": "td = Path(tempfile.mkdtemp())",
+  "totalizer stage writes into the same directory": "r = AF12.structural(raw, h, td, 't', lambda **kw: said.append(kw))"
+ },
+ "code_lines": {
+  "offline child prints": 119,
+  "offline model checked": 118,
+  "offline model written": 115,
+  "parent keeps only the last event": 133,
+  "portfolio work files": 146,
+  "route child prints": 64,
+  "route model written": 46,
+  "route temp directory": 42,
+  "totalizer stage writes into the same directory": 76
+ },
+ "deletion_in_code": {
+  ".rmdir": false,
+  "TemporaryDirectory": false,
+  "cleanup": false,
+  "os.remove": false,
+  "rmtree": false,
+  "unlink": false
+ },
+ "inputs": [
+  {
+   "category": "unavailable (no checked file)",
+   "detector": {
+    "AG1 ledger row": {
+     "embedded_model": [],
+     "file_reference": [
+      {
+       "path": "$.path",
+       "value": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/02535.cnf"
+      }
+     ],
+     "model_digest": []
+    },
+    "AG1 summary (entries naming the id)": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "P24-08 entry": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "W6 table row": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    }
+   },
+   "embedded_model": 0,
+   "i22_05": null,
+   "id": "02535",
+   "input_path_recorded": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/02535.cnf",
+   "model_digest": 0,
+   "model_file_reference": [],
+   "models": {
+    "isolated matching": {
+     "checked": true,
+     "recorded_fields": [
+      "checked",
+      "child_cpu",
+      "cpu",
+      "result"
+     ],
+     "result": "SAT",
+     "written": "tempfile.mkdtemp()/m.model.json"
+    },
+    "isolated totalizer": {
+     "checked": null,
+     "recorded_fields": [
+      "child_cpu",
+      "cpu",
+      "result"
+     ],
+     "result": "matching:model",
+     "written": "tempfile.mkdtemp()/t.* (AF12 structural stage)"
+    },
+    "offline z3": {
+     "checked": true,
+     "recorded_fields": [
+      "checked",
+      "child_cpu",
+      "result",
+      "wall"
+     ],
+     "result": "SAT",
+     "written": "tempfile.mkdtemp()/z.model.json"
+    }
+   },
+   "name": "wphp_subset_sat_5_4",
+   "portfolio": {
+    "v7k23": "timeout",
+    "v7k23t": "timeout",
+    "v7k25": "timeout"
+   },
+   "source": "07b3ffffb1b058f5ac2ff537acc59d5145761c1558d63441445d5efb4c0c8575"
+  },
+  {
+   "category": "unavailable (no checked file)",
+   "detector": {
+    "AG1 ledger row": {
+     "embedded_model": [],
+     "file_reference": [
+      {
+       "path": "$.path",
+       "value": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03116.cnf"
+      }
+     ],
+     "model_digest": []
+    },
+    "AG1 summary (entries naming the id)": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "P24-08 entry": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "W6 table row": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    }
+   },
+   "embedded_model": 0,
+   "i22_05": null,
+   "id": "03116",
+   "input_path_recorded": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03116.cnf",
+   "model_digest": 0,
+   "model_file_reference": [],
+   "models": {
+    "offline z3": {
+     "checked": true,
+     "recorded_fields": [
+      "checked",
+      "child_cpu",
+      "result",
+      "wall"
+     ],
+     "result": "SAT",
+     "written": "tempfile.mkdtemp()/z.model.json"
+    }
+   },
+   "name": "exact4_sat_renamed_84",
+   "portfolio": {
+    "v7k23": "timeout",
+    "v7k23t": "timeout",
+    "v7k25": "timeout"
+   },
+   "source": "f7b1b1ad6a38b43f6dc09ba804470c42d4fa875a0ca8e0471465b3c8353aa238"
+  },
+  {
+   "category": "unavailable (no checked file)",
+   "detector": {
+    "AG1 ledger row": {
+     "embedded_model": [],
+     "file_reference": [
+      {
+       "path": "$.path",
+       "value": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03171.cnf"
+      }
+     ],
+     "model_digest": []
+    },
+    "AG1 summary (entries naming the id)": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "P24-08 entry": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "W6 table row": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    }
+   },
+   "embedded_model": 0,
+   "i22_05": null,
+   "id": "03171",
+   "input_path_recorded": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03171.cnf",
+   "model_digest": 0,
+   "model_file_reference": [],
+   "models": {
+    "offline z3": {
+     "checked": true,
+     "recorded_fields": [
+      "checked",
+      "child_cpu",
+      "result",
+      "wall"
+     ],
+     "result": "SAT",
+     "written": "tempfile.mkdtemp()/z.model.json"
+    }
+   },
+   "name": "random_sat_120",
+   "portfolio": {
+    "v7k23": "timeout",
+    "v7k23t": "timeout",
+    "v7k25": "timeout"
+   },
+   "source": "1fe7d10f09078d5cd487f34a9b079e160852dc9a99b4f89156257056b9812e4f"
+  },
+  {
+   "category": "unavailable (no checked file)",
+   "detector": {
+    "AG1 ledger row": {
+     "embedded_model": [],
+     "file_reference": [
+      {
+       "path": "$.path",
+       "value": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03189.cnf"
+      }
+     ],
+     "model_digest": []
+    },
+    "AG1 summary (entries naming the id)": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "P24-08 entry": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    },
+    "W6 table row": {
+     "embedded_model": [],
+     "file_reference": [],
+     "model_digest": []
+    }
+   },
+   "embedded_model": 0,
+   "i22_05": null,
+   "id": "03189",
+   "input_path_recorded": "/private/tmp/claude-501/-Users-maier-Documents-code/d6e9f62c-1863-48a0-8d53-b7c9d8b37a0d/scratchpad/w6/src/03189.cnf",
+   "model_digest": 0,
+   "model_file_reference": [],
+   "models": {
+    "offline z3": {
+     "checked": true,
+     "recorded_fields": [
+      "checked",
+      "child_cpu",
+      "result",
+      "wall"
+     ],
+     "result": "SAT",
+     "written": "tempfile.mkdtemp()/z.model.json"
+    }
+   },
+   "name": "random_sat_renamed_120",
+   "portfolio": {
+    "v7k23": "timeout",
+    "v7k23t": "timeout",
+    "v7k25": "timeout"
+   },
+   "source": "df11f69d0a4d69f5cc2f66c9e29184d793ea48b1d4222d89572902debc33dced"
+  }
+ ],
+ "positive_example": {
+  "control_without_witness_sha256": {
+   "embedded_model": [],
+   "file_reference": [],
+   "model_digest": []
+  },
+  "deposit": "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+  "deposit_bytes_match": true,
+  "detected": {
+   "embedded_model": [],
+   "file_reference": [],
+   "model_digest": [
+    {
+     "digest": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00",
+     "path": "$.witness_sha256"
+    }
+   ]
+  },
+  "model_cnf_sha256_is_input": true,
+  "row": "experiments/results/k20-21-r1908-fresh/run.json name abd18d3ca409479a run 0",
+  "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667"
+ },
+ "producer": "experiments/claude_ag1_complement_ledger.py",
+ "reading": {
+  "deletion": "not shown: the producer has no removal call (rmtree, unlink, TemporaryDirectory, os.remove, rmdir, cleanup), so the files were left in the system temporary directory; no record says whether they still exist, and no host search was made",
+  "embedded_model": "none: no record holds an assignment",
+  "recorded_digest": "none: no record of the four inputs holds a full digest other than the input's",
+  "recorded_path": "none: the temporary directory is created inside the child and never printed; the parent keeps only the last event (result, checked, wall or cpu) plus child_cpu"
+ },
+ "revision": "7efa77aa1"
+}

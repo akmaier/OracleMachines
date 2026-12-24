@@ -1,0 +1,708 @@
+{
+ "commits": {
+  "cnf-opus-dec17-review/ag1.jsonl": "0c3546c98 2026-12-17 20:07",
+  "d17-02-budget/runs.jsonl": "e98aae10d 2026-12-19 12:06",
+  "d20-01-inventory/inventory.json": "97c43c1b5 2026-12-20 13:56",
+  "d20-05-replay-index/index.json": "563573fae 2026-12-20 14:07",
+  "d20-10-t1924-links/run.json": "650cd2768 2026-12-20 14:05",
+  "d21-01-deposit/objects.tar.gz": "e27f97f6f 2026-12-21 15:40",
+  "k20-20-exit-records/runs.jsonl": "04466ac3d 2026-12-20 15:46",
+  "s19-02-quiet/runs.jsonl": "ce3bc2e98 2026-12-20 03:38",
+  "s19-07-wphp-sat/run.json": "9ccd913dc 2026-12-19 12:11",
+  "t19-15-23/run.json": "ad0395385 2026-12-19 13:26",
+  "t19-24-quiet/s19-07/run.json": "ce3bc2e98 2026-12-20 03:38"
+ },
+ "contrast_02156": {
+  "batch_tag_join": [
+   "K20-22"
+  ],
+  "label_join_candidates": 2,
+  "label_join_digests": 2,
+  "refs": [
+   {
+    "deposit": [
+     "experiments/results/d21-05-y2018-deposit/objects.tar.gz!4faf49b70db4001d1237879c07a13a4b510f1254c70da4b0e61b7ed11a907f5b"
+    ],
+    "model": "4faf49b70db4001d1237879c07a13a4b510f1254c70da4b0e61b7ed11a907f5b",
+    "result": "accepted (E21-11 fresh)",
+    "run": "Y20-18"
+   },
+   {
+    "deposit": [
+     "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz!15f4905e246946dd924beb5e63c7a54289d564d1ad46111eead3bb95d52f6268"
+    ],
+    "model": "15f4905e246946dd924beb5e63c7a54289d564d1ad46111eead3bb95d52f6268",
+    "result": "recorded success",
+    "run": "K20-22"
+   }
+  ],
+  "source": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+  "timed_positions": [
+   {
+    "batch": "K20-22",
+    "model": "15f4905e246946dd924beb5e63c7a54289d564d1ad46111eead3bb95d52f6268",
+    "position": "k20-22-replay-cpu/run.json $.y2018.rows[191]",
+    "tag": "02156"
+   }
+  ]
+ },
+ "inputs": [
+  {
+   "dec17_review_calls": [
+    {
+     "arm": "v7k23",
+     "commit": "0c3546c98 2026-12-17 20:07",
+     "cpu": 4.94,
+     "file": "cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+     "result": "certified"
+    },
+    {
+     "arm": "v7k25",
+     "commit": "0c3546c98 2026-12-17 20:07",
+     "cpu": 1.345,
+     "file": "cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz",
+     "result": "certified"
+    }
+   ],
+   "deposit": {
+    "earliest_bytes": [
+     "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+     "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz"
+    ],
+    "earliest_digest": "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review (bytes)",
+    "kind": "copy by digest: one object serves all four references",
+    "locations": [
+     "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz"
+    ]
+   },
+   "gaps": {
+    "k20_20": [
+     "k20-20-exit-records/runs.jsonl line 32 $"
+    ],
+    "t19_23": [
+     "t19-15-23/run.json $.T19-23[20]",
+     "t19-15-23/run.json $.T19-23[21]",
+     "t19-15-23/run.json $.T19-23[22]",
+     "t19-15-23/run.json $.T19-23[23]",
+     "t19-15-23/run.json $.T19-23[24]"
+    ]
+   },
+   "label": "02903__v7k25",
+   "later_replays": "E21-11 replays each D20-05 unit: four checker runs on one byte string (repeated checks, not four witnesses)",
+   "model": "5a7f5a916720fec17fc610427c2b9fc9c54bafb1f757ad349cc4aed2f84e0b86",
+   "refs": [
+    {
+     "call": {
+      "cpu": 5.196,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "d17-02-budget/runs.jsonl",
+     "log_commit": "e98aae10d 2026-12-19 12:06",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849&supporting=0",
+     "run": "D17-02",
+     "work": "SCRATCH/d1702/certs/02903__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 3.561,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-02-quiet/runs.jsonl",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849&supporting=1",
+     "run": "S19-02",
+     "work": "SCRATCH/t1924/d1702/certs/02903__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 5.355,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-07-wphp-sat/run.json",
+     "log_commit": "9ccd913dc 2026-12-19 12:11",
+     "mtime": "2026-12-19T12:11:00",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849&supporting=6",
+     "run": "S19-07",
+     "work": "SCRATCH/s1907/certs/02903__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.909,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "t19-24-quiet/s19-07/run.json",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": "2026-12-20T03:16:49",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849&supporting=7",
+     "run": "T19-24-S19-07",
+     "work": "SCRATCH/t1924/s1907/certs/02903__v7k25.model.json"
+    }
+   ],
+   "same_bytes_other_calls": [
+    "D17-01 02903_p0_v7k25",
+    "D17-01 02903_p1_v7k25",
+    "D17-01 02903_p2_v7k25",
+    "D17-01 02903_p3_v7k25"
+   ],
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "w6_id": "02903"
+  },
+  {
+   "dec17_review_calls": [
+    {
+     "arm": "v7k25",
+     "commit": "0c3546c98 2026-12-17 20:07",
+     "cpu": 1.09,
+     "file": "cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz",
+     "result": "certified"
+    }
+   ],
+   "deposit": {
+    "earliest_bytes": [
+     "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+    ],
+    "earliest_digest": "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review (bytes)",
+    "kind": "copy by digest: one object serves all four references",
+    "locations": [
+     "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+    ]
+   },
+   "gaps": {
+    "k20_20": [
+     "k20-20-exit-records/runs.jsonl line 20 $"
+    ],
+    "t19_23": [
+     "t19-15-23/run.json $.T19-23[5]",
+     "t19-15-23/run.json $.T19-23[6]",
+     "t19-15-23/run.json $.T19-23[7]",
+     "t19-15-23/run.json $.T19-23[8]",
+     "t19-15-23/run.json $.T19-23[9]"
+    ]
+   },
+   "label": "02807__v7k25",
+   "later_replays": "E21-11 replays each D20-05 unit: four checker runs on one byte string (repeated checks, not four witnesses)",
+   "model": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda",
+   "refs": [
+    {
+     "call": {
+      "cpu": 4.279,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "d17-02-budget/runs.jsonl",
+     "log_commit": "e98aae10d 2026-12-19 12:06",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da&supporting=0",
+     "run": "D17-02",
+     "work": "SCRATCH/d1702/certs/02807__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 2.988,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-02-quiet/runs.jsonl",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da&supporting=1",
+     "run": "S19-02",
+     "work": "SCRATCH/t1924/d1702/certs/02807__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.483,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-07-wphp-sat/run.json",
+     "log_commit": "9ccd913dc 2026-12-19 12:11",
+     "mtime": "2026-12-19T12:08:55",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da&supporting=6",
+     "run": "S19-07",
+     "work": "SCRATCH/s1907/certs/02807__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.273,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "t19-24-quiet/s19-07/run.json",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": "2026-12-20T03:14:46",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da&supporting=7",
+     "run": "T19-24-S19-07",
+     "work": "SCRATCH/t1924/s1907/certs/02807__v7k25.model.json"
+    }
+   ],
+   "same_bytes_other_calls": [
+    "D17-01 02807_p0_v7k25",
+    "D17-01 02807_p1_v7k25",
+    "D17-01 02807_p2_v7k25",
+    "D17-01 02807_p3_v7k25"
+   ],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "w6_id": "02807"
+  },
+  {
+   "dec17_review_calls": [],
+   "deposit": {
+    "earliest_bytes": [
+     "e27f97f6f 2026-12-21 15:40 d21-01-deposit/objects.tar.gz!dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+    ],
+    "earliest_digest": "97c43c1b5 2026-12-20 13:56 d20-01-inventory",
+    "kind": "copy by digest: one object serves all four references",
+    "locations": [
+     "experiments/results/d21-01-deposit/objects.tar.gz!dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+    ]
+   },
+   "gaps": {
+    "k20_20": [
+     "k20-20-exit-records/runs.jsonl line 31 $"
+    ],
+    "t19_23": [
+     "t19-15-23/run.json $.T19-23[15]",
+     "t19-15-23/run.json $.T19-23[16]",
+     "t19-15-23/run.json $.T19-23[17]",
+     "t19-15-23/run.json $.T19-23[18]",
+     "t19-15-23/run.json $.T19-23[19]"
+    ]
+   },
+   "label": "02895__v7k25",
+   "later_replays": "E21-11 replays each D20-05 unit: four checker runs on one byte string (repeated checks, not four witnesses)",
+   "model": "dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c",
+   "refs": [
+    {
+     "call": {
+      "cpu": 4.236,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "d17-02-budget/runs.jsonl",
+     "log_commit": "e98aae10d 2026-12-19 12:06",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa&supporting=0",
+     "run": "D17-02",
+     "work": "SCRATCH/d1702/certs/02895__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 3.024,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-02-quiet/runs.jsonl",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa&supporting=3",
+     "run": "S19-02",
+     "work": "SCRATCH/t1924/d1702/certs/02895__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.461,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-07-wphp-sat/run.json",
+     "log_commit": "9ccd913dc 2026-12-19 12:11",
+     "mtime": "2026-12-19T12:10:30",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa&supporting=4",
+     "run": "S19-07",
+     "work": "SCRATCH/s1907/certs/02895__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.206,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "t19-24-quiet/s19-07/run.json",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": "2026-12-20T03:16:20",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa&supporting=5",
+     "run": "T19-24-S19-07",
+     "work": "SCRATCH/t1924/s1907/certs/02895__v7k25.model.json"
+    }
+   ],
+   "same_bytes_other_calls": [
+    "S19-02 02895__v7k23",
+    "S19-02 02895__v7k23t"
+   ],
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "w6_id": "02895"
+  },
+  {
+   "dec17_review_calls": [],
+   "deposit": {
+    "earliest_bytes": [
+     "e27f97f6f 2026-12-21 15:40 d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+    ],
+    "earliest_digest": "97c43c1b5 2026-12-20 13:56 d20-01-inventory",
+    "kind": "copy by digest: one object serves all four references",
+    "locations": [
+     "experiments/results/d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+    ]
+   },
+   "gaps": {
+    "k20_20": [
+     "k20-20-exit-records/runs.jsonl line 10 $"
+    ],
+    "t19_23": [
+     "t19-15-23/run.json $.T19-23[0]",
+     "t19-15-23/run.json $.T19-23[1]",
+     "t19-15-23/run.json $.T19-23[2]",
+     "t19-15-23/run.json $.T19-23[3]",
+     "t19-15-23/run.json $.T19-23[4]"
+    ]
+   },
+   "label": "02583__v7k25",
+   "later_replays": "E21-11 replays each D20-05 unit: four checker runs on one byte string (repeated checks, not four witnesses)",
+   "model": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42",
+   "refs": [
+    {
+     "call": {
+      "cpu": 3.574,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "d17-02-budget/runs.jsonl",
+     "log_commit": "e98aae10d 2026-12-19 12:06",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7&supporting=0",
+     "run": "D17-02",
+     "work": "SCRATCH/d1702/certs/02583__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 2.486,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-02-quiet/runs.jsonl",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7&supporting=3",
+     "run": "S19-02",
+     "work": "SCRATCH/t1924/d1702/certs/02583__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 3.95,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-07-wphp-sat/run.json",
+     "log_commit": "9ccd913dc 2026-12-19 12:11",
+     "mtime": "2026-12-19T12:08:31",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7&supporting=4",
+     "run": "S19-07",
+     "work": "SCRATCH/s1907/certs/02583__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.142,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "t19-24-quiet/s19-07/run.json",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": "2026-12-20T03:14:22",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7&supporting=5",
+     "run": "T19-24-S19-07",
+     "work": "SCRATCH/t1924/s1907/certs/02583__v7k25.model.json"
+    }
+   ],
+   "same_bytes_other_calls": [],
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "w6_id": "02583"
+  },
+  {
+   "dec17_review_calls": [],
+   "deposit": {
+    "earliest_bytes": [
+     "e27f97f6f 2026-12-21 15:40 d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+    ],
+    "earliest_digest": "97c43c1b5 2026-12-20 13:56 d20-01-inventory",
+    "kind": "copy by digest: one object serves all four references",
+    "locations": [
+     "experiments/results/d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+    ]
+   },
+   "gaps": {
+    "k20_20": [
+     "k20-20-exit-records/runs.jsonl line 28 $"
+    ],
+    "t19_23": [
+     "t19-15-23/run.json $.T19-23[10]",
+     "t19-15-23/run.json $.T19-23[11]",
+     "t19-15-23/run.json $.T19-23[12]",
+     "t19-15-23/run.json $.T19-23[13]",
+     "t19-15-23/run.json $.T19-23[14]"
+    ]
+   },
+   "label": "02871__v7k25",
+   "later_replays": "E21-11 replays each D20-05 unit: four checker runs on one byte string (repeated checks, not four witnesses)",
+   "model": "8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0",
+   "refs": [
+    {
+     "call": {
+      "cpu": 4.62,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "d17-02-budget/runs.jsonl",
+     "log_commit": "e98aae10d 2026-12-19 12:06",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585&supporting=0",
+     "run": "D17-02",
+     "work": "SCRATCH/d1702/certs/02871__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 3.277,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+     ],
+     "hashed_by": "d20-01-inventory",
+     "hashed_commit": "97c43c1b5 2026-12-20 13:56",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-02-quiet/runs.jsonl",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": null,
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585&supporting=2",
+     "run": "S19-02",
+     "work": "SCRATCH/t1924/d1702/certs/02871__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.796,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "s19-07-wphp-sat/run.json",
+     "log_commit": "9ccd913dc 2026-12-19 12:11",
+     "mtime": "2026-12-19T12:09:19",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585&supporting=3",
+     "run": "S19-07",
+     "work": "SCRATCH/s1907/certs/02871__v7k25.model.json"
+    },
+    {
+     "call": {
+      "cpu": 4.693,
+      "replay": "model:ok",
+      "result": "certified"
+     },
+     "deposit": [
+      "experiments/results/d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+     ],
+     "hashed_by": "d20-10-t1924-links",
+     "hashed_commit": "650cd2768 2026-12-20 14:05",
+     "kind": "independent production: own worker call in its own directory; file hashed after the call",
+     "log": "t19-24-quiet/s19-07/run.json",
+     "log_commit": "ce3bc2e98 2026-12-20 03:38",
+     "mtime": "2026-12-20T03:15:10",
+     "recorded_result": "accepted (E21-11 fresh)",
+     "ref": "h22-02-crosswalk/crosswalk.json#source=e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585&supporting=4",
+     "run": "T19-24-S19-07",
+     "work": "SCRATCH/t1924/s1907/certs/02871__v7k25.model.json"
+    }
+   ],
+   "same_bytes_other_calls": [
+    "S19-02 02871__v7k23"
+   ],
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "w6_id": "02871"
+  }
+ ],
+ "summary": {
+  "contrast_02156": {
+   "batch_tag": [
+    "K20-22"
+   ],
+   "digests": 2,
+   "label_candidates": 2
+  },
+  "earliest_bytes": {
+   "02583": [
+    "e27f97f6f 2026-12-21 15:40 d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+   ],
+   "02807": [
+    "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+   ],
+   "02871": [
+    "e27f97f6f 2026-12-21 15:40 d21-01-deposit/objects.tar.gz!8b5e9a447b14d358dfbf4b0eb79d7905819e3198f302e8b7495e9137a80a51f0"
+   ],
+   "02895": [
+    "e27f97f6f 2026-12-21 15:40 d21-01-deposit/objects.tar.gz!dbda771eed1bc4e76a50953800187fd6e83da5b0a23d726716d37f13f4eab67c"
+   ],
+   "02903": [
+    "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+    "0c3546c98 2026-12-17 20:07 cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k25.model.json.gz"
+   ]
+  },
+  "hashed": {
+   "D17-02": "d20-01-inventory 97c43c1b5 2026-12-20 13:56 (no mtime)",
+   "S19-02": "d20-01-inventory 97c43c1b5 2026-12-20 13:56 (no mtime)",
+   "S19-07": "d20-10-t1924-links 650cd2768 2026-12-20 14:05 (mtime recorded)",
+   "T19-24-S19-07": "d20-10-t1924-links 650cd2768 2026-12-20 14:05 (mtime recorded)"
+  },
+  "inputs": 5,
+  "one_model_per_input": true,
+  "open": [
+   "D20-01 recorded no mtime: the D17-02 and S19-02 files are the last write under their tag in SCRATCH/d1702 and SCRATCH/t1924/d1702 before 2026-12-20 13:56; D17-02 and T19-24 stage d1702 are the named writers; K20-20 (D17-02's driver, same tags) took its WORK directory as an argument that no committed record names",
+   "the 25 T19-23 files (WORK/certs/<id>_<run>.model.json) and the 5 K20-20 files were never hashed or indexed; no record gives their bytes, so they are not inferred from the four references"
+  ],
+  "positions": 30,
+  "reference_kinds": {
+   "copy": 0,
+   "independent production": 20,
+   "repeated check": 0
+  },
+  "references": 20,
+  "same_bytes_other_calls": {
+   "02583": 0,
+   "02807": 5,
+   "02871": 1,
+   "02895": 2,
+   "02903": 6
+  }
+ }
+}

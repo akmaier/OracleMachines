@@ -1,0 +1,348 @@
+{
+ "control": {
+  "category": "unavailable (no checked file)",
+  "earliest": {
+   "answer": null,
+   "original": [
+    "2026-12-16T02:56:48+01:00",
+    "W6 table (experiments/results/x251-php-table/w6/run.jsonl)"
+   ],
+   "replay": null
+  },
+  "evidence": {
+   "answer": [],
+   "original": [
+    {
+     "commit": "e2102674d",
+     "date": "2026-12-16T02:56:48+01:00",
+     "kind": "full digest named",
+     "record": "W6 table (experiments/results/x251-php-table/w6/run.jsonl)",
+     "where": [
+      "$[2186].bytes_sha256"
+     ]
+    },
+    {
+     "commit": "7efa77aa1",
+     "date": "2026-12-16T16:37:17+01:00",
+     "kind": "full digest named",
+     "record": "AG1 ledger (experiments/results/ag1-complement-ledger/ledger.jsonl)",
+     "where": [
+      "$[0].sha256"
+     ]
+    }
+   ],
+   "replay": []
+  },
+  "i22_05_refs": 0,
+  "id": "02186",
+  "in_i22_05": false,
+  "in_l22_04": false,
+  "source": "9b8fc9a624339440d118b4f78b66884f4970614faaccbb3b95c7766f4cb2b860",
+  "truth": "UNSAT"
+ },
+ "labels": {
+  "02780": {
+   "earliest": {
+    "answer": [
+     "2026-12-21T17:09:03+01:00",
+     "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz!a5b4f0a718ad7fc0\u2026"
+    ],
+    "original": [
+     "2026-12-16T02:56:48+01:00",
+     "W6 table (experiments/results/x251-php-table/w6/run.jsonl)"
+    ],
+    "replay": [
+     "2026-12-21T17:18:00+01:00",
+     "E21-02 deposit validation (experiments/results/e21-02-timer-validate/run.json)"
+    ]
+   },
+   "evidence": {
+    "answer": [
+     {
+      "commit": "ea4a1c584",
+      "date": "2026-12-21T17:09:03+01:00",
+      "kind": "bytes deposited (member hashed here)",
+      "record": "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz!a5b4f0a718ad7fc0\u2026"
+     }
+    ],
+    "original": [
+     {
+      "commit": "e2102674d",
+      "date": "2026-12-16T02:56:48+01:00",
+      "kind": "full digest named",
+      "record": "W6 table (experiments/results/x251-php-table/w6/run.jsonl)",
+      "where": [
+       "$[2780].bytes_sha256"
+      ]
+     },
+     {
+      "commit": "ea4a1c584",
+      "date": "2026-12-21T17:09:03+01:00",
+      "kind": "bytes deposited (member hashed here)",
+      "record": "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz!6cb42167a49859c9\u2026"
+     }
+    ],
+    "replay": [
+     {
+      "commit": "738cc5742",
+      "date": "2026-12-21T17:18:00+01:00",
+      "outcomes": [
+       "check_now=cert:ok"
+      ],
+      "positions": 2,
+      "record": "E21-02 deposit validation (experiments/results/e21-02-timer-validate/run.json)"
+     },
+     {
+      "commit": "07f325a6a",
+      "date": "2026-12-21T20:29:13+01:00",
+      "outcomes": [
+       "v11_out=ACCEPT"
+      ],
+      "positions": 1,
+      "record": "F21-03 sample diff (experiments/results/f21-03-sample-diff/run.json)"
+     },
+     {
+      "commit": "a36b89263",
+      "date": "2026-12-23T12:49:43+01:00",
+      "outcomes": [
+       "verifier=verify_certificate_v11.py"
+      ],
+      "positions": 2,
+      "record": "Dec 23 noon replay (experiments/results/cnf-opus-dec23-noon-review/replay.json)"
+     }
+    ]
+   },
+   "i22_05_refs": [
+    {
+     "call": "02780",
+     "result": "not run (no file) (E21-11 fresh)",
+     "run": "Y20-18",
+     "status": "timeout, no file"
+    },
+    {
+     "call": "02780",
+     "result": "recorded success",
+     "run": "K20-22",
+     "status": "success"
+    }
+   ],
+   "l22_04": {
+    "basis": "I22-05 result strings: every witness ref reads \"recorded success\"",
+    "committed": {
+     "commit": "ada6b8493",
+     "date": "2026-12-22T21:23:15+01:00"
+    },
+    "timing": "fit",
+    "timing_sources": [
+     "K20-22 replay-cpu"
+    ],
+    "verified": "in-run check only"
+   },
+   "r24_08": {
+    "completion": "completed call",
+    "identified": "neither",
+    "invocations": 2,
+    "l22_04_verified": "in-run check only",
+    "replayable": true,
+    "replayable_on_completed": true,
+    "stored": true,
+    "timing": "fit",
+    "verdict": "UNSAT",
+    "x251_miss": false
+   },
+   "source": "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a",
+   "timing": {
+    "other": "Y20-18 02780 timed out (no file)",
+    "position": "experiments/results/k20-22-replay-cpu/run.json $.y2018.rows[175]",
+    "result_commit": {
+     "commit": "e990a4ff9",
+     "date": "2026-12-20T15:11:42+01:00"
+    },
+    "row": {
+     "checker_cpu": 0.744,
+     "cpu": 7.976,
+     "load": 23.3,
+     "replay": "cert:ok",
+     "result": "certified",
+     "route": "v67"
+    },
+    "run": "K20-22 (y2018)"
+   },
+   "verdict": "UNSAT",
+   "witness": "a5b4f0a718ad7fc07035b14cf55a81b8ff85ff50f32bcef58f564a809aef4ee2"
+  },
+  "abd18d3ca409479a": {
+   "earliest": {
+    "answer": [
+     "2026-12-20T15:27:05+01:00",
+     "K20-21 execution record (experiments/results/k20-21-r1908-fresh/run.json)"
+    ],
+    "original": [
+     "2026-12-19T11:26:42+01:00",
+     "R19-08 manifest (experiments/results/r19-08-skyscrapers9/manifest.json)"
+    ],
+    "replay": [
+     "2026-12-21T17:18:00+01:00",
+     "E21-02 deposit validation (experiments/results/e21-02-timer-validate/run.json)"
+    ]
+   },
+   "evidence": {
+    "answer": [
+     {
+      "commit": "da8e5cc9f",
+      "date": "2026-12-20T15:27:05+01:00",
+      "kind": "witness digest written by the call",
+      "record": "K20-21 execution record (experiments/results/k20-21-r1908-fresh/run.json)",
+      "where": [
+       "$.rows[0].witness_sha256",
+       "$.rows[7].witness_sha256",
+       "$.rows[10].witness_sha256"
+      ]
+     },
+     {
+      "commit": "ea4a1c584",
+      "date": "2026-12-21T17:09:03+01:00",
+      "kind": "bytes deposited (member hashed here)",
+      "record": "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!746721103e20d604\u2026"
+     }
+    ],
+    "original": [
+     {
+      "commit": "dca91604d",
+      "date": "2026-12-19T11:26:42+01:00",
+      "kind": "full digest named",
+      "record": "R19-08 manifest (experiments/results/r19-08-skyscrapers9/manifest.json)",
+      "where": [
+       "$[0].sha256"
+      ]
+     },
+     {
+      "commit": "ea4a1c584",
+      "date": "2026-12-21T17:09:03+01:00",
+      "kind": "bytes deposited (member hashed here)",
+      "record": "experiments/results/e21-01-timer-deposit/k20-21.tar.gz!abd18d3ca409479a\u2026"
+     }
+    ],
+    "replay": [
+     {
+      "commit": "738cc5742",
+      "date": "2026-12-21T17:18:00+01:00",
+      "outcomes": [
+       "check_now=model:ok"
+      ],
+      "positions": 3,
+      "record": "E21-02 deposit validation (experiments/results/e21-02-timer-validate/run.json)"
+     },
+     {
+      "commit": "a36b89263",
+      "date": "2026-12-23T12:49:43+01:00",
+      "outcomes": [
+       "verifier=verify_model.py"
+      ],
+      "positions": 2,
+      "record": "Dec 23 noon replay (experiments/results/cnf-opus-dec23-noon-review/replay.json)"
+     },
+     {
+      "commit": "b51a6f201",
+      "date": "2026-12-24T08:07:14+01:00",
+      "outcomes": [],
+      "positions": 6,
+      "record": "Dec 24 morning review (experiments/results/cnf-opus-dec24-morning-review/audit.json)"
+     },
+     {
+      "commit": "04327df3a",
+      "date": "2026-12-24T12:13:39+01:00",
+      "outcomes": [],
+      "positions": 6,
+      "record": "Dec 24 noon review (experiments/results/cnf-opus-dec24-noon-review/audit.json)"
+     }
+    ]
+   },
+   "i22_05_refs": [
+    {
+     "call": "abd18d3ca409479a_0",
+     "result": "recorded success",
+     "run": "K20-21",
+     "status": "success"
+    },
+    {
+     "call": "abd18d3ca409479a_1",
+     "result": "recorded success",
+     "run": "K20-21",
+     "status": "success"
+    },
+    {
+     "call": "abd18d3ca409479a_2",
+     "result": "recorded success",
+     "run": "K20-21",
+     "status": "success"
+    }
+   ],
+   "l22_04": {
+    "basis": "I22-05 result strings: every witness ref reads \"recorded success\"",
+    "committed": {
+     "commit": "ada6b8493",
+     "date": "2026-12-22T21:23:15+01:00"
+    },
+    "timing": "fit",
+    "timing_sources": [
+     "H22-01 (K20-21)"
+    ],
+    "verified": "in-run check only"
+   },
+   "r24_08": {
+    "completion": "completed call",
+    "identified": "witness digest",
+    "invocations": 3,
+    "l22_04_verified": "in-run check only",
+    "replayable": true,
+    "replayable_on_completed": true,
+    "stored": true,
+    "timing": "fit",
+    "verdict": "SAT",
+    "x251_miss": false
+   },
+   "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "timing": {
+    "result_commit": {
+     "commit": "da8e5cc9f",
+     "date": "2026-12-20T15:27:05+01:00"
+    },
+    "rows": [
+     {
+      "checker_cpu": 0.164,
+      "cpu": 9.613,
+      "position": "experiments/results/k20-21-r1908-fresh/run.json $.rows[0]",
+      "replay": "model:ok",
+      "result": "certified",
+      "run": 0
+     },
+     {
+      "checker_cpu": 0.177,
+      "cpu": 9.617,
+      "position": "experiments/results/k20-21-r1908-fresh/run.json $.rows[7]",
+      "replay": "model:ok",
+      "result": "certified",
+      "run": 1
+     },
+     {
+      "checker_cpu": 0.165,
+      "cpu": 9.535,
+      "position": "experiments/results/k20-21-r1908-fresh/run.json $.rows[10]",
+      "replay": "model:ok",
+      "result": "certified",
+      "run": 2
+     }
+    ],
+    "run": "K20-21"
+   },
+   "verdict": "SAT",
+   "witness": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00"
+  }
+ },
+ "reading": {
+  "control": "02186: the full digest is named in W6 and AG1 before any run, but no answer bytes and no replay exist in the named records",
+  "dates": "the evidence dates (tables Dec 16 / Dec 19, answer digest Dec 20 for K20-21, bytes Dec 21, replay Dec 21) say when a record was committed; the timing belongs to the producing calls (K20-22 Dec 20 15:11, K20-21 Dec 20 15:27) and is not moved by a later replay",
+  "relabel": "both inputs had a successful independent check of the deposited answer from the committed bundle on Dec 21 17:18 (E21-02), a day before L22-04 labelled them in-run only (Dec 22 21:23); L22-04 read only I22-05's result strings, which record the producing run's own replay"
+ }
+}

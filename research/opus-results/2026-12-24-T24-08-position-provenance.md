@@ -1,5 +1,7 @@
 # T24-08 — Provenance per timing position
 
+**Evening review.** This report adds the five qualifying K20-20 events to the prior inventory. The [extended check](2026-12-24-evening-review.md) also includes four over-budget events. Two on 02830 move one more original from a table check to a digest in the producing row. The counts across the archive become 70 and 10, or 7 and 4 for the subset of timed originals. The 282 qualifying positions are unchanged.
+
 Task (todo.md T24-08): using T24-02, 04, 06 and 07, separate what the same timed call records from the best evidence anywhere on its input. Cross-tabulate by SAT and UNSAT, serial and pooled accounting, and input evidence. Retain the 30 missing matches, 41 X251 misses, two timeout-only files and AS9 limits. Report any changed claim or unresolved link with a concrete example.
 
 Script: `experiments/claude_t24_08_position_provenance.py`. Output: `experiments/results/t24-08-position-provenance/provenance.json` (sha256 `41eafbeb…`, identical on rerun).

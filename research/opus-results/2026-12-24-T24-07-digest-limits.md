@@ -24,7 +24,7 @@ No producer, solver or checker was run.
   | witness bytes | 220 |
   | original | 215 |
 
-  So 32 positions share their complete file set with another position. A digest lookup returns up to six positions.
+  In all, 46 positions share their complete file set with another position. Keeping one position per set removes 32 references. A digest lookup returns up to six positions.
 - **14 file sets are held by more than one position (46 positions).** Five of them cross batches.
 - **Every one of these positions has its own per-call file record.** Among the 46, 6 are digests the K20-21 calls wrote at execution, and 40 are per-call files hashed after the call (D20-05 units). Across all 252 positions the split is 12 and 240. So the shared digests are separate files with the same bytes, written by separate calls.
 - **No record shows one call reusing another call's file.** Proven reuse of work: **0**.

@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 24 at 20:00 · Input identity across calls
+
+The [evening review](opus-results/2026-12-24-evening-review.md) found a producing-row input digest for four more originals. Three came from qualifying runs. For 02830 the digest occurs in two runs above ten CPU seconds. The faster calls relied on pre-launch checks. Preserving that distinction leaves 312 checked originals (169 SAT, 143 UNSAT), of which 215 have qualifying historical timings (123 SAT, 92 UNSAT).
+
+The 252 matched positions refer to 220 distinct complete file sets. Identical files across runs establish no savings in computation. Thirty qualifying positions still lack a matching file from their own run. The X251 and AS9 remainders are unchanged.
+
 ### December 24 at 16:00 · The comparison dropped a run number
 
 The [afternoon check](opus-results/2026-12-24-afternoon-review.md) reconstructed 282 distinct timed calls, including the 25 T19-23 positions a later comparison grouped under five labels. Looking up the input digest and comparison label alone finds candidates for all 282 calls. In 30 cases every candidate comes from another batch. All five affected models satisfy their inputs. Requiring the batch and producer tag preserves 252 supported file matches and the six fully identified timed records on two SAT originals.

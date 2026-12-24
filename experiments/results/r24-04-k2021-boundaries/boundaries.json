@@ -1,0 +1,463 @@
+{
+ "chain": [
+  {
+   "function": "worker",
+   "line": 37,
+   "module": "experiments.claude_x257_cdcl_first",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 26,
+   "module": "experiments.claude_x248_gate_slice",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker_b",
+   "line": 28,
+   "module": "experiments.claude_x247_v7k21",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 13,
+   "module": "experiments.claude_x243_v7k20",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 59,
+   "module": "experiments.claude_x233_v67_share",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 50,
+   "module": "experiments.claude_x240_v7k19",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 41,
+   "module": "experiments.claude_x238b_v7k18b",
+   "sets_cpu_limit": true
+  },
+  {
+   "function": "worker",
+   "line": 30,
+   "module": "experiments.claude_x220_probsat_first",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 56,
+   "module": "experiments.claude_x214_v7k14",
+   "sets_cpu_limit": true
+  },
+  {
+   "function": "worker",
+   "line": 44,
+   "module": "experiments.claude_x212_tight_gate",
+   "sets_cpu_limit": true
+  },
+  {
+   "function": "worker",
+   "line": 30,
+   "module": "experiments.claude_x209_v7k13",
+   "sets_cpu_limit": true
+  },
+  {
+   "function": "worker",
+   "line": 41,
+   "module": "experiments.claude_x201_v7k12",
+   "sets_cpu_limit": true
+  },
+  {
+   "function": "worker",
+   "line": 68,
+   "module": "experiments.claude_x172_policy",
+   "sets_cpu_limit": true
+  },
+  {
+   "function": "worker",
+   "line": 106,
+   "module": "experiments.claude_x175_v7k11",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 41,
+   "module": "experiments.claude_x153_v7k6_portfolio",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 77,
+   "module": "experiments.claude_aa17_cost_gate",
+   "sets_cpu_limit": false
+  },
+  {
+   "function": "worker",
+   "line": 88,
+   "module": "experiments.claude_x125_policy_v7i",
+   "sets_cpu_limit": true
+  },
+  {
+   "function": "worker",
+   "line": 90,
+   "module": "experiments.claude_x1_one_clock",
+   "sets_cpu_limit": true
+  }
+ ],
+ "steps": [
+  {
+   "boundary": "untimed (a reading, not a cost record)",
+   "code": "load = round(os.getloadavg()[0], 1)",
+   "file": "experiments/claude_k20_22_replay_cpu.py",
+   "line": 45,
+   "step": "load reading"
+  },
+  {
+   "boundary": "untimed",
+   "code": "assert hashlib.sha256(src.read_bytes()).hexdigest() == m['sha256'], m['name']",
+   "file": "experiments/claude_k20_21_r1908_fresh.py",
+   "line": 35,
+   "step": "input check (sha256 of the source against the manifest)"
+  },
+  {
+   "boundary": "untimed",
+   "code": "for q in Path(d).glob(f'{name}.*'):",
+   "file": "experiments/claude_ae6_v7k25a.py",
+   "line": 60,
+   "step": "deletion of old <tag>.* files"
+  },
+  {
+   "boundary": "worker clock (process_time counts from process start: interpreter start-up and imports included)",
+   "code": "pr = subprocess.run([sys.executable, '-W', 'ignore', '-m', mod, 'one', str(cnf), 'None', str(d), name], capture_output=True, text=True)",
+   "file": "experiments/claude_ae6_v7k25a.py",
+   "line": 62,
+   "step": "worker process start"
+  },
+  {
+   "boundary": "worker clock (before the first setrlimit; still process CPU)",
+   "code": "X214.GATE = gate_slice(Path(cnf_path).read_bytes().count(b'\\n'))",
+   "file": "experiments/claude_x248_gate_slice.py",
+   "line": 28,
+   "step": "first read of the input in the worker (line count for the gate)"
+  },
+  {
+   "boundary": "limit on the same process CPU",
+   "code": "resource.setrlimit(resource.RLIMIT_CPU, (LIMIT, LIMIT + 1))",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 91,
+   "step": "CPU limit"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "h = hashlib.sha256(raw_bytes).hexdigest()",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 101,
+   "step": "worker input read and hash"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "cnf = [tuple(c) for c in VM.read_dimacs(raw_bytes)]",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 102,
+   "step": "worker parse"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "res = decide(route, cnf, work) if sl is None else V93.run_slice(lambda: decide(route, cnf, work), sl)",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 119,
+   "step": "routes"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "p.write_text(json.dumps(dict(format='oracle-model-1', cnf_sha256=h, true=true)))",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 133,
+   "step": "model emission (SAT)"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "(out / f'{name}.rup').write_text(''.join(' '.join(map(str, c)) + ' 0\\n' for c in lines))",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 154,
+   "step": "proof emission (UNSAT)"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "p.write_text(json.dumps(dict(format='oracle-cert-1', cnf_sha256=h, **cert)))",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 157,
+   "step": "certificate emission (UNSAT)"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "ok, why = VM.verify(p)",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 136,
+   "step": "in-process model check (SAT)"
+  },
+  {
+   "boundary": "worker clock",
+   "code": "ok, why = VC.verify(p)",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 160,
+   "step": "in-process certificate check (UNSAT)"
+  },
+  {
+   "boundary": "end of the worker clock",
+   "code": "say(final=r, route=route, answer=ans, sha256=h)",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 166,
+   "step": "final event: the clock is read here"
+  },
+  {
+   "boundary": "process_time of the worker",
+   "code": "print(json.dumps(dict(kw, cpu=round(time.process_time(), 3))), flush=True)",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 61,
+   "step": "clock definition"
+  },
+  {
+   "boundary": "untimed (after the clock is read)",
+   "code": "say(final=r, route=route, answer=ans, sha256=h)\n            return",
+   "file": "experiments/claude_x1_one_clock.py",
+   "line": 166,
+   "step": "worker exit after the final event"
+  },
+  {
+   "boundary": "untimed",
+   "code": "fin = next((e for e in ev if 'final' in e), None)",
+   "file": "experiments/claude_ae6_v7k25a.py",
+   "line": 64,
+   "step": "parent parses the events; keeps only the final one"
+  },
+  {
+   "boundary": "untimed; per-stage clocks not kept",
+   "code": "return dict(result=fin['final'], route=fin.get('route'), cpu=fin['cpu'], answer=fin.get('answer'), pre_cpu=pre)",
+   "file": "experiments/claude_ae6_v7k25a.py",
+   "line": 67,
+   "step": "stage events dropped"
+  },
+  {
+   "boundary": "checker CPU",
+   "code": "cmd, kind = [sys.executable, verifier, str(c)], 'cert'",
+   "file": "experiments/claude_k20_22_replay_cpu.py",
+   "line": 31,
+   "step": "independent checker: certificate"
+  },
+  {
+   "boundary": "checker CPU",
+   "code": "import verify_model as VM; ok, why = VM.verify(sys.argv[1])",
+   "file": "experiments/claude_k20_22_replay_cpu.py",
+   "line": 33,
+   "step": "independent checker: model"
+  },
+  {
+   "boundary": "RUSAGE_CHILDREN delta around the checker",
+   "code": "cpu = round(r1.ru_utime - r0.ru_utime + r1.ru_stime - r0.ru_stime, 3)",
+   "file": "experiments/claude_k20_22_replay_cpu.py",
+   "line": 39,
+   "step": "checker CPU reading"
+  },
+  {
+   "boundary": "worker clock + checker CPU",
+   "code": "r['total'] = round(r['cpu'] + r['checker_cpu'], 3)",
+   "file": "experiments/claude_k20_22_replay_cpu.py",
+   "line": 52,
+   "step": "total"
+  },
+  {
+   "boundary": "untimed",
+   "code": "wit = next((work / f'{tag}.{k}' for k in ('cert.json', 'model.json') if (work / f'{tag}.{k}').exists()), None)",
+   "file": "experiments/claude_k20_21_r1908_fresh.py",
+   "line": 38,
+   "step": "witness lookup"
+  },
+  {
+   "boundary": "untimed",
+   "code": "h = hashlib.sha256(wit.read_bytes()).hexdigest()",
+   "file": "experiments/claude_k20_21_r1908_fresh.py",
+   "line": 40,
+   "step": "witness hashing"
+  },
+  {
+   "boundary": "untimed",
+   "code": "shutil.copyfile(wit, objs / h)",
+   "file": "experiments/claude_k20_21_r1908_fresh.py",
+   "line": 42,
+   "step": "archive copy (first copy per digest)"
+  }
+ ],
+ "summary": {
+  "boundaries": {
+   "total": "worker clock + RUSAGE_CHILDREN CPU of the separate checker process (serial loop: no sibling children inside the delta)",
+   "unknown": "everything the parent does outside the two processes, and the worker after its final event; no record holds these costs, so none is estimated",
+   "worker_clock": "process_time of the worker process from its start to the final event, including start-up, imports, the gate's first read before any setrlimit, the input hash, solving, witness writes and the in-process check"
+  },
+  "chain_depth": 18,
+  "comparison": {
+   "SAT (model)": {
+    "calls": 6,
+    "checker_cpu": {
+     "max": 0.177,
+     "min": 0.157,
+     "n": 6
+    },
+    "distinct_witnesses": 2,
+    "fits_10s": 6,
+    "inputs": 2,
+    "inside_checker_cpu": [
+     "checker start-up",
+     "verify_model (python -c, no -I) on <tag>.model.json"
+    ],
+    "inside_worker_clock": [
+     "interpreter start-up and imports",
+     "input read, hash and parse",
+     "routes",
+     "model write",
+     "in-process verify_model check"
+    ],
+    "load": {
+     "max": 23.7,
+     "min": 23.1,
+     "n": 6
+    },
+    "replay": {
+     "model:ok": 6
+    },
+    "total": {
+     "max": 9.794,
+     "min": 9.47,
+     "n": 6
+    },
+    "total_equals_sum": true,
+    "untimed": [
+     "load reading",
+     "input check in the parent",
+     "deletion of old files",
+     "process spawn and wait",
+     "worker exit after the final event",
+     "event parsing",
+     "witness lookup",
+     "witness hashing (model.json)",
+     "archive copy (first copy per digest)"
+    ],
+    "worker_cpu": {
+     "max": 9.617,
+     "min": 9.311,
+     "n": 6
+    }
+   },
+   "UNSAT (certificate + proof)": {
+    "calls": 6,
+    "checker_cpu": {
+     "max": 0.615,
+     "min": 0.582,
+     "n": 6
+    },
+    "distinct_witnesses": 6,
+    "fits_10s": 6,
+    "inputs": 2,
+    "inside_checker_cpu": [
+     "checker start-up",
+     "verify_certificate_v11 on <tag>.cert.json, reading the .rup it names"
+    ],
+    "inside_worker_clock": [
+     "interpreter start-up and imports",
+     "input read, hash and parse",
+     "routes",
+     "proof and certificate write",
+     "in-process verify_certificate check"
+    ],
+    "load": {
+     "max": 23.9,
+     "min": 23.0,
+     "n": 6
+    },
+    "replay": {
+     "cert:ok": 6
+    },
+    "total": {
+     "max": 9.678,
+     "min": 9.518,
+     "n": 6
+    },
+    "total_equals_sum": true,
+    "untimed": [
+     "load reading",
+     "input check in the parent",
+     "deletion of old files",
+     "process spawn and wait",
+     "worker exit after the final event",
+     "event parsing",
+     "witness lookup",
+     "witness hashing (cert.json only; the .rup is never hashed)",
+     "archive copy (first copy per digest)"
+    ],
+    "worker_cpu": {
+     "max": 9.063,
+     "min": 8.924,
+     "n": 6
+    }
+   }
+  },
+  "final_event_by": "experiments/claude_x1_one_clock.py worker (plan route cdcl)",
+  "first_cpu_limit_at": {
+   "function": "worker",
+   "line": 41,
+   "module": "experiments.claude_x238b_v7k18b",
+   "sets_cpu_limit": true
+  },
+  "records": {
+   "context_only": [
+    "load (1-minute load average before the call)"
+   ],
+   "kept_per_row": [
+    "answer",
+    "checker_cpu",
+    "checker_out",
+    "cpu",
+    "fits_10s",
+    "kind",
+    "load",
+    "name",
+    "r19_08",
+    "replay",
+    "result",
+    "route",
+    "run",
+    "t19_24",
+    "total",
+    "truth",
+    "witness_sha256"
+   ],
+   "not_recorded": [
+    "per-stage worker clocks (import, route, emit, verify events are printed by the worker and dropped by AE6.call)",
+    "CPU of the parent process",
+    "worker CPU after the final event",
+    "any time for the input check, witness hashing or archive copy"
+   ],
+   "timed_and_recorded": [
+    "cpu (worker clock at the final event)",
+    "checker_cpu",
+    "total = cpu + checker_cpu"
+   ]
+  },
+  "revision": "da8e5cc9f",
+  "rows": 12,
+  "writer": {
+   "X1 writes": "format, cnf_sha256, kind, proof (certificate); format, cnf_sha256, true (model)",
+   "X201 writes": "format, kind, proof, cnf_sha256 (certificate)",
+   "deposited key orders": {
+    "format, cnf_sha256, kind, proof": 6,
+    "format, cnf_sha256, true": 6
+   },
+   "reading": "the six certificates have X1's key order, not X201's: X1.worker (route cdcl) wrote them"
+  }
+ }
+}

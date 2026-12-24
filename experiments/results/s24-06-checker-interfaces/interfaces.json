@@ -1,0 +1,325 @@
+{
+ "checkers": {
+  "check_saved.check": {
+   "cases": {
+    "invalid complete input (closing empty clause deleted; digest and line count updated)": {
+     "cls": "assertion (reject or check failure)",
+     "exception": "AssertionError",
+     "failed_assert": "assert lines[-1]==[] and all(lines[:-1])",
+     "message": null,
+     "returned": null
+    },
+    "invalid complete input (proof replaced by a bare empty clause; digest and line count updated)": {
+     "cls": "assertion (reject or check failure)",
+     "exception": "AssertionError",
+     "failed_assert": "assert check_rup(formula,lines)[0]",
+     "message": null,
+     "returned": null
+    },
+    "invalid input, hash only (row digest one character off)": {
+     "cls": "assertion (reject or check failure)",
+     "exception": "AssertionError",
+     "failed_assert": "assert hashlib.sha256(proof).hexdigest()==row['proof_sha256']",
+     "message": null,
+     "returned": null
+    },
+    "malformed file (gzip truncated)": {
+     "cls": "execution error",
+     "exception": "EOFError",
+     "returned": null
+    },
+    "missing dependency (no .rup.gz)": {
+     "cls": "execution error",
+     "exception": "FileNotFoundError",
+     "returned": null
+    },
+    "success": {
+     "cls": "accept",
+     "exception": null,
+     "returned": [
+      "bare_empty_rejected",
+      "id",
+      "positive",
+      "sat_control_rejected",
+      "sha256"
+     ]
+    }
+   },
+   "example": "Dec 16 noon random3__164_15",
+   "used_by": [
+    [
+     "cnf-opus-dec16-noon",
+     "rup"
+    ]
+   ]
+  },
+  "verify_certificate_v11.py": {
+   "cases": {
+    "invalid complete input (closing empty clause deleted)": {
+     "cls": "reject",
+     "exit": 1,
+     "reason": null,
+     "stdout_verdict": "REJECT: no empty clause",
+     "uncaught_exception": null
+    },
+    "invalid complete input (proof replaced by a bare empty clause)": {
+     "cls": "reject",
+     "exit": 1,
+     "reason": null,
+     "stdout_verdict": "REJECT: lemma not RUP: []",
+     "uncaught_exception": null
+    },
+    "malformed file (JSON truncated)": {
+     "cls": "execution error",
+     "exit": 1,
+     "reason": null,
+     "stdout_verdict": null,
+     "uncaught_exception": "json.decoder.JSONDecodeError"
+    },
+    "missing dependency (the .rup the wrapper names)": {
+     "cls": "execution error",
+     "exit": 1,
+     "reason": null,
+     "stdout_verdict": null,
+     "uncaught_exception": "FileNotFoundError"
+    },
+    "success": {
+     "cls": "accept",
+     "exit": 0,
+     "reason": null,
+     "stdout_verdict": "ACCEPT",
+     "uncaught_exception": null
+    }
+   },
+   "example": "Dec 16 cold run 8d0e247c\u2026v7j",
+   "used_by": [
+    [
+     "K20-21",
+     "cert.json"
+    ],
+    [
+     "cnf-opus-dec16-review",
+     "cert.json"
+    ]
+   ]
+  },
+  "verify_certificate_v4.py": {
+   "cases": {
+    "invalid complete input (last hole dropped)": {
+     "cls": "reject",
+     "exit": 1,
+     "reason": "pigeon literal outside every hole",
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    },
+    "malformed file (JSON truncated)": {
+     "cls": "execution error",
+     "exit": 1,
+     "reason": "error: JSONDecodeError(...)",
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    },
+    "missing dependency (no .cnf)": {
+     "cls": "execution error",
+     "exit": 1,
+     "reason": "error: FileNotFoundError(...)",
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    },
+    "success": {
+     "cls": "accept",
+     "exit": 0,
+     "reason": null,
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    }
+   },
+   "example": "K22-04 Dec 14 02582__v7",
+   "used_by": [
+    [
+     "K22-04 (Dec 14 review)",
+     "cert.json"
+    ]
+   ]
+  },
+  "verify_model.py": {
+   "cases": {
+    "invalid complete input (first true literal removed)": {
+     "cls": "reject",
+     "exit": 1,
+     "reason": "clause 1 falsified",
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    },
+    "malformed file (JSON truncated)": {
+     "cls": "execution error",
+     "exit": 1,
+     "reason": "error: JSONDecodeError(...)",
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    },
+    "missing dependency (no .cnf)": {
+     "cls": "execution error",
+     "exit": 1,
+     "reason": "error: FileNotFoundError(...)",
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    },
+    "success": {
+     "cls": "accept",
+     "exit": 0,
+     "reason": null,
+     "stdout_verdict": null,
+     "uncaught_exception": null
+    }
+   },
+   "example": "K22-04 Dec 14 02389__v7k",
+   "used_by": [
+    [
+     "K22-04 (Dec 14 review)",
+     "model.json"
+    ],
+    [
+     "cnf-opus-dec16-review",
+     "model.json"
+    ],
+    [
+     "K20-21",
+     "model.json"
+    ]
+   ]
+  }
+ },
+ "summary": {
+  "checkers": {
+   "check_saved.check": {
+    "invalid complete input (closing empty clause deleted; digest and line count updated)": {
+     "cls": "assertion (reject or check failure)",
+     "exception": "AssertionError",
+     "exit": null
+    },
+    "invalid complete input (proof replaced by a bare empty clause; digest and line count updated)": {
+     "cls": "assertion (reject or check failure)",
+     "exception": "AssertionError",
+     "exit": null
+    },
+    "invalid input, hash only (row digest one character off)": {
+     "cls": "assertion (reject or check failure)",
+     "exception": "AssertionError",
+     "exit": null
+    },
+    "malformed file (gzip truncated)": {
+     "cls": "execution error",
+     "exception": "EOFError",
+     "exit": null
+    },
+    "missing dependency (no .rup.gz)": {
+     "cls": "execution error",
+     "exception": "FileNotFoundError",
+     "exit": null
+    },
+    "success": {
+     "cls": "accept",
+     "exception": null,
+     "exit": null
+    }
+   },
+   "verify_certificate_v11.py": {
+    "invalid complete input (closing empty clause deleted)": {
+     "cls": "reject",
+     "exception": null,
+     "exit": 1
+    },
+    "invalid complete input (proof replaced by a bare empty clause)": {
+     "cls": "reject",
+     "exception": null,
+     "exit": 1
+    },
+    "malformed file (JSON truncated)": {
+     "cls": "execution error",
+     "exception": "json.decoder.JSONDecodeError",
+     "exit": 1
+    },
+    "missing dependency (the .rup the wrapper names)": {
+     "cls": "execution error",
+     "exception": "FileNotFoundError",
+     "exit": 1
+    },
+    "success": {
+     "cls": "accept",
+     "exception": null,
+     "exit": 0
+    }
+   },
+   "verify_certificate_v4.py": {
+    "invalid complete input (last hole dropped)": {
+     "cls": "reject",
+     "exception": null,
+     "exit": 1
+    },
+    "malformed file (JSON truncated)": {
+     "cls": "execution error",
+     "exception": null,
+     "exit": 1
+    },
+    "missing dependency (no .cnf)": {
+     "cls": "execution error",
+     "exception": null,
+     "exit": 1
+    },
+    "success": {
+     "cls": "accept",
+     "exception": null,
+     "exit": 0
+    }
+   },
+   "verify_model.py": {
+    "invalid complete input (first true literal removed)": {
+     "cls": "reject",
+     "exception": null,
+     "exit": 1
+    },
+    "malformed file (JSON truncated)": {
+     "cls": "execution error",
+     "exception": null,
+     "exit": 1
+    },
+    "missing dependency (no .cnf)": {
+     "cls": "execution error",
+     "exception": null,
+     "exit": 1
+    },
+    "success": {
+     "cls": "accept",
+     "exception": null,
+     "exit": 0
+    }
+   }
+  },
+  "matched_calls": {
+   "by_run_and_role": {
+    "K20-21 cert.json": 6,
+    "K20-21 model.json": 6,
+    "K22-04 (Dec 14 review) cert.json": 3,
+    "K22-04 (Dec 14 review) model.json": 6,
+    "cnf-opus-dec16-noon rup": 12,
+    "cnf-opus-dec16-review cert.json": 3,
+    "cnf-opus-dec16-review model.json": 4
+   },
+   "total": 40
+  },
+  "noon_archived_controls": {
+   "accepted": 2,
+   "reading": "2 intact (accepted) + 5 missing-file (unavailable) = 7; five missing-file controls, not six",
+   "total": 7,
+   "unavailable": 5
+  },
+  "reading": {
+   "check_saved": "returns a dict only on success; a hash mismatch and a failed proof both raise AssertionError; missing or corrupt files raise FileNotFoundError or a gzip error",
+   "exit_code": "every CLI exits 1 for a rejection and 1 for a missing or malformed file: the exit code alone cannot separate them",
+   "rule": "classify as rejection only a verdict from the checker's own logic (REJECT, verified=false with a non-error reason, or an assertion on the proof after the hash checks passed); everything else is an execution error and is never counted as a checked rejection",
+   "v11": "prints REJECT: <why> for its own verdicts; an exception escapes as a traceback (stderr) with exit 1",
+   "verify_model_v4": "catch every exception and print verified=false with reason \"error: <Exception>(\u2026)\"; the reason prefix is the only mark of an execution error"
+  }
+ }
+}

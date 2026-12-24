@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d4d84f0a}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{b51a6f20}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24860,9 +24860,28 @@ The six calls in the first row come from two SAT inputs, three
 calls each. Their producer checked the input against a manifest
 before the call and recorded the model digest afterwards.
 Only 14 of all 282 rows contain the full input digest. None of
-those 14 identifies the whole witness. Even the six calls in the
-first row therefore rely on an input manifest. All 215 inputs
-retain a checked answer.
+those 14 identifies the whole witness. The log alone therefore
+leaves a gap. Can the deposited model fill it?
+
+The producer used a manifest, but a reviewer can check these
+six SAT calls without it. This corrects our earlier statement
+about the first row. We placed the log, the archive, the model
+checker and a replay script in an empty directory. For each
+call the logged digest selected the model file. The model
+contained the full digest of the original input, which selected
+the CNF in the same archive. The checker accepted all six models.
+For each of the two inputs we found three references to identical
+model bytes. The bytes establish the answer but cannot tell us
+which call wrote the retained copy.
+
+For the six UNSAT calls with a logged certificate digest, the
+certificate also identifies the original input. It gives only a
+filename for the separate proof. We used the later deposit index
+to locate these proofs and verified all six certificates. The
+identity of the proof bytes during each timed call remains
+unconfirmed. The total stays at 215 inputs with checked answers.
+\href{https://github.com/akmaier/OracleMachines/blob/b51a6f20/research/opus-results/2026-12-24-morning-review.md}{Scope of the correction.}
+\href{https://github.com/akmaier/OracleMachines/tree/b51a6f20/experiments/results/cnf-opus-dec24-morning-review}{Isolated replay and checks.}
 
 What did the earlier selection leave out? Across the eight logs
 we counted 480 rows. Of these, 342 record successful checks
@@ -24874,7 +24893,10 @@ recorded call order identify ten intended inputs, five SAT and
 five UNSAT, each with six successful calls. Two further puzzles
 account for twelve timeouts. We could identify the intended
 filenames but could not replay the successful calls from the
-reviewed deposits. We add no inputs to the checked count.
+reviewed deposits. The ten indexes we examined contained no
+matching input identifiers. The temporary directory cited in the
+earlier file inventory was unavailable at review time. We add
+no inputs to the checked count.
 \href{https://github.com/akmaier/OracleMachines/blob/d4d84f0a/research/opus-results/2026-12-24-early-review.md}{Review and limitations.}
 \href{https://github.com/akmaier/OracleMachines/tree/d4d84f0a/experiments/results/cnf-opus-dec24-early-review}{Recount of the archived records.}
 

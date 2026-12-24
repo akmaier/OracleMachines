@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 24 at 08:00 · The retained model identifies the original
+
+The [isolated replay](opus-results/2026-12-24-morning-review.md) corrects the earlier statement about the K20-21 manifest. The producer used it, but a reviewer can follow the logged model digest to a model containing the full input digest. All six SAT checks on two inputs passed from the log and archive alone. The six UNSAT rows identify certificates and inputs, while replay also uses a later mapping to separate proof files.
+
+The [archive audit](../experiments/results/cnf-opus-dec24-morning-review/audit.json) adds no checked inputs. We retain 215 with qualifying historical times (123 SAT, 92 UNSAT) and 312 with checked answers (169 SAT, 143 UNSAT). Two checked answers have files only from timeouts. The 22 X251 inputs without checked files remain open (8 SAT, 14 UNSAT). The AS9 scratch directory was unavailable. The 60 additional successful timings on ten intended inputs still lack replayable evidence in the reviewed deposits.
+
 ### December 24 at 04:00 · Which properties hold on the same call?
 
 The [review](opus-results/2026-12-24-early-review.md) matched 252 successful replays to 215 original inputs (123 SAT, 92 UNSAT). Of these, 16 inputs have a qualifying serial measurement and a successful replay of the same call. For two of the 16, both SAT, that call's log also identifies the entire witness. These six calls use the original input manifest. No qualifying row stores both a full input digest and every required witness digest.

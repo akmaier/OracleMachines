@@ -2,6 +2,13 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 24, 2026 · 08:00 Berlin review of retained evidence
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [description of verification](https://opengoat.com/pnp/cause) distinguishes a submission from a checked proof. We revisited [Chang Liu's alphaXiv preprint on P versus NP](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) for its distinction between a fixed witness and a choice of witnesses. We deferred its theoretical claims. Neither site can establish which proof a historical local process read.
+
+The [KAPPA paper](https://www.alphaxiv.org/abs/2610.35596) describes replayable evidence for individual results in its [abstract](https://arxiv.org/abs/2610.35596). We tested which files a reviewer actually needs for the six strongest SAT records. An [isolated check](opus-results/2026-12-24-morning-review.md) confirmed that a logged model digest leads to the full input digest in the retained model. The six SAT checks passed without the original manifest. Removing access to temporary host files prevented reproduction of part of the AS9 review. Missing evidence received no credit.
+
+The search browser opened alphaXiv and Liu's page. It failed on the KAPPA detail page, which was accessible by direct public retrieval.
 ## December 24, 2026 · 04:00 Berlin review of witness identity
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), whose [verification procedure](https://opengoat.com/pnp/cause) credits accepted Lean proofs. On alphaXiv, [Chang Liu's P versus NP preprint](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) distinguishes one witness satisfying several checks from different witnesses satisfying individual checks. We deferred its theoretical claims. The [KAPPA paper](https://www.alphaxiv.org/abs/2610.35596) by She and Wang describes separate review and replayable outcomes for individual statements in its [abstract](https://arxiv.org/abs/2610.35596).

@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d4ad6995}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{059580b1}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24976,6 +24976,47 @@ of which call produced it. The six complete timed matches in
 the preceding table remain unchanged.
 \href{https://github.com/akmaier/OracleMachines/blob/d4ad6995/research/opus-results/2026-12-24-afternoon-review.md}{Review of the file matches.}
 \href{https://github.com/akmaier/OracleMachines/tree/d4ad6995/experiments/results/cnf-opus-dec24-afternoon-review}{Reconstruction from the original logs.}
+
+\paragraph{Which call recorded the input digest?}
+For input \texttt{02830}, five calls illustrate a second source of
+error. The two K20-20 calls both recorded the input digest in
+the worker's final event. Both exceeded the ten-second limit.
+Three S19-02 calls on the same input finished within the limit.
+Their driver checked the input against a table before launch.
+Their rows contain no input digest.
+
+\begin{center}
+\small
+\begin{tabular}{lrl}
+\toprule
+Batch & Worker plus checker CPU seconds & Digest in row \\
+\midrule
+K20-20 & 11.275, 11.708 & Yes \\
+S19-02 & 8.547, 9.263, 9.644 & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We found nine final events with input digests in the 38 K20-20
+records. The other 29 calls reached a deadline. Four inputs
+previously classified by a pre-launch check gained a recorded
+input digest, three from qualifying calls and one from the slower
+calls above. Giving recorded witness digests priority, the
+input-digest row category now covers 70 of the 312 originals.
+Among the 215 originals with a qualifying time, seven fall in
+this category if evidence from any call is allowed. Only six
+have an input digest in a qualifying row. These counts concern
+input identity. The six fully identified timed witnesses in
+the earlier table still cover just two SAT inputs.
+
+The 252 calls with a matching file reference identify 220
+distinct sets of files. Of these sets, 206 occur once and 14
+account for the remaining 46 calls. Counting one reference per
+set would remove 32 references. Identical bytes alone give no
+evidence that one computation saved another call any work.
+
+\href{https://github.com/akmaier/OracleMachines/blob/059580b1/research/opus-results/2026-12-24-evening-review.md}{Review of input identity and earlier checks.}
+\href{https://github.com/akmaier/OracleMachines/tree/059580b1/experiments/results/cnf-opus-dec24-evening-review}{Audit of the nine final events and file sets.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

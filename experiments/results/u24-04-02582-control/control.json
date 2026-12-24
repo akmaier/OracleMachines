@@ -1,0 +1,284 @@
+{
+ "certificates": {
+  "differing_fields": [
+   "holes"
+  ],
+  "hole_lits_identical": true,
+  "holes": 64,
+  "holes_differing": 64,
+  "local_clauses_equal_as_sets": false,
+  "pigeons_identical": true,
+  "review": {
+   "bytes": 4824115,
+   "deposit": "cnf-opus-dec14-review/source-witnesses.tar.gz!02582__v7.cert.json (same digest for v7j, v7k)",
+   "format": "oracle-cert-4",
+   "kind": "capacity_hall",
+   "route": "construct (AA1 v7, X149 v7j / v7k)",
+   "sha256": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de"
+  },
+  "timed": {
+   "bytes": 4824115,
+   "deposit": "d21-01-deposit/objects.tar.gz!2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "format": "oracle-cert-4",
+   "kind": "capacity_hall",
+   "route": "family_shape",
+   "sha256": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223"
+  }
+ },
+ "checkers": {
+  "noon_review_control": {
+   "distinct_json_field": "holes",
+   "later_deposit": [
+    "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223"
+   ],
+   "review": [
+    "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de"
+   ],
+   "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53"
+  },
+  "review": [
+   "Dec 14 check_w6.py: verify_certificate_v4 in the review run, result certified (3 arms)",
+   "noon review Dec 24 extra.json: verify_certificate_v4 on the deposited bytes (3 calls)"
+  ],
+  "timed": [
+   "row replay cert:ok (D17-02 line 6, S19-02 lines 5-7, K20-20 lines 5-6; verify_certificate_v11)",
+   "I22-05: accepted (E21-11 fresh) on all 5 references",
+   "Dec 23 evening audit: verify_certificate_v11 on the S19-02 v7k23 / v7k23t file sets"
+  ]
+ },
+ "classes": {
+  "review_calls_timed": false,
+  "review_checker_cpu_recorded": false,
+  "revised": "witness digest (R24-08), unchanged",
+  "timed_calls_witness": "later deposit only (D21-01); not the review certificate",
+  "why": [
+   "the review calls (K22-04 trials) carry a certificate digest written by the review code right after each call: witness identified at execution",
+   "the two K20-20 rows (lines 5, 6) carry the input digest in the final event; input identity ranks below witness identity",
+   "the K20-20 certificates were not retained, so they cannot add a witness digest",
+   "the timed calls (S19-02 lines 5, 6) produced a different certificate, first hashed in a later deposit"
+  ]
+ },
+ "control": {
+  "reading": "the checker accepts both exchanged copies: each is a valid certificate for the same input; only the per-call digest join detects the exchange",
+  "swap": {
+   "02582__v7": {
+    "cert_now": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+    "checker_accepts": true,
+    "checker_exit": 0,
+    "digest_join": "mismatch",
+    "input_preserved": true,
+    "recorded_for_call": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de"
+   },
+   "02582__v7k23": {
+    "cert_now": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+    "checker_accepts": true,
+    "checker_exit": 0,
+    "digest_join": "mismatch",
+    "input_preserved": true,
+    "recorded_for_call": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223"
+   }
+  }
+ },
+ "id": "02582",
+ "qualifying": [
+  "S19-02 line 5",
+  "S19-02 line 6"
+ ],
+ "review_calls": {
+  "v7": {
+   "checked_artifact_sha256": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+   "cpu": 3.337,
+   "result": "certified",
+   "route": "construct"
+  },
+  "v7j": {
+   "checked_artifact_sha256": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+   "cpu": 4.366,
+   "result": "certified",
+   "route": "construct"
+  },
+  "v7k": {
+   "checked_artifact_sha256": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+   "cpu": 4.426,
+   "result": "certified",
+   "route": "construct"
+  }
+ },
+ "rows": [
+  {
+   "arm": "v7k23",
+   "checker_cpu": null,
+   "event_sha256": null,
+   "line": 5,
+   "qualifies": false,
+   "replay": null,
+   "result": "timeout",
+   "returncode": null,
+   "route": null,
+   "run": "D17-02",
+   "total_cpu": null,
+   "worker_cpu": 10.0
+  },
+  {
+   "arm": "v7k23t",
+   "checker_cpu": 3.31,
+   "event_sha256": null,
+   "line": 6,
+   "qualifies": false,
+   "replay": "cert:ok",
+   "result": "certified",
+   "returncode": null,
+   "route": "family_shape",
+   "run": "D17-02",
+   "total_cpu": 12.156,
+   "worker_cpu": 8.846
+  },
+  {
+   "arm": "v7k25",
+   "checker_cpu": null,
+   "event_sha256": null,
+   "line": 7,
+   "qualifies": false,
+   "replay": null,
+   "result": "timeout",
+   "returncode": null,
+   "route": null,
+   "run": "D17-02",
+   "total_cpu": null,
+   "worker_cpu": 10.0
+  },
+  {
+   "arm": "v7k23",
+   "checker_cpu": 2.307,
+   "event_sha256": null,
+   "line": 5,
+   "qualifies": true,
+   "replay": "cert:ok",
+   "result": "certified",
+   "returncode": null,
+   "route": "family_shape",
+   "run": "S19-02",
+   "total_cpu": 9.279,
+   "worker_cpu": 6.972
+  },
+  {
+   "arm": "v7k23t",
+   "checker_cpu": 2.37,
+   "event_sha256": null,
+   "line": 6,
+   "qualifies": true,
+   "replay": "cert:ok",
+   "result": "certified",
+   "returncode": null,
+   "route": "family_shape",
+   "run": "S19-02",
+   "total_cpu": 8.317,
+   "worker_cpu": 5.947
+  },
+  {
+   "arm": "v7k25",
+   "checker_cpu": 2.319,
+   "event_sha256": null,
+   "line": 7,
+   "qualifies": false,
+   "replay": "cert:ok",
+   "result": "certified",
+   "returncode": null,
+   "route": "family_shape",
+   "run": "S19-02",
+   "total_cpu": 11.359,
+   "worker_cpu": 9.04
+  },
+  {
+   "arm": "v7k23",
+   "checker_cpu": 3.176,
+   "event_sha256": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "line": 5,
+   "qualifies": false,
+   "replay": "cert:ok",
+   "result": "certified",
+   "returncode": -24,
+   "route": "family_shape",
+   "run": "K20-20",
+   "total_cpu": 12.933,
+   "worker_cpu": 9.757
+  },
+  {
+   "arm": "v7k23t",
+   "checker_cpu": 3.239,
+   "event_sha256": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "line": 6,
+   "qualifies": false,
+   "replay": "cert:ok",
+   "result": "certified",
+   "returncode": 0,
+   "route": "family_shape",
+   "run": "K20-20",
+   "total_cpu": 11.629,
+   "worker_cpu": 8.39
+  },
+  {
+   "arm": "v7k25",
+   "checker_cpu": null,
+   "event_sha256": null,
+   "line": 7,
+   "qualifies": false,
+   "replay": null,
+   "result": "deadline",
+   "returncode": -24,
+   "route": null,
+   "run": "K20-20",
+   "total_cpu": null,
+   "worker_cpu": 10.0
+  }
+ ],
+ "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+ "timed_refs": [
+  {
+   "call": "02582__v7k23",
+   "cert": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "deposit": "experiments/results/d21-01-deposit/objects.tar.gz!2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "result": "accepted (E21-11 fresh)",
+   "run": "D17-02",
+   "status": "timeout artifact",
+   "verifier": "v11 (D17-02 replay)"
+  },
+  {
+   "call": "02582__v7k23t",
+   "cert": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "deposit": "experiments/results/d21-01-deposit/objects.tar.gz!2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "result": "accepted (E21-11 fresh)",
+   "run": "D17-02",
+   "status": "success",
+   "verifier": "v11 (D17-02 replay)"
+  },
+  {
+   "call": "02582__v7k23",
+   "cert": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "deposit": "experiments/results/d21-01-deposit/objects.tar.gz!2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "result": "accepted (E21-11 fresh)",
+   "run": "S19-02",
+   "status": "success",
+   "verifier": "v11 (D17-02 module via T19-24 stage d1702)"
+  },
+  {
+   "call": "02582__v7k23t",
+   "cert": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "deposit": "experiments/results/d21-01-deposit/objects.tar.gz!2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "result": "accepted (E21-11 fresh)",
+   "run": "S19-02",
+   "status": "success",
+   "verifier": "v11 (D17-02 module via T19-24 stage d1702)"
+  },
+  {
+   "call": "02582__v7k25",
+   "cert": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "deposit": "experiments/results/d21-01-deposit/objects.tar.gz!2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+   "result": "accepted (E21-11 fresh)",
+   "run": "S19-02",
+   "status": "success",
+   "verifier": "v11 (D17-02 module via T19-24 stage d1702)"
+  }
+ ],
+ "verdict": "UNSAT"
+}

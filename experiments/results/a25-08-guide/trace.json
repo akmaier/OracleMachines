@@ -1,0 +1,140 @@
+{
+ "control": {
+  "by": "verify(): sha256 of the cnf body differs from the expected roles",
+  "input_of": "02807",
+  "model_of": "02583",
+  "rejected": true
+ },
+ "sat": {
+  "dependency": {
+   "lost_by_omitting": [
+    "d21-01-deposit/objects.tar.gz"
+   ],
+   "sets": [
+    {
+     "complete_in": [
+      "d21-01-deposit/objects.tar.gz"
+     ],
+     "kind": "model"
+    },
+    {
+     "complete_in": [
+      "d21-01-deposit/objects.tar.gz"
+     ],
+     "kind": "model"
+    }
+   ]
+  },
+  "first_qualifying_record": "d17-02-budget/runs.jsonl line 10 $",
+  "id": "02583",
+  "matched_call": "D17-02 02583__v7k25",
+  "matched_position": "d17-02-budget/runs.jsonl line 10 $",
+  "qualifying_class": "digest in own row",
+  "replay": {
+   "accepted": true,
+   "files": {
+    "cnf": "d21-01-deposit/objects.tar.gz!92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+    "model.json": "d21-01-deposit/objects.tar.gz!8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+   },
+   "sha256": {
+    "cnf": "92c5ef9ab49749b4",
+    "model.json": "8bfcc530ce3c924b"
+   },
+   "verifier": "verify_model.py"
+  },
+  "roles": {
+   "cnf": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "model.json": "8bfcc530ce3c924bbd717fe7ae73b17bf51652a9efd181eb4e30143c3bdb6f42"
+  },
+  "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+  "supporting_link": "k20-20-exit-records/runs.jsonl line 10 $.exit.last_event.sha256",
+  "supporting_value": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+  "table": "a25-01-auditable-table/archive_table_links.csv",
+  "verdict": "SAT"
+ },
+ "tools": {
+  "payload_and_verify": "experiments/results/cnf-opus-dec23-noon-review/replay.py",
+  "resolver": "experiments/claude_a25_02_record_links.py get()",
+  "verifiers": [
+   "verifier/verify_model.py",
+   "verifier/verify_certificate_v11.py"
+  ]
+ },
+ "unsat": {
+  "dependency": {
+   "lost_by_omitting": [
+    "e21-01-timer-deposit/k20-21.tar.gz"
+   ],
+   "sets": [
+    {
+     "complete_in": [
+      "e21-01-timer-deposit/k20-21.tar.gz"
+     ],
+     "kind": "certificate with external proof"
+    },
+    {
+     "complete_in": [
+      "e21-01-timer-deposit/k20-21.tar.gz"
+     ],
+     "kind": "certificate with external proof"
+    },
+    {
+     "complete_in": [
+      "e21-01-timer-deposit/k20-21.tar.gz"
+     ],
+     "kind": "certificate with external proof"
+    }
+   ]
+  },
+  "id": "a2e7b37318bada8d",
+  "matched_call": "K20-21 a2e7b37318bada8d_0",
+  "proof_digest_at_execution": false,
+  "proof_member": "a2e7b37318bada8d_0.rup",
+  "qualifying_class": "pre-call table and check",
+  "replay": {
+   "accepted": true,
+   "files": {
+    "cert.json": "e21-01-timer-deposit/k20-21.tar.gz!e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+    "cnf": "e21-01-timer-deposit/k20-21.tar.gz!a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+    "rup": "e21-01-timer-deposit/k20-21.tar.gz!ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+   },
+   "sha256": {
+    "cert.json": "e2cf32776b6461fb",
+    "cnf": "a2e7b37318bada8d",
+    "rup": "ef9ffc613bf01988"
+   },
+   "verifier": "verify_certificate_v11.py"
+  },
+  "roles": {
+   "cert.json": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+   "cnf": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "rup": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+  },
+  "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+  "strongest_class": "witness digest, not every witness file identified",
+  "supporting_link": "k20-21-r1908-fresh/run.json $.rows[1].name",
+  "supporting_value": "a2e7b37318bada8d",
+  "verdict": "UNSAT",
+  "witness_digest_at_execution": {
+   "equals_cert": true,
+   "link": "k20-21-r1908-fresh/run.json $.rows[1].witness_sha256",
+   "value": "e2cf32776b6461fb"
+  }
+ },
+ "unsupported": {
+  "call": "02583_0",
+  "index_ref": null,
+  "input": "intended path only (w6/src/02583.cnf, not hashed at launch; A25-02)",
+  "position": "t19-15-23/run.json $.T19-23[0]",
+  "record": {
+   "arm": "v7k25",
+   "id": "02583",
+   "replay": "model:ok",
+   "result": "certified",
+   "run": 0
+  },
+  "same_original_traceable_via": "d17-02-budget/runs.jsonl line 10 $",
+  "t24_02_roles": null,
+  "witness": "no indexed file from this run; the replay recorded in the row cannot be traced to bytes"
+ }
+}

@@ -1,0 +1,988 @@
+{
+ "case_02830": {
+  "lines": [
+   {
+    "arm": "v7k23",
+    "k20_20": {
+     "checker_cpu": 1.812,
+     "event_sha256": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+     "fits_10s": false,
+     "load": 22.0,
+     "replay": "cert:ok",
+     "result": "certified",
+     "returncode": 0,
+     "route": "construct",
+     "total_cpu": 11.275,
+     "worker_cpu": 9.463
+    },
+    "line": 21,
+    "s19_02": {
+     "checker_cpu": 1.427,
+     "digests_in_row": [],
+     "fits_10s": true,
+     "load": 10.95,
+     "replay": "cert:ok",
+     "result": "certified",
+     "route": "construct",
+     "total_cpu": 8.547,
+     "worker_cpu": 7.12
+    }
+   },
+   {
+    "arm": "v7k23t",
+    "k20_20": {
+     "checker_cpu": 1.779,
+     "event_sha256": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+     "fits_10s": false,
+     "load": 22.12,
+     "replay": "cert:ok",
+     "result": "certified",
+     "returncode": -24,
+     "route": "construct",
+     "total_cpu": 11.708,
+     "worker_cpu": 9.929
+    },
+    "line": 22,
+    "s19_02": {
+     "checker_cpu": 1.414,
+     "digests_in_row": [],
+     "fits_10s": true,
+     "load": 10.35,
+     "replay": "cert:ok",
+     "result": "certified",
+     "route": "construct",
+     "total_cpu": 9.263,
+     "worker_cpu": 7.849
+    }
+   },
+   {
+    "arm": "v7k25",
+    "k20_20": {
+     "checker_cpu": null,
+     "event_sha256": null,
+     "fits_10s": null,
+     "load": 22.01,
+     "replay": null,
+     "result": "deadline",
+     "returncode": -24,
+     "route": null,
+     "total_cpu": null,
+     "worker_cpu": 10.0
+    },
+    "line": 23,
+    "s19_02": {
+     "checker_cpu": 1.395,
+     "digests_in_row": [],
+     "fits_10s": true,
+     "load": 9.99,
+     "replay": "cert:ok",
+     "result": "certified",
+     "route": "construct",
+     "total_cpu": 9.644,
+     "worker_cpu": 8.249
+    }
+   }
+  ],
+  "s19_02_file_sets": {
+   "s19-02-quiet/runs.jsonl line 21 $": {
+    "own_record": "per-call file hashed after the call",
+    "roles": {
+     "cert.json": "5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa",
+     "cnf": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835"
+    }
+   },
+   "s19-02-quiet/runs.jsonl line 22 $": {
+    "own_record": "per-call file hashed after the call",
+    "roles": {
+     "cert.json": "5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa",
+     "cnf": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835"
+    }
+   },
+   "s19-02-quiet/runs.jsonl line 23 $": {
+    "own_record": "per-call file hashed after the call",
+    "roles": {
+     "cert.json": "5b6f4570d5f012f934f51b1be6c13b8d8124c1fa46e70d1ab25988c4b1fa86aa",
+     "cnf": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835"
+    }
+   }
+  },
+  "source": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+  "verdict": "UNSAT"
+ },
+ "code": {
+  "both_drivers": [
+   "ARMS identical",
+   "source asserted against AG1 sha256 before each call",
+   "same worker command line"
+  ],
+  "checkers": {
+   "k20_20": "K20-22 replay helper -> verify_certificate_v11",
+   "s19_02": "X207 replay -> verify_certificate_v11",
+   "v11": "rejects when sha256(.cnf beside the certificate) != cnf_sha256"
+  },
+  "k20_20_driver": "04466ac3d experiments/claude_k20_20_exit_records.py: keeps exit.last_event (the worker's last printed event)",
+  "s19_02_driver": "ce3bc2e98 experiments/claude_d17_02_budget.py via T19-24 D.main: worker() returns (ev, fin) only; no exit, no digest in the row",
+  "unchanged_between_commits": [
+   "claude_aa17_cost_gate",
+   "claude_af12_v7k25",
+   "claude_x125_policy_v7i",
+   "claude_x153_v7k6_portfolio",
+   "claude_x172_policy",
+   "claude_x175_v7k11",
+   "claude_x1_one_clock",
+   "claude_x201_v7k12",
+   "claude_x207_replay_v8",
+   "claude_x209_v7k13",
+   "claude_x212_tight_gate",
+   "claude_x214_v7k14",
+   "claude_x220_probsat_first",
+   "claude_x233_v67_share",
+   "claude_x238b_v7k18b",
+   "claude_x240_v7k19",
+   "claude_x243_v7k20",
+   "claude_x247_v7k21",
+   "claude_x248_gate_slice",
+   "claude_x251_php_table",
+   "claude_x257_cdcl_first",
+   "verifier/verify_certificate_v11.py",
+   "verifier/verify_certificate_v4.py",
+   "verifier/verify_model.py"
+  ],
+  "worker": "X125.finish_cert: raw = read_bytes(cnf_path); h = sha256(raw); writes NAME.cnf = raw and NAME.cert.json with cnf_sha256=h; V4.verify (sha256 of NAME.cnf == cnf_sha256); then final=..., sha256=h"
+ },
+ "controls": {
+  "line 21 and 22 given line 23 (deadline) event": {
+   "lines": {
+    "21": {
+     "cls": "inconsistent",
+     "digest_supported": false,
+     "problems": [
+      "class fields disagree"
+     ]
+    },
+    "22": {
+     "cls": "deadline",
+     "digest_supported": false,
+     "problems": []
+    }
+   },
+   "supports_02830": false
+  },
+  "line 21 and line 22 events swapped (same source)": {
+   "lines": {
+    "21": {
+     "cls": "final",
+     "digest_supported": false,
+     "problems": [
+      "worker_cpu differs from the event cpu"
+     ]
+    },
+    "22": {
+     "cls": "final",
+     "digest_supported": false,
+     "problems": [
+      "worker_cpu differs from the event cpu"
+     ]
+    }
+   },
+   "supports_02830": false
+  },
+  "line 21 and line 5 (02582) events swapped": {
+   "lines": {
+    "21": {
+     "cls": "final",
+     "digest_supported": false,
+     "problems": [
+      "digest differs from W6 / AG1 for this id",
+      "worker_cpu differs from the event cpu",
+      "route / result differ from the event"
+     ]
+    },
+    "22": {
+     "cls": "final",
+     "digest_supported": true,
+     "problems": []
+    }
+   },
+   "supports_02830": true
+  },
+  "line 21 given line 10 (02583, SAT) event": {
+   "lines": {
+    "21": {
+     "cls": "final",
+     "digest_supported": false,
+     "problems": [
+      "digest differs from W6 / AG1 for this id",
+      "worker_cpu differs from the event cpu",
+      "route / result differ from the event"
+     ]
+    },
+    "22": {
+     "cls": "final",
+     "digest_supported": true,
+     "problems": []
+    }
+   },
+   "supports_02830": true
+  },
+  "original copy": {
+   "lines": {
+    "21": {
+     "cls": "final",
+     "digest_supported": true,
+     "problems": []
+    },
+    "22": {
+     "cls": "final",
+     "digest_supported": true,
+     "problems": []
+    }
+   },
+   "supports_02830": true
+  }
+ },
+ "digest_rows_unchanged": {
+  "02582": "witness digest (R24-08)",
+  "02807": "producing row",
+  "02903": "producing row"
+ },
+ "evening_review_agrees": {
+  "counts": true,
+  "deadlines": true,
+  "events": true,
+  "qualifying_02830": true
+ },
+ "k20_20_doc_claims_return_code_0_for_all_finals": true,
+ "moved_to_producing_row": {
+  "02583": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+  "02830": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+  "02871": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+  "02895": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa"
+ },
+ "partition": {
+  "all_312": {
+   "all_events": {
+    "producing row": {
+     "SAT": 44,
+     "UNSAT": 26,
+     "total": 70
+    },
+    "table + check": {
+     "SAT": 1,
+     "UNSAT": 9,
+     "total": 10
+    }
+   },
+   "before": {
+    "producing row": {
+     "SAT": 41,
+     "UNSAT": 25,
+     "total": 66
+    },
+    "table + check": {
+     "SAT": 4,
+     "UNSAT": 10,
+     "total": 14
+    }
+   },
+   "qualifying_events": {
+    "producing row": {
+     "SAT": 44,
+     "UNSAT": 25,
+     "total": 69
+    },
+    "table + check": {
+     "SAT": 1,
+     "UNSAT": 10,
+     "total": 11
+    }
+   }
+  },
+  "timed_215": {
+   "all_events": {
+    "producing row": {
+     "SAT": 6,
+     "UNSAT": 1,
+     "total": 7
+    },
+    "table + check": {
+     "SAT": 1,
+     "UNSAT": 3,
+     "total": 4
+    }
+   },
+   "before": {
+    "producing row": {
+     "SAT": 3,
+     "UNSAT": 0,
+     "total": 3
+    },
+    "table + check": {
+     "SAT": 4,
+     "UNSAT": 4,
+     "total": 8
+    }
+   },
+   "qualifying_events": {
+    "producing row": {
+     "SAT": 6,
+     "UNSAT": 0,
+     "total": 6
+    },
+    "table + check": {
+     "SAT": 1,
+     "UNSAT": 4,
+     "total": 5
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02298",
+   "line": 1,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": null,
+    "result": "timeout",
+    "total_cpu": null
+   },
+   "stage": "emit_v67",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02298",
+   "line": 2,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": null,
+    "result": "timeout",
+    "total_cpu": null
+   },
+   "stage": "emit_v67",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02298",
+   "line": 3,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": false,
+    "result": "certified",
+    "total_cpu": 11.148
+   },
+   "stage": "emit_v67",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02401",
+   "line": 4,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": null,
+    "result": "timeout",
+    "total_cpu": null
+   },
+   "stage": "route_w8",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "final",
+   "digest": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "fits_10s": false,
+   "id": "02582",
+   "line": 5,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.279
+   },
+   "stage": "-",
+   "total_cpu": 12.933
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "final",
+   "digest": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "fits_10s": false,
+   "id": "02582",
+   "line": 6,
+   "returncode": 0,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 8.317
+   },
+   "stage": "-",
+   "total_cpu": 11.629
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02582",
+   "line": 7,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": false,
+    "result": "certified",
+    "total_cpu": 11.359
+   },
+   "stage": "family_gate",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02583",
+   "line": 8,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 3.013
+   },
+   "stage": "pair_first_pair",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02583",
+   "line": 9,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 3.012
+   },
+   "stage": "pair_first_pair",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "final",
+   "digest": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "fits_10s": true,
+   "id": "02583",
+   "line": 10,
+   "returncode": 0,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 2.862
+   },
+   "stage": "-",
+   "total_cpu": 3.938
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02774",
+   "line": 11,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 6.693
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02774",
+   "line": 12,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 6.717
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02774",
+   "line": 13,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 6.711
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02776",
+   "line": 14,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 6.465
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02776",
+   "line": 15,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 6.695
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02776",
+   "line": 16,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 6.739
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02798",
+   "line": 17,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": false,
+    "result": "certified",
+    "total_cpu": 10.158
+   },
+   "stage": "recognition",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02798",
+   "line": 18,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": false,
+    "result": "certified",
+    "total_cpu": 10.897
+   },
+   "stage": "recognition",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02798",
+   "line": 19,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": null,
+    "result": "timeout",
+    "total_cpu": null
+   },
+   "stage": "recognition",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "final",
+   "digest": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "fits_10s": true,
+   "id": "02807",
+   "line": 20,
+   "returncode": 0,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 3.4
+   },
+   "stage": "-",
+   "total_cpu": 4.563
+  },
+  {
+   "arm": "v7k23",
+   "cls": "final",
+   "digest": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+   "fits_10s": false,
+   "id": "02830",
+   "line": 21,
+   "returncode": 0,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 8.547
+   },
+   "stage": "-",
+   "total_cpu": 11.275
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "final",
+   "digest": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+   "fits_10s": false,
+   "id": "02830",
+   "line": 22,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.263
+   },
+   "stage": "-",
+   "total_cpu": 11.708
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02830",
+   "line": 23,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.644
+   },
+   "stage": "recognition",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02870",
+   "line": 24,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": false,
+    "result": "certified",
+    "total_cpu": 11.765
+   },
+   "stage": "family_gate",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02870",
+   "line": 25,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": false,
+    "result": "certified",
+    "total_cpu": 12.024
+   },
+   "stage": "prefilter",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02871",
+   "line": 26,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.835
+   },
+   "stage": "sat_shape",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02871",
+   "line": 27,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": null,
+    "result": "timeout",
+    "total_cpu": null
+   },
+   "stage": "pair_first_pair",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "final",
+   "digest": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "fits_10s": true,
+   "id": "02871",
+   "line": 28,
+   "returncode": 0,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 3.819
+   },
+   "stage": "-",
+   "total_cpu": 5.035
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02895",
+   "line": 29,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 8.534
+   },
+   "stage": "pair_first_pair",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02895",
+   "line": 30,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 8.659
+   },
+   "stage": "pair_first_pair",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "final",
+   "digest": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "fits_10s": true,
+   "id": "02895",
+   "line": 31,
+   "returncode": 0,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 3.564
+   },
+   "stage": "-",
+   "total_cpu": 4.694
+  },
+  {
+   "arm": "v7k25",
+   "cls": "final",
+   "digest": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "fits_10s": true,
+   "id": "02903",
+   "line": 32,
+   "returncode": 0,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 4.196
+   },
+   "stage": "-",
+   "total_cpu": 5.667
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02910",
+   "line": 33,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.263
+   },
+   "stage": "verify_v67",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02910",
+   "line": 34,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.255
+   },
+   "stage": "verify_v67",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "02910",
+   "line": 35,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.253
+   },
+   "stage": "emit_v67",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "03446",
+   "line": 36,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.255
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k23t",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "03446",
+   "line": 37,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.266
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  },
+  {
+   "arm": "v7k25",
+   "cls": "deadline",
+   "digest": null,
+   "fits_10s": null,
+   "id": "03446",
+   "line": 38,
+   "returncode": -24,
+   "s19_02": {
+    "fits_10s": true,
+    "result": "certified",
+    "total_cpu": 9.3
+   },
+   "stage": "route_cdcl",
+   "total_cpu": null
+  }
+ ],
+ "tally": {
+  "cls": {
+   "deadline": 29,
+   "final": 9
+  },
+  "deadline_stage": {
+   "emit_v67": 4,
+   "family_gate": 2,
+   "pair_first_pair": 5,
+   "prefilter": 1,
+   "recognition": 4,
+   "route_cdcl": 9,
+   "route_w8": 1,
+   "sat_shape": 1,
+   "verify_v67": 2
+  },
+  "final_by_returncode": {
+   "-24": 2,
+   "0": 7
+  },
+  "final_over_10s": [
+   "line 5 02582 v7k23 12.933",
+   "line 6 02582 v7k23t 11.629",
+   "line 21 02830 v7k23 11.275",
+   "line 22 02830 v7k23t 11.708"
+  ],
+  "final_qualifying": 5,
+  "final_with_sigxcpu": [
+   "line 5 02582 v7k23",
+   "line 22 02830 v7k23t"
+  ],
+  "pairing_k20_s19": {
+   "deadline / certified": 24,
+   "deadline / timeout": 5,
+   "final / certified": 9
+  },
+  "rows": 38
+ }
+}

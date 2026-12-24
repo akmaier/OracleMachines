@@ -1,0 +1,4432 @@
+{
+ "changed": [
+  {
+   "claim": "S24-08: 199 timed originals have their input only through a W6 id whose file was 'opened by name, not hashed'",
+   "example": "k20-22-replay-cpu/run.json $.y2018.rows[191]",
+   "n": 199,
+   "now": "at call level every one of the 199 K20-22 positions has the worker's own digest of the bytes it solved in its per-call witness, equal to W6 (first measured Dec 21 by E21-01); only the driver did not hash",
+   "row": "T24-04"
+  },
+  {
+   "claim": "P24-08 and S24-08 class the 5 timed K20-20 rows only by their witness ('no witness identified')",
+   "example": "k20-20-exit-records/runs.jsonl line 10 $",
+   "n": 5,
+   "now": "each K20-20 row keeps the worker's final event, which reports sha256 equal to the source; the driver also asserted it against AG1 before the call (the witness is still unidentified)",
+   "row": "T24-08"
+  },
+  {
+   "claim": "S24-08's per-original classes: 66 'input digest in the producing row', 14 'table + check'",
+   "example": "k20-20-exit-records/runs.jsonl line 10 $",
+   "n": 3,
+   "now": "3 originals move from 'table + check' to 'input digest in the producing row' through the worker digest in their K20-20 rows",
+   "row": "T24-08"
+  },
+  {
+   "claim": "S24-08 and the noon review: 262 timing keys",
+   "example": "t19-15-23/run.json $.T19-23[0]",
+   "n": 282,
+   "now": "282 positions, each keyed by (batch, producer tag)",
+   "row": "T24-01, T24-02"
+  },
+  {
+   "claim": "per-original class 'input digest in the producing row' read as describing each timed call",
+   "example": "s19-02-quiet/runs.jsonl line 32 $",
+   "n": 32,
+   "now": "the D17-02 and S19-02 positions record a pre-call table check rather than a row digest; 4 of them are on originals labelled by other calls' rows",
+   "row": "T24-06"
+  }
+ ],
+ "cross": {
+  "by_input": {
+   "digest in own row": {
+    "SAT": 14,
+    "UNSAT": 0,
+    "total": 14
+   },
+   "intended path only": {
+    "SAT": 25,
+    "UNSAT": 0,
+    "total": 25
+   },
+   "pre-call table and check": {
+    "SAT": 24,
+    "UNSAT": 20,
+    "total": 44
+   },
+   "worker digest in its witness, measured later": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "by_timing": {
+   "pooled": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial": {
+    "SAT": 63,
+    "UNSAT": 20,
+    "total": 83
+   }
+  },
+  "by_witness": {
+   "digest written at execution: certificate without its proof": {
+    "SAT": 0,
+    "UNSAT": 6,
+    "total": 6
+   },
+   "digest written at execution: complete": {
+    "SAT": 6,
+    "UNSAT": 0,
+    "total": 6
+   },
+   "none": {
+    "SAT": 30,
+    "UNSAT": 0,
+    "total": 30
+   },
+   "per-call file hashed after the call": {
+    "SAT": 141,
+    "UNSAT": 99,
+    "total": 240
+   }
+  },
+  "call_x_original": {
+   "digest in own row | input digest: producing row": {
+    "SAT": 11,
+    "UNSAT": 0,
+    "total": 11
+   },
+   "digest in own row | neither: table + check": {
+    "SAT": 3,
+    "UNSAT": 0,
+    "total": 3
+   },
+   "intended path only | input digest: producing row": {
+    "SAT": 10,
+    "UNSAT": 0,
+    "total": 10
+   },
+   "intended path only | neither: table + check": {
+    "SAT": 15,
+    "UNSAT": 0,
+    "total": 15
+   },
+   "pre-call table and check | input digest: producing row": {
+    "SAT": 4,
+    "UNSAT": 0,
+    "total": 4
+   },
+   "pre-call table and check | neither: table + check": {
+    "SAT": 14,
+    "UNSAT": 12,
+    "total": 26
+   },
+   "pre-call table and check | witness digest, every witness file identified": {
+    "SAT": 6,
+    "UNSAT": 2,
+    "total": 8
+   },
+   "pre-call table and check | witness digest, not every witness file identified": {
+    "SAT": 0,
+    "UNSAT": 6,
+    "total": 6
+   },
+   "worker digest in its witness, measured later | neither: table only": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "input_x_witness": {
+   "digest in own row | none": {
+    "SAT": 5,
+    "UNSAT": 0,
+    "total": 5
+   },
+   "digest in own row | per-call file hashed after the call": {
+    "SAT": 9,
+    "UNSAT": 0,
+    "total": 9
+   },
+   "intended path only | none": {
+    "SAT": 25,
+    "UNSAT": 0,
+    "total": 25
+   },
+   "pre-call table and check | digest written at execution: certificate without its proof": {
+    "SAT": 0,
+    "UNSAT": 6,
+    "total": 6
+   },
+   "pre-call table and check | digest written at execution: complete": {
+    "SAT": 6,
+    "UNSAT": 0,
+    "total": 6
+   },
+   "pre-call table and check | per-call file hashed after the call": {
+    "SAT": 18,
+    "UNSAT": 14,
+    "total": 32
+   },
+   "worker digest in its witness, measured later | per-call file hashed after the call": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "replay": {
+   "not replayed": {
+    "SAT": 30,
+    "UNSAT": 0,
+    "total": 30
+   },
+   "replayed": {
+    "SAT": 147,
+    "UNSAT": 105,
+    "total": 252
+   }
+  },
+  "timing_x_input": {
+   "pooled | worker digest in its witness, measured later": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial | digest in own row": {
+    "SAT": 14,
+    "UNSAT": 0,
+    "total": 14
+   },
+   "serial | intended path only": {
+    "SAT": 25,
+    "UNSAT": 0,
+    "total": 25
+   },
+   "serial | pre-call table and check": {
+    "SAT": 24,
+    "UNSAT": 20,
+    "total": 44
+   }
+  }
+ },
+ "partition": {
+  "all_312": {
+   "after": {
+    "input digest: elsewhere in the producing record: file header": {
+     "SAT": 0,
+     "UNSAT": 1,
+     "total": 1
+    },
+    "input digest: producing row": {
+     "SAT": 44,
+     "UNSAT": 25,
+     "total": 69
+    },
+    "neither: short label": {
+     "SAT": 0,
+     "UNSAT": 5,
+     "total": 5
+    },
+    "neither: table + check": {
+     "SAT": 1,
+     "UNSAT": 10,
+     "total": 11
+    },
+    "neither: table only": {
+     "SAT": 115,
+     "UNSAT": 85,
+     "total": 200
+    },
+    "witness digest, every witness file identified": {
+     "SAT": 9,
+     "UNSAT": 15,
+     "total": 24
+    },
+    "witness digest, not every witness file identified": {
+     "SAT": 0,
+     "UNSAT": 2,
+     "total": 2
+    }
+   },
+   "before": {
+    "input digest: elsewhere in the producing record: file header": {
+     "SAT": 0,
+     "UNSAT": 1,
+     "total": 1
+    },
+    "input digest: producing row": {
+     "SAT": 41,
+     "UNSAT": 25,
+     "total": 66
+    },
+    "neither: short label": {
+     "SAT": 0,
+     "UNSAT": 5,
+     "total": 5
+    },
+    "neither: table + check": {
+     "SAT": 4,
+     "UNSAT": 10,
+     "total": 14
+    },
+    "neither: table only": {
+     "SAT": 115,
+     "UNSAT": 85,
+     "total": 200
+    },
+    "witness digest, every witness file identified": {
+     "SAT": 9,
+     "UNSAT": 15,
+     "total": 24
+    },
+    "witness digest, not every witness file identified": {
+     "SAT": 0,
+     "UNSAT": 2,
+     "total": 2
+    }
+   }
+  },
+  "timed_215": {
+   "after": {
+    "input digest: elsewhere in the producing record: file header": {
+     "SAT": 0,
+     "UNSAT": 0,
+     "total": 0
+    },
+    "input digest: producing row": {
+     "SAT": 6,
+     "UNSAT": 0,
+     "total": 6
+    },
+    "neither: short label": {
+     "SAT": 0,
+     "UNSAT": 0,
+     "total": 0
+    },
+    "neither: table + check": {
+     "SAT": 1,
+     "UNSAT": 4,
+     "total": 5
+    },
+    "neither: table only": {
+     "SAT": 114,
+     "UNSAT": 85,
+     "total": 199
+    },
+    "witness digest, every witness file identified": {
+     "SAT": 2,
+     "UNSAT": 1,
+     "total": 3
+    },
+    "witness digest, not every witness file identified": {
+     "SAT": 0,
+     "UNSAT": 2,
+     "total": 2
+    }
+   },
+   "before": {
+    "input digest: elsewhere in the producing record: file header": {
+     "SAT": 0,
+     "UNSAT": 0,
+     "total": 0
+    },
+    "input digest: producing row": {
+     "SAT": 3,
+     "UNSAT": 0,
+     "total": 3
+    },
+    "neither: short label": {
+     "SAT": 0,
+     "UNSAT": 0,
+     "total": 0
+    },
+    "neither: table + check": {
+     "SAT": 4,
+     "UNSAT": 4,
+     "total": 8
+    },
+    "neither: table only": {
+     "SAT": 114,
+     "UNSAT": 85,
+     "total": 199
+    },
+    "witness digest, every witness file identified": {
+     "SAT": 2,
+     "UNSAT": 1,
+     "total": 3
+    },
+    "witness digest, not every witness file identified": {
+     "SAT": 0,
+     "UNSAT": 2,
+     "total": 2
+    }
+   }
+  },
+  "upgraded": [
+   {
+    "by": [
+     "k20-20-exit-records/runs.jsonl line 31 $"
+    ],
+    "from_": "neither: table + check",
+    "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+    "to": "input digest: producing row"
+   },
+   {
+    "by": [
+     "k20-20-exit-records/runs.jsonl line 10 $"
+    ],
+    "from_": "neither: table + check",
+    "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+    "to": "input digest: producing row"
+   },
+   {
+    "by": [
+     "k20-20-exit-records/runs.jsonl line 28 $"
+    ],
+    "from_": "neither: table + check",
+    "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+    "to": "input digest: producing row"
+   }
+  ]
+ },
+ "positions": [
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 10 $",
+   "producer_tag": "02807_p0_v7k25",
+   "replay": true,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 11 $",
+   "producer_tag": "02807_p1_v7k25",
+   "replay": true,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 14 $",
+   "producer_tag": "02807_p2_v7k25",
+   "replay": true,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 15 $",
+   "producer_tag": "02807_p3_v7k25",
+   "replay": true,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 26 $",
+   "producer_tag": "02903_p0_v7k25",
+   "replay": true,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 27 $",
+   "producer_tag": "02903_p1_v7k25",
+   "replay": true,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 30 $",
+   "producer_tag": "02903_p2_v7k25",
+   "replay": true,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-01",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "d17-01-ag1-repeats/runs.jsonl line 31 $",
+   "producer_tag": "02903_p3_v7k25",
+   "replay": true,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "d17-02-budget/runs.jsonl line 10 $",
+   "producer_tag": "02583__v7k25",
+   "replay": true,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "d17-02-budget/runs.jsonl line 20 $",
+   "producer_tag": "02807__v7k25",
+   "replay": true,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "d17-02-budget/runs.jsonl line 28 $",
+   "producer_tag": "02871__v7k25",
+   "replay": true,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "d17-02-budget/runs.jsonl line 31 $",
+   "producer_tag": "02895__v7k25",
+   "replay": true,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "D17-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "d17-02-budget/runs.jsonl line 32 $",
+   "producer_tag": "02903__v7k25",
+   "replay": true,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-20",
+   "input": "digest in own row",
+   "input_field": "$.exit.last_event.sha256 (the worker's final event, kept by the driver)",
+   "original_class": "neither: table + check",
+   "position": "k20-20-exit-records/runs.jsonl line 10 $",
+   "producer_tag": "02583__v7k25",
+   "replay": false,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "K20-20",
+   "input": "digest in own row",
+   "input_field": "$.exit.last_event.sha256 (the worker's final event, kept by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "k20-20-exit-records/runs.jsonl line 20 $",
+   "producer_tag": "02807__v7k25",
+   "replay": false,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "K20-20",
+   "input": "digest in own row",
+   "input_field": "$.exit.last_event.sha256 (the worker's final event, kept by the driver)",
+   "original_class": "neither: table + check",
+   "position": "k20-20-exit-records/runs.jsonl line 28 $",
+   "producer_tag": "02871__v7k25",
+   "replay": false,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "K20-20",
+   "input": "digest in own row",
+   "input_field": "$.exit.last_event.sha256 (the worker's final event, kept by the driver)",
+   "original_class": "neither: table + check",
+   "position": "k20-20-exit-records/runs.jsonl line 31 $",
+   "producer_tag": "02895__v7k25",
+   "replay": false,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "K20-20",
+   "input": "digest in own row",
+   "input_field": "$.exit.last_event.sha256 (the worker's final event, kept by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "k20-20-exit-records/runs.jsonl line 32 $",
+   "producer_tag": "02903__v7k25",
+   "replay": false,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[0]",
+   "producer_tag": "abd18d3ca409479a_0",
+   "replay": true,
+   "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "digest written at execution: complete"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[10]",
+   "producer_tag": "abd18d3ca409479a_2",
+   "replay": true,
+   "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "digest written at execution: complete"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, not every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[11]",
+   "producer_tag": "a2e7b37318bada8d_2",
+   "replay": true,
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "digest written at execution: certificate without its proof"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, not every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[1]",
+   "producer_tag": "a2e7b37318bada8d_0",
+   "replay": true,
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "digest written at execution: certificate without its proof"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[2]",
+   "producer_tag": "4779d39ea2f2b052_0",
+   "replay": true,
+   "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "digest written at execution: complete"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, not every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[3]",
+   "producer_tag": "992c071e4b8fe218_0",
+   "replay": true,
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "digest written at execution: certificate without its proof"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, not every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[4]",
+   "producer_tag": "a2e7b37318bada8d_1",
+   "replay": true,
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "digest written at execution: certificate without its proof"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[5]",
+   "producer_tag": "4779d39ea2f2b052_1",
+   "replay": true,
+   "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "digest written at execution: complete"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, not every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[6]",
+   "producer_tag": "992c071e4b8fe218_1",
+   "replay": true,
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "digest written at execution: certificate without its proof"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[7]",
+   "producer_tag": "abd18d3ca409479a_1",
+   "replay": true,
+   "source": "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "digest written at execution: complete"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[8]",
+   "producer_tag": "4779d39ea2f2b052_2",
+   "replay": true,
+   "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "digest written at execution: complete"
+  },
+  {
+   "batch": "K20-21",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, not every witness file identified",
+   "position": "k20-21-r1908-fresh/run.json $.rows[9]",
+   "producer_tag": "992c071e4b8fe218_2",
+   "replay": true,
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "digest written at execution: certificate without its proof"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[0]",
+   "producer_tag": "02814",
+   "replay": true,
+   "source": "f48d3e48956d3049ae294a65c3db7e98d8eb837f39437d419432481944fccac6",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[100]",
+   "producer_tag": "02765",
+   "replay": true,
+   "source": "f0820dfea1adeab011697184059659348fb90391f507cbef7d10f01681d14aae",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[101]",
+   "producer_tag": "02032",
+   "replay": true,
+   "source": "1177dd95ec3b0ab0416c63801f3d501ed43904c527cc69d0f7bd0b2bfc2f2c41",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[102]",
+   "producer_tag": "00430",
+   "replay": true,
+   "source": "920a1e4d874a02e89a53470edc02f20bdc14a65212baeaa0b20b72eac9e2a962",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[103]",
+   "producer_tag": "01654",
+   "replay": true,
+   "source": "82347a13664c78122a8c6a9585b5a771687a5c22f4847b5365c35e7a8e4b0b2a",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[104]",
+   "producer_tag": "00865",
+   "replay": true,
+   "source": "f9c538fbd3ad58cd1889d4fb49f48bc8404b65f734b0e6409444f5c2d3199273",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[105]",
+   "producer_tag": "00551",
+   "replay": true,
+   "source": "0f7bf54b5f1f389f619081f4ece6fa3e8498f61fa56d69c845e3a573ac8825f5",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[106]",
+   "producer_tag": "02087",
+   "replay": true,
+   "source": "4ee79411dc517d1bcb6e92af0208ca04df74c6b701efc8328d89f20d76f9a9f2",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[107]",
+   "producer_tag": "00746",
+   "replay": true,
+   "source": "10150e9ab50fe524ffbd394f568f7468351fb61324883d65daa99a9efb7aa634",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[108]",
+   "producer_tag": "00989",
+   "replay": true,
+   "source": "2133968ecead07f9375a6b79f2685ca2f297791a32884ba5950f1386111d5898",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[109]",
+   "producer_tag": "01759",
+   "replay": true,
+   "source": "a399143dcc3b9ce09bcf8da7a52c85a6a48f76c144a0b46abf74187c7259f348",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[10]",
+   "producer_tag": "00877",
+   "replay": true,
+   "source": "d77851a43da3aa54f60f849d9edac10c057930e82db053a751805b40dd341318",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[110]",
+   "producer_tag": "01761",
+   "replay": true,
+   "source": "f7b80e5f7402dd07a3bdd4bd0727618fa7db593bd659052838ee930165a7027c",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[111]",
+   "producer_tag": "00206",
+   "replay": true,
+   "source": "22c57d1708dd2e1d096ba31976467b8a3e29294977c2eaed2fb7b01aafacfb33",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[112]",
+   "producer_tag": "02375",
+   "replay": true,
+   "source": "14ff40bc355ea3d60a70002b3d39c587753987635bfdf2a81dc14efda9d6b23d",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[113]",
+   "producer_tag": "00084",
+   "replay": true,
+   "source": "41d1fde78cef8020d65258acc9e8ec8f8e8feada546be52cd9c30ba52f205abd",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[114]",
+   "producer_tag": "02638",
+   "replay": true,
+   "source": "936ece9ca8f03255857e6cff91ecfc2cd230361d085f737a28eb5cf89dc13aa1",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[115]",
+   "producer_tag": "01528",
+   "replay": true,
+   "source": "4db8e4c22a12f0cb277342282cea137289967263e07102f581116de5d2d54634",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[116]",
+   "producer_tag": "03403",
+   "replay": true,
+   "source": "169c562acb2816357831766f468fe0e09a35f984144be2b34e9a5def3cd9da6f",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[117]",
+   "producer_tag": "01475",
+   "replay": true,
+   "source": "dd30a2ce371a4bd5833fb56703382ef36ab12edf5d94c94d46bd51678324ada7",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[118]",
+   "producer_tag": "02921",
+   "replay": true,
+   "source": "a970782967f7ef8c296bb21a964b94d707a9f5ce84d0b56b26c7ff686fe6ac0f",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[119]",
+   "producer_tag": "01014",
+   "replay": true,
+   "source": "7f808970b60c7c7740e6c273ae50516344c6b3531d4f0b8079177716fa2480c0",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[11]",
+   "producer_tag": "02091",
+   "replay": true,
+   "source": "66dc4a4c38ac63a4f7f52e52eeecefded88e9acf7297dffe4048855a932df29b",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[120]",
+   "producer_tag": "02577",
+   "replay": true,
+   "source": "e607512268e831e26f940594c6818b669fd5fa52e6bd3c241550721f8343e4a2",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[121]",
+   "producer_tag": "02080",
+   "replay": true,
+   "source": "e5947c2101f79c245532e028fcf193d58262f8fff086bb7ae76c07ec91e10f46",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[122]",
+   "producer_tag": "01477",
+   "replay": true,
+   "source": "988388d2bdd770967e3dc57b5a94840f6ee2be3114eddd071899e46786306532",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[123]",
+   "producer_tag": "02253",
+   "replay": true,
+   "source": "a1de9d74c8fa7f970a4f9eee3e4a732db641657a231c9953a9f154fe301ac267",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[124]",
+   "producer_tag": "00220",
+   "replay": true,
+   "source": "63999b6b9ee27e720d66bf7a3c8b9fd5a084431bf122407773c50b51b2382646",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[125]",
+   "producer_tag": "02737",
+   "replay": true,
+   "source": "0103b69f5872022c99440640d93aad4418aec27b2869eacecc185df5c3c33b41",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[126]",
+   "producer_tag": "00400",
+   "replay": true,
+   "source": "5ee1c13db8cc63487a28127b74081c1270a0f18e8f7a8337f5b183277ec6be1a",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[127]",
+   "producer_tag": "00929",
+   "replay": true,
+   "source": "eb3f905e4d15e546c162ae799a19437070183611684b2799a7e6a96793d0cf86",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[128]",
+   "producer_tag": "00121",
+   "replay": true,
+   "source": "949a74d0589e0e838eab50d7e934592cd068b6e4264d159b9715c59ce1890405",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[129]",
+   "producer_tag": "00431",
+   "replay": true,
+   "source": "dfc96189d82e1733397974d993da23ea994b7f0a5ad223fea7ae290d15e2c17d",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[12]",
+   "producer_tag": "00890",
+   "replay": true,
+   "source": "8dceed377eee1da084b1af9a7b22da6bff98faa55a3dae1cfaabd00875e122fe",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[130]",
+   "producer_tag": "01719",
+   "replay": true,
+   "source": "72da807f7507706cdb9ea4089b877ff88dd904eaac683fc06c8964950dc72a33",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[131]",
+   "producer_tag": "01532",
+   "replay": true,
+   "source": "a41367811b4d20221df4b0c1ecce0f2eb769e3e118284bb057c0212875851318",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[132]",
+   "producer_tag": "02039",
+   "replay": true,
+   "source": "d175b4a7c0f07275755f4eb680dbef29e618a5ed111983f5188e9ec9789d5923",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[133]",
+   "producer_tag": "03312",
+   "replay": true,
+   "source": "2d8ddcda3f6b8c83d5a2336be11fcd7eb0f7216f79708401679997f9e48ff4d9",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[134]",
+   "producer_tag": "02712",
+   "replay": true,
+   "source": "1d5690f62746e82e607e9f5fccb1382edde370b50cce21a2859079ca8885638d",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[135]",
+   "producer_tag": "01307",
+   "replay": true,
+   "source": "a72a9e9cbaa0a95fc58525c7eee77bb711c2c891951a9cc249c55a718766c56f",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[136]",
+   "producer_tag": "03396",
+   "replay": true,
+   "source": "8c1af1977f9fbfe895fed0f188294f0923880b57c93956eaea64324045e765ee",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[137]",
+   "producer_tag": "03198",
+   "replay": true,
+   "source": "7fba54fd9d11b383ee036e167b4839ac8eb4825403b1684ff186ff12b7335e1e",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[138]",
+   "producer_tag": "00263",
+   "replay": true,
+   "source": "dfc4e7a1373cd27784ba55d16fdd1e20eea41fa7402a24cae0ea36b86d2b543d",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[139]",
+   "producer_tag": "02284",
+   "replay": true,
+   "source": "89fb834e03ab0b778c8d882c3163620692649126b83d2fb870328da9d5b0b2fe",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[13]",
+   "producer_tag": "01319",
+   "replay": true,
+   "source": "0d80291bf4acff373fc5edbfb79598e133276e5e186b763ce3bfcc5ca008a43e",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[140]",
+   "producer_tag": "00586",
+   "replay": true,
+   "source": "f90c81e4a946cd07a531e99cbf356740c49d9bc2a675165aeebd164b7d1dc072",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[141]",
+   "producer_tag": "00564",
+   "replay": true,
+   "source": "745cbcd7c88877359abe2451ba3262e8c711965731ac088a2b7a582da8ecca49",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[142]",
+   "producer_tag": "02450",
+   "replay": true,
+   "source": "3d32c2733c6714a5d1e0b6e06772a902869545ab87aa6d475ca5579f822d8312",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[143]",
+   "producer_tag": "00654",
+   "replay": true,
+   "source": "0e426c146edd43d10b2c09428257e5e62d1621fd721b325719a2499c9727f461",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[144]",
+   "producer_tag": "01172",
+   "replay": true,
+   "source": "c60c8d01fd800269b2ddea8a682db4bf0c7fa01aff720ef4de9909e175c15877",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[145]",
+   "producer_tag": "02214",
+   "replay": true,
+   "source": "6552f81d642acd95c1b6db1bf020a5631a6e93411f754bcce4dc73b920c3b56c",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[146]",
+   "producer_tag": "02083",
+   "replay": true,
+   "source": "1cc7fa11c859829b09b452999bef941c5b8781673c87dd3e80256db9abcad175",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[147]",
+   "producer_tag": "01447",
+   "replay": true,
+   "source": "2cb0141df996ac5bcf187c9cb125816e38ca934a56b4f430ad8621cc0d854d86",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[148]",
+   "producer_tag": "01749",
+   "replay": true,
+   "source": "10ad0a079a888b375e900d32b660fc4baa76d505423d7758a6c81bbb287adaf9",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[149]",
+   "producer_tag": "00003",
+   "replay": true,
+   "source": "0ee8d3406fcea81c497e29da29eae92b24b7db12c3ae1c432ac69edcdae5e9f3",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[14]",
+   "producer_tag": "00051",
+   "replay": true,
+   "source": "2a74a28dd907db42ef7256e59d50c0485deb649e4e7aaebc93abbaf0e6f2b12c",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[150]",
+   "producer_tag": "01811",
+   "replay": true,
+   "source": "28d03f2ae5276b42a3b120d86cd5717e9e0910a946cfddb84d6a77c55ca0115f",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[151]",
+   "producer_tag": "03354",
+   "replay": true,
+   "source": "49b838e0ed9874ee0b85385ec4d9260635ec6101b6b62e676dc576a5b2900374",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[152]",
+   "producer_tag": "02160",
+   "replay": true,
+   "source": "42f8a6ddd588db6670fc8ce4fdf55a839cfa9d6a23ceb4cba610937abf454798",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[153]",
+   "producer_tag": "02762",
+   "replay": true,
+   "source": "b13e9b6ca5e4703f4ee4ecbd230f63f875b488d7d8cd854a44a5594b9ba1f180",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[154]",
+   "producer_tag": "00889",
+   "replay": true,
+   "source": "a18719d883c47436dc9451be18e491d20bb1aed8c19abd3d8e35b30062e4beef",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[155]",
+   "producer_tag": "02589",
+   "replay": true,
+   "source": "e1dd71269d75f90007859baf11d86d93776f2848ab8c8382ead8c5cf9d88632e",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[156]",
+   "producer_tag": "00867",
+   "replay": true,
+   "source": "41976cf324243d125ed7f233f9252af206d2140fb341aa056f3e268ecdbfb721",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[157]",
+   "producer_tag": "00297",
+   "replay": true,
+   "source": "a98061a981345c8c20b5ae5e1171760fdfcb811a6277915c7e8817c27e243324",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[158]",
+   "producer_tag": "02920",
+   "replay": true,
+   "source": "626fc4409347f4969c9ebfbc6cc53e72c1e5d3cb88864295b3c6dea6ebdfd994",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[159]",
+   "producer_tag": "00633",
+   "replay": true,
+   "source": "b25f891b58f27952d1e04bd8d7537a394a5fdce84799d9e55555fb599a82838d",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[15]",
+   "producer_tag": "02947",
+   "replay": true,
+   "source": "56953b83dfe8aae80e757a06dacf9e771bc9e4133a20260fcb486e50405b43bf",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[160]",
+   "producer_tag": "01378",
+   "replay": true,
+   "source": "ee62eace58cf3ff0905f073334f97cfa858428bc83ebeb96ffd442b16d2c5449",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[161]",
+   "producer_tag": "00179",
+   "replay": true,
+   "source": "a53ffe95bc3be08f2d24c1ced7b918495bc929a2c640c6c5445abad6a3e79f3f",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[162]",
+   "producer_tag": "01897",
+   "replay": true,
+   "source": "367f9cea35a9a8361a7d438a48b0870aacde656613f797964462fbfa7077a57a",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[163]",
+   "producer_tag": "01643",
+   "replay": true,
+   "source": "dd83b7ec691184e2b7b017c00edec20c6a06aa399abce7cef5aea9893c3e48e6",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[164]",
+   "producer_tag": "00774",
+   "replay": true,
+   "source": "929a8f56e95e1fc42fc98523f25ad361e7320388d5b3148fdc0e947584f82c09",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[165]",
+   "producer_tag": "01398",
+   "replay": true,
+   "source": "779205849bfa44deba7da667b914acb75b49cb7ded0c2b36c3fa576f708ab34b",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[166]",
+   "producer_tag": "02967",
+   "replay": true,
+   "source": "1d8cce55ff6065230b88edb508649dbc9e7460fa647c201dc5fd0ae616d37cde",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[167]",
+   "producer_tag": "02275",
+   "replay": true,
+   "source": "821f612f6438c2f0df09ed47f70664b4951cfbdd8ade481b809cd5e3ac0164fa",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[168]",
+   "producer_tag": "02813",
+   "replay": true,
+   "source": "040374af48049c9b3b01ff2fa4ef1253522b91c35ea5a53529171aa7b2bb7398",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[169]",
+   "producer_tag": "01136",
+   "replay": true,
+   "source": "10a3fced6bbebaf4462b8181fc34704cefdfc3c126cd0e2386c52a997f629ed7",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[16]",
+   "producer_tag": "01784",
+   "replay": true,
+   "source": "1ae882d71f686794e590e530ae972778caba0b1ff0ff42fe6e9eb2ee74ad59b4",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[170]",
+   "producer_tag": "02697",
+   "replay": true,
+   "source": "3ab439ee1d623088676a15c1fe00e857286d992010a64f3b91a1fd5cb3b5dbb6",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[171]",
+   "producer_tag": "03295",
+   "replay": true,
+   "source": "5d5a7517efec1e9501acc824e19251a484cb85547864edfa381c6053b7d1f8d5",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[172]",
+   "producer_tag": "01611",
+   "replay": true,
+   "source": "342f7e196822478f7b17150eef5cd8e2a497895ff9ad2b534f79011ccec5ce1c",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[173]",
+   "producer_tag": "03049",
+   "replay": true,
+   "source": "b7096d023ed69b78bf56a8b1ca3ed59062125171d7d53221cf9cae02012af6fb",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[174]",
+   "producer_tag": "02991",
+   "replay": true,
+   "source": "f100bc24e1c992bd51a0d8afa6fdc1914343b4a6e890cfbefb4250ce6227172e",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[175]",
+   "producer_tag": "02780",
+   "replay": true,
+   "source": "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[176]",
+   "producer_tag": "03246",
+   "replay": true,
+   "source": "9f91d904c772cf1b8920e8a36bbcc4b4ba5a6f8abc4dba6b8ba866884d8665eb",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[177]",
+   "producer_tag": "02821",
+   "replay": true,
+   "source": "ac099195d7567fad9513f80d1db09e18fe3c334d084c8cbe9459feca614e9bf9",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[178]",
+   "producer_tag": "03418",
+   "replay": true,
+   "source": "532991d884aff32f14db54537d330c45e632934cd41a1a5771833e6b14dc4cda",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[179]",
+   "producer_tag": "00675",
+   "replay": true,
+   "source": "6edf24db2f0e587364433aec37600eb3d275aeef8b3ed647fd2752327ffadaa3",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[17]",
+   "producer_tag": "03113",
+   "replay": true,
+   "source": "a00e6e4280a96846ad85a2469830222cd38c89f30d99fe948f95a55ccd087181",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[180]",
+   "producer_tag": "00489",
+   "replay": true,
+   "source": "8961220b67379d3327a1b1e871522823d2f14d6f6e66896432f5cd4b95e8eed0",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[181]",
+   "producer_tag": "02775",
+   "replay": true,
+   "source": "db15d97d42844af2a1d5af7f2c5be4c5e0ab1a81f4eb3c307d6550d7bcfa910a",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[182]",
+   "producer_tag": "01730",
+   "replay": true,
+   "source": "5034097c0576640f196ef6f83f38a3a3ff6bf2d55c9bd492176435cff999a527",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[183]",
+   "producer_tag": "02005",
+   "replay": true,
+   "source": "836734ae46edb9bf21ab1d29ae6a2da8b1cf94701fccd03226fa6c43b7a420fe",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[184]",
+   "producer_tag": "01211",
+   "replay": true,
+   "source": "4039f569631697616e88434378c037ed3d35e91d1fe0530f0c94807ef8802eb9",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[185]",
+   "producer_tag": "03107",
+   "replay": true,
+   "source": "26148debd42e76e24f8d2f793f876209a7c30da5b5bafb0bce88f687044aa9ee",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[186]",
+   "producer_tag": "01802",
+   "replay": true,
+   "source": "8816a3acc5fb221da260838b5286c9ccd23bb630bea5f48dcffed8b1ec100822",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[187]",
+   "producer_tag": "00229",
+   "replay": true,
+   "source": "66d65d79dd55150665d22cde27dc0ae77b44807f97b1171ae0eddcaaad834ffd",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[188]",
+   "producer_tag": "01776",
+   "replay": true,
+   "source": "5c79ac4c2a0cff435a6f3aba53d327808482139a7a150a527970c05aa70721e7",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[189]",
+   "producer_tag": "03420",
+   "replay": true,
+   "source": "dffd0156cd58296919fae439779144cadd9bf9daaf28593933ad55b438411db9",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[18]",
+   "producer_tag": "00054",
+   "replay": true,
+   "source": "a2f478ff018256b60fd1ac4dcce4ed3f0c4399cd50dcb4bd5364034cbe013f72",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[190]",
+   "producer_tag": "02734",
+   "replay": true,
+   "source": "8ab14d21386046ec6806b849a92afa9def80f960aa2a0f8c21e679ab8e1419f7",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[191]",
+   "producer_tag": "02156",
+   "replay": true,
+   "source": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[192]",
+   "producer_tag": "03119",
+   "replay": true,
+   "source": "3aed8ef9e20df8cf2e51b4f64ffde9badf636b96d77ecd744f2ef28c0f20c9f9",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[193]",
+   "producer_tag": "00926",
+   "replay": true,
+   "source": "f9ed1e5e66d745a1898a0a1ccf453b4f69bd299a66897f3ffadecdf25f8606e1",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[194]",
+   "producer_tag": "01351",
+   "replay": true,
+   "source": "dfd849e3ece66764d6c729f8b24152e48c454e7136cbbbf74dbffec527b456fa",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[195]",
+   "producer_tag": "03085",
+   "replay": true,
+   "source": "ac49b9650a31fcfe6a4520ed24734dbcdfec266cc5e295f658d9ca7242bb00d8",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[196]",
+   "producer_tag": "03141",
+   "replay": true,
+   "source": "2c20be5e5d3c86d4ecbdff67180d7c7f268e5121fae82782b3bbee051883527e",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[197]",
+   "producer_tag": "02867",
+   "replay": true,
+   "source": "e4ee9823ea8a5696ae3f83e5533758c06ccf2e1f608fdfdfd12811b176c879a8",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[198]",
+   "producer_tag": "00964",
+   "replay": true,
+   "source": "69b21780735f30348112c77a6a744f58b10844382d29003cf8b2c436f8409a66",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[199]",
+   "producer_tag": "02485",
+   "replay": true,
+   "source": "824f0311e12aef55a38f47a5f6a828bace0281a15dd87a024d32a5a4b17d0422",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[19]",
+   "producer_tag": "01221",
+   "replay": true,
+   "source": "77fa1291f87c7e83f2191b1b709dcfdd3290a1186a41f56a5ce9d881037cf081",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[1]",
+   "producer_tag": "00569",
+   "replay": true,
+   "source": "c6697412aeabbca66ce89d1448546705f08296d49a98de1ea239d446579fb45f",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[20]",
+   "producer_tag": "03215",
+   "replay": true,
+   "source": "be0b9a93a7814b35187f2fe3e4c280600a5ba80a07f2c9a89d9883218ce22b4d",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[21]",
+   "producer_tag": "02539",
+   "replay": true,
+   "source": "95af18f77abda93fa1d95303d9be030c5390cf2cf3a58728573f93592e20ac45",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[22]",
+   "producer_tag": "01463",
+   "replay": true,
+   "source": "66face54a12e121c2e5394d3b915b52734a5fe32f88f05ebb2f698d4cf903a7f",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[23]",
+   "producer_tag": "00677",
+   "replay": true,
+   "source": "0c0ba489c040bc34242ae9e38e250bee5073f97e676216030cf25bec6284e69c",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[24]",
+   "producer_tag": "01033",
+   "replay": true,
+   "source": "ea80061fdc793abe71f5497f3343422e82dfc9f5a8f1401cc7124ddbe61f9054",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[25]",
+   "producer_tag": "00222",
+   "replay": true,
+   "source": "2976cfaf726b3ab814b735ea8987eb383cc3cd5810af5fdd803e438e21b08c60",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[26]",
+   "producer_tag": "00871",
+   "replay": true,
+   "source": "9413e73a60d4ab1149424ed2158a5fdedaa4fd7d50e003738367614e44baa822",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[27]",
+   "producer_tag": "02812",
+   "replay": true,
+   "source": "671e23709fb95873f3e3b1b5ff1ccfb493dd68924f666f385acf72c4d4874df0",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[28]",
+   "producer_tag": "00857",
+   "replay": true,
+   "source": "ce5faf96be660cbe0f41a9550e4ec673d07efe1d429b9b6a855d8192344dc696",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[29]",
+   "producer_tag": "02065",
+   "replay": true,
+   "source": "60d83864f332a3ee9e5c3dd87de214ada2f9c8543af4a35336d6de39a8b93069",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[2]",
+   "producer_tag": "01564",
+   "replay": true,
+   "source": "36a4e1734b11eea8c54fc5822f6d5570394e6682ab4a28bf7047c90eff8f63c1",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[30]",
+   "producer_tag": "01405",
+   "replay": true,
+   "source": "124a0f408ee26e458a95715db949effe3ee011d90291c62f8973732c4ac88183",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[31]",
+   "producer_tag": "00702",
+   "replay": true,
+   "source": "f211fb01612a2170f318de394a43fca74ca904f17b4ecf2c91887c552ca66088",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[32]",
+   "producer_tag": "03161",
+   "replay": true,
+   "source": "0b78a92db225f85b8af748d4d035132aaa41c4558702258073d5d6b6f7ff3e66",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[33]",
+   "producer_tag": "03209",
+   "replay": true,
+   "source": "d634ec4a937a87ef2e8b135b6695eccd6cff19932fe47b0e94bf5c2d16faffaf",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[34]",
+   "producer_tag": "00095",
+   "replay": true,
+   "source": "893a72818501358ca0fb3eb613c90bc9fa445e6add9dbbbf9b475dce4fb3ff67",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[35]",
+   "producer_tag": "03334",
+   "replay": true,
+   "source": "73d356ab192ab6b583934b6a5d9038983547b5a50edeb78c54ecc2f6533c3509",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[36]",
+   "producer_tag": "03010",
+   "replay": true,
+   "source": "4cc52960a7389dd2d6dd90ae2b0d7de446ceeb9c62b239b53c802f5009b2fc12",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[37]",
+   "producer_tag": "00402",
+   "replay": true,
+   "source": "288c6a2dbdfc8b07431523cebe120133e15a2688084e1816244b3c4fc4db76d3",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[38]",
+   "producer_tag": "03054",
+   "replay": true,
+   "source": "4c7451e042204449a9f55c2b46231e4d8a0da487cd0e6bba8f2366a163c1248b",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[39]",
+   "producer_tag": "00178",
+   "replay": true,
+   "source": "14f3a3350b41109fecaf7d52b9836ddb5921cbecf7da9f0bbd5c386f7b8801c3",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[3]",
+   "producer_tag": "00461",
+   "replay": true,
+   "source": "e51de9c6fcca8a075855d656e6fd3141848f4713ce3a3cf289ff5e09525bc956",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[40]",
+   "producer_tag": "00288",
+   "replay": true,
+   "source": "f257ae0c765f5f94fcc3bf0f11af0fd64f6d6636a22a43a959cbacd1c657316f",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[41]",
+   "producer_tag": "03034",
+   "replay": true,
+   "source": "81f4a2f932c5dbccdb18dd09b26d62945b22593a2d12e3962e4451a83b112e7a",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[42]",
+   "producer_tag": "03120",
+   "replay": true,
+   "source": "bd8d30c9371ca6274b48db993375f61f248b8d27b50bc9fff1716413bb42dd85",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[43]",
+   "producer_tag": "00186",
+   "replay": true,
+   "source": "0e6f716d42b4764b76b5d85ee847dcd542ba15c25282d6f858e08603b2a9c0c6",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[44]",
+   "producer_tag": "00415",
+   "replay": true,
+   "source": "6f6c4c1c2c8c61a5c48dc2ef3482dea38d37f90da86433748fef649847c3c050",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[46]",
+   "producer_tag": "01934",
+   "replay": true,
+   "source": "cb24890dc94387aa37b1af5dfd502e745f90e85c386541ced99039785664bf70",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[47]",
+   "producer_tag": "00728",
+   "replay": true,
+   "source": "e9cc24ffc656c498520cc6500914c8eaa068d27ffa23f8328962449956579139",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[48]",
+   "producer_tag": "01979",
+   "replay": true,
+   "source": "3edaa49ff06d36c17d05a0502e63a01f52594753fb32175a6605235b2b9305fc",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[49]",
+   "producer_tag": "03289",
+   "replay": true,
+   "source": "16712f655e7a9715b365ded8967de893d50ecfb90c85e9ee3eef2efb83d7863b",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[4]",
+   "producer_tag": "02595",
+   "replay": true,
+   "source": "286f29c345b5093dfd85eb8df8034b3822b7d0ac8f25366f408d3df8f478fb38",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[50]",
+   "producer_tag": "03225",
+   "replay": true,
+   "source": "e8f6e5956f08f638ffea82aa35a3c1fd05fe1b06cbd364527f21ede8df746c63",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[51]",
+   "producer_tag": "02649",
+   "replay": true,
+   "source": "7936f06a097feef81f9d8aa26fe7ee71729c9fbfd09f435bb3c6c13c090c69cd",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[52]",
+   "producer_tag": "01204",
+   "replay": true,
+   "source": "edcf14a33a2566079d977843dafe6b7e94f0a083b975870972c4757c3cb527fe",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[53]",
+   "producer_tag": "03121",
+   "replay": true,
+   "source": "34fbeea005021bff357da77bcac6539a2e5d09a29b8ae119597b1e62b905d5cb",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[54]",
+   "producer_tag": "02493",
+   "replay": true,
+   "source": "9aa9b4f1741b22947732d09e018f83dde35460beb87c6e542a8416dd43a4d4d5",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[55]",
+   "producer_tag": "00134",
+   "replay": true,
+   "source": "ef565d760927efae6907d012e5975bae2e99d8beeb1b51a2a73082399c8b916e",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[56]",
+   "producer_tag": "00987",
+   "replay": true,
+   "source": "bdfc6563eaa59fb81ea89042f2aaaa0986892a17c791113f0be03306b7ec4f0c",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[57]",
+   "producer_tag": "02059",
+   "replay": true,
+   "source": "8298c61951024894584339879e041bd995f0a00c192d80639e3fb7a47eb3baad",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[58]",
+   "producer_tag": "01665",
+   "replay": true,
+   "source": "6a5e941c6cfaf4f39d783bca55e612839b0e326f4838a608048cfe9ebad539e8",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[59]",
+   "producer_tag": "01054",
+   "replay": true,
+   "source": "8c00860bd3fc29aaf50e88dcaeaf16f3395c0832e1e4caebdfafce445910b54a",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[5]",
+   "producer_tag": "03259",
+   "replay": true,
+   "source": "ba0c8468a179dfd6328e110c3cd4a7cc58483ab885158008ec8b0a79a18fe6ec",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[60]",
+   "producer_tag": "01035",
+   "replay": true,
+   "source": "44d1e94c19f449df0f624e87966ba6a84e788c9991a9f15804ebcbb54d09c9ce",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[61]",
+   "producer_tag": "02745",
+   "replay": true,
+   "source": "9e0df005c57a87bb3fc6db5540f04938d6e691df9e530dbc3bd4a0dfdbf2c187",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[62]",
+   "producer_tag": "01105",
+   "replay": true,
+   "source": "f2635c84d151491aa9fde515484ae55a924f76c2f994cdac6e0b8905f5cf1c73",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[63]",
+   "producer_tag": "03397",
+   "replay": true,
+   "source": "70a6e9dd2a63715e48adb6ade6d6e8f55fb0c67e41c6c6dc39ee4653d4f14dca",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[64]",
+   "producer_tag": "02081",
+   "replay": true,
+   "source": "b920fc30911be8728232814d68de5d11ae66c11a11091b3317e823173cfb3b00",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[65]",
+   "producer_tag": "01389",
+   "replay": true,
+   "source": "4d50f09cbf0dd02f1ec5ee78bf4a64f6ac4df7baa5eee9ad6678ca36506c7c65",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[66]",
+   "producer_tag": "00352",
+   "replay": true,
+   "source": "82a8aa2bf8db82f330351a96144e9711d080fe94eaf244af2b6df1ffca14d7ed",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[67]",
+   "producer_tag": "03241",
+   "replay": true,
+   "source": "e06c043fd1e1f41d7d29daafa6bae4ebaa13173848d3cca576b896880b8db469",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[68]",
+   "producer_tag": "00158",
+   "replay": true,
+   "source": "cc7753bb0ae69fb9b92c3786c75799212feec82ba7dd956d468c5902910bf14e",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[69]",
+   "producer_tag": "01964",
+   "replay": true,
+   "source": "51bce2c4c90aee8b29aad5720c941339d225ce986d2a8580293e83703927743a",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[6]",
+   "producer_tag": "00454",
+   "replay": true,
+   "source": "bad149c69ba3f73be9d974806c3ce9bb9aed735e94ece6d86f90525556da48e5",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[70]",
+   "producer_tag": "02773",
+   "replay": true,
+   "source": "1ba81fa6725495bce0f155051533ba6811a721130203db41b7ffb76855a320ef",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[71]",
+   "producer_tag": "01812",
+   "replay": true,
+   "source": "060742ca41fabab56e1fc2ebb8bf34bb8442d485562588ec6ecd978e13942bf8",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[72]",
+   "producer_tag": "01976",
+   "replay": true,
+   "source": "485952d7ff33c1e0f15212540d248332d48b7417c38ef7dfb37115abfd7957da",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[73]",
+   "producer_tag": "03205",
+   "replay": true,
+   "source": "b4ecb26478aecd7375a8d2379185d6861c6cbca8d34f872e8e8756141f52410c",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[74]",
+   "producer_tag": "02331",
+   "replay": true,
+   "source": "80290dcc7e096a64bcaea9351e091fda31f12f0cd10f90c2caeac0b786c31620",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[75]",
+   "producer_tag": "00325",
+   "replay": true,
+   "source": "62a88b6dd36996313565a773d693701545de413d727bac4b06adf0d10d9f126d",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[76]",
+   "producer_tag": "02222",
+   "replay": true,
+   "source": "ab653ddf10df66aeab015331fc7821442ca39b3e605959a480d9b70d5e9adf7b",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[77]",
+   "producer_tag": "01815",
+   "replay": true,
+   "source": "c0cf892dc74c9d7724335c0a6b9c0675422d30cec770b6b2c7060e323d8e8644",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[78]",
+   "producer_tag": "02609",
+   "replay": true,
+   "source": "8410648ddda77e045eae6ac3868e3e9dbbab5f45aa8c9cb7bc43792eb85787a0",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[79]",
+   "producer_tag": "00686",
+   "replay": true,
+   "source": "15a8d064efc7f3976d89ae64e583862bb799c0820a561a581e9cd0be1c7614aa",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[7]",
+   "producer_tag": "03362",
+   "replay": true,
+   "source": "75dd1f2260c21dc85e0c8cb7423a2b2f7fc65a4270c75c5fb531a3070275bcc2",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[80]",
+   "producer_tag": "03281",
+   "replay": true,
+   "source": "d7dd4b910605a855ef6a2b595d9f3388c1f71703702e741cba768e6075bb91b8",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[81]",
+   "producer_tag": "01134",
+   "replay": true,
+   "source": "ddf6036de1b229d120e291f24067b05eb9de7efde23a73fb25c7eeba0f030554",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[82]",
+   "producer_tag": "01497",
+   "replay": true,
+   "source": "8a1bf356c87b26c3ce3960f840c48f5fbed75007538e5cdc5d21b3bafd4c4359",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[83]",
+   "producer_tag": "02930",
+   "replay": true,
+   "source": "163ac82a6f581c9bb76a84834a9972af9ed3dc3ec83d02c55bec0e8b62dc073f",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[84]",
+   "producer_tag": "03266",
+   "replay": true,
+   "source": "2157bca507b22943f56171769c5118267e1e3d579eddec8c13aeb6f14b2e3f77",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[85]",
+   "producer_tag": "01864",
+   "replay": true,
+   "source": "0a62739bce5cd0130e133335bb2acc2c04279fd1346be22a295def609a2b8de3",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[86]",
+   "producer_tag": "02673",
+   "replay": true,
+   "source": "4ff33f404ba283e37d0a85cce47af90a80b8b20f17093a62f3e1a61c55393ef3",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[87]",
+   "producer_tag": "01846",
+   "replay": true,
+   "source": "375823fa7dc463346fd590d0e2620b04e5df58ae6a9ce04ade6483030dabcfe4",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[88]",
+   "producer_tag": "02655",
+   "replay": true,
+   "source": "2f9e63855a89381e03d989ec5e8c51406aea551b6618bdfb579b0de84fc156df",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[89]",
+   "producer_tag": "02753",
+   "replay": true,
+   "source": "234891427b7f7f717c91f3832b31bcc2d8a109308808f424b266a02e56522eef",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[8]",
+   "producer_tag": "01060",
+   "replay": true,
+   "source": "62cbc024daaf1b4e03da150306606bfd24e1281ec3da73c1fad5a18306ae6a49",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[90]",
+   "producer_tag": "02281",
+   "replay": true,
+   "source": "caa3b57bf06e5ac07c25fbb18c0f98ee401709926c84dd407aff23c6c4e87417",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[91]",
+   "producer_tag": "02036",
+   "replay": true,
+   "source": "dea475f65d207c285ef275625b76ee98fd4b60bfcf0bb0241d48cd8e13727ed0",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[92]",
+   "producer_tag": "02432",
+   "replay": true,
+   "source": "acc42ef575201b7f63e775d38f973c3e721a0b675634200ed7c8907623857ac3",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[93]",
+   "producer_tag": "02139",
+   "replay": true,
+   "source": "8e03362007c2bea3a053bb550b03e89fa62e6c40a32e6978c9ca209002e23c35",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[94]",
+   "producer_tag": "01894",
+   "replay": true,
+   "source": "b356aefd17ae979e052b9cab187b32497ca762fb8d18d10febae0d5aad4af3ba",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[95]",
+   "producer_tag": "02006",
+   "replay": true,
+   "source": "9037a7e04eb228d5baa8aa3d8afcc94295d37de70550bc98a1ef19cf814eb313",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[96]",
+   "producer_tag": "02682",
+   "replay": true,
+   "source": "4e73fbe374903e519010510c29d7c6862bbb15853f2a143b4ff4e55de836c769",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[97]",
+   "producer_tag": "00766",
+   "replay": true,
+   "source": "06dd7d8560070b61a0ae613a082633286536e0d82f4722ee3d0f9203d161fdbe",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[98]",
+   "producer_tag": "03117",
+   "replay": true,
+   "source": "89c60a5dce7e05d394bfac4a1001f610241c2280b92d7c7f1404fa7a71fd81d2",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[99]",
+   "producer_tag": "00891",
+   "replay": true,
+   "source": "f62530f72dc43f4dcbcbf06c4025b0a848b170319f72a42d08107cb05b48d491",
+   "timing": "pooled",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "K20-22",
+   "input": "worker digest in its witness, measured later",
+   "input_field": null,
+   "original_class": "neither: table only",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[9]",
+   "producer_tag": "00941",
+   "replay": true,
+   "source": "9e78290ee0c9c33e01e7c483555da6b88b9ae45fe6893996fbcb579cc194f874",
+   "timing": "pooled",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "R19-02",
+   "input": "digest in own row",
+   "input_field": "$.sha256 (written by the driver)",
+   "original_class": "input digest: producing row",
+   "position": "r19-02-low-load/runs.jsonl line 1 $",
+   "producer_tag": "02401_p0_v7k23",
+   "replay": true,
+   "source": "99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 10 $",
+   "producer_tag": "02583__v7k25",
+   "replay": true,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 11 $",
+   "producer_tag": "02774__v7k23",
+   "replay": true,
+   "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 12 $",
+   "producer_tag": "02774__v7k23t",
+   "replay": true,
+   "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 13 $",
+   "producer_tag": "02774__v7k25",
+   "replay": true,
+   "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 14 $",
+   "producer_tag": "02776__v7k23",
+   "replay": true,
+   "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 15 $",
+   "producer_tag": "02776__v7k23t",
+   "replay": true,
+   "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 16 $",
+   "producer_tag": "02776__v7k25",
+   "replay": true,
+   "source": "4026d0dd1da249503f1ac6424aded6942184728e1d339c6b618c2de8dbb6e2e7",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "s19-02-quiet/runs.jsonl line 20 $",
+   "producer_tag": "02807__v7k25",
+   "replay": true,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 21 $",
+   "producer_tag": "02830__v7k23",
+   "replay": true,
+   "source": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 22 $",
+   "producer_tag": "02830__v7k23t",
+   "replay": true,
+   "source": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 23 $",
+   "producer_tag": "02830__v7k25",
+   "replay": true,
+   "source": "f44b0650468e7eabdd73d82dd45c748aa892c8cf1fd19cf17e63bb143ed60835",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 26 $",
+   "producer_tag": "02871__v7k23",
+   "replay": true,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 28 $",
+   "producer_tag": "02871__v7k25",
+   "replay": true,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 29 $",
+   "producer_tag": "02895__v7k23",
+   "replay": true,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 30 $",
+   "producer_tag": "02895__v7k23t",
+   "replay": true,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 31 $",
+   "producer_tag": "02895__v7k25",
+   "replay": true,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "s19-02-quiet/runs.jsonl line 32 $",
+   "producer_tag": "02903__v7k25",
+   "replay": true,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 33 $",
+   "producer_tag": "02910__v7k23",
+   "replay": true,
+   "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 34 $",
+   "producer_tag": "02910__v7k23t",
+   "replay": true,
+   "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 35 $",
+   "producer_tag": "02910__v7k25",
+   "replay": true,
+   "source": "fc09659975b4e126e586e54f07be6a4ff3fc710fa4b056f727b2e9bebd491ac8",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 36 $",
+   "producer_tag": "03446__v7k23",
+   "replay": true,
+   "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 37 $",
+   "producer_tag": "03446__v7k23t",
+   "replay": true,
+   "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 38 $",
+   "producer_tag": "03446__v7k25",
+   "replay": true,
+   "source": "9d6f6505cbe762a25af622ef18251064becfd88fc19ac84ec079b359bab8df9c",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "s19-02-quiet/runs.jsonl line 5 $",
+   "producer_tag": "02582__v7k23",
+   "replay": true,
+   "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "witness digest, every witness file identified",
+   "position": "s19-02-quiet/runs.jsonl line 6 $",
+   "producer_tag": "02582__v7k23t",
+   "replay": true,
+   "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "timing": "serial",
+   "verdict": "UNSAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 8 $",
+   "producer_tag": "02583__v7k23",
+   "replay": true,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "S19-02",
+   "input": "pre-call table and check",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "s19-02-quiet/runs.jsonl line 9 $",
+   "producer_tag": "02583__v7k23t",
+   "replay": true,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "per-call file hashed after the call"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[0]",
+   "producer_tag": "02583_0",
+   "replay": false,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[10]",
+   "producer_tag": "02871_0",
+   "replay": false,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[11]",
+   "producer_tag": "02871_1",
+   "replay": false,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[12]",
+   "producer_tag": "02871_2",
+   "replay": false,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[13]",
+   "producer_tag": "02871_3",
+   "replay": false,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[14]",
+   "producer_tag": "02871_4",
+   "replay": false,
+   "source": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[15]",
+   "producer_tag": "02895_0",
+   "replay": false,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[16]",
+   "producer_tag": "02895_1",
+   "replay": false,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[17]",
+   "producer_tag": "02895_2",
+   "replay": false,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[18]",
+   "producer_tag": "02895_3",
+   "replay": false,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[19]",
+   "producer_tag": "02895_4",
+   "replay": false,
+   "source": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[1]",
+   "producer_tag": "02583_1",
+   "replay": false,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[20]",
+   "producer_tag": "02903_0",
+   "replay": false,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[21]",
+   "producer_tag": "02903_1",
+   "replay": false,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[22]",
+   "producer_tag": "02903_2",
+   "replay": false,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[23]",
+   "producer_tag": "02903_3",
+   "replay": false,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[24]",
+   "producer_tag": "02903_4",
+   "replay": false,
+   "source": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[2]",
+   "producer_tag": "02583_2",
+   "replay": false,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[3]",
+   "producer_tag": "02583_3",
+   "replay": false,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "neither: table + check",
+   "position": "t19-15-23/run.json $.T19-23[4]",
+   "producer_tag": "02583_4",
+   "replay": false,
+   "source": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[5]",
+   "producer_tag": "02807_0",
+   "replay": false,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[6]",
+   "producer_tag": "02807_1",
+   "replay": false,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[7]",
+   "producer_tag": "02807_2",
+   "replay": false,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[8]",
+   "producer_tag": "02807_3",
+   "replay": false,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  },
+  {
+   "batch": "T19-23",
+   "input": "intended path only",
+   "input_field": null,
+   "original_class": "input digest: producing row",
+   "position": "t19-15-23/run.json $.T19-23[9]",
+   "producer_tag": "02807_4",
+   "replay": false,
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "timing": "serial",
+   "verdict": "SAT",
+   "witness": "none"
+  }
+ ],
+ "summary": {
+  "best_call_level_input_per_original": {
+   "digest in own row": {
+    "SAT": 6,
+    "UNSAT": 0,
+    "total": 6
+   },
+   "pre-call table and check": {
+    "SAT": 3,
+    "UNSAT": 7,
+    "total": 10
+   },
+   "worker digest in its witness, measured later": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "by_input": {
+   "digest in own row": {
+    "SAT": 14,
+    "UNSAT": 0,
+    "total": 14
+   },
+   "intended path only": {
+    "SAT": 25,
+    "UNSAT": 0,
+    "total": 25
+   },
+   "pre-call table and check": {
+    "SAT": 24,
+    "UNSAT": 20,
+    "total": 44
+   },
+   "worker digest in its witness, measured later": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "by_timing": {
+   "pooled": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial": {
+    "SAT": 63,
+    "UNSAT": 20,
+    "total": 83
+   }
+  },
+  "by_witness": {
+   "digest written at execution: certificate without its proof": {
+    "SAT": 0,
+    "UNSAT": 6,
+    "total": 6
+   },
+   "digest written at execution: complete": {
+    "SAT": 6,
+    "UNSAT": 0,
+    "total": 6
+   },
+   "none": {
+    "SAT": 30,
+    "UNSAT": 0,
+    "total": 30
+   },
+   "per-call file hashed after the call": {
+    "SAT": 141,
+    "UNSAT": 99,
+    "total": 240
+   }
+  },
+  "changed": [
+   "T24-04: at call level every one of the 199 K20-22 positions has the worker's own digest of the bytes it solved in its per-call witness, equal to W6 (first measured Dec 21 by E21-01); only the driver did not hash (n=199; e.g. k20-22-replay-cpu/run.json $.y2018.rows[191])",
+   "T24-08: each K20-20 row keeps the worker's final event, which reports sha256 equal to the source; the driver also asserted it against AG1 before the call (the witness is still unidentified) (n=5; e.g. k20-20-exit-records/runs.jsonl line 10 $)",
+   "T24-08: 3 originals move from 'table + check' to 'input digest in the producing row' through the worker digest in their K20-20 rows (n=3; e.g. k20-20-exit-records/runs.jsonl line 10 $)",
+   "T24-01, T24-02: 282 positions, each keyed by (batch, producer tag) (n=282; e.g. t19-15-23/run.json $.T19-23[0])",
+   "T24-06: the D17-02 and S19-02 positions record a pre-call table check rather than a row digest; 4 of them are on originals labelled by other calls' rows (n=32; e.g. s19-02-quiet/runs.jsonl line 32 $)"
+  ],
+  "original_classes": {
+   "all_312": {
+    "after": {
+     "input digest: elsewhere in the producing record: file header": {
+      "SAT": 0,
+      "UNSAT": 1,
+      "total": 1
+     },
+     "input digest: producing row": {
+      "SAT": 44,
+      "UNSAT": 25,
+      "total": 69
+     },
+     "neither: short label": {
+      "SAT": 0,
+      "UNSAT": 5,
+      "total": 5
+     },
+     "neither: table + check": {
+      "SAT": 1,
+      "UNSAT": 10,
+      "total": 11
+     },
+     "neither: table only": {
+      "SAT": 115,
+      "UNSAT": 85,
+      "total": 200
+     },
+     "witness digest, every witness file identified": {
+      "SAT": 9,
+      "UNSAT": 15,
+      "total": 24
+     },
+     "witness digest, not every witness file identified": {
+      "SAT": 0,
+      "UNSAT": 2,
+      "total": 2
+     }
+    },
+    "before": {
+     "input digest: elsewhere in the producing record: file header": {
+      "SAT": 0,
+      "UNSAT": 1,
+      "total": 1
+     },
+     "input digest: producing row": {
+      "SAT": 41,
+      "UNSAT": 25,
+      "total": 66
+     },
+     "neither: short label": {
+      "SAT": 0,
+      "UNSAT": 5,
+      "total": 5
+     },
+     "neither: table + check": {
+      "SAT": 4,
+      "UNSAT": 10,
+      "total": 14
+     },
+     "neither: table only": {
+      "SAT": 115,
+      "UNSAT": 85,
+      "total": 200
+     },
+     "witness digest, every witness file identified": {
+      "SAT": 9,
+      "UNSAT": 15,
+      "total": 24
+     },
+     "witness digest, not every witness file identified": {
+      "SAT": 0,
+      "UNSAT": 2,
+      "total": 2
+     }
+    }
+   },
+   "timed_215": {
+    "after": {
+     "input digest: elsewhere in the producing record: file header": {
+      "SAT": 0,
+      "UNSAT": 0,
+      "total": 0
+     },
+     "input digest: producing row": {
+      "SAT": 6,
+      "UNSAT": 0,
+      "total": 6
+     },
+     "neither: short label": {
+      "SAT": 0,
+      "UNSAT": 0,
+      "total": 0
+     },
+     "neither: table + check": {
+      "SAT": 1,
+      "UNSAT": 4,
+      "total": 5
+     },
+     "neither: table only": {
+      "SAT": 114,
+      "UNSAT": 85,
+      "total": 199
+     },
+     "witness digest, every witness file identified": {
+      "SAT": 2,
+      "UNSAT": 1,
+      "total": 3
+     },
+     "witness digest, not every witness file identified": {
+      "SAT": 0,
+      "UNSAT": 2,
+      "total": 2
+     }
+    },
+    "before": {
+     "input digest: elsewhere in the producing record: file header": {
+      "SAT": 0,
+      "UNSAT": 0,
+      "total": 0
+     },
+     "input digest: producing row": {
+      "SAT": 3,
+      "UNSAT": 0,
+      "total": 3
+     },
+     "neither: short label": {
+      "SAT": 0,
+      "UNSAT": 0,
+      "total": 0
+     },
+     "neither: table + check": {
+      "SAT": 4,
+      "UNSAT": 4,
+      "total": 8
+     },
+     "neither: table only": {
+      "SAT": 114,
+      "UNSAT": 85,
+      "total": 199
+     },
+     "witness digest, every witness file identified": {
+      "SAT": 2,
+      "UNSAT": 1,
+      "total": 3
+     },
+     "witness digest, not every witness file identified": {
+      "SAT": 0,
+      "UNSAT": 2,
+      "total": 2
+     }
+    }
+   },
+   "upgraded": 3
+  },
+  "originals_by_input": {
+   "digest in own row": 6,
+   "intended path only": 5,
+   "pre-call table and check": 15,
+   "worker digest in its witness, measured later": 199
+  },
+  "positions": 282,
+  "replay": {
+   "not replayed": {
+    "SAT": 30,
+    "UNSAT": 0,
+    "total": 30
+   },
+   "replayed": {
+    "SAT": 147,
+    "UNSAT": 105,
+    "total": 252
+   }
+  },
+  "retained": {
+   "as9": {
+    "among_positions": 0,
+    "calls": 72,
+    "certified": 60,
+    "inputs_certified": 10,
+    "note": "T19-15 AS9 rows are not among the eight timing logs"
+   },
+   "timeout_only": {
+    "among_positions": 0,
+    "files": [
+     "02498__v7k23",
+     "02498__v7k23t",
+     "02498__v7k25",
+     "02902__v7k23"
+    ]
+   },
+   "unmatched": {
+    "by_batch": {
+     "K20-20": 5,
+     "T19-23": 25
+    },
+    "n": 30
+   },
+   "x251_misses": {
+    "by_category": {
+     "files only after timeouts": 2,
+     "other completed evidence": 5,
+     "qualifying timing (in the 215)": 12,
+     "unavailable (no checked file)": 22
+    },
+    "n": 41,
+    "timed_positions": 71,
+    "timed_positions_by_input": {
+     "digest in own row": 14,
+     "intended path only": 25,
+     "pre-call table and check": 32
+    }
+   }
+  },
+  "timing_x_input": {
+   "pooled | worker digest in its witness, measured later": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial | digest in own row": {
+    "SAT": 14,
+    "UNSAT": 0,
+    "total": 14
+   },
+   "serial | intended path only": {
+    "SAT": 25,
+    "UNSAT": 0,
+    "total": 25
+   },
+   "serial | pre-call table and check": {
+    "SAT": 24,
+    "UNSAT": 20,
+    "total": 44
+   }
+  },
+  "unresolved": [
+   "no witness identified for the call (no retained file, no own-batch reference): 30 (e.g. t19-15-23/run.json $.T19-23[0])",
+   "input fixed only by the intended path (no hash at launch, witness not retained): 25 (e.g. t19-15-23/run.json $.T19-23[0])",
+   "witness digest first measured after the call: 240 (e.g. k20-22-replay-cpu/run.json $.y2018.rows[175])",
+   "certificate digest written at execution, separate proof not digested: 6 (e.g. k20-21-r1908-fresh/run.json $.rows[11])",
+   "pooled timing: three calls at a time, checker CPU not serial: 199 (e.g. k20-22-replay-cpu/run.json $.y2018.rows[0])",
+   "K20-20's work directory is an unnamed argument; the last writer of the D20-01 files under its tags is not fully pinned: 5 (e.g. k20-20-exit-records/runs.jsonl line 10 $)"
+  ],
+  "verdicts": {
+   "SAT": 177,
+   "UNSAT": 105
+  }
+ },
+ "unresolved": [
+  {
+   "also": "k20-20-exit-records/runs.jsonl line 10 $",
+   "example": "t19-15-23/run.json $.T19-23[0]",
+   "link": "no witness identified for the call (no retained file, no own-batch reference)",
+   "n": 30,
+   "row": "S24-01, T24-03"
+  },
+  {
+   "example": "t19-15-23/run.json $.T19-23[0]",
+   "link": "input fixed only by the intended path (no hash at launch, witness not retained)",
+   "n": 25,
+   "row": "S24-01, T24-01"
+  },
+  {
+   "example": "k20-22-replay-cpu/run.json $.y2018.rows[175]",
+   "link": "witness digest first measured after the call",
+   "n": 240,
+   "row": "T24-04, T24-07"
+  },
+  {
+   "example": "k20-21-r1908-fresh/run.json $.rows[11]",
+   "link": "certificate digest written at execution, separate proof not digested",
+   "n": 6,
+   "row": "P24-01"
+  },
+  {
+   "example": "k20-22-replay-cpu/run.json $.y2018.rows[0]",
+   "link": "pooled timing: three calls at a time, checker CPU not serial",
+   "n": 199,
+   "row": "P24-08"
+  },
+  {
+   "example": "k20-20-exit-records/runs.jsonl line 10 $",
+   "link": "K20-20's work directory is an unnamed argument; the last writer of the D20-01 files under its tags is not fully pinned",
+   "n": 5,
+   "row": "T24-03"
+  }
+ ]
+}

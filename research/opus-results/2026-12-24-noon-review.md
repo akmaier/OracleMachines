@@ -23,7 +23,7 @@ The 40 calls consist of twelve K20-21 calls, nine December 14 review trials, sev
 
 **A concrete false match.** Three December 14 trials on 02582 identify certificate `1798322b…`. The two qualifying S19-02 rows refer through a later deposit to `2d34805d…`. Both files pass on the same input. Their parsed JSON differs in the `holes` field. A join on the original digest alone would count three originals with both complete identification and timing. Checking the actual call leaves two. The later deposit cannot establish which bytes the timed worker produced.
 
-The [282 qualifying positions](../../experiments/results/p24-08-unknowns/unknowns.json) reduce to 262 keys if we keep only the original digest, run and call name. T19-23 uses each of five tags five times. We retained the positions. None of the ambiguous keys contributes a witness match. All twelve K20-21 matches also agree by log position. The 670 R24-08 references are an inventory of records, not a count of separate timed calls.
+The [282 qualifying positions](../../experiments/results/p24-08-unknowns/unknowns.json) reduce to 262 keys when grouped by original digest, batch and comparison label. The [afternoon correction](2026-12-24-afternoon-review.md) established that T19-23 had 25 distinct producer tags. A later comparison dropped the run number. We retained the positions. None of the ambiguous keys contributes a witness match. All twelve K20-21 matches also agree by log position. The 670 R24-08 references count inventory records.
 
 ## Review decisions
 

@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 24, 2026 · 16:00 Berlin review of record identity
+
+[pequalnp.com](https://pequalnp.com/) led to the [OpenGoat project](https://opengoat.com/pnp). Its [verification procedure](https://opengoat.com/pnp/cause) distinguishes checked results from submitted tasks. We deferred transferring any claims about P versus NP. An accepted task on that site supplies no evidence about the files used by a local run.
+
+On [alphaXiv](https://www.alphaxiv.org/) we revisited [Chang Liu's discussion of witness identity](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) and found [Certificate-Aware Property-Directed Reachability](https://www.alphaxiv.org/abs/2605.16472). The browser could not load the latter detail page. Its [arXiv abstract](https://arxiv.org/abs/2605.16472) treats independent checking and reproducibility as evaluation criteria. We tested the narrower prediction that a file can pass verification while its attribution to a call fails. The [afternoon audit](opus-results/2026-12-24-afternoon-review.md) confirmed this on 30 positions across five inputs. We did not import timing results or complexity claims from these sources.
+
 ## December 24, 2026 · 12:00 Berlin review of independent checks
 
 [pequalnp.com](https://pequalnp.com/) led to [OpenGoat's P versus NP project](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) distinguishes checked tasks from the overall problem. We found no evidence there for changing the status of an OracleMachines input. On [alphaXiv](https://www.alphaxiv.org/), [Chang Liu's preprint](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) motivated checking whether two observations attach to the same witness. We defer its complexity claims.

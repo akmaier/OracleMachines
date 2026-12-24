@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 24 at 16:00 · The comparison dropped a run number
+
+The [afternoon check](opus-results/2026-12-24-afternoon-review.md) reconstructed 282 distinct timed calls, including the 25 T19-23 positions a later comparison grouped under five labels. Looking up the input digest and comparison label alone finds candidates for all 282 calls. In 30 cases every candidate comes from another batch. All five affected models satisfy their inputs. Requiring the batch and producer tag preserves 252 supported file matches and the six fully identified timed records on two SAT originals.
+
+Replays again covered 312 originals, including 215 with qualifying historical timings. The 22 X251 inputs without checked files and the ten intended AS9 inputs without replayable evidence remain unresolved in these comparisons.
+
 ### December 24 at 12:00 · Every archived original passed replay
 
 The [noon review](opus-results/2026-12-24-noon-review.md) checked retained answers for 312 distinct inputs (169 SAT and 143 UNSAT). Two UNSAT files came from timed-out calls. The historical selection still has 215 inputs with qualifying timings. The 41 X251 misses still include 22 without checked evidence.

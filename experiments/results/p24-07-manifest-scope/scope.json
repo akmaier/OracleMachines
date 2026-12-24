@@ -1,0 +1,92 @@
+{
+ "counts": {
+  "by_role_set": {
+   "bare rup": 12,
+   "certificate + rup": 141,
+   "certificate without a proof file": 145,
+   "cnf only": 1,
+   "model": 362
+  },
+  "distinct_proof_digests": 80,
+  "o23_08_figure": {
+   "correct_complement": 508,
+   "refs_minus_bundles": 561,
+   "stated": 561
+  },
+  "refs": 661,
+  "rup_bundles": 100,
+  "rup_bundles_by_kind": {
+   "bare rup": 12,
+   "certificate + rup": 88
+  },
+  "rup_inputs": 79,
+  "with_rup": 153,
+  "without_rup": 508
+ },
+ "opened": {
+  "archives": 10,
+  "archives_in_o23_08_list": 10,
+  "archives_not_listed": [],
+  "bundle_check_reads": "every role of each of the 100 rup bundles (cnf, cert.json, rup) and one donor rup per bundle (asserted from the code; the checks themselves were replayed in O23-01 and at midnight)",
+  "certificate_refs": 286,
+  "distinct_certificates": 166,
+  "distinct_locations": 166,
+  "fetches_by_role": {
+   "cert.json": 166
+  },
+  "o23_08_pin": "42bdc5a87a2a17b8f439ef470a37cbd3dc34939c",
+  "o23_08_statement": "the 561 refs without a rup role are classed by role only (their certificates and models read, not checked)",
+  "roles_classed_by_name_only": [
+   "cnf",
+   "model.json",
+   "rup"
+  ]
+ },
+ "replay": {
+  "default_entry_point_would_run": [],
+  "how": "from experiments import claude_o23_08_portable_manifest as m; r = m.run_row(rid, m.ROWS[rid]); compare r['output_sha256'] and r['output_identical'] with the old manifest's rows[rid]",
+  "old_manifest": {
+   "path": "experiments/results/o23-08-portable-manifest/manifest.json",
+   "sha256_after": "498a87884da3096b2310d04d83e01d9c8638236092bf264feffa221379a8cc88",
+   "sha256_before": "498a87884da3096b2310d04d83e01d9c8638236092bf264feffa221379a8cc88",
+   "unchanged": true
+  },
+  "rows": {
+   "O23-03": {
+    "command_succeeded": true,
+    "history_commits": {},
+    "history_needed": false,
+    "inputs": 51,
+    "inputs_as_in_old_manifest": true,
+    "old_manifest_output_sha256": "9463b3fced82ecfb7f6b1c0373772c65c93cf207e15cc567edd5f29f374cca49",
+    "output_identical": true,
+    "output_sha256": "9463b3fced82ecfb7f6b1c0373772c65c93cf207e15cc567edd5f29f374cca49",
+    "pin": "597c7c9c7",
+    "status_at_head": "Reviewed 2026-12-24"
+   },
+   "O23-06": {
+    "command_succeeded": true,
+    "history_commits": {
+     "ce3bc2e98": true
+    },
+    "history_needed": true,
+    "inputs": 10,
+    "inputs_as_in_old_manifest": true,
+    "old_manifest_output_sha256": "3f78b1855427c9df3b2f070f5ee009271ea792030c8d5409d1bd1d39d615b260",
+    "output_identical": true,
+    "output_sha256": "3f78b1855427c9df3b2f070f5ee009271ea792030c8d5409d1bd1d39d615b260",
+    "pin": "56ea24902",
+    "status_at_head": "Reviewed 2026-12-24"
+   }
+  },
+  "statuses_at_head": {
+   "O23-01": "Reviewed 2026-12-24",
+   "O23-02": "Reviewed 2026-12-24",
+   "O23-03": "Reviewed 2026-12-24",
+   "O23-04": "Reviewed 2026-12-24",
+   "O23-05": "Reviewed 2026-12-24",
+   "O23-06": "Reviewed 2026-12-24",
+   "O23-07": "Reviewed 2026-12-24"
+  }
+ }
+}

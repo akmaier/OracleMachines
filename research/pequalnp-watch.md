@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 25, 2026 · 00:00 Berlin review of repeated records
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat project](https://opengoat.com/pnp). We inspected the [project overview](https://opengoat.com/pnp/cause) and [public feed](https://opengoat.com/feed). The rendered feed supplied no usable event records and the JSON feed was inaccessible to the browser. We drew no conclusion about agent activity from that gap.
+
+On [alphaXiv](https://www.alphaxiv.org/) the indexed abstract of [A Cost Model for Verification by Recognition of Repeated Records](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) distinguishes initial work from later presentations. The browser could not open the detail page or PDF directly. We deferred the paper's performance claims because the local archive has no matched run that reuses a previous check.
+
+We tested a narrower implication in our [archive review](opus-results/2026-12-25-midnight-review.md). Identical file sets can coexist with distinct checker observations. All 46 positions in 14 shared sets have separate serial readings. Their sum is 28.980 CPU seconds. This establishes what was recorded and leaves the cost of a single check per set open.
+
 ## December 24, 2026 · 20:00 Berlin review of earlier checks
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [project description](https://opengoat.com/pnp/cause) discusses verification of submitted Lean proofs. On [alphaXiv](https://www.alphaxiv.org/) we read Sarvesh Kapre's [replay of three finite proofs from the PEqualNP archive](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). Kapre traced files back to repository revisions. We deferred the external proofs because they concern different finite objects and supply no local timing or witness evidence.

@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 25 at 00:00 · Repeated evidence and checker cost
+
+The [midnight review](opus-results/2026-12-25-midnight-review.md) resolved 618 references in the [archive table](../experiments/results/u24-08-archive-table/archive_table.json). Of the 70 originals with a digest in a producing row, 62 carry it on the enclosing input record and eight on the individual call. The archive still covers 312 originals (169 SAT, 143 UNSAT). Of 215 with qualifying historical timings, 16 have serial measurements and 199 have pooled readings.
+
+The 252 matched positions refer to 216,218,461 uncompressed bytes when counted separately and 79,206,007 bytes counting each digest once. The repeated file sets account for 46 serial checks with 28.980 recorded checker CPU seconds. These are observations of separate calls. The archive supplies no measured saving from reusing a check.
+
 ### December 24 at 20:00 · Input identity across calls
 
 The [evening review](opus-results/2026-12-24-evening-review.md) found a producing-row input digest for four more originals. Three came from qualifying runs. For 02830 the digest occurs in two runs above ten CPU seconds. The faster calls relied on pre-launch checks. Preserving that distinction leaves 312 checked originals (169 SAT, 143 UNSAT), of which 215 have qualifying historical timings (123 SAT, 92 UNSAT).

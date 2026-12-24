@@ -129,7 +129,7 @@ None of the 215 rests on the intended path alone. Each T19-23 input also has ano
 | 30 positions without a match | kept with `witness: none`: T19-23 25, K20-20 5 |
 | 41 X251 misses | P24-08 categories: 12 qualifying timing (in the 215), 5 other completed evidence, 2 files only after timeouts, 22 unavailable. The 12 timed inputs hold **71** of the 282 positions: 14 with a digest in the own row, 32 with a pre-call check, 25 with the intended path only (the T19-23 inputs). |
 | Two timeout-only files | `02498__v7k23`, `02498__v7k23t`, `02498__v7k25`, `02902__v7k23`. Neither input is among the 282 positions. |
-| AS9 limits | 72 calls, 60 certified, on 10 inputs, all outside the eight logs. No position belongs to T19-15's AS9 section, and none receives replay credit. |
+| AS9 limits | T19-15 contains all 72 AS9 calls within the eight logs. The 60 successes and 12 timeouts lie outside the 282 qualifying positions. No AS9 input receives replay credit. [December 25 review](2026-12-25-midnight-review.md) |
 
 **Counts:** 282 positions (177 SAT, 105 UNSAT), 215 timed originals (123 / 92) and 312 checked originals are unchanged. The only class change is the K20-20 move above (66 → 69 and 14 → 11; timed 3 → 6 and 8 → 5).
 

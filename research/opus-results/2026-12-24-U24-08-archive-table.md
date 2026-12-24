@@ -1,5 +1,7 @@
 # U24-08 — One reproducible table for the archive
 
+**December 25 review.** For 02583, 02871 and 02895 the first qualifying CSV link points to a table check. The qualifying row containing the digest appears later in the JSON list. The [review](2026-12-25-midnight-review.md) lists the three supporting paths. The location column from U24-03 describes the earlier invocation index.
+
 Task (todo.md U24-08): reconcile the archive and qualifying-call inventories with U24-01 to 05. Give one row per original with links to the qualifying and strongest records separately. Check all verdict totals and preserve 30 unsupported joins, the 41 X251 misses, two timeout-only files and AS9 limits. Include the 02830 and 02582 controls.
 
 Script: `experiments/claude_u24_08_archive_table.py`. Outputs, both identical on rerun:

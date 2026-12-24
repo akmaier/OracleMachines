@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 24, 2026 · 12:00 Berlin review of independent checks
+
+[pequalnp.com](https://pequalnp.com/) led to [OpenGoat's P versus NP project](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) distinguishes checked tasks from the overall problem. We found no evidence there for changing the status of an OracleMachines input. On [alphaXiv](https://www.alphaxiv.org/), [Chang Liu's preprint](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) motivated checking whether two observations attach to the same witness. We defer its complexity claims.
+
+The [alphaXiv search listing for Bright and colleagues](https://www.alphaxiv.org/abs/2012.04715) led us to their [abstract on independently checkable certificates](https://arxiv.org/abs/2012.04715). The browser could not open the alphaXiv detail page. We used the abstract for context and tested our own archive. If a valid certificate for the same input sufficed to identify the timed witness, the two checks for 02582 should agree on file identity. They did not. The [review](opus-results/2026-12-24-noon-review.md) found two accepted certificates with different content. We kept call identity separate from input coverage.
+
 ## December 24, 2026 · 08:00 Berlin review of retained evidence
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [description of verification](https://opengoat.com/pnp/cause) distinguishes a submission from a checked proof. We revisited [Chang Liu's alphaXiv preprint on P versus NP](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) for its distinction between a fixed witness and a choice of witnesses. We deferred its theoretical claims. Neither site can establish which proof a historical local process read.

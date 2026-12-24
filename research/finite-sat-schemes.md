@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 24 at 12:00 · Every archived original passed replay
+
+The [noon review](opus-results/2026-12-24-noon-review.md) checked retained answers for 312 distinct inputs (169 SAT and 143 UNSAT). Two UNSAT files came from timed-out calls. The historical selection still has 215 inputs with qualifying timings. The 41 X251 misses still include 22 without checked evidence.
+
+For 26 inputs an execution record identifies at least one witness file by digest. For 24 it identifies every required file in at least one call. Only two have a qualifying timing for that same fully identified call. The [individual matches](../experiments/results/cnf-opus-dec24-noon-review/audit.json) show why. For 02582, one review logged a certificate digest and a different run qualified on time. The later deposit associated with the qualifying rows contains a different valid certificate.
+
 ### December 24 at 08:00 · The retained model identifies the original
 
 The [isolated replay](opus-results/2026-12-24-morning-review.md) corrects the earlier statement about the K20-21 manifest. The producer used it, but a reviewer can follow the logged model digest to a model containing the full input digest. All six SAT checks on two inputs passed from the log and archive alone. The six UNSAT rows identify certificates and inputs, while replay also uses a later mapping to separate proof files.

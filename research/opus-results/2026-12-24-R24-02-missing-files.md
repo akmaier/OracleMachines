@@ -48,7 +48,7 @@ Missing files give exit {1}, and rejections give exit {1}. The model checker eve
 2. If any role is missing, the outcome is `unavailable: <role> missing`. The checker still runs, and its output is recorded, but its verdict is not used.
 3. Only a complete set can be `accepted` (exit 0) or `rejected` (any other exit).
 
-All four rejections above come out `rejected`. All six missing-file controls come out `unavailable`.
+All four rejections above come out `rejected`. All five missing-file controls come out `unavailable` (two for the model and three for the certificate, corrected in the [noon review](2026-12-24-noon-review.md)).
 
 ## The twelve absent AS9 inputs
 

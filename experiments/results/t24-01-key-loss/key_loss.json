@@ -1,0 +1,454 @@
+{
+ "collapsed_labels": [
+  "T19-23 02583__v7k25",
+  "T19-23 02807__v7k25",
+  "T19-23 02871__v7k25",
+  "T19-23 02895__v7k25",
+  "T19-23 02903__v7k25"
+ ],
+ "counts": [
+  {
+   "changed": false,
+   "count": "evening review: replayed file checks",
+   "positional": 252,
+   "published": 252,
+   "through": "lookup of each position in I22-05 by (run, label)"
+  },
+  {
+   "changed": false,
+   "count": "evening review: timed positions without an indexed reference",
+   "positional": {
+    "K20-20": 5,
+    "T19-23": 25
+   },
+   "published": {
+    "K20-20": 5,
+    "T19-23": 25
+   },
+   "through": "counted once per position"
+  },
+  {
+   "changed": false,
+   "count": "O23-02: entries / distinct bundles",
+   "positional": [
+    252,
+    220
+   ],
+   "published": [
+    252,
+    220
+   ],
+   "through": "dict at[(run, label)] read only for the 252 ledger keys, none of them collapsed"
+  },
+  {
+   "changed": false,
+   "count": "P24-08: timed positions / originals",
+   "positional": [
+    282,
+    215
+   ],
+   "published": [
+    282,
+    215
+   ],
+   "through": "rows keyed by position"
+  },
+  {
+   "changed": true,
+   "count": "noon review: distinct timing keys",
+   "positional": 282,
+   "published": 262,
+   "through": "set(Counter of (source, run, label))"
+  },
+  {
+   "changed": true,
+   "count": "noon review: repeated timing tags",
+   "positional": 0,
+   "published": 5,
+   "through": "labels counted more than once in that Counter"
+  },
+  {
+   "changed": false,
+   "count": "noon review: timed calls",
+   "positional": 282,
+   "published": 282,
+   "through": "counted over positions (dict values)"
+  },
+  {
+   "changed": false,
+   "count": "noon review: logged and timed",
+   "positional": 12,
+   "published": 12,
+   "through": "timed set & indexed set; no collapsed key is indexed"
+  },
+  {
+   "changed": false,
+   "count": "noon review: complete and timed",
+   "positional": 6,
+   "published": 6,
+   "through": "timed set & complete set; no collapsed key is complete"
+  },
+  {
+   "changed": false,
+   "count": "S24-08: timing keys (reported as 257 single + 5 collapsing 25)",
+   "positional": 282,
+   "published": 262,
+   "through": "Counter of (source, run, label), reported as such"
+  }
+ ],
+ "first_drop": "O23-02 bundle provenance b33eaaeab",
+ "first_relabel": "Dec 23 evening review b083562be",
+ "i22_05_refs": {
+  "distinct_run_call": 661,
+  "note": "the lookup side (the evening review refs dict) is lossless",
+  "refs": 661,
+  "t19_23": 0
+ },
+ "keys": {
+  "N23-09 records": {
+   "label_run_call": 263,
+   "position": 283,
+   "positions": 283,
+   "source_run_call": 263,
+   "source_run_call_rowrun": 283
+  },
+  "P24-08 calls": {
+   "label_run_call": 262,
+   "position": 282,
+   "positions": 282,
+   "source_run_call": 262,
+   "source_run_call_rowrun": 282
+  }
+ },
+ "o23_02_dict": {
+  "entries": 263,
+  "note": "each label keeps the last of its five positions; read only for ledger keys",
+  "t19_23_positions_kept": [
+   "t19-15-23/run.json $.T19-23[14]",
+   "t19-15-23/run.json $.T19-23[19]",
+   "t19-15-23/run.json $.T19-23[24]",
+   "t19-15-23/run.json $.T19-23[4]",
+   "t19-15-23/run.json $.T19-23[9]"
+  ]
+ },
+ "stages": [
+  {
+   "cls": "producer",
+   "code": [
+    "for j in range(5):",
+    "out.append(dict(id=i, run=j, **call(scratch / 'w6' / 'src' / f'{i}.cnf', 'v7k25', certs, f'{i}_{j}')))"
+   ],
+   "commit": "4fb71e6c5",
+   "date": "2026-12-19 13:15",
+   "file": "experiments/claude_t19_15_23.py",
+   "output": {
+    "t19-15-23/run.json": {
+     "distinct": 25,
+     "mentioned_in_text": 0,
+     "rows": 25
+    }
+   },
+   "stage": "T19-23 producer"
+  },
+  {
+   "cls": "positions kept",
+   "code": [],
+   "commit": "e56762c8c",
+   "date": "2026-12-22 21:14",
+   "file": "experiments/claude_l22_01_receipt_reread.py",
+   "output": {
+    "l22-01-receipt-reread/reread.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 90
+    }
+   },
+   "stage": "L22-01 receipt reread"
+  },
+  {
+   "cls": "positions kept",
+   "code": [
+    "'t19-15-23'"
+   ],
+   "commit": "201eab4cb",
+   "date": "2026-12-23 13:43",
+   "file": "experiments/claude_m23_07_call_identity.py",
+   "output": {
+    "m23-07-call-identity/identity.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "M23-07 call identity"
+  },
+  {
+   "cls": "positions kept",
+   "code": [
+    "if at.startswith(\"$.T19-23\"):",
+    "assert len({(x[\"file\"], x[\"at\"]) for x in identity}) == len(identity) == 276"
+   ],
+   "commit": "9486ff798",
+   "date": "2026-12-23 16:18",
+   "file": "experiments/results/cnf-opus-dec23-afternoon-review/audit.py",
+   "output": {
+    "cnf-opus-dec23-afternoon-review/audit.json": {
+     "distinct": 0,
+     "mentioned_in_text": 0,
+     "rows": 0
+    }
+   },
+   "stage": "Dec 23 afternoon review"
+  },
+  {
+   "cls": "positions kept",
+   "code": [],
+   "commit": "0c5f0c420",
+   "date": "2026-12-23 17:41",
+   "file": "experiments/claude_n23_09_timing_records.py",
+   "output": {
+    "n23-09-timing-records/records.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "N23-09 timing records"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "if run == \"T19-15\":",
+    "run = \"T19-23\"",
+    "call = f\"{raw['id']}__{raw['arm']}\"",
+    "if (run, call) not in refs:",
+    "missing[run] += 1",
+    "assert missing == {\"T19-23\": 25, \"K20-20\": 5}"
+   ],
+   "commit": "b083562be",
+   "date": "2026-12-23 20:12",
+   "file": "experiments/results/cnf-opus-dec23-evening-review/audit.py",
+   "output": {
+    "cnf-opus-dec23-evening-review/audit.json": {
+     "distinct": 0,
+     "mentioned_in_text": 0,
+     "rows": 0
+    }
+   },
+   "stage": "Dec 23 evening review"
+  },
+  {
+   "cls": "drops positions",
+   "code": [
+    "\"\"\"the evening audit's join of a timing record to its (run, call)\"\"\"",
+    "at[run, call] = (e['at'], src)",
+    "log, src2 = at[key]"
+   ],
+   "commit": "b33eaaeab",
+   "date": "2026-12-23 21:12",
+   "file": "experiments/claude_o23_02_bundle_provenance.py",
+   "output": {
+    "o23-02-bundle-provenance/provenance.json": {
+     "distinct": 0,
+     "mentioned_in_text": 0,
+     "rows": 0
+    }
+   },
+   "stage": "O23-02 bundle provenance"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "copy = tix.get((run, call))",
+    "rows.append(dict(at=e['at'], run=run, call=call"
+   ],
+   "commit": "216688f0f",
+   "date": "2026-12-23 21:26",
+   "file": "experiments/claude_o23_07_boundary_precision.py",
+   "output": {
+    "o23-07-boundary-precision/boundary.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "O23-07 boundary precision"
+  },
+  {
+   "cls": "positions kept",
+   "code": [
+    "assert len({r[\"at\"] for r in times}) == len(times) == 283"
+   ],
+   "commit": "17c3ff414",
+   "date": "2026-12-24 00:10",
+   "file": "experiments/results/cnf-opus-dec24-midnight-review/audit.py",
+   "output": {
+    "cnf-opus-dec24-midnight-review/audit.json": {
+     "distinct": 0,
+     "mentioned_in_text": 0,
+     "rows": 0
+    }
+   },
+   "stage": "Dec 24 midnight review"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "matched = (run, call) in ledger",
+    "assert len({c['at'] for c in calls}) == 282"
+   ],
+   "commit": "287aefc82",
+   "date": "2026-12-24 00:55",
+   "file": "experiments/claude_p24_01_log_witness.py",
+   "output": {
+    "p24-01-log-witness/log_witness.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "P24-01 log witness"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "e = ledger.get((run, call))"
+   ],
+   "commit": "795a2bcf2",
+   "date": "2026-12-24 00:57",
+   "file": "experiments/claude_p24_02_fit_outcome.py",
+   "output": {
+    "p24-02-fit-outcome/fit_outcome.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "P24-02 fit outcome"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "x = dict(at=e['at'], run=run, call=call"
+   ],
+   "commit": "33a7a2caa",
+   "date": "2026-12-24 01:03",
+   "file": "experiments/claude_p24_03_serial_trace.py",
+   "output": {
+    "p24-03-serial-trace/serial_trace.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "P24-03 serial trace"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "records.append(dict(at=e['at'], run=run, call=call"
+   ],
+   "commit": "7a1f471e6",
+   "date": "2026-12-24 01:07",
+   "file": "experiments/claude_p24_04_clock_trace.py",
+   "output": {
+    "p24-04-clock-trace/clock_trace.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "P24-04 clock trace"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "w1 = {c['at']: c for c in p1['calls']}"
+   ],
+   "commit": "3f53ba323",
+   "date": "2026-12-24 01:20",
+   "file": "experiments/claude_p24_08_unknowns.py",
+   "output": {
+    "p24-08-unknowns/unknowns.json": {
+     "distinct": 25,
+     "mentioned_in_text": 25,
+     "rows": 25
+    }
+   },
+   "stage": "P24-08 unknowns"
+  },
+  {
+   "cls": "positions kept",
+   "code": [
+    "calls = unique(p24[\"calls\"], lambda r: r[\"at\"])"
+   ],
+   "commit": "d4d84f0ae",
+   "date": "2026-12-24 04:03",
+   "file": "experiments/results/cnf-opus-dec24-early-review/audit.py",
+   "output": {
+    "cnf-opus-dec24-early-review/audit.json": {
+     "distinct": 0,
+     "mentioned_in_text": 0,
+     "rows": 0
+    }
+   },
+   "stage": "Dec 24 early review"
+  },
+  {
+   "cls": "drops positions",
+   "code": [
+    "positions = {r[\"at\"]: (r[\"source\"], r[\"run\"], r[\"call\"]) for r in calls}",
+    "frequency = Counter(positions.values())",
+    "timed = set(frequency)",
+    "assert Counter(frequency.values()) == {1: 257, 5: 5}"
+   ],
+   "commit": "04327df3a",
+   "date": "2026-12-24 12:13",
+   "file": "experiments/results/cnf-opus-dec24-noon-review/audit.py",
+   "output": {
+    "cnf-opus-dec24-noon-review/audit.json": {
+     "distinct": 0,
+     "mentioned_in_text": 0,
+     "rows": 0
+    }
+   },
+   "stage": "Dec 24 noon review"
+  },
+  {
+   "cls": "relabel",
+   "code": [
+    "keys = Counter((c['source'], c['run'], c['call']) for c in calls)",
+    "assert timed_src == fit and len(calls) == len({c['at'] for c in calls}) == 282 and len(keys) == 262"
+   ],
+   "commit": "383fb64db",
+   "date": "2026-12-24 13:15",
+   "file": "experiments/claude_s24_08_reconcile.py",
+   "output": {
+    "s24-08-reconcile/reconcile.json": {
+     "distinct": 0,
+     "mentioned_in_text": 0,
+     "rows": 0
+    }
+   },
+   "stage": "S24-08 reconcile"
+  },
+  {
+   "cls": "corrected",
+   "code": [
+    "if batch == \"T19-23\":",
+    "return f\"{row['id']}_{row['run']}\""
+   ],
+   "commit": "d4ad6995f",
+   "date": "2026-12-24 16:03",
+   "file": "experiments/results/cnf-opus-dec24-afternoon-review/audit.py",
+   "output": {
+    "cnf-opus-dec24-afternoon-review/audit.json": {
+     "distinct": 0,
+     "mentioned_in_text": 25,
+     "rows": 0
+    }
+   },
+   "stage": "Dec 24 afternoon review"
+  }
+ ]
+}

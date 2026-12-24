@@ -1,0 +1,294 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "archive_review": {
+    "archive": {
+      "first_link_differs": {
+        "02583": {
+          "first": "d17-02-budget/runs.jsonl line 10 $",
+          "supporting": "k20-20-exit-records/runs.jsonl line 10 $"
+        },
+        "02871": {
+          "first": "d17-02-budget/runs.jsonl line 28 $",
+          "supporting": "k20-20-exit-records/runs.jsonl line 28 $"
+        },
+        "02895": {
+          "first": "d17-02-budget/runs.jsonl line 31 $",
+          "supporting": "k20-20-exit-records/runs.jsonl line 31 $"
+        }
+      },
+      "producing_row": {
+        "call": 8,
+        "enclosing": 62
+      },
+      "strongest_links": {
+        "indirect": 433,
+        "input": 145,
+        "witness": 40
+      },
+      "timed": {
+        "pooled": 199,
+        "serial": 16
+      }
+    },
+    "exits": {
+      "as9": {
+        "certified": 60,
+        "timeout": 12
+      },
+      "final_then_signal": [
+        {
+          "cpu": 12.933,
+          "id": "02582",
+          "line": 5
+        },
+        {
+          "cpu": 11.708,
+          "id": "02830",
+          "line": 22
+        }
+      ]
+    },
+    "storage": {
+      "copies": {
+        "1": 36,
+        "2": 451
+      },
+      "difference_by_role": {
+        "cert.json": 12261101,
+        "cnf": 122066602,
+        "model.json": 2684139,
+        "rup": 612
+      },
+      "distinct": 79206007,
+      "logical_copies": 111212925,
+      "one_per_set": 86540235,
+      "raw_bytes": 29131645,
+      "reference_bytes": 216218461,
+      "serial_checker_seconds": {
+        "SAT": "15.468",
+        "UNSAT": "13.512"
+      },
+      "total_checker_seconds": "28.980"
+    }
+  },
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "earlier_checks": {
+    "originals": 204,
+    "references": 212,
+    "replay_labels_changed": [
+      "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a",
+      "abd18d3ca409479a6d9d2602af3713189228f4b90351db5de399db0e6b1ed667"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec25-midnight-review/audit.json",
+      "sha256": "383510962d4297776c479dba57c650d308b945a758fa6e0cc1c99efaa8498522"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec25-midnight-review/audit.py",
+      "sha256": "1b7b8a8169b07cc322981b5b85cc0f6225ab2decffc690b9871186c505dd5995"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-midnight-review.md",
+      "sha256": "37092ec9d72063dd046fa6c990df8ea74f8900b94b1b43fc17dae299e07c5e55"
+    },
+    {
+      "path": "experiments/results/u24-01-02830-check/check.json",
+      "sha256": "004fb8a301548f74cc03ad7edb18b57d7782b473de4e46de3da35b73d4bcd95d"
+    },
+    {
+      "path": "experiments/results/u24-02-log-scope/scope.json",
+      "sha256": "f13af034dbe80dea2324c3fdd59b1ae5368b0b5f4eea035e0fb5ce5f134a5b44"
+    },
+    {
+      "path": "experiments/results/u24-03-file-boundaries/boundaries.json",
+      "sha256": "797da9c68eb197700b03430019eeeb73e4659d30e69bd9c6abfb6ef86bbb5583"
+    },
+    {
+      "path": "experiments/results/u24-04-02582-control/control.json",
+      "sha256": "d983de2ea5e3007830b6899b618e48e84395432b9c7cecfdfa053cd2dc0851d7"
+    },
+    {
+      "path": "experiments/results/u24-05-two-summaries/summaries.json",
+      "sha256": "fac3e90be0749ce52ae0b1610b75a349627db88d047b5a018885f0675227e38b"
+    },
+    {
+      "path": "experiments/results/u24-06-storage/git_objects.json",
+      "sha256": "8509d0b3228483613e5511d8a044c22e652fa3411368f04aacc46c116dd1e194"
+    },
+    {
+      "path": "experiments/results/u24-06-storage/storage.json",
+      "sha256": "b7427f9943ef641a2084a1c5c7c3d125376019f525000e8afff878ca4420a26d"
+    },
+    {
+      "path": "experiments/results/u24-07-check-cost/check_cost.json",
+      "sha256": "fafc4f01b0f03bcba2d0f357d5d5e40aa4e99f255de82b7a2c6f9a6b68f9bd08"
+    },
+    {
+      "path": "experiments/results/u24-08-archive-table/archive_table.csv",
+      "sha256": "672d55a9a765384151bd3d036bc24598f7046e9f3c5bd0b3aee2a95cca5ca49d"
+    },
+    {
+      "path": "experiments/results/u24-08-archive-table/archive_table.json",
+      "sha256": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec24-noon-review/audit.json",
+      "sha256": "a5437d40820b9f0679d147b61538e055a0fa1818903cf2b1f78fb847e13023ad"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec24-afternoon-review/audit.json",
+      "sha256": "307ce78b3bcf698588af751565c6840fc33c07fc8435e708a47ae485b1bfa58c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec24-evening-review/audit.json",
+      "sha256": "045d4bae28d3e43def650dbf4c84e5aa87239021839ce98cef9bc2c9d42b7ac7"
+    }
+  ],
+  "experiment_counts": {
+    "complete": {
+      "calls": 33,
+      "originals": 24,
+      "verdicts": {
+        "SAT": 9,
+        "UNSAT": 15
+      }
+    },
+    "complete_and_timed": {
+      "calls": 6,
+      "originals": 2,
+      "verdicts": {
+        "SAT": 2
+      }
+    },
+    "logged": {
+      "calls": 40,
+      "originals": 26,
+      "verdicts": {
+        "SAT": 9,
+        "UNSAT": 17
+      }
+    },
+    "logged_and_timed": {
+      "calls": 12,
+      "originals": 4,
+      "verdicts": {
+        "SAT": 2,
+        "UNSAT": 2
+      }
+    },
+    "replayed": {
+      "SAT": 169,
+      "UNSAT": 143
+    },
+    "timed": {
+      "calls": 282,
+      "originals": 215,
+      "verdicts": {
+        "SAT": 123,
+        "UNSAT": 92
+      }
+    }
+  },
+  "file_identity": {
+    "file_sets": 220,
+    "matched": 252,
+    "missing": {
+      "K20-20": 5,
+      "T19-23": 25
+    },
+    "multiplicity": {
+      "1": 206,
+      "2": 3,
+      "3": 8,
+      "4": 1,
+      "6": 2
+    },
+    "shared_positions": 46
+  },
+  "final_latex_warnings_or_bad_boxes": 0,
+  "input_counts": {
+    "all_312": {
+      "all_events": {
+        "producing row": {
+          "SAT": 44,
+          "UNSAT": 26,
+          "total": 70
+        },
+        "table + check": {
+          "SAT": 1,
+          "UNSAT": 9,
+          "total": 10
+        }
+      },
+      "qualifying_events_only": {
+        "producing row": {
+          "SAT": 44,
+          "UNSAT": 25,
+          "total": 69
+        },
+        "table + check": {
+          "SAT": 1,
+          "UNSAT": 10,
+          "total": 11
+        }
+      }
+    },
+    "timed_215": {
+      "all_events": {
+        "producing row": {
+          "SAT": 6,
+          "UNSAT": 1,
+          "total": 7
+        },
+        "table + check": {
+          "SAT": 1,
+          "UNSAT": 3,
+          "total": 4
+        }
+      },
+      "qualifying_events_only": {
+        "producing row": {
+          "SAT": 6,
+          "UNSAT": 0,
+          "total": 6
+        },
+        "table + check": {
+          "SAT": 1,
+          "UNSAT": 4,
+          "total": 5
+        }
+      }
+    }
+  },
+  "limits": "No new solves or timings. Two checked files came from timed-out calls. The six complete timed matches cover two SAT inputs. Public release remains on hold.",
+  "local_pdf_sha256": "93ba9d4bd1e1407a0f6e373446e2380fa40fbfb39d0d1e44194533e3ebac1d44",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "0f00b52758121853555518a34eb27d88318755b90133f0d5dbec0621604b5faa"
+  },
+  "pages": 463,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "d41cc2091aa0578fd2f5755d7c3b85a404dc9f32",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    453,
+    454,
+    455,
+    463
+  ]
+}

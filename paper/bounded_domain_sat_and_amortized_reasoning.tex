@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 24 December 2026}
+\date{8 November 2026; publication revision 25 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{059580b1}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d41cc209}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24998,25 +24998,61 @@ S19-02 & 8.547, 9.263, 9.644 & No \\
 \end{center}
 
 We found nine final events with input digests in the 38 K20-20
-records. The other 29 calls reached a deadline. Four inputs
+records. The other 29 calls reached a deadline without a final
+event. Two of the nine workers emitted a final event before
+receiving a CPU-limit signal. Their certificates passed checking,
+but both calls exceeded the combined budget. Four inputs
 previously classified by a pre-launch check gained a recorded
 input digest, three from qualifying calls and one from the slower
 calls above. Giving recorded witness digests priority, the
 input-digest row category now covers 70 of the 312 originals.
+For 62 of these the digest sits on the enclosing input record.
+Only eight have the digest on an individual call.
 Among the 215 originals with a qualifying time, seven fall in
 this category if evidence from any call is allowed. Only six
 have an input digest in a qualifying row. These counts concern
 input identity. The six fully identified timed witnesses in
 the earlier table still cover just two SAT inputs.
 
-The 252 calls with a matching file reference identify 220
-distinct sets of files. Of these sets, 206 occur once and 14
-account for the remaining 46 calls. Counting one reference per
-set would remove 32 references. Identical bytes alone give no
-evidence that one computation saved another call any work.
-
 \href{https://github.com/akmaier/OracleMachines/blob/059580b1/research/opus-results/2026-12-24-evening-review.md}{Review of input identity and earlier checks.}
 \href{https://github.com/akmaier/OracleMachines/tree/059580b1/experiments/results/cnf-opus-dec24-evening-review}{Audit of the nine final events and file sets.}
+
+\paragraph{How much evidence repeats?}
+The 252 calls with matching files refer to 220 distinct complete
+file sets. Of these, 206 occur once and 14 account for the other
+46 calls. Different witnesses can refer to the same input file,
+so counting each complete set once still counts some files twice
+or more. We compared three ways to count the uncompressed bytes.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Unit counted & Units & Uncompressed bytes \\
+\midrule
+Matched call & 252 & 216,218,461 \\
+Distinct complete set & 220 & 86,540,235 \\
+Distinct file digest & 487 & 79,206,007 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Repeated input CNFs account for 122,066,602 of the 137,012,454
+bytes separating the first and last rows. The ten compressed
+files containing this evidence occupy 29,131,645 bytes in the
+repository and include other material. The difference between
+the rows therefore measures repeated references. It cannot
+predict how much disk space a different archive would save.
+
+All 46 calls in the repeated sets have separate serial checker
+readings. They sum to 15.468 CPU seconds for SAT and 13.512
+for UNSAT. The 199 calls with pooled readings contribute
+nothing to these sums. We have no comparable measurement for
+checking each distinct set just once. The later replays confirm
+the answers but supply no such timing.
+
+\href{https://github.com/akmaier/OracleMachines/blob/d41cc209/research/opus-results/2026-12-25-midnight-review.md}{Counting rules and limits.}
+\href{https://github.com/akmaier/OracleMachines/tree/d41cc209/experiments/results/cnf-opus-dec25-midnight-review}{Independent byte counts and checker readings.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

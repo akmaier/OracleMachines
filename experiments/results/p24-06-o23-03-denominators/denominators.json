@@ -1,0 +1,1257 @@
+{
+ "copies": [
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": true,
+   "credit_class": "credited",
+   "entry": "model ref",
+   "file_class": "pass",
+   "file_verdict": "verified file",
+   "gated": {
+    "ref_credit": "producer only",
+    "source_verdict": "SAT"
+   },
+   "malformation": "unmodified",
+   "recorded_diagnostics": []
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no cnf role",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "model ref",
+   "file_class": "exception",
+   "file_verdict": "exception KeyError",
+   "gated": null,
+   "malformation": "missing source role",
+   "recorded_diagnostics": [
+    "source role missing"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no witness role",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness role",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": null
+   },
+   "malformation": "missing witness (role and location)",
+   "recorded_diagnostics": [
+    "no witness role"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no witness role",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness role",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": null
+   },
+   "malformation": "missing witness role, location kept",
+   "recorded_diagnostics": [
+    "model.json: location without a role",
+    "no witness role"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "explicit denial",
+   "file_verdict": "model.json: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "SAT"
+   },
+   "malformation": "null location list",
+   "recorded_diagnostics": [
+    "model.json: location list null"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "model ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry",
+   "recorded_diagnostics": [
+    "model.json: null location"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "model ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry beside a valid one",
+   "recorded_diagnostics": [
+    "model.json: null location"
+   ]
+  },
+  {
+   "admitted_types": [
+    "model",
+    "structured certificate"
+   ],
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "pass",
+   "file_verdict": "verified file",
+   "gated": {
+    "ref_credit": "producer only",
+    "source_verdict": null
+   },
+   "identifies_original": "no: several witness types admitted",
+   "malformation": "contradictory witness roles",
+   "n23_01_implied_type": "model or certificate",
+   "original_type": "model",
+   "recorded_diagnostics": [
+    "contradictory witness roles: model.json and cert.json",
+    "cert.json: witness role contradicts the verdict SAT",
+    "cert.json: cnf_sha256 differs from the original",
+    "cert.json: names a proof file, rup role absent"
+   ],
+   "roles_seen": [
+    "cert.json",
+    "cnf",
+    "model.json"
+   ],
+   "undeclared_deposit_roles": []
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "explicit denial",
+   "file_verdict": "model.json: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "SAT"
+   },
+   "malformation": "empty location list",
+   "recorded_diagnostics": [
+    "model.json: location list empty"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "explicit denial",
+   "file_verdict": "model.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "SAT"
+   },
+   "malformation": "nonexistent archive member",
+   "recorded_diagnostics": [
+    "model.json: member absent in archive"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "explicit denial",
+   "file_verdict": "model.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "SAT"
+   },
+   "malformation": "nonexistent archive member beside a valid one",
+   "recorded_diagnostics": [
+    "model.json: member absent in archive"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "model ref",
+   "file_class": "explicit denial",
+   "file_verdict": "model.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "SAT"
+   },
+   "malformation": "nonexistent archive file",
+   "recorded_diagnostics": [
+    "model.json: archive absent"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": true,
+   "credit_class": "credited",
+   "entry": "certificate + rup ref",
+   "file_class": "pass",
+   "file_verdict": "verified file",
+   "gated": {
+    "ref_credit": "producer only",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "unmodified",
+   "recorded_diagnostics": []
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no cnf role",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "certificate + rup ref",
+   "file_class": "exception",
+   "file_verdict": "exception KeyError",
+   "gated": null,
+   "malformation": "missing source role",
+   "recorded_diagnostics": [
+    "source role missing"
+   ]
+  },
+  {
+   "admitted_types": [
+    "bare rup"
+   ],
+   "classify": {
+    "result": "accept",
+    "role": "protocol mismatch",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "pass",
+   "file_verdict": "verified file, proof bound by record only",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "identifies_original": "no: the role set admits only another type",
+   "malformation": "missing witness (role and location)",
+   "n23_01_implied_type": "bare rup",
+   "original_type": "certificate + rup",
+   "recorded_diagnostics": [
+    "no witness role; rup bound to the source by the record only"
+   ],
+   "roles_seen": [
+    "cnf",
+    "rup"
+   ],
+   "undeclared_deposit_roles": []
+  },
+  {
+   "admitted_types": [
+    "bare rup"
+   ],
+   "classify": {
+    "result": "accept",
+    "role": "protocol mismatch",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "pass",
+   "file_verdict": "verified file, proof bound by record only",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "identifies_original": "no: the role set admits only another type (an undeclared deposit role still names the original)",
+   "malformation": "missing witness role, location kept",
+   "n23_01_implied_type": "bare rup",
+   "original_type": "certificate + rup",
+   "recorded_diagnostics": [
+    "cert.json: location without a role",
+    "no witness role; rup bound to the source by the record only"
+   ],
+   "roles_seen": [
+    "cnf",
+    "rup"
+   ],
+   "undeclared_deposit_roles": [
+    "cert.json"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "null location list",
+   "recorded_diagnostics": [
+    "cert.json: location list null"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "certificate + rup ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry",
+   "recorded_diagnostics": [
+    "cert.json: null location"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "certificate + rup ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry beside a valid one",
+   "recorded_diagnostics": [
+    "cert.json: null location"
+   ]
+  },
+  {
+   "admitted_types": [
+    "model",
+    "certificate + rup"
+   ],
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "pass",
+   "file_verdict": "verified file",
+   "gated": {
+    "ref_credit": "producer only",
+    "source_verdict": null
+   },
+   "identifies_original": "no: several witness types admitted",
+   "malformation": "contradictory witness roles",
+   "n23_01_implied_type": "model or certificate",
+   "original_type": "certificate + rup",
+   "recorded_diagnostics": [
+    "contradictory witness roles: model.json and cert.json",
+    "model.json: witness role contradicts the verdict UNSAT",
+    "model.json: cnf_sha256 differs from the original"
+   ],
+   "roles_seen": [
+    "cert.json",
+    "cnf",
+    "model.json",
+    "rup"
+   ],
+   "undeclared_deposit_roles": []
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "empty location list",
+   "recorded_diagnostics": [
+    "cert.json: location list empty"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive member",
+   "recorded_diagnostics": [
+    "cert.json: member absent in archive"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive member beside a valid one",
+   "recorded_diagnostics": [
+    "cert.json: member absent in archive"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "certificate + rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive file",
+   "recorded_diagnostics": [
+    "cert.json: archive absent"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": true,
+   "credit_class": "credited",
+   "entry": "structured certificate ref",
+   "file_class": "pass",
+   "file_verdict": "verified file",
+   "gated": {
+    "ref_credit": "producer only",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "unmodified",
+   "recorded_diagnostics": []
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no cnf role",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "structured certificate ref",
+   "file_class": "exception",
+   "file_verdict": "exception KeyError",
+   "gated": null,
+   "malformation": "missing source role",
+   "recorded_diagnostics": [
+    "source role missing"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no witness role",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness role",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": null
+   },
+   "malformation": "missing witness (role and location)",
+   "recorded_diagnostics": [
+    "no witness role"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no witness role",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness role",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": null
+   },
+   "malformation": "missing witness role, location kept",
+   "recorded_diagnostics": [
+    "cert.json: location without a role",
+    "no witness role"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "null location list",
+   "recorded_diagnostics": [
+    "cert.json: location list null"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "structured certificate ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry",
+   "recorded_diagnostics": [
+    "cert.json: null location"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "structured certificate ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry beside a valid one",
+   "recorded_diagnostics": [
+    "cert.json: null location"
+   ]
+  },
+  {
+   "admitted_types": [
+    "model",
+    "structured certificate"
+   ],
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "pass",
+   "file_verdict": "verified file",
+   "gated": {
+    "ref_credit": "producer only",
+    "source_verdict": null
+   },
+   "identifies_original": "no: several witness types admitted",
+   "malformation": "contradictory witness roles",
+   "n23_01_implied_type": "model or certificate",
+   "original_type": "structured certificate",
+   "recorded_diagnostics": [
+    "contradictory witness roles: model.json and cert.json",
+    "model.json: witness role contradicts the verdict UNSAT",
+    "model.json: cnf_sha256 differs from the original"
+   ],
+   "roles_seen": [
+    "cert.json",
+    "cnf",
+    "model.json"
+   ],
+   "undeclared_deposit_roles": []
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "empty location list",
+   "recorded_diagnostics": [
+    "cert.json: location list empty"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive member",
+   "recorded_diagnostics": [
+    "cert.json: member absent in archive"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive member beside a valid one",
+   "recorded_diagnostics": [
+    "cert.json: member absent in archive"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "completed"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "structured certificate ref",
+   "file_class": "explicit denial",
+   "file_verdict": "cert.json: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive file",
+   "recorded_diagnostics": [
+    "cert.json: archive absent"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": true,
+   "credit_class": "credited",
+   "entry": "bare rup ref",
+   "file_class": "pass",
+   "file_verdict": "verified file, proof bound by record only",
+   "gated": {
+    "ref_credit": "later only",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "unmodified",
+   "recorded_diagnostics": [
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no cnf role",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "bare rup ref",
+   "file_class": "exception",
+   "file_verdict": "exception KeyError",
+   "gated": null,
+   "malformation": "missing source role",
+   "recorded_diagnostics": [
+    "source role missing",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no witness role",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness role",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": null
+   },
+   "malformation": "missing witness (role and location)",
+   "recorded_diagnostics": [
+    "no witness role"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "no witness role",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness role",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": null
+   },
+   "malformation": "missing witness role, location kept",
+   "recorded_diagnostics": [
+    "rup: location without a role",
+    "no witness role"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "rup: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "null location list",
+   "recorded_diagnostics": [
+    "rup: location list null",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "bare rup ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry",
+   "recorded_diagnostics": [
+    "rup: null location",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "exception",
+   "entry": "bare rup ref",
+   "file_class": "exception",
+   "file_verdict": "exception AttributeError",
+   "gated": null,
+   "malformation": "null location entry beside a valid one",
+   "recorded_diagnostics": [
+    "rup: null location",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "model.json: cnf_sha256 differs",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": null
+   },
+   "malformation": "contradictory witness roles",
+   "recorded_diagnostics": [
+    "model.json: witness role contradicts the verdict UNSAT",
+    "model.json: cnf_sha256 differs from the original",
+    "rup role not named by the witness"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "rup: no deposit location",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "empty location list",
+   "recorded_diagnostics": [
+    "rup: location list empty",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "rup: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive member",
+   "recorded_diagnostics": [
+    "rup: member absent in archive",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "rup: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive member beside a valid one",
+   "recorded_diagnostics": [
+    "rup: member absent in archive",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  },
+  {
+   "classify": {
+    "result": "accept",
+    "role": "ok",
+    "status": "historical"
+   },
+   "control": false,
+   "credit_class": "explicit denial",
+   "entry": "bare rup ref",
+   "file_class": "explicit denial",
+   "file_verdict": "rup: location unresolved",
+   "gated": {
+    "ref_credit": "none",
+    "source_verdict": "UNSAT"
+   },
+   "malformation": "nonexistent archive file",
+   "recorded_diagnostics": [
+    "rup: archive absent",
+    "no witness role; rup bound to the source by the record only"
+   ]
+  }
+ ],
+ "summary": {
+  "altered_credit": {
+   "exception": 12,
+   "explicit denial": 32
+  },
+  "altered_file_by_credit": {
+   "file exception / credit exception": 12,
+   "file explicit denial / credit explicit denial": 27,
+   "file pass / credit explicit denial": 5
+  },
+  "altered_file_verdict": {
+   "exception": 12,
+   "explicit denial": 27,
+   "pass": 5
+  },
+  "controls": {
+   "bare rup ref": "file pass (verified file, proof bound by record only) / credit credited",
+   "certificate + rup ref": "file pass (verified file) / credit credited",
+   "model ref": "file pass (verified file) / credit credited",
+   "structured certificate ref": "file pass (verified file) / credit credited"
+  },
+  "exceptions": {
+   "missing source role: exception KeyError": 4,
+   "null location entry beside a valid one: exception AttributeError": 4,
+   "null location entry: exception AttributeError": 4
+  },
+  "file_passes": [
+   {
+    "admitted": [
+     "model",
+     "structured certificate"
+    ],
+    "classify": {
+     "result": "accept",
+     "role": "ok",
+     "status": "completed"
+    },
+    "denied_by": "source verdict None (label conflict between the witness types)",
+    "entry": "model ref",
+    "gated": {
+     "ref_credit": "producer only",
+     "source_verdict": null
+    },
+    "identifies_original": "no: several witness types admitted",
+    "implied": "model or certificate",
+    "malformation": "contradictory witness roles",
+    "original": "model",
+    "roles_seen": [
+     "cert.json",
+     "cnf",
+     "model.json"
+    ],
+    "undeclared": [],
+    "verdict": "verified file"
+   },
+   {
+    "admitted": [
+     "bare rup"
+    ],
+    "classify": {
+     "result": "accept",
+     "role": "protocol mismatch",
+     "status": "completed"
+    },
+    "denied_by": "ref not credited (classify role: protocol mismatch)",
+    "entry": "certificate + rup ref",
+    "gated": {
+     "ref_credit": "none",
+     "source_verdict": "UNSAT"
+    },
+    "identifies_original": "no: the role set admits only another type",
+    "implied": "bare rup",
+    "malformation": "missing witness (role and location)",
+    "original": "certificate + rup",
+    "roles_seen": [
+     "cnf",
+     "rup"
+    ],
+    "undeclared": [],
+    "verdict": "verified file, proof bound by record only"
+   },
+   {
+    "admitted": [
+     "bare rup"
+    ],
+    "classify": {
+     "result": "accept",
+     "role": "protocol mismatch",
+     "status": "completed"
+    },
+    "denied_by": "ref not credited (classify role: protocol mismatch)",
+    "entry": "certificate + rup ref",
+    "gated": {
+     "ref_credit": "none",
+     "source_verdict": "UNSAT"
+    },
+    "identifies_original": "no: the role set admits only another type (an undeclared deposit role still names the original)",
+    "implied": "bare rup",
+    "malformation": "missing witness role, location kept",
+    "original": "certificate + rup",
+    "roles_seen": [
+     "cnf",
+     "rup"
+    ],
+    "undeclared": [
+     "cert.json"
+    ],
+    "verdict": "verified file, proof bound by record only"
+   },
+   {
+    "admitted": [
+     "model",
+     "certificate + rup"
+    ],
+    "classify": {
+     "result": "accept",
+     "role": "ok",
+     "status": "completed"
+    },
+    "denied_by": "source verdict None (label conflict between the witness types)",
+    "entry": "certificate + rup ref",
+    "gated": {
+     "ref_credit": "producer only",
+     "source_verdict": null
+    },
+    "identifies_original": "no: several witness types admitted",
+    "implied": "model or certificate",
+    "malformation": "contradictory witness roles",
+    "original": "certificate + rup",
+    "roles_seen": [
+     "cert.json",
+     "cnf",
+     "model.json",
+     "rup"
+    ],
+    "undeclared": [],
+    "verdict": "verified file"
+   },
+   {
+    "admitted": [
+     "model",
+     "structured certificate"
+    ],
+    "classify": {
+     "result": "accept",
+     "role": "ok",
+     "status": "completed"
+    },
+    "denied_by": "source verdict None (label conflict between the witness types)",
+    "entry": "structured certificate ref",
+    "gated": {
+     "ref_credit": "producer only",
+     "source_verdict": null
+    },
+    "identifies_original": "no: several witness types admitted",
+    "implied": "model or certificate",
+    "malformation": "contradictory witness roles",
+    "original": "structured certificate",
+    "roles_seen": [
+     "cert.json",
+     "cnf",
+     "model.json"
+    ],
+    "undeclared": [],
+    "verdict": "verified file"
+   }
+  ],
+  "file_passes_identifying_original": 0,
+  "o23_03_keys_split": {
+   "n23_01_credited": {
+    "altered": 0,
+    "controls": 4,
+    "recorded": 4
+   },
+   "n23_01_exceptions": {
+    "altered": 12,
+    "controls": 0,
+    "recorded": 12
+   }
+  },
+  "reference_copies": {
+   "altered": 44,
+   "controls": 4,
+   "total": 48
+  },
+  "trial_copies": {
+   "altered": 6,
+   "control": "file pass / credit credited",
+   "controls": 1,
+   "credit": {
+    "explicit denial": 5,
+    "no row for the source (trial filed under a null digest)": 1
+   },
+   "file": {
+    "explicit denial": 6
+   },
+   "total": 7
+  }
+ },
+ "trials": [
+  {
+   "control": true,
+   "credit_class": "credited",
+   "file_class": "pass",
+   "file_verdict": "verified file",
+   "malformation": "unmodified"
+  },
+  {
+   "control": false,
+   "credit_class": "no row for the source (trial filed under a null digest)",
+   "file_class": "explicit denial",
+   "file_verdict": "bytes do not match digest",
+   "malformation": "missing source (original digest null)"
+  },
+  {
+   "control": false,
+   "credit_class": "explicit denial",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness",
+   "malformation": "missing witness (digest and member null)"
+  },
+  {
+   "control": false,
+   "credit_class": "explicit denial",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness",
+   "malformation": "null member"
+  },
+  {
+   "control": false,
+   "credit_class": "explicit denial",
+   "file_class": "explicit denial",
+   "file_verdict": "no witness",
+   "malformation": "empty member"
+  },
+  {
+   "control": false,
+   "credit_class": "explicit denial",
+   "file_class": "explicit denial",
+   "file_verdict": "member unresolved",
+   "malformation": "nonexistent member"
+  },
+  {
+   "control": false,
+   "credit_class": "explicit denial",
+   "file_class": "explicit denial",
+   "file_verdict": "bytes do not match digest",
+   "malformation": "witness digest of another trial"
+  }
+ ]
+}

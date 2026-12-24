@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{04327df3}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d4ad6995}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -24938,11 +24938,44 @@ verification. Their parsed contents differ in the field
 \texttt{holes}. Pairing the review digest with the other calls'
 times would add a spurious third input to the last row.
 
-We kept log positions because five call names each occurred
-five times for the same input within one run. None of those
-repeated names contributed a match to the table.
 \href{https://github.com/akmaier/OracleMachines/blob/04327df3/research/opus-results/2026-12-24-noon-review.md}{Review and counting rules.}
 \href{https://github.com/akmaier/OracleMachines/tree/04327df3/experiments/results/cnf-opus-dec24-noon-review}{Reproduction and individual matches.}
+
+\paragraph{How a comparison lost a run number.}
+The T19-23 producer gave five repetitions on input
+\texttt{02583} distinct tags, \texttt{02583\_0} through
+\texttt{02583\_4}. A later comparison replaced them all with
+\texttt{02583\_\_v7k25}. The same happened on four other inputs.
+Keeping the batch and the producer's tag distinguishes all 282
+timed positions. Using the comparison label in place of the tag
+leaves only 262 distinct keys.
+
+We looked up the full input digest in the file index and varied
+the other fields required for a match. The last column counts
+positions where every candidate belongs to a different batch.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Additional fields & With a candidate & Other batches only \\
+\midrule
+Comparison label & 282 & 30 \\
+Producer tag & 257 & 5 \\
+Batch and producer tag & 252 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 30 extra matches in the first row comprise 25 T19-23 calls
+and five K20-20 calls on the same five inputs. For each input
+the four candidate references from other batches all identify
+the same model. All five models passed verification. Even a
+unique valid model can therefore give a misleading account
+of which call produced it. The six complete timed matches in
+the preceding table remain unchanged.
+\href{https://github.com/akmaier/OracleMachines/blob/d4ad6995/research/opus-results/2026-12-24-afternoon-review.md}{Review of the file matches.}
+\href{https://github.com/akmaier/OracleMachines/tree/d4ad6995/experiments/results/cnf-opus-dec24-afternoon-review}{Reconstruction from the original logs.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

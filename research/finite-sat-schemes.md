@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 25 at 04:00 · Alternative answers and missing files
+
+The [early review](opus-results/2026-12-25-early-review.md) checked the effect of omitting each of 45 indexed deposits separately. Of 215 timed originals, 198 keep a matched timed set under every single omission. Six other answers passed the existing checkers. With those answers included, 201 originals retain a checked answer under every single omission. Fourteen remain vulnerable (8 SAT, 6 UNSAT). No file was removed.
+
+The alternatives provide no new timing evidence. The total remains 312 checked originals (169 SAT, 143 UNSAT), including 215 with qualifying historical timings. The [offline guide](opus-results/2026-12-25-A25-08-offline-guide.md) explains the remaining gaps in file identity and worker exit records.
+
 ### December 25 at 00:00 · Repeated evidence and checker cost
 
 The [midnight review](opus-results/2026-12-25-midnight-review.md) resolved 618 references in the [archive table](../experiments/results/u24-08-archive-table/archive_table.json). Of the 70 originals with a digest in a producing row, 62 carry it on the enclosing input record and eight on the individual call. The archive still covers 312 originals (169 SAT, 143 UNSAT). Of 215 with qualifying historical timings, 16 have serial measurements and 199 have pooled readings.

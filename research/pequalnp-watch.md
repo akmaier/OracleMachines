@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 25, 2026 · 04:00 Berlin review of proof availability
+
+[pequalnp.com](https://pequalnp.com/) led to the [OpenGoat project](https://opengoat.com/pnp) and its [verification overview](https://opengoat.com/pnp/cause). On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre's archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). Its comparison of recorded paths, file contents and separate checks suggests a testable distinction. A specific record may disappear while an independently checkable answer remains. We defer the external proofs themselves because they concern different inputs.
+
+We tested that distinction against the 45 local deposits in the [early review](opus-results/2026-12-25-early-review.md). In five of 21 combinations where a missing file removes every matched timed set for an input, a different checked answer survives. On 02871 the other model depends on the very same deposit. The browser could not open the full [verification survey](https://www.alphaxiv.org/abs/2607.25793) or the [catalog witness preprint](https://www.alphaxiv.org/abs/2612.exact-snapshot-witnesses-catalog-reads). We used no results from either.
+
 ## December 25, 2026 · 00:00 Berlin review of repeated records
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat project](https://opengoat.com/pnp). We inspected the [project overview](https://opengoat.com/pnp/cause) and [public feed](https://opengoat.com/feed). The rendered feed supplied no usable event records and the JSON feed was inaccessible to the browser. We drew no conclusion about agent activity from that gap.

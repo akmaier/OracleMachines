@@ -47,7 +47,7 @@ Everything below works from a clone of the repository with no network access. Th
 3. **Witness digest at execution.** `$.rows[1].witness_sha256` = `e2cf3277…`, equal to the deposited certificate. The external proof `a2e7b37318bada8d_0.rup` (`ef9ffc61…`) had **no digest written at execution**, which is why this original's class says "not every witness file identified".
 4. **Files.** cnf, cert.json and rup are all members of `e21-01-timer-deposit/k20-21.tar.gz`.
 5. **Check.** `verify()` hashes all three roles, places the proof under the name the certificate gives, and runs `verify_certificate_v11.py`, which prints **ACCEPT**.
-6. **Dependency.** All three of its sets are complete only in E21-01 `k20-21.tar.gz`, so omitting that file loses this original.
+6. **Dependency.** All three timed sets require E21-01 `k20-21.tar.gz`. D21-01 contains a [separately verified answer](2026-12-25-early-review.md) for this input. Its certificate cannot identify the witness used by these timed calls.
 
 ## 5. Trace an unsupported match: 02583's T19-23 call
 
@@ -74,7 +74,7 @@ Everything below works from a clone of the repository with no network access. Th
 | Strongest evidence (all 312) | witness digest 26 (24 with every file identified, 2 not); input digest in the producing row 70 (62 on a two-arm enclosing row, 4 on the call, 4 only in K20-20 final events); file header 1; table + check 10; table only 200; short label 5. The 5 short labels have no table and are unresolved (A25-02, A25-03). |
 | Witness identity | Only 6 qualifying calls, on 2 SAT inputs, identify every witness file in their own records (K20-21 models). K20-21 certificates leave the proof undigested. |
 | Exit | Only K20-20 keeps return codes. 277 of the 282 qualifying positions have no recorded exit, so their fit rests on the final event's CPU, read before the process ended (A25-04). |
-| Files | 487 digests stored in 10 of the 45 deposit files, with no other copies. 216 of 220 sets are complete in one file. 4 originals need two files, and 17 rest on a single file (A25-05 to A25-07). |
+| Files | Within the 45 indexed deposits, ten contain the 487 matched digests. Of 220 timed sets, 216 are complete in one file and four require two files. A single omission can remove all timed sets for 17 originals. Including [separate answers](2026-12-25-early-review.md) reduces the count at risk to 14. |
 | Replay | All 252 matched positions (220 sets) were re-checked on Dec 23 evening; this guide re-ran two of them. No re-check recorded CPU. |
 
 ## 8. Blockers and open items

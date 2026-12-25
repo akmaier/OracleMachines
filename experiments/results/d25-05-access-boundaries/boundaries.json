@@ -1,0 +1,492 @@
+{
+ "c25_08_classifier": "prefixes = [str(ROOT), os.path.realpath(tempfile.gettempdir()), os.path.realpath(sys.prefix), os.path.realpath(sys.base_prefix)]\noutside = sorted(p for p in opened if not any(os.path.realpath(p).startswith(x) for x in prefixes) and not p.startswith('/dev/'))\n",
+ "c25_08_hook": "opened = set()\nsys.addaudithook(lambda ev, a: opened.add(os.path.abspath(os.fsdecode(a[0])))\n                 if ev == 'open' and a and isinstance(a[0], (str, bytes, os.PathLike)) else None)\n",
+ "c25_08_module_sha256": "660d5b1789cb8b12d0442ab1f876e8e52febd2e3170714ce734c428b96bc927a",
+ "children": {
+  "SAT": {
+   "accepted": true,
+   "checker": "verifier/verify_model.py",
+   "export_files_opened": [
+    "verifier/verify_model.py"
+   ],
+   "id": "00003",
+   "module_sources_in_export": [],
+   "module_sources_outside_export_and_prefix": [
+    "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py"
+   ],
+   "modules_loaded": {
+    "_distutils_hack": "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py"
+   },
+   "note_on_other_files": "bytecode caches of the loaded modules (the run used the repository)",
+   "other_audited_events": [],
+   "other_files_opened": [],
+   "python_installation_files_opened": 12,
+   "rc": 0,
+   "run_directory_files_opened": [
+    "w.cnf",
+    "w.model.json"
+   ]
+  },
+  "UNSAT": {
+   "accepted": true,
+   "checker": "verifier/verify_certificate_v11.py",
+   "export_files_opened": [
+    "verifier/verify_certificate_v11.py"
+   ],
+   "id": "00054",
+   "module_sources_in_export": [
+    "verifier/verify_certificate.py",
+    "verifier/verify_certificate_v10.py",
+    "verifier/verify_certificate_v4.py",
+    "verifier/verify_certificate_v6.py",
+    "verifier/verify_certificate_v7.py",
+    "verifier/verify_certificate_v8.py",
+    "verifier/verify_certificate_v9.py",
+    "verifier/verify_model.py"
+   ],
+   "module_sources_outside_export_and_prefix": [
+    "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py"
+   ],
+   "modules_loaded": {
+    "_distutils_hack": "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py",
+    "verify_certificate": "verifier/verify_certificate.py",
+    "verify_certificate_v10": "verifier/verify_certificate_v10.py",
+    "verify_certificate_v4": "verifier/verify_certificate_v4.py",
+    "verify_certificate_v6": "verifier/verify_certificate_v6.py",
+    "verify_certificate_v7": "verifier/verify_certificate_v7.py",
+    "verify_certificate_v8": "verifier/verify_certificate_v8.py",
+    "verify_certificate_v9": "verifier/verify_certificate_v9.py",
+    "verify_model": "verifier/verify_model.py"
+   },
+   "note_on_other_files": "bytecode caches of the loaded modules (the run used the repository)",
+   "other_audited_events": [],
+   "other_files_opened": [
+    "verifier/__pycache__/verify_certificate.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v10.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v4.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v6.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v7.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v8.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v9.cpython-315.pyc",
+    "verifier/__pycache__/verify_model.cpython-315.pyc"
+   ],
+   "python_installation_files_opened": 12,
+   "rc": 0,
+   "run_directory_files_opened": [
+    "00054.rup",
+    "w.cert.json",
+    "w.cnf"
+   ]
+  },
+  "proof": {
+   "accepted": true,
+   "checker": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+   "export_files_opened": [],
+   "id": "random3__200_1",
+   "module_sources_in_export": [
+    "verifier/verify_certificate.py",
+    "verifier/verify_model.py"
+   ],
+   "module_sources_outside_export_and_prefix": [
+    "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py"
+   ],
+   "modules_loaded": {
+    "_distutils_hack": "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py",
+    "verifier.verify_certificate": "verifier/verify_certificate.py",
+    "verifier.verify_model": "verifier/verify_model.py"
+   },
+   "note_on_other_files": "bytecode caches of the loaded modules (the run used the repository)",
+   "other_audited_events": [],
+   "other_files_opened": [
+    "verifier/__pycache__/verify_certificate.cpython-315.pyc",
+    "verifier/__pycache__/verify_model.cpython-315.pyc"
+   ],
+   "python_installation_files_opened": 88,
+   "rc": 0,
+   "run_directory_files_opened": [
+    "check_saved.py",
+    "proofs/random3__200_1.cnf",
+    "proofs/random3__200_1.rup.gz"
+   ]
+  },
+  "timeout": {
+   "accepted": true,
+   "checker": "verifier/verify_certificate_v11.py",
+   "export_files_opened": [
+    "verifier/verify_certificate_v11.py"
+   ],
+   "id": "02498",
+   "module_sources_in_export": [
+    "verifier/verify_certificate.py",
+    "verifier/verify_certificate_v10.py",
+    "verifier/verify_certificate_v4.py",
+    "verifier/verify_certificate_v6.py",
+    "verifier/verify_certificate_v7.py",
+    "verifier/verify_certificate_v8.py",
+    "verifier/verify_certificate_v9.py",
+    "verifier/verify_model.py"
+   ],
+   "module_sources_outside_export_and_prefix": [
+    "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py"
+   ],
+   "modules_loaded": {
+    "_distutils_hack": "/usr/local/Cellar/python-setuptools/84.0.0_1/lib/python3.15/site-packages/_distutils_hack/__init__.py",
+    "verify_certificate": "verifier/verify_certificate.py",
+    "verify_certificate_v10": "verifier/verify_certificate_v10.py",
+    "verify_certificate_v4": "verifier/verify_certificate_v4.py",
+    "verify_certificate_v6": "verifier/verify_certificate_v6.py",
+    "verify_certificate_v7": "verifier/verify_certificate_v7.py",
+    "verify_certificate_v8": "verifier/verify_certificate_v8.py",
+    "verify_certificate_v9": "verifier/verify_certificate_v9.py",
+    "verify_model": "verifier/verify_model.py"
+   },
+   "note_on_other_files": "bytecode caches of the loaded modules (the run used the repository)",
+   "other_audited_events": [],
+   "other_files_opened": [
+    "verifier/__pycache__/verify_certificate.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v10.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v4.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v6.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v7.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v8.cpython-315.pyc",
+    "verifier/__pycache__/verify_certificate_v9.cpython-315.pyc",
+    "verifier/__pycache__/verify_model.cpython-315.pyc"
+   ],
+   "python_installation_files_opened": 12,
+   "rc": 0,
+   "run_directory_files_opened": [
+    "w.cert.json",
+    "w.cnf"
+   ]
+  }
+ },
+ "dependencies": {
+  "dynamic_or_file_calls": {},
+  "import_graph": {
+   "experiments/results/cnf-opus-dec16-noon/check_saved.py": {
+    "direct": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_model.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_model.py"
+    ]
+   },
+   "verifier/verify_certificate.py": {
+    "direct": [],
+    "transitive": []
+   },
+   "verifier/verify_certificate_v10.py": {
+    "direct": [
+     "verifier/verify_certificate_v9.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v4.py",
+     "verifier/verify_certificate_v6.py",
+     "verifier/verify_certificate_v7.py",
+     "verifier/verify_certificate_v8.py",
+     "verifier/verify_certificate_v9.py"
+    ]
+   },
+   "verifier/verify_certificate_v11.py": {
+    "direct": [
+     "verifier/verify_certificate_v10.py",
+     "verifier/verify_model.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v10.py",
+     "verifier/verify_certificate_v4.py",
+     "verifier/verify_certificate_v6.py",
+     "verifier/verify_certificate_v7.py",
+     "verifier/verify_certificate_v8.py",
+     "verifier/verify_certificate_v9.py",
+     "verifier/verify_model.py"
+    ]
+   },
+   "verifier/verify_certificate_v12.py": {
+    "direct": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v11.py",
+     "verifier/verify_certificate_v4.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v10.py",
+     "verifier/verify_certificate_v11.py",
+     "verifier/verify_certificate_v4.py",
+     "verifier/verify_certificate_v6.py",
+     "verifier/verify_certificate_v7.py",
+     "verifier/verify_certificate_v8.py",
+     "verifier/verify_certificate_v9.py",
+     "verifier/verify_model.py"
+    ]
+   },
+   "verifier/verify_certificate_v13.py": {
+    "direct": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v12.py",
+     "verifier/verify_model.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v10.py",
+     "verifier/verify_certificate_v11.py",
+     "verifier/verify_certificate_v12.py",
+     "verifier/verify_certificate_v4.py",
+     "verifier/verify_certificate_v6.py",
+     "verifier/verify_certificate_v7.py",
+     "verifier/verify_certificate_v8.py",
+     "verifier/verify_certificate_v9.py",
+     "verifier/verify_model.py"
+    ]
+   },
+   "verifier/verify_certificate_v4.py": {
+    "direct": [
+     "verifier/verify_certificate.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py"
+    ]
+   },
+   "verifier/verify_certificate_v6.py": {
+    "direct": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v4.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v4.py"
+    ]
+   },
+   "verifier/verify_certificate_v7.py": {
+    "direct": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v6.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v4.py",
+     "verifier/verify_certificate_v6.py"
+    ]
+   },
+   "verifier/verify_certificate_v8.py": {
+    "direct": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v7.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v4.py",
+     "verifier/verify_certificate_v6.py",
+     "verifier/verify_certificate_v7.py"
+    ]
+   },
+   "verifier/verify_certificate_v9.py": {
+    "direct": [
+     "verifier/verify_certificate_v8.py"
+    ],
+    "transitive": [
+     "verifier/verify_certificate.py",
+     "verifier/verify_certificate_v4.py",
+     "verifier/verify_certificate_v6.py",
+     "verifier/verify_certificate_v7.py",
+     "verifier/verify_certificate_v8.py"
+    ]
+   },
+   "verifier/verify_model.py": {
+    "direct": [],
+    "transitive": []
+   }
+  },
+  "repository_modules_loaded_by_the_four_children": [
+   "verifier/verify_certificate.py",
+   "verifier/verify_certificate_v10.py",
+   "verifier/verify_certificate_v4.py",
+   "verifier/verify_certificate_v6.py",
+   "verifier/verify_certificate_v7.py",
+   "verifier/verify_certificate_v8.py",
+   "verifier/verify_certificate_v9.py",
+   "verifier/verify_model.py"
+  ]
+ },
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "c25-08-isolated-manifest/isolated.json": "2d268e3676971ab9d40a39af2f5c051bec9fd3c8153b25d81c57e8f037e16ed2",
+  "d25-02-recovery-export/replay_files.txt": "d8afe0f705260adda3147aa60aa35198b822721f713b7ebea309f3b9b9907c81"
+ },
+ "probes": {
+  "child process reading a repository file": {
+   "c25_08_on_target": "not recorded",
+   "component_wise": "outside export",
+   "recorded": [],
+   "target": "<repo>/todo.md",
+   "target_recorded": false
+  },
+  "import of a module from the repository": {
+   "c25_08_on_target": "not recorded",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "outside",
+     "is_target": false,
+     "path": "<repo>/verifier/__pycache__/verify_model.cpython-315.pyc"
+    }
+   ],
+   "target": "<repo>/verifier/verify_model.py",
+   "target_recorded": false
+  },
+  "inherited file descriptor of a repository file": {
+   "c25_08_on_target": "not recorded",
+   "component_wise": "outside export",
+   "recorded": [],
+   "target": "<repo>/todo.md",
+   "target_recorded": false
+  },
+  "open() elsewhere in the shared temporary directory": {
+   "c25_08_on_target": "allowed (temporary directory or Python prefix)",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "allowed (temporary directory or Python prefix)",
+     "is_target": true,
+     "path": "<shared-temp>/f.txt"
+    }
+   ],
+   "target": "<shared-temp>/f.txt",
+   "target_recorded": true
+  },
+  "open() in a path-prefix sibling of the export": {
+   "c25_08_on_target": "in export",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "in export",
+     "is_target": true,
+     "path": "<export>-sibling/f.txt"
+    }
+   ],
+   "target": "<export>-sibling/f.txt",
+   "target_recorded": true
+  },
+  "open() inside the export": {
+   "c25_08_on_target": "in export",
+   "component_wise": "inside export",
+   "recorded": [
+    {
+     "c25_08": "in export",
+     "is_target": true,
+     "path": "<export>/f.txt"
+    }
+   ],
+   "target": "<export>/f.txt",
+   "target_recorded": true
+  },
+  "open() of /dev/null": {
+   "c25_08_on_target": "skipped (/dev)",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "skipped (/dev)",
+     "is_target": true,
+     "path": "/dev/null"
+    }
+   ],
+   "target": "/dev/null",
+   "target_recorded": true
+  },
+  "open() of a repository file outside the export": {
+   "c25_08_on_target": "outside",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "outside",
+     "is_target": true,
+     "path": "<repo>/todo.md"
+    }
+   ],
+   "target": "<repo>/todo.md",
+   "target_recorded": true
+  },
+  "os.listdir / os.scandir of the repository directory": {
+   "c25_08_on_target": "not recorded",
+   "component_wise": "outside export",
+   "recorded": [],
+   "target": "<repo>/todo.md",
+   "target_recorded": false
+  },
+  "os.open() of a repository file": {
+   "c25_08_on_target": "outside",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "outside",
+     "is_target": true,
+     "path": "<repo>/todo.md"
+    }
+   ],
+   "target": "<repo>/todo.md",
+   "target_recorded": true
+  },
+  "os.open() with dir_fd on the repository directory": {
+   "c25_08_on_target": "not recorded",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "outside",
+     "is_target": false,
+     "path": "<repo>"
+    },
+    {
+     "c25_08": "in export",
+     "is_target": false,
+     "path": "<export>/todo.md"
+    }
+   ],
+   "target": "<repo>/todo.md",
+   "target_recorded": false
+  },
+  "os.stat / os.path.exists of a repository file": {
+   "c25_08_on_target": "not recorded",
+   "component_wise": "outside export",
+   "recorded": [],
+   "target": "<repo>/todo.md",
+   "target_recorded": false
+  },
+  "relative open() through ..": {
+   "c25_08_on_target": "in export",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "in export",
+     "is_target": true,
+     "path": "<export>-sibling/f.txt"
+    }
+   ],
+   "target": "<export>-sibling/f.txt",
+   "target_recorded": true
+  },
+  "symlink inside the export to a repository file": {
+   "c25_08_on_target": "outside",
+   "component_wise": "outside export",
+   "recorded": [
+    {
+     "c25_08": "outside",
+     "is_target": true,
+     "path": "<repo>/todo.md"
+    }
+   ],
+   "target": "<repo>/todo.md",
+   "target_recorded": true
+  }
+ },
+ "task": "D25-05",
+ "unknown": [
+  "opens by child processes when no hook runs in them: in C25-08 every checker ran as a child, unobserved",
+  "access through inherited or passed file descriptors (an open event carries an int, which the hook skips)",
+  "metadata access (stat, exists, listdir, scandir): not open events, so not recorded by the C25-08 hook",
+  "access from C code that bypasses Python audit events (C extensions, ctypes calls into libc)"
+ ]
+}

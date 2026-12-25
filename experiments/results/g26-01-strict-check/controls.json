@@ -1,0 +1,883 @@
+{
+ "command": "python3 -B -m experiments.claude_g26_01_strict_check --check [DIR]",
+ "controls": [
+  {
+   "case": "unchanged",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "midnight",
+   "strict": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   }
+  },
+  {
+   "case": "changed total in 02582",
+   "f25_08": {
+    "output": [
+     "row 02582 cell total_value: '12.156', recomputed '8.317'"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "midnight",
+   "strict": {
+    "output": [
+     "row 02582 cell total_value: '12.156', recomputed '8.317'"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "changed original count",
+   "f25_08": {
+    "output": [
+     "summary summary.originals: 216, recomputed 215"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "companion.csv",
+    "summary.json"
+   ],
+   "group": "midnight",
+   "strict": {
+    "output": [
+     "summary summary.originals: 216, recomputed 215"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "duplicate total header",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "midnight",
+   "strict": {
+    "output": [
+     "companion.csv header: 27 columns, expected 26; repeated ['total_value']",
+     "companion.csv line 2: 27 cells, expected 26 (row 00003)",
+     "companion.csv line 3: 27 cells, expected 26 (row 00051)",
+     "companion.csv line 4: 27 cells, expected 26 (row 00054)",
+     "companion.csv line 5: 27 cells, expected 26 (row 00084)",
+     "companion.csv line 6: 27 cells, expected 26 (row 00095)",
+     "companion.csv line 7: 27 cells, expected 26 (row 00121)",
+     "companion.csv line 8: 27 cells, expected 26 (row 00134)",
+     "companion.csv line 9: 27 cells, expected 26 (row 00158)",
+     "companion.csv line 10: 27 cells, expected 26 (row 00178)",
+     "companion.csv line 11: 27 cells, expected 26 (row 00179)",
+     "companion.csv line 12: 27 cells, expected 26 (row 00186)",
+     "companion.csv line 13: 27 cells, expected 26 (row 00206)",
+     "companion.csv line 14: 27 cells, expected 26 (row 00220)",
+     "companion.csv line 15: 27 cells, expected 26 (row 00222)",
+     "companion.csv line 16: 27 cells, expected 26 (row 00229)",
+     "companion.csv line 17: 27 cells, expected 26 (row 00263)",
+     "companion.csv line 18: 27 cells, expected 26 (row 00288)",
+     "companion.csv line 19: 27 cells, expected 26 (row 00297)",
+     "companion.csv line 20: 27 cells, expected 26 (row 00325)",
+     "companion.csv line 21: 27 cells, expected 26 (row 00352)",
+     "companion.csv line 22: 27 cells, expected 26 (row 00400)",
+     "companion.csv line 23: 27 cells, expected 26 (row 00402)",
+     "companion.csv line 24: 27 cells, expected 26 (row 00415)",
+     "companion.csv line 25: 27 cells, expected 26 (row 00430)",
+     "companion.csv line 26: 27 cells, expected 26 (row 00431)",
+     "companion.csv line 27: 27 cells, expected 26 (row 00454)",
+     "companion.csv line 28: 27 cells, expected 26 (row 00461)",
+     "companion.csv line 29: 27 cells, expected 26 (row 00489)",
+     "companion.csv line 30: 27 cells, expected 26 (row 00551)",
+     "companion.csv line 31: 27 cells, expected 26 (row 00564)",
+     "companion.csv line 32: 27 cells, expected 26 (row 00569)",
+     "companion.csv line 33: 27 cells, expected 26 (row 00586)",
+     "companion.csv line 34: 27 cells, expected 26 (row 00633)",
+     "companion.csv line 35: 27 cells, expected 26 (row 00654)",
+     "companion.csv line 36: 27 cells, expected 26 (row 00675)",
+     "companion.csv line 37: 27 cells, expected 26 (row 00677)",
+     "companion.csv line 38: 27 cells, expected 26 (row 00686)",
+     "companion.csv line 39: 27 cells, expected 26 (row 00702)",
+     "companion.csv line 40: 27 cells, expected 26 (row 00728)",
+     "companion.csv line 41: 27 cells, expected 26 (row 00746)",
+     "companion.csv line 42: 27 cells, expected 26 (row 00766)",
+     "companion.csv line 43: 27 cells, expected 26 (row 00774)",
+     "companion.csv line 44: 27 cells, expected 26 (row 00857)",
+     "companion.csv line 45: 27 cells, expected 26 (row 00865)",
+     "companion.csv line 46: 27 cells, expected 26 (row 00867)",
+     "companion.csv line 47: 27 cells, expected 26 (row 00871)",
+     "companion.csv line 48: 27 cells, expected 26 (row 00877)",
+     "companion.csv line 49: 27 cells, expected 26 (row 00889)",
+     "companion.csv line 50: 27 cells, expected 26 (row 00890)",
+     "companion.csv line 51: 27 cells, expected 26 (row 00891)",
+     "companion.csv line 52: 27 cells, expected 26 (row 00926)",
+     "companion.csv line 53: 27 cells, expected 26 (row 00929)",
+     "companion.csv line 54: 27 cells, expected 26 (row 00941)",
+     "companion.csv line 55: 27 cells, expected 26 (row 00964)",
+     "companion.csv line 56: 27 cells, expected 26 (row 00987)",
+     "companion.csv line 57: 27 cells, expected 26 (row 00989)",
+     "companion.csv line 58: 27 cells, expected 26 (row 01014)",
+     "companion.csv line 59: 27 cells, expected 26 (row 01033)",
+     "companion.csv line 60: 27 cells, expected 26 (row 01035)",
+     "companion.csv line 61: 27 cells, expected 26 (row 01054)",
+     "companion.csv line 62: 27 cells, expected 26 (row 01060)",
+     "companion.csv line 63: 27 cells, expected 26 (row 01105)",
+     "companion.csv line 64: 27 cells, expected 26 (row 01134)",
+     "companion.csv line 65: 27 cells, expected 26 (row 01136)",
+     "companion.csv line 66: 27 cells, expected 26 (row 01172)",
+     "companion.csv line 67: 27 cells, expected 26 (row 01204)",
+     "companion.csv line 68: 27 cells, expected 26 (row 01211)",
+     "companion.csv line 69: 27 cells, expected 26 (row 01221)",
+     "companion.csv line 70: 27 cells, expected 26 (row 01307)",
+     "companion.csv line 71: 27 cells, expected 26 (row 01319)",
+     "companion.csv line 72: 27 cells, expected 26 (row 01351)",
+     "companion.csv line 73: 27 cells, expected 26 (row 01378)",
+     "companion.csv line 74: 27 cells, expected 26 (row 01389)",
+     "companion.csv line 75: 27 cells, expected 26 (row 01398)",
+     "companion.csv line 76: 27 cells, expected 26 (row 01405)",
+     "companion.csv line 77: 27 cells, expected 26 (row 01447)",
+     "companion.csv line 78: 27 cells, expected 26 (row 01463)",
+     "companion.csv line 79: 27 cells, expected 26 (row 01475)",
+     "companion.csv line 80: 27 cells, expected 26 (row 01477)",
+     "companion.csv line 81: 27 cells, expected 26 (row 01497)",
+     "companion.csv line 82: 27 cells, expected 26 (row 01528)",
+     "companion.csv line 83: 27 cells, expected 26 (row 01532)",
+     "companion.csv line 84: 27 cells, expected 26 (row 01564)",
+     "companion.csv line 85: 27 cells, expected 26 (row 01611)",
+     "companion.csv line 86: 27 cells, expected 26 (row 01643)",
+     "companion.csv line 87: 27 cells, expected 26 (row 01654)",
+     "companion.csv line 88: 27 cells, expected 26 (row 01665)",
+     "companion.csv line 89: 27 cells, expected 26 (row 01719)",
+     "companion.csv line 90: 27 cells, expected 26 (row 01730)",
+     "companion.csv line 91: 27 cells, expected 26 (row 01749)",
+     "companion.csv line 92: 27 cells, expected 26 (row 01759)",
+     "companion.csv line 93: 27 cells, expected 26 (row 01761)",
+     "companion.csv line 94: 27 cells, expected 26 (row 01776)",
+     "companion.csv line 95: 27 cells, expected 26 (row 01784)",
+     "companion.csv line 96: 27 cells, expected 26 (row 01802)",
+     "companion.csv line 97: 27 cells, expected 26 (row 01811)",
+     "companion.csv line 98: 27 cells, expected 26 (row 01812)",
+     "companion.csv line 99: 27 cells, expected 26 (row 01815)",
+     "companion.csv line 100: 27 cells, expected 26 (row 01846)",
+     "companion.csv line 101: 27 cells, expected 26 (row 01864)",
+     "companion.csv line 102: 27 cells, expected 26 (row 01894)",
+     "companion.csv line 103: 27 cells, expected 26 (row 01897)",
+     "companion.csv line 104: 27 cells, expected 26 (row 01934)",
+     "companion.csv line 105: 27 cells, expected 26 (row 01964)",
+     "companion.csv line 106: 27 cells, expected 26 (row 01976)",
+     "companion.csv line 107: 27 cells, expected 26 (row 01979)",
+     "companion.csv line 108: 27 cells, expected 26 (row 02005)",
+     "companion.csv line 109: 27 cells, expected 26 (row 02006)",
+     "companion.csv line 110: 27 cells, expected 26 (row 02032)",
+     "companion.csv line 111: 27 cells, expected 26 (row 02036)",
+     "companion.csv line 112: 27 cells, expected 26 (row 02039)",
+     "companion.csv line 113: 27 cells, expected 26 (row 02059)",
+     "companion.csv line 114: 27 cells, expected 26 (row 02065)",
+     "companion.csv line 115: 27 cells, expected 26 (row 02080)",
+     "companion.csv line 116: 27 cells, expected 26 (row 02081)",
+     "companion.csv line 117: 27 cells, expected 26 (row 02083)",
+     "companion.csv line 118: 27 cells, expected 26 (row 02087)",
+     "companion.csv line 119: 27 cells, expected 26 (row 02091)",
+     "companion.csv line 120: 27 cells, expected 26 (row 02139)",
+     "companion.csv line 121: 27 cells, expected 26 (row 02156)",
+     "companion.csv line 122: 27 cells, expected 26 (row 02160)",
+     "companion.csv line 123: 27 cells, expected 26 (row 02214)",
+     "companion.csv line 124: 27 cells, expected 26 (row 02222)",
+     "companion.csv line 125: 27 cells, expected 26 (row 02253)",
+     "companion.csv line 126: 27 cells, expected 26 (row 02275)",
+     "companion.csv line 127: 27 cells, expected 26 (row 02281)",
+     "companion.csv line 128: 27 cells, expected 26 (row 02284)",
+     "companion.csv line 129: 27 cells, expected 26 (row 02331)",
+     "companion.csv line 130: 27 cells, expected 26 (row 02375)",
+     "companion.csv line 131: 27 cells, expected 26 (row 02401)",
+     "companion.csv line 132: 27 cells, expected 26 (row 02432)",
+     "companion.csv line 133: 27 cells, expected 26 (row 02450)",
+     "companion.csv line 134: 27 cells, expected 26 (row 02485)",
+     "companion.csv line 135: 27 cells, expected 26 (row 02493)",
+     "companion.csv line 136: 27 cells, expected 26 (row 02539)",
+     "companion.csv line 137: 27 cells, expected 26 (row 02577)",
+     "companion.csv line 138: 27 cells, expected 26 (row 02582)",
+     "companion.csv line 139: 27 cells, expected 26 (row 02583)",
+     "companion.csv line 140: 27 cells, expected 26 (row 02589)",
+     "companion.csv line 141: 27 cells, expected 26 (row 02595)",
+     "companion.csv line 142: 27 cells, expected 26 (row 02609)",
+     "companion.csv line 143: 27 cells, expected 26 (row 02638)",
+     "companion.csv line 144: 27 cells, expected 26 (row 02649)",
+     "companion.csv line 145: 27 cells, expected 26 (row 02655)",
+     "companion.csv line 146: 27 cells, expected 26 (row 02673)",
+     "companion.csv line 147: 27 cells, expected 26 (row 02682)",
+     "companion.csv line 148: 27 cells, expected 26 (row 02697)",
+     "companion.csv line 149: 27 cells, expected 26 (row 02712)",
+     "companion.csv line 150: 27 cells, expected 26 (row 02734)",
+     "companion.csv line 151: 27 cells, expected 26 (row 02737)",
+     "companion.csv line 152: 27 cells, expected 26 (row 02745)",
+     "companion.csv line 153: 27 cells, expected 26 (row 02753)",
+     "companion.csv line 154: 27 cells, expected 26 (row 02762)",
+     "companion.csv line 155: 27 cells, expected 26 (row 02765)",
+     "companion.csv line 156: 27 cells, expected 26 (row 02773)",
+     "companion.csv line 157: 27 cells, expected 26 (row 02774)",
+     "companion.csv line 158: 27 cells, expected 26 (row 02775)",
+     "companion.csv line 159: 27 cells, expected 26 (row 02776)",
+     "companion.csv line 160: 27 cells, expected 26 (row 02780)",
+     "companion.csv line 161: 27 cells, expected 26 (row 02807)",
+     "companion.csv line 162: 27 cells, expected 26 (row 02812)",
+     "companion.csv line 163: 27 cells, expected 26 (row 02813)",
+     "companion.csv line 164: 27 cells, expected 26 (row 02814)",
+     "companion.csv line 165: 27 cells, expected 26 (row 02821)",
+     "companion.csv line 166: 27 cells, expected 26 (row 02830)",
+     "companion.csv line 167: 27 cells, expected 26 (row 02867)",
+     "companion.csv line 168: 27 cells, expected 26 (row 02871)",
+     "companion.csv line 169: 27 cells, expected 26 (row 02895)",
+     "companion.csv line 170: 27 cells, expected 26 (row 02903)",
+     "companion.csv line 171: 27 cells, expected 26 (row 02910)",
+     "companion.csv line 172: 27 cells, expected 26 (row 02920)",
+     "companion.csv line 173: 27 cells, expected 26 (row 02921)",
+     "companion.csv line 174: 27 cells, expected 26 (row 02930)",
+     "companion.csv line 175: 27 cells, expected 26 (row 02947)",
+     "companion.csv line 176: 27 cells, expected 26 (row 02967)",
+     "companion.csv line 177: 27 cells, expected 26 (row 02991)",
+     "companion.csv line 178: 27 cells, expected 26 (row 03010)",
+     "companion.csv line 179: 27 cells, expected 26 (row 03034)",
+     "companion.csv line 180: 27 cells, expected 26 (row 03049)",
+     "companion.csv line 181: 27 cells, expected 26 (row 03054)",
+     "companion.csv line 182: 27 cells, expected 26 (row 03085)",
+     "companion.csv line 183: 27 cells, expected 26 (row 03107)",
+     "companion.csv line 184: 27 cells, expected 26 (row 03113)",
+     "companion.csv line 185: 27 cells, expected 26 (row 03117)",
+     "companion.csv line 186: 27 cells, expected 26 (row 03119)",
+     "companion.csv line 187: 27 cells, expected 26 (row 03120)",
+     "companion.csv line 188: 27 cells, expected 26 (row 03121)",
+     "companion.csv line 189: 27 cells, expected 26 (row 03141)",
+     "companion.csv line 190: 27 cells, expected 26 (row 03161)",
+     "companion.csv line 191: 27 cells, expected 26 (row 03198)",
+     "companion.csv line 192: 27 cells, expected 26 (row 03205)",
+     "companion.csv line 193: 27 cells, expected 26 (row 03209)",
+     "companion.csv line 194: 27 cells, expected 26 (row 03215)",
+     "companion.csv line 195: 27 cells, expected 26 (row 03225)",
+     "companion.csv line 196: 27 cells, expected 26 (row 03241)",
+     "companion.csv line 197: 27 cells, expected 26 (row 03246)",
+     "companion.csv line 198: 27 cells, expected 26 (row 03259)",
+     "companion.csv line 199: 27 cells, expected 26 (row 03266)",
+     "companion.csv line 200: 27 cells, expected 26 (row 03281)",
+     "companion.csv line 201: 27 cells, expected 26 (row 03289)",
+     "companion.csv line 202: 27 cells, expected 26 (row 03295)",
+     "companion.csv line 203: 27 cells, expected 26 (row 03312)",
+     "companion.csv line 204: 27 cells, expected 26 (row 03334)",
+     "companion.csv line 205: 27 cells, expected 26 (row 03354)",
+     "companion.csv line 206: 27 cells, expected 26 (row 03362)",
+     "companion.csv line 207: 27 cells, expected 26 (row 03396)",
+     "companion.csv line 208: 27 cells, expected 26 (row 03397)",
+     "companion.csv line 209: 27 cells, expected 26 (row 03403)",
+     "companion.csv line 210: 27 cells, expected 26 (row 03418)",
+     "companion.csv line 211: 27 cells, expected 26 (row 03420)",
+     "companion.csv line 212: 27 cells, expected 26 (row 03446)",
+     "companion.csv line 213: 27 cells, expected 26 (row 4779d39ea2f2b052)",
+     "companion.csv line 214: 27 cells, expected 26 (row 992c071e4b8fe218)",
+     "companion.csv line 215: 27 cells, expected 26 (row a2e7b37318bada8d)",
+     "companion.csv line 216: 27 cells, expected 26 (row abd18d3ca409479a)"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "extra cell in 02582",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "midnight",
+   "strict": {
+    "output": [
+     "companion.csv line 138: 27 cells, expected 26 (row 02582)"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "duplicate summary key",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "companion.csv",
+    "summary.json"
+   ],
+   "group": "midnight",
+   "strict": {
+    "output": [
+     "summary.json: repeated key 'originals' in an object with keys ['evidence', 'exit_recorded', 'input', 'logged_fields', 'match', 'originals', 'originals', 'pooled', 'proof', 'receipt_is_match', 'roles_needed', 'rows', 'sums', 'total_field', 'verdict', 'witness']"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "extra null key",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "companion.csv",
+    "summary.json"
+   ],
+   "group": "midnight",
+   "strict": {
+    "output": [
+     "summary summary.extra: unexpected key, value None"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "short row 02582 (last cell dropped)",
+   "f25_08": {
+    "output": [
+     "row 02582 cell evidence: None, recomputed 'no role in log'"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "companion.csv line 138: 25 cells, expected 26 (row 02582)"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "short row 02582 (two adjacent cells merged)",
+   "f25_08": {
+    "output": [
+     "row 02582 cell total_field: 'total_cpu8.317', recomputed 'total_cpu'",
+     "row 02582 cell component_sum: 'none', recomputed '8.317'",
+     "row 02582 cell logged_fields: 'cert.json+cnf', recomputed 'none'",
+     "row 02582 cell roles_needed: 'later only', recomputed 'cert.json+cnf'",
+     "row 02582 cell witness: 'none required', recomputed 'later only'",
+     "row 02582 cell proof: 'no role in log', recomputed 'none required'",
+     "row 02582 cell evidence: None, recomputed 'no role in log'"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "companion.csv line 138: 25 cells, expected 26 (row 02582)"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "short header (last column dropped)",
+   "f25_08": {
+    "output": [
+     "companion.csv columns differ",
+     "row 00003 cell evidence: None, recomputed 'no role in log'",
+     "row 00051 cell evidence: None, recomputed 'no role in log'",
+     "row 00054 cell evidence: None, recomputed 'no role in log'",
+     "row 00084 cell evidence: None, recomputed 'no role in log'",
+     "row 00095 cell evidence: None, recomputed 'no role in log'",
+     "row 00121 cell evidence: None, recomputed 'no role in log'",
+     "row 00134 cell evidence: None, recomputed 'no role in log'",
+     "row 00158 cell evidence: None, recomputed 'no role in log'",
+     "row 00178 cell evidence: None, recomputed 'no role in log'",
+     "row 00179 cell evidence: None, recomputed 'no role in log'",
+     "row 00186 cell evidence: None, recomputed 'no role in log'",
+     "row 00206 cell evidence: None, recomputed 'no role in log'",
+     "row 00220 cell evidence: None, recomputed 'no role in log'",
+     "row 00222 cell evidence: None, recomputed 'no role in log'",
+     "row 00229 cell evidence: None, recomputed 'no role in log'",
+     "row 00263 cell evidence: None, recomputed 'no role in log'",
+     "row 00288 cell evidence: None, recomputed 'no role in log'",
+     "row 00297 cell evidence: None, recomputed 'no role in log'",
+     "row 00325 cell evidence: None, recomputed 'no role in log'",
+     "row 00352 cell evidence: None, recomputed 'no role in log'",
+     "row 00400 cell evidence: None, recomputed 'no role in log'",
+     "row 00402 cell evidence: None, recomputed 'no role in log'",
+     "row 00415 cell evidence: None, recomputed 'no role in log'",
+     "row 00430 cell evidence: None, recomputed 'no role in log'",
+     "row 00431 cell evidence: None, recomputed 'no role in log'",
+     "row 00454 cell evidence: None, recomputed 'no role in log'",
+     "row 00461 cell evidence: None, recomputed 'no role in log'",
+     "row 00489 cell evidence: None, recomputed 'no role in log'",
+     "row 00551 cell evidence: None, recomputed 'no role in log'",
+     "row 00564 cell evidence: None, recomputed 'no role in log'",
+     "row 00569 cell evidence: None, recomputed 'no role in log'",
+     "row 00586 cell evidence: None, recomputed 'no role in log'",
+     "row 00633 cell evidence: None, recomputed 'no role in log'",
+     "row 00654 cell evidence: None, recomputed 'no role in log'",
+     "row 00675 cell evidence: None, recomputed 'no role in log'",
+     "row 00677 cell evidence: None, recomputed 'no role in log'",
+     "row 00686 cell evidence: None, recomputed 'no role in log'",
+     "row 00702 cell evidence: None, recomputed 'no role in log'",
+     "row 00728 cell evidence: None, recomputed 'no role in log'",
+     "row 00746 cell evidence: None, recomputed 'no role in log'",
+     "row 00766 cell evidence: None, recomputed 'no role in log'",
+     "row 00774 cell evidence: None, recomputed 'no role in log'",
+     "row 00857 cell evidence: None, recomputed 'no role in log'",
+     "row 00865 cell evidence: None, recomputed 'no role in log'",
+     "row 00867 cell evidence: None, recomputed 'no role in log'",
+     "row 00871 cell evidence: None, recomputed 'no role in log'",
+     "row 00877 cell evidence: None, recomputed 'no role in log'",
+     "row 00889 cell evidence: None, recomputed 'no role in log'",
+     "row 00890 cell evidence: None, recomputed 'no role in log'",
+     "row 00891 cell evidence: None, recomputed 'no role in log'",
+     "row 00926 cell evidence: None, recomputed 'no role in log'",
+     "row 00929 cell evidence: None, recomputed 'no role in log'",
+     "row 00941 cell evidence: None, recomputed 'no role in log'",
+     "row 00964 cell evidence: None, recomputed 'no role in log'",
+     "row 00987 cell evidence: None, recomputed 'no role in log'",
+     "row 00989 cell evidence: None, recomputed 'no role in log'",
+     "row 01014 cell evidence: None, recomputed 'no role in log'",
+     "row 01033 cell evidence: None, recomputed 'no role in log'",
+     "row 01035 cell evidence: None, recomputed 'no role in log'",
+     "row 01054 cell evidence: None, recomputed 'no role in log'",
+     "row 01060 cell evidence: None, recomputed 'no role in log'",
+     "row 01105 cell evidence: None, recomputed 'no role in log'",
+     "row 01134 cell evidence: None, recomputed 'no role in log'",
+     "row 01136 cell evidence: None, recomputed 'no role in log'",
+     "row 01172 cell evidence: None, recomputed 'no role in log'",
+     "row 01204 cell evidence: None, recomputed 'no role in log'",
+     "row 01211 cell evidence: None, recomputed 'no role in log'",
+     "row 01221 cell evidence: None, recomputed 'no role in log'",
+     "row 01307 cell evidence: None, recomputed 'no role in log'",
+     "row 01319 cell evidence: None, recomputed 'no role in log'",
+     "row 01351 cell evidence: None, recomputed 'no role in log'",
+     "row 01378 cell evidence: None, recomputed 'no role in log'",
+     "row 01389 cell evidence: None, recomputed 'no role in log'",
+     "row 01398 cell evidence: None, recomputed 'no role in log'",
+     "row 01405 cell evidence: None, recomputed 'no role in log'",
+     "row 01447 cell evidence: None, recomputed 'no role in log'",
+     "row 01463 cell evidence: None, recomputed 'no role in log'",
+     "row 01475 cell evidence: None, recomputed 'no role in log'",
+     "row 01477 cell evidence: None, recomputed 'no role in log'",
+     "row 01497 cell evidence: None, recomputed 'no role in log'",
+     "row 01528 cell evidence: None, recomputed 'no role in log'",
+     "row 01532 cell evidence: None, recomputed 'no role in log'",
+     "row 01564 cell evidence: None, recomputed 'no role in log'",
+     "row 01611 cell evidence: None, recomputed 'no role in log'",
+     "row 01643 cell evidence: None, recomputed 'no role in log'",
+     "row 01654 cell evidence: None, recomputed 'no role in log'",
+     "row 01665 cell evidence: None, recomputed 'no role in log'",
+     "row 01719 cell evidence: None, recomputed 'no role in log'",
+     "row 01730 cell evidence: None, recomputed 'no role in log'",
+     "row 01749 cell evidence: None, recomputed 'no role in log'",
+     "row 01759 cell evidence: None, recomputed 'no role in log'",
+     "row 01761 cell evidence: None, recomputed 'no role in log'",
+     "row 01776 cell evidence: None, recomputed 'no role in log'",
+     "row 01784 cell evidence: None, recomputed 'no role in log'",
+     "row 01802 cell evidence: None, recomputed 'no role in log'",
+     "row 01811 cell evidence: None, recomputed 'no role in log'",
+     "row 01812 cell evidence: None, recomputed 'no role in log'",
+     "row 01815 cell evidence: None, recomputed 'no role in log'",
+     "row 01846 cell evidence: None, recomputed 'no role in log'",
+     "row 01864 cell evidence: None, recomputed 'no role in log'",
+     "row 01894 cell evidence: None, recomputed 'no role in log'",
+     "row 01897 cell evidence: None, recomputed 'no role in log'",
+     "row 01934 cell evidence: None, recomputed 'no role in log'",
+     "row 01964 cell evidence: None, recomputed 'no role in log'",
+     "row 01976 cell evidence: None, recomputed 'no role in log'",
+     "row 01979 cell evidence: None, recomputed 'no role in log'",
+     "row 02005 cell evidence: None, recomputed 'no role in log'",
+     "row 02006 cell evidence: None, recomputed 'no role in log'",
+     "row 02032 cell evidence: None, recomputed 'no role in log'",
+     "row 02036 cell evidence: None, recomputed 'no role in log'",
+     "row 02039 cell evidence: None, recomputed 'no role in log'",
+     "row 02059 cell evidence: None, recomputed 'no role in log'",
+     "row 02065 cell evidence: None, recomputed 'no role in log'",
+     "row 02080 cell evidence: None, recomputed 'no role in log'",
+     "row 02081 cell evidence: None, recomputed 'no role in log'",
+     "row 02083 cell evidence: None, recomputed 'no role in log'",
+     "row 02087 cell evidence: None, recomputed 'no role in log'",
+     "row 02091 cell evidence: None, recomputed 'no role in log'",
+     "row 02139 cell evidence: None, recomputed 'no role in log'",
+     "row 02156 cell evidence: None, recomputed 'no role in log'",
+     "row 02160 cell evidence: None, recomputed 'no role in log'",
+     "row 02214 cell evidence: None, recomputed 'no role in log'",
+     "row 02222 cell evidence: None, recomputed 'no role in log'",
+     "row 02253 cell evidence: None, recomputed 'no role in log'",
+     "row 02275 cell evidence: None, recomputed 'no role in log'",
+     "row 02281 cell evidence: None, recomputed 'no role in log'",
+     "row 02284 cell evidence: None, recomputed 'no role in log'",
+     "row 02331 cell evidence: None, recomputed 'no role in log'",
+     "row 02375 cell evidence: None, recomputed 'no role in log'",
+     "row 02401 cell evidence: None, recomputed 'input in log only'",
+     "row 02432 cell evidence: None, recomputed 'no role in log'",
+     "row 02450 cell evidence: None, recomputed 'no role in log'",
+     "row 02485 cell evidence: None, recomputed 'no role in log'",
+     "row 02493 cell evidence: None, recomputed 'no role in log'",
+     "row 02539 cell evidence: None, recomputed 'no role in log'",
+     "row 02577 cell evidence: None, recomputed 'no role in log'",
+     "row 02582 cell evidence: None, recomputed 'no role in log'",
+     "row 02583 cell evidence: None, recomputed 'no role in log'",
+     "row 02589 cell evidence: None, recomputed 'no role in log'",
+     "row 02595 cell evidence: None, recomputed 'no role in log'",
+     "row 02609 cell evidence: None, recomputed 'no role in log'",
+     "row 02638 cell evidence: None, recomputed 'no role in log'",
+     "row 02649 cell evidence: None, recomputed 'no role in log'",
+     "row 02655 cell evidence: None, recomputed 'no role in log'",
+     "row 02673 cell evidence: None, recomputed 'no role in log'",
+     "row 02682 cell evidence: None, recomputed 'no role in log'",
+     "row 02697 cell evidence: None, recomputed 'no role in log'",
+     "row 02712 cell evidence: None, recomputed 'no role in log'",
+     "row 02734 cell evidence: None, recomputed 'no role in log'",
+     "row 02737 cell evidence: None, recomputed 'no role in log'",
+     "row 02745 cell evidence: None, recomputed 'no role in log'",
+     "row 02753 cell evidence: None, recomputed 'no role in log'",
+     "row 02762 cell evidence: None, recomputed 'no role in log'",
+     "row 02765 cell evidence: None, recomputed 'no role in log'",
+     "row 02773 cell evidence: None, recomputed 'no role in log'",
+     "row 02774 cell evidence: None, recomputed 'no role in log'",
+     "row 02775 cell evidence: None, recomputed 'no role in log'",
+     "row 02776 cell evidence: None, recomputed 'no role in log'",
+     "row 02780 cell evidence: None, recomputed 'no role in log'",
+     "row 02807 cell evidence: None, recomputed 'input in log only'",
+     "row 02812 cell evidence: None, recomputed 'no role in log'",
+     "row 02813 cell evidence: None, recomputed 'no role in log'",
+     "row 02814 cell evidence: None, recomputed 'no role in log'",
+     "row 02821 cell evidence: None, recomputed 'no role in log'",
+     "row 02830 cell evidence: None, recomputed 'no role in log'",
+     "row 02867 cell evidence: None, recomputed 'no role in log'",
+     "row 02871 cell evidence: None, recomputed 'no role in log'",
+     "row 02895 cell evidence: None, recomputed 'no role in log'",
+     "row 02903 cell evidence: None, recomputed 'input in log only'",
+     "row 02910 cell evidence: None, recomputed 'no role in log'",
+     "row 02920 cell evidence: None, recomputed 'no role in log'",
+     "row 02921 cell evidence: None, recomputed 'no role in log'",
+     "row 02930 cell evidence: None, recomputed 'no role in log'",
+     "row 02947 cell evidence: None, recomputed 'no role in log'",
+     "row 02967 cell evidence: None, recomputed 'no role in log'",
+     "row 02991 cell evidence: None, recomputed 'no role in log'",
+     "row 03010 cell evidence: None, recomputed 'no role in log'",
+     "row 03034 cell evidence: None, recomputed 'no role in log'",
+     "row 03049 cell evidence: None, recomputed 'no role in log'",
+     "row 03054 cell evidence: None, recomputed 'no role in log'",
+     "row 03085 cell evidence: None, recomputed 'no role in log'",
+     "row 03107 cell evidence: None, recomputed 'no role in log'",
+     "row 03113 cell evidence: None, recomputed 'no role in log'",
+     "row 03117 cell evidence: None, recomputed 'no role in log'",
+     "row 03119 cell evidence: None, recomputed 'no role in log'",
+     "row 03120 cell evidence: None, recomputed 'no role in log'",
+     "row 03121 cell evidence: None, recomputed 'no role in log'",
+     "row 03141 cell evidence: None, recomputed 'no role in log'",
+     "row 03161 cell evidence: None, recomputed 'no role in log'",
+     "row 03198 cell evidence: None, recomputed 'no role in log'",
+     "row 03205 cell evidence: None, recomputed 'no role in log'",
+     "row 03209 cell evidence: None, recomputed 'no role in log'",
+     "row 03215 cell evidence: None, recomputed 'no role in log'",
+     "row 03225 cell evidence: None, recomputed 'no role in log'",
+     "row 03241 cell evidence: None, recomputed 'no role in log'",
+     "row 03246 cell evidence: None, recomputed 'no role in log'",
+     "row 03259 cell evidence: None, recomputed 'no role in log'",
+     "row 03266 cell evidence: None, recomputed 'no role in log'",
+     "row 03281 cell evidence: None, recomputed 'no role in log'",
+     "row 03289 cell evidence: None, recomputed 'no role in log'",
+     "row 03295 cell evidence: None, recomputed 'no role in log'",
+     "row 03312 cell evidence: None, recomputed 'no role in log'",
+     "row 03334 cell evidence: None, recomputed 'no role in log'",
+     "row 03354 cell evidence: None, recomputed 'no role in log'",
+     "row 03362 cell evidence: None, recomputed 'no role in log'",
+     "row 03396 cell evidence: None, recomputed 'no role in log'",
+     "row 03397 cell evidence: None, recomputed 'no role in log'",
+     "row 03403 cell evidence: None, recomputed 'no role in log'",
+     "row 03418 cell evidence: None, recomputed 'no role in log'",
+     "row 03420 cell evidence: None, recomputed 'no role in log'",
+     "row 03446 cell evidence: None, recomputed 'no role in log'",
+     "row 4779d39ea2f2b052 cell evidence: None, recomputed 'complete in log'",
+     "row 992c071e4b8fe218 cell evidence: None, recomputed 'witness in log, external proof later'",
+     "row a2e7b37318bada8d cell evidence: None, recomputed 'witness in log, external proof later'",
+     "row abd18d3ca409479a cell evidence: None, recomputed 'complete in log'"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "companion.csv header: 25 columns, expected 26; missing ['evidence']"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "blank line before the last row",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "companion.csv line 216: 0 cells, expected 26"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "repeated row 02582",
+   "f25_08": {
+    "output": [
+     "companion.csv has 216 rows, expected 215 distinct"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "companion.csv: key 's19-02-quiet/runs.jsonl line 6 $' appears 2 times"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "columns swapped (clock_value, checker_value)",
+   "f25_08": {
+    "output": [
+     "companion.csv columns differ"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "companion.csv"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "companion.csv header: 26 columns, expected 26; order differs"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "duplicate nested key (sums.component_sum_all)",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary.json: repeated key 'component_sum_all' in an object with keys ['checker_value_all', 'clock_value_all', 'component_sum_all', 'component_sum_all', 'component_sum_pooled', 'component_sum_serial', 'total_value_logged']"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "float replacing a count (originals 215.0)",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary summary.originals: float 215.0, recomputed int 215"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "float replacing a nested count (verdict.SAT 123.0)",
+   "f25_08": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary summary.verdict.SAT: float 123.0, recomputed int 123"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "bool replacing a count (exit_recorded.no true)",
+   "f25_08": {
+    "output": [
+     "summary summary.exit_recorded.no: True, recomputed 215"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary summary.exit_recorded.no: bool True, recomputed int 215"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "number replacing a printed sum (checker_value_all 60.981)",
+   "f25_08": {
+    "output": [
+     "summary summary.sums.checker_value_all: 60.981, recomputed '60.981'"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary summary.sums.checker_value_all: float 60.981, recomputed str '60.981'"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "missing key (sums.total_value_logged)",
+   "f25_08": {
+    "output": [
+     "summary summary.sums.total_value_logged: None, recomputed '624.804'"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary summary.sums.total_value_logged: missing, recomputed '624.804'"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "NaN replacing a count (rows)",
+   "f25_08": {
+    "output": [
+     "summary summary.rows: nan, recomputed 215"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary.json: non-finite number NaN"
+    ],
+    "rc": 1
+   }
+  },
+  {
+   "case": "byte order mark on summary.json",
+   "f25_08": {
+    "output": [
+     "unreadable: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+    ],
+    "rc": 1
+   },
+   "files_changed": [
+    "summary.json"
+   ],
+   "group": "further",
+   "strict": {
+    "output": [
+     "summary.json: byte order mark"
+    ],
+    "rc": 1
+   }
+  }
+ ],
+ "module": {
+  "path": "experiments/claude_f25_08_companion.py",
+  "sha256": "eb56947f141d46c8742e56dcecab5dcc1a7a415947dd86d87f92682fc7e4567e"
+ },
+ "on_outputs": {
+  "f25_08": {
+   "output": [
+    "OK"
+   ],
+   "rc": 0
+  },
+  "strict": {
+   "output": [
+    "OK"
+   ],
+   "rc": 0
+  }
+ },
+ "originals_unchanged": {
+  "experiments/results/cnf-opus-dec26-midnight-review/controls.json": "6228518a2e3920a1eeb6e46791c8bafcd8d6681f09b29b3a58afd7316e955187",
+  "experiments/results/cnf-opus-dec26-midnight-review/controls.py": "272954f631c5056f0578eead2f90842b7056c21836186743040faf402b5f3d32",
+  "experiments/results/f25-08-companion/check.json": "b1922cb040c3cd90be02e8923ae9c8dc5729f967fc5d5fd649c9ed69d23144c8",
+  "experiments/results/f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "experiments/results/f25-08-companion/summary.json": "5569b70e83467619811ed1d70ebc38efe15b595d1a8939ab2adf92c0d2f6a7ce"
+ },
+ "tally": {
+  "cases": 21,
+  "f25_08_ok_on_malformed": [
+   "duplicate total header",
+   "extra cell in 02582",
+   "duplicate summary key",
+   "extra null key",
+   "blank line before the last row",
+   "duplicate nested key (sums.component_sum_all)",
+   "float replacing a count (originals 215.0)",
+   "float replacing a nested count (verdict.SAT 123.0)"
+  ],
+  "strict_rejects": 20
+ },
+ "task": "G26-01"
+}

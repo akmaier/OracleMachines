@@ -1,0 +1,300 @@
+{
+ "definitions": {
+  "ag1_cpu": "copied from the AG1 ledger: an earlier execution, not this call",
+  "checker_cpu": "RUSAGE_CHILDREN user + system difference around the replay subprocess in the parent: every child reaped in that window, from interpreter start to exit",
+  "cpu / worker_cpu": "the worker's own final event: cpu=round(time.process_time(), 3) when 'final' is printed; copied by AE6.call (cpu=fin['cpu']) or D17-02's worker() (worker_cpu=fin['cpu'])",
+  "load": "os.getloadavg() before (D17-01, R19-02: before and after) the call; a load average, not a clock",
+  "r19_08.cpu, t19_24.cpu": "copied from the R19-08 and T19-24 logs: earlier executions, not this call",
+  "solve_cpu, emission_cpu, inprocess_verify_cpu": "D17-02 / S19-02 only: differences of the worker's stage events (route_ -> emit_ -> verify_ -> final); null when the route prints no stage events",
+  "total / total_cpu": "cpu + checker_cpu (and fits_10s = total <= 10 with an accepted replay)"
+ },
+ "logs": {
+  "d17-01-ag1-repeats/runs.jsonl": {
+   "commit": "13f524a01",
+   "driver": "experiments/claude_d17_01_ag1_repeats.py",
+   "emitters_not_absolute": {
+    "claude_x122_canon_renumber": {
+     "clock": "other",
+     "dynamic": false,
+     "finals": [
+      "incomplete",
+      "verified"
+     ],
+     "lines": 2,
+     "why_not_certified": "its finals are ['incomplete', 'verified']"
+    },
+    "claude_x164_disk_cache_eager": {
+     "clock": "other",
+     "dynamic": true,
+     "finals": [],
+     "lines": 1,
+     "why_not_certified": "its printing function(s) ['one', 'call'] are neither called nor started as a process by any module in the closure"
+    }
+   },
+   "every_certified_final_uses_process_time_since_start": true,
+   "fields": {
+    "checker_cpu": 8,
+    "cpu": 8,
+    "load": 8
+   },
+   "final_emitters": 40,
+   "modules_in_closure": 311,
+   "pooled": false,
+   "positions": 8,
+   "records_with_stage_readings": null
+  },
+  "d17-02-budget/runs.jsonl": {
+   "commit": "e98aae10d",
+   "driver": "experiments/claude_d17_02_budget.py",
+   "emitters_not_absolute": {
+    "claude_x122_canon_renumber": {
+     "clock": "other",
+     "dynamic": false,
+     "finals": [
+      "incomplete",
+      "verified"
+     ],
+     "lines": 2,
+     "why_not_certified": "its finals are ['incomplete', 'verified']"
+    },
+    "claude_x164_disk_cache_eager": {
+     "clock": "other",
+     "dynamic": true,
+     "finals": [],
+     "lines": 1,
+     "why_not_certified": "its printing function(s) ['one', 'call'] are neither called nor started as a process by any module in the closure"
+    }
+   },
+   "every_certified_final_uses_process_time_since_start": true,
+   "fields": {
+    "ag1_cpu": 5,
+    "checker_cpu": 5,
+    "load": 5,
+    "total_cpu": 5,
+    "worker_cpu": 5
+   },
+   "final_emitters": 40,
+   "modules_in_closure": 313,
+   "pooled": false,
+   "positions": 5,
+   "records_with_stage_readings": 0
+  },
+  "k20-21-r1908-fresh/run.json": {
+   "commit": "da8e5cc9f",
+   "driver": "experiments/claude_k20_21_r1908_fresh.py",
+   "emitters_not_absolute": {
+    "claude_x122_canon_renumber": {
+     "clock": "other",
+     "dynamic": false,
+     "finals": [
+      "incomplete",
+      "verified"
+     ],
+     "lines": 2,
+     "why_not_certified": "its finals are ['incomplete', 'verified']"
+    },
+    "claude_x164_disk_cache_eager": {
+     "clock": "other",
+     "dynamic": true,
+     "finals": [],
+     "lines": 1,
+     "why_not_certified": "its printing function(s) ['one', 'call'] are neither called nor started as a process by any module in the closure"
+    }
+   },
+   "every_certified_final_uses_process_time_since_start": true,
+   "fields": {
+    "checker_cpu": 12,
+    "cpu": 12,
+    "load": 12,
+    "r19_08": 12,
+    "t19_24": 12,
+    "total": 12
+   },
+   "final_emitters": 38,
+   "modules_in_closure": 302,
+   "pooled": false,
+   "positions": 12,
+   "records_with_stage_readings": null
+  },
+  "k20-22-replay-cpu/run.json": {
+   "commit": "e990a4ff9",
+   "driver": "experiments/claude_k20_22_replay_cpu.py",
+   "emitters_not_absolute": {
+    "claude_x122_canon_renumber": {
+     "clock": "other",
+     "dynamic": false,
+     "finals": [
+      "incomplete",
+      "verified"
+     ],
+     "lines": 2,
+     "why_not_certified": "its finals are ['incomplete', 'verified']"
+    },
+    "claude_x164_disk_cache_eager": {
+     "clock": "other",
+     "dynamic": true,
+     "finals": [],
+     "lines": 1,
+     "why_not_certified": "its printing function(s) ['one', 'call'] are neither called nor started as a process by any module in the closure"
+    }
+   },
+   "every_certified_final_uses_process_time_since_start": true,
+   "fields": {
+    "checker_cpu": 199,
+    "cpu": 199,
+    "load": 199,
+    "total": 199
+   },
+   "final_emitters": 38,
+   "modules_in_closure": 302,
+   "pooled": true,
+   "positions": 199,
+   "records_with_stage_readings": null
+  },
+  "r19-02-low-load/runs.jsonl": {
+   "commit": "19d14586c",
+   "driver": "experiments/claude_r19_02_low_load.py",
+   "emitters_not_absolute": {
+    "claude_x122_canon_renumber": {
+     "clock": "other",
+     "dynamic": false,
+     "finals": [
+      "incomplete",
+      "verified"
+     ],
+     "lines": 2,
+     "why_not_certified": "its finals are ['incomplete', 'verified']"
+    },
+    "claude_x164_disk_cache_eager": {
+     "clock": "other",
+     "dynamic": true,
+     "finals": [],
+     "lines": 1,
+     "why_not_certified": "its printing function(s) ['one', 'call'] are neither called nor started as a process by any module in the closure"
+    }
+   },
+   "every_certified_final_uses_process_time_since_start": true,
+   "fields": {
+    "checker_cpu": 1,
+    "cpu": 1,
+    "load": 1
+   },
+   "final_emitters": 40,
+   "modules_in_closure": 311,
+   "pooled": false,
+   "positions": 1,
+   "records_with_stage_readings": null
+  },
+  "s19-02-quiet/runs.jsonl": {
+   "commit": "ce3bc2e98",
+   "driver": "experiments/claude_d17_02_budget.py",
+   "emitters_not_absolute": {
+    "claude_x122_canon_renumber": {
+     "clock": "other",
+     "dynamic": false,
+     "finals": [
+      "incomplete",
+      "verified"
+     ],
+     "lines": 2,
+     "why_not_certified": "its finals are ['incomplete', 'verified']"
+    },
+    "claude_x164_disk_cache_eager": {
+     "clock": "other",
+     "dynamic": true,
+     "finals": [],
+     "lines": 1,
+     "why_not_certified": "its printing function(s) ['one', 'call'] are neither called nor started as a process by any module in the closure"
+    }
+   },
+   "every_certified_final_uses_process_time_since_start": true,
+   "fields": {
+    "ag1_cpu": 27,
+    "checker_cpu": 27,
+    "emission_cpu": 12,
+    "inprocess_verify_cpu": 12,
+    "load": 27,
+    "solve_cpu": 12,
+    "total_cpu": 27,
+    "worker_cpu": 27
+   },
+   "final_emitters": 40,
+   "modules_in_closure": 313,
+   "pooled": false,
+   "positions": 27,
+   "records_with_stage_readings": 12
+  },
+  "t19-15-23/run.json": {
+   "commit": "ad0395385",
+   "driver": "experiments/claude_t19_15_23.py",
+   "emitters_not_absolute": {
+    "claude_x122_canon_renumber": {
+     "clock": "other",
+     "dynamic": false,
+     "finals": [
+      "incomplete",
+      "verified"
+     ],
+     "lines": 2,
+     "why_not_certified": "its finals are ['incomplete', 'verified']"
+    },
+    "claude_x164_disk_cache_eager": {
+     "clock": "other",
+     "dynamic": true,
+     "finals": [],
+     "lines": 1,
+     "why_not_certified": "its printing function(s) ['one', 'call'] are neither called nor started as a process by any module in the closure"
+    }
+   },
+   "every_certified_final_uses_process_time_since_start": true,
+   "fields": {
+    "checker_cpu": 25,
+    "cpu": 25,
+    "load": 25
+   },
+   "final_emitters": 41,
+   "modules_in_closure": 345,
+   "pooled": false,
+   "positions": 25,
+   "records_with_stage_readings": null
+  }
+ },
+ "phases": {
+  "covered_by_checker_cpu": [
+   "the separate replay checker process, start to exit"
+  ],
+  "covered_by_cpu": [
+   "interpreter start and module imports of the worker process",
+   "reading and parsing the input",
+   "routes, solving and witness construction",
+   "witness and input files written before the final event",
+   "in-process verification where the route runs it before the final event"
+  ],
+  "covered_by_no_field": [
+   "worker CPU after the final event is printed (flush, return, interpreter shutdown, exit)",
+   "CPU of any child process started by the worker (process_time excludes children)",
+   "the parent: process creation, waiting, reading stdout, deleting stale files, hashing, writing the log",
+   "wall-clock time of any phase: no record keeps a start, end or elapsed timestamp",
+   "R19-02's load-gate waits: kept only as a run-level list (summary gate_waits_s), not per call",
+   "the exit itself: no return code or signal is kept (A25-04)"
+  ],
+  "pooled": "K20-22 y2018: three calls run at once in one parent; a RUSAGE_CHILDREN difference then also counts any other child reaped in the same window, so its 199 checker_cpu and total values are not attributable to one call. The worker's own cpu is per process and unaffected by pooling."
+ },
+ "summary": {
+  "by_log": {
+   "d17-01-ag1-repeats/runs.jsonl": 8,
+   "d17-02-budget/runs.jsonl": 5,
+   "k20-21-r1908-fresh/run.json": 12,
+   "k20-22-replay-cpu/run.json": 199,
+   "r19-02-low-load/runs.jsonl": 1,
+   "s19-02-quiet/runs.jsonl": 27,
+   "t19-15-23/run.json": 25
+  },
+  "clock_of_cpu": "process_time of the worker process at its final event, since process start",
+  "pooled": 199,
+  "positions": 277,
+  "return_codes_inferred": 0,
+  "serial": 78,
+  "wall_clock_timestamps_per_record": 0
+ }
+}

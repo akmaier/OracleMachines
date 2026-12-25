@@ -1,0 +1,53 @@
+{
+ "agreement": "F25-01, F25-02, F25-03 and F25-04 agree with the recomputation for all 215 rows",
+ "command": "python3 -m experiments.claude_f25_08_companion --check [DIR]",
+ "controls": [
+  {
+   "control": "summary cell total_field.total 203 -> 204",
+   "output": [
+    "summary summary.total_field.total: 204, recomputed 203"
+   ],
+   "rc": 1
+  },
+  {
+   "control": "row cell total_value of 02582 8.317 -> 12.156",
+   "output": [
+    "row 02582 cell total_value: '12.156', recomputed '8.317'"
+   ],
+   "rc": 1
+  }
+ ],
+ "e25_outputs_unchanged": {
+  "e25-05-timing-companion/companion.json": "a3ae9f58f044a3690b4427cbf0380ab5342138980d31a29aa365108e57a74e32",
+  "e25-06-exit-witness/exit_witness.json": "ec0999c8d10b83e4db0d2c9f3c758f7681cc0992f5ac053d5eefd74afe39bfbc"
+ },
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec23-evening-review/audit.json": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2",
+  "cnf-opus-dec23-noon-review/replay.json": "9bf9c56cde0ee556bb7c96faebd497a7224dc5cfebdc3f8b8d174bc8b0165b10",
+  "d25-02-recovery-export/recovery_export.json": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44",
+  "e25-05-timing-companion/positions.csv": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc",
+  "e25-05-timing-companion/timing_companion.csv": "00b463cd4ba026a816e16a610001266a1076937b6ce72be66f6c7eae0f227e58",
+  "e25-06-exit-witness/fields.csv": "4fabb9d31d35fa527154bfa05bcee414d987d707ed05e2bec5fcc6feda3e6e78",
+  "f25-01-digest-columns/digest_columns.csv": "16b9fd0244442c2d73058acaa06f419838253bc359e434c1226c536ac645a07c",
+  "f25-02-timing-fields/companion_totals.csv": "e54640ee008c38b14276a308b81eed09a82b132df90977519be609dd8916f7f6",
+  "f25-03-call-evidence/call_evidence.csv": "04a11696606fbd20bc8dec658e5ee3edfbc4d38e33eb4071edb7df0ebd0a667a",
+  "f25-04-receipt-links/receipt_links.csv": "402a10cbf7bbb8bfb7a058e4cfba89a5b1ffd67cb95a5960e0c223e17bc36e82"
+ },
+ "modules": {
+  "experiments/claude_f25_02_timing_fields.py": "4db29e894f65de55174d53e09a1d63fedbfe6f147ddb5f0f89c2971fd649a1f3",
+  "experiments/claude_f25_03_call_evidence.py": "2e8bce0d20dc7b44cab76145ce15ce4f152f2d361776e7e7a5862ea24ecb8134",
+  "experiments/claude_f25_04_receipt_links.py": "8d63224edd87472a8c85a1b75b40e8b8bc059e7b80a57d03abacc5ebe799acde"
+ },
+ "on_outputs": {
+  "output": [
+   "OK"
+  ],
+  "rc": 0
+ },
+ "outputs": {
+  "companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "summary.json": "5569b70e83467619811ed1d70ebc38efe15b595d1a8939ab2adf92c0d2f6a7ce"
+ },
+ "task": "F25-08"
+}

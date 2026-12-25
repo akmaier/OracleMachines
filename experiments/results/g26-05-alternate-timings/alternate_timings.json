@@ -1,0 +1,1068 @@
+{
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec23-evening-review/audit.json": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2",
+  "cnf-opus-dec25-early-review/audit.json": "48751580c9e983c6482b01a4b9de22b80b41e8914d50cd68e6d7b11638f086b6",
+  "cnf-opus-dec26-midnight-review/audit.json": "7812a7665c5e8a11aeea7e0775d660cedd36fbfbd55f40b47e400eb19358663e",
+  "e25-05-timing-companion/positions.csv": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc",
+  "f25-01-digest-columns/digest_columns.csv": "16b9fd0244442c2d73058acaa06f419838253bc359e434c1226c536ac645a07c",
+  "f25-05-recovery-locations/locations.tsv": "61aaa8406521e3c55974a8de7dd2ff30f3e1d8a3fc95db742d881db50c155b01"
+ },
+ "logs": {
+  "d17-01-ag1-repeats/runs.jsonl": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2",
+  "d17-02-budget/runs.jsonl": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56",
+  "k20-20-exit-records/runs.jsonl": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687",
+  "k20-21-r1908-fresh/run.json": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00",
+  "k20-22-replay-cpu/run.json": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886",
+  "r19-02-low-load/runs.jsonl": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6",
+  "s19-02-quiet/runs.jsonl": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4",
+  "t19-15-23/run.json": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518"
+ },
+ "module": {
+  "path": "experiments/claude_f25_08_companion.py",
+  "sha256": "eb56947f141d46c8742e56dcecab5dcc1a7a415947dd86d87f92682fc7e4567e"
+ },
+ "originals": {
+  "02156": {
+   "keeps_verdict_when_omitted": [
+    "e21-01-timer-deposit/k20-22-y2018.tar.gz"
+   ],
+   "positions": [
+    {
+     "clock": "pooled, no exit",
+     "cls": "exact",
+     "position": "k20-22-replay-cpu/run.json $.y2018.rows[191]",
+     "retained": {
+      "cnf": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+      "model.json": "15f4905e246946dd924beb5e63c7a54289d564d1ad46111eead3bb95d52f6268"
+     },
+     "retained_equals": "primary",
+     "run": "K20-22",
+     "tag": "02156"
+    }
+   ],
+   "primary": {
+    "cnf": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+    "model.json": "15f4905e246946dd924beb5e63c7a54289d564d1ad46111eead3bb95d52f6268"
+   },
+   "roles": {
+    "cnf": {
+     "primary": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+     "primary_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "k20-22-replay-cpu/run.json $.y2018.rows[191]",
+        "role": "cnf"
+       }
+      ]
+     },
+     "same": true,
+     "surviving": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+     "surviving_where": null
+    },
+    "model.json": {
+     "primary": "15f4905e246946dd924beb5e63c7a54289d564d1ad46111eead3bb95d52f6268",
+     "primary_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "k20-22-replay-cpu/run.json $.y2018.rows[191]",
+        "role": "model.json"
+       }
+      ]
+     },
+     "same": false,
+     "surviving": "4faf49b70db4001d1237879c07a13a4b510f1254c70da4b0e61b7ed11a907f5b",
+     "surviving_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": []
+     }
+    }
+   },
+   "roles_only_in_surviving": [
+    "model.json"
+   ],
+   "source": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+   "surviving": {
+    "cnf": "df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+    "model.json": "4faf49b70db4001d1237879c07a13a4b510f1254c70da4b0e61b7ed11a907f5b"
+   },
+   "surviving_call": "02156",
+   "surviving_run": "Y20-18",
+   "verdict": "SAT"
+  },
+  "02582": {
+   "keeps_verdict_when_omitted": [
+    "d21-01-deposit/objects.tar.gz"
+   ],
+   "positions": [
+    {
+     "clock": "serial, no exit",
+     "cls": "other_run_bytes",
+     "position": "s19-02-quiet/runs.jsonl line 5 $",
+     "retained": {
+      "cert.json": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+      "cnf": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53"
+     },
+     "retained_equals": "primary",
+     "run": "S19-02",
+     "tag": "02582__v7k23"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "other_run_bytes",
+     "position": "s19-02-quiet/runs.jsonl line 6 $",
+     "retained": {
+      "cert.json": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+      "cnf": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53"
+     },
+     "retained_equals": "primary",
+     "run": "S19-02",
+     "tag": "02582__v7k23t"
+    }
+   ],
+   "primary": {
+    "cert.json": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+    "cnf": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53"
+   },
+   "roles": {
+    "cert.json": {
+     "primary": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+     "primary_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "s19-02-quiet/runs.jsonl line 5 $",
+        "role": "cert.json"
+       },
+       {
+        "position": "s19-02-quiet/runs.jsonl line 6 $",
+        "role": "cert.json"
+       }
+      ]
+     },
+     "same": false,
+     "surviving": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+     "surviving_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": []
+     }
+    },
+    "cnf": {
+     "primary": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+     "primary_where": {
+      "in_log_bytes": {
+       "k20-20-exit-records/runs.jsonl": {
+        "full": 2,
+        "prefix16": 2
+       }
+      },
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "s19-02-quiet/runs.jsonl line 5 $",
+        "role": "cnf"
+       },
+       {
+        "position": "s19-02-quiet/runs.jsonl line 6 $",
+        "role": "cnf"
+       }
+      ]
+     },
+     "same": true,
+     "surviving": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+     "surviving_where": null
+    }
+   },
+   "roles_only_in_surviving": [
+    "cert.json"
+   ],
+   "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "surviving": {
+    "cert.json": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+    "cnf": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53"
+   },
+   "surviving_call": "02582__v7.cert.json",
+   "surviving_run": "Dec14",
+   "verdict": "UNSAT"
+  },
+  "02807": {
+   "keeps_verdict_when_omitted": [
+    "cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz"
+   ],
+   "positions": [
+    {
+     "clock": "serial, no exit",
+     "cls": "exact",
+     "position": "d17-01-ag1-repeats/runs.jsonl line 10 $",
+     "retained": {
+      "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+     },
+     "retained_equals": "primary",
+     "run": "D17-01",
+     "tag": "02807_p0_v7k25"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "same_run_tag",
+     "position": "d17-01-ag1-repeats/runs.jsonl line 11 $",
+     "retained": {
+      "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+     },
+     "retained_equals": "primary",
+     "run": "D17-01",
+     "tag": "02807_p1_v7k25"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "same_run_tag",
+     "position": "d17-01-ag1-repeats/runs.jsonl line 14 $",
+     "retained": {
+      "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+     },
+     "retained_equals": "primary",
+     "run": "D17-01",
+     "tag": "02807_p2_v7k25"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "same_run_tag",
+     "position": "d17-01-ag1-repeats/runs.jsonl line 15 $",
+     "retained": {
+      "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+     },
+     "retained_equals": "primary",
+     "run": "D17-01",
+     "tag": "02807_p3_v7k25"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "other_run_bytes",
+     "position": "d17-02-budget/runs.jsonl line 20 $",
+     "retained": {
+      "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+     },
+     "retained_equals": "primary",
+     "run": "D17-02",
+     "tag": "02807__v7k25"
+    },
+    {
+     "clock": "clean exit",
+     "cls": "unsupported",
+     "position": "k20-20-exit-records/runs.jsonl line 20 $",
+     "retained": null,
+     "retained_equals": "not retained",
+     "run": "K20-20",
+     "tag": "02807__v7k25"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "other_run_bytes",
+     "position": "s19-02-quiet/runs.jsonl line 20 $",
+     "retained": {
+      "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+      "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+     },
+     "retained_equals": "primary",
+     "run": "S19-02",
+     "tag": "02807__v7k25"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "unsupported",
+     "position": "t19-15-23/run.json $.T19-23[5]",
+     "retained": null,
+     "retained_equals": "not retained",
+     "run": "T19-23",
+     "tag": "02807_0"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "unsupported",
+     "position": "t19-15-23/run.json $.T19-23[6]",
+     "retained": null,
+     "retained_equals": "not retained",
+     "run": "T19-23",
+     "tag": "02807_1"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "unsupported",
+     "position": "t19-15-23/run.json $.T19-23[7]",
+     "retained": null,
+     "retained_equals": "not retained",
+     "run": "T19-23",
+     "tag": "02807_2"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "unsupported",
+     "position": "t19-15-23/run.json $.T19-23[8]",
+     "retained": null,
+     "retained_equals": "not retained",
+     "run": "T19-23",
+     "tag": "02807_3"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "unsupported",
+     "position": "t19-15-23/run.json $.T19-23[9]",
+     "retained": null,
+     "retained_equals": "not retained",
+     "run": "T19-23",
+     "tag": "02807_4"
+    }
+   ],
+   "primary": {
+    "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+    "model.json": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda"
+   },
+   "roles": {
+    "cnf": {
+     "primary": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+     "primary_where": {
+      "in_log_bytes": {
+       "d17-01-ag1-repeats/runs.jsonl": {
+        "full": 8,
+        "prefix16": 8
+       },
+       "k20-20-exit-records/runs.jsonl": {
+        "full": 1,
+        "prefix16": 1
+       }
+      },
+      "logged_at": [
+       {
+        "field": "top_input",
+        "position": "d17-01-ag1-repeats/runs.jsonl line 10 $"
+       },
+       {
+        "field": "top_input",
+        "position": "d17-01-ag1-repeats/runs.jsonl line 11 $"
+       },
+       {
+        "field": "top_input",
+        "position": "d17-01-ag1-repeats/runs.jsonl line 14 $"
+       },
+       {
+        "field": "top_input",
+        "position": "d17-01-ag1-repeats/runs.jsonl line 15 $"
+       },
+       {
+        "field": "nested_input",
+        "position": "k20-20-exit-records/runs.jsonl line 20 $"
+       }
+      ],
+      "retained_at": [
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 10 $",
+        "role": "cnf"
+       },
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 11 $",
+        "role": "cnf"
+       },
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 14 $",
+        "role": "cnf"
+       },
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 15 $",
+        "role": "cnf"
+       },
+       {
+        "position": "d17-02-budget/runs.jsonl line 20 $",
+        "role": "cnf"
+       },
+       {
+        "position": "s19-02-quiet/runs.jsonl line 20 $",
+        "role": "cnf"
+       }
+      ]
+     },
+     "same": true,
+     "surviving": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+     "surviving_where": null
+    },
+    "model.json": {
+     "primary": "d6cdb32cdca5e82b8d132e40402fb1a98a132d711788e4a5c8594661b68cecda",
+     "primary_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 10 $",
+        "role": "model.json"
+       },
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 11 $",
+        "role": "model.json"
+       },
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 14 $",
+        "role": "model.json"
+       },
+       {
+        "position": "d17-01-ag1-repeats/runs.jsonl line 15 $",
+        "role": "model.json"
+       },
+       {
+        "position": "d17-02-budget/runs.jsonl line 20 $",
+        "role": "model.json"
+       },
+       {
+        "position": "s19-02-quiet/runs.jsonl line 20 $",
+        "role": "model.json"
+       }
+      ]
+     },
+     "same": false,
+     "surviving": "46bff88f0c6eef2ba71722963431dab43f55771b79d25990203391eced5c89a8",
+     "surviving_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": []
+     }
+    }
+   },
+   "roles_only_in_surviving": [
+    "model.json"
+   ],
+   "source": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "surviving": {
+    "cnf": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+    "model.json": "46bff88f0c6eef2ba71722963431dab43f55771b79d25990203391eced5c89a8"
+   },
+   "surviving_call": "02807__v7k27",
+   "surviving_run": "S19-07",
+   "verdict": "SAT"
+  },
+  "992c071e4b8fe218": {
+   "keeps_verdict_when_omitted": [
+    "e21-01-timer-deposit/k20-21.tar.gz"
+   ],
+   "positions": [
+    {
+     "clock": "serial, no exit",
+     "cls": "exact",
+     "position": "k20-21-r1908-fresh/run.json $.rows[3]",
+     "retained": {
+      "cert.json": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+      "cnf": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+      "rup": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+     },
+     "retained_equals": "primary",
+     "run": "K20-21",
+     "tag": "992c071e4b8fe218_0"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "different_set",
+     "position": "k20-21-r1908-fresh/run.json $.rows[6]",
+     "retained": {
+      "cert.json": "6e9b68e88eea128f716d8f1e2b7da58d11350ba62e307c39a8535f0e59a1f219",
+      "cnf": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+      "rup": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+     },
+     "retained_equals": "another set",
+     "run": "K20-21",
+     "tag": "992c071e4b8fe218_1"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "different_set",
+     "position": "k20-21-r1908-fresh/run.json $.rows[9]",
+     "retained": {
+      "cert.json": "d171a0bba21e96a501c007b906592da1be6d0a1f24f3470a5e2f67e18a228635",
+      "cnf": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+      "rup": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+     },
+     "retained_equals": "another set",
+     "run": "K20-21",
+     "tag": "992c071e4b8fe218_2"
+    }
+   ],
+   "primary": {
+    "cert.json": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+    "cnf": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+    "rup": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+   },
+   "roles": {
+    "cert.json": {
+     "primary": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+     "primary_where": {
+      "in_log_bytes": {
+       "k20-21-r1908-fresh/run.json": {
+        "full": 1,
+        "prefix16": 1
+       }
+      },
+      "logged_at": [
+       {
+        "field": "witness",
+        "position": "k20-21-r1908-fresh/run.json $.rows[3]"
+       }
+      ],
+      "retained_at": [
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[3]",
+        "role": "cert.json"
+       }
+      ]
+     },
+     "same": false,
+     "surviving": "8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e",
+     "surviving_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": []
+     }
+    },
+    "cnf": {
+     "primary": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+     "primary_where": {
+      "in_log_bytes": {
+       "k20-21-r1908-fresh/run.json": {
+        "full": 0,
+        "prefix16": 3
+       }
+      },
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[3]",
+        "role": "cnf"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[6]",
+        "role": "cnf"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[9]",
+        "role": "cnf"
+       }
+      ]
+     },
+     "same": true,
+     "surviving": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+     "surviving_where": null
+    },
+    "rup": {
+     "primary": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+     "primary_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[3]",
+        "role": "rup"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[6]",
+        "role": "rup"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[9]",
+        "role": "rup"
+       }
+      ]
+     },
+     "same": true,
+     "surviving": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+     "surviving_where": null
+    }
+   },
+   "roles_only_in_surviving": [
+    "cert.json"
+   ],
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "surviving": {
+    "cert.json": "8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e",
+    "cnf": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+    "rup": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+   },
+   "surviving_call": "992c071e4b8fe218",
+   "surviving_run": "T19-24-R19-08",
+   "verdict": "UNSAT"
+  },
+  "a2e7b37318bada8d": {
+   "keeps_verdict_when_omitted": [
+    "e21-01-timer-deposit/k20-21.tar.gz"
+   ],
+   "positions": [
+    {
+     "clock": "serial, no exit",
+     "cls": "different_set",
+     "position": "k20-21-r1908-fresh/run.json $.rows[11]",
+     "retained": {
+      "cert.json": "1ad82a09f40a5675f4789973ffbb9c0ed498ff845d7b6961326af17014702007",
+      "cnf": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+      "rup": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+     },
+     "retained_equals": "another set",
+     "run": "K20-21",
+     "tag": "a2e7b37318bada8d_2"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "exact",
+     "position": "k20-21-r1908-fresh/run.json $.rows[1]",
+     "retained": {
+      "cert.json": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+      "cnf": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+      "rup": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+     },
+     "retained_equals": "primary",
+     "run": "K20-21",
+     "tag": "a2e7b37318bada8d_0"
+    },
+    {
+     "clock": "serial, no exit",
+     "cls": "different_set",
+     "position": "k20-21-r1908-fresh/run.json $.rows[4]",
+     "retained": {
+      "cert.json": "fd32965fb91f4ceb07433cd7bd36c9b6499816aa089bbde1ac0affe7611374cf",
+      "cnf": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+      "rup": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+     },
+     "retained_equals": "another set",
+     "run": "K20-21",
+     "tag": "a2e7b37318bada8d_1"
+    }
+   ],
+   "primary": {
+    "cert.json": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+    "cnf": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+    "rup": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+   },
+   "roles": {
+    "cert.json": {
+     "primary": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+     "primary_where": {
+      "in_log_bytes": {
+       "k20-21-r1908-fresh/run.json": {
+        "full": 1,
+        "prefix16": 1
+       }
+      },
+      "logged_at": [
+       {
+        "field": "witness",
+        "position": "k20-21-r1908-fresh/run.json $.rows[1]"
+       }
+      ],
+      "retained_at": [
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[1]",
+        "role": "cert.json"
+       }
+      ]
+     },
+     "same": false,
+     "surviving": "6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c",
+     "surviving_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": []
+     }
+    },
+    "cnf": {
+     "primary": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+     "primary_where": {
+      "in_log_bytes": {
+       "k20-21-r1908-fresh/run.json": {
+        "full": 0,
+        "prefix16": 3
+       }
+      },
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[11]",
+        "role": "cnf"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[1]",
+        "role": "cnf"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[4]",
+        "role": "cnf"
+       }
+      ]
+     },
+     "same": true,
+     "surviving": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+     "surviving_where": null
+    },
+    "rup": {
+     "primary": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+     "primary_where": {
+      "in_log_bytes": {},
+      "logged_at": [],
+      "retained_at": [
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[11]",
+        "role": "rup"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[1]",
+        "role": "rup"
+       },
+       {
+        "position": "k20-21-r1908-fresh/run.json $.rows[4]",
+        "role": "rup"
+       }
+      ]
+     },
+     "same": true,
+     "surviving": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+     "surviving_where": null
+    }
+   },
+   "roles_only_in_surviving": [
+    "cert.json"
+   ],
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "surviving": {
+    "cert.json": "6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c",
+    "cnf": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+    "rup": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+   },
+   "surviving_call": "a2e7b37318bada8d",
+   "surviving_run": "T19-24-R19-08",
+   "verdict": "UNSAT"
+  }
+ },
+ "summary": {
+  "originals": 5,
+  "retained_positions": {
+   "02156": {
+    "another set": 0,
+    "not retained": 0,
+    "primary": 1,
+    "surviving": 0
+   },
+   "02582": {
+    "another set": 0,
+    "not retained": 0,
+    "primary": 2,
+    "surviving": 0
+   },
+   "02807": {
+    "another set": 0,
+    "not retained": 6,
+    "primary": 6,
+    "surviving": 0
+   },
+   "992c071e4b8fe218": {
+    "another set": 2,
+    "not retained": 0,
+    "primary": 1,
+    "surviving": 0
+   },
+   "a2e7b37318bada8d": {
+    "another set": 2,
+    "not retained": 0,
+    "primary": 1,
+    "surviving": 0
+   }
+  },
+  "surviving_only_roles": {
+   "02156": [
+    "model.json"
+   ],
+   "02582": [
+    "cert.json"
+   ],
+   "02807": [
+    "model.json"
+   ],
+   "992c071e4b8fe218": [
+    "cert.json"
+   ],
+   "a2e7b37318bada8d": [
+    "cert.json"
+   ]
+  },
+  "unmatched": {
+   "by_run": {
+    "K20-20": 5,
+    "T19-23": 25
+   },
+   "of_the_five": {
+    "02156": 0,
+    "02582": 0,
+    "02807": 6,
+    "992c071e4b8fe218": 0,
+    "a2e7b37318bada8d": 0
+   },
+   "total": 30,
+   "with_nested_input": 5
+  }
+ },
+ "task": "G26-05",
+ "unmatched": [
+  {
+   "id": "02583",
+   "logged": {
+    "nested_input": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7"
+   },
+   "one_of_the_five": false,
+   "position": "k20-20-exit-records/runs.jsonl line 10 $",
+   "run": "K20-20",
+   "tag": "02583__v7k25"
+  },
+  {
+   "id": "02583",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[0]",
+   "run": "T19-23",
+   "tag": "02583_0"
+  },
+  {
+   "id": "02583",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[1]",
+   "run": "T19-23",
+   "tag": "02583_1"
+  },
+  {
+   "id": "02583",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[2]",
+   "run": "T19-23",
+   "tag": "02583_2"
+  },
+  {
+   "id": "02583",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[3]",
+   "run": "T19-23",
+   "tag": "02583_3"
+  },
+  {
+   "id": "02583",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[4]",
+   "run": "T19-23",
+   "tag": "02583_4"
+  },
+  {
+   "id": "02807",
+   "logged": {
+    "nested_input": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da"
+   },
+   "one_of_the_five": true,
+   "position": "k20-20-exit-records/runs.jsonl line 20 $",
+   "run": "K20-20",
+   "tag": "02807__v7k25"
+  },
+  {
+   "id": "02807",
+   "logged": {},
+   "one_of_the_five": true,
+   "position": "t19-15-23/run.json $.T19-23[5]",
+   "run": "T19-23",
+   "tag": "02807_0"
+  },
+  {
+   "id": "02807",
+   "logged": {},
+   "one_of_the_five": true,
+   "position": "t19-15-23/run.json $.T19-23[6]",
+   "run": "T19-23",
+   "tag": "02807_1"
+  },
+  {
+   "id": "02807",
+   "logged": {},
+   "one_of_the_five": true,
+   "position": "t19-15-23/run.json $.T19-23[7]",
+   "run": "T19-23",
+   "tag": "02807_2"
+  },
+  {
+   "id": "02807",
+   "logged": {},
+   "one_of_the_five": true,
+   "position": "t19-15-23/run.json $.T19-23[8]",
+   "run": "T19-23",
+   "tag": "02807_3"
+  },
+  {
+   "id": "02807",
+   "logged": {},
+   "one_of_the_five": true,
+   "position": "t19-15-23/run.json $.T19-23[9]",
+   "run": "T19-23",
+   "tag": "02807_4"
+  },
+  {
+   "id": "02871",
+   "logged": {
+    "nested_input": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585"
+   },
+   "one_of_the_five": false,
+   "position": "k20-20-exit-records/runs.jsonl line 28 $",
+   "run": "K20-20",
+   "tag": "02871__v7k25"
+  },
+  {
+   "id": "02871",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[10]",
+   "run": "T19-23",
+   "tag": "02871_0"
+  },
+  {
+   "id": "02871",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[11]",
+   "run": "T19-23",
+   "tag": "02871_1"
+  },
+  {
+   "id": "02871",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[12]",
+   "run": "T19-23",
+   "tag": "02871_2"
+  },
+  {
+   "id": "02871",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[13]",
+   "run": "T19-23",
+   "tag": "02871_3"
+  },
+  {
+   "id": "02871",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[14]",
+   "run": "T19-23",
+   "tag": "02871_4"
+  },
+  {
+   "id": "02895",
+   "logged": {
+    "nested_input": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa"
+   },
+   "one_of_the_five": false,
+   "position": "k20-20-exit-records/runs.jsonl line 31 $",
+   "run": "K20-20",
+   "tag": "02895__v7k25"
+  },
+  {
+   "id": "02895",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[15]",
+   "run": "T19-23",
+   "tag": "02895_0"
+  },
+  {
+   "id": "02895",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[16]",
+   "run": "T19-23",
+   "tag": "02895_1"
+  },
+  {
+   "id": "02895",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[17]",
+   "run": "T19-23",
+   "tag": "02895_2"
+  },
+  {
+   "id": "02895",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[18]",
+   "run": "T19-23",
+   "tag": "02895_3"
+  },
+  {
+   "id": "02895",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[19]",
+   "run": "T19-23",
+   "tag": "02895_4"
+  },
+  {
+   "id": "02903",
+   "logged": {
+    "nested_input": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849"
+   },
+   "one_of_the_five": false,
+   "position": "k20-20-exit-records/runs.jsonl line 32 $",
+   "run": "K20-20",
+   "tag": "02903__v7k25"
+  },
+  {
+   "id": "02903",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[20]",
+   "run": "T19-23",
+   "tag": "02903_0"
+  },
+  {
+   "id": "02903",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[21]",
+   "run": "T19-23",
+   "tag": "02903_1"
+  },
+  {
+   "id": "02903",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[22]",
+   "run": "T19-23",
+   "tag": "02903_2"
+  },
+  {
+   "id": "02903",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[23]",
+   "run": "T19-23",
+   "tag": "02903_3"
+  },
+  {
+   "id": "02903",
+   "logged": {},
+   "one_of_the_five": false,
+   "position": "t19-15-23/run.json $.T19-23[24]",
+   "run": "T19-23",
+   "tag": "02903_4"
+  }
+ ]
+}

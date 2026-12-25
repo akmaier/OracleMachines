@@ -1,0 +1,310 @@
+{
+ "controls": [
+  {
+   "case": "unchanged",
+   "g26_02": {
+    "output": [
+     "OK"
+    ],
+    "rc": 0
+   },
+   "this_check": [
+    "OK"
+   ]
+  },
+  {
+   "case": "02582: keep the recovered row (148), drop 147",
+   "g26_02": {
+    "output": [
+     "locations.tsv differs from the reviewed F25-05 output",
+     "locations.tsv: omission (02582, experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz) missing"
+    ],
+    "rc": 1
+   },
+   "this_check": [
+    "02582: 1 rows, expected 2 (one per omission)",
+    "02582: omission experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz has no row, expected 'no replacement'"
+   ]
+  },
+  {
+   "case": "02582: keep the unrecovered row (147), drop 148",
+   "g26_02": {
+    "output": [
+     "locations.tsv differs from the reviewed F25-05 output",
+     "locations.tsv: omission (02582, experiments/results/d21-01-deposit/objects.tar.gz) missing",
+     "checked: recounted 211, the review reports 212",
+     "originals: recounted 208, the review reports 209",
+     "replay.json locations: 476, recounted 474",
+     "locations: recounted 474, the review reports 476",
+     "results: recounted {'selected SAT': 116, 'selected UNSAT': 92, 'alternate SAT': 1, 'alternate UNSAT': 2}, the review reports {'alternate SAT': 1, 'alternate UNSAT': 3, 'selected SAT': 116, 'selected UNSAT': 92}",
+     "verifiers: recounted {'verifier/verify_model.py': 117, 'verifier/verify_certificate_v11.py': 87, 'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7}, the review reports {'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'verifier/verify_model.py': 117}"
+    ],
+    "rc": 1
+   },
+   "this_check": [
+    "02582: 1 rows, expected 2 (one per omission)",
+    "02582: omission experiments/results/d21-01-deposit/objects.tar.gz has no row, expected 'another answer'"
+   ]
+  },
+  {
+   "case": "random3__200_12: keep the recovered row (302), drop 303",
+   "g26_02": {
+    "output": [
+     "locations.tsv differs from the reviewed F25-05 output",
+     "locations.tsv: omission (random3__200_12, experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz) missing"
+    ],
+    "rc": 1
+   },
+   "this_check": [
+    "random3__200_12: 1 rows, expected 2 (one per omission)",
+    "random3__200_12: omission experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz has no row, expected 'no replacement'"
+   ]
+  },
+  {
+   "case": "random3__200_12: keep the unrecovered row (303), drop 302",
+   "g26_02": {
+    "output": [
+     "locations.tsv differs from the reviewed F25-05 output",
+     "locations.tsv: omission (random3__200_12, experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.cnf) missing",
+     "checked: recounted 211, the review reports 212",
+     "originals: recounted 208, the review reports 209",
+     "replay.json locations: 476, recounted 474",
+     "locations: recounted 474, the review reports 476",
+     "results: recounted {'selected SAT': 116, 'selected UNSAT': 91, 'alternate SAT': 1, 'alternate UNSAT': 3}, the review reports {'alternate SAT': 1, 'alternate UNSAT': 3, 'selected SAT': 116, 'selected UNSAT': 92}",
+     "verifiers: recounted {'verifier/verify_model.py': 117, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'experiments/results/cnf-opus-dec16-noon/check_saved.py': 6}, the review reports {'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'verifier/verify_model.py': 117}"
+    ],
+    "rc": 1
+   },
+   "this_check": [
+    "random3__200_12: 1 rows, expected 2 (one per omission)",
+    "random3__200_12: omission experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.cnf has no row, expected 'another copy'"
+   ]
+  },
+  {
+   "case": "02582: one row with both omissions (148 omitted = both files), 147 dropped",
+   "g26_02": {
+    "output": [
+     "locations.tsv differs from the reviewed F25-05 output",
+     "locations.tsv: omission (02582, experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz) missing",
+     "locations.tsv: omission (02582, experiments/results/d21-01-deposit/objects.tar.gz) missing",
+     "locations.tsv: (02582, experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz;experiments/results/d21-01-deposit/objects.tar.gz) is not a manifest omission"
+    ],
+    "rc": 1
+   },
+   "this_check": [
+    "02582: 1 rows, expected 2 (one per omission)",
+    "02582: omission experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz has no row, expected 'no replacement'",
+    "02582: omission experiments/results/d21-01-deposit/objects.tar.gz has no row, expected 'another answer'"
+   ]
+  }
+ ],
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec16-noon/proof-audit.jsonl": "77f95361f69e1fdc68c1e1a41f26cb3a5998fe68149f85232781b5fd7c285379",
+  "cnf-opus-dec23-noon-review/replay.json": "9bf9c56cde0ee556bb7c96faebd497a7224dc5cfebdc3f8b8d174bc8b0165b10",
+  "cnf-opus-dec24-noon-review/extra.json": "eaa4888b4ac3bcce80fce6e2d054d5bef4968d775ea22c96534253473a699574",
+  "cnf-opus-dec25-morning-review/audit.json": "0606b3885fadbd470e862bbffcf0fdd932384edbff54389b97990a59699ab111",
+  "cnf-opus-dec25-morning-review/audit.py": "c2c0a0b6a6ddcc9173ce205889e3cc16f1333e20d52ff4df8ea7e3966943d770",
+  "cnf-opus-dec26-midnight-review/replay.json": "b9206470f05156841828f87cfcb8866dba8e3bc5670bf0470eb1aae5752f96e7",
+  "e25-01-backup-index/deposits.tsv": "d3aab72afce415fc1dcda1f47379a6d9f601abf342d4e3aa10635fce8c9fdf82",
+  "e25-01-backup-index/members.tsv": "9ea227530fc054add161b22e2a8758324b04fbf0a2bff939d85e6d574e55e483",
+  "f25-05-recovery-locations/locations.tsv": "61aaa8406521e3c55974a8de7dd2ff30f3e1d8a3fc95db742d881db50c155b01"
+ },
+ "module": {
+  "path": "experiments/claude_g26_02_replay_links.py",
+  "sha256": "a7f01fe3c66f63d74292fd2765ffff27708be274e9780750137959126918019a"
+ },
+ "originals": {
+  "02582": {
+   "answers": [
+    {
+     "kind": "alternate",
+     "roles": {
+      "cert.json": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+      "cnf": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53"
+     }
+    },
+    {
+     "kind": "chosen",
+     "roles": {
+      "cert.json": "2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223",
+      "cnf": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53"
+     }
+    }
+   ],
+   "f25_05_lines": {
+    "147": {
+     "omitted": "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz",
+     "outcome": "no replacement",
+     "receipt": "",
+     "set": ""
+    },
+    "148": {
+     "omitted": "experiments/results/d21-01-deposit/objects.tar.gz",
+     "outcome": "another answer",
+     "receipt": "cnf-opus-dec24-noon-review/extra.json $[6]",
+     "set": "alternate"
+    }
+   },
+   "holders": {
+    "43": {
+     "cert.json 1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de": [
+      "cnf-opus-dec14-review/source-witnesses.tar.gz"
+     ],
+     "cert.json 2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223": [
+      "d21-01-deposit/objects.tar.gz"
+     ],
+     "cnf 63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53": [
+      "cnf-opus-dec14-review/source-witnesses.tar.gz"
+     ]
+    },
+    "45": {
+     "cert.json 1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de": [
+      "cnf-opus-dec14-review/source-witnesses.tar.gz"
+     ],
+     "cert.json 2d34805d4dd59664f4139b7bc34d42942c4481b0dbcca75bf1304bc3bdf4d223": [
+      "d21-01-deposit/objects.tar.gz"
+     ],
+     "cnf 63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53": [
+      "cnf-opus-dec14-review/source-witnesses.tar.gz"
+     ]
+    }
+   },
+   "outcomes": {
+    "43": {
+     "cnf-opus-dec14-review/source-witnesses.tar.gz": "no answer survives",
+     "d21-01-deposit/objects.tar.gz": "another answer survives"
+    },
+    "45": {
+     "cnf-opus-dec14-review/source-witnesses.tar.gz": "no answer survives",
+     "d21-01-deposit/objects.tar.gz": "another answer survives"
+    }
+   },
+   "receipts": {
+    "alternate": {
+     "call": "02582__v7",
+     "link": "cnf-opus-dec24-noon-review/extra.json $[6]",
+     "run": "K22-04 (Dec 14 review)",
+     "verifier": "verify_certificate_v4.py"
+    },
+    "chosen": {
+     "call": "02582__v7k23t",
+     "link": "cnf-opus-dec23-noon-review/replay.json $.records['63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53']",
+     "run": "D17-02",
+     "verifier": "verify_certificate_v11.py"
+    },
+    "midnight_replay": {
+     "evidence": "alternate",
+     "link": "cnf-opus-dec26-midnight-review/replay.json receipt line 148",
+     "result": "accepted",
+     "verifier": "verifier/verify_certificate_v4.py"
+    }
+   },
+   "recovered_line": 148,
+   "recovered_roles_read_from": {
+    "cert.json": {
+     "digest": "1798322b9684c3f89c4233706f22b44be4a33e72de4323ffe3294045bc0e68de",
+     "file": "cnf-opus-dec14-review/source-witnesses.tar.gz",
+     "member": "02582__v7.cert.json"
+    },
+    "cnf": {
+     "digest": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+     "file": "cnf-opus-dec14-review/source-witnesses.tar.gz",
+     "member": "02582.cnf"
+    }
+   },
+   "source": "63d05239a2f3731acc28f496603888b552650cabaf456e6c7c170dfefea52c53",
+   "timed": true,
+   "verdict": "UNSAT"
+  },
+  "random3__200_12": {
+   "answers": [
+    {
+     "kind": "chosen",
+     "roles": {
+      "cnf": "582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a",
+      "rup": "995e7b26f9ff699fe882c689abdb0589d5cc024e431f22d0c1935d8b99bcd7b4"
+     }
+    }
+   ],
+   "f25_05_lines": {
+    "302": {
+     "omitted": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.cnf",
+     "outcome": "another copy",
+     "receipt": "cnf-opus-dec16-noon/proof-audit.jsonl line 4",
+     "set": "selected"
+    },
+    "303": {
+     "omitted": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz",
+     "outcome": "no replacement",
+     "receipt": "",
+     "set": ""
+    }
+   },
+   "holders": {
+    "43": {
+     "cnf 582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a": [
+      "cnf-opus-dec16-noon/paired-evidence.tar.gz",
+      "cnf-opus-dec16-noon/proofs/random3__200_12.cnf"
+     ],
+     "rup 995e7b26f9ff699fe882c689abdb0589d5cc024e431f22d0c1935d8b99bcd7b4": [
+      "cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz"
+     ]
+    },
+    "45": {
+     "cnf 582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a": [
+      "cnf-opus-dec16-noon/paired-evidence.tar.gz",
+      "cnf-opus-dec16-noon/proofs/random3__200_12.cnf",
+      "g22-01-aj5-witnesses/focus-sources.tar.gz"
+     ],
+     "rup 995e7b26f9ff699fe882c689abdb0589d5cc024e431f22d0c1935d8b99bcd7b4": [
+      "cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz"
+     ]
+    }
+   },
+   "outcomes": {
+    "43": {
+     "cnf-opus-dec16-noon/paired-evidence.tar.gz": "chosen set survives",
+     "cnf-opus-dec16-noon/proofs/random3__200_12.cnf": "chosen set survives",
+     "cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz": "no answer survives"
+    },
+    "45": {
+     "cnf-opus-dec16-noon/paired-evidence.tar.gz": "chosen set survives",
+     "cnf-opus-dec16-noon/proofs/random3__200_12.cnf": "chosen set survives",
+     "cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz": "no answer survives",
+     "g22-01-aj5-witnesses/focus-sources.tar.gz": "chosen set survives"
+    }
+   },
+   "receipts": {
+    "chosen": {
+     "checked": true,
+     "link": "cnf-opus-dec16-noon/proof-audit.jsonl line 4",
+     "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py"
+    },
+    "midnight_replay": {
+     "evidence": "selected",
+     "link": "cnf-opus-dec26-midnight-review/replay.json receipt line 302",
+     "result": "accepted",
+     "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py"
+    }
+   },
+   "recovered_line": 302,
+   "recovered_roles_read_from": {
+    "cnf": {
+     "digest": "582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a",
+     "file": "cnf-opus-dec16-noon/paired-evidence.tar.gz",
+     "member": "s12__v7k23.cnf"
+    },
+    "rup": {
+     "digest": "995e7b26f9ff699fe882c689abdb0589d5cc024e431f22d0c1935d8b99bcd7b4",
+     "file": "cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz",
+     "member": "-"
+    }
+   },
+   "source": "582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a",
+   "timed": false,
+   "verdict": "UNSAT"
+  }
+ },
+ "task": "G26-06"
+}

@@ -48,7 +48,7 @@ Method:
 | a2e7b373… | D21-01 | 3 | selected, cert `e2cf3277…`, all roles from k20-21 | `ACCEPT` (v11) |
 | a2e7b373… | E21-01 k20-21 | 1 | alternative, cert `6506c192…`, all roles from D21-01 | `ACCEPT` (v11) |
 
-The other 39 omissions do not touch these four originals.
+Each of these four originals depends on a pair of deposits. For each original, 39 of the 41 single omissions leave both deposits in its pair present. The pair for 02894 differs from the pair for the other three originals.
 
 **No counterexample.** For all four originals, every one of the 41 single omissions leaves at least one complete checked set. The script asserts this for each omission. The four originals can be lost only by a double omission: both G22-02 files for 02894, or both D21-01 and k20-21 for the other three.
 

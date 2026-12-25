@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 25 at 16:00 · Recovering answers from backup copies
+
+The [afternoon review](opus-results/2026-12-25-afternoon-review.md) checked 199 of the 200 answers affected by the simulated loss of the K20-22 y2018 bundle using only D21-05 for input and witness bytes. The [receipts](../experiments/results/cnf-opus-dec25-afternoon-review/backup.json) include 198 selected sets and one alternate model for 02156. Only 02780 lacks both its input and certificate outside that bundle. The archive is intact.
+
+Adding D21-05 and G22-11 to the replay export costs 7,681,316 bytes. With all previous checks available, the worst single-deposit loss falls from 200 to 37 and 207 originals retain some answer after every single omission. The two remaining deposits protect two more combinations of original and missing file. The [guide](opus-results/2026-12-25-D25-08-replay-recovery-guide.md) lists the evidence required for replay and recovery.
+
+The total remains 312 checked originals (169 SAT, 143 UNSAT). All 215 historically timed inputs have a qualifying call with evidence identical to the selected set. For 213 the receipt itself names a qualifying call. The other two rely on separate runs. Of the 41 X251 misses, 22 remain unchecked (8 SAT, 14 UNSAT). The AS9 manifest supplies digests for all twelve intended inputs, including ten with historical successes. None has a deposited input in the 45-file comparison.
+
 ### December 25 at 12:00 · Replaying the portable evidence
 
 The [noon review](opus-results/2026-12-25-noon-review.md) replayed one checked set for each original from a 59-file export. All 169 SAT and 143 UNSAT answers passed. The [manifest](../experiments/results/c25-07-portable-manifest/manifest.json) names 41 deposits. If we omit one at a time, just two selected sets remain available in every scenario. Restoring the four other deposits raises that count to 204. Allowing all previously checked answers raises it to 207. With all files present coverage remains 312.

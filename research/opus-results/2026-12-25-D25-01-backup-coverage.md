@@ -55,7 +55,7 @@ All eight counts, and the noon review's per-file loss table for both lists, are 
   | D21-05 + G22-11 (± the other two) | 204 (116 / 88) | 207 (117 / 90) | 37 |
 
 - **200 versus 37.** The export's worst loss is the y2018 bundle: 200 originals (115 SAT, 85 UNSAT), the same for selected and any checked sets. In the archive the same omission costs 2 selected sets (02156, 02780) or 1 original under any checked set (02780). The worst loss then moves to paired-evidence: 37 in the archive against 38 in the export, the difference being random3__200_0.
-- **Other files whose loss shrinks with the archive:** the loose proofs and cnfs of random3__164_15, random3__200_2, 200_22 and 200_24. A single loss there costs 1 original in the export and 0 in the archive. The 02807 v7k25 model costs 1 selected set in both, but 0 originals in the archive once alternative sets count.
+- **Other files whose loss shrinks with the archive.** Both loose files have backups for `random3__164_15`, `random3__200_22` and `random3__200_24`. For `random3__200_2`, only the input gains a backup. Losing its proof still removes the answer. Losing the 02807 v7k25 model removes the selected set in both collections, but another model survives in the full archive.
 
 ## Controls (temporary copies only)
 

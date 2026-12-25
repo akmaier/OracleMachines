@@ -108,9 +108,12 @@ Here an answer *survives* if, after any one file is omitted, a checked set still
 | Files kept | Selected set survives every single omission | Any checked set | Worst single loss |
 |---|---|---|---|
 | Replay export (41 deposits) | 2 | 4 | 200 (K20-22 y2018 bundle) |
+| Replay with D21-05 and G22-11 (43 deposits) | 204 | 207 | 37 |
 | Archive (45 deposits) | 204 (116 SAT, 88 UNSAT) | 207 (117 SAT, 90 UNSAT) | 37 (Dec 16 paired-evidence) |
 
 - **Where the gain comes from.** D21-05 adds 198 selected sets, plus 02156 through an alternative set. G22-11 adds 4. G22-01 and the 02807 model add none.
+- **Keep the full archive for recovery.** The 43-deposit comparison assumes access to all checked receipts. The last two deposits protect two additional combinations of input and missing file. The 43-deposit comparison has 118 such losses and the full archive has 116. The count of distinct vulnerable inputs stays at 105.
+- **Complete D21-05 check.** The afternoon review replayed 199 answers from D21-05 alone, including the alternative model for 02156. Only 02780 lacked an answer after the simulated omission. The original bundle is still present.
 - **Single points of loss in the archive.** 02780's cnf and certificate exist only in the y2018 bundle. The paired-evidence file alone holds 37 SAT answers, and the G22-04 file alone holds 29 UNSAT answers.
 - **Restore test.** With the y2018 bundle deleted from a temporary recovery copy, D25-02 restored 00003 (SAT) and 00054 (UNSAT) from D21-05, and D25-04 restored 00051, 00134 and 02156 (by its alternative set). The unchanged checkers accepted all five.
 - **Missing-role controls.** 02780 is unavailable. A D21-05 copy with an altered cnf is refused by the digest check, and the checker rejects it.
@@ -124,9 +127,10 @@ The timing records are historical and unchanged. A replayed or restored answer e
 - **Qualifying positions:** 282 in all. 252 are supported by a verified set of the same run, producer tag and input. The other 30 (25 T19-23 and 5 K20-20 clean exits) have no supported set. No supported position records a clean exit ([C25-05](2026-12-25-C25-05-timing-inputs.md)).
 - **Selected sets and timing ([D25-06](2026-12-25-D25-06-timing-overlap.md)).** Every timed original has a supported position whose set equals its selected set. Six positions have a different own set: four K20-21 repeats and two S19-02 calls on 02583. Their timing stays with their own call.
 - **Pooled checker cost** is not attributed to individual calls.
+- **Receipt identity.** The selected receipt names a qualifying call for 213 of the 215 timed inputs. For 02582 and 02830, only separate runs with identical evidence qualify. Use the timing records for the qualifying runs.
 - **Outside the 312:**
   - **The 22 unchecked X251 misses** have no manifest entry and no deposited bytes ([D25-07](2026-12-25-D25-07-unverified-cases.md)).
-  - **The AS9 entries:** ten inputs with 60 certified calls. Their digests appear in the AS9 manifest, but no input or witness bytes are deposited. They get no replay credit.
+  - **AS9** lists twelve inputs. Ten account for 60 certified calls. The other two account for twelve timeouts. Neither the full nor the canonical digests locate an input in the 45 deposits. None of the twelve gets replay credit.
 
 ## 6. File digests
 

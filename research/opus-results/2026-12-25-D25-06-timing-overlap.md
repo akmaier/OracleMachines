@@ -12,12 +12,13 @@ Inputs, all pinned:
 - C25-05's clock classes.
 - The C25-07 selected sets.
 
-**Matching rule.** A position's *own* supported set is the verified record with the same run, producer tag and input digest, as in the noon review. Nothing is run, and no timing value is read or changed.
+**Matching rule.** A position's *own* supported set is the verified record with the same run, producer tag and input digest, as in the noon review. The imported noon audit reads historical timing fields and invokes the earlier model checks. No producer was rerun and no timing value was changed.
 
 ## Result per timed input
 
 - **All 215 timed inputs** (123 SAT, 92 UNSAT) have at least one supported position whose verified set is **byte-identical, role by role, to the manifest's selected set**.
 - **No timed input** has a selected set that differs from every one of its own supported sets.
+- The [afternoon review](2026-12-25-afternoon-review.md) also compared the receipt's run and producer tag. For 213 inputs the selected receipt identifies a qualifying call. For 02582 and 02830, the selected D17-02 calls exceeded ten seconds. Qualifying S19-02 calls used the same tags and had matching evidence.
 
 ## Result per position
 

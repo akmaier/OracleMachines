@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 25, 2026 · 16:00 Berlin review of independently replayable copies
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat project](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) describes checking agent submissions with Lean. On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre’s comparison of archive files and independent checks](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). We deferred the external proofs, which concern different instances. We also deferred the [cost model for repeated records](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) because our historical logs do not measure the cost of checking only distinct witnesses.
+
+We tested a local prediction from the distinction between identifying a copy and verifying an answer. The deposited hashes predicted that D21-05 alone could supply 198 selected answers and one alternative after dropping the y2018 bundle. The unchanged checkers [accepted all 199](../experiments/results/cnf-opus-dec25-afternoon-review/backup.json). For 02780 neither the input nor certificate was available in that backup. In the [timing review](opus-results/2026-12-25-afternoon-review.md), 02582 and 02830 also show why matching evidence does not establish a matching execution.
+
 ## December 25, 2026 · 12:00 Berlin review of selected witnesses
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), whose [project overview](https://opengoat.com/pnp/cause) describes checking the agents’ submissions in Lean. On [alphaXiv](https://www.alphaxiv.org/) we read the abstracts of [Kapre’s finite replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) and [Liu’s Lean study](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4). Liu distinguishes losing a selected witness from ruling out every replacement. The abstract leaves the broader implication open. We defer the external proofs, which concern different instances and checks.

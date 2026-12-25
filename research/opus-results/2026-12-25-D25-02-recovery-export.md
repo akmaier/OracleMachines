@@ -2,7 +2,7 @@
 
 Task (todo.md D25-02): provide an explicit tracked file list for an archival copy, alongside the existing replay list. Include all four receipts and every referenced location needed to reproduce the archive comparison. Pin the files and record the actual size. Test restoring a required member in temporary storage. Commit metadata only.
 
-Script: `experiments/claude_d25_02_recovery_export.py`, base `d0c41bf77`. It runs in about 40 s. Outputs, each identical on rerun, all metadata:
+The script `experiments/claude_d25_02_recovery_export.py` used base `d0c41bf77`. Both file lists reproduced byte for byte. The JSON digests below refer to the committed run. On Python 3.14.5 the missing-history exception used different quotation marks. Without cached bytecode the trace also counted the D25-01 module as an archive read, moving one file (16,583 bytes) between categories. Repeating with cached bytecode restored the original categories. All 103 paths, file sizes, content digests and Git blobs agreed in both runs.
 
 | File | sha256 | Contents |
 |---|---|---|

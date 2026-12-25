@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{e2ee4413}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{788b1adf}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25232,6 +25232,46 @@ attributing time requires the run and call as well.
 
 \href{https://github.com/akmaier/OracleMachines/blob/e2ee4413/research/opus-results/2026-12-25-afternoon-review.md}{Backup verification and timing review.}
 \href{https://github.com/akmaier/OracleMachines/tree/e2ee4413/experiments/results/cnf-opus-dec25-afternoon-review}{Replays from D21-05 and file comparisons.}
+
+\paragraph{What can we tell from one call per input?}
+We now select one qualifying call per original, preferring
+the call named in the receipt. Each chosen call has a matching
+archived record. The table counts only full file digests in
+the original log row, including the worker's final event.
+An abbreviated input name does not count as a full digest.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+File identified in the chosen call & SAT & UNSAT \\
+\midrule
+Model & 2 & 0 \\
+Certificate requiring a separate proof & 0 & 2 \\
+Input alone & 3 & 0 \\
+No full digest & 118 & 90 \\
+\midrule
+Total & 123 & 92 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only two chosen calls identify a complete witness. For the two
+certificates the separate proof digests come from later records.
+None of these 215 calls has a recorded exit code. The five clean
+exits elsewhere in the 282 rows identify their inputs in the
+final event. Those calls lack matching archived models.
+
+The timing table illustrates a second risk. Its total CPU column
+copies the field \texttt{total\_cpu}, present for nine chosen calls.
+Of the 206 blanks, 203 have a recorded sum under \texttt{total}.
+Only three rows provide the two component readings alone. All
+recorded sums agree with the components at the printed precision.
+This recovers the reported totals while leaving the 199 pooled
+checker readings subject to the same attribution limit.
+
+\href{https://github.com/akmaier/OracleMachines/blob/788b1adf/research/opus-results/2026-12-25-evening-review.md}{Review of the selected calls and backup checks.}
+\href{https://github.com/akmaier/OracleMachines/tree/788b1adf/experiments/results/cnf-opus-dec25-evening-review}{Comparison with the eight historical logs.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

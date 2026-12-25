@@ -1,0 +1,146 @@
+{
+ "cells_filled_from_another_source": {},
+ "controls": [
+  {
+   "control": "crossed receipt links 02582 / 02830",
+   "flagged": {
+    "02582": [
+     "receipt_call filled from the match position"
+    ],
+    "02830": [
+     "receipt_call filled from the match position"
+    ]
+   },
+   "rejected": {
+    "02582": [
+     "receipt_call '02582__v7k23t' is not the receipt's '02830__v7k23'",
+     "receipt input is not the row's source",
+     "receipt set is not the selected set",
+     "manifest receipt differs from the linked receipt"
+    ],
+    "02830": [
+     "receipt_call '02830__v7k23' is not the receipt's '02582__v7k23t'",
+     "receipt input is not the row's source",
+     "receipt set is not the selected set",
+     "manifest receipt differs from the linked receipt"
+    ]
+   }
+  },
+  {
+   "control": "crossed match positions and verified records 02582 / 02830",
+   "flagged": {
+    "02582": [
+     "match_tag filled from the receipt"
+    ],
+    "02830": [
+     "match_tag filled from the receipt"
+    ]
+   },
+   "rejected": {
+    "02582": [
+     "match_tag 02582__v7k23t is not the row's tag 02830__v7k23",
+     "position names original 02830, not 02582",
+     "verified record is S19-02/02830__v7k23, not S19-02/02582__v7k23t",
+     "verified record input or label differs",
+     "verified record set is not the selected set"
+    ],
+    "02830": [
+     "match_tag 02830__v7k23 is not the row's tag 02582__v7k23t",
+     "position names original 02582, not 02830",
+     "verified record is S19-02/02582__v7k23t, not S19-02/02830__v7k23",
+     "verified record input or label differs",
+     "verified record set is not the selected set"
+    ]
+   }
+  },
+  {
+   "control": "receipt run filled from the match run (02582, 02830)",
+   "flagged": {
+    "02582": [
+     "receipt_run filled from the match position"
+    ],
+    "02830": [
+     "receipt_run filled from the match position"
+    ]
+   },
+   "rejected": {
+    "02582": [
+     "receipt_run 'S19-02' is not the receipt's 'D17-02'"
+    ],
+    "02830": [
+     "receipt_run 'S19-02' is not the receipt's 'D17-02'"
+    ]
+   }
+  },
+  {
+   "control": "verified record index past the end ($.verified[252])",
+   "flagged": {},
+   "rejected": {
+    "02582": [
+     "verified record: index [252] out of range (252) in $.verified[252]"
+    ]
+   }
+  },
+  {
+   "control": "log line past the end",
+   "flagged": {},
+   "rejected": {
+    "02582": [
+     "position: line 39 out of range (38 lines) in s19-02-quiet/runs.jsonl"
+    ]
+   }
+  },
+  {
+   "control": "repeated tag 02583__v7k25 from a different run: verified record of S19-02 instead of D17-02",
+   "flagged": {},
+   "rejected": {
+    "02583": [
+     "verified record is S19-02/02583__v7k25, not D17-02/02583__v7k25"
+    ]
+   }
+  },
+  {
+   "control": "repeated tag 02583__v7k25: match_run changed to S19-02",
+   "flagged": {},
+   "rejected": {
+    "02583": [
+     "match_run S19-02 is not the log's run D17-02",
+     "verified record is D17-02/02583__v7k25, not S19-02/02583__v7k25"
+    ]
+   }
+  }
+ ],
+ "input_logged_at_position": 3,
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec23-evening-review/audit.json": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2",
+  "cnf-opus-dec23-noon-review/replay.json": "9bf9c56cde0ee556bb7c96faebd497a7224dc5cfebdc3f8b8d174bc8b0165b10",
+  "cnf-opus-dec25-evening-review/audit.json": "3edb6e4956ad2566d3043301f5765d11e04e85c2fb2b2c220744adb468cf1cd2",
+  "d25-02-recovery-export/recovery_export.json": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44",
+  "e25-05-timing-companion/companion.json": "a3ae9f58f044a3690b4427cbf0380ab5342138980d31a29aa365108e57a74e32",
+  "e25-05-timing-companion/timing_companion.csv": "00b463cd4ba026a816e16a610001266a1076937b6ce72be66f6c7eae0f227e58",
+  "f25-01-digest-columns/digest_columns.csv": "16b9fd0244442c2d73058acaa06f419838253bc359e434c1226c536ac645a07c"
+ },
+ "links_resolved": 645,
+ "receipt_differs_from_match": {
+  "02582": {
+   "match": "S19-02 02582__v7k23t",
+   "position": "s19-02-quiet/runs.jsonl line 6 $",
+   "receipt": "D17-02 02582__v7k23t"
+  },
+  "02830": {
+   "match": "S19-02 02830__v7k23",
+   "position": "s19-02-quiet/runs.jsonl line 21 $",
+   "receipt": "D17-02 02830__v7k23"
+  }
+ },
+ "receipt_set": {
+  "selected": 215
+ },
+ "receipt_vs_match": {
+  "same call": 213,
+  "same tag, other run": 2
+ },
+ "rows": 215,
+ "task": "F25-04"
+}

@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d41cc209}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{22364510}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25053,6 +25053,47 @@ the answers but supply no such timing.
 
 \href{https://github.com/akmaier/OracleMachines/blob/d41cc209/research/opus-results/2026-12-25-midnight-review.md}{Counting rules and limits.}
 \href{https://github.com/akmaier/OracleMachines/tree/d41cc209/experiments/results/cnf-opus-dec25-midnight-review}{Independent byte counts and checker readings.}
+
+\paragraph{Can a different answer survive the loss of a file?}
+For 215 inputs we compared two requirements. The first requires
+a complete file set associated with a qualifying call. The second
+also accepts an independently checked answer for the same input
+from another run. We considered each of the 45 deposits in the
+aggregate index missing in turn, without changing any files.
+The table counts an input as vulnerable if at least one such
+omission leaves it without the required evidence.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Evidence allowed & Vulnerable SAT & Vulnerable UNSAT & Survive all single omissions \\
+\midrule
+Matched timed sets & 9 & 8 & 198 \\
+Including other checked answers & 8 & 6 & 201 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We found the file locations by reading the uncompressed
+contents. A single missing deposit breaks a particular set
+exactly when it contains the only copy of a required file.
+For an input with several sets, the same omission must break
+every set to remove all its evidence.
+
+Among the 17 vulnerable inputs in the first row, the aggregate
+index and the December 14 review supplied six other distinct
+answers. Three models and three certificates passed the existing
+checkers. The alternatives protect three inputs against every
+single omission. Two more inputs retain an answer after losing
+a particular witness but still depend on a single source file.
+For \texttt{02871}, both models depend on the same deposit.
+These checks confer no timing credit on any alternative.
+The comparison is limited to the indexed deposits and does
+not cover simultaneous omissions.
+
+\href{https://github.com/akmaier/OracleMachines/blob/22364510/research/opus-results/2026-12-25-early-review.md}{Alternative answers and limits.}
+\href{https://github.com/akmaier/OracleMachines/tree/22364510/experiments/results/cnf-opus-dec25-early-review}{File locations and independent replays.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

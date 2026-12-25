@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{6b2714e1}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{e2ee4413}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25180,6 +25180,58 @@ These replays verify the answers without resolving the timing gap.
 
 \href{https://github.com/akmaier/OracleMachines/blob/6b2714e1/research/opus-results/2026-12-25-noon-review.md}{Portable replay and timing review.}
 \href{https://github.com/akmaier/OracleMachines/tree/6b2714e1/experiments/results/cnf-opus-dec25-noon-review}{Reproduction commands and omission counts.}
+
+\paragraph{Which copies account for the difference?}
+We compared all 16 ways to add a subset of the four excluded
+deposits. Two files account for the gain in protected inputs.
+Adding the D21-05 archive alone reduces the largest loss from
+200 to 38. Adding the G22-11 archive as well reduces it to 37.
+Together these files occupy 7,681,316 bytes. With the earlier
+receipts available, the resulting 43 deposits protect 204 selected
+sets and preserve some checked answer for 207 inputs under every
+single omission.
+
+The other two deposits still matter. With 43 deposits there
+are 118 pairs of an input and a missing deposit for which all
+checked answers become unavailable. With 45 deposits there are
+116. The extra copies protect one input file and supply one
+alternative model. Both originals still depend on another file.
+
+To check the largest loss directly, we read input and witness
+bytes from D21-05 alone for the 200 originals affected by
+omitting the 2018 bundle. The existing checkers accepted 114
+selected models and 84 selected UNSAT certificates. For
+\texttt{02156} a different model passed, bringing the total to
+199. Only \texttt{02780} had neither its input nor its certificate
+in any other deposit. These checks do not change the recorded
+times.
+
+\paragraph{Can the same evidence have different times?}
+All 215 timed inputs have a qualifying call with files matching
+the selected set. For 213 the receipt names such a call. For
+two UNSAT inputs the receipt names a slower call from an earlier
+run. The two runs used the same producer tags and have identical
+checked evidence. The table gives recorded worker and checker
+CPU seconds combined.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Producer tag & D17-02 receipt & S19-02 qualifying call \\
+\midrule
+\texttt{02582\_\_v7k23t} & 12.156 & 8.317 \\
+\texttt{02830\_\_v7k23} & 11.923 & 8.547 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ten-second comparison credits the S19-02 calls. Counting
+identical evidence once is appropriate for the archive, but
+attributing time requires the run and call as well.
+
+\href{https://github.com/akmaier/OracleMachines/blob/e2ee4413/research/opus-results/2026-12-25-afternoon-review.md}{Backup verification and timing review.}
+\href{https://github.com/akmaier/OracleMachines/tree/e2ee4413/experiments/results/cnf-opus-dec25-afternoon-review}{Replays from D21-05 and file comparisons.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

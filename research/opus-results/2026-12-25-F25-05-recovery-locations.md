@@ -88,7 +88,7 @@ The counts are asserted equal to the afternoon review's row for the 41 + 2 optio
 | `992c071e…` | `e21-01-timer-deposit/k20-21.tar.gz` | cnf + certificate `8c95fcfd…` + proof `7e133426…`, all in `d21-01-deposit/objects.tar.gz` | early review `$.checked_alternatives[2].checked` |
 | `a2e7b373…` | `e21-01-timer-deposit/k20-21.tar.gz` | cnf + certificate `6506c192…` + proof `ef9ffc61…`, all in `d21-01-deposit/objects.tar.gz` | early review `$.checked_alternatives[3].checked` |
 
-**What another answer changes.** It keeps the verdict but changes the witness. For 02582 the certificate changes, and for the two K20-21 originals both the certificate and the proof change. For 02156 the model changes. The selected (and timed) call's own witness is then no longer available.
+**What another answer changes.** It keeps the verdict but changes the witness. For 02582 and the two K20-21 originals, only the certificate changes. The K20-21 proofs `7e133426…` and `ef9ffc61…` are the selected proofs, read from D21-01. For 02156 the model changes. The selected (and timed) call's own witness is then no longer available (F25-07).
 
 ### No replacement (118)
 

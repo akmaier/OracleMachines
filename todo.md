@@ -29,7 +29,7 @@ The priority is to make the 312 archived answers reproducible from a clean check
 
 | ID | Assignment | Required evidence | Status |
 |---|---|---|---|
-| C25-01 | Close the gap in the offline index. | For the 14 unlisted paths and 11 digests in B25-03, supply a separate lookup table keyed by original digest, role and member path. Retain all aliases. Verify every byte against the deposited container and reject a wrong member. Keep I22-05 unchanged. | Ready |
+| C25-01 | Close the gap in the offline index. | For the 14 unlisted paths and 11 digests in B25-03, supply a separate lookup table keyed by original digest, role and member path. Retain all aliases. Verify every byte against the deposited container and reject a wrong member. Keep I22-05 unchanged. | In progress · 2026-12-25 · base `9a92a6948` · `experiments/claude_c25_01_unlisted_lookup.py` |
 | C25-02 | Check the 80 apparent duplicate copies. | Independently identify the 80 digests with multiple paths in a single deposit. Tabulate by deposit and role, including the three aliases of the 02582 certificate. Test a genuine second deposit as a control. | Ready |
 | C25-03 | Document recovery of the two largest single losses. | For each of the 37 and 29 affected originals list the exact source and witness members required from the missing deposit. Count unique uncompressed bytes by role. Verify the list against intact deposits without writing copies into Git. | Ready |
 | C25-04 | Validate the twelve standalone proof records. | Check which input and proof locations are independent. Using the three surviving pairs from other files, replay the original checker in isolation with the loose files excluded. Record the two proof-only dependencies and seven split dependencies explicitly. | Ready |

@@ -4,8 +4,8 @@ Task (todo.md A25-03): for the 70 input-row cases, give the call or enclosing-ro
 
 Script: `experiments/claude_a25_03_source_location.py`. Outputs, both identical on rerun:
 
-- `experiments/results/a25-03-source-location/locations.csv` (sha256 `a2ac1dce…`): one line per original (71);
-- `experiments/results/a25-03-source-location/locations.json` (sha256 `ea28e63e…`): every digest field, every indexed call and every enclosing row with its arms.
+- `experiments/results/a25-03-source-location/locations.csv` (sha256 `ea28e63e…`): one line per original (71);
+- `experiments/results/a25-03-source-location/locations.json` (sha256 `a2ac1dce…`): every digest field, every indexed call and every enclosing row with its arms.
 
 **Inputs, all read only and pinned:**
 

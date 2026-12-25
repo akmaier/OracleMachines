@@ -1,0 +1,178 @@
+{
+ "chosen": {
+  "correction": {
+   "filled: source field total, blank in E25-05": 203,
+   "no logged total: components only": 3,
+   "unchanged: total_cpu copied by E25-05": 9
+  },
+  "e25_05_blank": 206,
+  "pooled": 199,
+  "serial": 16,
+  "total_field": {
+   "components only": 3,
+   "total": 203,
+   "total_cpu": 9
+  }
+ },
+ "controls": [
+  {
+   "companion_rows_rejected": [
+    "00003"
+   ],
+   "control": "conflicting totals: total_cpu added beside total, 0.1 s apart",
+   "copy": "log",
+   "errors": [
+    "conflicting total fields total_cpu=0.788 and total=0.688 (values differ)",
+    "total_cpu 0.788 differs from cpu + checker_cpu = 0.688 by 0.100"
+   ],
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[149]"
+  },
+  {
+   "companion_rows_rejected": [
+    "4779d39ea2f2b052"
+   ],
+   "control": "missing component: checker_cpu removed from a row with a total",
+   "copy": "log",
+   "errors": [
+    "component checker_cpu missing",
+    "total 9.47 cannot be reconciled: a component is missing"
+   ],
+   "position": "k20-21-r1908-fresh/run.json $.rows[2]"
+  },
+  {
+   "control": "swapped run: 02582 credited to its D17-02 receipt run and tag",
+   "copy": "companion",
+   "errors": {
+    "02582": [
+     "run/tag D17-02/02582__v7k23t is not the log's S19-02/02582__v7k23t at match_position"
+    ]
+   }
+  },
+  {
+   "control": "swapped run: 02582 given its D17-02 receipt run's times",
+   "copy": "companion",
+   "errors": {
+    "02582": [
+     "clock_value '8.846' differs from the log '5.947'",
+     "checker_value '3.31' differs from the log '2.37'",
+     "total_value '12.156' differs from the log '8.317'",
+     "component_sum '12.156' differs from the log '8.317'"
+    ]
+   }
+  },
+  {
+   "control": "swapped run: 02582 and 02830 times crossed",
+   "copy": "companion",
+   "errors": {
+    "02582": [
+     "clock_value '7.12' differs from the log '5.947'",
+     "checker_value '1.427' differs from the log '2.37'",
+     "total_value '8.547' differs from the log '8.317'",
+     "component_sum '8.547' differs from the log '8.317'"
+    ],
+    "02830": [
+     "clock_value '5.947' differs from the log '7.12'",
+     "checker_value '2.37' differs from the log '1.427'",
+     "total_value '8.317' differs from the log '8.547'",
+     "component_sum '8.317' differs from the log '8.547'"
+    ]
+   }
+  },
+  {
+   "companion_rows_rejected": [
+    "00003"
+   ],
+   "control": "zero field: total printed as 0",
+   "copy": "log",
+   "errors": [
+    "total is 0, not a positive reading"
+   ],
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[149]"
+  },
+  {
+   "companion_rows_rejected": [
+    "02401"
+   ],
+   "control": "zero field: checker_cpu printed as 0.0",
+   "copy": "log",
+   "errors": [
+    "component checker_cpu is 0.0, not a positive reading"
+   ],
+   "position": "r19-02-low-load/runs.jsonl line 1 $"
+  },
+  {
+   "control": "zero field: empty total of a components-only row written as 0",
+   "copy": "companion",
+   "errors": {
+    "02401": [
+     "total_value '0' differs from the log ''"
+    ]
+   }
+  }
+ ],
+ "inputs": {
+  "c25-05-timing-inputs/timing_inputs.json": "2a49578c591a7be192d13ea6f1ec26cb8b58deb1aa79d4f8bd77ac12996d563d",
+  "cnf-opus-dec25-evening-review/audit.json": "3edb6e4956ad2566d3043301f5765d11e04e85c2fb2b2c220744adb468cf1cd2",
+  "d25-02-recovery-export/recovery_export.json": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44",
+  "e25-05-timing-companion/companion.json": "a3ae9f58f044a3690b4427cbf0380ab5342138980d31a29aa365108e57a74e32",
+  "e25-05-timing-companion/positions.csv": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc",
+  "e25-05-timing-companion/timing_companion.csv": "00b463cd4ba026a816e16a610001266a1076937b6ce72be66f6c7eae0f227e58",
+  "e25-06-exit-witness/fields.csv": "4fabb9d31d35fa527154bfa05bcee414d987d707ed05e2bec5fcc6feda3e6e78"
+ },
+ "log_sha256": {
+  "d17-01-ag1-repeats/runs.jsonl": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2",
+  "d17-02-budget/runs.jsonl": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56",
+  "k20-20-exit-records/runs.jsonl": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687",
+  "k20-21-r1908-fresh/run.json": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00",
+  "k20-22-replay-cpu/run.json": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886",
+  "r19-02-low-load/runs.jsonl": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6",
+  "s19-02-quiet/runs.jsonl": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4",
+  "t19-15-23/run.json": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518"
+ },
+ "positions": {
+  "differences_at_printed_precision": 0,
+  "other_cpu_fields": {
+   "ag1_cpu": 37,
+   "emission_cpu": 37,
+   "inprocess_verify_cpu": 37,
+   "solve_cpu": 37
+  },
+  "pooled": 199,
+  "total_field": {
+   "components only": 34,
+   "total": 211,
+   "total_cpu": 37
+  },
+  "total_precision": {
+   "total, 1 places": 5,
+   "total, 2 places": 22,
+   "total, 3 places": 184,
+   "total_cpu, 1 places": 2,
+   "total_cpu, 2 places": 2,
+   "total_cpu, 3 places": 33
+  },
+  "zero_other_fields": [
+   {
+    "fields": {
+     "emission_cpu": "0.0"
+    },
+    "position": "s19-02-quiet/runs.jsonl line 37 $"
+   }
+  ]
+ },
+ "receipt_runs_not_credited": {
+  "02582": {
+   "companion_total": "8.317",
+   "credited_s19_02_total_cpu": "8.317",
+   "d17_02_total_cpu": "12.156",
+   "tag": "02582__v7k23t"
+  },
+  "02830": {
+   "companion_total": "8.547",
+   "credited_s19_02_total_cpu": "8.547",
+   "d17_02_total_cpu": "11.923",
+   "tag": "02830__v7k23"
+  }
+ },
+ "task": "F25-02"
+}

@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{22364510}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{c62e9170}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25094,6 +25094,44 @@ not cover simultaneous omissions.
 
 \href{https://github.com/akmaier/OracleMachines/blob/22364510/research/opus-results/2026-12-25-early-review.md}{Alternative answers and limits.}
 \href{https://github.com/akmaier/OracleMachines/tree/22364510/experiments/results/cnf-opus-dec25-early-review}{File locations and independent replays.}
+
+\paragraph{How many answers depend on a single deposit?}
+We extended the comparison to all 312 originals with checked
+answers. The 324 checks in the archive replay used 316 distinct
+sets of input and witness files. Including the matched timed
+sets and the six alternatives brings the union to 326 sets.
+We held the verdicts fixed and asked whether the bytes of a
+complete checked set would remain available for each original.
+
+Of the 694 distinct file digests read in the replay, 545 occur
+at several paths. Only 465 occur in several deposits. For
+example, the December 14 archive holds three copies of the
+same certificate for \texttt{02582} under different names.
+Losing that archive removes all three copies.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Historical timing & Inputs & At risk SAT & At risk UNSAT & Survive all single omissions \\
+\midrule
+Qualifying & 215 & 8 & 6 & 201 \\
+Other & 97 & 44 & 47 & 6 \\
+All & 312 & 52 & 53 & 207 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across the 45 separate omissions, 105 originals lose their last
+checked answer at least once. For 94 originals exactly one file
+is critical. For the other 11, losing either of two files breaks
+every checked set. The largest loss from any one omission is
+37 SAT answers in the December 16 paired archive. The largest
+UNSAT loss is 29 in the K20-13 bundle. All deposits remain
+intact and the historical coverage counts are unchanged.
+
+\href{https://github.com/akmaier/OracleMachines/blob/c62e9170/research/opus-results/2026-12-25-morning-review.md}{Archive review and reproduction instructions.}
+\href{https://github.com/akmaier/OracleMachines/tree/c62e9170/experiments/results/cnf-opus-dec25-morning-review}{Critical files by original and role.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

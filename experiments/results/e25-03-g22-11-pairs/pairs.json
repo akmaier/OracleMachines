@@ -1,0 +1,429 @@
+{
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec16-noon/proof-audit.jsonl": "77f95361f69e1fdc68c1e1a41f26cb3a5998fe68149f85232781b5fd7c285379",
+  "cnf-opus-dec16-noon/proof-checks.json": "cfab529b5865229e5e0388120e864bced1ff0653b9bede5e335aaed59d2ce249",
+  "cnf-opus-dec24-noon-review/extra.json": "eaa4888b4ac3bcce80fce6e2d054d5bef4968d775ea22c96534253473a699574",
+  "d25-01-backup-coverage/coverage.json": "19bdcc5e663388e788b9ca38433b0242e1aed45385308df92a6c7eab07aa8de1",
+  "e25-01-backup-index/deposits.tsv": "d3aab72afce415fc1dcda1f47379a6d9f601abf342d4e3aa10635fce8c9fdf82",
+  "e25-01-backup-index/members.tsv": "9ea227530fc054add161b22e2a8758324b04fbf0a2bff939d85e6d574e55e483",
+  "e25-02-extra-losses/extra_losses.json": "01a23740aea05890e858bf95a72f04f6849d606ea3b04b82554eeb8f7615c089"
+ },
+ "originals": {
+  "random3__164_15": {
+   "damaged_copy": {
+    "change": "proof cut to its first 4532 of 9065 lemmas, then the empty clause",
+    "changed_role_sha256": {
+     "rup": "abb42b345f3b42ca0fe607ab1d58a576e03fc5f557a96136fe2e5f74f6274564"
+    },
+    "digest_check": "differs from the manifest role digest",
+    "error": "AssertionError",
+    "failed_check": "assert hashlib.sha256(proof).hexdigest()==row['proof_sha256']",
+    "rc": 1,
+    "result": "not accepted",
+    "with_matching_row_copy": {
+     "error": "AssertionError",
+     "failed_check": "assert check_rup(formula,lines)[0]",
+     "rc": 1,
+     "result": "not accepted"
+    }
+   },
+   "existing_record": {
+    "check_record": "experiments/results/cnf-opus-dec16-noon/proof-checks.json $[id=random3__164_15]",
+    "receipt": "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl line 9",
+    "recorded": {
+     "bare_empty_rejected": true,
+     "positive": true,
+     "sat_control_rejected": true,
+     "sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061"
+    }
+   },
+   "locations": {
+    "cnf": [
+     {
+      "content_sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf",
+      "member": "-",
+      "stored_bytes": 8884,
+      "stored_gzip": false,
+      "stored_sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061"
+     },
+     {
+      "content_sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+      "stored_bytes": 8884,
+      "stored_gzip": false,
+      "stored_sha256": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061"
+     }
+    ],
+    "rup": [
+     {
+      "content_sha256": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz",
+      "member": "-",
+      "stored_bytes": 138661,
+      "stored_gzip": true,
+      "stored_sha256": "c3478c5a6575f8fe36d39caad442c611d0338e85ba3f05b02704b910262e4b8e"
+     },
+     {
+      "content_sha256": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c",
+      "stored_bytes": 496855,
+      "stored_gzip": false,
+      "stored_sha256": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c"
+     }
+    ]
+   },
+   "primary_files_excluded": [
+    "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf",
+    "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz"
+   ],
+   "replay": {
+    "output": [
+     "{\"id\": \"random3__164_15\", \"sha256\": \"89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061\", \"positive\": true, \"sat_control_rejected\": true, \"bare_empty_rejected\": true}"
+    ],
+    "rc": 0,
+    "result": "accepted"
+   },
+   "resolved_from": {
+    "cnf": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061"
+    },
+    "rup": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c"
+    }
+   },
+   "roles": {
+    "cnf": "89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+    "rup": "f94e418f94f32c65ceceb838510c7ee8f0057c96cb73eba2c845f25b16cb733c"
+   },
+   "verdict": "UNSAT",
+   "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+   "without_g22_11": "no holder for cnf, rup"
+  },
+  "random3__200_0": {
+   "damaged_copy": {
+    "change": "model without its first true variable (2)",
+    "changed_role_sha256": {
+     "model.json": "cea7e063bc91ff1343af8e09ae69a5196a1e2e21903ec6fc6d01ec971f05e2f4"
+    },
+    "digest_check": "differs from the manifest role digest",
+    "output": [
+     "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"clause 213 falsified\", \"cpu\": \"(not kept)\"}",
+     "{\"total\": 1, \"failed\": 1}"
+    ],
+    "rc": 1,
+    "result": "not accepted"
+   },
+   "existing_record": {
+    "receipt": "experiments/results/cnf-opus-dec24-noon-review/extra.json $[16]",
+    "recorded": {
+     "call": "s00__v7k22.model.json",
+     "label": "SAT",
+     "logged": null,
+     "run": "cnf-opus-dec16-noon",
+     "verifier": "verify_model.py"
+    }
+   },
+   "locations": {
+    "cnf": [
+     {
+      "content_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+      "member": "s00__v7k22.cnf",
+      "stored_bytes": 11798,
+      "stored_gzip": false,
+      "stored_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260"
+     },
+     {
+      "content_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+      "member": "s00__v7k23.cnf",
+      "stored_bytes": 11798,
+      "stored_gzip": false,
+      "stored_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260"
+     },
+     {
+      "content_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+      "stored_bytes": 11798,
+      "stored_gzip": false,
+      "stored_sha256": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260"
+     }
+    ],
+    "model.json": [
+     {
+      "content_sha256": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+      "member": "s00__v7k22.model.json",
+      "stored_bytes": 568,
+      "stored_gzip": false,
+      "stored_sha256": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73"
+     },
+     {
+      "content_sha256": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+      "member": "s00__v7k23.model.json",
+      "stored_bytes": 568,
+      "stored_gzip": false,
+      "stored_sha256": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73"
+     },
+     {
+      "content_sha256": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73",
+      "stored_bytes": 568,
+      "stored_gzip": false,
+      "stored_sha256": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73"
+     }
+    ]
+   },
+   "primary_files_excluded": [
+    "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz"
+   ],
+   "replay": {
+    "output": [
+     "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"}",
+     "{\"total\": 1, \"failed\": 0}"
+    ],
+    "rc": 0,
+    "result": "accepted"
+   },
+   "resolved_from": {
+    "cnf": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260"
+    },
+    "model.json": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73"
+    }
+   },
+   "roles": {
+    "cnf": "66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+    "model.json": "b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73"
+   },
+   "verdict": "SAT",
+   "verifier": "verifier/verify_model.py",
+   "without_g22_11": "no holder for cnf, model.json"
+  },
+  "random3__200_22": {
+   "damaged_copy": {
+    "change": "proof cut to its first 12430 of 24860 lemmas, then the empty clause",
+    "changed_role_sha256": {
+     "rup": "547f25df1999da9bd009908ac6027f4933a8f312b836dc85d04d6dc017f554b2"
+    },
+    "digest_check": "differs from the manifest role digest",
+    "error": "AssertionError",
+    "failed_check": "assert hashlib.sha256(proof).hexdigest()==row['proof_sha256']",
+    "rc": 1,
+    "result": "not accepted",
+    "with_matching_row_copy": {
+     "error": "AssertionError",
+     "failed_check": "assert check_rup(formula,lines)[0]",
+     "rc": 1,
+     "result": "not accepted"
+    }
+   },
+   "existing_record": {
+    "check_record": "experiments/results/cnf-opus-dec16-noon/proof-checks.json $[id=random3__200_22]",
+    "receipt": "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl line 10",
+    "recorded": {
+     "bare_empty_rejected": true,
+     "positive": true,
+     "sat_control_rejected": true,
+     "sha256": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4"
+    }
+   },
+   "locations": {
+    "cnf": [
+     {
+      "content_sha256": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.cnf",
+      "member": "-",
+      "stored_bytes": 11901,
+      "stored_gzip": false,
+      "stored_sha256": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4"
+     },
+     {
+      "content_sha256": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4",
+      "stored_bytes": 11901,
+      "stored_gzip": false,
+      "stored_sha256": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4"
+     }
+    ],
+    "rup": [
+     {
+      "content_sha256": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.rup.gz",
+      "member": "-",
+      "stored_bytes": 429073,
+      "stored_gzip": true,
+      "stored_sha256": "a842fac61208872ed28e9cdf133e2f6ac5aa08b7e84eee8b2672e9629e543b02"
+     },
+     {
+      "content_sha256": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310",
+      "stored_bytes": 1592985,
+      "stored_gzip": false,
+      "stored_sha256": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310"
+     }
+    ]
+   },
+   "primary_files_excluded": [
+    "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.cnf",
+    "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.rup.gz"
+   ],
+   "replay": {
+    "output": [
+     "{\"id\": \"random3__200_22\", \"sha256\": \"42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4\", \"positive\": true, \"sat_control_rejected\": true, \"bare_empty_rejected\": true}"
+    ],
+    "rc": 0,
+    "result": "accepted"
+   },
+   "resolved_from": {
+    "cnf": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4"
+    },
+    "rup": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310"
+    }
+   },
+   "roles": {
+    "cnf": "42e9833b029e81c3b7dcf37f02797df185868338c56ccc5bd67618db0773e0a4",
+    "rup": "8460e1108a6335f6393b8fe46cb44677a8e94da42f4cd107925f5b8e03ae2310"
+   },
+   "verdict": "UNSAT",
+   "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+   "without_g22_11": "no holder for cnf, rup"
+  },
+  "random3__200_24": {
+   "damaged_copy": {
+    "change": "proof cut to its first 12592 of 25184 lemmas, then the empty clause",
+    "changed_role_sha256": {
+     "rup": "016618ad2968b7d70ebb1d84e8f0443d84f3e46197c290ad1c5b58cfb36f900a"
+    },
+    "digest_check": "differs from the manifest role digest",
+    "error": "AssertionError",
+    "failed_check": "assert hashlib.sha256(proof).hexdigest()==row['proof_sha256']",
+    "rc": 1,
+    "result": "not accepted",
+    "with_matching_row_copy": {
+     "error": "AssertionError",
+     "failed_check": "assert check_rup(formula,lines)[0]",
+     "rc": 1,
+     "result": "not accepted"
+    }
+   },
+   "existing_record": {
+    "check_record": "experiments/results/cnf-opus-dec16-noon/proof-checks.json $[id=random3__200_24]",
+    "receipt": "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl line 12",
+    "recorded": {
+     "bare_empty_rejected": true,
+     "positive": true,
+     "sat_control_rejected": true,
+     "sha256": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191"
+    }
+   },
+   "locations": {
+    "cnf": [
+     {
+      "content_sha256": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.cnf",
+      "member": "-",
+      "stored_bytes": 11765,
+      "stored_gzip": false,
+      "stored_sha256": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191"
+     },
+     {
+      "content_sha256": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191",
+      "stored_bytes": 11765,
+      "stored_gzip": false,
+      "stored_sha256": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191"
+     }
+    ],
+    "rup": [
+     {
+      "content_sha256": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8",
+      "deposit": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.rup.gz",
+      "member": "-",
+      "stored_bytes": 451329,
+      "stored_gzip": true,
+      "stored_sha256": "7c113f5a3ee6307c0a16154a63bcff525f2d2cf771b653bce08546292f30fb20"
+     },
+     {
+      "content_sha256": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8",
+      "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+      "member": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8",
+      "stored_bytes": 1618506,
+      "stored_gzip": false,
+      "stored_sha256": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8"
+     }
+    ]
+   },
+   "primary_files_excluded": [
+    "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.cnf",
+    "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.rup.gz"
+   ],
+   "replay": {
+    "output": [
+     "{\"id\": \"random3__200_24\", \"sha256\": \"fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191\", \"positive\": true, \"sat_control_rejected\": true, \"bare_empty_rejected\": true}"
+    ],
+    "rc": 0,
+    "result": "accepted"
+   },
+   "resolved_from": {
+    "cnf": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191"
+    },
+    "rup": {
+     "deposit": "experiments/results/g22-11-aj5-replication/bundles.tar.gz",
+     "member": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8"
+    }
+   },
+   "roles": {
+    "cnf": "fed7185d91f0bfada8012da3056dc0d35a3589dc937a26dcebb865ec2ebae191",
+    "rup": "a26c3dd53d450d3675d832cd7ebabc142e2d76cd17a983dd7ecbbaddf657e1e8"
+   },
+   "verdict": "UNSAT",
+   "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+   "without_g22_11": "no holder for cnf, rup"
+  }
+ },
+ "summary": {
+  "accepted": [
+   "random3__164_15",
+   "random3__200_0",
+   "random3__200_22",
+   "random3__200_24"
+  ],
+  "damaged_not_accepted": [
+   "random3__164_15",
+   "random3__200_0",
+   "random3__200_22",
+   "random3__200_24"
+  ],
+  "proofs_with_checker_controls": [
+   "random3__164_15",
+   "random3__200_22",
+   "random3__200_24"
+  ],
+  "sat_models": [
+   "random3__200_0"
+  ]
+ },
+ "task": "E25-03"
+}

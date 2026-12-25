@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{c62e9170}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{6b2714e1}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25132,6 +25132,54 @@ intact and the historical coverage counts are unchanged.
 
 \href{https://github.com/akmaier/OracleMachines/blob/c62e9170/research/opus-results/2026-12-25-morning-review.md}{Archive review and reproduction instructions.}
 \href{https://github.com/akmaier/OracleMachines/tree/c62e9170/experiments/results/cnf-opus-dec25-morning-review}{Critical files by original and role.}
+
+\paragraph{What does a portable replay establish?}
+To check one answer per original, we exported 59 tracked files
+from the repository. The export contains 41 of the 45 deposits,
+the manifest and companion table, four receipt files and twelve
+files for the checkers and their imports. It occupies 46,085,283
+bytes before packing. On Python 3.13.13 and 3.14.5 the checkers accepted
+169 assignments, 131 certificates and 12 standalone proofs.
+Both certificates from timed-out calls passed. Neither receives
+timing credit.
+
+The export leaves out copies that matter for recovery. We
+repeated the single-deposit comparison, varying both the files
+available and the choice of evidence. Each entry below counts
+originals that retain a complete set under every single omission
+from the indicated collection. The last column gives the largest
+loss of answers from one omission when any checked set is allowed.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Deposits & Selected set survives & Some checked set survives & Largest loss \\
+\midrule
+Export (41) & 2 & 4 & 200 \\
+Archive (45) & 204 & 207 & 37 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the export, omitting the K20-22 bundle for the 2018 inputs
+removes the evidence for 200 answers. Keeping the same selected
+sets while restoring four deposits raises the number of inputs
+protected against every single omission from 2 to 204. Allowing
+other checked sets then adds three. The full archive therefore
+has value even when the smaller export suffices for replay.
+
+We also checked whether a qualifying timing record identifies
+a matching witness and records a clean worker exit. We used the
+input digest, run and producer tag to associate a record with
+an archived witness. All 252 matched records lack a worker exit
+code. The five recorded clean exits occur among the 30 unmatched
+records. The same five inputs have separate matched records.
+Missing exit information leaves the process outcome unknown.
+These replays verify the answers without resolving the timing gap.
+
+\href{https://github.com/akmaier/OracleMachines/blob/6b2714e1/research/opus-results/2026-12-25-noon-review.md}{Portable replay and timing review.}
+\href{https://github.com/akmaier/OracleMachines/tree/6b2714e1/experiments/results/cnf-opus-dec25-noon-review}{Reproduction commands and omission counts.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

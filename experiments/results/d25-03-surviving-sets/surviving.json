@@ -1,0 +1,655 @@
+{
+ "controls": {
+  "absent role: 992c071e\u2026 D21-01 set without its proof file": {
+   "output": "FileNotFoundError: [Errno 2] No such file or directory: '992c071e4b8fe218.rup'",
+   "rc": 1,
+   "result": "unavailable"
+  },
+  "swapped source: 992c071e\u2026 D21-01 certificate with the cnf of a2e7b373\u2026": {
+   "output": "REJECT: cnf hash mismatch",
+   "rc": 1,
+   "result": "not accepted"
+  }
+ },
+ "export_deposits": 41,
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec25-early-review/audit.json": "48751580c9e983c6482b01a4b9de22b80b41e8914d50cd68e6d7b11638f086b6",
+  "cnf-opus-dec25-morning-review/audit.json": "0606b3885fadbd470e862bbffcf0fdd932384edbff54389b97990a59699ab111",
+  "cnf-opus-dec25-morning-review/audit.py": "c2c0a0b6a6ddcc9173ce205889e3cc16f1333e20d52ff4df8ea7e3966943d770",
+  "d25-01-backup-coverage/coverage.json": "19bdcc5e663388e788b9ca38433b0242e1aed45385308df92a6c7eab07aa8de1"
+ },
+ "originals": {
+  "02894": {
+   "checked_sets": 1,
+   "deposits_holding_a_role": [
+    "g22-02-unlinked-successes/leftovers.tar.gz",
+    "g22-02-unlinked-successes/successes.tar.gz"
+   ],
+   "replays": [
+    {
+     "copy": "other copy",
+     "output": "ACCEPT",
+     "rc": 0,
+     "read_from": {
+      "cert.json": "g22-02-unlinked-successes/leftovers.tar.gz!a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637",
+      "cnf": "g22-02-unlinked-successes/leftovers.tar.gz!afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db"
+     },
+     "result": "accepted",
+     "set": "selected",
+     "verifier": "verifier/verify_certificate_v11.py"
+    },
+    {
+     "copy": "manifest location",
+     "output": "ACCEPT",
+     "rc": 0,
+     "read_from": {
+      "cert.json": "g22-02-unlinked-successes/successes.tar.gz!a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637",
+      "cnf": "g22-02-unlinked-successes/successes.tar.gz!afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db"
+     },
+     "result": "accepted",
+     "set": "selected",
+     "verifier": "verifier/verify_certificate_v11.py"
+    }
+   ],
+   "selected_survives_every_single_omission": true,
+   "sets": [
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "g22-02-unlinked-successes/leftovers.tar.gz",
+         "member": "a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "g22-02-unlinked-successes/successes.tar.gz",
+         "member": "a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "g22-02-unlinked-successes/leftovers.tar.gz",
+         "member": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "g22-02-unlinked-successes/successes.tar.gz",
+         "member": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db"
+      }
+     },
+     "selected": true,
+     "verifier": "verify_certificate_v11.py",
+     "verifier_source": "C25-07 manifest (selected set)"
+    }
+   ],
+   "sets_left_by_omission": {
+    "g22-02-unlinked-successes/leftovers.tar.gz": 1,
+    "g22-02-unlinked-successes/successes.tar.gz": 1
+   },
+   "smallest_sets_left_by_any_single_omission": 1,
+   "source": "afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db",
+   "verdict": "UNSAT"
+  },
+  "4779d39ea2f2b052": {
+   "checked_sets": 1,
+   "deposits_holding_a_role": [
+    "d21-01-deposit/objects.tar.gz",
+    "e21-01-timer-deposit/k20-21.tar.gz"
+   ],
+   "replays": [
+    {
+     "copy": "other copy",
+     "output": "{\"total\": 1, \"failed\": 0}",
+     "rc": 0,
+     "read_from": {
+      "cnf": "d21-01-deposit/objects.tar.gz!4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+      "model.json": "d21-01-deposit/objects.tar.gz!f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722"
+     },
+     "result": "accepted",
+     "set": "selected",
+     "verifier": "verifier/verify_model.py"
+    },
+    {
+     "copy": "manifest location",
+     "output": "{\"total\": 1, \"failed\": 0}",
+     "rc": 0,
+     "read_from": {
+      "cnf": "e21-01-timer-deposit/k20-21.tar.gz!4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+      "model.json": "e21-01-timer-deposit/k20-21.tar.gz!f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722"
+     },
+     "result": "accepted",
+     "set": "selected",
+     "verifier": "verifier/verify_model.py"
+    }
+   ],
+   "selected_survives_every_single_omission": true,
+   "sets": [
+    {
+     "roles": {
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6"
+      },
+      "model.json": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722"
+      }
+     },
+     "selected": true,
+     "verifier": "verify_model.py",
+     "verifier_source": "C25-07 manifest (selected set)"
+    }
+   ],
+   "sets_left_by_omission": {
+    "d21-01-deposit/objects.tar.gz": 1,
+    "e21-01-timer-deposit/k20-21.tar.gz": 1
+   },
+   "smallest_sets_left_by_any_single_omission": 1,
+   "source": "4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+   "verdict": "SAT"
+  },
+  "992c071e4b8fe218": {
+   "checked_sets": 4,
+   "deposits_holding_a_role": [
+    "d21-01-deposit/objects.tar.gz",
+    "e21-01-timer-deposit/k20-21.tar.gz"
+   ],
+   "replays": [
+    {
+     "certificate": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+     "omitted": "d21-01-deposit/objects.tar.gz",
+     "output": "ACCEPT",
+     "rc": 0,
+     "read_from": {
+      "cert.json": "e21-01-timer-deposit/k20-21.tar.gz!1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+      "cnf": "e21-01-timer-deposit/k20-21.tar.gz!992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+      "rup": "e21-01-timer-deposit/k20-21.tar.gz!7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+     },
+     "result": "accepted",
+     "set": "selected",
+     "verifier": "verifier/verify_certificate_v11.py"
+    },
+    {
+     "certificate": "8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e",
+     "omitted": "e21-01-timer-deposit/k20-21.tar.gz",
+     "output": "ACCEPT",
+     "rc": 0,
+     "read_from": {
+      "cert.json": "d21-01-deposit/objects.tar.gz!8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e",
+      "cnf": "d21-01-deposit/objects.tar.gz!992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+      "rup": "d21-01-deposit/objects.tar.gz!7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+     },
+     "result": "accepted",
+     "set": "alternative",
+     "verifier": "verifier/verify_certificate_v11.py"
+    }
+   ],
+   "selected_survives_every_single_omission": false,
+   "sets": [
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+      }
+     },
+     "selected": true,
+     "verifier": "verify_certificate_v11.py",
+     "verifier_source": "C25-07 manifest (selected set)"
+    },
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "6e9b68e88eea128f716d8f1e2b7da58d11350ba62e307c39a8535f0e59a1f219",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "6e9b68e88eea128f716d8f1e2b7da58d11350ba62e307c39a8535f0e59a1f219"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+      }
+     },
+     "selected": false,
+     "verifier": null,
+     "verifier_source": "other checked set (not replayed here)"
+    },
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+      }
+     },
+     "selected": false,
+     "verifier": "verify_certificate_v11.py",
+     "verifier_source": "Dec 25 early review checked_alternatives"
+    },
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "d171a0bba21e96a501c007b906592da1be6d0a1f24f3470a5e2f67e18a228635",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "d171a0bba21e96a501c007b906592da1be6d0a1f24f3470a5e2f67e18a228635"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+      }
+     },
+     "selected": false,
+     "verifier": null,
+     "verifier_source": "other checked set (not replayed here)"
+    }
+   ],
+   "sets_left_by_omission": {
+    "d21-01-deposit/objects.tar.gz": 3,
+    "e21-01-timer-deposit/k20-21.tar.gz": 1
+   },
+   "smallest_sets_left_by_any_single_omission": 1,
+   "source": "992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+   "verdict": "UNSAT"
+  },
+  "a2e7b37318bada8d": {
+   "checked_sets": 4,
+   "deposits_holding_a_role": [
+    "d21-01-deposit/objects.tar.gz",
+    "e21-01-timer-deposit/k20-21.tar.gz"
+   ],
+   "replays": [
+    {
+     "certificate": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+     "omitted": "d21-01-deposit/objects.tar.gz",
+     "output": "ACCEPT",
+     "rc": 0,
+     "read_from": {
+      "cert.json": "e21-01-timer-deposit/k20-21.tar.gz!e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+      "cnf": "e21-01-timer-deposit/k20-21.tar.gz!a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+      "rup": "e21-01-timer-deposit/k20-21.tar.gz!ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+     },
+     "result": "accepted",
+     "set": "selected",
+     "verifier": "verifier/verify_certificate_v11.py"
+    },
+    {
+     "certificate": "6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c",
+     "omitted": "e21-01-timer-deposit/k20-21.tar.gz",
+     "output": "ACCEPT",
+     "rc": 0,
+     "read_from": {
+      "cert.json": "d21-01-deposit/objects.tar.gz!6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c",
+      "cnf": "d21-01-deposit/objects.tar.gz!a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+      "rup": "d21-01-deposit/objects.tar.gz!ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+     },
+     "result": "accepted",
+     "set": "alternative",
+     "verifier": "verifier/verify_certificate_v11.py"
+    }
+   ],
+   "selected_survives_every_single_omission": false,
+   "sets": [
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "1ad82a09f40a5675f4789973ffbb9c0ed498ff845d7b6961326af17014702007",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "1ad82a09f40a5675f4789973ffbb9c0ed498ff845d7b6961326af17014702007"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+      }
+     },
+     "selected": false,
+     "verifier": null,
+     "verifier_source": "other checked set (not replayed here)"
+    },
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "6506c192cb10dd3d99289135149702dafc6e9d1e693115f13e4ffbf3b5c46d4c"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+      }
+     },
+     "selected": false,
+     "verifier": "verify_certificate_v11.py",
+     "verifier_source": "Dec 25 early review checked_alternatives"
+    },
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "e2cf32776b6461fb8904772da142297ea8d51b7f51ae243fb8d4e1b266839966"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+      }
+     },
+     "selected": true,
+     "verifier": "verify_certificate_v11.py",
+     "verifier_source": "C25-07 manifest (selected set)"
+    },
+    {
+     "roles": {
+      "cert.json": {
+       "copies": [
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "fd32965fb91f4ceb07433cd7bd36c9b6499816aa089bbde1ac0affe7611374cf",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "fd32965fb91f4ceb07433cd7bd36c9b6499816aa089bbde1ac0affe7611374cf"
+      },
+      "cnf": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1"
+      },
+      "rup": {
+       "copies": [
+        {
+         "deposit": "d21-01-deposit/objects.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        },
+        {
+         "deposit": "e21-01-timer-deposit/k20-21.tar.gz",
+         "member": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790",
+         "stored_gzip": false
+        }
+       ],
+       "sha256": "ef9ffc613bf019882cf1ed8f3b426c27c4dbb3afd6df386cd8a32e8307e77790"
+      }
+     },
+     "selected": false,
+     "verifier": null,
+     "verifier_source": "other checked set (not replayed here)"
+    }
+   ],
+   "sets_left_by_omission": {
+    "d21-01-deposit/objects.tar.gz": 3,
+    "e21-01-timer-deposit/k20-21.tar.gz": 1
+   },
+   "smallest_sets_left_by_any_single_omission": 1,
+   "source": "a2e7b37318bada8d810bfe3e6d707013fc7658146d25aa34e01b824877dbd0a1",
+   "verdict": "UNSAT"
+  }
+ },
+ "task": "D25-03"
+}

@@ -1,0 +1,268 @@
+{
+ "bytes": "every nominated location equals members.tsv (stored size, stored sha256) and the role digest",
+ "checkers": {
+  "experiments/results/cnf-opus-dec16-noon/check_saved.py": "e160e7bd83b9f9f8598eb77219816e59ce3075c409e4e37911b40d1a402a8e34",
+  "verifier/verify_certificate_v11.py": "ad4b7c15670109a7912c0b840f4e15a4872712d86848551ccc5b294c678ca52b",
+  "verifier/verify_certificate_v4.py": "b01d51eba0d477ff42b8f36e87ee9dc6912a14c61033127d8f2beb39cd3a4e09",
+  "verifier/verify_model.py": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+ },
+ "e25_02_module": "fada6f6c3276b9be475917b589bf2aa0f8f3025c4c1ed2b2a25f3b974259887f",
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec16-noon/proof-audit.jsonl": "77f95361f69e1fdc68c1e1a41f26cb3a5998fe68149f85232781b5fd7c285379",
+  "cnf-opus-dec23-noon-review/replay.json": "9bf9c56cde0ee556bb7c96faebd497a7224dc5cfebdc3f8b8d174bc8b0165b10",
+  "cnf-opus-dec24-noon-review/extra.json": "eaa4888b4ac3bcce80fce6e2d054d5bef4968d775ea22c96534253473a699574",
+  "cnf-opus-dec25-early-review/audit.json": "48751580c9e983c6482b01a4b9de22b80b41e8914d50cd68e6d7b11638f086b6",
+  "e25-01-backup-index/members.tsv": "9ea227530fc054add161b22e2a8758324b04fbf0a2bff939d85e6d574e55e483",
+  "e25-02-extra-losses/extra_losses.json": "01a23740aea05890e858bf95a72f04f6849d606ea3b04b82554eeb8f7615c089",
+  "e25-03-g22-11-pairs/pairs.json": "8ae990703d292876f1151ab2b259e7421473425429b115e51e73826a8859f9c3",
+  "f25-05-recovery-locations/locations.tsv": "61aaa8406521e3c55974a8de7dd2ff30f3e1d8a3fc95db742d881db50c155b01"
+ },
+ "locations_by_deposit": {
+  "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz": 2,
+  "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz": 1,
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf": 1,
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz": 1,
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz": 1,
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.cnf": 1,
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_22.rup.gz": 1,
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.cnf": 1,
+  "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_24.rup.gz": 1,
+  "experiments/results/d21-01-deposit/objects.tar.gz": 8,
+  "experiments/results/d21-05-y2018-deposit/objects.tar.gz": 448,
+  "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz": 2,
+  "experiments/results/g22-11-aj5-replication/bundles.tar.gz": 8
+ },
+ "locations_read": 476,
+ "mechanisms": [
+  {
+   "earlier_backup_replay": [],
+   "earlier_full_replay_receipt": "cnf-opus-dec24-noon-review/extra.json $[6]",
+   "example": "02582",
+   "mechanism": "another answer: D21-01 objects -> Dec 14 source witnesses",
+   "omitted": "experiments/results/d21-01-deposit/objects.tar.gz",
+   "originals": 1,
+   "output": [
+    "{\"certificate\": \"w.cert.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 0}"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cert.json": "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz!02582__v7.cert.json",
+    "cnf": "experiments/results/cnf-opus-dec14-review/source-witnesses.tar.gz!02582.cnf"
+   },
+   "rows": 1,
+   "set": "alternate",
+   "verdict": "UNSAT",
+   "verifier": "verifier/verify_certificate_v4.py",
+   "verifier_sha256": "b01d51eba0d477ff42b8f36e87ee9dc6912a14c61033127d8f2beb39cd3a4e09"
+  },
+  {
+   "earlier_backup_replay": [],
+   "earlier_full_replay_receipt": "cnf-opus-dec25-early-review/audit.json $.checked_alternatives[2].checked",
+   "example": "992c071e4b8fe218",
+   "mechanism": "another answer: K20-21 bundle -> D21-01 objects",
+   "omitted": "experiments/results/e21-01-timer-deposit/k20-21.tar.gz",
+   "originals": 2,
+   "output": [
+    "ACCEPT"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cert.json": "experiments/results/d21-01-deposit/objects.tar.gz!8c95fcfd0988419637994cf4f0e44f21af741f468bdf7c55ebe61b26e3a7b94e",
+    "cnf": "experiments/results/d21-01-deposit/objects.tar.gz!992c071e4b8fe2181aa770831ae2139c6e0ef5ffabe0bf1a2d5b29869907cdc9",
+    "rup": "experiments/results/d21-01-deposit/objects.tar.gz!7e1334269441754ef6399360713905126e36109181e347e10dc75b8a6316fd6f"
+   },
+   "rows": 2,
+   "set": "alternate",
+   "verdict": "UNSAT",
+   "verifier": "verifier/verify_certificate_v11.py",
+   "verifier_sha256": "ad4b7c15670109a7912c0b840f4e15a4872712d86848551ccc5b294c678ca52b"
+  },
+  {
+   "earlier_backup_replay": [],
+   "earlier_full_replay_receipt": "cnf-opus-dec25-early-review/audit.json $.checked_alternatives[4].checked",
+   "example": "02156",
+   "mechanism": "another answer: y2018 bundle -> D21-05 objects",
+   "omitted": "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz",
+   "originals": 1,
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 0}"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cnf": "experiments/results/d21-05-y2018-deposit/objects.tar.gz!df687b404c814529e87e89efc7fc960473aca00f9cdc816e72aca5fa44118ffb",
+    "model.json": "experiments/results/d21-05-y2018-deposit/objects.tar.gz!4faf49b70db4001d1237879c07a13a4b510f1254c70da4b0e61b7ed11a907f5b"
+   },
+   "rows": 1,
+   "set": "alternate",
+   "verdict": "SAT",
+   "verifier": "verifier/verify_model.py",
+   "verifier_sha256": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+  },
+  {
+   "earlier_backup_replay": [],
+   "earlier_full_replay_receipt": "cnf-opus-dec23-noon-review/replay.json $.records['afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db']",
+   "example": "02894",
+   "mechanism": "another copy: G22-02 successes -> G22-02 leftovers",
+   "omitted": "experiments/results/g22-02-unlinked-successes/successes.tar.gz",
+   "originals": 1,
+   "output": [
+    "ACCEPT"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cert.json": "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz!a5f2d1033e90d39c7c7362556e49ba5254584cd5977896c5d57c33043914c637",
+    "cnf": "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz!afe6b19ce507def82094294ce81832052ac0ea5230a2c7d48ad5f0b4fb60d1db"
+   },
+   "rows": 1,
+   "set": "selected",
+   "verdict": "UNSAT",
+   "verifier": "verifier/verify_certificate_v11.py",
+   "verifier_sha256": "ad4b7c15670109a7912c0b840f4e15a4872712d86848551ccc5b294c678ca52b"
+  },
+  {
+   "earlier_backup_replay": [],
+   "earlier_full_replay_receipt": "cnf-opus-dec23-noon-review/replay.json $.records['4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6']",
+   "example": "4779d39ea2f2b052",
+   "mechanism": "another copy: K20-21 bundle -> D21-01 objects",
+   "omitted": "experiments/results/e21-01-timer-deposit/k20-21.tar.gz",
+   "originals": 1,
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 0}"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cnf": "experiments/results/d21-01-deposit/objects.tar.gz!4779d39ea2f2b05283febeea72a5dcf561c88b3a0ff6b704aedf7d1dd57899a6",
+    "model.json": "experiments/results/d21-01-deposit/objects.tar.gz!f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722"
+   },
+   "rows": 1,
+   "set": "selected",
+   "verdict": "SAT",
+   "verifier": "verifier/verify_model.py",
+   "verifier_sha256": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+  },
+  {
+   "earlier_backup_replay": [],
+   "earlier_full_replay_receipt": "cnf-opus-dec16-noon/proof-audit.jsonl line 4",
+   "example": "random3__200_12",
+   "mechanism": "another copy: loose random3 cnf -> loose random3 file, paired-evidence bundle",
+   "omitted": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.cnf",
+   "originals": 1,
+   "output": [
+    "{\"id\": \"random3__200_12\", \"sha256\": \"582c546812ff58b49745dbc86afdb5af7a36a1a425a8aa73fbaf42e92e3f3d6a\", \"positive\": true, \"sat_control_rejected\": true, \"bare_empty_rejected\": true}"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cnf": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz!s12__v7k23.cnf",
+    "rup": "experiments/results/cnf-opus-dec16-noon/proofs/random3__200_12.rup.gz!-"
+   },
+   "rows": 1,
+   "set": "selected",
+   "verdict": "UNSAT",
+   "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+   "verifier_sha256": "e160e7bd83b9f9f8598eb77219816e59ce3075c409e4e37911b40d1a402a8e34"
+  },
+  {
+   "earlier_backup_replay": [
+    "e25-03-g22-11-pairs/pairs.json"
+   ],
+   "earlier_full_replay_receipt": "cnf-opus-dec16-noon/proof-audit.jsonl line 9",
+   "example": "random3__164_15",
+   "mechanism": "another copy: loose random3 cnf or proof -> G22-11 bundles, loose random3 file",
+   "omitted": "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.cnf",
+   "originals": 3,
+   "output": [
+    "{\"id\": \"random3__164_15\", \"sha256\": \"89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061\", \"positive\": true, \"sat_control_rejected\": true, \"bare_empty_rejected\": true}"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cnf": "experiments/results/g22-11-aj5-replication/bundles.tar.gz!89257bcadd87fcdca2a6028f5a9a9fd528fa9ce7d5375c252778abfaf655b061",
+    "rup": "experiments/results/cnf-opus-dec16-noon/proofs/random3__164_15.rup.gz!-"
+   },
+   "rows": 6,
+   "set": "selected",
+   "verdict": "UNSAT",
+   "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+   "verifier_sha256": "e160e7bd83b9f9f8598eb77219816e59ce3075c409e4e37911b40d1a402a8e34"
+  },
+  {
+   "earlier_backup_replay": [
+    "e25-03-g22-11-pairs/pairs.json"
+   ],
+   "earlier_full_replay_receipt": "cnf-opus-dec24-noon-review/extra.json $[16]",
+   "example": "random3__200_0",
+   "mechanism": "another copy: paired-evidence bundle -> G22-11 bundles",
+   "omitted": "experiments/results/cnf-opus-dec16-noon/paired-evidence.tar.gz",
+   "originals": 1,
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 0}"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cnf": "experiments/results/g22-11-aj5-replication/bundles.tar.gz!66984206b827ef5039a3c04d85b1af98d99244b7f4f1a91120b11f3bf9b4d260",
+    "model.json": "experiments/results/g22-11-aj5-replication/bundles.tar.gz!b4bec8b750fd9dc951d1020e53556bf09a37a48bc13ed0cce116a17cc198ec73"
+   },
+   "rows": 1,
+   "set": "selected",
+   "verdict": "SAT",
+   "verifier": "verifier/verify_model.py",
+   "verifier_sha256": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+  },
+  {
+   "earlier_backup_replay": [],
+   "earlier_full_replay_receipt": "cnf-opus-dec23-noon-review/replay.json $.records['a2f478ff018256b60fd1ac4dcce4ed3f0c4399cd50dcb4bd5364034cbe013f72']",
+   "example": "00054",
+   "mechanism": "another copy: y2018 bundle -> D21-05 objects",
+   "omitted": "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz",
+   "originals": 198,
+   "output": [
+    "ACCEPT"
+   ],
+   "result": "accepted",
+   "roles": {
+    "cert.json": "experiments/results/d21-05-y2018-deposit/objects.tar.gz!893c19431532aed67ce12cd003a892c2a2f56af8229e622a82a6263040889702",
+    "cnf": "experiments/results/d21-05-y2018-deposit/objects.tar.gz!a2f478ff018256b60fd1ac4dcce4ed3f0c4399cd50dcb4bd5364034cbe013f72",
+    "rup": "experiments/results/d21-05-y2018-deposit/objects.tar.gz!d9108b2c97bacd45d2c993d10711613cf331d91654135b0641bcf63c59331b6e"
+   },
+   "rows": 198,
+   "set": "selected",
+   "verdict": "UNSAT",
+   "verifier": "verifier/verify_certificate_v11.py",
+   "verifier_sha256": "ad4b7c15670109a7912c0b840f4e15a4872712d86848551ccc5b294c678ca52b"
+  }
+ ],
+ "missing_role_control": {
+  "both_roles_from_the_y2018_bundle": {
+   "output": [
+    "ACCEPT"
+   ],
+   "rc": 0,
+   "result": "accepted"
+  },
+  "certificate_without_cnf": {
+   "output": [
+    "Traceback (most recent call last):",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'"
+   ],
+   "rc": 1,
+   "result": "unavailable"
+  },
+  "holders_left": {
+   "cert.json": [],
+   "cnf": []
+  },
+  "id": "02780",
+  "omitted": "experiments/results/e21-01-timer-deposit/k20-22-y2018.tar.gz",
+  "result": "no replacement location; v11 does not accept the certificate without its cnf"
+ },
+ "replacements": 212,
+ "task": "F25-06",
+ "unavailable": {
+  "checkers": [],
+  "sources": []
+ }
+}

@@ -93,7 +93,7 @@ All 116 archive pairs are also option pairs, with the same roles. The difference
 
 **Timing.** None of the surviving sets belongs to any of the 282 qualifying timed positions. For 02807 the `_v7k23` set was checked in S19-07, which is not among the eight timing logs. Each rescue keeps a checked verdict, but not the timing evidence of the chosen call. An alternate set carries a timing only if it has a qualifying position of its own, and none here does.
 
-**Effect on the comparison.** The one rescue the archive adds is 02807, and it is of this kind. So of the two extra option losses, the archive restores the chosen evidence for random3__200_2, which is untimed. For 02807 it restores only the verdict.
+**Effect on the comparison.** The archive restores the selected files for `random3__200_2`, which is untimed. For 02807 it restores only the verdict. The [midnight review](2026-12-26-midnight-review.md) found that 201 of 215 timed originals retain some checked answer under every single omission and 198 retain the evidence from a qualifying call. Only one of the latter has a serial reading.
 
 ## Limits
 

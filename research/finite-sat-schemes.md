@@ -10,6 +10,20 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 26 at 00:00 · Recovering a verdict and recovering its timing evidence
+
+The [midnight review](opus-results/2026-12-26-midnight-review.md) ran the original checkers on all 212 replacements in the compact recovery table. The [receipts](../experiments/results/cnf-opus-dec26-midnight-review/replay.json) cover 209 distinct originals. Another copy supplied the selected evidence in 208 checks. Four checks used an alternate model or certificate. None of the four substitutes has a qualifying time of its own.
+
+| Historical readings | Originals | Some answer survives every single omission | Evidence for a qualifying call survives every single omission |
+|---|---:|---:|---:|
+| Serial | 16 | 3 | 1 |
+| Pooled | 199 | 198 | 197 |
+| **Total** | **215** | **201** | **198** |
+
+Both the compact and complete archives give these counts. Single omissions were simulated and the receipts held fixed. The 199 pooled readings still mix checker work across processes. The [companion](../experiments/results/f25-08-companion/companion.csv) agrees with the historical logs. Its [validator](opus-results/2026-12-25-F25-08-corrected-companion.md) accepted four malformed test copies. The submitted tables passed independent structural checks.
+
+No new original entered the union. There are 169 SAT and 143 UNSAT originals with checked answers and 22 X251 inputs still missing evidence.
+
 ### December 25 at 20:00 · Evidence in the selected calls
 
 The [evening review](opus-results/2026-12-25-evening-review.md) reconciled the companion table against eight logs. Of 215 chosen calls, two SAT rows identify a whole model and two UNSAT rows identify a certificate whose separate proof digest comes from a later deposit. Three more rows identify only the input. The remaining 208 rows omit full digests. The five clean exits recorded their input digests inside the final event and all five lack a model tied to that call.

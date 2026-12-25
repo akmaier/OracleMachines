@@ -41,12 +41,14 @@ python3 -m experiments.claude_f25_08_companion --check            # this task's 
 python3 -m experiments.claude_f25_08_companion --check <dir>      # a copy holding companion.csv and summary.json
 ```
 
-The command writes nothing. It prints `OK` and exits 0, or prints each differing cell and exits 1.
+The command compares parsed values and leaves the submitted output files unchanged. Use `python3 -B` to suppress Python bytecode cache writes. A successful comparison prints `OK` and exits 0. An ordinary value mismatch prints the differing cell and exits 1.
+
+**Validation limit found in review.** On disposable copies the checker accepted a repeated `total_value` header with conflicting entries, a surplus field in row 02582, a duplicate JSON key and an extra key with a null value. A parser can discard a value before comparison. The [midnight review](2026-12-26-midnight-review.md) checked unique keys, unique headers and exact row widths separately on the submitted files. Use the reviewed file digests above to confirm the copies. G26-01 covers the checker correction.
 
 **What it recomputes**, without reading any F25 output:
 
 - **Logs.** Every row, from the eight raw logs, each asserted equal to its D25-02 history revision. Numbers are read as printed decimals.
-- **Archive records.** The C25-07 manifest, the Dec 23 noon replay (receipts), the Dec 23 evening verified records, and the two K20-21 witness files whose digests the log holds.
+- **Archive records.** The C25-07 manifest, the Dec 23 noon receipts, the Dec 23 evening verified records and four K20-21 files identified by the log. Two are models and two are certificates with separate proof files.
 - **The summary**, from the recomputed rows.
 
 It then compares the result with the given `companion.csv` and `summary.json`, cell by cell.
@@ -102,6 +104,6 @@ The E25-08 guide's command block was rerun in a detached `git worktree` of `15cb
 
 - **Historical timings.** Pooled K20-22 checker readings remain pooled.
 - **External proofs.** The 52 proofs are identified only by later records (F25-03).
-- **No new runs.** No producer, solver or checker was run.
+- **Scope.** This command checks table values using existing records. It does not rerun producers, solvers or answer verifiers.
 
 Reproduce from the repository root: `python3 -m experiments.claude_f25_08_companion`. Validate: `python3 -m experiments.claude_f25_08_companion --check`.

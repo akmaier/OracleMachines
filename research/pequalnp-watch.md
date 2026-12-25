@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 25, 2026 · 08:00 Berlin review of duplicate paths
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [project description](https://opengoat.com/pnp/cause) distinguishes accepted Lean submissions from the broader discussion. On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre’s replay of three PEqualNP proofs](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). We deferred the external proofs because they concern different statements. We also deferred [the catalog snapshot study](https://www.alphaxiv.org/abs/2612.exact-snapshot-witnesses-catalog-reads). Our saved evidence has no corresponding sequence of catalog versions.
+
+We tested a local prediction from the distinction between file identity and archival location. Counting paths should overstate the number of replay digests that survive an arbitrary single deposit loss. The [independent count](../experiments/results/cnf-opus-dec25-morning-review/audit.json) found 545 of 694 digests at multiple paths, but only 465 in multiple deposits. The other 80 include the certificate for 02582 under three names in the December 14 archive. The [review](opus-results/2026-12-25-morning-review.md) records the effects on complete answers. No external claim changes coverage.
+
 ## December 25, 2026 · 04:00 Berlin review of proof availability
 
 [pequalnp.com](https://pequalnp.com/) led to the [OpenGoat project](https://opengoat.com/pnp) and its [verification overview](https://opengoat.com/pnp/cause). On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre's archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). Its comparison of recorded paths, file contents and separate checks suggests a testable distinction. A specific record may disappear while an independently checkable answer remains. We defer the external proofs themselves because they concern different inputs.

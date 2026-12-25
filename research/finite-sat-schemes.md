@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 25 at 08:00 · Evidence retained after losing one file
+
+The [morning review](opus-results/2026-12-25-morning-review.md) checked all 312 originals (169 SAT, 143 UNSAT) and considered the 45 deposits missing one at a time. Under every single omission, 207 originals retain a checked answer (117 SAT, 90 UNSAT). Across the scenarios, 105 originals can lose all evidence (52 SAT, 53 UNSAT). The largest individual loss is 37. The [audit](../experiments/results/cnf-opus-dec25-morning-review/audit.json) separates inputs from witnesses and records which roles depend on a single deposit.
+
+Of the 215 originals with qualifying historical times, 201 retain an answer and 198 retain a matched timed set under every omission. Only six of the other 97 retain an answer under every omission. All deposits are intact. The comparison leaves coverage unchanged, including 22 X251 misses without checked files and two checked answers from timeouts that earn no timing credit.
+
 ### December 25 at 04:00 · Alternative answers and missing files
 
 The [early review](opus-results/2026-12-25-early-review.md) checked the effect of omitting each of 45 indexed deposits separately. Of 215 timed originals, 198 keep a matched timed set under every single omission. Six other answers passed the existing checkers. With those answers included, 201 originals retain a checked answer under every single omission. Fourteen remain vulnerable (8 SAT, 6 UNSAT). No file was removed.

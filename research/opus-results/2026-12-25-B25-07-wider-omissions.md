@@ -36,7 +36,7 @@ The kinds overlap: a timed set is usually also the replayed set.
 
 ## Result
 
-**33 of the 45 files affect at least one original. Losing a single file can remove every checked answer for 105 originals: 52 SAT, 53 UNSAT, 14 timed and 91 untimed.**
+**Across all 45 separate omissions, 105 originals lose every checked answer at least once (52 SAT, 53 UNSAT, 14 timed and 91 untimed). The largest loss from any one omission is 37.** Of the 45 files, 33 affect a replay or a timed set and 32 remove the last checked answer for at least one original.
 
 | At risk under some single omission | Originals | SAT | UNSAT | Timed | Untimed |
 |---|---:|---:|---:|---:|---:|
@@ -53,7 +53,7 @@ The kinds overlap: a timed set is usually also the replayed set.
 
   The first three account for the 108 − 105 difference. 02582 and 02807 are in all three counts.
 - **"A particular replay" equals "every replay" at the original level.** Only in the D21-01 row do they differ (13 vs 12): losing D21-01 removes 02582's Dec 23 replay, while its Dec 14 replays survive.
-- 94 originals lose every answer through exactly one file, and 11 through either of two files: an input and a witness kept in separate loose files.
+- For 94 originals only one omission removes all answers. For 11 originals either the input file or a separate witness file is critical. Nine have two loose files. For 02401 and 02798 the input is loose and D21-01 holds the witness.
 
 ## By file (files with an effect)
 
@@ -79,7 +79,7 @@ The kinds overlap: a timed set is usually also the replayed set.
 
 - Dec 16 noon `paired-evidence.tar.gz` holds the only checked answer for 37 SAT `random3` originals.
 - G22-04's K20-13 bundle holds the only checked answer for 29 UNSAT originals, including the five short names of B25-04.
-- The twelve bare RUP proofs are loose files, one cnf and one rup.gz per original. Five of those twelve originals have no loss from any single file: `random3__164_15`, `random3__200_22` and `random3__200_24` have every role elsewhere too, and `random3__200_2` and `random3__200_12` lose only through their rup.gz.
+- Of the twelve bare RUP cases, three survive every single omission. Both input and proof have other copies for `random3__164_15`, `random3__200_22` and `random3__200_24`. Two more (`random3__200_2` and `random3__200_12`) have a second input copy but depend on one proof file each. The remaining seven lose their evidence if either file disappears.
 
 ## Unresolved roles
 

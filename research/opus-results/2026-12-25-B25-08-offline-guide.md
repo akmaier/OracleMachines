@@ -80,9 +80,9 @@ An answer from one execution never adds timing to another. The six alternates (B
 | K20-20 title and answer | 29 SIGXCPU signals | **31**: 29 before a final event, 2 after one | A25-04 |
 | A25-07 prose table | `abd18d3c…` UNSAT, `992c071e…` SAT | **`abd18d3c…` SAT, `992c071e…` UNSAT**. The machine output was right. B25-02's control fails on exactly these two cells while the totals agree | early review; B25-02 |
 | A25-03 output list | `locations.csv` `a2ac1dce…`, `locations.json` `ea28e63e…` | **`locations.csv` `ea28e63e…`, `locations.json` `a2ac1dce…`**: the two digests were swapped. Corrected in A25-03. The files are unchanged | this guide's path test |
-| answers at risk from one lost file | 14 (timed originals only, early review) | **105** across all 312 (52 SAT, 53 UNSAT): 14 timed and 91 untimed | B25-07 |
+| originals at risk across separate omissions | 14 (timed originals only, early review) | **105** across all 312 (52 SAT, 53 UNSAT), including 14 timed and 91 untimed. The largest single loss is 37. | B25-07 |
 
-No other label, count or path in the A25 and B25 reports or the early review failed its check.
+The morning review also corrected the B25-07 prose. Three of the twelve bare RUP cases survive every omission. Two more have a second input copy but only one proof copy. The machine counts are unchanged.
 
 ## 6. Commands (from the repository root)
 

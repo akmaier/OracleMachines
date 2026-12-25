@@ -1,0 +1,86 @@
+{
+  "by_checker": {
+    "experiments/results/cnf-opus-dec16-noon/check_saved.py": 12,
+    "verifier/verify_certificate_v11.py": 102,
+    "verifier/verify_certificate_v13.py": 29,
+    "verifier/verify_model.py": 169
+  },
+  "checks": 312,
+  "controls": {
+    "absent role: SAT without its model": "unavailable",
+    "absent role: UNSAT without its RUP proof": "unavailable",
+    "manifest copy with two cnf roles swapped": [
+      [
+        "00003",
+        "cnf",
+        "not the source"
+      ],
+      [
+        "00003",
+        "receipt",
+        "hashes differ"
+      ],
+      [
+        "00051",
+        "cnf",
+        "not the source"
+      ],
+      [
+        "00051",
+        "receipt",
+        "hashes differ"
+      ]
+    ],
+    "swapped source: SAT model with another SAT cnf (00051)": "not accepted",
+    "swapped source: timeout certificate with the UNSAT cnf": "not accepted",
+    "wrong role: UNSAT certificate as the SAT model": "not accepted"
+  },
+  "export": {
+    "bytes": 46085283,
+    "checker_import_closure": [
+      "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+      "verifier/verify_certificate.py",
+      "verifier/verify_certificate_v10.py",
+      "verifier/verify_certificate_v11.py",
+      "verifier/verify_certificate_v12.py",
+      "verifier/verify_certificate_v13.py",
+      "verifier/verify_certificate_v4.py",
+      "verifier/verify_certificate_v6.py",
+      "verifier/verify_certificate_v7.py",
+      "verifier/verify_certificate_v8.py",
+      "verifier/verify_certificate_v9.py",
+      "verifier/verify_model.py"
+    ],
+    "checkers": [
+      "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+      "verifier/verify_certificate_v11.py",
+      "verifier/verify_certificate_v13.py",
+      "verifier/verify_model.py"
+    ],
+    "deposits": 41,
+    "files": 59,
+    "receipts": [
+      "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+      "experiments/results/cnf-opus-dec23-noon-review/replay.json",
+      "experiments/results/cnf-opus-dec24-noon-review/extra.json"
+    ]
+  },
+  "manifest": {
+    "path": "experiments/results/c25-07-portable-manifest/manifest.json",
+    "sha256": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a"
+  },
+  "parent_outside_prefixes": [],
+  "references": {
+    "entries": 312,
+    "failed": [],
+    "roles": 690
+  },
+  "timeout_only": [
+    "02498",
+    "02902"
+  ],
+  "verdicts": {
+    "SAT": 169,
+    "UNSAT": 143
+  }
+}

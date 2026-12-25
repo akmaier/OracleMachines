@@ -22,11 +22,12 @@ Script: `experiments/claude_c25_08_isolated_manifest.py`, base `6d8addfce`. Outp
 - Dec 16 noon `check_saved.py`;
 - in `verifier/`: `verify_model.py`, `verify_certificate.py`, and `verify_certificate_v4`, `v6`, `v7`, `v8`, `v9`, `v10`, `v11`, `v12` and `v13.py`.
 
-**How the run is confined.**
+**What the file-access check records**
 
-- A runner script runs as `python3 -I -c` with the export as its working directory. It reads only from there.
-- An audit hook records every file it opens. Each one must lie in the export, the runner's temporary directories or the Python installation.
-- **Result: 0 files opened outside.** The hook did record reads inside the export (in one run, 48 distinct files). The count is left out of the output because it is not needed for the test.
+- The runner uses `python3 -I -c` with the export as its working directory. Its hook observes Python `open` events with pathname arguments in the parent after installation.
+- The filter permits path prefixes for the export, the system temporary directory, the Python installation and `/dev/`. It uses string prefixes. It does not enforce directory boundaries or observe checker subprocesses.
+- **No observed parent path fell outside those prefixes.** This is a diagnostic on the parent. It cannot certify filesystem isolation for the process tree.
+- The JSON field `limits.export.receipts` lists the three primary record files. The fourth file, `proof-checks.json`, is named separately by `check_record` in the manifest and included in the 59 files.
 
 ## References (all 312 entries)
 
@@ -78,7 +79,7 @@ Each replay ran in its own temporary directory, with the role bytes read from th
 - **Checker paths.** Under `-I` the script directory is not on `sys.path`, so v4, v11 and v13 each insert their own directory themselves. That is how the receipts invoked them. Running a checker by any other route must keep the 12-file closure together in `verifier/`.
 - **`check_saved.py` needs the export root on `sys.path`.** It imports `verifier.verify_model` and `verifier.verify_certificate`. Its Dec 16 run had the repository root there, and the runner inserts the export root the same way.
 - **Tracked bytes only.** `git archive` exports the bytes at HEAD. Untracked and ignored directories (`certs/`, `tmp/`, scratch) are absent by construction, and none is needed.
-- **Size.** The export is 46 MB. Roles are read from `.tar.gz` members in memory, and the largest are certificates of several MB. A full replay of all 312 sets was not part of this task. The Dec 24 noon `replay.sh` does that.
-- **Single point of loss.** The export holds one copy of each named deposit, so the single-file losses of B25-07 still apply to it.
+- **Size.** The export is 46 MB. Roles are read from `.tar.gz` members in memory, and the largest are certificates of several MB. This task replayed four examples. The December 24 command uses the wider checkout and a different set of receipts.
+- **File loss.** B25-07 used 45 deposits and allowed every checked answer. This export includes 41 deposits and selects one set per original. The [noon review](2026-12-25-noon-review.md) found that losing one exported deposit can remove as many as 200 answers. The earlier maximum of 37 applies to the wider archive.
 
 Reproduce from the repository root: `python3 -m experiments.claude_c25_08_isolated_manifest`.

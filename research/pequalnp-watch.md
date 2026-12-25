@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 25, 2026 · 12:00 Berlin review of selected witnesses
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), whose [project overview](https://opengoat.com/pnp/cause) describes checking the agents’ submissions in Lean. On [alphaXiv](https://www.alphaxiv.org/) we read the abstracts of [Kapre’s finite replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) and [Liu’s Lean study](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4). Liu distinguishes losing a selected witness from ruling out every replacement. The abstract leaves the broader implication open. We defer the external proofs, which concern different instances and checks.
+
+We tested the corresponding archival prediction with the available files held fixed. Among 45 deposits, 204 originals keep the selected set under every single omission and 207 keep some previously checked set. Among the 41 deposits in the portable export, those counts drop to 2 and 4. The [noon review](opus-results/2026-12-25-noon-review.md) separates omitted copies from omitted choices. This observes the availability of recorded answers only.
+
 ## December 25, 2026 · 08:00 Berlin review of duplicate paths
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [project description](https://opengoat.com/pnp/cause) distinguishes accepted Lean submissions from the broader discussion. On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre’s replay of three PEqualNP proofs](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). We deferred the external proofs because they concern different statements. We also deferred [the catalog snapshot study](https://www.alphaxiv.org/abs/2612.exact-snapshot-witnesses-catalog-reads). Our saved evidence has no corresponding sequence of catalog versions.

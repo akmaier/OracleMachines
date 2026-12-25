@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 25 at 12:00 · Replaying the portable evidence
+
+The [noon review](opus-results/2026-12-25-noon-review.md) replayed one checked set for each original from a 59-file export. All 169 SAT and 143 UNSAT answers passed. The [manifest](../experiments/results/c25-07-portable-manifest/manifest.json) names 41 deposits. If we omit one at a time, just two selected sets remain available in every scenario. Restoring the four other deposits raises that count to 204. Allowing all previously checked answers raises it to 207. With all files present coverage remains 312.
+
+The [log audit](../experiments/results/cnf-opus-dec25-noon-review/audit.json) matched 252 qualifying calls across 215 originals. All 252 lack a recorded worker exit. The five recorded clean exits belong to calls without their own matching witness. Separate matched calls cover the same inputs. Neither those exits nor the successful replays establish new timing results. The 22 X251 inputs without checked files and the AS9 identity gap remain open.
+
 ### December 25 at 08:00 · Evidence retained after losing one file
 
 The [morning review](opus-results/2026-12-25-morning-review.md) checked all 312 originals (169 SAT, 143 UNSAT) and considered the 45 deposits missing one at a time. Under every single omission, 207 originals retain a checked answer (117 SAT, 90 UNSAT). Across the scenarios, 105 originals can lose all evidence (52 SAT, 53 UNSAT). The largest individual loss is 37. The [audit](../experiments/results/cnf-opus-dec25-morning-review/audit.json) separates inputs from witnesses and records which roles depend on a single deposit.

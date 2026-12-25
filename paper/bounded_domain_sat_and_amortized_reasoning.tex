@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026; publication revision 25 December 2026}
+\date{8 November 2026; publication revision 26 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{788b1adf}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{f82c61e2}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25272,6 +25272,51 @@ checker readings subject to the same attribution limit.
 
 \href{https://github.com/akmaier/OracleMachines/blob/788b1adf/research/opus-results/2026-12-25-evening-review.md}{Review of the selected calls and backup checks.}
 \href{https://github.com/akmaier/OracleMachines/tree/788b1adf/experiments/results/cnf-opus-dec25-evening-review}{Comparison with the eight historical logs.}
+
+\paragraph{Does a replacement preserve the timing evidence?}
+For each of the 312 originals, we considered losing each deposit
+named in its selected set. In the compact collection of 43
+deposits, this gives 330 pairs of an original and an omitted file.
+For 118 pairs no checked answer remains. For the other 212 we
+read the proposed replacement files from their surviving locations
+and ran the original verifiers. All 212 checks passed. They cover
+209 distinct originals because three have separate checks for
+losing the input and losing the proof.
+
+In 208 checks we recovered an identical set of files. In the
+other four, one SAT input needed a different model and three UNSAT
+inputs needed different certificates. None of those four substitutes
+has a qualifying call of its own among the matched records.
+
+We then considered each deposit in turn and asked which timed
+originals retain evidence under \emph{every} single omission.
+The third column allows any previously checked answer. The last
+requires the files of a qualifying call. Requiring the particular
+call chosen above gives the same numbers here.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Checker readings & Originals & Any checked answer & Qualifying call \\
+\midrule
+Serial & 16 & 3 & 1 \\
+Pooled & 199 & 198 & 197 \\
+\midrule
+Total & 215 & 201 & 198 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both the 43-deposit collection and the full 45-deposit archive
+give this table. Of the 198 originals retaining timing evidence,
+197 have pooled checker readings. Preserving those files cannot
+separate the work of concurrent processes. We held the receipts
+and verifiers fixed and simulated each omission independently.
+All deposits remain intact.
+
+\href{https://github.com/akmaier/OracleMachines/blob/f82c61e2/research/opus-results/2026-12-26-midnight-review.md}{Recovery review and table validation limits.}
+\href{https://github.com/akmaier/OracleMachines/tree/f82c61e2/experiments/results/cnf-opus-dec26-midnight-review}{Replacement receipts and omission checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

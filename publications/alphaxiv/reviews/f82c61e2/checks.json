@@ -1,0 +1,419 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "availability": {
+      "43": {
+        "alternate_only": [
+          {
+            "id": "02582",
+            "omitted": "d21-01-deposit/objects.tar.gz",
+            "verdict": "UNSAT"
+          },
+          {
+            "id": "992c071e4b8fe218",
+            "omitted": "e21-01-timer-deposit/k20-21.tar.gz",
+            "verdict": "UNSAT"
+          },
+          {
+            "id": "a2e7b37318bada8d",
+            "omitted": "e21-01-timer-deposit/k20-21.tar.gz",
+            "verdict": "UNSAT"
+          },
+          {
+            "id": "02156",
+            "omitted": "e21-01-timer-deposit/k20-22-y2018.tar.gz",
+            "verdict": "SAT"
+          }
+        ],
+        "at_risk": 105,
+        "by_clock": {
+          "pooled": {
+            "any_checked": 198,
+            "any_timed": 197,
+            "at_risk": [
+              "02780"
+            ],
+            "chosen": 197,
+            "require_alternative": [
+              "02156"
+            ],
+            "total": 199
+          },
+          "serial": {
+            "any_checked": 3,
+            "any_timed": 1,
+            "at_risk": [
+              "02401",
+              "02582",
+              "02583",
+              "02774",
+              "02776",
+              "02807",
+              "02830",
+              "02871",
+              "02895",
+              "02903",
+              "02910",
+              "03446",
+              "abd18d3ca409479a"
+            ],
+            "chosen": 1,
+            "require_alternative": [
+              "992c071e4b8fe218",
+              "a2e7b37318bada8d"
+            ],
+            "total": 16
+          }
+        },
+        "loss_pairs": 118,
+        "max_lost": 37,
+        "omissions": 43,
+        "safe_for_every_omission": 207,
+        "still_at_risk": [
+          "02582"
+        ],
+        "timed_safe_for_every_omission": 201,
+        "timed_set_safe_for_every_omission": 198
+      },
+      "45": {
+        "alternate_only": [
+          {
+            "id": "02807",
+            "omitted": "cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz",
+            "verdict": "SAT"
+          },
+          {
+            "id": "02582",
+            "omitted": "d21-01-deposit/objects.tar.gz",
+            "verdict": "UNSAT"
+          },
+          {
+            "id": "992c071e4b8fe218",
+            "omitted": "e21-01-timer-deposit/k20-21.tar.gz",
+            "verdict": "UNSAT"
+          },
+          {
+            "id": "a2e7b37318bada8d",
+            "omitted": "e21-01-timer-deposit/k20-21.tar.gz",
+            "verdict": "UNSAT"
+          },
+          {
+            "id": "02156",
+            "omitted": "e21-01-timer-deposit/k20-22-y2018.tar.gz",
+            "verdict": "SAT"
+          }
+        ],
+        "at_risk": 105,
+        "by_clock": {
+          "pooled": {
+            "any_checked": 198,
+            "any_timed": 197,
+            "at_risk": [
+              "02780"
+            ],
+            "chosen": 197,
+            "require_alternative": [
+              "02156"
+            ],
+            "total": 199
+          },
+          "serial": {
+            "any_checked": 3,
+            "any_timed": 1,
+            "at_risk": [
+              "02401",
+              "02582",
+              "02583",
+              "02774",
+              "02776",
+              "02807",
+              "02830",
+              "02871",
+              "02895",
+              "02903",
+              "02910",
+              "03446",
+              "abd18d3ca409479a"
+            ],
+            "chosen": 1,
+            "require_alternative": [
+              "992c071e4b8fe218",
+              "a2e7b37318bada8d"
+            ],
+            "total": 16
+          }
+        },
+        "loss_pairs": 116,
+        "max_lost": 37,
+        "omissions": 45,
+        "safe_for_every_omission": 207,
+        "still_at_risk": [
+          "02582",
+          "02807"
+        ],
+        "timed_safe_for_every_omission": 201,
+        "timed_set_safe_for_every_omission": 198
+      }
+    },
+    "byte_identical": 18,
+    "locations": 476,
+    "originals": 209,
+    "replacements": 212,
+    "results": {
+      "alternate SAT": 1,
+      "alternate UNSAT": 3,
+      "selected SAT": 116,
+      "selected UNSAT": 92
+    },
+    "validator_controls": {
+      "changed original count": {
+        "code": 1,
+        "output": "summary summary.originals: 216, recomputed 215"
+      },
+      "changed total in 02582": {
+        "code": 1,
+        "output": "row 02582 cell total_value: '12.156', recomputed '8.317'"
+      },
+      "duplicate summary key": {
+        "code": 0,
+        "output": "OK"
+      },
+      "duplicate total header": {
+        "code": 0,
+        "output": "OK"
+      },
+      "extra cell in 02582": {
+        "code": 0,
+        "output": "OK"
+      },
+      "extra null key": {
+        "code": 0,
+        "output": "OK"
+      },
+      "unchanged": {
+        "code": 0,
+        "output": "OK"
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/audit.json",
+      "sha256": "7812a7665c5e8a11aeea7e0775d660cedd36fbfbd55f40b47e400eb19358663e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/audit.py",
+      "sha256": "ca215e5bfbdbd9888e42f735b60d2f15d55f527b44c56508c7617de5d511dc70"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/controls.json",
+      "sha256": "6228518a2e3920a1eeb6e46791c8bafcd8d6681f09b29b3a58afd7316e955187"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/controls.py",
+      "sha256": "272954f631c5056f0578eead2f90842b7056c21836186743040faf402b5f3d32"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/replay.json",
+      "sha256": "b9206470f05156841828f87cfcb8866dba8e3bc5670bf0470eb1aae5752f96e7"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/replay.py",
+      "sha256": "032f62de7114abc44b1f7d7b5d5949c61147c8fa545fe2076521b072bd798111"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-midnight-review.md",
+      "sha256": "696d818df505b86dcdcf247ccf3d33415b2b2743e6f00e0aa3aa4104aa66df4b"
+    },
+    {
+      "path": "experiments/results/f25-01-digest-columns/digest_columns.csv",
+      "sha256": "16b9fd0244442c2d73058acaa06f419838253bc359e434c1226c536ac645a07c"
+    },
+    {
+      "path": "experiments/results/f25-01-digest-columns/digests.json",
+      "sha256": "5722d31666662605948d2bcdacda6bbd3f869ddcee4236d15221e46587945876"
+    },
+    {
+      "path": "experiments/results/f25-02-timing-fields/companion_totals.csv",
+      "sha256": "e54640ee008c38b14276a308b81eed09a82b132df90977519be609dd8916f7f6"
+    },
+    {
+      "path": "experiments/results/f25-02-timing-fields/timing_fields.csv",
+      "sha256": "ad743ad6b021eeab44631d72dab548670b56579fb1e0ec10d9c73aa0540590dd"
+    },
+    {
+      "path": "experiments/results/f25-02-timing-fields/timing_fields.json",
+      "sha256": "4a7ffb691b58e9b6d322fc31c6fc559e851faefdf1e9c6700230bceef453c356"
+    },
+    {
+      "path": "experiments/results/f25-03-call-evidence/call_evidence.csv",
+      "sha256": "04a11696606fbd20bc8dec658e5ee3edfbc4d38e33eb4071edb7df0ebd0a667a"
+    },
+    {
+      "path": "experiments/results/f25-03-call-evidence/call_evidence.json",
+      "sha256": "eaf31e591eb52078cfd94f9154eaaa25226a61c62daba190d81f020e74a86bea"
+    },
+    {
+      "path": "experiments/results/f25-04-receipt-links/receipt_links.csv",
+      "sha256": "402a10cbf7bbb8bfb7a058e4cfba89a5b1ffd67cb95a5960e0c223e17bc36e82"
+    },
+    {
+      "path": "experiments/results/f25-04-receipt-links/receipt_links.json",
+      "sha256": "e752b8a6cf93eb097d46a71d6126a01eb2143286e68bcc35af77f9e0ded8dc2f"
+    },
+    {
+      "path": "experiments/results/f25-05-recovery-locations/locations.json",
+      "sha256": "ec06e292c6ac1d5264c65c5a34e0d9ab7473414582556d3fe35d0a6531d6f1d3"
+    },
+    {
+      "path": "experiments/results/f25-05-recovery-locations/locations.tsv",
+      "sha256": "61aaa8406521e3c55974a8de7dd2ff30f3e1d8a3fc95db742d881db50c155b01"
+    },
+    {
+      "path": "experiments/results/f25-06-backup-check/backup_check.json",
+      "sha256": "5c6f77ef0a3a0998111670a732813f5b8447ffaf9ae6178d481f9f93d7f27269"
+    },
+    {
+      "path": "experiments/results/f25-06-backup-check/member_bytes.tsv",
+      "sha256": "ea60f10e1c4211784678664cf8c973feaf13cf73fa6e33e9fed06d4e7052aa26"
+    },
+    {
+      "path": "experiments/results/f25-07-option-vs-archive/loss_pairs.tsv",
+      "sha256": "0ac2765e07950b0f1dfef7b2afaddfca71cbd1f8e037def61d6257c8c625c62f"
+    },
+    {
+      "path": "experiments/results/f25-07-option-vs-archive/option_vs_archive.json",
+      "sha256": "9f2a3e4e92b0ef2002286e4447ecfda541b9d580af4806a31251c34fff353534"
+    },
+    {
+      "path": "experiments/results/f25-08-companion/check.json",
+      "sha256": "b1922cb040c3cd90be02e8923ae9c8dc5729f967fc5d5fd649c9ed69d23144c8"
+    },
+    {
+      "path": "experiments/results/f25-08-companion/companion.csv",
+      "sha256": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4"
+    },
+    {
+      "path": "experiments/results/f25-08-companion/summary.json",
+      "sha256": "5569b70e83467619811ed1d70ebc38efe15b595d1a8939ab2adf92c0d2f6a7ce"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-01-digest-columns.md",
+      "sha256": "56ca8ae93a73868b2ba2eea2133901ec7270e3af4d4aaeb11bda6b2dae5b93d4"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-02-timing-fields.md",
+      "sha256": "a8124a419489553273926b02f8e42c558b7b93c828b77500d6053e1db13568d2"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-03-call-evidence.md",
+      "sha256": "ed74bc301fc2b4c70cfa71d858e9b72f1cc06e02f10a22329d0e4c413a35a871"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-04-receipt-links.md",
+      "sha256": "3167b78c56f1bd675d83271d206fa096f1296bc540d26851ed65cf81a489f80c"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-05-recovery-locations.md",
+      "sha256": "623c96d1a9c832fc9fddf8ac5ba1c14189cb1ecfdbfbeff776f89c010c377b84"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-06-backup-check.md",
+      "sha256": "e80d67475490641482e5ec8f7a9088cd2630aeb723b0ccc802f7769e0eb248ca"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-07-option-vs-archive.md",
+      "sha256": "0dc3274514544f52e7c0a684f0dba82bb3a21f536e8a1a3db8ee62ecaae200a5"
+    },
+    {
+      "path": "research/opus-results/2026-12-25-F25-08-corrected-companion.md",
+      "sha256": "934c8e604dca23b781db7dcd9010e8c0a35bfaad2571b577cb3a7a61fff39034"
+    },
+    {
+      "path": "experiments/claude_f25_01_digest_columns.py",
+      "sha256": "92bb2d427ffcbc249bfb01317408bedd28baf68d7b43ece6a5736fc50fa09599"
+    },
+    {
+      "path": "experiments/claude_f25_02_timing_fields.py",
+      "sha256": "4db29e894f65de55174d53e09a1d63fedbfe6f147ddb5f0f89c2971fd649a1f3"
+    },
+    {
+      "path": "experiments/claude_f25_03_call_evidence.py",
+      "sha256": "2e8bce0d20dc7b44cab76145ce15ce4f152f2d361776e7e7a5862ea24ecb8134"
+    },
+    {
+      "path": "experiments/claude_f25_04_receipt_links.py",
+      "sha256": "8d63224edd87472a8c85a1b75b40e8b8bc059e7b80a57d03abacc5ebe799acde"
+    },
+    {
+      "path": "experiments/claude_f25_05_recovery_locations.py",
+      "sha256": "0fab37557520a508ec4168b1f54c9e11738730f94ff0db57064f7e5cf8ee90a9"
+    },
+    {
+      "path": "experiments/claude_f25_06_backup_check.py",
+      "sha256": "85cd013e39cffe3717f077120e50a9a735ae6f9162414dfb853d71168c88f879"
+    },
+    {
+      "path": "experiments/claude_f25_07_option_vs_archive.py",
+      "sha256": "08843e3327b5ef66e8ac46d9e15b8d69f80255df06ea8faf12eb9794db81089b"
+    },
+    {
+      "path": "experiments/claude_f25_08_companion.py",
+      "sha256": "eb56947f141d46c8742e56dcecab5dcc1a7a415947dd86d87f92682fc7e4567e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec25-evening-review/audit.json",
+      "sha256": "3edb6e4956ad2566d3043301f5765d11e04e85c2fb2b2c220744adb468cf1cd2"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec25-morning-review/audit.json",
+      "sha256": "0606b3885fadbd470e862bbffcf0fdd932384edbff54389b97990a59699ab111"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec25-noon-review/checked.json",
+      "sha256": "45e4cb9e620dde4fdbc9f3b60f092073be8e1861d8b7e00010adfa9161d8161d"
+    },
+    {
+      "path": "experiments/results/c25-07-portable-manifest/manifest.json",
+      "sha256": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a"
+    },
+    {
+      "path": "experiments/results/c25-05-timing-inputs/timing_inputs.json",
+      "sha256": "2a49578c591a7be192d13ea6f1ec26cb8b58deb1aa79d4f8bd77ac12996d563d"
+    },
+    {
+      "path": "experiments/results/d25-02-recovery-export/recovery_export.json",
+      "sha256": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Independent single omissions with receipts held fixed. No new timing. Four malformed copies passed F25-08. Publication held before upload.",
+  "local_pdf_sha256": "9425e7488cac78416952a1b7188a650c04122fb802e54bb630e3b5ebed1fe8c9",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "50fd4991735b271130888467b1eb4dadd83521c8615f56acb5274aa46ef5746c"
+  },
+  "pages": 466,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "f82c61e2e7d929b5104837ad01a3dacde1226a0d",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    457,
+    458,
+    466
+  ]
+}

@@ -1,0 +1,520 @@
+{
+ "alternate": {
+  "accepted_sets": 1,
+  "d21_05_holds_certificate": false,
+  "d21_05_holds_cnf": false,
+  "early_review_alternatives": 0,
+  "manifest_other_locations": 0,
+  "replay_sets": 1
+ },
+ "bundle_member_names_matching_id_or_prefix": [
+  "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a",
+  "a5b4f0a718ad7fc07035b14cf55a81b8ff85ff50f32bcef58f564a809aef4ee2"
+ ],
+ "bundle_members": 450,
+ "certificate": {
+  "format": "oracle-cert-1",
+  "kind": "capacity_hall",
+  "names_external_proof": false,
+  "pigeon_groups": 49
+ },
+ "check": {
+  "invocation": "python3 -I <verifier> w.cert.json",
+  "output": "ACCEPT",
+  "rc": 0,
+  "receipt": "experiments/results/cnf-opus-dec23-noon-review/replay.json $.records['6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a']",
+  "result": "accepted",
+  "verifier": "verifier/verify_certificate_v11.py"
+ },
+ "control": {
+  "change": "certificate without its first pigeon group",
+  "output": "REJECT: capacities not below #pigeons",
+  "rc": 1,
+  "result": "not accepted"
+ },
+ "history_references": {
+  "e990a4ff9:experiments/results/k20-22-replay-cpu/run.json": [
+   {
+    "at": "$['y2018']['rows'][175]['id']",
+    "kind": "id"
+   }
+  ]
+ },
+ "holders_in_45_deposits": {
+  "cert.json": [
+   [
+    "e21-01-timer-deposit/k20-22-y2018.tar.gz",
+    "a5b4f0a718ad7fc07035b14cf55a81b8ff85ff50f32bcef58f564a809aef4ee2"
+   ]
+  ],
+  "cnf": [
+   [
+    "e21-01-timer-deposit/k20-22-y2018.tar.gz",
+    "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a"
+   ]
+  ]
+ },
+ "id": "02780",
+ "in_d21_05": false,
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec25-early-review/audit.json": "48751580c9e983c6482b01a4b9de22b80b41e8914d50cd68e6d7b11638f086b6",
+  "cnf-opus-dec25-morning-review/audit.json": "0606b3885fadbd470e862bbffcf0fdd932384edbff54389b97990a59699ab111",
+  "cnf-opus-dec25-morning-review/audit.py": "c2c0a0b6a6ddcc9173ce205889e3cc16f1333e20d52ff4df8ea7e3966943d770",
+  "d25-02-recovery-export/recovery_export.json": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44",
+  "d25-02-recovery-export/recovery_files.txt": "334c94622b0d33a129aba92c97b2e6d2bf3480b43284833e25737174b5d5913d",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "members_with_same_content": {
+  "cert.json": [
+   "a5b4f0a718ad7fc07035b14cf55a81b8ff85ff50f32bcef58f564a809aef4ee2"
+  ],
+  "cnf": [
+   "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a"
+  ]
+ },
+ "prefix_only_aliases": {
+  "experiments/results/r24-08-portable-reconcile/reconcile.json": [
+   "$['summary']['stored_but_l22_04_in_run_check_only'][0]"
+  ]
+ },
+ "reference_files_by_kind": {
+  "certificate digest (full)": 5,
+  "cnf digest (16-hex prefix only)": 1,
+  "cnf digest (full)": 14,
+  "id": 19
+ },
+ "references": {
+  "experiments/results/a25-01-auditable-table/archive_table_links.csv": [
+   {
+    "at": "line 168 column 1",
+    "kind": "id"
+   },
+   {
+    "at": "line 168 column 2",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/b25-03-replay-inventory/inventory.json": [
+   {
+    "at": "$['rows'][166]['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['rows'][166]['reads'][0]['member']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['rows'][166]['reads'][0]['sha256']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['rows'][166]['reads'][1]['member']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][166]['reads'][1]['sha256']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][166]['source']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/b25-07-wider-omissions/omissions.json": [
+   {
+    "at": "$['answer_loss'][12]['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['originals'] key '02780'",
+    "kind": "id"
+   }
+  ],
+  "experiments/results/c25-05-timing-inputs/timing_inputs.json": [
+   {
+    "at": "$['originals'][158]['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['originals'][158]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['positions'][113]['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['positions'][113]['source']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/c25-07-portable-manifest/manifest.json": [
+   {
+    "at": "$['manifest'][166]['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['manifest'][166]['set']['receipt']['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['manifest'][166]['set']['receipt']['path']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['manifest'][166]['set']['roles']['cert.json']['member']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['manifest'][166]['set']['roles']['cert.json']['sha256']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['manifest'][166]['set']['roles']['cert.json']['stored_sha256']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['manifest'][166]['set']['roles']['cnf']['member']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['manifest'][166]['set']['roles']['cnf']['sha256']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['manifest'][166]['set']['roles']['cnf']['stored_sha256']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['manifest'][166]['source']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/cnf-opus-dec23-evening-review/audit.json": [
+   {
+    "at": "$['summary']['no_file'][1]",
+    "kind": "id"
+   },
+   {
+    "at": "$['verified'][174]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['verified'][174]['hashes']['cert.json']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['verified'][174]['hashes']['cnf']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/cnf-opus-dec23-noon-review/replay.json": [
+   {
+    "at": "$['records'] key '6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a'",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['records']['6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a']['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['records']['6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a']['hashes']['cert.json']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['records']['6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a']['hashes']['cnf']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/cnf-opus-dec25-early-review/audit.json": [
+   {
+    "at": "$['details'][5]['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['details'][5]['source']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/cnf-opus-dec25-morning-review/audit.json": [
+   {
+    "at": "$['critical_roles'] key '02780'",
+    "kind": "id"
+   }
+  ],
+  "experiments/results/i22-05-aggregate-index/index.json": [
+   {
+    "at": "$['rows'][106]['no_file_calls'][0]",
+    "kind": "id"
+   },
+   {
+    "at": "$['rows'][106]['refs'][0]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['rows'][106]['refs'][0]['deposits']['cnf'][0]",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['refs'][0]['ref']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['refs'][0]['roles']['cnf']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['refs'][1]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['rows'][106]['refs'][1]['deposits']['cert.json'][0]",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['refs'][1]['deposits']['cnf'][0]",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['refs'][1]['ref']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['refs'][1]['roles']['cert.json']",
+    "kind": "certificate digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['refs'][1]['roles']['cnf']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][106]['w6_id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['summary']['exclusions']['calls_without_file_on_credited'][0][0]",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['summary']['exclusions']['calls_without_file_on_credited'][0][1]",
+    "kind": "id"
+   },
+   {
+    "at": "$['summary']['exclusions']['calls_without_file_on_credited'][0][2]",
+    "kind": "id"
+   },
+   {
+    "at": "$['summary']['exclusions']['calls_without_witness_file'][0][0]",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['summary']['exclusions']['calls_without_witness_file'][0][1]",
+    "kind": "id"
+   },
+   {
+    "at": "$['summary']['exclusions']['calls_without_witness_file'][0][2]",
+    "kind": "id"
+   }
+  ],
+  "experiments/results/k20-22-replay-cpu/run.json": [
+   {
+    "at": "$['y2018']['rows'][175]['id']",
+    "kind": "id"
+   }
+  ],
+  "experiments/results/p24-03-serial-trace/serial_trace.json": [
+   {
+    "at": "$['originals'][91]['other'][0]['where']",
+    "kind": "id"
+   },
+   {
+    "at": "$['originals'][91]['other'][1]['where']",
+    "kind": "id"
+   },
+   {
+    "at": "$['originals'][91]['selected_calls'][0]",
+    "kind": "id"
+   },
+   {
+    "at": "$['originals'][91]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['records'][175]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['records'][175]['source']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/p24-08-unknowns/unknowns.json": [
+   {
+    "at": "$['calls'][113]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['calls'][113]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['originals'][90]['source']",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/r24-08-portable-reconcile/reconcile.json": [
+   {
+    "at": "$['invocations'][296]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['invocations'][296]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['invocations'][297]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['invocations'][297]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['originals'] key '6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a'",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['summary']['stored_but_l22_04_in_run_check_only'][0]",
+    "kind": "cnf digest (16-hex prefix only)"
+   }
+  ],
+  "experiments/results/s24-04-remaining-scope/scope.json": [
+   {
+    "at": "$['invocations'][171]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['invocations'][171]['identity']['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['invocations'][171]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['invocations'][410]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['invocations'][410]['identity']['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['invocations'][410]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['missing'][10]['call']",
+    "kind": "id"
+   },
+   {
+    "at": "$['originals'] key '6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a'",
+    "kind": "cnf digest (full)"
+   }
+  ],
+  "experiments/results/s24-08-reconcile/reconcile.json": [
+   {
+    "at": "$['corrections']['l22_04_labels']",
+    "kind": "id"
+   }
+  ],
+  "experiments/results/u24-08-archive-table/archive_table.json": [
+   {
+    "at": "$['rows'][166]['id']",
+    "kind": "id"
+   },
+   {
+    "at": "$['rows'][166]['source']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "$['rows'][166]['strongest_records'][0]",
+    "kind": "id"
+   },
+   {
+    "at": "$['rows'][166]['strongest_records'][1]",
+    "kind": "id"
+   }
+  ],
+  "experiments/results/x251-php-table/w6/run.jsonl": [
+   {
+    "at": "line 2781 $['bytes_sha256']",
+    "kind": "cnf digest (full)"
+   },
+   {
+    "at": "line 2781 $['id']",
+    "kind": "id"
+   }
+  ]
+ },
+ "roles": {
+  "cert.json": {
+   "deposit": "e21-01-timer-deposit/k20-22-y2018.tar.gz",
+   "member": "a5b4f0a718ad7fc07035b14cf55a81b8ff85ff50f32bcef58f564a809aef4ee2",
+   "sha256": "a5b4f0a718ad7fc07035b14cf55a81b8ff85ff50f32bcef58f564a809aef4ee2",
+   "stored_bytes": 314993
+  },
+  "cnf": {
+   "deposit": "e21-01-timer-deposit/k20-22-y2018.tar.gz",
+   "member": "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a",
+   "sha256": "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a",
+   "stored_bytes": 209936
+  }
+ },
+ "source": "6cb42167a49859c90fa7b2d4917aa0f2e71bf7f72b4171a26d2c57ffdde1672a",
+ "task": "E25-04",
+ "time": {
+  "i22_05_calls": [
+   {
+    "call": "02780",
+    "result": "not run (no file) (E21-11 fresh)",
+    "roles": [
+     "cnf"
+    ],
+    "run": "Y20-18",
+    "status": "timeout, no file",
+    "timeout": true
+   },
+   {
+    "call": "02780",
+    "result": "recorded success",
+    "roles": [
+     "cert.json",
+     "cnf"
+    ],
+    "run": "K20-22",
+    "status": "success",
+    "timeout": false
+   }
+  ],
+  "invocations": 2,
+  "qualifying_class": "worker digest in its witness, measured later",
+  "qualifying_records": [
+   "k20-22-replay-cpu/run.json $.y2018.rows[175]"
+  ],
+  "strongest_class": "neither: table only",
+  "strongest_records": [
+   "k20-22-replay-cpu/run.json $.y2018.rows[175] [K20-22 02780, W6]",
+   "y20-18-c7-union/run.json $.rows[175] [Y20-18 02780, W6]"
+  ],
+  "timed": true,
+  "timeout_only": false,
+  "timing": "pooled"
+ },
+ "verdict": "UNSAT"
+}

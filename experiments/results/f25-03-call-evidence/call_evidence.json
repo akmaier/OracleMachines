@@ -1,0 +1,299 @@
+{
+ "all_282": {
+  "by_class": {
+   "different_set no role in log": 2,
+   "different_set witness in log, external proof later": 4,
+   "exact complete in log": 2,
+   "exact input in log only": 3,
+   "exact no role in log": 206,
+   "exact witness in log, external proof later": 2,
+   "other_run_bytes no role in log": 15,
+   "same_run_tag complete in log": 4,
+   "same_run_tag input in log only": 6,
+   "same_run_tag no role in log": 8,
+   "unsupported input in log only": 5,
+   "unsupported no role in log": 25
+  },
+  "evidence": {
+   "complete in log": 6,
+   "input in log only": 14,
+   "no role in log": 256,
+   "witness in log, external proof later": 6
+  },
+  "exit_recorded": {
+   "no": 277,
+   "yes": 5
+  },
+  "input": {
+   "later only": 231,
+   "logged": 14,
+   "not identified": 25,
+   "via witness": 12
+  },
+  "proof": {
+   "later only": 56,
+   "none required": 226
+  },
+  "witness": {
+   "later only": 240,
+   "logged": 12,
+   "not identified": 30
+  }
+ },
+ "certificates_naming_a_proof": {
+  "external proof file": 66,
+  "inline proof": 17,
+  "no proof field": 48
+ },
+ "chosen": {
+  "calls": 215,
+  "evidence": {
+   "SAT complete in log": 2,
+   "SAT input in log only": 3,
+   "SAT no role in log": 118,
+   "UNSAT no role in log": 90,
+   "UNSAT witness in log, external proof later": 2
+  },
+  "exit_recorded": {
+   "no": 215
+  },
+  "input": {
+   "later only": 208,
+   "logged": 3,
+   "via witness": 4
+  },
+  "proof": {
+   "later only": 52,
+   "none required": 163
+  },
+  "roles_needed": {
+   "cnf+cert.json": 40,
+   "cnf+cert.json+rup": 52,
+   "cnf+model.json": 123
+  },
+  "witness": {
+   "later only": 211,
+   "logged": 4
+  }
+ },
+ "claims": [
+  {
+   "claim": "certificate identifies the complete evidence",
+   "id": "992c071e4b8fe218",
+   "position": "k20-21-r1908-fresh/run.json $.rows[3]",
+   "reason": "the certificate names external proof 992c071e4b8fe218_0.rup; the log has no proof digest",
+   "result": "rejected"
+  },
+  {
+   "claim": "certificate identifies the complete evidence",
+   "id": "a2e7b37318bada8d",
+   "position": "k20-21-r1908-fresh/run.json $.rows[1]",
+   "reason": "the certificate names external proof a2e7b37318bada8d_0.rup; the log has no proof digest",
+   "result": "rejected"
+  }
+ ],
+ "complete_in_log": [
+  {
+   "chosen": "yes",
+   "id": "4779d39ea2f2b052",
+   "position": "k20-21-r1908-fresh/run.json $.rows[2]",
+   "witness": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722"
+  },
+  {
+   "chosen": "no",
+   "id": "4779d39ea2f2b052",
+   "position": "k20-21-r1908-fresh/run.json $.rows[5]",
+   "witness": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722"
+  },
+  {
+   "chosen": "no",
+   "id": "4779d39ea2f2b052",
+   "position": "k20-21-r1908-fresh/run.json $.rows[8]",
+   "witness": "f551d1e137ca8f8ec07b91b7f3f358394ec648892baf236806a8e95831ac5722"
+  },
+  {
+   "chosen": "yes",
+   "id": "abd18d3ca409479a",
+   "position": "k20-21-r1908-fresh/run.json $.rows[0]",
+   "witness": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00"
+  },
+  {
+   "chosen": "no",
+   "id": "abd18d3ca409479a",
+   "position": "k20-21-r1908-fresh/run.json $.rows[10]",
+   "witness": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00"
+  },
+  {
+   "chosen": "no",
+   "id": "abd18d3ca409479a",
+   "position": "k20-21-r1908-fresh/run.json $.rows[7]",
+   "witness": "746721103e20d604e729f1689d3457912b0585878fe6cceddb11d21b1c77af00"
+  }
+ ],
+ "controls": [
+  {
+   "claim": "accepted",
+   "control": "certificate digest added to a K20-22 row, no external proof",
+   "evidence": "complete in log",
+   "id": "00551",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[105]",
+   "proof": "none required",
+   "reason": "certificate and its input fixed by the log; no external proof"
+  },
+  {
+   "claim": "rejected",
+   "control": "certificate digest added to a K20-22 row, external proof",
+   "evidence": "witness in log, external proof later",
+   "id": "00054",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[18]",
+   "proof": "later only",
+   "reason": "the certificate names external proof 00054.rup; the log has no proof digest"
+  },
+  {
+   "control": "certificate copy with its proof field removed",
+   "edited_copy": "6339b030003390e630bba6eac682b5f4748ea752329194e023f361ef53d7f39b",
+   "id": "992c071e4b8fe218",
+   "logged": "1af6505eef6331423d785592780f17f5096eaff053be017a47d51eb27248a51f",
+   "position": "k20-21-r1908-fresh/run.json $.rows[3]",
+   "reason": "the edited certificate is not the file whose digest the log holds",
+   "result": "rejected"
+  }
+ ],
+ "dec24": {
+  "logged_digest_calls": {
+   "SAT": 6,
+   "UNSAT": 6
+  },
+  "logged_digest_inputs": {
+   "SAT": 2,
+   "UNSAT": 2
+  },
+  "qualifying_digest_rows": {
+   "D17-01": 8,
+   "K20-20": 5,
+   "R19-02": 1
+  },
+  "result": "equal",
+  "serial_in_selection": {
+   "SAT": 9,
+   "UNSAT": 7
+  },
+  "timed_215_producing_row": {
+   "SAT": 6,
+   "UNSAT": 0,
+   "total": 6
+  },
+  "unindexed": 30
+ },
+ "f25_01_module": "92bb2d427ffcbc249bfb01317408bedd28baf68d7b43ece6a5736fc50fa09599",
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec23-evening-review/audit.json": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2",
+  "cnf-opus-dec24-evening-review/audit.json": "045d4bae28d3e43def650dbf4c84e5aa87239021839ce98cef9bc2c9d42b7ac7",
+  "cnf-opus-dec24-midnight-review/audit.json": "0142465a4e35f5daf122d50ab695796c398523a768f43c707e1ab29e1f86d846",
+  "e25-01-backup-index/members.tsv": "9ea227530fc054add161b22e2a8758324b04fbf0a2bff939d85e6d574e55e483",
+  "e25-05-timing-companion/positions.csv": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc",
+  "e25-05-timing-companion/timing_companion.csv": "00b463cd4ba026a816e16a610001266a1076937b6ce72be66f6c7eae0f227e58",
+  "f25-01-digest-columns/digest_columns.csv": "16b9fd0244442c2d73058acaa06f419838253bc359e434c1226c536ac645a07c"
+ },
+ "manifest_sets_without_witness_role": [
+  {
+   "id": "random3__164_15",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_1",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_11",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_12",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_15",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_2",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_20",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_22",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_24",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_5",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_6",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  },
+  {
+   "id": "random3__200_7",
+   "roles": [
+    "cnf",
+    "rup"
+   ],
+   "timed": false
+  }
+ ],
+ "task": "F25-03",
+ "witness_files_read": 304
+}

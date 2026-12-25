@@ -1,0 +1,508 @@
+{
+ "summary": {
+  "controls": {
+   "certificate_digest_changed": [
+    "v7k25: role digests differ along the chain",
+    "v7k25: a role is in no deposited member (unavailable)"
+   ],
+   "status_changed": [
+    "v7k23t: status ['certified', 'timeout', 'timeout', 'timeout leftover (no credit)', 'timeout leftover (no credit)']"
+   ]
+  },
+  "guide_requires": [
+   {
+    "cited_in_guide": true,
+    "path": "experiments/results/b25-05-timeout-only/timeout_only.json",
+    "tracked": true
+   },
+   {
+    "cited_in_guide": true,
+    "path": "experiments/claude_b25_05_timeout_only.py",
+    "tracked": true
+   },
+   {
+    "cited_in_guide": true,
+    "path": "experiments/results/g22-02-unlinked-successes/leftovers.tar.gz",
+    "tracked": true
+   },
+   {
+    "cited_in_guide": true,
+    "path": "verifier/verify_certificate_v11.py",
+    "tracked": true
+   },
+   {
+    "cited_in_guide": true,
+    "path": "research/opus-results/2026-12-25-B25-05-timeout-only.md",
+    "tracked": true
+   }
+  ],
+  "originals": {
+   "02498": {
+    "accepted_checks": {
+     "all_on_the_same_certificate": true,
+     "b25_05_complete_copy": "ACCEPT",
+     "crosswalk_and_index_verdict_texts": 6,
+     "dec23_noon_replay": 1,
+     "f21_06_replay_now": 3
+    },
+    "archive": {
+     "crosswalk_credit": "timeout only",
+     "distinct_role_sets": 1,
+     "label": "UNSAT",
+     "qualifying_records": [],
+     "timed": false,
+     "timeout_only": true
+    },
+    "arms_timed_out": 3,
+    "arms_with_files": [
+     "v7k23",
+     "v7k23t",
+     "v7k25"
+    ],
+    "certificate": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+    "deposited_members": 2,
+    "distinct_certificates": 1,
+    "distinct_inputs": 1,
+    "input": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+    "references_by_link": {
+     "Dec 23 noon replay record": 1,
+     "F21-06 file check": 3,
+     "G22-02 bundle members": 3,
+     "G22-02 manifest call": 3,
+     "H22-02 crosswalk": 3,
+     "I22-05 reference": 3
+    },
+    "source": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+   },
+   "02902": {
+    "accepted_checks": {
+     "all_on_the_same_certificate": true,
+     "b25_05_complete_copy": "ACCEPT",
+     "crosswalk_and_index_verdict_texts": 2,
+     "dec23_noon_replay": 1,
+     "f21_06_replay_now": 1
+    },
+    "archive": {
+     "crosswalk_credit": "timeout only",
+     "distinct_role_sets": 1,
+     "label": "UNSAT",
+     "qualifying_records": [],
+     "timed": false,
+     "timeout_only": true
+    },
+    "arms_timed_out": 3,
+    "arms_with_files": [
+     "v7k23"
+    ],
+    "certificate": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+    "deposited_members": 2,
+    "distinct_certificates": 1,
+    "distinct_inputs": 1,
+    "input": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef",
+    "references_by_link": {
+     "Dec 23 noon replay record": 1,
+     "F21-06 file check": 1,
+     "G22-02 bundle members": 1,
+     "G22-02 manifest call": 1,
+     "H22-02 crosswalk": 1,
+     "I22-05 reference": 1
+    },
+    "source": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+   }
+  },
+  "status_carried_by": [
+   "aj11-quiet-remainder/run.json",
+   "cnf-opus-dec23-noon-review/replay.json",
+   "f21-06-check-files/run.json",
+   "g22-02-unlinked-successes/manifest.json",
+   "h22-02-crosswalk/crosswalk.json",
+   "i22-05-aggregate-index/index.json"
+  ]
+ },
+ "trace": {
+  "02498": {
+   "archive": {
+    "crosswalk_credit": "timeout only",
+    "distinct_role_sets": 1,
+    "label": "UNSAT",
+    "qualifying_records": [],
+    "timed": false,
+    "timeout_only": true
+   },
+   "arms": {
+    "v7k23": [
+     {
+      "ag1": "timeout",
+      "cpu": 10.0,
+      "link": "AJ11 run row",
+      "roles": null,
+      "status": "timeout",
+      "where": "aj11-quiet-remainder/run.json $.rows[id=02498].v7k23"
+     },
+     {
+      "accepted_now": "ok",
+      "cls": "timeout, leftover files (no credit)",
+      "link": "F21-06 file check",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout",
+      "where": "f21-06-check-files/run.json $.rows[tag=02498__v7k23]"
+     },
+     {
+      "cls": "timeout leftover (no credit)",
+      "link": "G22-02 manifest call",
+      "names": {
+       "cert.json": "02498__v7k23.cert.json",
+       "cnf": "02498__v7k23.cnf"
+      },
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout",
+      "where": "g22-02-unlinked-successes/manifest.json $.calls[call=02498__v7k23]"
+     },
+     {
+      "held": {
+       "cert.json": true,
+       "cnf": true
+      },
+      "link": "G22-02 bundle members",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": null,
+      "where": "g22-02-unlinked-successes/leftovers.tar.gz"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "H22-02 crosswalk",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "h22-02-crosswalk/crosswalk.json $.rows[source=af3c9f481e48\u2026].supporting[call=02498__v7k23]"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "I22-05 reference",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "i22-05-aggregate-index/index.json $.rows[source=af3c9f481e48\u2026].refs[call=02498__v7k23]"
+     },
+     {
+      "link": "Dec 23 noon replay record",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": null,
+      "timeout": true,
+      "where": "cnf-opus-dec23-noon-review/replay.json $.records[af3c9f481e48\u2026]"
+     }
+    ],
+    "v7k23t": [
+     {
+      "ag1": "timeout",
+      "cpu": 10.0,
+      "link": "AJ11 run row",
+      "roles": null,
+      "status": "timeout",
+      "where": "aj11-quiet-remainder/run.json $.rows[id=02498].v7k23t"
+     },
+     {
+      "accepted_now": "ok",
+      "cls": "timeout, leftover files (no credit)",
+      "link": "F21-06 file check",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout",
+      "where": "f21-06-check-files/run.json $.rows[tag=02498__v7k23t]"
+     },
+     {
+      "cls": "timeout leftover (no credit)",
+      "link": "G22-02 manifest call",
+      "names": {
+       "cert.json": "02498__v7k23t.cert.json",
+       "cnf": "02498__v7k23t.cnf"
+      },
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout",
+      "where": "g22-02-unlinked-successes/manifest.json $.calls[call=02498__v7k23t]"
+     },
+     {
+      "held": {
+       "cert.json": true,
+       "cnf": true
+      },
+      "link": "G22-02 bundle members",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": null,
+      "where": "g22-02-unlinked-successes/leftovers.tar.gz"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "H22-02 crosswalk",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "h22-02-crosswalk/crosswalk.json $.rows[source=af3c9f481e48\u2026].supporting[call=02498__v7k23t]"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "I22-05 reference",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "i22-05-aggregate-index/index.json $.rows[source=af3c9f481e48\u2026].refs[call=02498__v7k23t]"
+     }
+    ],
+    "v7k25": [
+     {
+      "ag1": "timeout",
+      "cpu": 10.0,
+      "link": "AJ11 run row",
+      "roles": null,
+      "status": "timeout",
+      "where": "aj11-quiet-remainder/run.json $.rows[id=02498].v7k25"
+     },
+     {
+      "accepted_now": "ok",
+      "cls": "timeout, leftover files (no credit)",
+      "link": "F21-06 file check",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout",
+      "where": "f21-06-check-files/run.json $.rows[tag=02498__v7k25]"
+     },
+     {
+      "cls": "timeout leftover (no credit)",
+      "link": "G22-02 manifest call",
+      "names": {
+       "cert.json": "02498__v7k25.cert.json",
+       "cnf": "02498__v7k25.cnf"
+      },
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout",
+      "where": "g22-02-unlinked-successes/manifest.json $.calls[call=02498__v7k25]"
+     },
+     {
+      "held": {
+       "cert.json": true,
+       "cnf": true
+      },
+      "link": "G22-02 bundle members",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": null,
+      "where": "g22-02-unlinked-successes/leftovers.tar.gz"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "H22-02 crosswalk",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "h22-02-crosswalk/crosswalk.json $.rows[source=af3c9f481e48\u2026].supporting[call=02498__v7k25]"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "I22-05 reference",
+      "roles": {
+       "cert.json": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4",
+       "cnf": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "i22-05-aggregate-index/index.json $.rows[source=af3c9f481e48\u2026].refs[call=02498__v7k25]"
+     }
+    ]
+   },
+   "arms_with_files": [
+    "v7k23",
+    "v7k23t",
+    "v7k25"
+   ],
+   "distinct_certificates": [
+    "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4"
+   ],
+   "distinct_inputs": [
+    "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+   ],
+   "problems": [],
+   "source": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+  },
+  "02902": {
+   "archive": {
+    "crosswalk_credit": "timeout only",
+    "distinct_role_sets": 1,
+    "label": "UNSAT",
+    "qualifying_records": [],
+    "timed": false,
+    "timeout_only": true
+   },
+   "arms": {
+    "v7k23": [
+     {
+      "ag1": "timeout",
+      "cpu": 10.0,
+      "link": "AJ11 run row",
+      "roles": null,
+      "status": "timeout",
+      "where": "aj11-quiet-remainder/run.json $.rows[id=02902].v7k23"
+     },
+     {
+      "accepted_now": "ok",
+      "cls": "timeout, leftover files (no credit)",
+      "link": "F21-06 file check",
+      "roles": {
+       "cert.json": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+       "cnf": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+      },
+      "status": "timeout",
+      "where": "f21-06-check-files/run.json $.rows[tag=02902__v7k23]"
+     },
+     {
+      "cls": "timeout leftover (no credit)",
+      "link": "G22-02 manifest call",
+      "names": {
+       "cert.json": "02902__v7k23.cert.json",
+       "cnf": "02902__v7k23.cnf"
+      },
+      "roles": {
+       "cert.json": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+       "cnf": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+      },
+      "status": "timeout",
+      "where": "g22-02-unlinked-successes/manifest.json $.calls[call=02902__v7k23]"
+     },
+     {
+      "held": {
+       "cert.json": true,
+       "cnf": true
+      },
+      "link": "G22-02 bundle members",
+      "roles": {
+       "cert.json": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+       "cnf": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+      },
+      "status": null,
+      "where": "g22-02-unlinked-successes/leftovers.tar.gz"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "H22-02 crosswalk",
+      "roles": {
+       "cert.json": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+       "cnf": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "h22-02-crosswalk/crosswalk.json $.rows[source=9b8a248a82d9\u2026].supporting[call=02902__v7k23]"
+     },
+     {
+      "accepted": "verify_certificate_v11 rc 0 ACCEPT; verify_certificate_v4_fast rc 0 {\"total\": 1, \"failed\": 0}",
+      "link": "I22-05 reference",
+      "roles": {
+       "cert.json": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+       "cnf": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+      },
+      "status": "timeout leftover (no credit)",
+      "timeout": true,
+      "where": "i22-05-aggregate-index/index.json $.rows[source=9b8a248a82d9\u2026].refs[call=02902__v7k23]"
+     },
+     {
+      "link": "Dec 23 noon replay record",
+      "roles": {
+       "cert.json": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80",
+       "cnf": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+      },
+      "status": null,
+      "timeout": true,
+      "where": "cnf-opus-dec23-noon-review/replay.json $.records[9b8a248a82d9\u2026]"
+     }
+    ],
+    "v7k23t": [
+     {
+      "ag1": "timeout",
+      "cpu": 10.0,
+      "link": "AJ11 run row",
+      "roles": null,
+      "status": "timeout",
+      "where": "aj11-quiet-remainder/run.json $.rows[id=02902].v7k23t"
+     },
+     {
+      "accepted_now": null,
+      "cls": "timeout, no files",
+      "link": "F21-06 file check",
+      "roles": null,
+      "status": "timeout",
+      "where": "f21-06-check-files/run.json $.rows[tag=02902__v7k23t]"
+     }
+    ],
+    "v7k25": [
+     {
+      "ag1": "timeout",
+      "cpu": 10.0,
+      "link": "AJ11 run row",
+      "roles": null,
+      "status": "timeout",
+      "where": "aj11-quiet-remainder/run.json $.rows[id=02902].v7k25"
+     },
+     {
+      "accepted_now": null,
+      "cls": "timeout, no files",
+      "link": "F21-06 file check",
+      "roles": null,
+      "status": "timeout",
+      "where": "f21-06-check-files/run.json $.rows[tag=02902__v7k25]"
+     }
+    ]
+   },
+   "arms_with_files": [
+    "v7k23"
+   ],
+   "distinct_certificates": [
+    "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80"
+   ],
+   "distinct_inputs": [
+    "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+   ],
+   "problems": [],
+   "source": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+  }
+ }
+}

@@ -1,0 +1,449 @@
+{
+ "controls": {
+  "m7_renamed_ah4": {
+   "renamed": "ah4_M7_6_8",
+   "structural": "no AH4 entry for M7 at 6 colours"
+  },
+  "renamed_to_sat_entry": {
+   "name_only_match": "0ecedec8c45d81e3527d60e4d2b4686fa261e3dad247dc404ce47c2368f5a0e1",
+   "renamed": "ah4_M3_3_1",
+   "row_of": "ah4_M3_2_0",
+   "structural": "truth False vs AH4 True; k0 1 vs 2"
+  },
+  "rotated_ah4_names": [
+   {
+    "correct": "460c688a68f098e7fd2844f871060bfc7136b4a2902a20b75e00f340f977079c",
+    "name_only_match": "ccebc2b3c1e5b02650122be7dbe2caacce54da9985f3b54bdc79af8b986ce349",
+    "renamed": "ah4_M4_3_2",
+    "row_of": "ah4_M3_2_0",
+    "structural": "levels 1 vs 2"
+   },
+   {
+    "correct": "ccebc2b3c1e5b02650122be7dbe2caacce54da9985f3b54bdc79af8b986ce349",
+    "name_only_match": "f4e49c6374597e81386fc0016e71a21c3f22a80ac2f6d4c82573bf3cd96f1c52",
+    "renamed": "ah4_M5_4_4",
+    "row_of": "ah4_M4_3_2",
+    "structural": "levels 2 vs 3"
+   },
+   {
+    "correct": "f4e49c6374597e81386fc0016e71a21c3f22a80ac2f6d4c82573bf3cd96f1c52",
+    "name_only_match": "55935dea72a4d56537a47f46750500c6c2f83f0d44fe4e0c4656c8a701d1236e",
+    "renamed": "ah4_M6_5_6",
+    "row_of": "ah4_M5_4_4",
+    "structural": "levels 3 vs 4"
+   },
+   {
+    "correct": "55935dea72a4d56537a47f46750500c6c2f83f0d44fe4e0c4656c8a701d1236e",
+    "name_only_match": "460c688a68f098e7fd2844f871060bfc7136b4a2902a20b75e00f340f977079c",
+    "renamed": "ah4_M3_2_0",
+    "row_of": "ah4_M6_5_6",
+    "structural": "levels 4 vs 1"
+   }
+  ],
+  "swapped_g22_04_tags": [
+   {
+    "cert_binds_its_cnf": true,
+    "correct": "460c688a68f098e7",
+    "returned": "ccebc2b3c1e5b026",
+    "tag": "ak6_ah4_M3_2_0"
+   },
+   {
+    "cert_binds_its_cnf": true,
+    "correct": "ccebc2b3c1e5b026",
+    "returned": "460c688a68f098e7",
+    "tag": "ak6_ah4_M4_3_2"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "a25_02_link": "k20-13-base-gate/run.json $.controls[0] [K20-13 ak6_ah4_M3_2_0]",
+   "ah4_manifest": {
+    "check": "agrees",
+    "clauses": 20,
+    "entry": "460c688a68f098e7",
+    "eval_record": true,
+    "truth": false,
+    "written": "2026-12-16T19:17:53+01:00"
+   },
+   "call": "ak6_ah4_M3_2_0",
+   "checkable": {
+    "accepted_replay": [
+     "dec23"
+    ],
+    "bundle": "g22-04-k2013-retention/k2013-objects.tar.gz",
+    "cert_binds_cnf": true,
+    "cert_format": "oracle-cert-13",
+    "cnf_header": {
+     "clauses": 20,
+     "variables": 10
+    }
+   },
+   "digest_in_k20_13_records": false,
+   "id": "460c688a68f098e7",
+   "identification": "full digest in the AH4 generator manifest (pre-run), reached by name structure; no digest in K20-13",
+   "in_k20_13_manifest": false,
+   "k20_13_fields": [
+    "certified",
+    "info",
+    "name",
+    "truth"
+   ],
+   "k20_13_info": {
+    "attempt": "mycielski_base",
+    "base": 2,
+    "base_lines": 1,
+    "cpu": 0.882,
+    "k0": 1,
+    "levels": 1,
+    "result": "built",
+    "route_cpu": 0.0,
+    "why": "ok"
+   },
+   "k20_13_row": "k20-13-base-gate/run.json $.controls[0]",
+   "later_records": {
+    "f21_11": {
+     "basis": "SCRATCH/k2013/src/<tag>.cnf, measured after the run",
+     "source_sha256": "460c688a68f098e7fd2844f871060bfc7136b4a2902a20b75e00f340f977079c",
+     "written": "2026-12-21T20:48:17+01:00"
+    },
+    "g22_04": {
+     "k20_13_manifest": null,
+     "source_file": "ak6_ah4_M3_2_0.cnf",
+     "source_sha256": "460c688a68f098e7fd2844f871060bfc7136b4a2902a20b75e00f340f977079c"
+    },
+    "h22_10": {
+     "anchor": {
+      "ah4_manifest": "M3",
+      "k20_13_manifest": null,
+      "note": "written by K20-13 from AK6.sources() during the run; no K20-13 manifest entry"
+     }
+    }
+   },
+   "name": {
+    "colours": 2,
+    "g": 3,
+    "graph": "M3",
+    "index": 0,
+    "kind": "ah4"
+   },
+   "source": "460c688a68f098e7fd2844f871060bfc7136b4a2902a20b75e00f340f977079c"
+  },
+  {
+   "a25_02_link": "k20-13-base-gate/run.json $.controls[6] [K20-13 ak6_ah4_M6_5_6]",
+   "ah4_manifest": {
+    "check": "agrees",
+    "clauses": 1697,
+    "entry": "55935dea72a4d565",
+    "eval_record": true,
+    "truth": false,
+    "written": "2026-12-16T19:17:53+01:00"
+   },
+   "call": "ak6_ah4_M6_5_6",
+   "checkable": {
+    "accepted_replay": [
+     "dec23"
+    ],
+    "bundle": "g22-04-k2013-retention/k2013-objects.tar.gz",
+    "cert_binds_cnf": true,
+    "cert_format": "oracle-cert-13",
+    "cnf_header": {
+     "clauses": 1697,
+     "variables": 235
+    }
+   },
+   "digest_in_k20_13_records": false,
+   "id": "55935dea72a4d565",
+   "identification": "full digest in the AH4 generator manifest (pre-run), reached by name structure; no digest in K20-13",
+   "in_k20_13_manifest": false,
+   "k20_13_fields": [
+    "certified",
+    "info",
+    "name",
+    "truth"
+   ],
+   "k20_13_info": {
+    "attempt": "mycielski_base",
+    "base": 2,
+    "base_lines": 1,
+    "cpu": 1.062,
+    "k0": 1,
+    "levels": 4,
+    "result": "built",
+    "route_cpu": 0.013,
+    "why": "ok"
+   },
+   "k20_13_row": "k20-13-base-gate/run.json $.controls[6]",
+   "later_records": {
+    "f21_11": {
+     "basis": "SCRATCH/k2013/src/<tag>.cnf, measured after the run",
+     "source_sha256": "55935dea72a4d56537a47f46750500c6c2f83f0d44fe4e0c4656c8a701d1236e",
+     "written": "2026-12-21T20:48:17+01:00"
+    },
+    "g22_04": {
+     "k20_13_manifest": null,
+     "source_file": "ak6_ah4_M6_5_6.cnf",
+     "source_sha256": "55935dea72a4d56537a47f46750500c6c2f83f0d44fe4e0c4656c8a701d1236e"
+    },
+    "h22_10": {
+     "anchor": {
+      "ah4_manifest": "M6",
+      "k20_13_manifest": null,
+      "note": "written by K20-13 from AK6.sources() during the run; no K20-13 manifest entry"
+     }
+    }
+   },
+   "name": {
+    "colours": 5,
+    "g": 6,
+    "graph": "M6",
+    "index": 6,
+    "kind": "ah4"
+   },
+   "source": "55935dea72a4d56537a47f46750500c6c2f83f0d44fe4e0c4656c8a701d1236e"
+  },
+  {
+   "a25_02_link": "k20-13-base-gate/run.json $.controls[8] [K20-13 ak6_m7_M7_6_8]",
+   "ah4_manifest": {
+    "check": "kind m7 has no AH4 manifest entry",
+    "entry": null
+   },
+   "call": "ak6_m7_M7_6_8",
+   "checkable": {
+    "accepted_replay": [
+     "dec23"
+    ],
+    "bundle": "g22-04-k2013-retention/k2013-objects.tar.gz",
+    "cert_binds_cnf": true,
+    "cert_format": "oracle-cert-13",
+    "cnf_header": {
+     "clauses": 6050,
+     "variables": 570
+    }
+   },
+   "digest_in_k20_13_records": false,
+   "id": "bc7181308640ee08",
+   "identification": "none before the run; only the post-run scratch file name (F21-11, G22-04)",
+   "in_k20_13_manifest": false,
+   "k20_13_fields": [
+    "certified",
+    "info",
+    "name",
+    "truth"
+   ],
+   "k20_13_info": {
+    "attempt": "mycielski_base",
+    "base": 2,
+    "base_lines": 1,
+    "cpu": 3.662,
+    "k0": 1,
+    "levels": 5,
+    "result": "built",
+    "route_cpu": 0.079,
+    "why": "ok"
+   },
+   "k20_13_row": "k20-13-base-gate/run.json $.controls[8]",
+   "later_records": {
+    "f21_11": {
+     "basis": "SCRATCH/k2013/src/<tag>.cnf, measured after the run",
+     "source_sha256": "bc7181308640ee08459fb6f7d98f02c48b3b25f807d7d60f5d7ad4d72a1412a9",
+     "written": "2026-12-21T20:48:17+01:00"
+    },
+    "g22_04": {
+     "k20_13_manifest": null,
+     "source_file": "ak6_m7_M7_6_8.cnf",
+     "source_sha256": "bc7181308640ee08459fb6f7d98f02c48b3b25f807d7d60f5d7ad4d72a1412a9"
+    },
+    "h22_10": {
+     "anchor": {
+      "ah4_manifest": null,
+      "k20_13_manifest": null,
+      "note": "written by K20-13 from AK6.sources() during the run; no K20-13 manifest entry"
+     }
+    }
+   },
+   "name": {
+    "colours": 6,
+    "g": 7,
+    "graph": "M7",
+    "index": 8,
+    "kind": "m7"
+   },
+   "source": "bc7181308640ee08459fb6f7d98f02c48b3b25f807d7d60f5d7ad4d72a1412a9"
+  },
+  {
+   "a25_02_link": "k20-13-base-gate/run.json $.controls[2] [K20-13 ak6_ah4_M4_3_2]",
+   "ah4_manifest": {
+    "check": "agrees",
+    "clauses": 104,
+    "entry": "ccebc2b3c1e5b026",
+    "eval_record": true,
+    "truth": false,
+    "written": "2026-12-16T19:17:53+01:00"
+   },
+   "call": "ak6_ah4_M4_3_2",
+   "checkable": {
+    "accepted_replay": [
+     "dec23"
+    ],
+    "bundle": "g22-04-k2013-retention/k2013-objects.tar.gz",
+    "cert_binds_cnf": true,
+    "cert_format": "oracle-cert-13",
+    "cnf_header": {
+     "clauses": 104,
+     "variables": 33
+    }
+   },
+   "digest_in_k20_13_records": false,
+   "id": "ccebc2b3c1e5b026",
+   "identification": "full digest in the AH4 generator manifest (pre-run), reached by name structure; no digest in K20-13",
+   "in_k20_13_manifest": false,
+   "k20_13_fields": [
+    "certified",
+    "info",
+    "name",
+    "truth"
+   ],
+   "k20_13_info": {
+    "attempt": "mycielski_base",
+    "base": 2,
+    "base_lines": 1,
+    "cpu": 0.884,
+    "k0": 1,
+    "levels": 2,
+    "result": "built",
+    "route_cpu": 0.0,
+    "why": "ok"
+   },
+   "k20_13_row": "k20-13-base-gate/run.json $.controls[2]",
+   "later_records": {
+    "f21_11": {
+     "basis": "SCRATCH/k2013/src/<tag>.cnf, measured after the run",
+     "source_sha256": "ccebc2b3c1e5b02650122be7dbe2caacce54da9985f3b54bdc79af8b986ce349",
+     "written": "2026-12-21T20:48:17+01:00"
+    },
+    "g22_04": {
+     "k20_13_manifest": null,
+     "source_file": "ak6_ah4_M4_3_2.cnf",
+     "source_sha256": "ccebc2b3c1e5b02650122be7dbe2caacce54da9985f3b54bdc79af8b986ce349"
+    },
+    "h22_10": {
+     "anchor": {
+      "ah4_manifest": "M4",
+      "k20_13_manifest": null,
+      "note": "written by K20-13 from AK6.sources() during the run; no K20-13 manifest entry"
+     }
+    }
+   },
+   "name": {
+    "colours": 3,
+    "g": 4,
+    "graph": "M4",
+    "index": 2,
+    "kind": "ah4"
+   },
+   "source": "ccebc2b3c1e5b02650122be7dbe2caacce54da9985f3b54bdc79af8b986ce349"
+  },
+  {
+   "a25_02_link": "k20-13-base-gate/run.json $.controls[4] [K20-13 ak6_ah4_M5_4_4]",
+   "ah4_manifest": {
+    "check": "agrees",
+    "clauses": 445,
+    "entry": "f4e49c6374597e81",
+    "eval_record": true,
+    "truth": false,
+    "written": "2026-12-16T19:17:53+01:00"
+   },
+   "call": "ak6_ah4_M5_4_4",
+   "checkable": {
+    "accepted_replay": [
+     "dec23"
+    ],
+    "bundle": "g22-04-k2013-retention/k2013-objects.tar.gz",
+    "cert_binds_cnf": true,
+    "cert_format": "oracle-cert-13",
+    "cnf_header": {
+     "clauses": 445,
+     "variables": 92
+    }
+   },
+   "digest_in_k20_13_records": false,
+   "id": "f4e49c6374597e81",
+   "identification": "full digest in the AH4 generator manifest (pre-run), reached by name structure; no digest in K20-13",
+   "in_k20_13_manifest": false,
+   "k20_13_fields": [
+    "certified",
+    "info",
+    "name",
+    "truth"
+   ],
+   "k20_13_info": {
+    "attempt": "mycielski_base",
+    "base": 2,
+    "base_lines": 1,
+    "cpu": 0.897,
+    "k0": 1,
+    "levels": 3,
+    "result": "built",
+    "route_cpu": 0.002,
+    "why": "ok"
+   },
+   "k20_13_row": "k20-13-base-gate/run.json $.controls[4]",
+   "later_records": {
+    "f21_11": {
+     "basis": "SCRATCH/k2013/src/<tag>.cnf, measured after the run",
+     "source_sha256": "f4e49c6374597e81386fc0016e71a21c3f22a80ac2f6d4c82573bf3cd96f1c52",
+     "written": "2026-12-21T20:48:17+01:00"
+    },
+    "g22_04": {
+     "k20_13_manifest": null,
+     "source_file": "ak6_ah4_M5_4_4.cnf",
+     "source_sha256": "f4e49c6374597e81386fc0016e71a21c3f22a80ac2f6d4c82573bf3cd96f1c52"
+    },
+    "h22_10": {
+     "anchor": {
+      "ah4_manifest": "M5",
+      "k20_13_manifest": null,
+      "note": "written by K20-13 from AK6.sources() during the run; no K20-13 manifest entry"
+     }
+    }
+   },
+   "name": {
+    "colours": 4,
+    "g": 5,
+    "graph": "M5",
+    "index": 4,
+    "kind": "ah4"
+   },
+   "source": "f4e49c6374597e81386fc0016e71a21c3f22a80ac2f6d4c82573bf3cd96f1c52"
+  }
+ ],
+ "summary": {
+  "a25_02_links": "kept unresolved: no K20-13 record maps a control name to a digest",
+  "checkable_files": 5,
+  "dates": {
+   "ah4_manifest": "2026-12-16T19:17:53+01:00",
+   "f21_11": "2026-12-21T20:48:17+01:00",
+   "k20_13_run": "2026-12-21T18:11:40+01:00"
+  },
+  "digest_in_k20_13_records": 0,
+  "explicit_execution_link": 0,
+  "k20_13_control_fields": [
+   "certified",
+   "info",
+   "name",
+   "truth"
+  ],
+  "no_pre_run_link": [
+   "bc7181308640ee08"
+  ],
+  "originals": 5,
+  "pre_run_structural_link": [
+   "460c688a68f098e7",
+   "55935dea72a4d565",
+   "ccebc2b3c1e5b026",
+   "f4e49c6374597e81"
+  ],
+  "replayed": 5
+ }
+}

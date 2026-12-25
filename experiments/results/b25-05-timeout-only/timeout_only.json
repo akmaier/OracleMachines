@@ -1,0 +1,223 @@
+{
+ "rows": [
+  {
+   "aj11_record": "aj11-quiet-remainder/run.json $.rows[0]",
+   "arms": {
+    "v7k23": {
+     "ag1": "timeout",
+     "cpu": 10.0,
+     "f21_06_class": "timeout, leftover files (no credit)",
+     "files_left": true,
+     "i22_05_ref": true,
+     "result": "timeout",
+     "waited": 10.2
+    },
+    "v7k23t": {
+     "ag1": "timeout",
+     "cpu": 10.0,
+     "f21_06_class": "timeout, leftover files (no credit)",
+     "files_left": true,
+     "i22_05_ref": true,
+     "result": "timeout",
+     "waited": 310.4
+    },
+    "v7k25": {
+     "ag1": "timeout",
+     "cpu": 10.0,
+     "f21_06_class": "timeout, leftover files (no credit)",
+     "files_left": true,
+     "i22_05_ref": true,
+     "result": "timeout",
+     "waited": 310.5
+    }
+   },
+   "checks": {
+    "cert_omitted": {
+     "error": "FileNotFoundError: [Errno 2] No such file or directory: 'w.cert.json'",
+     "outcome": "unavailable",
+     "rc": 1
+    },
+    "cnf_omitted": {
+     "error": "FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "outcome": "unavailable",
+     "rc": 1
+    },
+    "complete": {
+     "outcome": "accepted",
+     "rc": 0,
+     "stdout": "ACCEPT"
+    },
+    "invalid_certificate_copy": {
+     "outcome": "invalid",
+     "rc": 1,
+     "stdout": "REJECT: capacities not below #pigeons"
+    }
+   },
+   "credit": {
+    "decision": "none: every arm timed out",
+    "timed": false,
+    "timeout_only": true
+   },
+   "external_proof": null,
+   "i22_05_refs": [
+    "02498__v7k23",
+    "02498__v7k23t",
+    "02498__v7k25"
+   ],
+   "id": "02498",
+   "name": "wphp_3_8",
+   "required_roles": [
+    "cnf",
+    "cert.json"
+   ],
+   "roles": {
+    "cert": {
+     "bytes": 2588854,
+     "format": "oracle-cert-4",
+     "holes": 8,
+     "identical_bytes_elsewhere": [],
+     "kind": "capacity_hall",
+     "locations": [
+      "g22-02-unlinked-successes/leftovers.tar.gz!daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4"
+     ],
+     "pigeons": 25,
+     "sha256": "daf0edaa3ba91655c9dd82e905035129692898991b187c314b22f31074e803b4"
+    },
+    "cnf": {
+     "bytes": 2008567,
+     "identical_bytes_elsewhere": [],
+     "locations": [
+      "g22-02-unlinked-successes/leftovers.tar.gz!af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+     ],
+     "sha256": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e"
+    }
+   },
+   "source": "af3c9f481e48798b18db9edcf6351810718edb42c5579741c3dea364d901f66e",
+   "verdict": "UNSAT"
+  },
+  {
+   "aj11_record": "aj11-quiet-remainder/run.json $.rows[10]",
+   "arms": {
+    "v7k23": {
+     "ag1": "timeout",
+     "cpu": 10.0,
+     "f21_06_class": "timeout, leftover files (no credit)",
+     "files_left": true,
+     "i22_05_ref": true,
+     "result": "timeout",
+     "waited": 110.2
+    },
+    "v7k23t": {
+     "ag1": "timeout",
+     "cpu": 10.0,
+     "f21_06_class": "timeout, no files",
+     "files_left": false,
+     "i22_05_ref": false,
+     "result": "timeout",
+     "waited": 20.1
+    },
+    "v7k25": {
+     "ag1": "timeout",
+     "cpu": 10.0,
+     "f21_06_class": "timeout, no files",
+     "files_left": false,
+     "i22_05_ref": false,
+     "result": "timeout",
+     "waited": 45.1
+    }
+   },
+   "checks": {
+    "cert_omitted": {
+     "error": "FileNotFoundError: [Errno 2] No such file or directory: 'w.cert.json'",
+     "outcome": "unavailable",
+     "rc": 1
+    },
+    "cnf_omitted": {
+     "error": "FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'",
+     "outcome": "unavailable",
+     "rc": 1
+    },
+    "complete": {
+     "outcome": "accepted",
+     "rc": 0,
+     "stdout": "ACCEPT"
+    },
+    "invalid_certificate_copy": {
+     "outcome": "invalid",
+     "rc": 1,
+     "stdout": "REJECT: capacities not below #pigeons"
+    }
+   },
+   "credit": {
+    "decision": "none: every arm timed out",
+    "timed": false,
+    "timeout_only": true
+   },
+   "external_proof": null,
+   "i22_05_refs": [
+    "02902__v7k23"
+   ],
+   "id": "02902",
+   "name": "wphp_adder_4_64",
+   "required_roles": [
+    "cnf",
+    "cert.json"
+   ],
+   "roles": {
+    "cert": {
+     "bytes": 11518401,
+     "format": "oracle-cert-4",
+     "holes": 64,
+     "identical_bytes_elsewhere": [],
+     "kind": "capacity_hall",
+     "locations": [
+      "g22-02-unlinked-successes/leftovers.tar.gz!01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80"
+     ],
+     "pigeons": 257,
+     "sha256": "01eb01e7a30d0cbcdbcbc4ef09b445d95ce19941afdec79c298a4680a7f34c80"
+    },
+    "cnf": {
+     "bytes": 7953255,
+     "identical_bytes_elsewhere": [],
+     "locations": [
+      "g22-02-unlinked-successes/leftovers.tar.gz!9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+     ],
+     "sha256": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef"
+    }
+   },
+   "source": "9b8a248a82d9f3ad4651bd45122f3afa7791508ab7a11aadca0730f52eaf91ef",
+   "verdict": "UNSAT"
+  }
+ ],
+ "summary": {
+  "arms_timed_out": 6,
+  "arms_with_files": {
+   "02498": [
+    "v7k23",
+    "v7k23t",
+    "v7k25"
+   ],
+   "02902": [
+    "v7k23"
+   ]
+  },
+  "external_proofs": 0,
+  "originals": 2,
+  "outcomes": {
+   "02498": {
+    "cert_omitted": "unavailable",
+    "cnf_omitted": "unavailable",
+    "complete": "accepted",
+    "invalid_certificate_copy": "invalid"
+   },
+   "02902": {
+    "cert_omitted": "unavailable",
+    "cnf_omitted": "unavailable",
+    "complete": "accepted",
+    "invalid_certificate_copy": "invalid"
+   }
+  },
+  "rule": "accepted = ACCEPT; invalid = REJECT from the verifier; unavailable = the verifier cannot open a required role",
+  "verifier": "verifier/verify_certificate_v11.py (unchanged)"
+ }
+}

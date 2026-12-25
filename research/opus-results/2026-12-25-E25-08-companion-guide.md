@@ -2,7 +2,7 @@
 
 Task (todo.md E25-08): one short guide for replay, recovery and reading the timing companion. Verify its commands and relative links from a tracked checkout. Include the two extra loss pairs, the AS9 and X251 gaps and the limits of the parent audit. Do not copy payloads or revise historical counts.
 
-This guide adds no counts of its own. Every number below is quoted from a linked report, and the checker asserts it against that report's output. No payload is copied here. The [D25-08 guide](2026-12-25-D25-08-replay-recovery-guide.md) still covers the export commands; this guide covers the E25 companion files.
+The [D25-08 guide](2026-12-25-D25-08-replay-recovery-guide.md) covers the export commands. This guide describes the E25 companion files. The evening review adds two corrections from the original logs. The recorded CSV files remain unchanged.
 
 ## 1. Replay
 
@@ -57,7 +57,7 @@ Both recover from the archive copies and pass the original checkers. Neither sur
 **How to read a row:**
 
 - `match_final_cpu` is the clock field C25-05 uses for that log (`cpu`, or `worker_cpu` for D17-02, S19-02 and K20-20).
-- `match_total_cpu` is filled only where the log records worker plus checker CPU.
+- `match_total_cpu` copies the literal `total_cpu` field, present for nine of the 215 chosen calls. Another 203 chosen calls use `total`, which appears in `fields.csv` as `exec_total`. The last three have only the component readings. Keep the 199 pooled readings separate from individual measurements.
 - Time belongs to the run at `match_position`. It never moves to the receipt's run.
 - For 02582 and 02830, the D17-02 receipt calls took 12.156 s and 11.923 s in total. The S19-02 calls that produced equal bytes took 8.317 s and 8.547 s. The companion credits only the S19-02 calls.
 
@@ -65,8 +65,9 @@ Both recover from the archive copies and pass the original checkers. Neither sur
 
 - `exec_*` columns hold what the run wrote at execution.
 - `later_*` columns hold the verified record retained later.
-- Only 21 positions log a digest of their own. The other 240 supported positions, including the 199 pooled K20-22 readings, are tied to their bytes only by later deposits.
-- The five K20-20 clean exits (`returncode 0`) remain unsupported.
+- Twelve positions log a witness digest. Another 240 positions have a matching archived record but no logged witness digest. These include nine with a top-level input digest and 199 pooled K20-22 readings.
+- The other 30 have no matching archived record. Five of them have a clean exit and an input digest in `exit.last_event.sha256`. E25-06 reads only the top-level input field. The nested digest identifies the CNF and leaves the model unconfirmed.
+- Across all 282 positions, 37 rows use `total_cpu`, 211 use `total` and 34 give only the component readings.
 
 ## 4. Known gaps
 
@@ -129,9 +130,4 @@ The run took about 8 minutes here, most of it E25-07's checker reruns, and print
 | `experiments/results/d25-07-unverified-cases/unverified_cases.json` | `2f47a44bc23f22c8bd48a085380c36588fcde44c8bfc33e4174fa06700579e06` |
 | `experiments/results/cnf-opus-dec25-afternoon-review/audit.json` | `03e152615a90db92f6a9176d17f4b9a652a1a5f265359df189d110381e7061ca` |
 
-The guide is checked by [`experiments/claude_e25_08_guide_check.py`](../../experiments/claude_e25_08_guide_check.py) in a detached `git worktree` of HEAD. The check covers:
-
-- every relative link;
-- every digest above;
-- the quoted counts, against the linked outputs;
-- the command block, run as written.
+[`experiments/claude_e25_08_guide_check.py`](../../experiments/claude_e25_08_guide_check.py) checks every relative link and digest above and compares selected output counts to fixed expectations. It runs the command block in a detached checkout of HEAD. The evening review checks the additional fields in the raw logs separately. The guide checker does not parse prose.

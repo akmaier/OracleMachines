@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 25 at 20:00 · Evidence in the selected calls
+
+The [evening review](opus-results/2026-12-25-evening-review.md) reconciled the companion table against eight logs. Of 215 chosen calls, two SAT rows identify a whole model and two UNSAT rows identify a certificate whose separate proof digest comes from a later deposit. Three more rows identify only the input. The remaining 208 rows omit full digests. The five clean exits recorded their input digests inside the final event and all five lack a model tied to that call.
+
+The [companion guide](opus-results/2026-12-25-E25-08-companion-guide.md) now distinguishes the 37 `total_cpu` fields from the 211 `total` fields and the 34 calls with component readings alone. For the 199 pooled readings the checker cost remains unattributable to a single call. The archive stays at 169 SAT and 143 UNSAT originals, including 123 SAT and 92 UNSAT with a qualifying historical reading. The 22 X251 inputs without stored evidence remain open.
+
+The original verifiers accepted the four G22-11 replacements, both recoveries that require the full archive and the only surviving copy of 02780. Damaged proofs and models failed their controls. These checks reproduce existing answers.
+
 ### December 25 at 16:00 · Recovering answers from backup copies
 
 The [afternoon review](opus-results/2026-12-25-afternoon-review.md) checked 199 of the 200 answers affected by the simulated loss of the K20-22 y2018 bundle using only D21-05 for input and witness bytes. The [receipts](../experiments/results/cnf-opus-dec25-afternoon-review/backup.json) include 198 selected sets and one alternate model for 02156. Only 02780 lacks both its input and certificate outside that bundle. The archive is intact.

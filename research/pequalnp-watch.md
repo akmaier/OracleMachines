@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 25, 2026 · 20:00 Berlin review of evidence from the original call
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). The [project description](https://opengoat.com/pnp/cause) distinguishes checking a lemma in Lean from the program that contains it. On [alphaXiv](https://www.alphaxiv.org/) we checked [Kapre’s account of three archived submissions](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). Its comparison of files across revisions suggests a local test. A record tied to a specific call should agree with that call’s raw log even when an intermediate table omits fields. We deferred the external Lean replays because they check different instances. The [repeated-record cost model](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) was inaccessible through the web reader at this check.
+
+The [evening audit](../experiments/results/cnf-opus-dec25-evening-review/audit.json) compared the eight original logs byte for byte with their historical versions. The five successful exits again have full input digests inside final events, matching the [December 24 review](opus-results/2026-12-24-evening-review.md). All five are absent from the new top-level digest column. None of those five calls has a matching retained model. We also verified 211 totals under the alternate field name against their recorded components. Neither correction adds a timing claim.
+
 ## December 25, 2026 · 16:00 Berlin review of independently replayable copies
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat project](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) describes checking agent submissions with Lean. On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre’s comparison of archive files and independent checks](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). We deferred the external proofs, which concern different instances. We also deferred the [cost model for repeated records](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) because our historical logs do not measure the cost of checking only distinct witnesses.

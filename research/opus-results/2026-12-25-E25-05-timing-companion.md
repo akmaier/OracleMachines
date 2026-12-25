@@ -8,7 +8,7 @@ Script: [`experiments/claude_e25_05_timing_companion.py`](../../experiments/clau
 
 | File | Rows | sha256 | Holds |
 |---|---:|---|---|
-| [`timing_companion.csv`](../../experiments/results/e25-05-timing-companion/timing_companion.csv) | 215 | `00b463cd…` | per timed original: receipt (file, path, run, call); best matched qualifying position (class, run, tag, log position, clock class, recorded final CPU, total CPU where logged, verified record); count of its positions per class |
+| [`timing_companion.csv`](../../experiments/results/e25-05-timing-companion/timing_companion.csv) | 215 | `00b463cd…` | per timed original: receipt (file, path, run, call); best matched qualifying position (class, run, tag, log position, clock class, recorded final CPU, literal `total_cpu` where present, verified record); count of its positions per class |
 | [`positions.csv`](../../experiments/results/e25-05-timing-companion/positions.csv) | 282 | `44a78233…` | every qualifying position: class, run, tag, log, clock class, exit, final CPU, checker CPU, total CPU, fits_10s, verified record |
 | [`companion.json`](../../experiments/results/e25-05-timing-companion/companion.json) | — | `a3ae9f58…` | input pins, counts, the 02582 / 02830 clock check, validation and controls |
 
@@ -23,6 +23,8 @@ Script: [`experiments/claude_e25_05_timing_companion.py`](../../experiments/clau
 - D25-02's history references.
 
 Producer tags come from the unchanged noon review module, whose stdout must equal its `audit.json`.
+
+**Reading empty totals.** The [evening review](2026-12-25-evening-review.md) found that these CSVs read only `total_cpu`. Of the 282 positions, 37 have this field, 211 use `total` and 34 have only component readings. Among the 215 chosen calls the counts are 9, 203 and 3. E25-06’s `exec_total` preserves both spellings. The 199 pooled readings remain pooled.
 
 ## Classes
 

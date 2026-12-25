@@ -26,12 +26,12 @@ Inputs, all pinned:
 |---|---|---|---|---:|
 | pooled, no exit (K20-22) | same set | none | none | 199 |
 | serial, no exit | same set | none | none | 30 |
-| serial, no exit | same set | none | input `sha256` logged, equal to the source (D17-01) | 9 |
+| serial, no exit | same set | none | input `sha256` logged, equal to the source (D17-01 and R19-02) | 9 |
 | serial, no exit | same set | none | `witness_sha256` logged, equal to supported and selected (K20-21) | 8 |
 | serial, no exit | **different set** | none | `witness_sha256` logged, equal to supported, **not selected** (K20-21) | 4 |
 | serial, no exit | **different set** | none | none (S19-02) | 2 |
 | serial, no exit | no supported set (T19-23) | none | none | 25 |
-| clean exit (K20-20) | no supported set | `returncode 0` | none | 5 |
+| clean exit (K20-20) | no supported set | `returncode 0` | input digest in `exit.last_event.sha256` | 5 |
 | **Total** | | | | **282** (252 supported) |
 
 **By run.** 231 positions are in the selected set's own receipt run with the same set, and 4 in the same run with a different set. 15 are in another run with the same set, 2 in another run with a different set, and 30 are unsupported.
@@ -60,7 +60,7 @@ Inputs, all pinned:
 | Pooled readings (K20-22) | 199 | All same set, same run. One position per input, no exit record and no producer digest. The pooled checker cost is not attributed to individual calls (unchanged) |
 | Serial readings, supported | 53 | 47 same set (32 in the selected receipt's run, 15 elsewhere: S19-02 and D17-02 calls whose bytes equal the selected set's), 6 different set |
 | Exit records | 5 | All are K20-20 clean exits, all unsupported, on 02583, 02807, 02871, 02895 and 02903. Each of these inputs has separate supported serial positions with the selected set but no exit record |
-| Producer digests | 21 | 9 D17-01 input digests, all equal to the source. 12 K20-21 witness digests: 8 equal to the selected set and 4 to their own different set. No logged digest contradicts its own supported set |
+| Top-level producer digests | 21 | Eight D17-01 and one R19-02 input digest match the sources. Eight K20-21 witness files match the selected files and four differ. The [evening review](2026-12-25-evening-review.md) also checks the five nested input digests omitted from the original output. |
 
 **Byte-identical outputs in different runs.** For example, 02807's D17-02 and S19-02 models equal its D17-01 selected model. Equal digests across runs mean identical bytes. They do not merge the runs' timings. Each position stays attached to its own call, as the rule in the output states.
 

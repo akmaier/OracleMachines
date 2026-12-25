@@ -1,0 +1,160 @@
+{
+ "cases": {
+  "SAT": "00003",
+  "UNSAT": "00054",
+  "proof": "random3__200_1",
+  "timeout": "02498"
+ },
+ "controls": {
+  "absent role: SAT without its model": {
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"error: FileNotFoundError(2, 'No such file or directory')\", \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 1}"
+   ],
+   "rc": 1,
+   "result": "unavailable"
+  },
+  "absent role: UNSAT without its RUP proof": {
+   "output": [
+    "           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "FileNotFoundError: [Errno 2] No such file or directory: '00054.rup'"
+   ],
+   "rc": 1,
+   "result": "unavailable"
+  },
+  "manifest copy with two cnf roles swapped": [
+   [
+    "00003",
+    "cnf",
+    "not the source"
+   ],
+   [
+    "00003",
+    "receipt",
+    "hashes differ"
+   ],
+   [
+    "00051",
+    "cnf",
+    "not the source"
+   ],
+   [
+    "00051",
+    "receipt",
+    "hashes differ"
+   ]
+  ],
+  "swapped source: SAT model with another SAT cnf (00051)": {
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"cnf hash mismatch\", \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 1}"
+   ],
+   "rc": 1,
+   "result": "not accepted"
+  },
+  "swapped source: timeout certificate with the UNSAT cnf": {
+   "output": [
+    "REJECT: cnf hash mismatch"
+   ],
+   "rc": 1,
+   "result": "not accepted"
+  },
+  "wrong role: UNSAT certificate as the SAT model": {
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"unknown format\", \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 1}"
+   ],
+   "rc": 1,
+   "result": "not accepted"
+  }
+ },
+ "limits": {
+  "export": {
+   "bytes": 46085283,
+   "checker_import_closure": [
+    "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+    "verifier/verify_certificate.py",
+    "verifier/verify_certificate_v10.py",
+    "verifier/verify_certificate_v11.py",
+    "verifier/verify_certificate_v12.py",
+    "verifier/verify_certificate_v13.py",
+    "verifier/verify_certificate_v4.py",
+    "verifier/verify_certificate_v6.py",
+    "verifier/verify_certificate_v7.py",
+    "verifier/verify_certificate_v8.py",
+    "verifier/verify_certificate_v9.py",
+    "verifier/verify_model.py"
+   ],
+   "checkers": [
+    "experiments/results/cnf-opus-dec16-noon/check_saved.py",
+    "verifier/verify_certificate_v11.py",
+    "verifier/verify_certificate_v13.py",
+    "verifier/verify_model.py"
+   ],
+   "deposits": 41,
+   "files": 59,
+   "receipts": [
+    "experiments/results/cnf-opus-dec16-noon/proof-audit.jsonl",
+    "experiments/results/cnf-opus-dec23-noon-review/replay.json",
+    "experiments/results/cnf-opus-dec24-noon-review/extra.json"
+   ]
+  },
+  "notes": [
+   "the checkers need only the Python standard library and their verifier/ import closure; under -I each checker puts its own directory on sys.path itself, which is how the receipts invoked them",
+   "check_saved.py imports verifier.verify_model and verifier.verify_certificate, so the export root must be on sys.path (the runner inserts it, as running from the repository root did)",
+   "git archive gives tracked bytes at HEAD; untracked or ignored files (certs/, tmp/) are absent by construction",
+   "members are read from .tar.gz deposits in memory; the largest roles are certificates of several MB"
+  ],
+  "python": "3.15.1"
+ },
+ "manifest": {
+  "path": "experiments/results/c25-07-portable-manifest/manifest.json",
+  "sha256": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a"
+ },
+ "opened_in_export": true,
+ "opened_outside": [],
+ "references": {
+  "entries": 312,
+  "failed": [],
+  "roles": 690
+ },
+ "replays": {
+  "SAT": {
+   "id": "00003",
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 0}"
+   ],
+   "rc": 0,
+   "result": "accepted",
+   "verifier": "verifier/verify_model.py"
+  },
+  "UNSAT": {
+   "id": "00054",
+   "output": [
+    "ACCEPT"
+   ],
+   "rc": 0,
+   "result": "accepted",
+   "verifier": "verifier/verify_certificate_v11.py"
+  },
+  "proof": {
+   "id": "random3__200_1",
+   "output": [
+    "{\"id\": \"random3__200_1\", \"sha256\": \"77b43143c97248d5a49193d00a2659ef06b35ed6f4e1ccf443c94c7ee98092e2\", \"positive\": true, \"sat_control_rejected\": true, \"bare_empty_rejected\": true}"
+   ],
+   "rc": 0,
+   "result": "accepted",
+   "verifier": "experiments/results/cnf-opus-dec16-noon/check_saved.py"
+  },
+  "timeout": {
+   "id": "02498",
+   "output": [
+    "ACCEPT"
+   ],
+   "rc": 0,
+   "result": "accepted",
+   "verifier": "verifier/verify_certificate_v11.py"
+  }
+ }
+}

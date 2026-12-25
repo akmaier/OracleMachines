@@ -1,0 +1,503 @@
+{
+ "checkers": {
+  "experiments/results/cnf-opus-dec16-noon/check_saved.py": "e160e7bd83b9f9f8598eb77219816e59ce3075c409e4e37911b40d1a402a8e34",
+  "verifier/verify_certificate_v11.py": "ad4b7c15670109a7912c0b840f4e15a4872712d86848551ccc5b294c678ca52b",
+  "verifier/verify_certificate_v4.py": "b01d51eba0d477ff42b8f36e87ee9dc6912a14c61033127d8f2beb39cd3a4e09",
+  "verifier/verify_model.py": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+ },
+ "controls": [
+  {
+   "case": "missing input (SAT 02401: no w.cnf)",
+   "classed": "missing-file error",
+   "id": "02401",
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"error: FileNotFoundError(2, 'No such file or directory')\", \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 1}"
+   ],
+   "rc": 1,
+   "result": "unavailable",
+   "roles": [
+    "model.json"
+   ],
+   "verifier": "verify_model.py"
+  },
+  {
+   "case": "missing input (UNSAT 02774: no w.cnf)",
+   "classed": "missing-file error",
+   "id": "02774",
+   "output": [
+    "Traceback (most recent call last):",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'w.cnf'"
+   ],
+   "rc": 1,
+   "result": "unavailable",
+   "roles": [
+    "cert.json"
+   ],
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "case": "missing external proof (992c071e: no rup under the certificate's proof name)",
+   "classed": "missing-file error",
+   "id": "992c071e4b8fe218",
+   "output": [
+    "Traceback (most recent call last):",
+    "FileNotFoundError: [Errno 2] No such file or directory: '992c071e4b8fe218_0.rup'"
+   ],
+   "rc": 1,
+   "result": "unavailable",
+   "roles": [
+    "cert.json",
+    "cnf"
+   ],
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "case": "wrong model (02401 with 03446's model: cnf_sha256 of another input)",
+   "classed": "semantic failure",
+   "id": "02401",
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"cnf hash mismatch\", \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 1}"
+   ],
+   "rc": 1,
+   "result": "not accepted",
+   "roles": [
+    "cnf",
+    "model.json"
+   ],
+   "verifier": "verify_model.py"
+  },
+  {
+   "case": "wrong model (02401 with variable 2 flipped to false)",
+   "classed": "semantic failure",
+   "id": "02401",
+   "output": [
+    "{\"model\": \"w.model.json\", \"verified\": false, \"reason\": \"clause 1 falsified\", \"cpu\": \"(not kept)\"}",
+    "{\"total\": 1, \"failed\": 1}"
+   ],
+   "rc": 1,
+   "result": "not accepted",
+   "roles": [
+    "cnf",
+    "model.json"
+   ],
+   "verifier": "verify_model.py"
+  },
+  {
+   "case": "wrong external proof (992c071e with a2e7b373's rup under its proof name)",
+   "classed": "semantic failure",
+   "id": "992c071e4b8fe218",
+   "output": [
+    "REJECT: lemma not RUP: [4]"
+   ],
+   "rc": 1,
+   "result": "not accepted",
+   "roles": [
+    "cert.json",
+    "cnf",
+    "rup"
+   ],
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "case": "wrong input (02774's certificate with 02776's cnf)",
+   "classed": "semantic failure",
+   "id": "02774",
+   "output": [
+    "REJECT: cnf hash mismatch"
+   ],
+   "rc": 1,
+   "result": "not accepted",
+   "roles": [
+    "cert.json",
+    "cnf"
+   ],
+   "verifier": "verify_certificate_v11.py"
+  }
+ ],
+ "holder_files_unchanged": {
+  "cnf-opus-dec14-review/source-witnesses.tar.gz": "3557cdfe7bb5c4e2ad22ea869e91283f1aeeba4d048a40c4ed45bdb8a8d76504",
+  "cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849.cnf.gz": "97714e0ccfed8e0fbd83247e75d9ef93784d09ae1e3f7e2b360686fb0e31654c",
+  "cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz": "7d40d9801b70ea4818f6fe55fbc85667ebf695ed21da954ac008d2b6ab04363e",
+  "cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da.cnf.gz": "d94be9b7d1f9ff837afa5bc13cd2c28eb7e3eb2bfe7508f92005f067836221a3",
+  "cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz": "5c4ca4a3f319af79b5a6405b42ad1f8634b053ea166d7ec510f643ab266519a9",
+  "cnf-opus-dec17-review/evidence/99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2.cnf.gz": "cc02436e2ea366f0dd20083d1bb3ade07f7d909872bb278049bcc4c953a01dcd",
+  "d21-01-deposit/objects.tar.gz": "3efbca59bb395adf4fa74c549d5fc0b17f4bd06af4b66cd626538b340f6168a3",
+  "e21-01-timer-deposit/k20-21.tar.gz": "337b9506064d4159285c3aed23a8ff3c86797eb9c8be2545b3d706244ac6a5d3"
+ },
+ "inputs": {
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "g26-04-serial-bytes/bytes.tsv": "0d19e7af1fdd216528da3e97fed5ff8d2d85562c63ac221315760083f736facd",
+  "g26-04-serial-bytes/calls.tsv": "ffdf372ead3740f9fd07feb1502e9aa6857373cd7e25513b7ed1ddd6f2b7f321"
+ },
+ "module": {
+  "path": "experiments/claude_f25_06_backup_check.py",
+  "sha256": "85cd013e39cffe3717f077120e50a9a735ae6f9162414dfb853d71168c88f879"
+ },
+ "restored": [
+  {
+   "historical_checker_value": "0.057",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "4.845",
+   "historical_match": "exact",
+   "historical_match_run": "R19-02",
+   "historical_match_tag": "02401_p0_v7k23",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "components only",
+   "historical_total_value": "",
+   "id": "02401",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=cnf-opus-dec17-review/evidence/99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2.cnf.gz;model.json=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "2.37",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "5.947",
+   "historical_match": "other_run_bytes",
+   "historical_match_run": "S19-02",
+   "historical_match_tag": "02582__v7k23t",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "8.317",
+   "id": "02582",
+   "output": "ACCEPT",
+   "read_from": "cert.json=d21-01-deposit/objects.tar.gz;cnf=cnf-opus-dec14-review/source-witnesses.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.48",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "3.574",
+   "historical_match": "exact",
+   "historical_match_run": "D17-02",
+   "historical_match_tag": "02583__v7k25",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "4.054",
+   "id": "02583",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=d21-01-deposit/objects.tar.gz;model.json=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "0.624",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "6.069",
+   "historical_match": "exact",
+   "historical_match_run": "S19-02",
+   "historical_match_tag": "02774__v7k23",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "6.693",
+   "id": "02774",
+   "output": "ACCEPT",
+   "read_from": "cert.json=d21-01-deposit/objects.tar.gz;cnf=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.574",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "5.891",
+   "historical_match": "exact",
+   "historical_match_run": "S19-02",
+   "historical_match_tag": "02776__v7k23",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "6.465",
+   "id": "02776",
+   "output": "ACCEPT",
+   "read_from": "cert.json=d21-01-deposit/objects.tar.gz;cnf=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.597",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "4.808",
+   "historical_match": "exact",
+   "historical_match_run": "D17-01",
+   "historical_match_tag": "02807_p0_v7k25",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "components only",
+   "historical_total_value": "",
+   "id": "02807",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da.cnf.gz;model.json=cnf-opus-dec17-review/evidence/1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da_v7k25.model.json.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "1.427",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "7.12",
+   "historical_match": "other_run_bytes",
+   "historical_match_run": "S19-02",
+   "historical_match_tag": "02830__v7k23",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "8.547",
+   "id": "02830",
+   "output": "ACCEPT",
+   "read_from": "cert.json=d21-01-deposit/objects.tar.gz;cnf=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.715",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "4.62",
+   "historical_match": "exact",
+   "historical_match_run": "D17-02",
+   "historical_match_tag": "02871__v7k25",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "5.335",
+   "id": "02871",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=d21-01-deposit/objects.tar.gz;model.json=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "0.684",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "4.236",
+   "historical_match": "exact",
+   "historical_match_run": "D17-02",
+   "historical_match_tag": "02895__v7k25",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "4.92",
+   "id": "02895",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=d21-01-deposit/objects.tar.gz;model.json=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "0.882",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "5.542",
+   "historical_match": "exact",
+   "historical_match_run": "D17-01",
+   "historical_match_tag": "02903_p0_v7k25",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "components only",
+   "historical_total_value": "",
+   "id": "02903",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849.cnf.gz;model.json=cnf-opus-dec17-review/evidence/13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849_v7k23.model.json.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "0.311",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "8.952",
+   "historical_match": "exact",
+   "historical_match_run": "S19-02",
+   "historical_match_tag": "02910__v7k23",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "9.263",
+   "id": "02910",
+   "output": "ACCEPT",
+   "read_from": "cert.json=d21-01-deposit/objects.tar.gz;cnf=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.063",
+   "historical_clock_field": "worker_cpu",
+   "historical_clock_value": "9.192",
+   "historical_match": "exact",
+   "historical_match_run": "S19-02",
+   "historical_match_tag": "03446__v7k23",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total_cpu",
+   "historical_total_value": "9.255",
+   "id": "03446",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=d21-01-deposit/objects.tar.gz;model.json=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "0.159",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "9.311",
+   "historical_match": "exact",
+   "historical_match_run": "K20-21",
+   "historical_match_tag": "4779d39ea2f2b052_0",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total",
+   "historical_total_value": "9.47",
+   "id": "4779d39ea2f2b052",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=d21-01-deposit/objects.tar.gz;model.json=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "0.159",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "9.311",
+   "historical_match": "exact",
+   "historical_match_run": "K20-21",
+   "historical_match_tag": "4779d39ea2f2b052_0",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total",
+   "historical_total_value": "9.47",
+   "id": "4779d39ea2f2b052",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=e21-01-timer-deposit/k20-21.tar.gz;model.json=e21-01-timer-deposit/k20-21.tar.gz",
+   "restore": "second holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  },
+  {
+   "historical_checker_value": "0.615",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "9.063",
+   "historical_match": "exact",
+   "historical_match_run": "K20-21",
+   "historical_match_tag": "992c071e4b8fe218_0",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total",
+   "historical_total_value": "9.678",
+   "id": "992c071e4b8fe218",
+   "output": "ACCEPT",
+   "read_from": "cert.json=e21-01-timer-deposit/k20-21.tar.gz;cnf=d21-01-deposit/objects.tar.gz;rup=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.615",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "9.063",
+   "historical_match": "exact",
+   "historical_match_run": "K20-21",
+   "historical_match_tag": "992c071e4b8fe218_0",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total",
+   "historical_total_value": "9.678",
+   "id": "992c071e4b8fe218",
+   "output": "ACCEPT",
+   "read_from": "cert.json=e21-01-timer-deposit/k20-21.tar.gz;cnf=e21-01-timer-deposit/k20-21.tar.gz;rup=e21-01-timer-deposit/k20-21.tar.gz",
+   "restore": "second holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.582",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "8.943",
+   "historical_match": "exact",
+   "historical_match_run": "K20-21",
+   "historical_match_tag": "a2e7b37318bada8d_0",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total",
+   "historical_total_value": "9.525",
+   "id": "a2e7b37318bada8d",
+   "output": "ACCEPT",
+   "read_from": "cert.json=e21-01-timer-deposit/k20-21.tar.gz;cnf=d21-01-deposit/objects.tar.gz;rup=d21-01-deposit/objects.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.582",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "8.943",
+   "historical_match": "exact",
+   "historical_match_run": "K20-21",
+   "historical_match_tag": "a2e7b37318bada8d_0",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total",
+   "historical_total_value": "9.525",
+   "id": "a2e7b37318bada8d",
+   "output": "ACCEPT",
+   "read_from": "cert.json=e21-01-timer-deposit/k20-21.tar.gz;cnf=e21-01-timer-deposit/k20-21.tar.gz;rup=e21-01-timer-deposit/k20-21.tar.gz",
+   "restore": "second holder",
+   "result": "accepted",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py"
+  },
+  {
+   "historical_checker_value": "0.164",
+   "historical_clock_field": "cpu",
+   "historical_clock_value": "9.613",
+   "historical_match": "exact",
+   "historical_match_run": "K20-21",
+   "historical_match_tag": "abd18d3ca409479a_0",
+   "historical_pooled": "serial, no exit",
+   "historical_total_field": "total",
+   "historical_total_value": "9.777",
+   "id": "abd18d3ca409479a",
+   "output": "{\"model\": \"w.model.json\", \"verified\": true, \"reason\": null, \"cpu\": \"(not kept)\"} | {\"total\": 1, \"failed\": 0}",
+   "read_from": "cnf=e21-01-timer-deposit/k20-21.tar.gz;model.json=e21-01-timer-deposit/k20-21.tar.gz",
+   "restore": "first holder",
+   "result": "accepted",
+   "verdict": "SAT",
+   "verifier": "verify_model.py"
+  }
+ ],
+ "summary": {
+  "accepted": 19,
+  "calls": 16,
+  "controls": {
+   "missing external proof (992c071e: no rup under the certificate's proof name)": "missing-file error",
+   "missing input (SAT 02401: no w.cnf)": "missing-file error",
+   "missing input (UNSAT 02774: no w.cnf)": "missing-file error",
+   "wrong external proof (992c071e with a2e7b373's rup under its proof name)": "semantic failure",
+   "wrong input (02774's certificate with 02776's cnf)": "semantic failure",
+   "wrong model (02401 with 03446's model: cnf_sha256 of another input)": "semantic failure",
+   "wrong model (02401 with variable 2 flipped to false)": "semantic failure"
+  },
+  "restores": 19,
+  "second_holder": [
+   "4779d39ea2f2b052",
+   "992c071e4b8fe218",
+   "a2e7b37318bada8d"
+  ]
+ },
+ "task": "G26-07",
+ "timing": "historical labels only (F25-08 companion); no time measured or kept"
+}

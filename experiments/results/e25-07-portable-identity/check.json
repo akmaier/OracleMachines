@@ -1,0 +1,100 @@
+{
+ "diagnostics_not_compared": [
+  "cache_dirs_present",
+  "messages",
+  "python"
+ ],
+ "identity_parts": {
+  "content_pins": 103,
+  "controls": 2,
+  "history_references": 9,
+  "input_labels": 312,
+  "recovery_list": 1,
+  "verifier_outcomes": 6
+ },
+ "identity_sha256": "f9c5cea4e94cd53b8dd0e92df5e3e0478da0f30553293f3f6d683e6098414114",
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "d25-02-recovery-export/recovery_export.json": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44",
+  "d25-02-recovery-export/recovery_files.txt": "334c94622b0d33a129aba92c97b2e6d2bf3480b43284833e25737174b5d5913d",
+  "d25-02-recovery-export/replay_files.txt": "d8afe0f705260adda3147aa60aa35198b822721f713b7ebea309f3b9b9907c81",
+  "d25-05-access-boundaries/boundaries.json": "513baa744e42d20e6bf7457d4a88171ac0f36fa96054ffdd7901056b63b0208f"
+ },
+ "message_keys": [
+  "C25-08 SAT",
+  "C25-08 UNSAT",
+  "C25-08 proof",
+  "C25-08 timeout",
+  "D25-02 restore SAT",
+  "D25-02 restore UNSAT",
+  "control 00054"
+ ],
+ "runs": {
+  "copy with one file changed": {
+   "changed": "experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz",
+   "differences": [
+    {
+     "at": "$['content_pins']['experiments/results/g22-01-aj5-witnesses/focus-sources.tar.gz']['sha256']",
+     "expected": "337a4a3ba14cfc5f\u2026",
+     "found": "4db316073a69bc01\u2026"
+    }
+   ]
+  },
+  "copy with the repository object store": {
+   "differences": []
+  },
+  "copy without history": {
+   "differences": [
+    {
+     "at": "$['history_references']['04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl']",
+     "expected": "1ecd833dcbe28d349446bea1abb152fc0a95ca59",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['13f524a01:experiments/results/d17-01-ag1-repeats/runs.jsonl']",
+     "expected": "a1313cf227b0e98b619e36e5bfa8f069ac72b04e",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['19d14586c:experiments/results/r19-02-low-load/runs.jsonl']",
+     "expected": "3d434b1b9005715aa363ce5b4dac27145ea1c2a6",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['ad0395385:experiments/claude_t19_15_23.py']",
+     "expected": "7567e6a1851b2002a437af66678063ee5030cc6c",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['ad0395385:experiments/results/t19-15-23/run.json']",
+     "expected": "8d78bd28ae1adbe0ad1a9ce25e77e1d48a7c630f",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['ce3bc2e98:experiments/results/s19-02-quiet/runs.jsonl']",
+     "expected": "512bfc85462385c4af5aa2d9169c2aa1afaa781a",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['da8e5cc9f:experiments/results/k20-21-r1908-fresh/run.json']",
+     "expected": "213ea00f9201fd31a7741135af7f526a50b96f13",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['e98aae10d:experiments/results/d17-02-budget/runs.jsonl']",
+     "expected": "28836b394734d093fb0fbcdf2d238bc20bee32ca",
+     "found": "missing"
+    },
+    {
+     "at": "$['history_references']['e990a4ff9:experiments/results/k20-22-replay-cpu/run.json']",
+     "expected": "49147026b2188aeb1e6628aed7cdc6480d4bfef0",
+     "found": "missing"
+    }
+   ]
+  },
+  "repository": {
+   "differences": []
+  }
+ },
+ "task": "E25-07"
+}

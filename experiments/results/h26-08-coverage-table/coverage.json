@@ -1,0 +1,395 @@
+{
+ "excluded_example": {
+  "h26_04_log_rows": [
+   {
+    "failed": "0",
+    "first_row": "k20-22-replay-cpu/run.json $.y2018.rows[45]",
+    "log": "k20-22-replay-cpu/run.json",
+    "over_10_s": "1",
+    "status": "over 10 s"
+   }
+  ],
+  "h26_06": {
+   "X251_other_evidence": "False",
+   "did_not_finish": "False",
+   "evidence_class": "neither: table only",
+   "evidence_record": "k20-22-replay-cpu/run.json $.y2018.rows[45] [K20-22 01257, W6]",
+   "evidence_records": "2",
+   "id": "01257",
+   "input_digest_location_u24_03": "absent",
+   "no_timing_row": "False",
+   "over_10_s": "True",
+   "reasons": "over 10 s",
+   "replay": "replayed (noon review, Dec 24)",
+   "source": "1a6f8c77391a3fe962100a93b4bb8057057548b8ed20f79dbf36c3abcef02849",
+   "ten_second_comparison": "over: k20-22-replay-cpu/run.json $.y2018.rows[45] cpu 8.437 + checker 1.698 = 10.135",
+   "timeout_only_files": "False",
+   "timing_rows_not_finished": "0",
+   "timing_rows_over_10s": "1",
+   "verdict": "SAT",
+   "x251_category": ""
+  },
+  "row": {
+   "answer_evidence": "neither: table only",
+   "answer_record": "k20-22-replay-cpu/run.json $.y2018.rows[45] [K20-22 01257, W6]",
+   "answer_replayed": "replayed (noon review, Dec 24)",
+   "check": "no timing call to attribute",
+   "check_receipt": "",
+   "comparison": "not applicable (no timing call)",
+   "comparison_observation": "over: k20-22-replay-cpu/run.json $.y2018.rows[45] cpu 8.437 + checker 1.698 = 10.135",
+   "comparison_qualifies": "False",
+   "comparison_same_fields": "False",
+   "id": "01257",
+   "source": "1a6f8c77391a3fe962100a93b4bb8057057548b8ed20f79dbf36c3abcef02849",
+   "timing": "none within 10 s",
+   "timing_call": "",
+   "timing_clock_plus_checker": "",
+   "timing_logs": "",
+   "timing_missing": "over 10 s",
+   "verdict": "SAT"
+  }
+ },
+ "files": {
+  "coverage.csv": "0bcf2167d514fd1cfdc60a2ba3ff6c245d6f0b05d4d4f2ebbeb056d82bedc05b",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "inputs": {
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "h26-04-union-by-log/log_originals.csv": "56141114765e7dda9161ad93a5fd7a2b19b61abdcda2119e5e55eb822190c89b",
+  "h26-05-serial-interpretation/originals.csv": "7752722914a1abce0d03af2d43c3f3f072d65d1d407671f188582bfd079bbec0",
+  "h26-06-outside-union/outside.csv": "4a978ecd01168a728c75ed3e0cb5e09ae8a1f9cfaae5ae75050a4c7ffbc46158",
+  "h26-06-outside-union/x251_unavailable.csv": "24f6dc4029df9e9777904559c64ebd8fe80ecaa05dc729c243fb3bd7a1012e60",
+  "h26-07-comparable-budget/comparators.csv": "ea5c084571c4c3c6dd6000996c5eb6f3e51e0cfa7d36404fda2c9a2fa7b341e2",
+  "u24-08-archive-table/archive_table.csv": "672d55a9a765384151bd3d036bc24598f7046e9f3c5bd0b3aee2a95cca5ca49d"
+ },
+ "task": "H26-08",
+ "totals": {
+  "check": {
+   "no timing call to attribute": {
+    "SAT": 46,
+    "UNSAT": 51,
+    "total": 97
+   },
+   "receipt by content (another call, equal bytes)": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "receipt from the same call": {
+    "SAT": 123,
+    "UNSAT": 90,
+    "total": 213
+   }
+  },
+  "checked": {
+   "SAT": 169,
+   "UNSAT": 143,
+   "total": 312
+  },
+  "comparison": {
+   "copied into the row (other run)": {
+    "SAT": 2,
+    "UNSAT": 2,
+    "total": 4
+   },
+   "missing": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "not applicable (no timing call)": {
+    "SAT": 46,
+    "UNSAT": 51,
+    "total": 97
+   },
+   "other arm, same log (unpaired)": {
+    "SAT": 4,
+    "UNSAT": 5,
+    "total": 9
+   },
+   "paired, same run": {
+    "SAT": 3,
+    "UNSAT": 0,
+    "total": 3
+   }
+  },
+  "comparison_qualifying": {
+   "SAT": 0,
+   "UNSAT": 0,
+   "total": 0
+  },
+  "comparison_same_fields": {
+   "SAT": 7,
+   "UNSAT": 5,
+   "total": 12
+  },
+  "outside_by_missing_condition": {
+   "X251: other evidence": {
+    "SAT": 1,
+    "UNSAT": 4,
+    "total": 5
+   },
+   "did not finish": {
+    "SAT": 0,
+    "UNSAT": 3,
+    "total": 3
+   },
+   "no timing row": {
+    "SAT": 45,
+    "UNSAT": 48,
+    "total": 93
+   },
+   "over 10 s": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "timeout-only files": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   }
+  },
+  "replayed": {
+   "SAT": 169,
+   "UNSAT": 143,
+   "total": 312
+  },
+  "timed": {
+   "SAT": 123,
+   "UNSAT": 92,
+   "total": 215
+  },
+  "timing": {
+   "none within 10 s": {
+    "SAT": 46,
+    "UNSAT": 51,
+    "total": 97
+   },
+   "within 10 s, pooled": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "within 10 s, serial": {
+    "SAT": 9,
+    "UNSAT": 7,
+    "total": 16
+   }
+  }
+ },
+ "traces": {
+  "SAT": {
+   "f25_08_receipt": "$.records['99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2']",
+   "h26_04_log_rows": [
+    {
+     "failed": "8",
+     "first_row": "d17-01-ag1-repeats/runs.jsonl line 1 $",
+     "log": "d17-01-ag1-repeats/runs.jsonl",
+     "matched": "0",
+     "over_10_s": "0",
+     "status": "failed",
+     "unmatched": "0"
+    },
+    {
+     "failed": "1",
+     "first_row": "d17-02-budget/runs.jsonl line 4 $",
+     "log": "d17-02-budget/runs.jsonl",
+     "matched": "0",
+     "over_10_s": "0",
+     "status": "failed",
+     "unmatched": "0"
+    },
+    {
+     "failed": "1",
+     "first_row": "k20-20-exit-records/runs.jsonl line 4 $",
+     "log": "k20-20-exit-records/runs.jsonl",
+     "matched": "0",
+     "over_10_s": "0",
+     "status": "failed",
+     "unmatched": "0"
+    },
+    {
+     "failed": "7",
+     "first_row": "r19-02-low-load/runs.jsonl line 1 $",
+     "log": "r19-02-low-load/runs.jsonl",
+     "matched": "1",
+     "over_10_s": "0",
+     "status": "matched",
+     "unmatched": "0"
+    },
+    {
+     "failed": "1",
+     "first_row": "s19-02-quiet/runs.jsonl line 4 $",
+     "log": "s19-02-quiet/runs.jsonl",
+     "matched": "0",
+     "over_10_s": "0",
+     "status": "failed",
+     "unmatched": "0"
+    }
+   ],
+   "h26_05": {
+    "id": "02401",
+    "kinds_all_positions": "serial only",
+    "kinds_matched": "serial only",
+    "matched": "1",
+    "not_qualifying_other_arm": "8",
+    "not_qualifying_same_arm": "10",
+    "other_rows_failed": "18",
+    "other_rows_over_10s": "0",
+    "positions": "1",
+    "selected": "serial",
+    "selected_relation": "same call",
+    "serial_by_content": "0",
+    "serial_different_set": "0",
+    "serial_reading_max": "4.902",
+    "serial_reading_min": "4.902",
+    "serial_same_call": "1",
+    "serial_unmatched": "0",
+    "serial_with_exit_matched": "0",
+    "source": "99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2",
+    "verdict": "SAT"
+   },
+   "h26_07": {
+    "arm": "v7k23",
+    "clock_plus_checker": "4.902",
+    "comparator": "paired, same run",
+    "comparator_arm": "v7k25",
+    "comparator_checker": "",
+    "comparator_clock": "10.0",
+    "comparator_missing": "",
+    "comparator_result": "timeout",
+    "comparator_where": "r19-02-low-load/runs.jsonl line 2 $",
+    "copied_fields": "ag1=\"certified\"",
+    "exit_recorded_both": "False",
+    "id": "02401",
+    "observations": "1",
+    "pair_qualifies": "False",
+    "pooled": "False",
+    "position": "r19-02-low-load/runs.jsonl line 1 $",
+    "same_required_fields": "True",
+    "verdict": "SAT"
+   },
+   "row": {
+    "answer_evidence": "input digest: producing row",
+    "answer_record": "r19-02-low-load/runs.jsonl line 1 $.sha256 [R19-02 02401_p0_v7k23]",
+    "answer_replayed": "replayed (noon review, Dec 24)",
+    "check": "receipt from the same call",
+    "check_receipt": "R19-02 02401_p0_v7k23",
+    "comparison": "paired, same run",
+    "comparison_observation": "r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout 10.0",
+    "comparison_qualifies": "False",
+    "comparison_same_fields": "True",
+    "id": "02401",
+    "source": "99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2",
+    "timing": "within 10 s, serial",
+    "timing_call": "r19-02-low-load/runs.jsonl line 1 $",
+    "timing_clock_plus_checker": "4.902",
+    "timing_logs": "r19-02-low-load/runs.jsonl",
+    "timing_missing": "",
+    "verdict": "SAT"
+   }
+  },
+  "UNSAT": {
+   "f25_08_receipt": "$.records['8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5']",
+   "h26_04_log_rows": [
+    {
+     "failed": "3",
+     "first_row": "d17-02-budget/runs.jsonl line 11 $",
+     "log": "d17-02-budget/runs.jsonl",
+     "matched": "0",
+     "over_10_s": "0",
+     "status": "failed",
+     "unmatched": "0"
+    },
+    {
+     "failed": "3",
+     "first_row": "k20-20-exit-records/runs.jsonl line 11 $",
+     "log": "k20-20-exit-records/runs.jsonl",
+     "matched": "0",
+     "over_10_s": "0",
+     "status": "failed",
+     "unmatched": "0"
+    },
+    {
+     "failed": "0",
+     "first_row": "s19-02-quiet/runs.jsonl line 11 $",
+     "log": "s19-02-quiet/runs.jsonl",
+     "matched": "3",
+     "over_10_s": "0",
+     "status": "matched",
+     "unmatched": "0"
+    }
+   ],
+   "h26_05": {
+    "id": "02774",
+    "kinds_all_positions": "serial only",
+    "kinds_matched": "serial only",
+    "matched": "3",
+    "not_qualifying_other_arm": "4",
+    "not_qualifying_same_arm": "2",
+    "other_rows_failed": "6",
+    "other_rows_over_10s": "0",
+    "positions": "3",
+    "selected": "serial",
+    "selected_relation": "same call",
+    "serial_by_content": "2",
+    "serial_different_set": "0",
+    "serial_reading_max": "6.717",
+    "serial_reading_min": "6.693",
+    "serial_same_call": "1",
+    "serial_unmatched": "0",
+    "serial_with_exit_matched": "0",
+    "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+    "verdict": "UNSAT"
+   },
+   "h26_07": {
+    "arm": "v7k23",
+    "clock_plus_checker": "6.693",
+    "comparator": "other arm, same log (unpaired)",
+    "comparator_arm": "v7k23t",
+    "comparator_checker": "0.624",
+    "comparator_clock": "6.093",
+    "comparator_missing": "",
+    "comparator_result": "certified",
+    "comparator_where": "s19-02-quiet/runs.jsonl line 12 $",
+    "copied_fields": "ag1_cpu=\"6.361\";ag1_route=\"v67\"",
+    "exit_recorded_both": "False",
+    "id": "02774",
+    "observations": "2",
+    "pair_qualifies": "False",
+    "pooled": "False",
+    "position": "s19-02-quiet/runs.jsonl line 11 $",
+    "same_required_fields": "True",
+    "verdict": "UNSAT"
+   },
+   "row": {
+    "answer_evidence": "neither: table + check",
+    "answer_record": "s19-02-quiet/runs.jsonl line 11 $ [S19-02 02774__v7k23, AG1 ledger]",
+    "answer_replayed": "replayed (noon review, Dec 24)",
+    "check": "receipt from the same call",
+    "check_receipt": "S19-02 02774__v7k23",
+    "comparison": "other arm, same log (unpaired)",
+    "comparison_observation": "s19-02-quiet/runs.jsonl line 12 $ v7k23t certified 6.093",
+    "comparison_qualifies": "False",
+    "comparison_same_fields": "True",
+    "id": "02774",
+    "source": "8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5",
+    "timing": "within 10 s, serial",
+    "timing_call": "s19-02-quiet/runs.jsonl line 11 $",
+    "timing_clock_plus_checker": "6.693",
+    "timing_logs": "s19-02-quiet/runs.jsonl",
+    "timing_missing": "",
+    "verdict": "UNSAT"
+   }
+  }
+ },
+ "unresolved": {
+  "in_312": 0,
+  "labels": {
+   "SAT": 8,
+   "UNSAT": 14
+  },
+  "total": 22
+ }
+}

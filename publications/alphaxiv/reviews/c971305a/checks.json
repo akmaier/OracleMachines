@@ -1,0 +1,330 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "audit": {
+      "checked": {
+        "SAT": 169,
+        "UNSAT": 143
+      },
+      "checked_positions": 408,
+      "checked_with_rows": 220,
+      "cross_checks": 25,
+      "excluded": {
+        "SAT": 46,
+        "UNSAT": 51
+      },
+      "extra_bytes": 79221,
+      "fit": 282,
+      "linked_outside_trace": {
+        "experiments/results/l26-02-categories/observations.csv": {
+          "bytes": 52002,
+          "sha256": "024081cff7299795541f0faef0ec13775d6b9b466e8e4a4901bc8ee190dccff3"
+        },
+        "experiments/results/l26-03-exclusions/inputs.csv": {
+          "bytes": 11341,
+          "sha256": "58f7b79335bc1e0c58143aac3fc5aa5c789a27451c506aacfbe550727d70891d"
+        },
+        "experiments/results/l26-03-exclusions/memberships.csv": {
+          "bytes": 13632,
+          "sha256": "32ab0ce46b6653eca611efd2abe57cfac1fc0dfe7a59a16d015d54aa00fc89d9"
+        },
+        "experiments/results/l26-03-exclusions/overruns.csv": {
+          "bytes": 2246,
+          "sha256": "79667d21040c7e3b85b03fa40f77ca2db125fdfc3517c51c6b440edf954014db"
+        }
+      },
+      "linked_tables": 16,
+      "memberships": 107,
+      "pairs": {
+        "AS9 fit / fit": 30,
+        "AS9 timeout / timeout": 6,
+        "checked fit / timeout": 9,
+        "checked over / timeout": 4,
+        "checked timeout / timeout": 11
+      },
+      "timed": {
+        "SAT": 123,
+        "UNSAT": 92
+      },
+      "unmatched": 30,
+      "unmatched_clean_exits": 5,
+      "working_files": 70,
+      "working_files_with_links": 74
+    },
+    "byte_identical": 24,
+    "checked": 24,
+    "controls": {
+      "changed_count": {
+        "exit": 0,
+        "timed": "verified",
+        "total": 216
+      },
+      "changed_two_linked_SAT_categories": {
+        "exit": 0,
+        "ids": [
+          "02401",
+          "02583"
+        ]
+      },
+      "disagree": {
+        "exit": 1,
+        "timed": "check failed",
+        "total": 215
+      },
+      "missing_check": {
+        "exit": 0,
+        "timed": "verified",
+        "total": 215
+      },
+      "missing_stage": {
+        "exit": 2,
+        "timed": "unavailable",
+        "total": 215
+      },
+      "unchanged": {
+        "exit": 0,
+        "timed": "verified",
+        "total": 215
+      },
+      "with_four_links": 0,
+      "without_four_links": 0
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/audit.json",
+      "sha256": "4cf1c74106058f21a05ab9f4f70b91983da660915a48a5081b4bf9e1cc68587c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/audit.py",
+      "sha256": "1b3c22a979acce0c5cafac95fe31a56611b4351b8f7f706435fb7d4dd4612eec"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/controls.json",
+      "sha256": "ed55487a82021e5eaee63c198b397693f997079070036e1dfee53f2400987353"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/controls.py",
+      "sha256": "8ec377e8b3c543ef84379e3bf95bb09c3178e7113497b13a1a4e15f09e4e1466"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-midnight-review.md",
+      "sha256": "44f0711eca45bb4f3e1bfe1ed961eed06e7e48879139f792c040a0aa964d008c"
+    },
+    {
+      "path": "experiments/results/l26-01-export/controls.json",
+      "sha256": "3f691b74224b9ffe5b59c68c4eef72abb7418c9fcbf964da490535265adb8232"
+    },
+    {
+      "path": "experiments/results/l26-01-export/coverage.csv",
+      "sha256": "468592148db62ed4dabe901e4c5808453d67c7eb26f208c44949058fd3103090"
+    },
+    {
+      "path": "experiments/results/l26-01-export/coverage.json",
+      "sha256": "c5b1b29f4daf41640bac500c5c839a230cb68e7a8c4c44a0e3ca0a9ba4b22f66"
+    },
+    {
+      "path": "experiments/results/l26-02-categories/controls.json",
+      "sha256": "3c79ead6950c806bb0d9a67e64a0936124260d44b93e88e047027c16ea14ee3e"
+    },
+    {
+      "path": "experiments/results/l26-02-categories/counts.json",
+      "sha256": "0eb96b6a6703e72e31463958d9952be67c06c6b8583d55f346b2ad1089e08a54"
+    },
+    {
+      "path": "experiments/results/l26-02-categories/observations.csv",
+      "sha256": "024081cff7299795541f0faef0ec13775d6b9b466e8e4a4901bc8ee190dccff3"
+    },
+    {
+      "path": "experiments/results/l26-03-exclusions/controls.json",
+      "sha256": "4cf9ac0c85a567fb4a23bd912de150383f7a2800f142b250bbd25988051750ce"
+    },
+    {
+      "path": "experiments/results/l26-03-exclusions/inputs.csv",
+      "sha256": "58f7b79335bc1e0c58143aac3fc5aa5c789a27451c506aacfbe550727d70891d"
+    },
+    {
+      "path": "experiments/results/l26-03-exclusions/memberships.csv",
+      "sha256": "32ab0ce46b6653eca611efd2abe57cfac1fc0dfe7a59a16d015d54aa00fc89d9"
+    },
+    {
+      "path": "experiments/results/l26-03-exclusions/overruns.csv",
+      "sha256": "79667d21040c7e3b85b03fa40f77ca2db125fdfc3517c51c6b440edf954014db"
+    },
+    {
+      "path": "experiments/results/l26-03-exclusions/summary.json",
+      "sha256": "7ff31656d868d7c1c1dd4bbd201918c4cde44f631254580ad99437332142dea8"
+    },
+    {
+      "path": "experiments/results/l26-03-exclusions/unfinished.csv",
+      "sha256": "0e79d3846607b28e6d827df2410c15e9f2754bb6c7cd2829a4011c5bcfbd6f29"
+    },
+    {
+      "path": "experiments/results/l26-04-replay-scope/dependencies.csv",
+      "sha256": "a61741a4a410bb1da977a6d65f4d81cb89b4c8a4e4cbbbf074f6dfe817da3864"
+    },
+    {
+      "path": "experiments/results/l26-04-replay-scope/scope.json",
+      "sha256": "78c18097b930d3379eb02be47014d9ed001d850f0677582d92ffaf9d2b40ca81"
+    },
+    {
+      "path": "experiments/results/l26-05-status/controls.json",
+      "sha256": "2ce9d2bf14594dc394299cc215c093232a4ff115e536a8f3ae16877174e096c7"
+    },
+    {
+      "path": "experiments/results/l26-05-status/report.csv",
+      "sha256": "5719c33377b5bb0d043a4f7b824ef9358f0379f6d142ac5697d17f5f04f9bfbf"
+    },
+    {
+      "path": "experiments/results/l26-05-status/report.json",
+      "sha256": "de56ca67f224eccba3b76ff82c9915eef8472de125a2cf68fa740c3f144543da"
+    },
+    {
+      "path": "experiments/results/l26-06-report/report.csv",
+      "sha256": "a37449d2d8d57afa877d34bf46e4ab29492352e24ade4bead7cd8b35830774b6"
+    },
+    {
+      "path": "experiments/results/l26-06-report/report.json",
+      "sha256": "99ad42839bcdaeb7b0163f13ba745a745584d443829266d89bd1d0be97f93880"
+    },
+    {
+      "path": "experiments/results/l26-06-report/report.md",
+      "sha256": "57239e1c42b27c1c225cbcae06eb1f663de1f0a6bd269a0cd76c63cace4a5fc0"
+    },
+    {
+      "path": "experiments/results/l26-07-moved/files.json",
+      "sha256": "5399f2b3bc69f34f256dede4152d84d160a2199fc49112c74860815a0ddc78be"
+    },
+    {
+      "path": "experiments/results/l26-07-moved/tests.json",
+      "sha256": "7ea94a11ce49b2b21dd2715db02ff3628498144aefa4f5bfcfa6391c21d47214"
+    },
+    {
+      "path": "experiments/results/l26-08-manuscript/claims.csv",
+      "sha256": "035341f833470bcde764aa3ce2a23c23b039c5eed3b1345174793eb62475c1fe"
+    },
+    {
+      "path": "experiments/results/l26-08-manuscript/review.json",
+      "sha256": "0fbc4fb6da3bb929628155bab0d4e6de0755c74e1124b65518439035dad75329"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-01-export.md",
+      "sha256": "085f0c08431215b3f787d32819e8e642bb183f6c3c00e2d97bc6da5363d80e93"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-02-categories.md",
+      "sha256": "bfa26bcba9c73ad93b81ddc8acb28dc9d2cb60908663c918425562a63a3f68ff"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-03-exclusions.md",
+      "sha256": "b61775da09f401d9f93849d4101b49900820f4c5654a5f8773435806805450b2"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-04-replay-scope.md",
+      "sha256": "75e1858aa1858b54072ac1b6010fe3c70f29a6093980a1aa8926e1ea74c0038e"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-05-status.md",
+      "sha256": "ef9e1445ac022652226b6307fa1e3a58579bb193fbcca4d7e78c3a9408eef4b7"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-06-report.md",
+      "sha256": "230b3f200e9fbaba8721bdb4782bb9e241c72f21a1a071dbcc9e6eab16f1c701"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-07-moved.md",
+      "sha256": "aa0acac63b6331a5cff0bee6b5069ecc9ea52e253ad91cb786770656408091e8"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-L26-08-manuscript.md",
+      "sha256": "56e5fcfc3a8bbd407125592ba68c83758166c8b44f549f74ce67d2f17beaf817"
+    },
+    {
+      "path": "experiments/claude_l26_01_controls.py",
+      "sha256": "bd8581d3afb9d9c18e9cf25342bfcd43c85ca786238514cd50cb883e4877d383"
+    },
+    {
+      "path": "experiments/claude_l26_01_export.py",
+      "sha256": "24375d14785cca9b5640548110b2af11a0753981e47693a7754713d8d1e84f15"
+    },
+    {
+      "path": "experiments/claude_l26_02_categories.py",
+      "sha256": "f2cb89e89ae40c8375d638067a915f3c17df84875202fa8a32fb02d4919c959c"
+    },
+    {
+      "path": "experiments/claude_l26_03_exclusions.py",
+      "sha256": "3488cce4c8fd5b3176267fe678b45491d0f64c818a45df1c41993c4ecda9d08e"
+    },
+    {
+      "path": "experiments/claude_l26_04_replay_scope.py",
+      "sha256": "2d51289d603dd8d822e1473aba60bee0247633982a0f68f5c49c8c97aee1467d"
+    },
+    {
+      "path": "experiments/claude_l26_05_status.py",
+      "sha256": "848af7f5c518f2ea2c7cc0e3e0635cd9b7b5cb08db2db15d7de8c2d3522cb29f"
+    },
+    {
+      "path": "experiments/claude_l26_06_report.py",
+      "sha256": "29b38c47823b19915f65f40fab0faebd95625694c61643866605b56bce0aea82"
+    },
+    {
+      "path": "experiments/claude_l26_07_moved.py",
+      "sha256": "2ce5fb52133dfaef46793e71fa9ee0586a3686d8f3897d4cea024df03da111d8"
+    },
+    {
+      "path": "experiments/claude_l26_08_manuscript.py",
+      "sha256": "e1947e58d6d0597b5ed8d19b94f2d51396a0ceccb46166d982fe109d68d60158"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/audit.json",
+      "sha256": "3b9d450ae41b76970a7ddec55b917287118fb7fed3a5bfc3ce84fd7af06b4a54"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/audit.py",
+      "sha256": "58717cf37d4c676966d341e4cd924a92d257701a6fd5db83f2133b058e0cb9b0"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/controls.json",
+      "sha256": "13a65d8208a4af2a8b77b52f6888ae6a05b4766ffbf136a3e117f585a914a7f6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/controls.py",
+      "sha256": "90adbdb908227db38052c8a465c524dc4aa83e15d2aed65a1bc353ff3ac6d69b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/history.json",
+      "sha256": "310b1064265f44dbffe80ea2f2718a26325a7da41ad4a3e810e026a0e365bb70"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/history.py",
+      "sha256": "b9fcd94fe6cab712bc7ab1bff81cc8256877110127bd5be105d1a54762b05931"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical measurements only. The optional record reader accepts an edited total. The report can reproduce with four linked tables absent. Their contents were checked separately. Publication held before upload.",
+  "local_pdf_sha256": "613faf77587eff7ef97897baeaa2876b461ec57cc8ecd8358db8b1595aec2820",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "05fc8896a5a59b282cf76ac2656b1c91b9bf8da2e6727c58a1cb9f1507885df3"
+  },
+  "pages": 467,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "c971305aebe3ae27ec45cbf8059935a22d04a5bf",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    457,
+    458,
+    459,
+    467
+  ]
+}

@@ -1,0 +1,61 @@
+{
+ "task": "I26-02",
+ "verifiers": {
+  "verify_model.py": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96",
+  "verify_certificate_v11.py": "ad4b7c15670109a7912c0b840f4e15a4872712d86848551ccc5b294c678ca52b"
+ },
+ "controls": [
+  {
+   "case": "SAT selected files",
+   "original": "02401",
+   "verdict": "SAT",
+   "verifier": "verify_model.py",
+   "accepted": true,
+   "selected_files": true,
+   "roles_differing": [],
+   "returncode": 0,
+   "stdout": "verified=True reason=None",
+   "stderr": ""
+  },
+  {
+   "case": "changed witness on the correct input: variable 2 flipped (falsifies a clause)",
+   "original": "02401",
+   "verdict": "SAT",
+   "verifier": "verify_model.py",
+   "accepted": false,
+   "selected_files": false,
+   "roles_differing": [
+    "model.json"
+   ],
+   "returncode": 1,
+   "stdout": "verified=False reason=clause 1 falsified",
+   "stderr": ""
+  },
+  {
+   "case": "UNSAT selected files (certificate + proof)",
+   "original": "00054",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py",
+   "accepted": true,
+   "selected_files": true,
+   "roles_differing": [],
+   "returncode": 0,
+   "stdout": "ACCEPT",
+   "stderr": ""
+  },
+  {
+   "case": "different proof under the same certificate: rup of 00134",
+   "original": "00054",
+   "verdict": "UNSAT",
+   "verifier": "verify_certificate_v11.py",
+   "accepted": false,
+   "selected_files": false,
+   "roles_differing": [
+    "rup"
+   ],
+   "returncode": 1,
+   "stdout": "REJECT: lemma not RUP: [-1026, 69, 63]",
+   "stderr": ""
+  }
+ ]
+}

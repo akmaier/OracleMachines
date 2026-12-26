@@ -1,0 +1,185 @@
+{
+ "files": {
+  "controls.json": "45d16a3ccfc15633fd0961ca92fa0562cf1b469e32004bac31521bbaab9f48ee",
+  "originals.csv": "c4911030daeb4e5635c6fc15569238488b49b2d3c40b3bd51feacf99c33f85b8",
+  "positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407"
+ },
+ "inputs": {
+  "c25-07-portable-manifest/manifest.json": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a",
+  "cnf-opus-dec23-evening-review/audit.json": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2",
+  "cnf-opus-dec23-noon-review/replay.py": "5649af175363722b5bd5087b43551088cbfae55641850e4062d4a364377a9059",
+  "e25-05-timing-companion/positions.csv": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "h26-05-serial-interpretation/originals.csv": "7752722914a1abce0d03af2d43c3f3f072d65d1d407671f188582bfd079bbec0",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "task": "I26-02",
+ "totals": {
+  "different_files": {
+   "inputs": {
+    "SAT": 1,
+    "UNSAT": 2,
+    "total": 3
+   },
+   "positions": {
+    "SAT": 2,
+    "UNSAT": 4,
+    "total": 6
+   },
+   "repeated_positions": 3
+  },
+  "different_files_detail": [
+   {
+    "call": "02583__v7k23",
+    "clock_plus_checker": "3.013",
+    "id": "02583",
+    "position": "s19-02-quiet/runs.jsonl line 8 $",
+    "roles_differing": "model.json",
+    "verdict": "SAT"
+   },
+   {
+    "call": "02583__v7k23t",
+    "clock_plus_checker": "3.012",
+    "id": "02583",
+    "position": "s19-02-quiet/runs.jsonl line 9 $",
+    "roles_differing": "model.json",
+    "verdict": "SAT"
+   },
+   {
+    "call": "992c071e4b8fe218_1",
+    "clock_plus_checker": "9.527",
+    "id": "992c071e4b8fe218",
+    "position": "k20-21-r1908-fresh/run.json $.rows[6]",
+    "roles_differing": "cert.json",
+    "verdict": "UNSAT"
+   },
+   {
+    "call": "992c071e4b8fe218_2",
+    "clock_plus_checker": "9.518",
+    "id": "992c071e4b8fe218",
+    "position": "k20-21-r1908-fresh/run.json $.rows[9]",
+    "roles_differing": "cert.json",
+    "verdict": "UNSAT"
+   },
+   {
+    "call": "a2e7b37318bada8d_2",
+    "clock_plus_checker": "9.566",
+    "id": "a2e7b37318bada8d",
+    "position": "k20-21-r1908-fresh/run.json $.rows[11]",
+    "roles_differing": "cert.json",
+    "verdict": "UNSAT"
+   },
+   {
+    "call": "a2e7b37318bada8d_1",
+    "clock_plus_checker": "9.608",
+    "id": "a2e7b37318bada8d",
+    "position": "k20-21-r1908-fresh/run.json $.rows[4]",
+    "roles_differing": "cert.json",
+    "verdict": "UNSAT"
+   }
+  ],
+  "e25_05_classes_by_relation": {
+   "no verified record": {
+    "unsupported": 30
+   },
+   "verified, different files": {
+    "different_set": 6
+   },
+   "verified, selected files, another call with identical bytes": {
+    "other_run_bytes": 15,
+    "same_run_tag": 18
+   },
+   "verified, selected files, selected call": {
+    "exact": 213
+   }
+  },
+  "fit_positions_on_checked": {
+   "inputs": {
+    "SAT": 123,
+    "UNSAT": 92,
+    "total": 215
+   },
+   "positions": {
+    "SAT": 177,
+    "UNSAT": 105,
+    "total": 282
+   },
+   "repeated_positions": 67
+  },
+  "h26_05_matched_sum": 246,
+  "no_verified_record": {
+   "inputs": {
+    "SAT": 5,
+    "UNSAT": 0,
+    "total": 5
+   },
+   "positions": {
+    "SAT": 30,
+    "UNSAT": 0,
+    "total": 30
+   },
+   "repeated_positions": 25
+  },
+  "other_call_identical": {
+   "inputs": {
+    "SAT": 8,
+    "UNSAT": 5,
+    "total": 13
+   },
+   "positions": {
+    "SAT": 22,
+    "UNSAT": 11,
+    "total": 33
+   },
+   "repeated_positions": 20
+  },
+  "pooled_originals_with_repeated": {
+   "selected_files": 0,
+   "verified": 0
+  },
+  "selected_call": {
+   "inputs": {
+    "SAT": 123,
+    "UNSAT": 90,
+    "total": 213
+   },
+   "positions": {
+    "SAT": 123,
+    "UNSAT": 90,
+    "total": 213
+   },
+   "repeated_positions": 0
+  },
+  "selected_files": {
+   "inputs": {
+    "SAT": 123,
+    "UNSAT": 92,
+    "total": 215
+   },
+   "positions": {
+    "SAT": 145,
+    "UNSAT": 101,
+    "total": 246
+   },
+   "repeated_positions": 31
+  },
+  "serial_originals_with_repeated": {
+   "selected_files": 13,
+   "verified": 15
+  },
+  "verified": {
+   "inputs": {
+    "SAT": 123,
+    "UNSAT": 92,
+    "total": 215
+   },
+   "positions": {
+    "SAT": 147,
+    "UNSAT": 105,
+    "total": 252
+   },
+   "repeated_positions": 37
+  }
+ }
+}

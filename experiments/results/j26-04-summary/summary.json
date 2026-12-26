@@ -1,0 +1,94 @@
+{
+ "inputs": {
+  "as9-futoshiki-large/manifest.json": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "p24-08-unknowns/unknowns.json": "7f7d7722b0721d3b24983d133e752ad1b24fb4b98881f33ae337bdf5e687417b",
+  "q24-08-archive-reconcile/reconcile.json": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8",
+  "experiments/claude_i26_04_explicit_pairs.py": "d8a3c81f80b965281817c48aa435c8b2241b3ae1d60832908650ac8dfbc9d4da"
+ },
+ "rebuilt": {
+  "census": {
+   "deadline": 29,
+   "fit_on_checked": 282,
+   "fit_outside_312": 60,
+   "over": 17,
+   "timeout": 92,
+   "total": 480
+  },
+  "outside_312": {
+   "as9_inputs": 12,
+   "unresolved": 22,
+   "unresolved_labels": {
+    "SAT": 8,
+    "UNSAT": 14
+   }
+  },
+  "subtotals": {
+   "checked": {
+    "SAT": 169,
+    "UNSAT": 143,
+    "total": 312
+   },
+   "comparison_qualifies": 0,
+   "completed over budget": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "explicit_pairs_on_312": 24,
+   "explicit_pairs_qualifying": 0,
+   "missing": {
+    "SAT": 45,
+    "UNSAT": 47,
+    "total": 92
+   },
+   "positions_fit": 282,
+   "positions_selected_call": 213,
+   "positions_selected_files": 246,
+   "positions_verified": 252,
+   "reason: X251: other evidence": {
+    "SAT": 1,
+    "UNSAT": 4,
+    "total": 5
+   },
+   "reason: did not finish": {
+    "SAT": 0,
+    "UNSAT": 4,
+    "total": 4
+   },
+   "reason: no timing row": {
+    "SAT": 45,
+    "UNSAT": 47,
+    "total": 92
+   },
+   "reason: over 10 s": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "reason: timeout-only files": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "timed": {
+    "SAT": 123,
+    "UNSAT": 92,
+    "total": 215
+   },
+   "unfinished only": {
+    "SAT": 0,
+    "UNSAT": 1,
+    "total": 1
+   }
+  }
+ },
+ "result": "every field of census, subtotals and outside_312 equals the rebuilt value",
+ "tables_json_sha256": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+ "task": "J26-04"
+}

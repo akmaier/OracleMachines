@@ -1,0 +1,134 @@
+{
+ "cases": [
+  {
+   "case": "positive: unchanged copy",
+   "first_failing_field": null,
+   "problems": [],
+   "rejected": false
+  },
+  {
+   "case": "positive: the same JSON reserialised compactly with names reordered",
+   "first_failing_field": null,
+   "problems": [],
+   "rejected": false
+  },
+  {
+   "case": "342 assigned to the checked group (fit_on_checked 342)",
+   "first_failing_field": "census.fit_on_checked",
+   "problems": [
+    "census.fit_on_checked: 342; records 282"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "compensating swap: fit_on_checked 342, fit_outside_312 0 (sum and total kept at 480)",
+   "first_failing_field": "census.fit_on_checked",
+   "problems": [
+    "census.fit_on_checked: 342; records 282",
+    "census.fit_outside_312: 0; records 60"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "compensating swap within a subtotal: timed SAT / UNSAT exchanged (total 215 kept)",
+   "first_failing_field": "subtotals.timed.SAT",
+   "problems": [
+    "subtotals.timed.SAT: 92; records 123",
+    "subtotals.timed.UNSAT: 123; records 92"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "compensating swap across fields: positions_verified 246, positions_selected_files 252",
+   "first_failing_field": "subtotals.positions_selected_files",
+   "problems": [
+    "subtotals.positions_selected_files: 252; records 246",
+    "subtotals.positions_verified: 246; records 252"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "repeated JSON name, false value first: \"fit_on_checked\": 342 before the true 282",
+   "first_failing_field": "tables.json",
+   "problems": [
+    "tables.json: repeated JSON name(s) 'fit_on_checked' x2"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "repeated JSON name, false value last: the true 282 then \"fit_on_checked\": 342",
+   "first_failing_field": "tables.json",
+   "problems": [
+    "tables.json: repeated JSON name(s) 'fit_on_checked' x2"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "false zero count: census.deadline 0",
+   "first_failing_field": "census.deadline",
+   "problems": [
+    "census.deadline: 0; records 29"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "false zero count: unfinished only set to 0 / 0 / 0",
+   "first_failing_field": "subtotals.unfinished only.UNSAT",
+   "problems": [
+    "subtotals.unfinished only.UNSAT: 0; records 1",
+    "subtotals.unfinished only.total: 0; records 1"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "false zero written as a boolean: explicit_pairs_qualifying false",
+   "first_failing_field": "subtotals.explicit_pairs_qualifying",
+   "problems": [
+    "subtotals.explicit_pairs_qualifying: false is not an integer count (records 0)"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "count written as a string: census.total \"480\"",
+   "first_failing_field": "census.total",
+   "problems": [
+    "census.total: \"480\" is not an integer count (records 480)"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "missing field: outside_312.unresolved removed",
+   "first_failing_field": "outside_312.unresolved",
+   "problems": [
+    "outside_312.unresolved: missing"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "extra field: census.fit 342 added",
+   "first_failing_field": "census.fit",
+   "problems": [
+    "census.fit: not in the records (value 342)"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "non-finite number: census.over NaN",
+   "first_failing_field": "tables.json",
+   "problems": [
+    "tables.json: non-finite number NaN"
+   ],
+   "rejected": true
+  }
+ ],
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "J26-04"
+}

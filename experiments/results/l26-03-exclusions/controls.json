@@ -1,0 +1,93 @@
+{
+ "combinations exchanged across verdicts (02185 SAT <-> 02498 UNSAT; totals kept)": {
+  "detected_at": [
+   "combination by verdict",
+   "identity"
+  ],
+  "findings": {
+   "combination by verdict": [
+    "no timing row | SAT: table 43, raw 44",
+    "no timing row | UNSAT: table 45, raw 44",
+    "no timing row;timeout-only files | SAT: table 1, raw 0"
+   ],
+   "identity": [
+    "02185 timing_missing: table 'no timing row;timeout-only files', raw 'no timing row'",
+    "02498 timing_missing: table 'no timing row', raw 'no timing row;timeout-only files'"
+   ]
+  }
+ },
+ "duplicate reason (02185: 'no timing row;no timing row')": {
+  "detected_at": [
+   "memberships by name",
+   "combination by verdict",
+   "identity"
+  ],
+  "findings": {
+   "combination by verdict": [
+    "no timing row | SAT: table 43, raw 44",
+    "no timing row;no timing row | SAT: table 1, raw 0"
+   ],
+   "identity": [
+    "02185: repeated reason in 'no timing row;no timing row'",
+    "02185 timing_missing: table 'no timing row;no timing row', raw 'no timing row'"
+   ],
+   "memberships by name": [
+    "no timing row: table 93, raw 92",
+    "all reasons: table 108, raw 107"
+   ]
+  }
+ },
+ "missing input (02185 row removed)": {
+  "detected_at": [
+   "inputs",
+   "memberships by name",
+   "combination by verdict"
+  ],
+  "findings": {
+   "combination by verdict": [
+    "no timing row | SAT: table 43, raw 44"
+   ],
+   "inputs": [
+    "02185: missing"
+   ],
+   "memberships by name": [
+    "no timing row: table 91, raw 92",
+    "all reasons: table 106, raw 107"
+   ]
+  }
+ },
+ "reason moved ('X251: other evidence' from 02403 to 02185; totals kept)": {
+  "detected_at": [
+   "identity"
+  ],
+  "findings": {
+   "identity": [
+    "02185 timing_missing: table 'no timing row;X251: other evidence', raw 'no timing row'",
+    "02403 timing_missing: table 'no timing row', raw 'no timing row;X251: other evidence'"
+   ]
+  }
+ },
+ "repeated input row (02185)": {
+  "detected_at": [
+   "inputs",
+   "memberships by name",
+   "combination by verdict"
+  ],
+  "findings": {
+   "combination by verdict": [
+    "no timing row | SAT: table 45, raw 44"
+   ],
+   "inputs": [
+    "02185: 2 rows"
+   ],
+   "memberships by name": [
+    "no timing row: table 93, raw 92",
+    "all reasons: table 108, raw 107"
+   ]
+  }
+ },
+ "unchanged": {
+  "detected_at": [],
+  "findings": {}
+ }
+}

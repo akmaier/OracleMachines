@@ -1,0 +1,101 @@
+{
+ "by_combination_and_verdict": {
+  "did not finish | UNSAT": 1,
+  "no timing row | SAT": 44,
+  "no timing row | UNSAT": 44,
+  "no timing row;X251: other evidence | SAT": 1,
+  "no timing row;X251: other evidence | UNSAT": 1,
+  "no timing row;timeout-only files | UNSAT": 2,
+  "over 10 s | SAT": 1,
+  "over 10 s;did not finish;X251: other evidence | UNSAT": 3
+ },
+ "exclusions": {
+  "SAT": 46,
+  "UNSAT": 51,
+  "total": 97
+ },
+ "inputs": {
+  "cnf-opus-dec26-evening-review/audit.json": "3b9d450ae41b76970a7ddec55b917287118fb7fed3a5bfc3ce84fd7af06b4a54",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "i26-07-corrected-tables/coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "i26-07-corrected-tables/tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "j26-05-exclusions-comparisons/exclusions.csv": "7c776cc28aa46d41e44eefab1e31eb69c2883d69476ff8675d77a06a0b7b6ea7"
+ },
+ "memberships": {
+  "by_reason": {
+   "X251: other evidence": {
+    "SAT": 1,
+    "UNSAT": 4,
+    "total": 5
+   },
+   "did not finish": {
+    "SAT": 0,
+    "UNSAT": 4,
+    "total": 4
+   },
+   "no timing row": {
+    "SAT": 45,
+    "UNSAT": 47,
+    "total": 92
+   },
+   "over 10 s": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "timeout-only files": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   }
+  },
+  "total": 107
+ },
+ "modules": {
+  "experiments/claude_j26_05_exclusions_comparisons.py": "32a0cdfcd90c37f48f3b7cd2ffec1b45b109ea420472c6f2523a81eb00d4cc3b"
+ },
+ "overruns": {
+  "excluded_originals": [
+   "01257",
+   "02298",
+   "02798",
+   "02870"
+  ],
+  "originals": 6,
+  "per_original": {
+   "01257": 1,
+   "02298": 1,
+   "02582": 4,
+   "02798": 2,
+   "02830": 3,
+   "02870": 6
+  },
+  "rows_on_excluded": 10,
+  "rows_on_timed": 7,
+  "timed_originals": [
+   "02582",
+   "02830"
+  ],
+  "total": 17
+ },
+ "reconciliation": {
+  "audit.json disjoint": "agree",
+  "audit.json overlapping": "agree",
+  "audit.json overruns": "agree",
+  "coverage.csv by level": {
+   "combination by verdict": "agree",
+   "identity": "agree",
+   "inputs": "agree",
+   "memberships by name": "agree"
+  },
+  "j26-05 exclusions.csv by identity": "agree",
+  "tables.json reason subtotals": "agree"
+ },
+ "task": "L26-03",
+ "unfinished": {
+  "excluded": 4,
+  "inputs": 16,
+  "rows": 109,
+  "timed": 12
+ }
+}

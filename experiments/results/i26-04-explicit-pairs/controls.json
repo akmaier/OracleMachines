@@ -1,0 +1,70 @@
+{
+ "task": "I26-04",
+ "controls": [
+  {
+   "case": "positive: unchanged rows",
+   "pairs": 60,
+   "problems": 0,
+   "first_problems": []
+  },
+  {
+   "case": "copied time: t19-15-23/run.json $.T19-15[1] given the clock and checker of t19-15-23/run.json $.T19-15[0]",
+   "pairs": 60,
+   "problems": 1,
+   "first_problems": [
+    "pair ('t19-15-23/run.json', 'T19-15', '6a7669fa5b44eb880916bc189a5152cae4c91bc196aa759dd9ed3ad90331d3dc', 0): copied time: identical clock and checker on both arms"
+   ]
+  },
+  {
+   "case": "cross-section collision: t19-15-23/run.json $.T19-15[0] copied into T19-23 (same input, pair 0)",
+   "pairs": 61,
+   "problems": 1,
+   "first_problems": [
+    "pair ('t19-15-23/run.json', 'T19-23', '6a7669fa5b44eb880916bc189a5152cae4c91bc196aa759dd9ed3ad90331d3dc', 0): 1 rows"
+   ]
+  },
+  {
+   "case": "cross-section collision, key without section: same copy",
+   "pairs": 60,
+   "problems": 1,
+   "first_problems": [
+    "pair ('t19-15-23/run.json', '6a7669fa5b44eb880916bc189a5152cae4c91bc196aa759dd9ed3ad90331d3dc', 0): 3 rows; repeated arm v7k27"
+   ]
+  },
+  {
+   "case": "natural collision, key without log and section (D17-01 and R19-02 share inputs and pair indices)",
+   "pairs": 52,
+   "problems": 8,
+   "first_problems": [
+    "pair ('99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2', 0): 4 rows; repeated arm v7k23,v7k25",
+    "pair ('99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2', 1): 4 rows; repeated arm v7k25,v7k23",
+    "pair ('99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2', 2): 4 rows; repeated arm v7k23,v7k25"
+   ]
+  },
+  {
+   "case": "repeated arm: d17-01-ag1-repeats/runs.jsonl line 2 $ relabelled v7k23",
+   "pairs": 60,
+   "problems": 1,
+   "first_problems": [
+    "pair ('d17-01-ag1-repeats/runs.jsonl', '(lines)', '99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2', 0): repeated arm v7k23"
+   ]
+  },
+  {
+   "case": "missing cost filled: checker_cpu 0 on unfinished d17-01-ag1-repeats/runs.jsonl line 1 $",
+   "pairs": 60,
+   "problems": 1,
+   "first_problems": [
+    "d17-01-ag1-repeats/runs.jsonl line 1 $: unfinished row prints a checker cost 0"
+   ]
+  },
+  {
+   "case": "third row in a pair: d17-01-ag1-repeats/runs.jsonl line 1 $ repeated",
+   "pairs": 60,
+   "problems": 2,
+   "first_problems": [
+    "d17-01-ag1-repeats/runs.jsonl line 1 $: position appears 2 times",
+    "pair ('d17-01-ag1-repeats/runs.jsonl', '(lines)', '99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2', 0): 3 rows; repeated arm v7k23"
+   ]
+  }
+ ]
+}

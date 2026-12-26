@@ -1,0 +1,85 @@
+{
+ "files": {
+  "controls.json": "8fd5da14f2cbe36695f97243911e23a27e00128ef47034f16a6bf2cb77a408a4",
+  "pairs.csv": "c496f3354785f0e84cb698b4005858cee4ffe5a691fbf0a4045c662d422b73a0",
+  "rows.csv": "f3f138a00b6e2b2ca8b71b7d3955374f17f57dee97d3b186797d082e6f4583e4"
+ },
+ "inputs": {
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8"
+ },
+ "task": "I26-04",
+ "totals": {
+  "ag1_labels_constant_per_input_and_arm": 8,
+  "arms_by_log": {
+   "d17-01-ag1-repeats/runs.jsonl (lines)": [
+    "v7k23",
+    "v7k25"
+   ],
+   "r19-02-low-load/runs.jsonl (lines)": [
+    "v7k23",
+    "v7k25"
+   ],
+   "t19-15-23/run.json T19-15": [
+    "v7k23",
+    "v7k27"
+   ]
+  },
+  "copied_time_pairs": 0,
+  "exits_recorded": 0,
+  "load_chain_breaks": {
+   "d17-01-ag1-repeats/runs.jsonl": [],
+   "r19-02-low-load/runs.jsonl": [
+    "r19-02-low-load/runs.jsonl line 13 $"
+   ]
+  },
+  "on_checked": {
+   "by_log": {
+    "d17-01-ag1-repeats/runs.jsonl (lines)": 16,
+    "r19-02-low-load/runs.jsonl (lines)": 8
+   },
+   "by_verdict": {
+    "SAT": 16,
+    "UNSAT": 8
+   },
+   "inputs": 4,
+   "outcomes": {
+    "fit / timeout": 9,
+    "over / timeout": 4,
+    "timeout / timeout": 11
+   },
+   "pairs": 24,
+   "qualifying": 0
+  },
+  "outside_checked": {
+   "by_log": {
+    "t19-15-23/run.json T19-15": 36
+   },
+   "by_verdict": {
+    "outside": 36
+   },
+   "inputs": 12,
+   "outcomes": {
+    "fit / fit": 30,
+    "timeout / timeout": 6
+   },
+   "pairs": 36,
+   "qualifying": 0
+  },
+  "paired_rows": 120,
+  "paired_sections": {
+   "d17-01-ag1-repeats/runs.jsonl (lines)": 32,
+   "r19-02-low-load/runs.jsonl (lines)": 16,
+   "t19-15-23/run.json T19-15": 72
+  },
+  "pairs": 60,
+  "pairs_both_certified": 30,
+  "pairs_with_an_unfinished_side": 30,
+  "qualifying_pairs": 0,
+  "repeated_certified_times_same_input": [],
+  "unpaired_rows": 360
+ }
+}

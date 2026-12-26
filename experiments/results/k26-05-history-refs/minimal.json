@@ -1,0 +1,99 @@
+{
+ "distinct_commits": 8,
+ "inputs": {
+  "b25-06-clock-scope/clock_scope.json": "d31c6c919b03cb4d58312fd095efdc02743268b94a723dbfd4155529d5a893b5",
+  "d25-02-recovery-export/recovery_export.json": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44",
+  "j26-08-tests/reads.json": "a816f3b9d781629b7b51d54284cebad1a481fa4af30d9b6ff89430d29bc285ad"
+ },
+ "minimal": {
+  "blobs_bytes": 165782,
+  "by_type": {
+   "blob": 13,
+   "commit": 8,
+   "tree": 32
+  },
+  "distinct_blobs": 13,
+  "objects": 53
+ },
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8",
+  "experiments/claude_j26_07_check_tables.py": "23970de7274502560da4a0b7d23d5f0de392ab4c0cbccaae3c942ae39fba4d80"
+ },
+ "reader_baseline_lines": 17,
+ "references": 14,
+ "runs": [
+  {
+   "case": "complete minimal repository",
+   "exit": 0,
+   "last_lines": [
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "OK"
+   ],
+   "objects": 53,
+   "omitted_object": "",
+   "pack_bytes": 205562,
+   "references_lost": 0,
+   "report_identical_to_baseline": true
+  },
+  {
+   "case": "log reference omitted: da8e5cc9f:experiments/results/k20-21-r1908-fresh/run.json (its blob)",
+   "exit": 2,
+   "last_lines": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "reference: UNAVAILABLE (CalledProcessError: Command ['git', 'cat-file', 'blob', '213ea00f9201fd31a7741135af7f526a50b96f13'] returned non-zero exit status 128.)",
+    "INCOMPLETE: nothing was checked"
+   ],
+   "objects": 52,
+   "omitted_object": "213ea00f9201fd31a7741135af7f526a50b96f13",
+   "pack_bytes": 203898,
+   "references_lost": 1,
+   "report_identical_to_baseline": false
+  },
+  {
+   "case": "driver reference omitted: 13f524a01:experiments/claude_d17_01_ag1_repeats.py (its blob)",
+   "exit": 2,
+   "last_lines": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "reference: UNAVAILABLE (CalledProcessError: Command ['git', 'show', '13f524a01:experiments/claude_d17_01_ag1_repeats.py'] returned non-zero exit status 128.)",
+    "INCOMPLETE: nothing was checked"
+   ],
+   "objects": 52,
+   "omitted_object": "0650693fa38910f49f2be938166003ad092c2289",
+   "pack_bytes": 202909,
+   "references_lost": 1,
+   "report_identical_to_baseline": false
+  },
+  {
+   "case": "shared D17-02 driver blob omitted: both e98aae10d and ce3bc2e98 references",
+   "exit": 2,
+   "last_lines": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "reference: UNAVAILABLE (CalledProcessError: Command ['git', 'show', 'e98aae10d:experiments/claude_d17_02_budget.py'] returned non-zero exit status 128.)",
+    "INCOMPLETE: nothing was checked"
+   ],
+   "objects": 52,
+   "omitted_object": "eaa658930290baabe0a3a12d3cc0920db7c51875",
+   "pack_bytes": 202595,
+   "references_lost": 2,
+   "report_identical_to_baseline": false
+  }
+ ],
+ "shared_driver": {
+  "commits": [
+   "e98aae10d9d631654502a584f78b2e43dd9fdbb3",
+   "ce3bc2e987367f930146bf3cd98e277ea45cd9a2"
+  ],
+  "commits_touching_path_between": [],
+  "note": "the same driver bytes at the same path in two commits; a replay must name both (commit, path) pairs, but stores one blob",
+  "path": "experiments/claude_d17_02_budget.py",
+  "roles": [
+   "driver of d17-02-budget/runs.jsonl",
+   "driver of s19-02-quiet/runs.jsonl"
+  ],
+  "same_blob": true,
+  "same_sha256": true
+ },
+ "source_history_unchanged": true,
+ "task": "K26-05"
+}

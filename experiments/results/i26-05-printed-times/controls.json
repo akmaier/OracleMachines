@@ -1,0 +1,45 @@
+{
+ "task": "I26-05",
+ "controls": [
+  {
+   "case": "positive: unchanged rows",
+   "problems": 0,
+   "first_problems": []
+  },
+  {
+   "case": "stored flag flipped on an overrun (fits_10s true)",
+   "problems": 1,
+   "first_problems": [
+    "k20-22-replay-cpu/run.json $.y2018.rows[45]: fits_10s True but printed sum 10.135"
+   ]
+  },
+  {
+   "case": "logged total 0.001 above the printed sum",
+   "problems": 1,
+   "first_problems": [
+    "k20-21-r1908-fresh/run.json $.rows[0]: logged total 9.778 != 9.613 + 0.164 = 9.777"
+   ]
+  },
+  {
+   "case": "checker cost 0.0 written onto a timeout placeholder",
+   "problems": 1,
+   "first_problems": [
+    "d17-01-ag1-repeats/runs.jsonl line 1 $: unfinished row prints clock 10.0, checker 0.0, total None, fits None"
+   ]
+  },
+  {
+   "case": "deadline placeholder clock changed to 9.999",
+   "problems": 1,
+   "first_problems": [
+    "k20-20-exit-records/runs.jsonl line 1 $: unfinished row prints clock 9.999, checker None, total None, fits None"
+   ]
+  },
+  {
+   "case": "a fourth decimal added to a checker cost and total",
+   "problems": 1,
+   "first_problems": [
+    "k20-21-r1908-fresh/run.json $.rows[0]: a printed value has 4 decimals"
+   ]
+  }
+ ]
+}

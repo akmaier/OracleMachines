@@ -1,0 +1,96 @@
+{
+ "files": {
+  "certified.csv": "da55b7374420ca63402959dd3a5df296fd604b6cf64f99e3c84c4a609a0afc17",
+  "controls.json": "29b65ec876c79e99cf2c20e9905e2b050821fe5a024a4e8fadae3564de11c44a",
+  "review.csv": "efd19c632b089bea4644f3a1094871fd90992e436b1ed76f5d54e7f84fdf9280",
+  "unfinished.csv": "c449f62f70b3af90ec39877029581dc70203cd2922ef92d0b0a576a96b5d4eb1"
+ },
+ "inputs": {
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0"
+ },
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8",
+  "experiments/claude_i26_04_explicit_pairs.py": "d8a3c81f80b965281817c48aa435c8b2241b3ae1d60832908650ac8dfbc9d4da"
+ },
+ "producers": {
+  "experiments/claude_d17_01_ag1_repeats.py": [
+   "round(r1.ru_utime - r0.ru_utime + r1.ru_stime - r0.ru_stime, 3)"
+  ],
+  "experiments/claude_d17_02_budget.py": [
+   "row['total_cpu'] = round(row['worker_cpu'] + row['checker_cpu'], 3)",
+   "row['fits_10s'] = row['total_cpu'] <= 10.0"
+  ],
+  "experiments/claude_k20_20_exit_records.py": [
+   "row['total_cpu'] = round(row['worker_cpu'] + row['checker_cpu'], 3)",
+   "row['fits_10s'] = row['total_cpu'] <= 10.0"
+  ],
+  "experiments/claude_k20_21_r1908_fresh.py": [
+   "K20-22's helper"
+  ],
+  "experiments/claude_k20_22_replay_cpu.py": [
+   "cpu = round(",
+   "r['total'] = round(r['cpu'] + r['checker_cpu'], 3)",
+   "r['fits_10s'] = r['total'] <= 10.0"
+  ],
+  "experiments/claude_r19_02_low_load.py": [
+   "verify_model replay with checker CPU"
+  ],
+  "experiments/claude_t19_15_23.py": [
+   "r['checker_cpu'] = round(r1.ru_utime - r0.ru_utime + r1.ru_stime - r0.ru_stime, 3)"
+  ]
+ },
+ "task": "I26-05",
+ "totals": {
+  "ambiguity_band": "|printed sum - 10| <= 0.001",
+  "certified": 359,
+  "closest_fit": {
+   "margin": "0.165",
+   "position": "s19-02-quiet/runs.jsonl line 26 $",
+   "printed_sum": "9.835"
+  },
+  "closest_over": {
+   "margin": "-0.135",
+   "position": "k20-22-replay-cpu/run.json $.y2018.rows[45]",
+   "printed_sum": "10.135"
+  },
+  "components": {
+   "equal_clock": 0,
+   "max_diff": "-0.921",
+   "min_diff": "-5.944",
+   "rows": 13
+  },
+  "copied_comparator_rows": {
+   "ag1_cpu": 114,
+   "r19_08.cpu;t19_24.cpu": 12
+  },
+  "fit": 342,
+  "logged_totals": {
+   "total: equal": 212,
+   "total_cpu: equal": 49
+  },
+  "no_logged_total": 98,
+  "no_stored_flag": 98,
+  "over": 17,
+  "placeholders": {
+   "clock_10_0": 121,
+   "in_fit": 0,
+   "in_selected_215": 0,
+   "rows": 121
+  },
+  "reviewed": {
+   "of_which_selected": 5,
+   "overruns": 17,
+   "under_budget_at_least_9_5": 14
+  },
+  "rounding_ambiguous": 0,
+  "stored_flags": {
+   "fits_10s=False: agrees": 13,
+   "fits_10s=True: agrees": 248
+  },
+  "unfinished": {
+   "deadline": 29,
+   "timeout": 92
+  }
+ }
+}

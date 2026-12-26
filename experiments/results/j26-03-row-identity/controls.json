@@ -1,0 +1,198 @@
+{
+ "cases": [
+  {
+   "case": "positive: unchanged copy",
+   "content_differences": [],
+   "identity_failures": [],
+   "verdict": "pass"
+  },
+  {
+   "case": "positive: rows reversed in all four files",
+   "content_differences": [],
+   "identity_failures": [],
+   "verdict": "pass"
+  },
+  {
+   "case": "positive: columns reversed in all four files",
+   "content_differences": [],
+   "identity_failures": [],
+   "verdict": "pass"
+  },
+  {
+   "case": "duplicate row: first data row of coverage.csv repeated",
+   "content_differences": [],
+   "identity_failures": [
+    "coverage.csv: 313 data rows; the reference has 312",
+    "coverage.csv: source 0ee8d3406fcea81c on lines [2, 314] (identical repeat)",
+    "coverage.csv: id 00003 on 2 rows"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "duplicate row: first data row of positions.csv repeated",
+   "content_differences": [],
+   "identity_failures": [
+    "positions.csv: 313 data rows; the reference has 312",
+    "positions.csv: source 0ee8d3406fcea81c on lines [2, 314] (identical repeat)",
+    "positions.csv: id 00003 on 2 rows"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "duplicate row: first data row of outside_312.csv repeated",
+   "content_differences": [],
+   "identity_failures": [
+    "outside_312.csv: 13 data rows; the reference has 12",
+    "outside_312.csv: digest 6a7669fa5b44eb88 on lines [2, 14] (identical repeat)"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "duplicate row: first data row of unresolved.csv repeated",
+   "content_differences": [],
+   "identity_failures": [
+    "unresolved.csv: 23 data rows; the reference has 22",
+    "unresolved.csv: source 9b8fc9a624339440 on lines [2, 24] (identical repeat)",
+    "unresolved.csv: id 02186 on 2 rows"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "missing row: last data row of coverage.csv dropped",
+   "content_differences": [],
+   "identity_failures": [
+    "coverage.csv: 311 data rows; the reference has 312",
+    "coverage.csv: missing source 46049758f3651f02 (random3__200_9)"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "missing row: last data row of positions.csv dropped",
+   "content_differences": [],
+   "identity_failures": [
+    "positions.csv: 311 data rows; the reference has 312",
+    "positions.csv: missing source 46049758f3651f02 (random3__200_9)"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "missing row: last data row of outside_312.csv dropped",
+   "content_differences": [],
+   "identity_failures": [
+    "outside_312.csv: 11 data rows; the reference has 12",
+    "outside_312.csv: missing digest 01a1c56c61c8b698 (01a1c56c61c8b698)"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "missing row: last data row of unresolved.csv dropped",
+   "content_differences": [],
+   "identity_failures": [
+    "unresolved.csv: 21 data rows; the reference has 22",
+    "unresolved.csv: missing source e32e7d4a87cd0418 (03231)"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "conflicting repeat: 02401 repeated in positions.csv with positions_fit 2",
+   "content_differences": [],
+   "identity_failures": [
+    "positions.csv: 313 data rows; the reference has 312",
+    "positions.csv: source 99dd29fe2144db7c on lines [136, 314] (conflicting repeat)",
+    "positions.csv: id 02401 on 2 rows"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "duplicate replaces another row: 02401 written over 02807 in coverage.csv (count unchanged)",
+   "content_differences": [],
+   "identity_failures": [
+    "coverage.csv: source 99dd29fe2144db7c on lines [136, 170] (identical repeat)",
+    "coverage.csv: missing source 1eff9688fed84167 (02807)",
+    "coverage.csv: id 02401 on 2 rows"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "swapped id: 02401 and 02807 exchanged in coverage.csv",
+   "content_differences": [],
+   "identity_failures": [
+    "coverage.csv line 136: source 99dd29fe2144db7c id '02807'; reference '02401'",
+    "coverage.csv line 170: source 1eff9688fed84167 id '02401'; reference '02807'",
+    "coverage.csv / positions.csv: 99dd29fe2144db7c id '02807' / '02401'",
+    "coverage.csv / positions.csv: 1eff9688fed84167 id '02401' / '02807'"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "swapped id: 02401 and 02807 exchanged in positions.csv only",
+   "content_differences": [],
+   "identity_failures": [
+    "positions.csv line 136: source 99dd29fe2144db7c id '02807'; reference '02401'",
+    "positions.csv line 170: source 1eff9688fed84167 id '02401'; reference '02807'",
+    "coverage.csv / positions.csv: 99dd29fe2144db7c id '02401' / '02807'",
+    "coverage.csv / positions.csv: 1eff9688fed84167 id '02807' / '02401'"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "conflicting label: unresolved 02186 UNSAT -> SAT",
+   "content_differences": [],
+   "identity_failures": [
+    "unresolved.csv line 2: source 9b8fc9a624339440 label 'SAT'; reference 'UNSAT'"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "conflicting label: 02401 verdict SAT -> UNSAT in coverage.csv",
+   "content_differences": [],
+   "identity_failures": [
+    "coverage.csv line 136: source 99dd29fe2144db7c verdict 'UNSAT'; reference 'SAT'",
+    "coverage.csv / positions.csv: 99dd29fe2144db7c verdict 'UNSAT' / 'SAT'"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "conflicting label: first AS9 input relabelled UNSAT",
+   "content_differences": [],
+   "identity_failures": [
+    "outside_312.csv line 2: digest 6a7669fa5b44eb88 label 'UNSAT (manifest truth, not a checked answer)'; reference 'SAT (manifest truth, not a checked answer)'"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "repeated column name: positions_fit written twice in the header of positions.csv",
+   "content_differences": [],
+   "identity_failures": [
+    "positions.csv: repeated column name(s) ['positions_fit']"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "ragged row: a field dropped from one coverage.csv row",
+   "content_differences": [],
+   "identity_failures": [
+    "coverage.csv: line(s) [2] have a field count other than 33"
+   ],
+   "verdict": "identity failure"
+  },
+  {
+   "case": "content only: 02401 positions_fit changed, identity intact",
+   "content_differences": [
+    "positions.csv: source 99dd29fe2144db7c positions_fit '9'; reviewed '1'"
+   ],
+   "identity_failures": [],
+   "verdict": "content differs"
+  }
+ ],
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "J26-03"
+}

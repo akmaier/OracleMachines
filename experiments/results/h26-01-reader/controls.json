@@ -1,0 +1,848 @@
+{
+ "bad_copies": {
+  "companion": "summary.json \"originals\": 215 -> 215.0",
+  "receipts": "replay.json receipts[0].result accepted -> rejected"
+ },
+ "cases": [
+  {
+   "args": [],
+   "case": "default invocation",
+   "env": "",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (midnight replay.json + F25-05 locations.tsv): OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/companion good",
+    "--receipts",
+    "<tmp>/receipts good"
+   ],
+   "case": "good copies, companion first",
+   "env": "",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts good): OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts good",
+    "--companion",
+    "<tmp>/companion good"
+   ],
+   "case": "good copies, receipts first",
+   "env": "",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts good): OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--companion=<tmp>/companion good",
+    "--receipts=<tmp>/receipts good"
+   ],
+   "case": "good copies, equals syntax",
+   "env": "",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts good): OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts good"
+   ],
+   "case": "good receipts copy only; companion default",
+   "env": "",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<tmp>/receipts good): OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/companion good",
+    "--receipts",
+    "<tmp>/receipts bad"
+   ],
+   "case": "bad receipts, good companion, companion first",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts bad",
+    "--companion",
+    "<tmp>/companion good"
+   ],
+   "case": "bad receipts, good companion, receipts first",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--companion=<tmp>/companion good",
+    "--receipts=<tmp>/receipts bad"
+   ],
+   "case": "bad receipts, good companion, equals syntax, companion first",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts=<tmp>/receipts bad",
+    "--companion=<tmp>/companion good"
+   ],
+   "case": "bad receipts, good companion, equals syntax, receipts first",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/companion good",
+    "--receipts=<tmp>/receipts bad"
+   ],
+   "case": "bad receipts, good companion, mixed syntax",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion good): OK",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/companion bad",
+    "--receipts",
+    "<tmp>/receipts good"
+   ],
+   "case": "bad companion, good receipts, companion first",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion bad (supplied)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion bad): summary summary.originals: float 215.0, recomputed int 215",
+    "receipts (<tmp>/receipts good): OK",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts good",
+    "--companion",
+    "<tmp>/companion bad"
+   ],
+   "case": "bad companion, good receipts, receipts first",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion bad (supplied)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion bad): summary summary.originals: float 215.0, recomputed int 215",
+    "receipts (<tmp>/receipts good): OK",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts=<tmp>/receipts good",
+    "--companion=<tmp>/companion bad"
+   ],
+   "case": "bad companion, good receipts, equals syntax",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion bad (supplied)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion bad): summary summary.originals: float 215.0, recomputed int 215",
+    "receipts (<tmp>/receipts good): OK",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts bad",
+    "--companion",
+    "<tmp>/companion bad"
+   ],
+   "case": "both bad",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion bad (supplied)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/companion bad): summary summary.originals: float 215.0, recomputed int 215",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/a dir with spaces/receipts good",
+    "--companion",
+    "<tmp>/a dir with spaces/companion good"
+   ],
+   "case": "path with spaces, good, space syntax",
+   "env": "",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/a dir with spaces/companion good (supplied)",
+    "receipts directory: <tmp>/a dir with spaces/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<tmp>/a dir with spaces/companion good): OK",
+    "receipts (<tmp>/a dir with spaces/receipts good): OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/a dir with spaces/receipts bad"
+   ],
+   "case": "path with spaces, bad, space syntax",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <tmp>/a dir with spaces/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<tmp>/a dir with spaces/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts=<tmp>/a dir with spaces/receipts bad"
+   ],
+   "case": "path with spaces, bad, equals syntax",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <tmp>/a dir with spaces/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<tmp>/a dir with spaces/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [],
+   "case": "no Git history, default invocation",
+   "env": "GIT_DIR=<empty>",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: 9 of 9 history references unavailable, e.g. 04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl",
+    "companion (experiments/results/f25-08-companion): UNAVAILABLE: it compares the eight logs with their D25-02 history revisions (git show); run it in a clone with full Git history",
+    "receipts (midnight replay.json + F25-05 locations.tsv): OK",
+    "INCOMPLETE: the companion check did not run"
+   ]
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/companion good",
+    "--receipts",
+    "<tmp>/receipts good"
+   ],
+   "case": "no Git history, good copies",
+   "env": "GIT_DIR=<empty>",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts good (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: 9 of 9 history references unavailable, e.g. 04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl",
+    "companion (<tmp>/companion good): UNAVAILABLE: it compares the eight logs with their D25-02 history revisions (git show); run it in a clone with full Git history",
+    "receipts (<tmp>/receipts good): OK",
+    "INCOMPLETE: the companion check did not run"
+   ]
+  },
+  {
+   "args": [
+    "--receipts=<tmp>/receipts bad",
+    "--companion",
+    "<tmp>/companion good"
+   ],
+   "case": "no Git history, bad receipts copy",
+   "env": "GIT_DIR=<empty>",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <tmp>/companion good (supplied)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: 9 of 9 history references unavailable, e.g. 04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl",
+    "companion (<tmp>/companion good): UNAVAILABLE: it compares the eight logs with their D25-02 history revisions (git show); run it in a clone with full Git history",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipt",
+    "<tmp>/receipts bad"
+   ],
+   "case": "unknown option --receipt (singular)",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--receipt' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipt=<tmp>/receipts bad"
+   ],
+   "case": "unknown option --receipt= (singular, equals)",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--receipt=<tmp>/receipts bad' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--rec",
+    "<tmp>/receipts bad"
+   ],
+   "case": "abbreviated --rec",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--rec' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--comp",
+    "<tmp>/companion bad"
+   ],
+   "case": "abbreviated --comp",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--comp' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "-r",
+    "<tmp>/receipts bad"
+   ],
+   "case": "short option -r",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '-r' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--Receipts",
+    "<tmp>/receipts bad"
+   ],
+   "case": "wrong case --Receipts",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--Receipts' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--demo"
+   ],
+   "case": "--demo (demonstration writes are not part of this command)",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--demo' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--help",
+    "--receipts",
+    "<tmp>/receipts good"
+   ],
+   "case": "--help with another option",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--help' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--",
+    "--receipts",
+    "<tmp>/receipts bad"
+   ],
+   "case": "end-of-options marker",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "<tmp>/receipts bad"
+   ],
+   "case": "positional directory",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unexpected argument '<tmp>/receipts bad' (give a directory as --companion DIR or --receipts DIR)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts good",
+    "<tmp>/receipts bad"
+   ],
+   "case": "trailing positional",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unexpected argument '<tmp>/receipts bad' (give a directory as --companion DIR or --receipts DIR)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts good",
+    "--receipts",
+    "<tmp>/receipts bad"
+   ],
+   "case": "repeated --receipts, bad copy second",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts given more than once",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts bad",
+    "--receipts",
+    "<tmp>/receipts good"
+   ],
+   "case": "repeated --receipts, bad copy first",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts given more than once",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts=<tmp>/receipts good",
+    "--receipts",
+    "<tmp>/receipts bad"
+   ],
+   "case": "repeated --receipts, mixed syntax",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts given more than once",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/companion good",
+    "--companion",
+    "<tmp>/companion good"
+   ],
+   "case": "repeated --companion, same directory",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --companion given more than once",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts="
+   ],
+   "case": "empty value, equals syntax",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts has an empty directory",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    ""
+   ],
+   "case": "empty value, space syntax",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts has an empty directory",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/companion good",
+    "--receipts"
+   ],
+   "case": "missing value at the end",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts needs a directory",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "--companion",
+    "<tmp>/companion good"
+   ],
+   "case": "missing value before another option",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts needs a directory",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/nowhere"
+   ],
+   "case": "nonexistent directory",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts '<tmp>/nowhere' is not a directory",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--companion",
+    "<tmp>/a file"
+   ],
+   "case": "a file, not a directory",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --companion '<tmp>/a file' is not a directory",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/empty dir"
+   ],
+   "case": "empty directory",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts '<tmp>/empty dir' lacks replay.json, locations.tsv",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts without replay"
+   ],
+   "case": "receipts directory without replay.json",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts '<tmp>/receipts without replay' lacks replay.json",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/companion good"
+   ],
+   "case": "companion directory given to --receipts",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts '<tmp>/companion good' lacks replay.json, locations.tsv",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts bad"
+   ],
+   "case": "review: changed result",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts=<tmp>/receipts bad"
+   ],
+   "case": "review: equals syntax on changed result (was exit 0, OK on the defaults)",
+   "env": "",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <tmp>/receipts bad (supplied)",
+    "pins: OK (4 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<tmp>/receipts bad): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--receipts",
+    "<tmp>/receipts good",
+    "--receipts",
+    "<tmp>/receipts bad"
+   ],
+   "case": "review: repeated flag with changed second copy (was exit 0, first copy only)",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts given more than once",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipt",
+    "<tmp>/receipts bad"
+   ],
+   "case": "review: unknown option on changed result (was exit 0, OK on the defaults)",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--receipt' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--receipts"
+   ],
+   "case": "review: missing argument (was an IndexError traceback)",
+   "env": "",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts needs a directory",
+    "usage: python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": []
+  }
+ ],
+ "command": "python3 -B -m experiments.claude_h26_01_reader [--companion DIR] [--receipts DIR]",
+ "copies_unchanged": true,
+ "exit_codes": {
+  "0": "every check passed",
+  "1": "a check found errors",
+  "2": "a check did not run (history or a pinned file unavailable)",
+  "3": "usage error, nothing checked"
+ },
+ "reader": {
+  "path": "experiments/claude_h26_01_reader.py",
+  "sha256": "7b33e9ee7bdc4949be8b8b27f41f1c7b8f039c025d34bcaf33ef69dffeff38d2"
+ },
+ "summary": {
+  "by_exit": {
+   "0": 6,
+   "1": 14,
+   "2": 2,
+   "3": 27
+  },
+  "cases": 49
+ },
+ "task": "H26-01",
+ "tracked_files_unchanged": true
+}

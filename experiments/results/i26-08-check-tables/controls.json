@@ -1,0 +1,293 @@
+{
+ "cases": [
+  {
+   "args": [],
+   "case": "positive: default invocation on the I26-07 tables",
+   "env": [],
+   "kind": "positive",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "sections: OK",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: OK",
+    "totals: OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/positive:_unchanged_copy"
+   ],
+   "case": "positive: unchanged copy",
+   "env": [],
+   "kind": "positive",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/positive:_unchanged_copy",
+    "sections: OK",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: OK",
+    "totals: OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--tables=<tmp>/positive:_unchanged_copy,_equals_syntax"
+   ],
+   "case": "positive: unchanged copy, equals syntax",
+   "env": [],
+   "kind": "positive",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/positive:_unchanged_copy,_equals_syntax",
+    "sections: OK",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: OK",
+    "totals: OK",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/purported_complete_399-row_census"
+   ],
+   "case": "purported complete 399-row census",
+   "env": [],
+   "kind": "reject",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/purported_complete_399-row_census",
+    "sections: 4 failure(s)",
+    "  outside_312.csv omits 01a1c56c61c8b698 (6 rows, 6 timeouts), 2340648fac2be24b (6 rows, 0 timeouts), 6493de880ff695ef (6 rows, 0 timeouts), 6a7669fa5b44eb88 (6 rows, 0 timeouts), 7b3c2002d72012e1 (6 rows, 0 timeouts), bb1d467fa78cfbda (6 rows, 0 timeouts), bb3b5ece7ed72097 (6 rows, 0 timeouts), be9eaa6a9af8fb8b (6 rows, 0 timeouts), c533fb216ca2b876 (6 rows, 0 timeouts), cd79e5ee15a82eca (6 rows, 0 timeouts), d550010639050966 (6 rows, 0 timeouts), edf510065f9b96a6 (6 rows, 6 timeouts)",
+    "  d9748eb30378b8eb rows_all_sections: table '0', logs 9",
+    "  d9748eb30378b8eb rows_unfinished: table '0', logs 9",
+    "  d9748eb30378b8eb sections_with_rows: table '', logs 'k20-22-replay-cpu/run.json r1901.rows'",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: OK",
+    "totals: 6 failure(s)",
+    "  d9748eb30378b8eb timing_category 'missing', logs and F25-08 'unfinished only'",
+    "  the tables account for 399 rows; the logs have 480",
+    "  tables.json census.total 399, logs 480",
+    "  tables.json census.timeout 71, logs 92",
+    "  tables.json subtotals.missing {'SAT': 45, 'UNSAT': 48, 'total': 93}, records {'total': 92, 'SAT': 45, 'UNSAT': 47}",
+    "  tables.json subtotals.unfinished only {'SAT': 0, 'UNSAT': 0, 'total': 0}, records {'total': 1, 'SAT': 0, 'UNSAT': 1}",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/252-246_label_swap"
+   ],
+   "case": "252/246 label swap",
+   "env": [],
+   "kind": "reject",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/252-246_label_swap",
+    "sections: OK",
+    "positions: 12 failure(s)",
+    "  02583 coverage.csv positions_verified: table '2', records 4",
+    "  02583 positions.csv positions_verified: table '2', records 4",
+    "  02583 coverage.csv positions_selected_files: table '4', records 2",
+    "  02583 positions.csv positions_selected_files: table '4', records 2",
+    "  992c071e4b8fe218 coverage.csv positions_verified: table '1', records 3",
+    "  992c071e4b8fe218 positions.csv positions_verified: table '1', records 3",
+    "  992c071e4b8fe218 coverage.csv positions_selected_files: table '3', records 1",
+    "  992c071e4b8fe218 positions.csv positions_selected_files: table '3', records 1",
+    "  a2e7b37318bada8d coverage.csv positions_verified: table '1', records 3",
+    "  a2e7b37318bada8d positions.csv positions_verified: table '1', records 3",
+    "  a2e7b37318bada8d coverage.csv positions_selected_files: table '3', records 1",
+    "  a2e7b37318bada8d positions.csv positions_selected_files: table '3', records 1",
+    "receipts: OK",
+    "pairs: OK",
+    "totals: 2 failure(s)",
+    "  tables.json subtotals.positions_verified 246, records 252",
+    "  tables.json subtotals.positions_selected_files 252, records 246",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/omitted_timeout-only_source:_the_two_all-timeout_AS9_inputs"
+   ],
+   "case": "omitted timeout-only source: the two all-timeout AS9 inputs",
+   "env": [],
+   "kind": "reject",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/omitted_timeout-only_source:_the_two_all-timeout_AS9_inputs",
+    "sections: 1 failure(s)",
+    "  outside_312.csv omits 01a1c56c61c8b698 (6 rows, 6 timeouts), edf510065f9b96a6 (6 rows, 6 timeouts)",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: OK",
+    "totals: 1 failure(s)",
+    "  the tables account for 468 rows; the logs have 480",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/omitted_timeout-only_source:_d9748eb3_without_its_r1901_rows"
+   ],
+   "case": "omitted timeout-only source: d9748eb3 without its r1901 rows",
+   "env": [],
+   "kind": "reject",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/omitted_timeout-only_source:_d9748eb3_without_its_r1901_rows",
+    "sections: 3 failure(s)",
+    "  d9748eb30378b8eb rows_all_sections: table '0', logs 9",
+    "  d9748eb30378b8eb rows_unfinished: table '0', logs 9",
+    "  d9748eb30378b8eb sections_with_rows: table '', logs 'k20-22-replay-cpu/run.json r1901.rows'",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: OK",
+    "totals: 1 failure(s)",
+    "  the tables account for 471 rows; the logs have 480",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/unsupported_comparison_claim:_02401_marked_qualifying"
+   ],
+   "case": "unsupported comparison claim: 02401 marked qualifying",
+   "env": [],
+   "kind": "reject",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/unsupported_comparison_claim:_02401_marked_qualifying",
+    "sections: OK",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: 1 failure(s)",
+    "  02401 comparison_qualifies 'True' without a qualifying pair (no explicit pair with exits on both sides)",
+    "totals: OK",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/unsupported_comparison_claim:_a_timeout_placeholder_shown_as_a_time"
+   ],
+   "case": "unsupported comparison claim: a timeout placeholder shown as a time",
+   "env": [],
+   "kind": "reject",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/unsupported_comparison_claim:_a_timeout_placeholder_shown_as_a_time",
+    "sections: OK",
+    "positions: OK",
+    "receipts: OK",
+    "pairs: 1 failure(s)",
+    "  02807 comparison_observation shows a timeout placeholder as a time: 'd17-01-ag1-repeats/runs.jsonl line 9 $ v7k23 timeout 10.0'",
+    "totals: OK",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [],
+   "case": "unavailable: no Git history (GIT_DIR empty)",
+   "env": [
+    "GIT_DIR"
+   ],
+   "kind": "unavailable",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "reference: UNAVAILABLE (Command ['git', 'rev-parse', '13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl'] returned non-zero exit status 128.)",
+    "INCOMPLETE: nothing was checked"
+   ]
+  },
+  {
+   "args": [
+    "--table",
+    "<tmp>/usage:_unknown_option"
+   ],
+   "case": "usage: unknown option",
+   "env": [],
+   "kind": "usage",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown argument '--table'",
+    "usage: python3 -B -m experiments.claude_i26_08_check_tables [--tables DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/usage:_repeated_option",
+    "--tables",
+    "<tmp>/usage:_repeated_option"
+   ],
+   "case": "usage: repeated option",
+   "env": [],
+   "kind": "usage",
+   "rc": 3,
+   "stderr": [
+    "usage error: --tables given twice",
+    "usage: python3 -B -m experiments.claude_i26_08_check_tables [--tables DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>"
+   ],
+   "case": "usage: directory without the table files",
+   "env": [],
+   "kind": "usage",
+   "rc": 3,
+   "stderr": [
+    "usage error: <tmp> lacks coverage.csv, positions.csv, outside_312.csv, unresolved.csv, tables.json",
+    "usage: python3 -B -m experiments.claude_i26_08_check_tables [--tables DIR]"
+   ],
+   "stdout": []
+  }
+ ],
+ "checker_sha256": "a2a8d161ac622b011c6b5eb28029af661c262f526a54e2e8de3b855e03960908",
+ "command": "python3 -B -m experiments.claude_i26_08_check_tables [--tables DIR]",
+ "exit_codes": {
+  "0": "OK",
+  "1": "FAILED",
+  "2": "INCOMPLETE: reference unavailable",
+  "3": "usage error"
+ },
+ "tables": "experiments/results/i26-07-corrected-tables",
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "I26-08"
+}

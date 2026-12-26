@@ -1,0 +1,141 @@
+{
+ "census": {
+  "deadline": 29,
+  "fit_on_checked": 282,
+  "fit_outside_312": 60,
+  "over": 17,
+  "timeout": 92,
+  "total": 480
+ },
+ "changes": {
+  "by_field": {
+   "h26-04-union-by-log/union.json rows.by_class (fit outside the 312)": 1,
+   "h26-04-union-by-log/union.json rows.by_class.failed": 1,
+   "h26-04-union-by-log/union.json rows.total": 1,
+   "h26-05-serial-interpretation/interpretation.json kinds['252 matched positions'] (label)": 1,
+   "h26-05-serial-interpretation/originals.csv matched": 1,
+   "h26-08-coverage-table/coverage.csv comparison_observation": 9,
+   "h26-08-coverage-table/coverage.csv timing_missing": 1,
+   "h26-08-coverage-table/coverage.json totals.outside_by_missing_condition['did not finish']": 1,
+   "h26-08-coverage-table/coverage.json totals.outside_by_missing_condition['no timing row']": 1
+  },
+  "by_source": {
+   "I26-01/I26-03: K20-22 r1901 rows": 2,
+   "I26-01/I26-03: T19-15, AS9 inputs outside the 312": 1,
+   "I26-01: + 9 r1901 timeouts + 12 T19-15 timeouts": 1,
+   "I26-01: two sections not read (K20-22 r1901 9, T19-15 72)": 1,
+   "I26-02": 1,
+   "I26-02: the column counts selected-file matches; every value agrees": 1,
+   "I26-03: d9748eb30378b8eb has nine r1901 timeouts": 2,
+   "I26-04/I26-05: a timeout clock is a placeholder": 8
+  },
+  "total": 17
+ },
+ "files": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "inputs": {
+  "e25-05-timing-companion/timing_companion.csv": "00b463cd4ba026a816e16a610001266a1076937b6ce72be66f6c7eae0f227e58",
+  "h26-04-union-by-log/union.json": "3a1de635cd2a59353ef53c9f91f8f71d74d959ce04e18b323d2afa93588293a0",
+  "h26-05-serial-interpretation/interpretation.json": "4b30f79f0c8261190d131baf982a62d5f950e010a6d1609bfd36d2c0d6fa7b82",
+  "h26-05-serial-interpretation/originals.csv": "7752722914a1abce0d03af2d43c3f3f072d65d1d407671f188582bfd079bbec0",
+  "h26-08-coverage-table/coverage.csv": "0bcf2167d514fd1cfdc60a2ba3ff6c245d6f0b05d4d4f2ebbeb056d82bedc05b",
+  "h26-08-coverage-table/coverage.json": "04d3047c0abcfa05656b9e29b9e679cb6fcdbb824a91a51244d5af7d31f158a6",
+  "h26-08-coverage-table/unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "i26-02-verified-vs-selected/originals.csv": "c4911030daeb4e5635c6fc15569238488b49b2d3c40b3bd51feacf99c33f85b8",
+  "i26-03-exclusions/exclusions.csv": "3cd1b7f9231d493aa67b2e721c1ee2dfdc4dd512e81ba5f340d04517793ccfe3",
+  "i26-03-exclusions/t19_15.csv": "9fc30bd572308bc281fb59d212353cf05858340ed07aa715cee253e2b151ed3e",
+  "i26-04-explicit-pairs/pairs.csv": "c496f3354785f0e84cb698b4005858cee4ffe5a691fbf0a4045c662d422b73a0",
+  "p24-08-unknowns/unknowns.json": "7f7d7722b0721d3b24983d133e752ad1b24fb4b98881f33ae337bdf5e687417b"
+ },
+ "outside_312": {
+  "as9_inputs": 12,
+  "unresolved": 22,
+  "unresolved_labels": {
+   "SAT": 8,
+   "UNSAT": 14
+  }
+ },
+ "subtotals": {
+  "checked": {
+   "SAT": 169,
+   "UNSAT": 143,
+   "total": 312
+  },
+  "comparison_qualifies": 0,
+  "completed over budget": {
+   "SAT": 1,
+   "UNSAT": 3,
+   "total": 4
+  },
+  "explicit_pairs_on_312": 24,
+  "explicit_pairs_qualifying": 0,
+  "missing": {
+   "SAT": 45,
+   "UNSAT": 47,
+   "total": 92
+  },
+  "positions_fit": 282,
+  "positions_selected_call": 213,
+  "positions_selected_files": 246,
+  "positions_verified": 252,
+  "reason: X251: other evidence": {
+   "SAT": 1,
+   "UNSAT": 4,
+   "total": 5
+  },
+  "reason: did not finish": {
+   "SAT": 0,
+   "UNSAT": 4,
+   "total": 4
+  },
+  "reason: no timing row": {
+   "SAT": 45,
+   "UNSAT": 47,
+   "total": 92
+  },
+  "reason: over 10 s": {
+   "SAT": 1,
+   "UNSAT": 3,
+   "total": 4
+  },
+  "reason: timeout-only files": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  },
+  "timed": {
+   "SAT": 123,
+   "UNSAT": 92,
+   "total": 215
+  },
+  "unfinished only": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  }
+ },
+ "task": "I26-07",
+ "unchanged_fields": [
+  "id",
+  "source",
+  "verdict",
+  "answer_replayed",
+  "answer_evidence",
+  "answer_record",
+  "timing",
+  "timing_call",
+  "timing_clock_plus_checker",
+  "timing_logs",
+  "check",
+  "check_receipt",
+  "comparison",
+  "comparison_same_fields",
+  "comparison_qualifies"
+ ]
+}

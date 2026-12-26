@@ -1,0 +1,590 @@
+{
+ "command": "python3 -B -m experiments.claude_j26_07_check_tables [--tables DIR]",
+ "command_sha256": "23970de7274502560da4a0b7d23d5f0de392ab4c0cbccaae3c942ae39fba4d80",
+ "runs": [
+  {
+   "args": [],
+   "case": "original: default invocation",
+   "env": [],
+   "exit": 0,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case1"
+   ],
+   "case": "copy: --tables DIR",
+   "env": [],
+   "exit": 0,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case1",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--tables=<tmp>/case2"
+   ],
+   "case": "copy: --tables=DIR",
+   "env": [],
+   "exit": 0,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case2",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "OK"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case3"
+   ],
+   "case": "identity: first coverage.csv row repeated (later stages not checked)",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "identity"
+   ],
+   "not_checked": [
+    "answers",
+    "change log",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case3",
+    "identity: 3 failure(s)",
+    "  coverage.csv: 313 data rows; the reference has 312",
+    "  coverage.csv: source 0ee8d3406fcea81c on lines [2, 314] (identical repeat)",
+    "  coverage.csv: id 00003 on 2 rows",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case4"
+   ],
+   "case": "identity: a column no stage derives changed (unresolved.csv checked_answer)",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "identity"
+   ],
+   "not_checked": [
+    "answers",
+    "change log",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case4",
+    "identity: 1 failure(s)",
+    "  unresolved.csv: source 9b8fc9a624339440 checked_answer 'SAT (no checked file)'; reviewed 'none (no checked file)' (a column no stage derives from the records)",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case5"
+   ],
+   "case": "summary: fit_on_checked 342 (later stages not checked)",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "summary"
+   ],
+   "not_checked": [
+    "answers",
+    "change log",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "timing"
+   ],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case5",
+    "identity: OK",
+    "summary: 1 failure(s)",
+    "  census.fit_on_checked: 342; records 282",
+    "answers: NOT CHECKED (summary failed)",
+    "timing: NOT CHECKED (summary failed)",
+    "pairs: NOT CHECKED (summary failed)",
+    "exclusions: NOT CHECKED (summary failed)",
+    "per-original: NOT CHECKED (summary failed)",
+    "change log: NOT CHECKED (summary failed)",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case6"
+   ],
+   "case": "answers: 02401 answer_evidence changed",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "answers",
+    "change log"
+   ],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case6",
+    "identity: OK",
+    "summary: OK",
+    "answers: 1 failure(s)",
+    "  02401 answer_evidence: table 'model checked'; U24-08 strongest_class 'input digest: producing row'",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 2 failure(s)",
+    "  omitted: h26-08-coverage-table/coverage.csv 02401 answer_evidence: input digest: producing row -> model checked, no entry",
+    "  substantive: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'compa",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case7"
+   ],
+   "case": "timing: 02401 sum 4.902 -> 14.902",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "change log",
+    "pairs",
+    "timing"
+   ],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case7",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: 1 failure(s)",
+    "  02401 timing_clock_plus_checker: table '14.902', records '4.902'",
+    "pairs: 1 failure(s)",
+    "  02401: timing_clock_plus_checker '14.902'; raw 4.845 + 0.057 = 4.902 at r19-02-low-load/runs.jsonl line 1 $",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 2 failure(s)",
+    "  omitted: h26-08-coverage-table/coverage.csv 02401 timing_clock_plus_checker: 4.902 -> 14.902, no entry",
+    "  substantive: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'compa",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case8"
+   ],
+   "case": "pairs: 02401 partner line 2 -> line 3",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "change log",
+    "exclusions",
+    "pairs"
+   ],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case8",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: 1 failure(s)",
+    "  02401: labelled paired, but raw pair indices differ: r19-02-low-load/runs.jsonl line 1 $ pair 0, r19-02-low-load/runs.jsonl line 3 $ pair 1",
+    "exclusions: 1 failure(s)",
+    "  02401 comparison_observation: table 'r19-02-low-load/runs.jsonl line 3 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'; records 'r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'",
+    "per-original: OK",
+    "change log: 1 failure(s)",
+    "  substantive: h26-08-coverage-table/coverage.csv 02401 comparison_observation: logged corrected 'r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'; records 'r19-02-low-load/runs.jsonl line 3 $ v7k25 ",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case9"
+   ],
+   "case": "exclusions: d9748eb3 timeouts erased (reason no timing row)",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "change log",
+    "exclusions",
+    "timing"
+   ],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case9",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: 1 failure(s)",
+    "  d9748eb30378b8eb timing_missing: table derivable reasons ['no timing row'], records 'did not finish'",
+    "pairs: OK",
+    "exclusions: 1 failure(s)",
+    "  d9748eb30378b8eb timing_missing: table 'no timing row'; records 'did not finish'",
+    "per-original: OK",
+    "change log: 4 failure(s)",
+    "  substantive: h26-08-coverage-table/coverage.csv d9748eb30378b8eb timing_missing: logged, but the field did not change",
+    "  substantive: h26-08-coverage-table/coverage.json (summary) totals.outside_by_missing_condition['no timing row']: logged, but the field did not change",
+    "  substantive: h26-08-coverage-table/coverage.json (summary) totals.outside_by_missing_condition['did not finish']: logged, but the field did not change",
+    "  substantive: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'compa",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case10"
+   ],
+   "case": "per-original: 02583 positions_verified 4 -> 2 in both tables",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "per-original"
+   ],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case10",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: 2 failure(s)",
+    "  positions: 02583 coverage.csv positions_verified: table '2', records 4",
+    "  positions: 02583 positions.csv positions_verified: table '2', records 4",
+    "change log: OK",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case11"
+   ],
+   "case": "change log: a stale input digest in tables.json",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "change log"
+   ],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case11",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 1 failure(s)",
+    "  stale digest: tables.json inputs h26-08-coverage-table/coverage.csv: 0000000000000000; file 0bcf2167d514fd1c",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case12"
+   ],
+   "case": "malformed value: 02401 explicit_pairs \"eight\" (reported, no traceback)",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "pairs",
+    "per-original"
+   ],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case12",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: 1 failure(s)",
+    "  the tables could not be read for this check (ValueError: invalid literal for int() with base 10: 'eight')",
+    "exclusions: OK",
+    "per-original: 1 failure(s)",
+    "  pairs: 02401 explicit_pairs: table 'eight', logs 8",
+    "change log: OK",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+    "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/case13"
+   ],
+   "case": "unreadable tables.json (truncated)",
+   "env": [],
+   "exit": 1,
+   "failing_stages": [
+    "summary"
+   ],
+   "not_checked": [
+    "answers",
+    "change log",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "timing"
+   ],
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/case13",
+    "identity: OK",
+    "summary: 1 failure(s)",
+    "  tables.json: Unterminated string starting at: line 12 column 4 (char 166)",
+    "answers: NOT CHECKED (summary failed)",
+    "timing: NOT CHECKED (summary failed)",
+    "pairs: NOT CHECKED (summary failed)",
+    "exclusions: NOT CHECKED (summary failed)",
+    "per-original: NOT CHECKED (summary failed)",
+    "change log: NOT CHECKED (summary failed)",
+    "not derived from source records (checked against the reviewed I26-07 wording only): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison, tables.json task",
+    "FAILED"
+   ]
+  },
+  {
+   "args": [],
+   "case": "missing dependency: no Git history (GIT_DIR empty)",
+   "env": [
+    "GIT_DIR"
+   ],
+   "exit": 2,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "reference: UNAVAILABLE (CalledProcessError: Command ['git', 'rev-parse', '13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl'] returned non-zero exit status 128.)",
+    "INCOMPLETE: nothing was checked"
+   ]
+  },
+  {
+   "args": [
+    "--table",
+    "experiments/results/i26-07-corrected-tables"
+   ],
+   "case": "bad argument: unknown option",
+   "env": [],
+   "exit": 3,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [
+    "usage error: unknown argument '--table'",
+    "usage: python3 -B -m experiments.claude_j26_07_check_tables [--tables DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--tables",
+    "experiments/results/i26-07-corrected-tables",
+    "--tables",
+    "experiments/results/i26-07-corrected-tables"
+   ],
+   "case": "bad argument: repeated option",
+   "env": [],
+   "exit": 3,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [
+    "usage error: --tables given twice",
+    "usage: python3 -B -m experiments.claude_j26_07_check_tables [--tables DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--tables="
+   ],
+   "case": "bad argument: empty value",
+   "env": [],
+   "exit": 3,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [
+    "usage error: --tables needs a directory",
+    "usage: python3 -B -m experiments.claude_j26_07_check_tables [--tables DIR]"
+   ],
+   "stdout": []
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>"
+   ],
+   "case": "bad argument: directory without the six files",
+   "env": [],
+   "exit": 3,
+   "failing_stages": [],
+   "not_checked": [],
+   "stderr": [
+    "usage error: <tmp> lacks coverage.csv, positions.csv, outside_312.csv, unresolved.csv, tables.json, changes.csv",
+    "usage: python3 -B -m experiments.claude_j26_07_check_tables [--tables DIR]"
+   ],
+   "stdout": []
+  }
+ ],
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "J26-07"
+}

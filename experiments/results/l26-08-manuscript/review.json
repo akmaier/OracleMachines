@@ -1,0 +1,334 @@
+{
+ "inputs": {
+  "cnf-opus-dec26-evening-review/controls.json": "13a65d8208a4af2a8b77b52f6888ae6a05b4766ffbf136a3e117f585a914a7f6",
+  "cnf-opus-dec26-evening-review/history.json": "310b1064265f44dbffe80ea2f2718a26325a7da41ad4a3e810e026a0e365bb70",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "i26-07-corrected-tables/changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "j26-02-selected-times/originals.csv": "672a95e4173301daed630c39593bb68c329589352c64070a354166ce8cb15ab9",
+  "k26-01-complete-changes/changes.csv": "5774895a6e286e56ffa27d8833c3f8282bebe14882674bdd60e9a11491a9662e",
+  "k26-04-eligibility/pairs.csv": "ab34a717dd8d2772aef8a826516c7f6b0901d9155a872babdf86da85fd02639a",
+  "k26-04-eligibility/selected.csv": "daeaa846ff015b4f2e773e193f668b2fa96387e9dc39ce1ee50b303aca73c77f",
+  "l26-01-export/controls.json": "3f691b74224b9ffe5b59c68c4eef72abb7418c9fcbf964da490535265adb8232",
+  "l26-03-exclusions/overruns.csv": "79667d21040c7e3b85b03fa40f77ca2db125fdfc3517c51c6b440edf954014db",
+  "l26-03-exclusions/summary.json": "7ff31656d868d7c1c1dd4bbd201918c4cde44f631254580ad99437332142dea8",
+  "l26-06-report/report.json": "99ad42839bcdaeb7b0163f13ba745a745584d443829266d89bd1d0be97f93880"
+ },
+ "manuscript": {
+  "first_paragraph": "\\paragraph{Can the same evidence have different times?}",
+  "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+  "scope_lines": [
+   25209,
+   25422
+  ],
+  "section": "13.44 Which archived answers can we reproduce?",
+  "sha256": "4eb5cfd6c09beb8f9489918b7afab360389e4bf7496afd0debb39acc93c8efd3"
+ },
+ "statements": [
+  {
+   "denominator": "215 timed",
+   "line": 25210,
+   "numbers": "215",
+   "paragraph": "Can the same evidence have different times?",
+   "recommendation": "",
+   "recomputed": "215 originals",
+   "source": "i26-02 positions.csv relation (verified, selected files ...)",
+   "statement": "All 215 timed inputs have a qualifying call with files matching the selected set.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "215 timed",
+   "line": 25211,
+   "numbers": "213; 2 UNSAT",
+   "paragraph": "Can the same evidence have different times?",
+   "recommendation": "",
+   "recomputed": "213; others ['02582', '02830'] (['UNSAT', 'UNSAT'])",
+   "source": "i26-02 positions.csv relation 'verified, selected files, selected call'; j26-02 originals.csv",
+   "statement": "For 213 the receipt names such a call.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "two originals",
+   "line": 25223,
+   "numbers": "12.156, 8.317; 11.923, 8.547",
+   "paragraph": "Can the same evidence have different times?",
+   "recommendation": "",
+   "recomputed": "{'02582': (['12.156'], '8.317'), '02830': (['11.923'], '8.547')}",
+   "source": "l26-03 overruns.csv sum (D17-02 rows); j26-02 originals.csv timing_clock_plus_checker",
+   "statement": "02582\\_\\_v7k23t} & 12.156 & 8.317",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "two originals",
+   "line": 25229,
+   "numbers": "",
+   "paragraph": "Can the same evidence have different times?",
+   "recommendation": "",
+   "recomputed": "{'02582': 's19-02-quiet/runs.jsonl line 6 $', '02830': 's19-02-quiet/runs.jsonl line 21 $'}",
+   "source": "j26-02 originals.csv timing_call",
+   "statement": "The ten-second comparison credits the S19-02 calls.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "215 chosen calls",
+   "line": 25254,
+   "numbers": "123, 92",
+   "paragraph": "What can we tell from one call per input?",
+   "recommendation": "The four identification rows (2/0, 0/2, 3/0, 118/90) come from the Dec 25 evening review; only the totals are in the L26 table. No change needed.",
+   "recomputed": "123 / 92",
+   "source": "l26-06 report.json named_counts.mode",
+   "statement": "Total & 123 & 92",
+   "verdict": "outside the L26 table"
+  },
+  {
+   "denominator": "215 selected calls",
+   "line": 25261,
+   "numbers": "0 of 215",
+   "paragraph": "What can we tell from one call per input?",
+   "recommendation": "",
+   "recomputed": "215 missing an exit",
+   "source": "k26-04 selected.csv missing",
+   "statement": "None of these 215 calls has a recorded exit code.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "282 fit rows on checked originals",
+   "line": 25261,
+   "numbers": "5; 282",
+   "paragraph": "What can we tell from one call per input?",
+   "recommendation": "Name the denominator: 'The five clean exits occur among the 30 unmatched calls in the 282 timed rows on checked originals.' (The count of five comes from the Dec 25 noon review.)",
+   "recomputed": "282 fit rows on checked; 30 unmatched",
+   "source": "i26-01 positions.csv cls 'fit' and in_312; i26-02 positions.csv 'no verified record'",
+   "statement": "The five clean exits elsewhere in the 282 rows",
+   "verdict": "supported; wording"
+  },
+  {
+   "denominator": "215 chosen calls",
+   "line": 25266,
+   "numbers": "9; 206; 203; 3",
+   "paragraph": "What can we tell from one call per input?",
+   "recommendation": "",
+   "recomputed": "{'total': 203, 'components only': 3, 'total_cpu': 9}",
+   "source": "f25-08 companion.csv total_field",
+   "statement": "present for nine chosen calls. Of the 206 blanks, 203 have a recorded sum under \\texttt{total}.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "215 chosen calls",
+   "line": 25270,
+   "numbers": "199",
+   "paragraph": "What can we tell from one call per input?",
+   "recommendation": "",
+   "recomputed": "199",
+   "source": "l26-06 named_counts.mode",
+   "statement": "leaving the 199 pooled checker readings",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "215 timed",
+   "line": 25303,
+   "numbers": "16; 199; 215",
+   "paragraph": "Does a replacement preserve the timing evidence?",
+   "recommendation": "Only the Originals column is in the L26 table; the omission columns come from the Dec 26 midnight review. No change needed.",
+   "recomputed": "serial 16, pooled 199",
+   "source": "l26-06 named_counts.mode",
+   "statement": "Serial & 16 & 3 & 1",
+   "verdict": "outside the L26 table"
+  },
+  {
+   "denominator": "16 serial",
+   "line": 25322,
+   "numbers": "9; 7",
+   "paragraph": "Restoring the 16 sets with serial readings",
+   "recommendation": "",
+   "recomputed": "9 SAT / 7 UNSAT",
+   "source": "l26-06 named_counts.mode serial by verdict",
+   "statement": "The original checkers accepted all nine models and seven certificates",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "16 serial",
+   "line": 25338,
+   "numbers": "14; 2; 0 of 16",
+   "paragraph": "Restoring the 16 sets with serial readings",
+   "recommendation": "",
+   "recomputed": "the two without a selected-call receipt (['02582', '02830']) are ['within 10 s, serial', 'within 10 s, serial']",
+   "source": "i26-02 positions.csv; j26-02 originals.csv timing; k26-04 selected.csv missing",
+   "statement": "Fourteen receipts refer to the selected call. For two inputs we matched identical bytes from a different run. None of the 16 selected calls has a recorded worker exit.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "480 rows; 312 checked originals",
+   "line": 25347,
+   "numbers": "480",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "72 of the 480 rows are on AS9 inputs, not originals. Suggest: 'We matched all 480 rows of the eight historical logs to their inputs: 408 rows to 220 of the 312 checked originals and 72 to twelve AS9 inputs.'",
+   "recomputed": "408 rows on 220 checked originals; 72 on 12 AS9 inputs",
+   "source": "l26-06 report row Calls in the eight timing logs; i26-01 positions.csv in_312",
+   "statement": "We matched all 480 rows of the eight historical logs to their originals.",
+   "verdict": "supported; wording"
+  },
+  {
+   "denominator": "312 checked originals",
+   "line": 25357,
+   "numbers": "114/85/199, 9/7/16, 1/3/4, 0/1/1, 45/47/92, 169/143/312",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "'Timeouts only' is right for this input (nine timeouts, no deadline), but the category counts any unfinished call; 'Unfinished calls only' matches the source label.",
+   "recomputed": "{'pooled': (114, 85), 'serial': (9, 7), 'completed over budget': (1, 3), 'unfinished only': (0, 1), 'missing': (45, 47)}",
+   "source": "l26-06 report.json named_counts (mode, timing_category)",
+   "statement": "Within budget, pooled checker & 114 & 85 & 199",
+   "verdict": "supported; wording"
+  },
+  {
+   "denominator": "4 in the third row",
+   "line": 25348,
+   "numbers": "",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "",
+   "recomputed": "['01257', '02298', '02798', '02870']",
+   "source": "l26-03 summary.json overruns; l26-03 inputs.csv",
+   "statement": "An input with a completed call over budget and a timeout appears in the third row unless it also has a qualifying call.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "480 rows",
+   "line": 25368,
+   "numbers": "399; 480; 9; 72",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "",
+   "recomputed": "399 -> 480; r1901 9; outside 72",
+   "source": "k26-01 changes.csv rows.total; i26-01 positions.csv section 'r1901.rows'",
+   "statement": "explain the difference between the 399 rows in the initial comparison and the full 480.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "9 rows",
+   "line": 25371,
+   "numbers": "",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "",
+   "recomputed": "Counter({'section header r1901.source_sha256': 9})",
+   "source": "i26-01 positions.csv digest_source",
+   "statement": "The section header identifies the input.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "282 timed rows on checked originals",
+   "line": 25376,
+   "numbers": "252; 246; 6; 3; 215",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "Name the denominator: 'Of the 282 timed rows on checked originals, 252 have verified records ...'",
+   "recomputed": "252 verified, 246 selected files, 6 different on 3 inputs; originals 215 / 215",
+   "source": "i26-02 positions.csv relation, source",
+   "statement": "Of 252 calls with verified records, 246 used the selected files.",
+   "verdict": "supported; wording"
+  },
+  {
+   "denominator": "215 selected calls",
+   "line": 25378,
+   "numbers": "3",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "Name the denominator: 'Among the 215 selected calls, only three ...'",
+   "recomputed": "paired 3; partner classes {'timeout': 3}",
+   "source": "k26-04 selected.csv comparator_kind, comparator_class",
+   "statement": "Among the selected calls, only three had an explicitly paired second arm. All three second arms timed out.",
+   "verdict": "supported; wording"
+  },
+  {
+   "denominator": "60 pairs and 3 selected pairs",
+   "line": 25381,
+   "numbers": "0",
+   "paragraph": "What can we compare under a common budget?",
+   "recommendation": "",
+   "recomputed": "pairs without an exit 60 of 60",
+   "source": "k26-04 pairs.csv missing; selected.csv missing",
+   "statement": "No paired row records a worker exit",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "60 pairs",
+   "line": 25388,
+   "numbers": "60; 24; 3 SAT + 1 UNSAT; 9; 4; 11; 30",
+   "paragraph": "(continued) explicit pairs",
+   "recommendation": "Complete the other denominator: 'The other 36 pairs, on twelve AS9 inputs, include all 30 with two completed calls and six with two timeouts.'",
+   "recomputed": "60; checked 24 on {'SAT': 3, 'UNSAT': 1}; {'fit / timeout': 9, 'timeout / timeout': 11, 'over / timeout': 4}; AS9 {'timeout / timeout': 6, 'fit / fit': 30}",
+   "source": "k26-04 pairs.csv population, original, verdict, outcome, both_completed",
+   "statement": "Counting all repetitions gives 60 explicit pairs.",
+   "verdict": "supported; wording"
+  },
+  {
+   "denominator": "all completed calls in the 480 rows",
+   "line": 25396,
+   "numbers": "9.835; 10.135",
+   "paragraph": "(continued) closest sums and overruns",
+   "recommendation": "",
+   "recomputed": "max fit 9.835; min over 10.135",
+   "source": "i26-01 positions.csv clock_plus_checker by cls",
+   "statement": "The closest completed sums on either side of the ten-second budget were 9.835 and 10.135 seconds.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "17 over-budget calls",
+   "line": 25398,
+   "numbers": "17; 7; 2; 10; 4",
+   "paragraph": "(continued) closest sums and overruns",
+   "recommendation": "",
+   "recomputed": "{\"total\": 17, \"rows_on_timed\": 7, \"timed_originals\": [\"02582\", \"02830\"], \"rows_on_excluded\": 10, \"excluded_originals\": [\"01257\", \"02298\", \"02798\", \"02870\"]}",
+   "source": "l26-03 summary.json overruns",
+   "statement": "Seventeen calls exceeded the budget. Seven of those calls belong to two originals",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "23 changes",
+   "line": 25403,
+   "numbers": "17; 6; 71 -> 92; 23",
+   "paragraph": "(continued) change log",
+   "recommendation": "",
+   "recomputed": "legacy 17; complete 23; timeout 71 -> 92",
+   "source": "i26-07 changes.csv; k26-01 changes.csv (frozen, corrected)",
+   "statement": "The original change log documented 17 corrections.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "14 reviewer copies (9 noon, 5 afternoon)",
+   "line": 25407,
+   "numbers": "14",
+   "paragraph": "(continued) change log",
+   "recommendation": "'removal of an input digest' was the removal of one input file's digest from the tables.json manifest, not from a row. Suggest: '... and removal of an input file's digest from the manifest.'",
+   "recomputed": "14 rejected, exits [1]; 'remove input digest' fails at ['file list']",
+   "source": "evening controls.json rejected; J26-08 NOON (wrong partner: line 2 -> line 3, v7k25 timeout)",
+   "statement": "It rejected all 14 altered copies, including a timeout substituted from the next trial on the same arm and removal of an input digest.",
+   "verdict": "supported; wording"
+  },
+  {
+   "denominator": "",
+   "line": 25411,
+   "numbers": "56; 53",
+   "paragraph": "(continued) replay and exporter",
+   "recommendation": "",
+   "recomputed": "56 files; 53 objects",
+   "source": "evening history.json; l26-04 scope.json",
+   "statement": "We reproduced both reader reports with 56 working files and 53 historical Git objects.",
+   "verdict": "supported"
+  },
+  {
+   "denominator": "",
+   "line": 25415,
+   "numbers": "23",
+   "paragraph": "(continued) replay and exporter",
+   "recommendation": "If L26-01 is accepted: 'The first exporter took the count of 23 from another file and labelled the second copy complete. The revised exporter derives each count from the directory it checks; for two legacy copies it reports 17 entries and a failed companion role.' The next sentence can cite the L26-06 report (python3 -B -m experiments.claude_l26_06_report --check), which records both inputs, their roles and exits.",
+   "recomputed": "K26-08: 'verified; original: LEGACY 17-entry log, companion: complete'; L26-01: exit 1, total 17, called complete False",
+   "source": "evening controls.json exports; l26-01 controls.json two legacy copies",
+   "statement": "The exporter nevertheless took the count of 23 from another file and labelled the second copy complete.",
+   "verdict": "superseded"
+  }
+ ],
+ "task": "L26-08",
+ "verdicts": {
+  "outside the L26 table": 2,
+  "superseded": 1,
+  "supported": 17,
+  "supported; wording": 7
+ }
+}

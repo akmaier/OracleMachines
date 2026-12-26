@@ -1,5 +1,7 @@
 # H26-08 — One coverage table for readers
 
+**[08:00 review](2026-12-26-morning-review.md).** The archived CSV needs one classification correction. Input `d9748eb30378b8eb` has nine timeouts in K20-22 r1901. That leaves 92 originals without an observation, one observed only in timeouts and four over budget. The counts of checked answers, historical timings and qualifying pairs are unchanged.
+
 Task (todo.md H26-08): after H26-04 through 07, join their outputs by digest. Separate replayable answers, historical timings, directly attributable checks and matched comparisons. Verify totals against the 312 checked originals. Report the 22 unresolved cases separately, and include one trace per verdict and one excluded example. Keep the raw logs and earlier reports unchanged.
 
 **Module and base.** [`experiments/claude_h26_08_coverage_table.py`](../../experiments/claude_h26_08_coverage_table.py) (`451701ab…`), base `9aadde0ed`. It runs in under a second, and two runs gave byte-identical outputs.

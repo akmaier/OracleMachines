@@ -1,5 +1,7 @@
 # H26-05 — Do repeated calls change the interpretation of the serial subset?
 
+**[08:00 review](2026-12-26-morning-review.md).** The summary key “252 matched positions” is incorrect for the filter used here. That filter includes 246 positions with the selected files. Counting all 252 positions with verified files also includes six with different evidence. The number of serial originals with repeated positions changes from 13 to 15 under the broader rule. Both give 16 serial originals and 199 pooled originals.
+
 Task (todo.md H26-05): compare all qualifying positions against F25-08's selected 16 serial and 199 pooled readings. Count inputs with both kinds, serial only or pooled only. Identify a receipt from the same call separately from matches by content. For each verdict, list any change if serial evidence is required. Check one omitted match and one duplicate position.
 
 **Module and base.** [`experiments/claude_h26_05_serial_interpretation.py`](../../experiments/claude_h26_05_serial_interpretation.py) (`b9c7302c…`), base `c2c8e6374`. It runs in about 1 s, and two runs gave byte-identical outputs.

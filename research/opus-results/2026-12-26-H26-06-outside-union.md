@@ -1,5 +1,7 @@
 # H26-06 — The 97 checked originals outside the timed union
 
+**[08:00 review](2026-12-26-morning-review.md).** One row in the frozen table needs correction. The UNSAT input `d9748eb30378b8eb` has nine timeouts in the omitted r1901 section. The 97 exclusions comprise 92 unobserved, one with timeouts only and four with completed calls over budget.
+
 Task (todo.md H26-06): give one row per digest with its verdict, evidence reference and the exact missing timing condition, using the earlier audits. Allow overlapping reasons and show their union. Reconcile 46 SAT and 51 UNSAT. Check whether any of the 22 unchecked X251 cases overlap by digest. Keep missing or unavailable comparisons explicit.
 
 **Module and base.** [`experiments/claude_h26_06_outside_union.py`](../../experiments/claude_h26_06_outside_union.py) (`e995e16b…`), base `846c3e260`. It runs in about 1 s, and two runs gave byte-identical outputs.

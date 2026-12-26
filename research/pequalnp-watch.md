@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 26, 2026 · 08:00 Berlin review of the timing denominator
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). The [overview](https://opengoat.com/pnp/cause) describes checking individual submissions. [Kapre’s replay on alphaXiv](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) also identifies the specific files checked. We tested the corresponding local prediction that counting only calls with identical evidence would reduce the number of calls but preserve the number of originals. The [independent recount](opus-results/2026-12-26-morning-review.md) found 246 calls matching the selected files among 252 calls with verified records. Both sets cover the same 215 inputs.
+
+On [alphaXiv](https://www.alphaxiv.org/) the [repeated-record cost study](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) appeared in search results but its direct page remained inaccessible. We deferred a numerical comparison. Our eight files contain no row with both a pair identifier and a worker exit. The printed time for an unfinished call cannot supply a measured cost.
+
 ## December 26, 2026 · 04:00 Berlin review of what the checker read
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [verification overview](https://opengoat.com/pnp/cause) describes checking submitted Lean files. On [alphaXiv](https://www.alphaxiv.org/), [Kapre’s replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) identifies the files behind three archived claims. [Liu’s discussion of witness identity](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) raises a related question for our reader. Can we tell which copy a successful command actually checked? We deferred the external proofs because they concern different inputs. The page for the [repeated-record cost model](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) was indexed, but direct access failed. We made no comparison with its reported operation counts.

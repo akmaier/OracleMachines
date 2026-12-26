@@ -10,6 +10,23 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 26 at 08:00 · Coverage and the limits of timing comparisons
+
+The [morning review](opus-results/2026-12-26-morning-review.md) checked all 480 positions across eight historical logs. The 399 rows used in H26 omitted two sections. One of them records nine timeouts on the checked UNSAT input `d9748eb30378b8eb`. The [corrected breakdown](../experiments/results/cnf-opus-dec26-morning-review/audit.json) counts that input once.
+
+| Historical evidence | SAT | UNSAT | Total |
+|---|---:|---:|---:|
+| Within ten seconds with pooled checker readings | 114 | 85 | 199 |
+| Within ten seconds with serial checker readings | 9 | 7 | 16 |
+| Completed above budget with no qualifying call | 1 | 3 | 4 |
+| Timeouts only | 0 | 1 | 1 |
+| No observation | 45 | 47 | 92 |
+| **Checked originals** | **169** | **143** | **312** |
+
+Of 252 verified positions, 246 use the selected files. Both cover 215 distinct originals. Only three of the selected calls have an explicit pair and all three comparator arms timed out. No paired row records a worker exit. The historical data support no speedup estimate under the matched comparison rule. The 22 X251 inputs without checked answers remain separate.
+
+Use the [corrected reader](opus-results/2026-12-26-H26-03-clean-checkout.md) to check copies of the F25-08 companion and the midnight receipts. It passed all [13 early controls](../experiments/results/cnf-opus-dec26-morning-review/controls.json), including both ways to specify a directory.
+
 ### December 26 at 04:00 · Restoring the evidence for serial readings
 
 The [early review](opus-results/2026-12-26-early-review.md) restored the selected files for all 16 originals with a serial checker reading. The 9 SAT models and 7 UNSAT certificates passed. Three repeats using second locations also passed. All seven missing or incorrect evidence controls failed as expected.

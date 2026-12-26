@@ -1,5 +1,7 @@
 # H26-07 — The same historical budget, on comparable observations
 
+**[08:00 review](2026-12-26-morning-review.md).** The field inventory below covers the 399 rows in the selected sections. It omits nine r1901 timeouts and 72 T19-15 rows. The full 480-row check confirmed that no row records both an explicit pair and a worker exit. A printed 10.0 on an unfinished call is a placeholder.
+
 Task (todo.md H26-07): for each log, document which components, exits, limits and checker costs were recorded. Recount the existing ten-second comparison by original, for SAT and UNSAT, with the same required fields on every included call. List exclusions, including pooled readings, and flag missing comparator observations. If no pair qualifies, preserve that result. No new runs or estimates.
 
 **Module and base.** [`experiments/claude_h26_07_comparable_budget.py`](../../experiments/claude_h26_07_comparable_budget.py) (`4a568536…`), base `e652070c5`. It runs in about 1 s, and two runs gave byte-identical outputs.

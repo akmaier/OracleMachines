@@ -1,0 +1,22 @@
+# Coverage report (L26-06)
+
+Reader `experiments/claude_k26_06_reader.py` (`acbabefa6b6b…`). Reproduce, read-only: `python3 -B -m experiments.claude_l26_06_report --check`.
+
+| Input | Assigned role | Exit | Verdict | Entries | changes.csv | tables.json | Role check |
+|---|---|:---:|---|---:|---|---|---|
+| original | expected exit 4, LEGACY 17-entry log | 4 | LEGACY | 17 | `f39dcc1cc925…` | `fe2a8ce20f2e…` | passed |
+| companion | expected exit 0, complete 23-entry log | 0 | OK | 23 | `5774895a6e28…` | `12b376bd50b1…` | passed |
+
+| Population | Total | SAT | UNSAT | Detail | Status | Claims | Sources |
+|---|---:|---:|---:|---|---|---|---|
+| Checked originals | 312 | 169 | 143 | one row per original; answers replayed | verified | 312 checked originals, SAT / UNSAT by U24-08 verdict: **verified**<br>answers replayed from the U24-08 record: **verified** | [`u24-08-archive-table/archive_table.csv`](../u24-08-archive-table/archive_table.csv)<br>[`i26-07-corrected-tables/coverage.csv`](../i26-07-corrected-tables/coverage.csv) |
+| … timed within 10 s (selected call, clock + checker) | 215 | 123 | 92 | pooled 199 (114 / 85), serial 16 (9 / 7) | verified | 215 selected calls within 10 s (clock + checker), pooled / serial split: **verified** | [`j26-02-selected-times/originals.csv`](../j26-02-selected-times/originals.csv)<br>[`l26-02-categories/observations.csv`](../l26-02-categories/observations.csv) |
+| … without a qualifying time | 97 | 46 | 51 | did not finish (UNSAT): 1; no timing row (SAT): 44; no timing row (UNSAT): 44; no timing row + X251: other evidence (SAT): 1; no timing row + X251: other evidence (UNSAT): 1; no timing row + timeout-only files (UNSAT): 2; over 10 s (SAT): 1; over 10 s + did not finish + X251: other evidence (UNSAT): 3 | verified | 97 exclusions, categories and overlapping reasons: **verified** | [`l26-03-exclusions/inputs.csv`](../l26-03-exclusions/inputs.csv)<br>[`l26-03-exclusions/memberships.csv`](../l26-03-exclusions/memberships.csv)<br>[`l26-03-exclusions/overruns.csv`](../l26-03-exclusions/overruns.csv) |
+| Comparisons of the 215 timed calls | 215 | 123 | 92 | paired 3 (3 / 0), unpaired 9 (4 / 5), copied 4 (2 / 2), missing 199 (114 / 85); eligible 0 | verified | comparator kind of each selected call: **verified**<br>no selected call has a qualifying comparison: **verified: not eligible** | [`k26-04-eligibility/selected.csv`](../k26-04-eligibility/selected.csv)<br>[`k26-04-eligibility/summary.json`](../k26-04-eligibility/summary.json) |
+| AS9 inputs outside the 312 (manifest labels) | 12 | 6 | 6 | 72 T19-15 rows (60 fit, 12 timeout) | verified | 12 AS9 inputs, rows and pairs per input: **verified** | [`i26-07-corrected-tables/outside_312.csv`](../i26-07-corrected-tables/outside_312.csv) |
+| Unresolved X251 labels (no checked file) | 22 | 8 | 14 | no checked answer, timing or comparison | verified | 22 unresolved IDs and labels against P24-08: **verified**<br>no checked answer, timing or comparison for the 22: **verified: no checked answer** | [`i26-07-corrected-tables/unresolved.csv`](../i26-07-corrected-tables/unresolved.csv) |
+| Calls in the eight timing logs | 480 |  |  | fit_on_checked 282, fit_outside_312 60, over 17, timeout 92, deadline 29 | verified | 480 census positions: **verified** | [`i26-07-corrected-tables/tables.json`](../i26-07-corrected-tables/tables.json)<br>[`i26-01-log-sections/positions.csv`](../i26-01-log-sections/positions.csv) |
+| Explicit pairs | 60 |  |  | on checked originals 24 (4 originals; 16 SAT / 8 UNSAT pairs); on AS9 inputs 36; two completed sides on checked 0; eligible 0 | verified | 24 explicit pairs on 4 checked originals: **verified**<br>no explicit pair on a checked original qualifies: **verified: not eligible**<br>no AS9 pair qualifies: **verified: not eligible** | [`k26-04-eligibility/pairs.csv`](../k26-04-eligibility/pairs.csv) |
+| Change log (frozen H26 → corrected) | 23 |  |  | original 17 entries, exit 4, LEGACY: LEGACY 17-entry log; companion 23 entries, exit 0, OK: complete 23-entry log | verified | complete 23-entry change log for the companion; 17-entry legacy log for the original: **verified** | [`k26-01-complete-changes/changes.csv`](../k26-01-complete-changes/changes.csv)<br>[`i26-07-corrected-tables/changes.csv`](../i26-07-corrected-tables/changes.csv) |
+
+Named cross-checks: 25 of 25 agree (the export's 18 and 7 from L26-02 and L26-03); each is listed in `report.json`.

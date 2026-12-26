@@ -1,0 +1,357 @@
+{
+ "added": [
+  {
+   "corrected": "20",
+   "field": "log_originals.by_status.failed",
+   "frozen": "19",
+   "key": "(summary)",
+   "source": "K26-01: new (log, original) pair k20-22-replay-cpu/run.json r1901.rows x d9748eb30378b8eb, only 9 timeout rows, status failed",
+   "table": "h26-04-union-by-log/union.json"
+  },
+  {
+   "corrected": "261",
+   "field": "log_originals.pairs",
+   "frozen": "260",
+   "key": "(summary)",
+   "source": "K26-01: + 1 (log, original) pair k20-22-replay-cpu/run.json r1901.rows x d9748eb30378b8eb; the other 72 unread rows (T19-15) are outside the 312",
+   "table": "h26-04-union-by-log/union.json"
+  },
+  {
+   "corrected": "47",
+   "field": "outside_union.not_observed_in_any_log.UNSAT",
+   "frozen": "48",
+   "key": "(summary)",
+   "source": "K26-01: d9748eb30378b8eb (UNSAT) now has rows in k20-22-replay-cpu/run.json r1901.rows; UNSAT count",
+   "table": "h26-04-union-by-log/union.json"
+  },
+  {
+   "corrected": "92",
+   "field": "outside_union.not_observed_in_any_log.total",
+   "frozen": "93",
+   "key": "(summary)",
+   "source": "K26-01: d9748eb30378b8eb (UNSAT) now has rows in k20-22-replay-cpu/run.json r1901.rows; total count",
+   "table": "h26-04-union-by-log/union.json"
+  },
+  {
+   "corrected": "{\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}",
+   "field": "outside_union.observed_detail.d9748eb30378b8eb",
+   "frozen": "absent",
+   "key": "(summary)",
+   "source": "K26-01: d9748eb30378b8eb has 9 timeout rows in k20-22-replay-cpu/run.json r1901.rows and no other log row",
+   "table": "h26-04-union-by-log/union.json"
+  },
+  {
+   "corrected": "92",
+   "field": "rows.by_reason.failed: timeout",
+   "frozen": "71",
+   "key": "(summary)",
+   "source": "K26-01: + 9 K20-22 r1901 timeouts + 12 T19-15 timeouts (rows H26-04 did not read)",
+   "table": "h26-04-union-by-log/union.json"
+  }
+ ],
+ "both_directions": {
+  "actual_differences": 23,
+  "entries": 23,
+  "j26_06_kinds": {
+   "omitted": 0,
+   "repeated": 0,
+   "stale digest": 0,
+   "substantive": 0,
+   "wrong old": 0
+  },
+  "unlogged_differences": 0,
+  "unmatched_entries": 0
+ },
+ "companion_digests": {
+  "changes.csv": "5774895a6e286e56ffa27d8833c3f8282bebe14882674bdd60e9a11491a9662e",
+  "tables.json": "12b376bd50b1b6f8e3850a1fd99b0e0becd0194c05c2cda2088f1cd6ede75aab"
+ },
+ "companion_of": "I26-07",
+ "controls": [
+  {
+   "case": "log_originals.by_status.failed: entry removed",
+   "expected": "omitted",
+   "found": {
+    "omitted": [
+     "h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry"
+    ]
+   }
+  },
+  {
+   "case": "log_originals.by_status.failed: entry repeated",
+   "expected": "repeated",
+   "found": {
+    "repeated": [
+     "h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 2 entries"
+    ]
+   }
+  },
+  {
+   "case": "log_originals.by_status.failed: wrong frozen value",
+   "expected": "wrong old",
+   "found": {
+    "wrong old": [
+     "h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: logged frozen 'x'; frozen file '19'"
+    ]
+   }
+  },
+  {
+   "case": "log_originals.by_status.failed: wrong corrected value",
+   "expected": "substantive",
+   "found": {
+    "substantive": [
+     "h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: logged corrected 'x'; records '20'"
+    ]
+   }
+  },
+  {
+   "case": "log_originals.pairs: entry removed",
+   "expected": "omitted",
+   "found": {
+    "omitted": [
+     "h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry"
+    ]
+   }
+  },
+  {
+   "case": "log_originals.pairs: entry repeated",
+   "expected": "repeated",
+   "found": {
+    "repeated": [
+     "h26-04-union-by-log/union.json (summary) log_originals.pairs: 2 entries"
+    ]
+   }
+  },
+  {
+   "case": "log_originals.pairs: wrong frozen value",
+   "expected": "wrong old",
+   "found": {
+    "wrong old": [
+     "h26-04-union-by-log/union.json (summary) log_originals.pairs: logged frozen 'x'; frozen file '260'"
+    ]
+   }
+  },
+  {
+   "case": "log_originals.pairs: wrong corrected value",
+   "expected": "substantive",
+   "found": {
+    "substantive": [
+     "h26-04-union-by-log/union.json (summary) log_originals.pairs: logged corrected 'x'; records '261'"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.UNSAT: entry removed",
+   "expected": "omitted",
+   "found": {
+    "omitted": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.UNSAT: entry repeated",
+   "expected": "repeated",
+   "found": {
+    "repeated": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 2 entries"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.UNSAT: wrong frozen value",
+   "expected": "wrong old",
+   "found": {
+    "wrong old": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: logged frozen 'x'; frozen file '48'"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.UNSAT: wrong corrected value",
+   "expected": "substantive",
+   "found": {
+    "substantive": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: logged corrected 'x'; records '47'"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.total: entry removed",
+   "expected": "omitted",
+   "found": {
+    "omitted": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.total: entry repeated",
+   "expected": "repeated",
+   "found": {
+    "repeated": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 2 entries"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.total: wrong frozen value",
+   "expected": "wrong old",
+   "found": {
+    "wrong old": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: logged frozen 'x'; frozen file '93'"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.not_observed_in_any_log.total: wrong corrected value",
+   "expected": "substantive",
+   "found": {
+    "substantive": [
+     "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: logged corrected 'x'; records '92'"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.observed_detail.d9748eb30378b8eb: entry removed",
+   "expected": "omitted",
+   "found": {
+    "omitted": [
+     "h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.observed_detail.d9748eb30378b8eb: entry repeated",
+   "expected": "repeated",
+   "found": {
+    "repeated": [
+     "h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: 2 entries"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.observed_detail.d9748eb30378b8eb: wrong frozen value",
+   "expected": "wrong old",
+   "found": {
+    "wrong old": [
+     "h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: logged frozen 'x'; frozen file 'absent'"
+    ]
+   }
+  },
+  {
+   "case": "outside_union.observed_detail.d9748eb30378b8eb: wrong corrected value",
+   "expected": "substantive",
+   "found": {
+    "substantive": [
+     "h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: logged corrected 'x'; records '{\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}'"
+    ]
+   }
+  },
+  {
+   "case": "rows.by_reason.failed: timeout: entry removed",
+   "expected": "omitted",
+   "found": {
+    "omitted": [
+     "h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry"
+    ]
+   }
+  },
+  {
+   "case": "rows.by_reason.failed: timeout: entry repeated",
+   "expected": "repeated",
+   "found": {
+    "repeated": [
+     "h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 2 entries"
+    ]
+   }
+  },
+  {
+   "case": "rows.by_reason.failed: timeout: wrong frozen value",
+   "expected": "wrong old",
+   "found": {
+    "wrong old": [
+     "h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: logged frozen 'x'; frozen file '71'"
+    ]
+   }
+  },
+  {
+   "case": "rows.by_reason.failed: timeout: wrong corrected value",
+   "expected": "substantive",
+   "found": {
+    "substantive": [
+     "h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: logged corrected 'x'; records '92'"
+    ]
+   }
+  }
+ ],
+ "data_csvs_pinned_unchanged": [
+  "coverage.csv",
+  "outside_312.csv",
+  "positions.csv",
+  "unresolved.csv"
+ ],
+ "derivation": {
+  "new_pair": [
+   "k20-22-replay-cpu/run.json",
+   "d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380",
+   "d9748eb30378b8eb",
+   "UNSAT"
+  ],
+  "new_pair_rows": {
+   "timeout": 9
+  },
+  "section": "r1901.rows",
+  "timeouts": {
+   "T19-15": 12,
+   "r1901.rows": 9
+  }
+ },
+ "entries": {
+  "added": 6,
+  "kept_from_i26_07": 17,
+  "sources": 14,
+  "total": 23
+ },
+ "i26_07_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8",
+  "experiments/claude_j26_06_change_log.py": "6aa6744dccb9560f239dcb84298393eef70d65a71c0a57a79d1b8f6f262bd3cc",
+  "experiments/claude_j26_07_check_tables.py": "23970de7274502560da4a0b7d23d5f0de392ab4c0cbccaae3c942ae39fba4d80"
+ },
+ "reader_on_companion": {
+  "exit": 0,
+  "notes": [],
+  "result": "OK",
+  "stages": {
+   "answers": "OK",
+   "change log": "OK",
+   "exclusions": "OK",
+   "identity": "OK",
+   "pairs": "OK",
+   "per-original": "OK",
+   "summary": "OK",
+   "timing": "OK"
+  },
+  "stderr": []
+ },
+ "reader_on_i26_07": {
+  "exit": 0,
+  "notes": [
+   "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+   "note: known (J26-06): h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+   "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+   "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+   "note: known (J26-06): h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+   "note: known (J26-06): h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry"
+  ]
+ },
+ "task": "K26-01"
+}

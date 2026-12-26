@@ -1,0 +1,42 @@
+{
+ "differences": 23,
+ "entries": 17,
+ "findings": {
+  "omitted": [
+   "h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 19 -> 20, no entry",
+   "h26-04-union-by-log/union.json (summary) log_originals.pairs: 260 -> 261, no entry",
+   "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 48 -> 47, no entry",
+   "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 93 -> 92, no entry",
+   "h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: absent -> {\"k20-22-replay-cpu/run.json\": {\"failed\": 9, \"status\": \"failed\"}}, no entry",
+   "h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 71 -> 92, no entry"
+  ],
+  "repeated": [],
+  "stale digest": [],
+  "substantive": [],
+  "wrong old": []
+ },
+ "inputs": {
+  "as9-futoshiki-large/manifest.json": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "h26-04-union-by-log/union.json": "3a1de635cd2a59353ef53c9f91f8f71d74d959ce04e18b323d2afa93588293a0",
+  "h26-05-serial-interpretation/interpretation.json": "4b30f79f0c8261190d131baf982a62d5f950e010a6d1609bfd36d2c0d6fa7b82",
+  "h26-05-serial-interpretation/originals.csv": "7752722914a1abce0d03af2d43c3f3f072d65d1d407671f188582bfd079bbec0",
+  "h26-08-coverage-table/coverage.csv": "0bcf2167d514fd1cfdc60a2ba3ff6c245d6f0b05d4d4f2ebbeb056d82bedc05b",
+  "h26-08-coverage-table/coverage.json": "04d3047c0abcfa05656b9e29b9e679cb6fcdbb824a91a51244d5af7d31f158a6",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "q24-08-archive-reconcile/reconcile.json": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "logged": 17,
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8"
+ },
+ "other_entries": 7,
+ "per_input_entries": 10,
+ "reproduction": "the union.json recount over the 399 rows H26-04 read reproduces every compared frozen value",
+ "tables": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f"
+ },
+ "task": "J26-06"
+}

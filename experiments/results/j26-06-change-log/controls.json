@@ -1,0 +1,105 @@
+{
+ "baseline_findings": {
+  "omitted": 6,
+  "repeated": 0,
+  "stale digest": 0,
+  "substantive": 0,
+  "wrong old": 0
+ },
+ "cases": [
+  {
+   "case": "positive: unchanged copy",
+   "new_findings": {}
+  },
+  {
+   "case": "omitted: the 02401 placeholder entry removed (counts and digest refreshed)",
+   "new_findings": {
+    "omitted": [
+     "h26-08-coverage-table/coverage.csv 02401 comparison_observation: r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout 10.0 -> r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout (printed 10.0 is a placeholder, no time), no entry"
+    ]
+   }
+  },
+  {
+   "case": "omitted: the rows.total entry removed",
+   "new_findings": {
+    "omitted": [
+     "h26-04-union-by-log/union.json (summary) rows.total: 399 -> 480, no entry"
+    ]
+   }
+  },
+  {
+   "case": "repeated: the d9748eb3 timing_missing entry written twice",
+   "new_findings": {
+    "repeated": [
+     "h26-08-coverage-table/coverage.csv d9748eb30378b8eb timing_missing: 2 entries"
+    ]
+   }
+  },
+  {
+   "case": "wrong old: d9748eb3 timing_missing frozen 'no timing row' logged as 'missing'",
+   "new_findings": {
+    "wrong old": [
+     "h26-08-coverage-table/coverage.csv d9748eb30378b8eb timing_missing: logged frozen 'missing'; frozen file 'no timing row'"
+    ]
+   }
+  },
+  {
+   "case": "wrong old: rows.total frozen 399 logged as 480",
+   "new_findings": {
+    "wrong old": [
+     "h26-04-union-by-log/union.json (summary) rows.total: logged frozen '480'; frozen file '399'"
+    ]
+   }
+  },
+  {
+   "case": "stale digest: tables.json inputs digest of the frozen H26-08 coverage.csv changed",
+   "new_findings": {
+    "stale digest": [
+     "tables.json inputs h26-08-coverage-table/coverage.csv: 0000000000000000; file 0bcf2167d514fd1c"
+    ]
+   }
+  },
+  {
+   "case": "stale digest: positions.csv rows reordered (content kept) without refreshing its digest",
+   "new_findings": {
+    "stale digest": [
+     "tables.json files positions.csv: 5863ea8c58467cde; file aab49f812af38dce"
+    ]
+   }
+  },
+  {
+   "case": "substantive: rows.total corrected logged as 481",
+   "new_findings": {
+    "substantive": [
+     "h26-04-union-by-log/union.json (summary) rows.total: logged corrected '481'; records '480'"
+    ]
+   }
+  },
+  {
+   "case": "substantive: an invented change (02401 timing_call logged as changed)",
+   "new_findings": {
+    "substantive": [
+     "h26-08-coverage-table/coverage.csv 02401 timing_call: logged, but the field did not change"
+    ]
+   }
+  },
+  {
+   "case": "substantive: tables.json changes.total 16 with 17 entries",
+   "new_findings": {
+    "substantive": [
+     "tables.json changes.total 16; changes.csv has 17 entries"
+    ]
+   }
+  }
+ ],
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "J26-06"
+}

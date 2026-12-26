@@ -1,0 +1,133 @@
+{
+ "task": "I26-01",
+ "controls": [
+  {
+   "case": "positive: unchanged logs",
+   "exit": 0,
+   "positions": 480,
+   "errors": 0,
+   "first_errors": []
+  },
+  {
+   "case": "missing section: K20-22 r1901 removed",
+   "exit": 1,
+   "positions": 471,
+   "errors": 10,
+   "first_errors": [
+    "k20-22-replay-cpu/run.json: missing section r1901.rows",
+    "k20-22-replay-cpu/run.json $.r1901.rows[0]: census position without an accounted row",
+    "k20-22-replay-cpu/run.json $.r1901.rows[1]: census position without an accounted row",
+    "k20-22-replay-cpu/run.json $.r1901.rows[2]: census position without an accounted row"
+   ]
+  },
+  {
+   "case": "missing section: T19-15 removed",
+   "exit": 1,
+   "positions": 408,
+   "errors": 73,
+   "first_errors": [
+    "t19-15-23/run.json: missing section T19-15",
+    "t19-15-23/run.json $.T19-15[0]: census position without an accounted row",
+    "t19-15-23/run.json $.T19-15[10]: census position without an accounted row",
+    "t19-15-23/run.json $.T19-15[11]: census position without an accounted row"
+   ]
+  },
+  {
+   "case": "unknown row list: K20-22 r1902 (a copy of r1901) added",
+   "exit": 1,
+   "positions": 480,
+   "errors": 1,
+   "first_errors": [
+    "k20-22-replay-cpu/run.json: unknown row list r1902.rows (9 rows unaccounted)"
+   ]
+  },
+  {
+   "case": "unknown row list: T19-23 nested under an extra key",
+   "exit": 1,
+   "positions": 480,
+   "errors": 1,
+   "first_errors": [
+    "t19-15-23/run.json: unknown row list extra.rows (1 rows unaccounted)"
+   ]
+  },
+  {
+   "case": "duplicated position: S19-02 line 3 repeated",
+   "exit": 1,
+   "positions": 481,
+   "errors": 20,
+   "first_errors": [
+    "s19-02-quiet/runs.jsonl: section (lines) has 39 rows, declared 38",
+    "s19-02-quiet/runs.jsonl line 39 $: accounted row not in the census",
+    "s19-02-quiet/runs.jsonl line 11 $: digest/class 92c5ef9ab49749b4/fit != census 8b47d0d70dda71fe/fit",
+    "s19-02-quiet/runs.jsonl line 14 $: digest/class 8b47d0d70dda71fe/fit != census 4026d0dd1da24950/fit"
+   ]
+  },
+  {
+   "case": "duplicated position: K20-22 y2018 row 45 repeated",
+   "exit": 1,
+   "positions": 481,
+   "errors": 156,
+   "first_errors": [
+    "k20-22-replay-cpu/run.json: section y2018.rows has 201 rows, declared 200",
+    "k20-22-replay-cpu/run.json $.y2018.rows[200]: accounted row not in the census",
+    "k20-22-replay-cpu/run.json $.y2018.rows[100]: digest/class f62530f72dc43f4d/fit != census f0820dfea1adeab0/fit",
+    "k20-22-replay-cpu/run.json $.y2018.rows[101]: digest/class f0820dfea1adeab0/fit != census 1177dd95ec3b0ab0/fit"
+   ]
+  },
+  {
+   "case": "duplicated position: census lists one position twice",
+   "exit": 1,
+   "positions": 480,
+   "errors": 1,
+   "first_errors": [
+    "census: duplicated position d17-01-ag1-repeats/runs.jsonl line 1 $"
+   ]
+  },
+  {
+   "case": "repeated JSON key: K20-22 r1901 written twice",
+   "exit": 1,
+   "positions": 271,
+   "errors": 210,
+   "first_errors": [
+    "k20-22-replay-cpu/run.json: not strict JSON (repeated key r1901)",
+    "k20-22-replay-cpu/run.json $.r1901.rows[0]: census position without an accounted row",
+    "k20-22-replay-cpu/run.json $.r1901.rows[1]: census position without an accounted row",
+    "k20-22-replay-cpu/run.json $.r1901.rows[2]: census position without an accounted row"
+   ]
+  },
+  {
+   "case": "wrong section header digest: r1901 names 02774",
+   "exit": 1,
+   "positions": 480,
+   "errors": 10,
+   "first_errors": [
+    "k20-22-replay-cpu/run.json: section r1901.rows header source_sha256 8b47d0d70dda71fe391e2569d146f93c1b45784ab77399cb2d55d946326827d5 != pinned d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380",
+    "k20-22-replay-cpu/run.json $.r1901.rows[0]: digest/class 8b47d0d70dda71fe/timeout != census d9748eb30378b8eb/timeout",
+    "k20-22-replay-cpu/run.json $.r1901.rows[1]: digest/class 8b47d0d70dda71fe/timeout != census d9748eb30378b8eb/timeout",
+    "k20-22-replay-cpu/run.json $.r1901.rows[2]: digest/class 8b47d0d70dda71fe/timeout != census d9748eb30378b8eb/timeout"
+   ]
+  },
+  {
+   "case": "AS9 position shift: last T19-15 row moved first",
+   "exit": 1,
+   "positions": 468,
+   "errors": 24,
+   "first_errors": [
+    "t19-15-23/run.json $.T19-15[0]: no AS9 manifest entry 0 with equal n, k, kind, truth",
+    "t19-15-23/run.json $.T19-15[6]: no AS9 manifest entry 1 with equal n, k, kind, truth",
+    "t19-15-23/run.json $.T19-15[12]: no AS9 manifest entry 2 with equal n, k, kind, truth",
+    "t19-15-23/run.json $.T19-15[18]: no AS9 manifest entry 3 with equal n, k, kind, truth"
+   ]
+  },
+  {
+   "case": "unaccounted row: unknown id in R19-02 line 1",
+   "exit": 1,
+   "positions": 479,
+   "errors": 2,
+   "first_errors": [
+    "r19-02-low-load/runs.jsonl line 1 $: unaccounted row (id '99999' is not a checked original and no other digest source applies)",
+    "r19-02-low-load/runs.jsonl line 1 $: census position without an accounted row"
+   ]
+  }
+ ]
+}

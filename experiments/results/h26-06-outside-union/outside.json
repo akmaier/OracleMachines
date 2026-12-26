@@ -1,0 +1,121 @@
+{
+ "evidence_classes": {
+  "input digest: elsewhere in the producing record: file header": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "input digest: producing row": {
+   "SAT": 38,
+   "UNSAT": 25,
+   "total": 63
+  },
+  "neither: short label": {
+   "SAT": 0,
+   "UNSAT": 5,
+   "total": 5
+  },
+  "neither: table + check": {
+   "SAT": 0,
+   "UNSAT": 6,
+   "total": 6
+  },
+  "neither: table only": {
+   "SAT": 1,
+   "UNSAT": 0,
+   "total": 1
+  },
+  "witness digest, every witness file identified": {
+   "SAT": 7,
+   "UNSAT": 14,
+   "total": 21
+  }
+ },
+ "files": {
+  "outside.csv": "4a978ecd01168a728c75ed3e0cb5e09ae8a1f9cfaae5ae75050a4c7ffbc46158",
+  "x251_unavailable.csv": "24f6dc4029df9e9777904559c64ebd8fe80ecaa05dc729c243fb3bd7a1012e60"
+ },
+ "inputs": {
+  "d17-01-ag1-repeats/runs.jsonl": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2",
+  "d17-02-budget/runs.jsonl": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56",
+  "h26-04-union-by-log/log_originals.csv": "56141114765e7dda9161ad93a5fd7a2b19b61abdcda2119e5e55eb822190c89b",
+  "k20-20-exit-records/runs.jsonl": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687",
+  "k20-21-r1908-fresh/run.json": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00",
+  "k20-22-replay-cpu/run.json": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886",
+  "p24-08-unknowns/unknowns.json": "7f7d7722b0721d3b24983d133e752ad1b24fb4b98881f33ae337bdf5e687417b",
+  "r19-02-low-load/runs.jsonl": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6",
+  "s19-02-quiet/runs.jsonl": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4",
+  "t19-15-23/run.json": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518",
+  "u24-08-archive-table/archive_table.csv": "672d55a9a765384151bd3d036bc24598f7046e9f3c5bd0b3aee2a95cca5ca49d"
+ },
+ "module": {
+  "path": "experiments/claude_f25_02_timing_fields.py",
+  "sha256": "4db29e894f65de55174d53e09a1d63fedbfe6f147ddb5f0f89c2971fd649a1f3"
+ },
+ "outside": {
+  "SAT": 46,
+  "UNSAT": 51,
+  "total": 97
+ },
+ "reason_combinations": {
+  "no timing row": 89,
+  "no timing row;X251: other evidence": 2,
+  "no timing row;timeout-only files": 2,
+  "over 10 s": 1,
+  "over 10 s;did not finish;X251: other evidence": 3
+ },
+ "reasons": {
+  "X251: other evidence": {
+   "SAT": 1,
+   "UNSAT": 4,
+   "total": 5
+  },
+  "did not finish": {
+   "SAT": 0,
+   "UNSAT": 3,
+   "total": 3
+  },
+  "no timing row": {
+   "SAT": 45,
+   "UNSAT": 48,
+   "total": 93
+  },
+  "over 10 s": {
+   "SAT": 1,
+   "UNSAT": 3,
+   "total": 4
+  },
+  "timeout-only files": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  }
+ },
+ "task": "H26-06",
+ "ten_second_comparison": {
+  "missing": 93,
+  "over": 4
+ },
+ "union_of_reasons": {
+  "SAT": 46,
+  "UNSAT": 51,
+  "total": 97
+ },
+ "x251": {
+  "in_312_by_category": {
+   "files only after timeouts": 2,
+   "other completed evidence": 5,
+   "qualifying timing (in the 215)": 12
+  },
+  "misses": 41,
+  "unavailable": {
+   "labels": {
+    "SAT": 8,
+    "UNSAT": 14
+   },
+   "total": 22
+  },
+  "unavailable_overlap_with_312": 0,
+  "unavailable_overlap_with_97": 0
+ }
+}

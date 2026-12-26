@@ -1,0 +1,441 @@
+{
+ "cases": [
+  {
+   "args": [],
+   "case": "default invocation",
+   "env": [],
+   "outcome": "success",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (midnight replay.json + F25-05 locations.tsv): OK",
+    "OK"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--companion",
+    "<copies>/companion good",
+    "--receipts",
+    "<copies>/receipts good"
+   ],
+   "case": "good copies, space syntax",
+   "env": [],
+   "outcome": "success",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <copies>/companion good (supplied)",
+    "receipts directory: <copies>/receipts good (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<copies>/companion good): OK",
+    "receipts (<copies>/receipts good): OK",
+    "OK"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipts=<copies>/receipts good",
+    "--companion=<copies>/companion good"
+   ],
+   "case": "good copies, equals syntax, receipts first",
+   "env": [],
+   "outcome": "success",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <copies>/companion good (supplied)",
+    "receipts directory: <copies>/receipts good (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<copies>/companion good): OK",
+    "receipts (<copies>/receipts good): OK",
+    "OK"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--companion",
+    "<copies>/companion float",
+    "--receipts",
+    "<copies>/receipts good"
+   ],
+   "case": "companion copy: float count",
+   "env": [],
+   "outcome": "invalid content",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <copies>/companion float (supplied)",
+    "receipts directory: <copies>/receipts good (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<copies>/companion float): summary summary.originals: float 215.0, recomputed int 215",
+    "receipts (<copies>/receipts good): OK",
+    "FAILED"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipts",
+    "<copies>/receipts bool"
+   ],
+   "case": "receipts copy: boolean count",
+   "env": [],
+   "outcome": "invalid content",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <copies>/receipts bool (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<copies>/receipts bool): replay.json $.results['alternate SAT']: bool True, expected int",
+    "receipts (<copies>/receipts bool): not checked: links and counts (replay.json is not well-typed, so no row is counted)",
+    "FAILED"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipts",
+    "<copies>/receipts list id"
+   ],
+   "case": "receipts copy: list-valued id",
+   "env": [],
+   "outcome": "invalid content",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <copies>/receipts list id (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<copies>/receipts list id): replay.json $.receipts[0].id: list ['00003'], expected str",
+    "receipts (<copies>/receipts list id): not checked: links and counts (replay.json is not well-typed, so no row is counted)",
+    "FAILED"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipts=<copies>/receipts rejected"
+   ],
+   "case": "receipts copy: changed result",
+   "env": [],
+   "outcome": "invalid content",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: <copies>/receipts rejected (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (<copies>/receipts rejected): receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'",
+    "FAILED"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipts",
+    "<copies>/receipts list id",
+    "--companion",
+    "<copies>/companion float"
+   ],
+   "case": "both copies invalid",
+   "env": [],
+   "outcome": "invalid content",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <copies>/companion float (supplied)",
+    "receipts directory: <copies>/receipts list id (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (<copies>/companion float): summary summary.originals: float 215.0, recomputed int 215",
+    "receipts (<copies>/receipts list id): replay.json $.receipts[0].id: list ['00003'], expected str",
+    "receipts (<copies>/receipts list id): not checked: links and counts (replay.json is not well-typed, so no row is counted)",
+    "FAILED"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [],
+   "case": "no Git history, defaults",
+   "env": [
+    "GIT_DIR"
+   ],
+   "outcome": "unavailable",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: 9 of 9 history references unavailable, e.g. 04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl",
+    "companion (experiments/results/f25-08-companion): UNAVAILABLE: it compares the eight logs with their D25-02 history revisions (git show); run it in a clone with full Git history",
+    "receipts (midnight replay.json + F25-05 locations.tsv): OK",
+    "INCOMPLETE: the companion check did not run"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--companion",
+    "<copies>/companion good",
+    "--receipts",
+    "<copies>/receipts good"
+   ],
+   "case": "no Git history, good copies",
+   "env": [
+    "GIT_DIR"
+   ],
+   "outcome": "unavailable",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <copies>/companion good (supplied)",
+    "receipts directory: <copies>/receipts good (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: 9 of 9 history references unavailable, e.g. 04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl",
+    "companion (<copies>/companion good): UNAVAILABLE: it compares the eight logs with their D25-02 history revisions (git show); run it in a clone with full Git history",
+    "receipts (<copies>/receipts good): OK",
+    "INCOMPLETE: the companion check did not run"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--companion",
+    "<copies>/companion good",
+    "--receipts",
+    "<copies>/receipts bool"
+   ],
+   "case": "no Git history, invalid receipts copy",
+   "env": [
+    "GIT_DIR"
+   ],
+   "outcome": "unavailable",
+   "rc": 1,
+   "stderr": [],
+   "stdout": [
+    "companion directory: <copies>/companion good (supplied)",
+    "receipts directory: <copies>/receipts bool (supplied)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: 9 of 9 history references unavailable, e.g. 04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl",
+    "companion (<copies>/companion good): UNAVAILABLE: it compares the eight logs with their D25-02 history revisions (git show); run it in a clone with full Git history",
+    "receipts (<copies>/receipts bool): replay.json $.results['alternate SAT']: bool True, expected int",
+    "receipts (<copies>/receipts bool): not checked: links and counts (replay.json is not well-typed, so no row is counted)",
+    "FAILED",
+    "INCOMPLETE as well: the companion check did not run"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [],
+   "case": "plain export of the traced files, no .git",
+   "env": [
+    "GIT_CEILING_DIRECTORIES"
+   ],
+   "outcome": "unavailable",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: 9 of 9 history references unavailable, e.g. 04466ac3d:experiments/results/k20-20-exit-records/runs.jsonl",
+    "companion (experiments/results/f25-08-companion): UNAVAILABLE: it compares the eight logs with their D25-02 history revisions (git show); run it in a clone with full Git history",
+    "receipts (midnight replay.json + F25-05 locations.tsv): OK",
+    "INCOMPLETE: the companion check did not run"
+   ],
+   "where": "<export>"
+  },
+  {
+   "args": [],
+   "case": "pinned original missing (f25-08-companion/companion.csv)",
+   "env": [],
+   "outcome": "unavailable",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: experiments/results/f25-08-companion/companion.csv is missing",
+    "INCOMPLETE: a pinned file is missing or changed, so nothing was checked; use a tracked checkout at or after the reviewed revision"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [],
+   "case": "one log changed against its history revision (experiments/results/d17-01-ag1-repeats/runs.jsonl)",
+   "env": [],
+   "outcome": "unavailable",
+   "rc": 2,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): UNAVAILABLE: a pinned F25-08 source could not be read or differs (AssertionError: d17-01-ag1-repeats/runs.jsonl)",
+    "receipts (midnight replay.json + F25-05 locations.tsv): OK",
+    "INCOMPLETE: the companion check did not run"
+   ],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipts="
+   ],
+   "case": "empty value",
+   "env": [],
+   "outcome": "usage",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts has an empty directory",
+    "usage: python3 -B -m experiments.claude_h26_03_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": [],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipt",
+    "<copies>/receipts rejected"
+   ],
+   "case": "unknown option",
+   "env": [],
+   "outcome": "usage",
+   "rc": 3,
+   "stderr": [
+    "usage error: unknown option '--receipt' (options: --companion DIR, --receipts DIR; no abbreviations)",
+    "usage: python3 -B -m experiments.claude_h26_03_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": [],
+   "where": "<clone>"
+  },
+  {
+   "args": [
+    "--receipts",
+    "<copies>/receipts good",
+    "--receipts",
+    "<copies>/receipts rejected"
+   ],
+   "case": "repeated option",
+   "env": [],
+   "outcome": "usage",
+   "rc": 3,
+   "stderr": [
+    "usage error: --receipts given more than once",
+    "usage: python3 -B -m experiments.claude_h26_03_reader [--companion DIR] [--receipts DIR]"
+   ],
+   "stdout": [],
+   "where": "<clone>"
+  },
+  {
+   "args": [],
+   "case": "default invocation in the source checkout",
+   "env": [],
+   "outcome": "success",
+   "rc": 0,
+   "stderr": [],
+   "stdout": [
+    "companion directory: experiments/results/f25-08-companion (reviewed original)",
+    "receipts directory: experiments/results/cnf-opus-dec26-midnight-review/replay.json + experiments/results/f25-05-recovery-locations/locations.tsv (reviewed originals)",
+    "pins: OK (7 modules, 4 reviewed originals, D25-02 history list)",
+    "history: OK (9 D25-02 history references resolve)",
+    "companion (experiments/results/f25-08-companion): OK",
+    "receipts (midnight replay.json + F25-05 locations.tsv): OK",
+    "OK"
+   ],
+   "where": "/Users/maier/Documents/code/OracleMachines"
+  }
+ ],
+ "command": "python3 -B -m experiments.claude_h26_03_reader [--companion DIR] [--receipts DIR]",
+ "exit_codes": {
+  "0": "OK",
+  "1": "FAILED: invalid content",
+  "2": "INCOMPLETE: a check could not run",
+  "3": "usage error, nothing checked",
+  "4": "ERROR: a checker raised an exception"
+ },
+ "head": "ef0b9040a3731bf9e655da36fad72f3825827531",
+ "reader": {
+  "path": "experiments/claude_h26_03_reader.py",
+  "sha256": "13d02bf333cbc9e095675e8f772d08e463c37309eac295e43b2d726d9fee0bf8"
+ },
+ "reads": {
+  "clean_checkout_trace_equal": true,
+  "files": 26,
+  "git_cat_file": [
+   "04466ac3d35db96c4b22fa077e583b23905baa88:experiments/results/k20-20-exit-records/runs.jsonl",
+   "13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl",
+   "19d14586c7ccac88ba0ae10579bbf3035d2db42f:experiments/results/r19-02-low-load/runs.jsonl",
+   "ad0395385ad6c82817a9aa701c167d4eb73717df:experiments/claude_t19_15_23.py",
+   "ad0395385ad6c82817a9aa701c167d4eb73717df:experiments/results/t19-15-23/run.json",
+   "ce3bc2e987367f930146bf3cd98e277ea45cd9a2:experiments/results/s19-02-quiet/runs.jsonl",
+   "da8e5cc9fed0d7f7073bed072a8b6f041ea6be11:experiments/results/k20-21-r1908-fresh/run.json",
+   "e98aae10d9d631654502a584f78b2e43dd9fdbb3:experiments/results/d17-02-budget/runs.jsonl",
+   "e990a4ff9799b7017b18f1826ffc8bf05003560a:experiments/results/k20-22-replay-cpu/run.json"
+  ],
+  "git_show": [
+   "13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl",
+   "e98aae10d9d631654502a584f78b2e43dd9fdbb3:experiments/results/d17-02-budget/runs.jsonl",
+   "04466ac3d35db96c4b22fa077e583b23905baa88:experiments/results/k20-20-exit-records/runs.jsonl",
+   "da8e5cc9fed0d7f7073bed072a8b6f041ea6be11:experiments/results/k20-21-r1908-fresh/run.json",
+   "e990a4ff9799b7017b18f1826ffc8bf05003560a:experiments/results/k20-22-replay-cpu/run.json",
+   "19d14586c7ccac88ba0ae10579bbf3035d2db42f:experiments/results/r19-02-low-load/runs.jsonl",
+   "ce3bc2e987367f930146bf3cd98e277ea45cd9a2:experiments/results/s19-02-quiet/runs.jsonl",
+   "ad0395385ad6c82817a9aa701c167d4eb73717df:experiments/results/t19-15-23/run.json"
+  ],
+  "modules": 13
+ },
+ "summary": {
+  "by_outcome": {
+   "invalid content": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "success": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "unavailable": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    2
+   ],
+   "usage": [
+    3,
+    3,
+    3
+   ]
+  },
+  "cases": 18
+ },
+ "task": "H26-03",
+ "tracked_files_unchanged": true
+}

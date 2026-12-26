@@ -1,0 +1,741 @@
+{
+ "cli": [
+  {
+   "args": [],
+   "case": "default invocation (I26-07)",
+   "exit": 0,
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "required: task I26-07, 13 inputs, 5 outputs + tables.json",
+    "OK (stage: digests)"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/cli-bad/tables"
+   ],
+   "case": "copy with a missing input key, --tables DIR",
+   "exit": 1,
+   "stdout": [
+    "tables: <tmp>/cli-bad/tables",
+    "required: task I26-07, 13 inputs, 5 outputs + tables.json",
+    "  inputs: missing 'h26-04-union-by-log/union.json'",
+    "INVALID (stage: file list)"
+   ]
+  },
+  {
+   "args": [
+    "--tables=<tmp>/cli-bad/tables"
+   ],
+   "case": "the same copy, --tables=DIR",
+   "exit": 1,
+   "stdout": [
+    "tables: <tmp>/cli-bad/tables",
+    "required: task I26-07, 13 inputs, 5 outputs + tables.json",
+    "  inputs: missing 'h26-04-union-by-log/union.json'",
+    "INVALID (stage: file list)"
+   ]
+  },
+  {
+   "args": [
+    "--table",
+    "experiments/results/i26-07-corrected-tables"
+   ],
+   "case": "unknown option",
+   "exit": 3,
+   "stdout": [
+    "usage error: '--table experiments/results/i26-07-corrected-tables'; expected [--tables DIR]"
+   ]
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/none"
+   ],
+   "case": "directory that does not exist",
+   "exit": 3,
+   "stdout": [
+    "usage error: <tmp>/none is not a directory"
+   ]
+  },
+  {
+   "args": [],
+   "case": "moved sparse checkout with all sources",
+   "exit": 0,
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "required: task I26-07, 13 inputs, 5 outputs + tables.json",
+    "OK (stage: digests)"
+   ]
+  },
+  {
+   "args": [],
+   "case": "moved sparse checkout, H26-04 union.json absent",
+   "exit": 2,
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "required: task I26-07, 13 inputs, 5 outputs + tables.json",
+    "  source: h26-04-union-by-log/union.json is absent",
+    "INCOMPLETE (stage: sources)"
+   ]
+  },
+  {
+   "args": [],
+   "case": "moved sparse checkout, J26-04 module absent",
+   "exit": 2,
+   "stdout": [
+    "INCOMPLETE: reference unavailable (FileNotFoundError: [Errno 2] No such file or directory: 'experiments/claude_j26_04_summary.py')"
+   ]
+  }
+ ],
+ "command": "python3 -B -m experiments.claude_k26_02_file_list [--tables DIR]",
+ "command_sha256": "08f0fa43477f9e0546b323f6eebe32a513fa83d159d5ec24db6558f5bda62d7d",
+ "i26_07_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "i26_07_unchanged": true,
+ "required": {
+  "inputs": [
+   "e25-05-timing-companion/timing_companion.csv",
+   "h26-04-union-by-log/union.json",
+   "h26-05-serial-interpretation/interpretation.json",
+   "h26-05-serial-interpretation/originals.csv",
+   "h26-08-coverage-table/coverage.csv",
+   "h26-08-coverage-table/coverage.json",
+   "h26-08-coverage-table/unresolved.csv",
+   "i26-01-log-sections/positions.csv",
+   "i26-02-verified-vs-selected/originals.csv",
+   "i26-03-exclusions/exclusions.csv",
+   "i26-03-exclusions/t19_15.csv",
+   "i26-04-explicit-pairs/pairs.csv",
+   "p24-08-unknowns/unknowns.json"
+  ],
+  "outputs": [
+   "coverage.csv",
+   "positions.csv",
+   "changes.csv",
+   "outside_312.csv",
+   "unresolved.csv"
+  ],
+  "producer": "experiments/claude_i26_07_corrected_tables.py",
+  "producer_sha256": "d37376486fe3f6538bdd342d705714c00220bc6ac86886a5308d9dd28fc84dc6",
+  "task": "I26-07"
+ },
+ "runs": [
+  {
+   "case": "I26-07 unchanged",
+   "files_opened": 19,
+   "findings": [],
+   "group": "positive",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  },
+  {
+   "case": "K26-01 companion (I26-07 data CSVs + 23-entry changes.csv and tables.json)",
+   "files_opened": 19,
+   "findings": [],
+   "group": "complete",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  },
+  {
+   "case": "manifest keys in reverse order, written unsorted",
+   "files_opened": 19,
+   "findings": [],
+   "group": "positive",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  },
+  {
+   "case": "coverage.csv rows reversed, digest refreshed",
+   "files_opened": 19,
+   "findings": [],
+   "group": "positive",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  },
+  {
+   "case": "input key removed (H26-04 union.json)",
+   "files_opened": 1,
+   "findings": [
+    "inputs: missing 'h26-04-union-by-log/union.json'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "output key removed (changes.csv)",
+   "files_opened": 1,
+   "findings": [
+    "files: missing 'changes.csv'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "surplus input key for a file that does not exist",
+   "files_opened": 1,
+   "findings": [
+    "inputs: surplus 'h26-99-none/none.csv'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "surplus output key",
+   "files_opened": 1,
+   "findings": [
+    "files: surplus 'extra.csv'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "input key renamed (one missing, one surplus)",
+   "files_opened": 1,
+   "findings": [
+    "inputs: missing 'e25-05-timing-companion/timing_companion.csv'",
+    "inputs: surplus 'e25-05-timing-companion/timing_companion.csv.old'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "all five output keys removed",
+   "files_opened": 1,
+   "findings": [
+    "files: missing 'changes.csv'",
+    "files: missing 'coverage.csv'",
+    "files: missing 'outside_312.csv'",
+    "files: missing 'positions.csv'",
+    "files: missing 'unresolved.csv'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "inputs section absent",
+   "files_opened": 1,
+   "findings": [
+    "inputs: not an object (NoneType)"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "task H26-08",
+   "files_opened": 1,
+   "findings": [
+    "task: 'H26-08'; reviewed scope 'I26-07'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "task absent",
+   "files_opened": 1,
+   "findings": [
+    "task: 'absent'; reviewed scope 'I26-07'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "a listed output file deleted from the directory",
+   "files_opened": 1,
+   "findings": [
+    "directory: missing 'positions.csv'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "a surplus file in the directory",
+   "files_opened": 1,
+   "findings": [
+    "directory: surplus 'notes.txt'"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "a digest that is not hex",
+   "files_opened": 1,
+   "findings": [
+    "files: 'coverage.csv' digest is not 64 lowercase hex"
+   ],
+   "group": "file list",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "repeated input name",
+   "files_opened": 1,
+   "findings": [
+    "manifest: unreadable (Strict: repeated JSON name(s) 'p24-08-unknowns/unknowns.json' x2)"
+   ],
+   "group": "manifest",
+   "listed_files_opened": [],
+   "stage": "manifest",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "truncated tables.json",
+   "files_opened": 1,
+   "findings": [
+    "manifest: unreadable (JSONDecodeError: Expecting property name enclosed in double quotes: line 14 column 1 (char 300))"
+   ],
+   "group": "manifest",
+   "listed_files_opened": [],
+   "stage": "manifest",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "tables.json absent",
+   "files_opened": 0,
+   "findings": [
+    "manifest: tables.json is absent"
+   ],
+   "group": "manifest",
+   "listed_files_opened": [],
+   "stage": "manifest",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "stale output bytes (changes.csv edited, digest kept)",
+   "files_opened": 19,
+   "findings": [
+    "files: 'changes.csv' listed f39dcc1cc9255e4d; bytes d6c813a959c7ab16"
+   ],
+   "group": "digests",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "stale input digest in the manifest",
+   "files_opened": 19,
+   "findings": [
+    "inputs: 'h26-04-union-by-log/union.json' listed 0000000000000000; reviewed 3a1de635cd2a5935"
+   ],
+   "group": "digests",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "two output digests exchanged",
+   "files_opened": 19,
+   "findings": [
+    "files: 'coverage.csv' listed 5863ea8c58467cde; bytes f06bbfccdc6cc972",
+    "files: 'positions.csv' listed f06bbfccdc6cc972; bytes 5863ea8c58467cde"
+   ],
+   "group": "digests",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "H26-04 union.json absent in the source root",
+   "files_opened": 13,
+   "findings": [
+    "source: h26-04-union-by-log/union.json is absent"
+   ],
+   "group": "sources",
+   "listed_files_opened": [
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "p24-08-unknowns/unknowns.json"
+   ],
+   "stage": "sources",
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "case": "H26-04 union.json bytes changed in the source root",
+   "files_opened": 14,
+   "findings": [
+    "source: h26-04-union-by-log/union.json differs from its reviewed digest 3a1de635cd2a5935"
+   ],
+   "group": "sources",
+   "listed_files_opened": [
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "p24-08-unknowns/unknowns.json"
+   ],
+   "stage": "sources",
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "case": "source absent and manifest key removed: the file list is reported first",
+   "files_opened": 1,
+   "findings": [
+    "inputs: missing 'h26-04-union-by-log/union.json'"
+   ],
+   "group": "sources",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "complete all six omissions",
+   "files_opened": 19,
+   "findings": [],
+   "group": "afternoon",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  },
+  {
+   "case": "stale output digest",
+   "files_opened": 19,
+   "findings": [
+    "files: 'changes.csv' listed 0000000000000000; bytes f39dcc1cc9255e4d"
+   ],
+   "group": "afternoon",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "replace one corrected value",
+   "files_opened": 19,
+   "findings": [],
+   "group": "afternoon",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  },
+  {
+   "case": "remove input digest",
+   "files_opened": 1,
+   "findings": [
+    "inputs: missing 'h26-04-union-by-log/union.json'"
+   ],
+   "group": "afternoon",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "remove output digest",
+   "files_opened": 1,
+   "findings": [
+    "files: missing 'changes.csv'"
+   ],
+   "group": "afternoon",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "change task label",
+   "files_opened": 1,
+   "findings": [
+    "task: 'H26-08'; reviewed scope 'I26-07'"
+   ],
+   "group": "afternoon",
+   "listed_files_opened": [],
+   "stage": "file list",
+   "verdict": "INVALID"
+  },
+  {
+   "case": "shift one count between fields",
+   "files_opened": 19,
+   "findings": [],
+   "group": "afternoon",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  },
+  {
+   "case": "swap two source explanations",
+   "files_opened": 19,
+   "findings": [],
+   "group": "afternoon",
+   "listed_files_opened": [
+    "changes.csv",
+    "coverage.csv",
+    "e25-05-timing-companion/timing_companion.csv",
+    "h26-04-union-by-log/union.json",
+    "h26-05-serial-interpretation/interpretation.json",
+    "h26-05-serial-interpretation/originals.csv",
+    "h26-08-coverage-table/coverage.csv",
+    "h26-08-coverage-table/coverage.json",
+    "h26-08-coverage-table/unresolved.csv",
+    "i26-01-log-sections/positions.csv",
+    "i26-02-verified-vs-selected/originals.csv",
+    "i26-03-exclusions/exclusions.csv",
+    "i26-03-exclusions/t19_15.csv",
+    "i26-04-explicit-pairs/pairs.csv",
+    "outside_312.csv",
+    "p24-08-unknowns/unknowns.json",
+    "positions.csv",
+    "unresolved.csv"
+   ],
+   "stage": "digests",
+   "verdict": "OK"
+  }
+ ],
+ "task": "K26-02"
+}

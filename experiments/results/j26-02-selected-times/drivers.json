@@ -1,0 +1,122 @@
+{
+ "drivers": {
+  "d17-01-ag1-repeats/runs.jsonl": {
+   "b25_06_pooled": false,
+   "commit": "13f524a01",
+   "driver": "experiments/claude_d17_01_ag1_repeats.py",
+   "driver_sha256": "bddd1a8d8fbbafa0b83dc8b5e96a3056bd16e93878a9c2f209e3e2b6d4c0cf79",
+   "sections": {
+    "every section": {
+     "clock": "serial",
+     "executor_lines": []
+    }
+   }
+  },
+  "d17-02-budget/runs.jsonl": {
+   "b25_06_pooled": false,
+   "commit": "e98aae10d",
+   "driver": "experiments/claude_d17_02_budget.py",
+   "driver_sha256": "539ace1255b9445a9d3b6471cb63d08691c3d0d87fd56e9855546947bfd4cb21",
+   "sections": {
+    "every section": {
+     "clock": "serial",
+     "executor_lines": []
+    }
+   }
+  },
+  "k20-21-r1908-fresh/run.json": {
+   "b25_06_pooled": false,
+   "commit": "da8e5cc9f",
+   "driver": "experiments/claude_k20_21_r1908_fresh.py",
+   "driver_sha256": "7b3f0335e7d647201c53eef1477a62207eac034517d449f93321846307621210",
+   "sections": {
+    "every section": {
+     "clock": "serial",
+     "executor_lines": []
+    }
+   }
+  },
+  "k20-22-replay-cpu/run.json": {
+   "b25_06_pooled": true,
+   "commit": "e990a4ff9",
+   "driver": "experiments/claude_k20_22_replay_cpu.py",
+   "driver_sha256": "56886cc3c47bdef44ddbe5d7f6519747df089f23473c89ac7d4f36dd330a2cff",
+   "sections": {
+    "r1901.rows": {
+     "clock": "serial",
+     "executor_lines": []
+    },
+    "y2018.rows": {
+     "clock": "pooled",
+     "executor_lines": [
+      "96: with ThreadPoolExecutor(3) as ex:"
+     ]
+    }
+   }
+  },
+  "r19-02-low-load/runs.jsonl": {
+   "b25_06_pooled": false,
+   "commit": "19d14586c",
+   "driver": "experiments/claude_r19_02_low_load.py",
+   "driver_sha256": "3bc5f0694adb17e0edc2864fc37f3290ce9e1051770742d3919bd4f224b694b7",
+   "sections": {
+    "every section": {
+     "clock": "serial",
+     "executor_lines": []
+    }
+   }
+  },
+  "s19-02-quiet/runs.jsonl": {
+   "b25_06_pooled": false,
+   "commit": "ce3bc2e98",
+   "driver": "experiments/claude_d17_02_budget.py",
+   "driver_sha256": "539ace1255b9445a9d3b6471cb63d08691c3d0d87fd56e9855546947bfd4cb21",
+   "sections": {
+    "every section": {
+     "clock": "serial",
+     "executor_lines": []
+    }
+   }
+  }
+ },
+ "inputs": {
+  "as9-futoshiki-large/manifest.json": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7",
+  "b25-06-clock-scope/clock_scope.json": "d31c6c919b03cb4d58312fd095efdc02743268b94a723dbfd4155529d5a893b5",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "q24-08-archive-reconcile/reconcile.json": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8"
+ },
+ "summary": {
+  "categories": {
+   "completed over budget SAT": 1,
+   "completed over budget UNSAT": 3,
+   "missing SAT": 45,
+   "missing UNSAT": 47,
+   "unfinished only UNSAT": 1,
+   "within 10 s SAT": 123,
+   "within 10 s UNSAT": 92
+  },
+  "closest_below_10": [
+   "01463 9.673",
+   "992c071e4b8fe218 9.678",
+   "abd18d3ca409479a 9.777"
+  ],
+  "exclusions_blank": 97,
+  "smallest": [
+   "00564 0.648"
+  ],
+  "timing": {
+   "none within 10 s": 97,
+   "within 10 s, pooled": 199,
+   "within 10 s, serial": 16
+  }
+ },
+ "tables": {
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69"
+ },
+ "task": "J26-02"
+}

@@ -1,0 +1,78 @@
+{
+ "cases": [
+  {
+   "case": "positive: unchanged copy",
+   "problems": [],
+   "rejected": false
+  },
+  {
+   "case": "02401 sum 4.902 changed to 14.902",
+   "problems": [
+    "02401 timing_clock_plus_checker: table '14.902', records '4.902'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "false clock type: 02401 (R19-02, serial driver) labelled pooled",
+   "problems": [
+    "02401 timing: table 'within 10 s, pooled', records 'within 10 s, serial'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "false clock type: 00003 (K20-22 y2018, ThreadPoolExecutor(3)) labelled serial",
+   "problems": [
+    "00003 timing: table 'within 10 s, serial', records 'within 10 s, pooled'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "default timeout value: d9748eb30378b8eb (only r1901 timeouts) given the placeholder 10.0 as its sum",
+   "problems": [
+    "d9748eb30378b8eb timing_clock_plus_checker: table '10.0', records ''"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "default timeout value: d9748eb30378b8eb given its first r1901 timeout as the selected call, 10.0, within 10 s",
+   "problems": [
+    "d9748eb30378b8eb timing: table 'within 10 s, pooled', records 'none within 10 s'",
+    "d9748eb30378b8eb timing_call: table 'k20-22-replay-cpu/run.json $.r1901.rows[0]', records ''",
+    "d9748eb30378b8eb timing_clock_plus_checker: table '10.0', records ''",
+    "d9748eb30378b8eb timing_logs: table 'k20-22-replay-cpu/run.json', records ''"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "exclusion 01257 (completed over budget) given a sum",
+   "problems": [
+    "01257 timing_clock_plus_checker: table '9.999', records ''"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "exclusion 01257: 'over 10 s' replaced by 'did not finish' in timing_missing",
+   "problems": [
+    "01257 timing_missing: table derivable reasons ['did not finish'], records 'over 10 s'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02401 selected call blanked",
+   "problems": [
+    "02401 timing_call: table '', records 'r19-02-low-load/runs.jsonl line 1 $'"
+   ],
+   "rejected": true
+  }
+ ],
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "J26-02"
+}

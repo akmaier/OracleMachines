@@ -1,0 +1,113 @@
+{
+ "files": {
+  "exclusions.csv": "3cd1b7f9231d493aa67b2e721c1ee2dfdc4dd512e81ba5f340d04517793ccfe3",
+  "r1901_trace.csv": "50482c5da95c59e597387bdd2741193ceaa3caf8dcf5dfbbd67a75e41cca99c8",
+  "t19_15.csv": "9fc30bd572308bc281fb59d212353cf05858340ed07aa715cee253e2b151ed3e"
+ },
+ "inputs": {
+  "as9-futoshiki-large/manifest.json": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "h26-06-outside-union/outside.csv": "4a978ecd01168a728c75ed3e0cb5e09ae8a1f9cfaae5ae75050a4c7ffbc46158",
+  "h26-08-coverage-table/unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974",
+  "i26-01-log-sections/census.json": "e3ca39b63b3833855c6a5777a3d3f3490bc0e1965b2b49af882e8af9ba187f3a",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "k20-22-replay-cpu/run.json": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886",
+  "q24-08-archive-reconcile/reconcile.json": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c",
+  "r19-01-pebbling-low-load/run.json": "be6f162e45292c1659409862b04a900876530721300b05da19a47307689aa7d5",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "task": "I26-03",
+ "totals": {
+  "categories": {
+   "completed over budget": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "missing": {
+    "SAT": 45,
+    "UNSAT": 47,
+    "total": 92
+   },
+   "unfinished only": {
+    "SAT": 0,
+    "UNSAT": 1,
+    "total": 1
+   }
+  },
+  "changed_from_h26_06": [
+   {
+    "category": "unfinished only",
+    "changed": "did_not_finish;no_row",
+    "id": "d9748eb30378b8eb"
+   }
+  ],
+  "combinations": {
+   "did_not_finish": 1,
+   "no_row": 88,
+   "no_row;files_only_after_timeouts": 2,
+   "no_row;x251_other_evidence": 2,
+   "over_10_s": 1,
+   "over_10_s;did_not_finish;x251_other_evidence": 3
+  },
+  "observations_vs_archived_files": {
+   "completed, over 10 s (and unfinished calls) | from a completed call": 3,
+   "completed, over 10 s | from a completed call": 1,
+   "none in the eight logs | from a completed call": 90,
+   "none in the eight logs | only from killed (timed-out) calls": 2,
+   "unfinished only (timeout/deadline) | from a completed call": 1
+  },
+  "outside": {
+   "SAT": 46,
+   "UNSAT": 51,
+   "total": 97
+  },
+  "r1901": {
+   "calls": 9,
+   "classes": {
+    "timeout": 9
+   },
+   "header_digest": "d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380",
+   "original": "d9748eb30378b8eb",
+   "r19_01_results": {
+    "certified": 9
+   },
+   "verdict": "UNSAT"
+  },
+  "reasons": {
+   "did_not_finish": {
+    "SAT": 0,
+    "UNSAT": 4,
+    "total": 4
+   },
+   "files_only_after_timeouts": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "no_row": {
+    "SAT": 45,
+    "UNSAT": 47,
+    "total": 92
+   },
+   "over_10_s": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "x251_other_evidence": {
+    "SAT": 1,
+    "UNSAT": 4,
+    "total": 5
+   }
+  },
+  "t19_15": {
+   "entries": 12,
+   "fit": 60,
+   "in_22_unresolved": 0,
+   "in_312": 0,
+   "rows": 72,
+   "timeout": 12
+  }
+ }
+}

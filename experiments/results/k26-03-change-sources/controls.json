@@ -1,0 +1,178 @@
+[
+ {
+  "case": "K26-01 companion (23 records)",
+  "found": {}
+ },
+ {
+  "case": "records in reverse order",
+  "found": {}
+ },
+ {
+  "case": "columns in reverse order",
+  "found": {}
+ },
+ {
+  "case": "by_field and by_source keys in reverse order",
+  "found": {}
+ },
+ {
+  "case": "I26-07 legacy log (17 records)",
+  "found": {
+   "records": [
+    "missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout"
+   ]
+  }
+ },
+ {
+  "case": "afternoon: shift one count between fields",
+  "found": {
+   "counts": [
+    "changes.by_field['h26-08-coverage-table/coverage.csv comparison_observation']: 8; records 9",
+    "changes.by_field['h26-08-coverage-table/coverage.csv timing_missing']: 2; records 1"
+   ]
+  }
+ },
+ {
+  "case": "afternoon: swap two source explanations (first and last)",
+  "found": {
+   "explanation": [
+    "h26-08-coverage-table/coverage.csv 02401 comparison_observation: 'I26-03: d9748eb30378b8eb has nine r1901 timeouts'; bound to r19-02-low-load/runs.jsonl line 2 $ (arm v7k25, result timeout, printed clock 10.0), expected 'I26-04/I26-05: a timeout clock is a placeholder'",
+    "h26-08-coverage-table/coverage.json (summary) totals.outside_by_missing_condition['did not finish']: 'I26-04/I26-05: a timeout clock is a placeholder'; bound to I26-07 coverage.csv timing_missing recount; moved: d9748eb30378b8eb (d9748eb30378b8eb (UNSAT) no timing row -> did not finish), expected 'I26-03: d9748eb30378b8eb has nine r1901 timeouts'"
+   ]
+  }
+ },
+ {
+  "case": "swap the explanations of two H26-04 records",
+  "found": {
+   "explanation": [
+    "h26-04-union-by-log/union.json (summary) rows.total: 'I26-01: + 9 r1901 timeouts + 12 T19-15 timeouts'; bound to I26-01 census sections not read by H26-04 (r1901.rows 9, T19-15 72), expected 'I26-01: two sections not read (K20-22 r1901 9, T19-15 72)'",
+    "h26-04-union-by-log/union.json (summary) rows.by_class.failed: 'I26-01: two sections not read (K20-22 r1901 9, T19-15 72)'; bound to I26-01 census: unfinished rows in the unread sections (r1901 timeouts 9, T19-15 timeouts 12), expected 'I26-01: + 9 r1901 timeouts + 12 T19-15 timeouts'"
+   ]
+  }
+ },
+ {
+  "case": "shift one count between sources",
+  "found": {
+   "counts": [
+    "changes.by_source['I26-01/I26-03: K20-22 r1901 rows']: 1; records 2",
+    "changes.by_source['I26-01/I26-03: T19-15, AS9 inputs outside the 312']: 2; records 1"
+   ]
+  }
+ },
+ {
+  "case": "move a count to an unknown field name",
+  "found": {
+   "counts": [
+    "changes.by_field['h26-04-union-by-log/union.json rows.totl']: 1; records 0",
+    "changes.by_field['h26-04-union-by-log/union.json rows.total']: absent; records 1"
+   ]
+  }
+ },
+ {
+  "case": "total as a string",
+  "found": {
+   "types": [
+    "changes.total: '23' is not an integer"
+   ]
+  }
+ },
+ {
+  "case": "total as a float",
+  "found": {
+   "types": [
+    "changes.total: 23.0 is not an integer"
+   ]
+  }
+ },
+ {
+  "case": "a by_field count true",
+  "found": {
+   "types": [
+    "changes.by_field['h26-08-coverage-table/coverage.csv timing_missing']: True is not an integer"
+   ]
+  }
+ },
+ {
+  "case": "a by_source count as a string",
+  "found": {
+   "types": [
+    "changes.by_source['I26-04/I26-05: a timeout clock is a placeholder']: '8' is not an integer"
+   ]
+  }
+ },
+ {
+  "case": "by_field as a list",
+  "found": {
+   "types": [
+    "changes.by_field: not an object"
+   ]
+  }
+ },
+ {
+  "case": "a record repeated",
+  "found": {
+   "records": [
+    "repeated: h26-08-coverage-table/coverage.csv 02871 comparison_observation (2 records)"
+   ]
+  }
+ },
+ {
+  "case": "a record dropped",
+  "found": {
+   "records": [
+    "missing: h26-08-coverage-table/coverage.csv 02903 comparison_observation"
+   ]
+  }
+ },
+ {
+  "case": "an invented record",
+  "found": {
+   "records": [
+    "surplus: h26-08-coverage-table/coverage.csv 02401 verdict is not a difference in the records"
+   ]
+  }
+ },
+ {
+  "case": "a ragged record (the record is then also missing)",
+  "found": {
+   "records": [
+    "line 24: 5 fields; header has 6",
+    "missing: h26-08-coverage-table/coverage.json (summary) totals.outside_by_missing_condition['did not finish']"
+   ]
+  }
+ },
+ {
+  "case": "a recounted number changed in an explanation",
+  "found": {
+   "explanation": [
+    "h26-04-union-by-log/union.json (summary) rows.by_class.failed: 'I26-01: + 9 r1901 timeouts + 13 T19-15 timeouts'; bound to I26-01 census: unfinished rows in the unread sections (r1901 timeouts 9, T19-15 timeouts 12), expected 'I26-01: + 9 r1901 timeouts + 12 T19-15 timeouts'"
+   ]
+  }
+ },
+ {
+  "case": "afternoon-style completion: one generic explanation for the six",
+  "found": {
+   "explanation": [
+    "h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 timeouts; no row of d9748eb30378b8eb among the rows H26-04 read), expected 'K26-01: new (log, original) pair k20-22-replay-cpu/run.json r1901.rows x d9748eb30378b8eb, only 9 timeout rows, status failed'",
+    "h26-04-union-by-log/union.json (summary) log_originals.pairs: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 timeouts; no row of d9748eb30378b8eb among the rows H26-04 read), expected 'K26-01: + 1 (log, original) pair k20-22-replay-cpu/run.json r1901.rows x d9748eb30378b8eb; the other 72 unread rows (T19-15) are outside the 312'",
+    "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 timeouts; no row of d9748eb30378b8eb among the rows H26-04 read), expected 'K26-01: d9748eb30378b8eb (UNSAT) now has rows in k20-22-replay-cpu/run.json r1901.rows; UNSAT count'",
+    "h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 timeouts; no row of d9748eb30378b8eb among the rows H26-04 read), expected 'K26-01: d9748eb30378b8eb (UNSAT) now has rows in k20-22-replay-cpu/run.json r1901.rows; total count'",
+    "h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 timeouts; no row of d9748eb30378b8eb among the rows H26-04 read), expected 'K26-01: d9748eb30378b8eb has 9 timeout rows in k20-22-replay-cpu/run.json r1901.rows and no other log row'",
+    "h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 'J26-06 reconciliation of r1901 and T19-15'; bound to I26-01 census: timeouts in the unread sections (r1901 timeouts 9, T19-15 timeouts 12), expected 'K26-01: + 9 K20-22 r1901 timeouts + 12 T19-15 timeouts (rows H26-04 did not read)'"
+   ]
+  }
+ },
+ {
+  "case": "afternoon: replace one corrected value (481)",
+  "found": {
+   "values": [
+    "h26-04-union-by-log/union.json (summary) rows.total: corrected '481'; records '480'"
+   ]
+  }
+ }
+]

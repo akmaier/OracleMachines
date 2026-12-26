@@ -1,0 +1,111 @@
+{
+ "ag1_cpu": {
+  "inputs_and_arms": 38,
+  "note": "each (input, arm) has one ag1_cpu value, repeated in D17-02, K20-20 and S19-02: a copied comparator value, not an observation of that run",
+  "verdict": {
+   "same value in every log": 38
+  }
+ },
+ "comparators": {
+  "by_kind": {
+   "copied into the row (other run)": {
+    "SAT": 2,
+    "UNSAT": 2,
+    "total": 4
+   },
+   "missing": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "other arm, same log (unpaired)": {
+    "SAT": 4,
+    "UNSAT": 5,
+    "total": 9
+   },
+   "paired, same run": {
+    "SAT": 3,
+    "UNSAT": 0,
+    "total": 3
+   }
+  },
+  "qualifying_pairs": {
+   "SAT": 0,
+   "UNSAT": 0,
+   "total": 0
+  },
+  "qualifying_pairs_note": "a qualifying pair needs both observations in the same run, paired, with clock, result, load, checker (if certified) and an exit record; none qualifies",
+  "same_required_fields_by_kind": {
+   "other arm, same log (unpaired)": 9,
+   "paired, same run": 3
+  },
+  "same_required_fields_without_exit": {
+   "SAT": 7,
+   "UNSAT": 5,
+   "total": 12
+  }
+ },
+ "files": {
+  "comparators.csv": "ea5c084571c4c3c6dd6000996c5eb6f3e51e0cfa7d36404fda2c9a2fa7b341e2",
+  "fields.csv": "1d4fc3dc8b70b2f9fe7e8981c1ab967464aea52b39484ce5ec4cea1c02b1aa2c",
+  "recount.csv": "34205d0400e6b3914cf6e2df2e6240c48678c78fe5ce06651d62a94fb7152e02"
+ },
+ "inputs": {
+  "d17-01-ag1-repeats/runs.jsonl": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2",
+  "d17-02-budget/runs.jsonl": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "k20-20-exit-records/runs.jsonl": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687",
+  "k20-21-r1908-fresh/run.json": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00",
+  "k20-22-replay-cpu/run.json": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886",
+  "r19-02-low-load/runs.jsonl": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6",
+  "s19-02-quiet/runs.jsonl": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4",
+  "t19-15-23/run.json": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518"
+ },
+ "module": {
+  "path": "experiments/claude_f25_02_timing_fields.py",
+  "sha256": "4db29e894f65de55174d53e09a1d63fedbfe6f147ddb5f0f89c2971fd649a1f3"
+ },
+ "recount": [
+  {
+   "excluded": 0,
+   "excluded_SAT": "",
+   "excluded_UNSAT": "",
+   "excluded_logs": "",
+   "kept_SAT": 123,
+   "kept_UNSAT": 92,
+   "kept_total": 215,
+   "level": "clock and checker"
+  },
+  {
+   "excluded": 3,
+   "excluded_SAT": "02401;02807;02903",
+   "excluded_UNSAT": "",
+   "excluded_logs": "d17-01-ag1-repeats/runs.jsonl 2;r19-02-low-load/runs.jsonl 1",
+   "kept_SAT": 120,
+   "kept_UNSAT": 92,
+   "kept_total": 212,
+   "level": "+ a logged total"
+  },
+  {
+   "excluded": 199,
+   "excluded_SAT": "114 originals",
+   "excluded_UNSAT": "85 originals",
+   "excluded_logs": "k20-22-replay-cpu/run.json 199",
+   "kept_SAT": 6,
+   "kept_UNSAT": 7,
+   "kept_total": 13,
+   "level": "+ a serial reading (pooled K20-22 excluded)"
+  },
+  {
+   "excluded": 13,
+   "excluded_SAT": "02583;02871;02895;03446;4779d39ea2f2b052;abd18d3ca409479a",
+   "excluded_UNSAT": "02582;02774;02776;02830;02910;992c071e4b8fe218;a2e7b37318bada8d",
+   "excluded_logs": "d17-02-budget/runs.jsonl 3;k20-21-r1908-fresh/run.json 4;s19-02-quiet/runs.jsonl 6",
+   "kept_SAT": 0,
+   "kept_UNSAT": 0,
+   "kept_total": 0,
+   "level": "+ a recorded exit"
+  }
+ ],
+ "task": "H26-07"
+}

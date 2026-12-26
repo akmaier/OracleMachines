@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case": "positive: unchanged copy",
+   "problems": [],
+   "rejected": false
+  },
+  {
+   "case": "02401 partner moved from R19-02 line 2 to line 3 (same input, arm and timeout; pair 1, not 0)",
+   "problems": [
+    "02401: labelled paired, but raw pair indices differ: r19-02-low-load/runs.jsonl line 1 $ pair 0, r19-02-low-load/runs.jsonl line 3 $ pair 1"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02401 selected cost 4.902 changed to 14.902",
+   "problems": [
+    "02401: timing_clock_plus_checker '14.902'; raw 4.845 + 0.057 = 4.902 at r19-02-low-load/runs.jsonl line 1 $"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02401 comparator timeout given the selected call's cost (copied cost)",
+   "problems": [
+    "02401: comparator outcome 'certified 4.845'; raw row r19-02-low-load/runs.jsonl line 2 $ gives 'timeout (printed 10.0 is a placeholder, no time)'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02582 comparator (unpaired, certified) given the selected call's clock (copied cost)",
+   "problems": [
+    "02582: comparator outcome 'certified 5.947'; raw row s19-02-quiet/runs.jsonl line 5 $ gives 'certified 6.972'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02807 comparator printed with the wrong arm (v7k25 for v7k23)",
+   "problems": [
+    "02807: comparator arm 'v7k25'; raw row d17-01-ag1-repeats/runs.jsonl line 9 $ has arm 'v7k23'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02903 comparator replaced by its own timing call (wrong arm, same row)",
+   "problems": [
+    "02903: comparator d17-01-ag1-repeats/runs.jsonl line 26 $ has the timing call's own arm 'v7k25'",
+    "02903: raw pair ('d17-01-ag1-repeats/runs.jsonl', '(lines)', '13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849', 0) has rows ['d17-01-ag1-repeats/runs.jsonl line 25 $', 'd17-01-ag1-repeats/runs.jsonl line 26 $']"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02401 relabelled 02807",
+   "problems": [
+    "02807: id disagrees with the digest 99dd29fe2144db7c (archive id 02401)"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "02807 pairing erased (labelled unpaired)",
+   "problems": [
+    "02807: timing_call d17-01-ag1-repeats/runs.jsonl line 10 $ prints pair 0 with d17-01-ag1-repeats/runs.jsonl line 9 $, but the comparison is 'other arm, same log (unpaired)'",
+    "02807: labelled unpaired, but d17-01-ag1-repeats/runs.jsonl line 10 $ and d17-01-ag1-repeats/runs.jsonl line 9 $ are raw pair 0"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "one pair moved from the 36 outside to the 24 on the 312",
+   "problems": [
+    "02401: explicit_pairs '9'; raw 8",
+    "outside 6a7669fa5b44eb88: explicit_pairs '2'; raw 3",
+    "pair counts: tables 25 on the 312 / 35 outside; raw 24 / 36",
+    "tables.json explicit_pairs_on_312 25; raw 24"
+   ],
+   "rejected": true
+  }
+ ],
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "J26-01"
+}

@@ -1,0 +1,478 @@
+{
+ "correct pair": {
+  "exporter_exit": 0,
+  "reader_exits": {
+   "companion": 0,
+   "original": 4
+  },
+  "rows": {
+   "AS9 inputs outside the 312": {
+    "claims": {
+     "12 AS9 inputs, rows and pairs per input": "verified",
+     "no AS9 pair qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "change log entries": {
+    "claims": {
+     "complete 23-entry change log for the companion; 17-entry legacy log for the original": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals": {
+    "claims": {
+     "312 checked originals, SAT / UNSAT by U24-08 verdict": "verified",
+     "answers replayed from the U24-08 record": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals without a qualifying time": {
+    "claims": {
+     "97 exclusions, categories and overlapping reasons": "verified"
+    },
+    "status": "verified"
+   },
+   "comparisons of the timed calls": {
+    "claims": {
+     "comparator kind of each selected call": "verified",
+     "no selected call has a qualifying comparison": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "explicit pairs on checked originals": {
+    "claims": {
+     "24 explicit pairs on 4 checked originals": "verified",
+     "no explicit pair on a checked original qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "positions in the eight timing logs": {
+    "claims": {
+     "480 census positions": "verified"
+    },
+    "status": "verified"
+   },
+   "timed within 10 s": {
+    "claims": {
+     "215 selected calls within 10 s (clock + checker), pooled / serial split": "verified"
+    },
+    "status": "verified"
+   },
+   "unresolved X251 labels": {
+    "claims": {
+     "22 unresolved IDs and labels against P24-08": "verified",
+     "no checked answer, timing or comparison for the 22": "verified: no checked answer"
+    },
+    "status": "verified"
+   }
+  }
+ },
+ "invalid companion (last change entry dropped, digest refreshed)": {
+  "exporter_exit": 1,
+  "reader_exits": {
+   "companion": 1,
+   "original": 4
+  },
+  "rows": {
+   "AS9 inputs outside the 312": {
+    "claims": {
+     "12 AS9 inputs, rows and pairs per input": "verified",
+     "no AS9 pair qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "change log entries": {
+    "claims": {
+     "complete 23-entry change log for the companion; 17-entry legacy log for the original": "check failed: change log failed (companion): 4 failure(s); companion role: reader exit 1 (expected 0); verdict 'FAILED' (expected 'OK'); change log stage '4 failure(s)' (expected 'OK'); 22 change entries (expected 23); changes.csv 4fab670a (expected 5774895a); tables.json 9f8fce1b (expected 12b376bd)"
+    },
+    "status": "check failed"
+   },
+   "checked originals": {
+    "claims": {
+     "312 checked originals, SAT / UNSAT by U24-08 verdict": "verified",
+     "answers replayed from the U24-08 record": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals without a qualifying time": {
+    "claims": {
+     "97 exclusions, categories and overlapping reasons": "verified"
+    },
+    "status": "verified"
+   },
+   "comparisons of the timed calls": {
+    "claims": {
+     "comparator kind of each selected call": "verified",
+     "no selected call has a qualifying comparison": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "explicit pairs on checked originals": {
+    "claims": {
+     "24 explicit pairs on 4 checked originals": "verified",
+     "no explicit pair on a checked original qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "positions in the eight timing logs": {
+    "claims": {
+     "480 census positions": "verified"
+    },
+    "status": "verified"
+   },
+   "timed within 10 s": {
+    "claims": {
+     "215 selected calls within 10 s (clock + checker), pooled / serial split": "verified"
+    },
+    "status": "verified"
+   },
+   "unresolved X251 labels": {
+    "claims": {
+     "22 unresolved IDs and labels against P24-08": "verified",
+     "no checked answer, timing or comparison for the 22": "verified: no checked answer"
+    },
+    "status": "verified"
+   }
+  }
+ },
+ "invalid companion (stale changes.csv digest)": {
+  "exporter_exit": 1,
+  "reader_exits": {
+   "companion": 1,
+   "original": 4
+  },
+  "rows": {
+   "AS9 inputs outside the 312": {
+    "claims": {
+     "12 AS9 inputs, rows and pairs per input": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); per-original not checked after a failed gate (companion)",
+     "no AS9 pair qualifies": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); eligibility not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   },
+   "change log entries": {
+    "claims": {
+     "complete 23-entry change log for the companion; 17-entry legacy log for the original": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); change log not checked after a failed gate (companion); companion role: reader exit 1 (expected 0); verdict 'FAILED' (expected 'OK'); change log stage 'NOT CHECKED' (expected 'OK'); tables.json 6c97192f (expected 12b376bd)"
+    },
+    "status": "check failed"
+   },
+   "checked originals": {
+    "claims": {
+     "312 checked originals, SAT / UNSAT by U24-08 verdict": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion)",
+     "answers replayed from the U24-08 record": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); answers not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   },
+   "checked originals without a qualifying time": {
+    "claims": {
+     "97 exclusions, categories and overlapping reasons": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); timing not checked after a failed gate (companion); exclusions not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   },
+   "comparisons of the timed calls": {
+    "claims": {
+     "comparator kind of each selected call": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); pairs not checked after a failed gate (companion); exclusions not checked after a failed gate (companion)",
+     "no selected call has a qualifying comparison": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); eligibility not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   },
+   "explicit pairs on checked originals": {
+    "claims": {
+     "24 explicit pairs on 4 checked originals": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); pairs not checked after a failed gate (companion); per-original not checked after a failed gate (companion)",
+     "no explicit pair on a checked original qualifies": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); eligibility not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   },
+   "positions in the eight timing logs": {
+    "claims": {
+     "480 census positions": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   },
+   "timed within 10 s": {
+    "claims": {
+     "215 selected calls within 10 s (clock + checker), pooled / serial split": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion); timing not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   },
+   "unresolved X251 labels": {
+    "claims": {
+     "22 unresolved IDs and labels against P24-08": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion)",
+     "no checked answer, timing or comparison for the 22": "check failed: file list failed (companion): 1 failure(s); identity not checked after a failed gate (companion); summary not checked after a failed gate (companion)"
+    },
+    "status": "check failed"
+   }
+  }
+ },
+ "missing history (GIT_DIR empty)": {
+  "exporter_exit": 2,
+  "reader_exits": {
+   "companion": 2,
+   "original": 2
+  },
+  "rows": {
+   "AS9 inputs outside the 312": {
+    "claims": {
+     "12 AS9 inputs, rows and pairs per input": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)",
+     "no AS9 pair qualifies": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "change log entries": {
+    "claims": {
+     "complete 23-entry change log for the companion; 17-entry legacy log for the original": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "checked originals": {
+    "claims": {
+     "312 checked originals, SAT / UNSAT by U24-08 verdict": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)",
+     "answers replayed from the U24-08 record": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "checked originals without a qualifying time": {
+    "claims": {
+     "97 exclusions, categories and overlapping reasons": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "comparisons of the timed calls": {
+    "claims": {
+     "comparator kind of each selected call": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)",
+     "no selected call has a qualifying comparison": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "explicit pairs on checked originals": {
+    "claims": {
+     "24 explicit pairs on 4 checked originals": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)",
+     "no explicit pair on a checked original qualifies": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "positions in the eight timing logs": {
+    "claims": {
+     "480 census positions": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "timed within 10 s": {
+    "claims": {
+     "215 selected calls within 10 s (clock + checker), pooled / serial split": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   },
+   "unresolved X251 labels": {
+    "claims": {
+     "22 unresolved IDs and labels against P24-08": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)",
+     "no checked answer, timing or comparison for the 22": "unavailable: reader could not check (companion, exit 2); reader could not check (original, exit 2)"
+    },
+    "status": "unavailable"
+   }
+  }
+ },
+ "missing stage (eligibility line absent from the companion run, record copy)": {
+  "exporter_exit": 0,
+  "reader_exits": {
+   "companion": 0,
+   "original": 4
+  },
+  "rows": {
+   "AS9 inputs outside the 312": {
+    "claims": {
+     "12 AS9 inputs, rows and pairs per input": "verified",
+     "no AS9 pair qualifies": "unavailable: eligibility not reported (companion)"
+    },
+    "status": "unavailable"
+   },
+   "change log entries": {
+    "claims": {
+     "complete 23-entry change log for the companion; 17-entry legacy log for the original": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals": {
+    "claims": {
+     "312 checked originals, SAT / UNSAT by U24-08 verdict": "verified",
+     "answers replayed from the U24-08 record": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals without a qualifying time": {
+    "claims": {
+     "97 exclusions, categories and overlapping reasons": "verified"
+    },
+    "status": "verified"
+   },
+   "comparisons of the timed calls": {
+    "claims": {
+     "comparator kind of each selected call": "verified",
+     "no selected call has a qualifying comparison": "unavailable: eligibility not reported (companion)"
+    },
+    "status": "unavailable"
+   },
+   "explicit pairs on checked originals": {
+    "claims": {
+     "24 explicit pairs on 4 checked originals": "verified",
+     "no explicit pair on a checked original qualifies": "unavailable: eligibility not reported (companion)"
+    },
+    "status": "unavailable"
+   },
+   "positions in the eight timing logs": {
+    "claims": {
+     "480 census positions": "verified"
+    },
+    "status": "verified"
+   },
+   "timed within 10 s": {
+    "claims": {
+     "215 selected calls within 10 s (clock + checker), pooled / serial split": "verified"
+    },
+    "status": "verified"
+   },
+   "unresolved X251 labels": {
+    "claims": {
+     "22 unresolved IDs and labels against P24-08": "verified",
+     "no checked answer, timing or comparison for the 22": "verified: no checked answer"
+    },
+    "status": "verified"
+   }
+  }
+ },
+ "named cross-check disagrees (timed: J26-02 vs I26-07 subtotals, record copy)": {
+  "exporter_exit": 0,
+  "reader_exits": {
+   "companion": 0,
+   "original": 4
+  },
+  "rows": {
+   "AS9 inputs outside the 312": {
+    "claims": {
+     "12 AS9 inputs, rows and pairs per input": "verified",
+     "no AS9 pair qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "change log entries": {
+    "claims": {
+     "complete 23-entry change log for the companion; 17-entry legacy log for the original": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals": {
+    "claims": {
+     "312 checked originals, SAT / UNSAT by U24-08 verdict": "verified",
+     "answers replayed from the U24-08 record": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals without a qualifying time": {
+    "claims": {
+     "97 exclusions, categories and overlapping reasons": "verified"
+    },
+    "status": "verified"
+   },
+   "comparisons of the timed calls": {
+    "claims": {
+     "comparator kind of each selected call": "verified",
+     "no selected call has a qualifying comparison": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "explicit pairs on checked originals": {
+    "claims": {
+     "24 explicit pairs on 4 checked originals": "verified",
+     "no explicit pair on a checked original qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "positions in the eight timing logs": {
+    "claims": {
+     "480 census positions": "verified"
+    },
+    "status": "verified"
+   },
+   "timed within 10 s": {
+    "claims": {
+     "215 selected calls within 10 s (clock + checker), pooled / serial split": "check failed: cross-check disagrees: timed: J26-02 vs I26-07 subtotals ({'SAT': 123, 'UNSAT': 92, 'total': 215} vs {'SAT': 124, 'UNSAT': 92, 'total': 216})"
+    },
+    "status": "check failed"
+   },
+   "unresolved X251 labels": {
+    "claims": {
+     "22 unresolved IDs and labels against P24-08": "verified",
+     "no checked answer, timing or comparison for the 22": "verified: no checked answer"
+    },
+    "status": "verified"
+   }
+  }
+ },
+ "two legacy copies": {
+  "exporter_exit": 1,
+  "reader_exits": {
+   "companion": 4,
+   "original": 4
+  },
+  "rows": {
+   "AS9 inputs outside the 312": {
+    "claims": {
+     "12 AS9 inputs, rows and pairs per input": "verified",
+     "no AS9 pair qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "change log entries": {
+    "claims": {
+     "complete 23-entry change log for the companion; 17-entry legacy log for the original": "check failed: change log failed (companion): LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing); companion role: reader exit 4 (expected 0); verdict 'LEGACY' (expected 'OK'); change log stage 'LEGACY' (expected 'OK'); 17 change entries (expected 23); changes.csv f39dcc1c (expected 5774895a); tables.json fe2a8ce2 (expected 12b376bd)"
+    },
+    "status": "check failed"
+   },
+   "checked originals": {
+    "claims": {
+     "312 checked originals, SAT / UNSAT by U24-08 verdict": "verified",
+     "answers replayed from the U24-08 record": "verified"
+    },
+    "status": "verified"
+   },
+   "checked originals without a qualifying time": {
+    "claims": {
+     "97 exclusions, categories and overlapping reasons": "verified"
+    },
+    "status": "verified"
+   },
+   "comparisons of the timed calls": {
+    "claims": {
+     "comparator kind of each selected call": "verified",
+     "no selected call has a qualifying comparison": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "explicit pairs on checked originals": {
+    "claims": {
+     "24 explicit pairs on 4 checked originals": "verified",
+     "no explicit pair on a checked original qualifies": "verified: not eligible"
+    },
+    "status": "verified"
+   },
+   "positions in the eight timing logs": {
+    "claims": {
+     "480 census positions": "verified"
+    },
+    "status": "verified"
+   },
+   "timed within 10 s": {
+    "claims": {
+     "215 selected calls within 10 s (clock + checker), pooled / serial split": "verified"
+    },
+    "status": "verified"
+   },
+   "unresolved X251 labels": {
+    "claims": {
+     "22 unresolved IDs and labels against P24-08": "verified",
+     "no checked answer, timing or comparison for the 22": "verified: no checked answer"
+    },
+    "status": "verified"
+   }
+  }
+ }
+}

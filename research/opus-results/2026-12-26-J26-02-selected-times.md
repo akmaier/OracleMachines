@@ -40,8 +40,8 @@ This agrees with B25-06's per-log `pooled` flag and with F25-08's reading for ev
 
 | Timing | Originals | SAT | UNSAT |
 |---|---:|---:|---:|
-| within 10 s, pooled | 199 | | |
-| within 10 s, serial | 16 | | |
+| within 10 s, pooled | 199 | 114 | 85 |
+| within 10 s, serial | 16 | 9 | 7 |
 | **within 10 s** | **215** | 123 | 92 |
 | missing | 92 | 45 | 47 |
 | unfinished only | 1 | 0 | 1 |

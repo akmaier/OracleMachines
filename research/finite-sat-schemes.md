@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 26 at 16:00 · The reader now detects all nine noon errors
+
+The [afternoon review](opus-results/2026-12-26-afternoon-review.md) checked all 312 timing rows against the archived evidence. The revised reader rejected the nine incorrect copies and accepted the unedited copy. The timed union remains 123 SAT and 92 UNSAT. Of 97 other checked inputs, 92 lack observations, four have completed overruns and one has only timeouts. The 22 unresolved inputs remain separate.
+
+The [record of differences](../experiments/results/j26-06-change-log/differences.csv) shows six missing entries in the change log. Adding all six to a copy removed the reader’s warnings. The [additional checks](../experiments/results/cnf-opus-dec26-afternoon-review/controls.json) found that five metadata edits still pass, including a removed digest and swapped source explanations. The original counts were checked independently. The 14 historical file references resolve to eight distinct commits.
+
 ### December 26 at 12:00 · Pair counts and original inputs
 
 The [corrected tables](../experiments/results/i26-07-corrected-tables/coverage.csv) keep 215 originals within budget, 123 SAT and 92 UNSAT. We checked the recorded cost of each selected call against the raw log. The 97 other checked originals and the 22 unresolved inputs retain their separate classifications.

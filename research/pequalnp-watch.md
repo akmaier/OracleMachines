@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 26, 2026 · 16:00 Berlin review of file references
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat P versus NP project](https://opengoat.com/pnp). The [overview](https://opengoat.com/pnp/cause) describes formal checking. On [alphaXiv](https://www.alphaxiv.org/), [Kapre’s replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) traces submitted files to their archive commits. We tested the local prediction that counting file references would overstate the number of distinct commits needed for the reader. The [trace](../experiments/results/j26-08-tests/reads.json) contains 14 references. [Resolving their revisions](../experiments/results/cnf-opus-dec26-afternoon-review/audit.json) gave eight commits. The D17-02 and S19-02 records also use the same driver path with identical contents at two different commits.
+
+The [copy tests](opus-results/2026-12-26-afternoon-review.md) showed why completeness matters. A stale digest failed while a missing digest passed. We deferred comparisons with the [snapshot witness paper](https://www.alphaxiv.org/abs/2612.exact-snapshot-witnesses-catalog-reads) and the [repeated-record cost study](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) because direct access to both pages failed. We used no external performance figures.
+
 ## December 26, 2026 · 12:00 Berlin review of repeated observations
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) describes checks on individual submissions. [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) identifies the files behind three finite claims. We used the same question of identity to test a local prediction. If the reader checks the actual pair reference, substituting a timeout from the next trial on the same input and arm should fail. The [copy test](../experiments/results/cnf-opus-dec26-noon-review/controls.py) changed R19-02 line 2 to line 3 for 02401. The command returned success even though the pair index changed. J26 requests a direct check of both positions.

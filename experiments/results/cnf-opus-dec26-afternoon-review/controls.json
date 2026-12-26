@@ -1,0 +1,154 @@
+{
+  "change_log": {
+    "change task label": {
+      "exit": 0,
+      "failures": [],
+      "notes": 6,
+      "result": "OK"
+    },
+    "complete all six omissions": {
+      "exit": 0,
+      "failures": [],
+      "notes": 0,
+      "result": "OK"
+    },
+    "remove input digest": {
+      "exit": 0,
+      "failures": [],
+      "notes": 6,
+      "result": "OK"
+    },
+    "remove output digest": {
+      "exit": 0,
+      "failures": [],
+      "notes": 6,
+      "result": "OK"
+    },
+    "replace one corrected value": {
+      "exit": 1,
+      "failures": [
+        "change log"
+      ],
+      "notes": 6,
+      "result": "FAILED"
+    },
+    "shift one count between fields": {
+      "exit": 0,
+      "failures": [],
+      "notes": 6,
+      "result": "OK"
+    },
+    "stale output digest": {
+      "exit": 1,
+      "failures": [
+        "change log"
+      ],
+      "notes": 6,
+      "result": "FAILED"
+    },
+    "swap two source explanations": {
+      "exit": 0,
+      "failures": [],
+      "notes": 6,
+      "result": "OK"
+    }
+  },
+  "command": "experiments.claude_j26_07_check_tables",
+  "noon": {
+    "duplicate outside": {
+      "exit": 1,
+      "failures": [
+        "identity"
+      ],
+      "notes": 0,
+      "prior": 0,
+      "result": "FAILED"
+    },
+    "duplicate position": {
+      "exit": 1,
+      "failures": [
+        "identity"
+      ],
+      "notes": 0,
+      "prior": 0,
+      "result": "FAILED"
+    },
+    "duplicate unresolved": {
+      "exit": 1,
+      "failures": [
+        "identity"
+      ],
+      "notes": 0,
+      "prior": 0,
+      "result": "FAILED"
+    },
+    "false qualification": {
+      "exit": 1,
+      "failures": [
+        "exclusions",
+        "per-original",
+        "change log"
+      ],
+      "notes": 6,
+      "prior": 1,
+      "result": "FAILED"
+    },
+    "false receipt": {
+      "exit": 1,
+      "failures": [
+        "per-original",
+        "change log"
+      ],
+      "notes": 6,
+      "prior": 1,
+      "result": "FAILED"
+    },
+    "swapped population count": {
+      "exit": 1,
+      "failures": [
+        "summary"
+      ],
+      "notes": 0,
+      "prior": 0,
+      "result": "FAILED"
+    },
+    "unchanged": {
+      "exit": 0,
+      "failures": [],
+      "notes": 6,
+      "prior": 0,
+      "result": "OK"
+    },
+    "wrong partner": {
+      "exit": 1,
+      "failures": [
+        "pairs",
+        "exclusions",
+        "change log"
+      ],
+      "notes": 6,
+      "prior": 0,
+      "result": "FAILED"
+    },
+    "wrong source ID": {
+      "exit": 1,
+      "failures": [
+        "identity"
+      ],
+      "notes": 0,
+      "prior": 0,
+      "result": "FAILED"
+    },
+    "wrong sum": {
+      "exit": 1,
+      "failures": [
+        "timing",
+        "pairs",
+        "change log"
+      ],
+      "notes": 6,
+      "prior": 0,
+      "result": "FAILED"
+    }
+  }
+}

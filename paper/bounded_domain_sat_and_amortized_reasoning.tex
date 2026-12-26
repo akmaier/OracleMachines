@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fc946504}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{267f8682}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25384,6 +25384,24 @@ a rule requiring exit records for both arms.
 
 \href{https://github.com/akmaier/OracleMachines/blob/fc946504/research/opus-results/2026-12-26-morning-review.md}{Review of the historical comparison.}
 \href{https://github.com/akmaier/OracleMachines/tree/fc946504/experiments/results/cnf-opus-dec26-morning-review}{Full row audit and reader checks.}
+
+Counting all repetitions gives 60 explicit pairs. We matched
+the two calls by log, section, input digest and pair index.
+Only 24 pairs concern checked originals, covering three SAT
+inputs and one UNSAT input. Nine pairs have one completion
+within budget and one timeout. Four have an overrun and a
+timeout. Both calls timed out in the other eleven. All 30 pairs
+with two completed calls come from the separate AS9 panel.
+
+The closest completed sums on either side of the ten-second
+budget were 9.835 and 10.135 seconds. We checked the selected
+times directly against the logs. The table reader alone accepted
+seven altered copies, including one that substituted a timeout
+from the next trial on the same input and arm. The original
+table passed the independent check.
+
+\href{https://github.com/akmaier/OracleMachines/blob/267f8682/research/opus-results/2026-12-26-noon-review.md}{Pair counts and timing limits.}
+\href{https://github.com/akmaier/OracleMachines/tree/267f8682/experiments/results/cnf-opus-dec26-noon-review}{Independent recount and copy tests.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

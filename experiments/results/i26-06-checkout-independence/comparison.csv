@@ -1,0 +1,6 @@
+case,expected,invariant_differences,rc,last_line,detected,variable_fields_differing
+second vs base,invariants equal,,0,OK,False,author_date;checkout;committer_date;head;subject
+moved vs base,invariants equal,,0,OK,False,checkout
+changed required data file: one byte appended to F25-08 companion.csv,invariant difference,objects: experiments/results/f25-08-companion/companion.csv;on_disk: experiments/results/f25-08-companion/companion.csv;rc;stdout;trace,2,"INCOMPLETE: a pinned file is missing or changed, so nothing was checked; use a tracked checkout at or after the reviewed revision",True,working_files_equal_head
+absent history: GIT_DIR set to an empty directory,invariant difference,rc;stdout;trace,2,INCOMPLETE: the companion check did not run,True,author_date;committer_date;head;subject;working_files_equal_head
+changed receipts file: midnight replay.json receipt 0 result rejected,invariant difference,objects: experiments/results/cnf-opus-dec26-midnight-review/replay.json;on_disk: experiments/results/cnf-opus-dec26-midnight-review/replay.json;rc;stdout;trace,2,"INCOMPLETE: a pinned file is missing or changed, so nothing was checked; use a tracked checkout at or after the reviewed revision",True,working_files_equal_head

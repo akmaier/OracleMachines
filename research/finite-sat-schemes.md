@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 26 at 12:00 · Pair counts and original inputs
+
+The [corrected tables](../experiments/results/i26-07-corrected-tables/coverage.csv) keep 215 originals within budget, 123 SAT and 92 UNSAT. We checked the recorded cost of each selected call against the raw log. The 97 other checked originals and the 22 unresolved inputs retain their separate classifications.
+
+The [full pair audit](opus-results/2026-12-26-noon-review.md) explains why more repeated calls do not give a speedup estimate. Of 60 explicit pairs, 24 concern just four checked originals. Nine have one in-budget result opposite a timeout, four have an overrun opposite a timeout, and eleven have two timeouts. All 30 pairs with two completed calls concern AS9 inputs outside the checked archive. No paired row records a worker exit.
+
+The [reader controls](../experiments/results/cnf-opus-dec26-noon-review/controls.json) found seven edits that escaped detection, including substitution of a different trial on the same input. The counts above apply to the independently checked files. A successful I26-08 exit alone cannot establish that an edited copy preserves them.
+
 ### December 26 at 08:00 · Coverage and the limits of timing comparisons
 
 The [morning review](opus-results/2026-12-26-morning-review.md) checked all 480 positions across eight historical logs. The 399 rows used in H26 omitted two sections. One of them records nine timeouts on the checked UNSAT input `d9748eb30378b8eb`. The [corrected breakdown](../experiments/results/cnf-opus-dec26-morning-review/audit.json) counts that input once.

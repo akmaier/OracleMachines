@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 26, 2026 · 12:00 Berlin review of repeated observations
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) describes checks on individual submissions. [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) identifies the files behind three finite claims. We used the same question of identity to test a local prediction. If the reader checks the actual pair reference, substituting a timeout from the next trial on the same input and arm should fail. The [copy test](../experiments/results/cnf-opus-dec26-noon-review/controls.py) changed R19-02 line 2 to line 3 for 02401. The command returned success even though the pair index changed. J26 requests a direct check of both positions.
+
+The [alphaXiv](https://www.alphaxiv.org/) index also returned the [repeated-record cost study](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model). Direct access to the paper page failed. We deferred comparison with its repeated presentations. In the [local census](opus-results/2026-12-26-noon-review.md), none of the 24 explicit pairs on checked originals has two completed calls. The 30 pairs with two completed calls belong to another population.
+
 ## December 26, 2026 · 08:00 Berlin review of the timing denominator
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). The [overview](https://opengoat.com/pnp/cause) describes checking individual submissions. [Kapre’s replay on alphaXiv](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) also identifies the specific files checked. We tested the corresponding local prediction that counting only calls with identical evidence would reduce the number of calls but preserve the number of originals. The [independent recount](opus-results/2026-12-26-morning-review.md) found 246 calls matching the selected files among 252 calls with verified records. Both sets cover the same 215 inputs.

@@ -1,0 +1,150 @@
+{
+  "accepted": {
+    "complete": {
+      "exit": 0,
+      "failed": [],
+      "verdict": "OK: the tables agree with the records; the change log is complete"
+    },
+    "legacy": {
+      "exit": 4,
+      "failed": [],
+      "verdict": "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+    }
+  },
+  "exports": {
+    "correct": {
+      "agreement": true,
+      "entries": 23,
+      "reader_exits": {
+        "companion": 0,
+        "original": 4
+      },
+      "status": "verified; original: LEGACY 17-entry log, companion: complete"
+    },
+    "legacy_in_companion_slot": {
+      "agreement": true,
+      "entries": 23,
+      "reader_exits": {
+        "companion": 4,
+        "original": 4
+      },
+      "status": "verified; original: LEGACY 17-entry log, companion: complete"
+    },
+    "stale_digest": {
+      "agreement": true,
+      "entries": 23,
+      "reader_exits": {
+        "companion": 1,
+        "original": 4
+      },
+      "status": "check failed: change log"
+    }
+  },
+  "rejected": {
+    "change task label": {
+      "exit": 1,
+      "failed": [
+        "file list"
+      ],
+      "verdict": "FAILED"
+    },
+    "duplicate outside": {
+      "exit": 1,
+      "failed": [
+        "identity"
+      ],
+      "verdict": "FAILED"
+    },
+    "duplicate position": {
+      "exit": 1,
+      "failed": [
+        "identity"
+      ],
+      "verdict": "FAILED"
+    },
+    "duplicate unresolved": {
+      "exit": 1,
+      "failed": [
+        "identity"
+      ],
+      "verdict": "FAILED"
+    },
+    "false qualification": {
+      "exit": 1,
+      "failed": [
+        "exclusions",
+        "per-original",
+        "change log",
+        "eligibility"
+      ],
+      "verdict": "FAILED"
+    },
+    "false receipt": {
+      "exit": 1,
+      "failed": [
+        "per-original",
+        "change log"
+      ],
+      "verdict": "FAILED"
+    },
+    "remove input digest": {
+      "exit": 1,
+      "failed": [
+        "file list"
+      ],
+      "verdict": "FAILED"
+    },
+    "remove output digest": {
+      "exit": 1,
+      "failed": [
+        "file list"
+      ],
+      "verdict": "FAILED"
+    },
+    "shift one count between fields": {
+      "exit": 1,
+      "failed": [
+        "change log"
+      ],
+      "verdict": "FAILED"
+    },
+    "swap two source explanations": {
+      "exit": 1,
+      "failed": [
+        "change log"
+      ],
+      "verdict": "FAILED"
+    },
+    "swapped population count": {
+      "exit": 1,
+      "failed": [
+        "summary"
+      ],
+      "verdict": "FAILED"
+    },
+    "wrong partner": {
+      "exit": 1,
+      "failed": [
+        "pairs",
+        "exclusions"
+      ],
+      "verdict": "FAILED"
+    },
+    "wrong source ID": {
+      "exit": 1,
+      "failed": [
+        "identity"
+      ],
+      "verdict": "FAILED"
+    },
+    "wrong sum": {
+      "exit": 1,
+      "failed": [
+        "timing",
+        "pairs",
+        "change log"
+      ],
+      "verdict": "FAILED"
+    }
+  }
+}

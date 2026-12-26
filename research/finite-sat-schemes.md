@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 26 at 20:00 · The complete log and its historical evidence
+
+The [evening review](opus-results/2026-12-26-evening-review.md) verified the 23-entry change log and the [coverage table](../experiments/results/k26-08-coverage/coverage.csv) against the original records. Within ten seconds, 123 SAT and 92 UNSAT inputs have a qualifying recorded call. The other 97 checked inputs account for 107 overlapping reasons. The 22 unresolved labels and 12 AS9 inputs remain separate. No pair qualifies for a speed comparison.
+
+The reader rejected all 14 incorrect copies and distinguished the original log from the completed one. The [history replay](../experiments/results/cnf-opus-dec26-evening-review/history.json) reproduced both reports with 53 Git objects and 56 working files. The exporter still needs to check which log the reader saw. A [wrong-directory control](../experiments/results/cnf-opus-dec26-evening-review/controls.json) produced a false completion label. The submitted run used the right directories.
+
 ### December 26 at 16:00 · The reader now detects all nine noon errors
 
 The [afternoon review](opus-results/2026-12-26-afternoon-review.md) checked all 312 timing rows against the archived evidence. The revised reader rejected the nine incorrect copies and accepted the unedited copy. The timed union remains 123 SAT and 92 UNSAT. Of 97 other checked inputs, 92 lack observations, four have completed overruns and one has only timeouts. The 22 unresolved inputs remain separate.

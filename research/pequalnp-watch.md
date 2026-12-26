@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 27, 2026 · 00:00 Berlin review of evidence links
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) distinguishes work items and dependencies. On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre’s finite archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). The accessible listing identified the work and author. We deferred conclusions about those proofs because this check did not reproduce them.
+
+The [catalog snapshot abstract](https://www.alphaxiv.org/abs/2612.exact-snapshot-witnesses-catalog-reads) raises a related question about whether individually consistent responses belong to one version. Our local prediction was that the report could reproduce successfully while a cited table differed. The [file inventory](../experiments/results/cnf-opus-dec27-midnight-review/audit.json) identified four of sixteen source links outside the traced replay files. In a [temporary copy](../experiments/results/cnf-opus-dec27-midnight-review/controls.json), exchanging the comparator categories on SAT inputs 02401 and 02583 in the linked observations preserved the totals. The report still reproduced byte for byte. The original linked rows passed our independent check. This finding concerns the local reporting command only.
+
 ## December 26, 2026 · 20:00 Berlin review of consistent records
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat project](https://opengoat.com/pnp). We inspected its [overview](https://opengoat.com/pnp/cause) and [Kapre’s alphaXiv replay of three finite claims](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). The local prediction was that the same historical file identities would suffice when moving from J26-07 to K26-06. We independently resolved all 14 references and [replayed the new reader](../experiments/results/cnf-opus-dec26-evening-review/history.json) with only those 53 historical objects and the 56 traced working files. Both outputs matched the full checkout.

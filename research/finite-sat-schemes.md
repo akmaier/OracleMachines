@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 27 at 00:00 · Reproducing the report and checking its sources
+
+The [midnight review](opus-results/2026-12-27-midnight-review.md) reproduced the [coverage report](../experiments/results/l26-06-report/report.md) and checked the four linked tables outside its file trace. The revised exporter rejects two copies of the legacy log. The 215 timed originals (123 SAT, 92 UNSAT) and 97 exclusions (46 SAT, 51 UNSAT) still partition the 312 checked inputs. Of 282 in-budget calls on those inputs, 30 lack matching verified records. All five clean worker exits occur in those 30. The historical data support no matched speedup.
+
+The [controls](../experiments/results/cnf-opus-dec27-midnight-review/controls.json) limit what a successful check means. L26-06 reproduces the report from 70 working files and 53 Git objects. Following all 16 source links requires four more files. L26-05 can accept a modified total of 216 in its optional saved-record mode. The [independent recount](../experiments/results/cnf-opus-dec27-midnight-review/audit.json) uses the logged positions. The 22 unresolved labels and 12 AS9 inputs remain outside the checked group.
+
 ### December 26 at 20:00 · The complete log and its historical evidence
 
 The [evening review](opus-results/2026-12-26-evening-review.md) verified the 23-entry change log and the [coverage table](../experiments/results/k26-08-coverage/coverage.csv) against the original records. Within ten seconds, 123 SAT and 92 UNSAT inputs have a qualifying recorded call. The other 97 checked inputs account for 107 overlapping reasons. The 22 unresolved labels and 12 AS9 inputs remain separate. No pair qualifies for a speed comparison.

@@ -1,0 +1,683 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "archived_and_replayed_pack_bytes": [
+      [
+        205562,
+        205929
+      ],
+      [
+        203898,
+        204265
+      ],
+      [
+        202909,
+        203276
+      ],
+      [
+        202595,
+        202962
+      ]
+    ],
+    "byte_identical": 16,
+    "checked": 19,
+    "controls": {
+      "accepted": {
+        "complete": {
+          "exit": 0,
+          "failed": [],
+          "verdict": "OK: the tables agree with the records; the change log is complete"
+        },
+        "legacy": {
+          "exit": 4,
+          "failed": [],
+          "verdict": "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+        }
+      },
+      "exports": {
+        "correct": {
+          "agreement": true,
+          "entries": 23,
+          "reader_exits": {
+            "companion": 0,
+            "original": 4
+          },
+          "status": "verified; original: LEGACY 17-entry log, companion: complete"
+        },
+        "legacy_in_companion_slot": {
+          "agreement": true,
+          "entries": 23,
+          "reader_exits": {
+            "companion": 4,
+            "original": 4
+          },
+          "status": "verified; original: LEGACY 17-entry log, companion: complete"
+        },
+        "stale_digest": {
+          "agreement": true,
+          "entries": 23,
+          "reader_exits": {
+            "companion": 1,
+            "original": 4
+          },
+          "status": "check failed: change log"
+        }
+      },
+      "rejected": {
+        "change task label": {
+          "exit": 1,
+          "failed": [
+            "file list"
+          ],
+          "verdict": "FAILED"
+        },
+        "duplicate outside": {
+          "exit": 1,
+          "failed": [
+            "identity"
+          ],
+          "verdict": "FAILED"
+        },
+        "duplicate position": {
+          "exit": 1,
+          "failed": [
+            "identity"
+          ],
+          "verdict": "FAILED"
+        },
+        "duplicate unresolved": {
+          "exit": 1,
+          "failed": [
+            "identity"
+          ],
+          "verdict": "FAILED"
+        },
+        "false qualification": {
+          "exit": 1,
+          "failed": [
+            "exclusions",
+            "per-original",
+            "change log",
+            "eligibility"
+          ],
+          "verdict": "FAILED"
+        },
+        "false receipt": {
+          "exit": 1,
+          "failed": [
+            "per-original",
+            "change log"
+          ],
+          "verdict": "FAILED"
+        },
+        "remove input digest": {
+          "exit": 1,
+          "failed": [
+            "file list"
+          ],
+          "verdict": "FAILED"
+        },
+        "remove output digest": {
+          "exit": 1,
+          "failed": [
+            "file list"
+          ],
+          "verdict": "FAILED"
+        },
+        "shift one count between fields": {
+          "exit": 1,
+          "failed": [
+            "change log"
+          ],
+          "verdict": "FAILED"
+        },
+        "swap two source explanations": {
+          "exit": 1,
+          "failed": [
+            "change log"
+          ],
+          "verdict": "FAILED"
+        },
+        "swapped population count": {
+          "exit": 1,
+          "failed": [
+            "summary"
+          ],
+          "verdict": "FAILED"
+        },
+        "wrong partner": {
+          "exit": 1,
+          "failed": [
+            "pairs",
+            "exclusions"
+          ],
+          "verdict": "FAILED"
+        },
+        "wrong source ID": {
+          "exit": 1,
+          "failed": [
+            "identity"
+          ],
+          "verdict": "FAILED"
+        },
+        "wrong sum": {
+          "exit": 1,
+          "failed": [
+            "timing",
+            "pairs",
+            "change log"
+          ],
+          "verdict": "FAILED"
+        }
+      }
+    },
+    "differences": [
+      "K26-05 pack sizes and diagnostic quoting",
+      "K26-06 Git diagnostic quoting",
+      "K26-07 checkout revision and diagnostic quoting"
+    ],
+    "history": {
+      "distinct_blob_bytes": 165782,
+      "exits": {
+        "companion": 0,
+        "original": 4
+      },
+      "historical_reads": 14,
+      "objects": {
+        "blob": 13,
+        "commit": 8,
+        "tree": 32
+      },
+      "reader_outputs_equal": true,
+      "repeated_working_files": [
+        "experiments/results/h26-08-coverage-table/unresolved.csv",
+        "experiments/results/i26-07-corrected-tables/unresolved.csv"
+      ],
+      "unique_content_bytes": 2855842,
+      "unique_contents": 60,
+      "working_file_bytes": 2837946,
+      "working_files": 56,
+      "working_files_matching_history": {
+        "experiments/results/d17-01-ag1-repeats/runs.jsonl": 10041,
+        "experiments/results/d17-02-budget/runs.jsonl": 12614,
+        "experiments/results/k20-20-exit-records/runs.jsonl": 20139,
+        "experiments/results/k20-21-r1908-fresh/run.json": 6364,
+        "experiments/results/k20-22-replay-cpu/run.json": 53179,
+        "experiments/results/r19-02-low-load/runs.jsonl": 4965,
+        "experiments/results/s19-02-quiet/runs.jsonl": 14064,
+        "experiments/results/t19-15-23/run.json": 23620
+      }
+    },
+    "rows": {
+      "checked": {
+        "SAT": 169,
+        "UNSAT": 143
+      },
+      "complete": 23,
+      "counts_by_kind": {
+        "copied": 4,
+        "missing": 199,
+        "paired": 3,
+        "unpaired": 9
+      },
+      "cross_checks": 17,
+      "disjoint": {
+        "did not finish": 1,
+        "no timing row": 88,
+        "no timing row;X251: other evidence": 2,
+        "no timing row;timeout-only files": 2,
+        "over 10 s": 1,
+        "over 10 s;did not finish;X251: other evidence": 3
+      },
+      "eligible": 0,
+      "legacy": 17,
+      "overlapping": {
+        "X251: other evidence": 5,
+        "did not finish": 4,
+        "no timing row": 92,
+        "over 10 s": 4,
+        "timeout-only files": 2
+      },
+      "overruns": {
+        "01257": 1,
+        "02298": 1,
+        "02582": 4,
+        "02798": 2,
+        "02830": 3,
+        "02870": 6
+      },
+      "paired_by_population": {
+        "AS9": 36,
+        "checked": 24
+      },
+      "pooled": {
+        "SAT": 114,
+        "UNSAT": 85
+      },
+      "serial": {
+        "SAT": 9,
+        "UNSAT": 7
+      },
+      "timed": {
+        "SAT": 123,
+        "UNSAT": 92
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/claude_i26_01_log_sections.py",
+      "sha256": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8"
+    },
+    {
+      "path": "experiments/claude_i26_04_explicit_pairs.py",
+      "sha256": "d8a3c81f80b965281817c48aa435c8b2241b3ae1d60832908650ac8dfbc9d4da"
+    },
+    {
+      "path": "experiments/claude_i26_07_corrected_tables.py",
+      "sha256": "d37376486fe3f6538bdd342d705714c00220bc6ac86886a5308d9dd28fc84dc6"
+    },
+    {
+      "path": "experiments/claude_i26_08_check_tables.py",
+      "sha256": "a2a8d161ac622b011c6b5eb28029af661c262f526a54e2e8de3b855e03960908"
+    },
+    {
+      "path": "experiments/claude_j26_01_pair_endpoints.py",
+      "sha256": "142cfd68c368725db686d675107b735337089d71c6d8b2623a85e0101ddd8383"
+    },
+    {
+      "path": "experiments/claude_j26_02_selected_times.py",
+      "sha256": "0f6b106a3e489a97efa14778e1c2d50c601d82740c5a885a8484d81c6994ff1c"
+    },
+    {
+      "path": "experiments/claude_j26_03_row_identity.py",
+      "sha256": "66df1ce2339ff4556b2d3d9553d4e261b8726d2c765305c5eabbe1be45ba8e54"
+    },
+    {
+      "path": "experiments/claude_j26_04_summary.py",
+      "sha256": "570533117138bfaadb8dc021f500e4975c2d707d5c933a64cc68e3cf84370b19"
+    },
+    {
+      "path": "experiments/claude_j26_05_exclusions_comparisons.py",
+      "sha256": "32a0cdfcd90c37f48f3b7cd2ffec1b45b109ea420472c6f2523a81eb00d4cc3b"
+    },
+    {
+      "path": "experiments/claude_j26_06_change_log.py",
+      "sha256": "6aa6744dccb9560f239dcb84298393eef70d65a71c0a57a79d1b8f6f262bd3cc"
+    },
+    {
+      "path": "experiments/claude_j26_07_check_tables.py",
+      "sha256": "23970de7274502560da4a0b7d23d5f0de392ab4c0cbccaae3c942ae39fba4d80"
+    },
+    {
+      "path": "experiments/claude_k26_01_complete_changes.py",
+      "sha256": "467fca4fbedf4063828df51a64414a631a6067a030e51f39412d750f3cd2cd24"
+    },
+    {
+      "path": "experiments/claude_k26_02_file_list.py",
+      "sha256": "08f0fa43477f9e0546b323f6eebe32a513fa83d159d5ec24db6558f5bda62d7d"
+    },
+    {
+      "path": "experiments/claude_k26_02_runs.py",
+      "sha256": "d15b18fa56f44f7f02b3af123ee7a55430c825db6a398109f029760a1ff96c05"
+    },
+    {
+      "path": "experiments/claude_k26_03_change_sources.py",
+      "sha256": "958db1e704d1032463bb90a8a98ce1b47878666120ebd9f4f1f6f929261f0c23"
+    },
+    {
+      "path": "experiments/claude_k26_04_eligibility.py",
+      "sha256": "a4d9f7706d1d93a9f86aaa5847859e2fb6b2614544e94083de879106ee17a0e7"
+    },
+    {
+      "path": "experiments/claude_k26_05_history_refs.py",
+      "sha256": "2b177c340abe9d08f9f86231327fd5aaccd18ea51a6b7aa22873f27c8ae5b6f2"
+    },
+    {
+      "path": "experiments/claude_k26_06_reader.py",
+      "sha256": "acbabefa6b6bdb7acdbe2d9dc9d50f02d019c954ea618d596506ed47de079760"
+    },
+    {
+      "path": "experiments/claude_k26_06_runs.py",
+      "sha256": "100d510cfe6ae238984693898e3ec32b0d8f3c128d2237a46837af03c72b08f5"
+    },
+    {
+      "path": "experiments/claude_k26_07_tests.py",
+      "sha256": "534deeb570c0dcf58f9d0b714b9b544587b3253bc35666fb74eb759366deeabb"
+    },
+    {
+      "path": "experiments/claude_k26_08_coverage.py",
+      "sha256": "6349cb55ffc603f2d978678015c90a39603821d50244d8cdd3ae2e67f090629b"
+    },
+    {
+      "path": "experiments/results/as9-futoshiki-large/manifest.json",
+      "sha256": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7"
+    },
+    {
+      "path": "experiments/results/b25-06-clock-scope/clock_scope.json",
+      "sha256": "d31c6c919b03cb4d58312fd095efdc02743268b94a723dbfd4155529d5a893b5"
+    },
+    {
+      "path": "experiments/results/c25-07-portable-manifest/manifest.json",
+      "sha256": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-afternoon-review/audit.json",
+      "sha256": "4faa6361c9ca01d690a811a8ac9869378acfaa4fd43aec8dfc177b1d8003ef6e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-afternoon-review/audit.py",
+      "sha256": "3397f341530bfdb2f0f5fe10295b59a22a3fe8d488bb9d0c9d88fc01737fda8c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-afternoon-review/controls.json",
+      "sha256": "94dfcd16966098dd89d62d76cef1f79b37a6529bcbed295c05b6254e0e5a2de6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-afternoon-review/controls.py",
+      "sha256": "e86298c636c52a1638124edfaea698f9070aae1c243dac5198cb80e1d35e666d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/audit.json",
+      "sha256": "3b9d450ae41b76970a7ddec55b917287118fb7fed3a5bfc3ce84fd7af06b4a54"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/audit.py",
+      "sha256": "58717cf37d4c676966d341e4cd924a92d257701a6fd5db83f2133b058e0cb9b0"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/controls.json",
+      "sha256": "13a65d8208a4af2a8b77b52f6888ae6a05b4766ffbf136a3e117f585a914a7f6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/controls.py",
+      "sha256": "90adbdb908227db38052c8a465c524dc4aa83e15d2aed65a1bc353ff3ac6d69b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/history.json",
+      "sha256": "310b1064265f44dbffe80ea2f2718a26325a7da41ad4a3e810e026a0e365bb70"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-evening-review/history.py",
+      "sha256": "b9fcd94fe6cab712bc7ab1bff81cc8256877110127bd5be105d1a54762b05931"
+    },
+    {
+      "path": "experiments/results/d17-01-ag1-repeats/runs.jsonl",
+      "sha256": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2"
+    },
+    {
+      "path": "experiments/results/d17-02-budget/runs.jsonl",
+      "sha256": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56"
+    },
+    {
+      "path": "experiments/results/d25-02-recovery-export/recovery_export.json",
+      "sha256": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44"
+    },
+    {
+      "path": "experiments/results/e25-05-timing-companion/positions.csv",
+      "sha256": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc"
+    },
+    {
+      "path": "experiments/results/e25-05-timing-companion/timing_companion.csv",
+      "sha256": "00b463cd4ba026a816e16a610001266a1076937b6ce72be66f6c7eae0f227e58"
+    },
+    {
+      "path": "experiments/results/f25-08-companion/companion.csv",
+      "sha256": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4"
+    },
+    {
+      "path": "experiments/results/h26-04-union-by-log/union.json",
+      "sha256": "3a1de635cd2a59353ef53c9f91f8f71d74d959ce04e18b323d2afa93588293a0"
+    },
+    {
+      "path": "experiments/results/h26-05-serial-interpretation/interpretation.json",
+      "sha256": "4b30f79f0c8261190d131baf982a62d5f950e010a6d1609bfd36d2c0d6fa7b82"
+    },
+    {
+      "path": "experiments/results/h26-05-serial-interpretation/originals.csv",
+      "sha256": "7752722914a1abce0d03af2d43c3f3f072d65d1d407671f188582bfd079bbec0"
+    },
+    {
+      "path": "experiments/results/h26-08-coverage-table/coverage.csv",
+      "sha256": "0bcf2167d514fd1cfdc60a2ba3ff6c245d6f0b05d4d4f2ebbeb056d82bedc05b"
+    },
+    {
+      "path": "experiments/results/h26-08-coverage-table/coverage.json",
+      "sha256": "04d3047c0abcfa05656b9e29b9e679cb6fcdbb824a91a51244d5af7d31f158a6"
+    },
+    {
+      "path": "experiments/results/h26-08-coverage-table/unresolved.csv",
+      "sha256": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+    },
+    {
+      "path": "experiments/results/i26-01-log-sections/positions.csv",
+      "sha256": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0"
+    },
+    {
+      "path": "experiments/results/i26-02-verified-vs-selected/originals.csv",
+      "sha256": "c4911030daeb4e5635c6fc15569238488b49b2d3c40b3bd51feacf99c33f85b8"
+    },
+    {
+      "path": "experiments/results/i26-02-verified-vs-selected/positions.csv",
+      "sha256": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407"
+    },
+    {
+      "path": "experiments/results/i26-03-exclusions/exclusions.csv",
+      "sha256": "3cd1b7f9231d493aa67b2e721c1ee2dfdc4dd512e81ba5f340d04517793ccfe3"
+    },
+    {
+      "path": "experiments/results/i26-03-exclusions/t19_15.csv",
+      "sha256": "9fc30bd572308bc281fb59d212353cf05858340ed07aa715cee253e2b151ed3e"
+    },
+    {
+      "path": "experiments/results/i26-04-explicit-pairs/pairs.csv",
+      "sha256": "c496f3354785f0e84cb698b4005858cee4ffe5a691fbf0a4045c662d422b73a0"
+    },
+    {
+      "path": "experiments/results/i26-07-corrected-tables/changes.csv",
+      "sha256": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9"
+    },
+    {
+      "path": "experiments/results/i26-07-corrected-tables/coverage.csv",
+      "sha256": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69"
+    },
+    {
+      "path": "experiments/results/i26-07-corrected-tables/outside_312.csv",
+      "sha256": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0"
+    },
+    {
+      "path": "experiments/results/i26-07-corrected-tables/positions.csv",
+      "sha256": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2"
+    },
+    {
+      "path": "experiments/results/i26-07-corrected-tables/tables.json",
+      "sha256": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f"
+    },
+    {
+      "path": "experiments/results/i26-07-corrected-tables/unresolved.csv",
+      "sha256": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+    },
+    {
+      "path": "experiments/results/k20-20-exit-records/runs.jsonl",
+      "sha256": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687"
+    },
+    {
+      "path": "experiments/results/k20-21-r1908-fresh/run.json",
+      "sha256": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00"
+    },
+    {
+      "path": "experiments/results/k20-22-replay-cpu/run.json",
+      "sha256": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886"
+    },
+    {
+      "path": "experiments/results/k26-01-complete-changes/changes.csv",
+      "sha256": "5774895a6e286e56ffa27d8833c3f8282bebe14882674bdd60e9a11491a9662e"
+    },
+    {
+      "path": "experiments/results/k26-01-complete-changes/tables.json",
+      "sha256": "12b376bd50b1b6f8e3850a1fd99b0e0becd0194c05c2cda2088f1cd6ede75aab"
+    },
+    {
+      "path": "experiments/results/k26-01-complete-changes/verification.json",
+      "sha256": "3a94a6844cef1cf408c2f1d275dd5e1132bcef092c7a7e6a375b9ab12cee9ede"
+    },
+    {
+      "path": "experiments/results/k26-02-file-list/runs.json",
+      "sha256": "9b01617f91f4580abef3a95caff2a23fc432361c70af1d7bcb2546fb010cac34"
+    },
+    {
+      "path": "experiments/results/k26-03-change-sources/bindings.csv",
+      "sha256": "6b35e3c60186fb199303cbc503438c630b391b679e976f78fec7ad84fc098545"
+    },
+    {
+      "path": "experiments/results/k26-03-change-sources/controls.json",
+      "sha256": "680d290fe8f3bdf4c32ae95a9c7a2b38021e6aae53d0c2350c220edcd284abfc"
+    },
+    {
+      "path": "experiments/results/k26-03-change-sources/recount.json",
+      "sha256": "20ab46f0851afda3f550df921b38ac8b75d08c9f8f6df226356badccca30291d"
+    },
+    {
+      "path": "experiments/results/k26-04-eligibility/controls.json",
+      "sha256": "f90e30f6d25d154d2e67a4865f6ff9b11ee5fb33ef79ef95d0830d5a5932ba7b"
+    },
+    {
+      "path": "experiments/results/k26-04-eligibility/pairs.csv",
+      "sha256": "ab34a717dd8d2772aef8a826516c7f6b0901d9155a872babdf86da85fd02639a"
+    },
+    {
+      "path": "experiments/results/k26-04-eligibility/selected.csv",
+      "sha256": "daeaa846ff015b4f2e773e193f668b2fa96387e9dc39ce1ee50b303aca73c77f"
+    },
+    {
+      "path": "experiments/results/k26-04-eligibility/summary.json",
+      "sha256": "8b87471a06d1293053c349f0d099f5299ec56e56b678703f660bb44cb0358eed"
+    },
+    {
+      "path": "experiments/results/k26-05-history-refs/commits.csv",
+      "sha256": "4b1c18a05fdb62a83a661c126c72268214e7fab68402783419cb9584dbb859e8"
+    },
+    {
+      "path": "experiments/results/k26-05-history-refs/minimal.json",
+      "sha256": "3753bbdc877ea86ea4007311b876567d4be423940a0958d22a8e4fd682c88fe6"
+    },
+    {
+      "path": "experiments/results/k26-05-history-refs/references.csv",
+      "sha256": "5883bbe4adf829fb536fc905e7ce8a381ced55ef58c4914854a6839c701878fa"
+    },
+    {
+      "path": "experiments/results/k26-06-reader/runs.json",
+      "sha256": "6e14007576c5c547d0c64935e8b2f38b7950c98331c5094bc2e8f64759e4dea6"
+    },
+    {
+      "path": "experiments/results/k26-07-tests/reads.json",
+      "sha256": "6a3140d0741227d1dd2c18f029edddcc0616735ff127742aceee6c55c136284a"
+    },
+    {
+      "path": "experiments/results/k26-07-tests/tests.json",
+      "sha256": "1099645c2774b4094ed3b1c77c792e9887181f60c6d3d8dd2b110966b63c817f"
+    },
+    {
+      "path": "experiments/results/k26-08-coverage/coverage.csv",
+      "sha256": "070f0deea5a50954904de3a2a9b0444cca001cf8dc8bca4a942f4aa4b777d900"
+    },
+    {
+      "path": "experiments/results/k26-08-coverage/coverage.json",
+      "sha256": "d4fac385983e316580e9d45dc4bb882fbe55e47d61b013a31411e4b803533da3"
+    },
+    {
+      "path": "experiments/results/p24-08-unknowns/unknowns.json",
+      "sha256": "7f7d7722b0721d3b24983d133e752ad1b24fb4b98881f33ae337bdf5e687417b"
+    },
+    {
+      "path": "experiments/results/q24-08-archive-reconcile/reconcile.json",
+      "sha256": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c"
+    },
+    {
+      "path": "experiments/results/r19-02-low-load/runs.jsonl",
+      "sha256": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6"
+    },
+    {
+      "path": "experiments/results/s19-02-quiet/runs.jsonl",
+      "sha256": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4"
+    },
+    {
+      "path": "experiments/results/t19-15-23/run.json",
+      "sha256": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518"
+    },
+    {
+      "path": "experiments/results/u24-08-archive-table/archive_table.csv",
+      "sha256": "672d55a9a765384151bd3d036bc24598f7046e9f3c5bd0b3aee2a95cca5ca49d"
+    },
+    {
+      "path": "experiments/results/u24-08-archive-table/archive_table.json",
+      "sha256": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-01-complete-changes.md",
+      "sha256": "5c106ec4f5866e289ea70216b3d3f8fdc9de66974e8321ea30f5aabf177234b9"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-02-file-list.md",
+      "sha256": "8b3bd2c8961d3f80f97942b9397e43b79f582b556563196e1605ea43a77f6a04"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-03-change-sources.md",
+      "sha256": "27a621738d32c52c605ab4ba75db738e61589d14d93966632ad75a7dde2d4f44"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-04-eligibility.md",
+      "sha256": "5853ec0bdeaa2f2bd25b3a8c6e9ca9049f14d08ffae3c61b676a93b8511fb675"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-05-history-refs.md",
+      "sha256": "206b6077c103fac9dedb239f6a9a86da7a6b59dcb838553241b7963c72d9f4b0"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-06-reader.md",
+      "sha256": "f3663e18c74c9ee267f0530661f5780523f4d48d3ae8b1ae990a4f6afb5ed8ff"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-07-tests.md",
+      "sha256": "bbebafc8a0bc17b4cac1b3a63ed75f9151bde83a4123de35a29ac0945156faac"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-K26-08-coverage.md",
+      "sha256": "dd6b49e513fb7d3fb11ea90c68c14970ba1a3c56f408922233de8d884e2db324"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-evening-review.md",
+      "sha256": "ecdb308522f81ae1bc0b5984bf15f2f8f77cd7fe18296a0e859bf291c8d4691e"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical measurements only. The reader rejected 14 incorrect copies. The export can mix versions when the second directory is redirected. Publication held before upload.",
+  "local_pdf_sha256": "8aad3ddf5168e32fbe6ef2a7178b807e97534c528e1dd30e309d867c4ef25fe2",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "4eb5cfd6c09beb8f9489918b7afab360389e4bf7496afd0debb39acc93c8efd3"
+  },
+  "pages": 467,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "3d1a1e2d0f4c3ed0e319b69b0bac49fc50174ef9",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    458,
+    459,
+    467
+  ]
+}

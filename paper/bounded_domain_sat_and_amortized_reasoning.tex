@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d72da7f1}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{3d1a1e2d}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25395,25 +25395,30 @@ with two completed calls come from the separate AS9 panel.
 
 The closest completed sums on either side of the ten-second
 budget were 9.835 and 10.135 seconds. We checked the selected
-times directly against the logs. An earlier reader accepted
-seven altered copies, including one that substituted a timeout
-from the next trial on the same input and arm. The revised
-reader rejected all nine incorrect copies and accepted the
-original table.
+times directly against the logs. Seventeen calls exceeded the
+budget. Seven of those calls belong to two originals that
+also have a recorded completion within budget. The other ten
+belong to the four originals in the third row of the table.
 
-We also checked the change log against the earlier tables.
-All 17 entries were correct, but six additional changes in
-the summary followed from restoring the two missing sections.
-For example, the timeout count rose from 71 to 92. Completing
-the log on a copy cleared all six notices. Five separate
-metadata edits still passed the reader, including removal of
-an input digest. We checked all 13 input and five output
-digests separately on the original files.
+The original change log documented 17 corrections. Restoring
+the two missing sections also changed six summary fields.
+For example, the timeout count rose from 71 to 92. The current
+reader distinguishes the original log from the complete
+23-entry log. It rejected all 14 altered copies, including
+a timeout substituted from the next trial on the same arm
+and removal of an input digest.
 
-\href{https://github.com/akmaier/OracleMachines/blob/267f8682/research/opus-results/2026-12-26-noon-review.md}{Pair counts and timing limits.}
-\href{https://github.com/akmaier/OracleMachines/tree/267f8682/experiments/results/cnf-opus-dec26-noon-review}{Independent recount and copy tests.}
-\href{https://github.com/akmaier/OracleMachines/blob/d72da7f1/research/opus-results/2026-12-26-afternoon-review.md}{Revised reader and change log.}
-\href{https://github.com/akmaier/OracleMachines/tree/d72da7f1/experiments/results/cnf-opus-dec26-afternoon-review}{Checks on the revised reader.}
+We reproduced both reader reports with 56 working files and
+53 historical Git objects. The exporter still needs a separate
+identity check. When we supplied the original directory twice,
+the reader correctly identified two copies of the old log.
+The exporter nevertheless took the count of 23 from another
+file and labelled the second copy complete. We verified the
+two directories and their distinct reader results separately
+for the figures reported here.
+
+\href{https://github.com/akmaier/OracleMachines/blob/3d1a1e2d/research/opus-results/2026-12-26-evening-review.md}{Coverage and reporting limits.}
+\href{https://github.com/akmaier/OracleMachines/tree/3d1a1e2d/experiments/results/cnf-opus-dec26-evening-review}{Independent recount, history replay and copy tests.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

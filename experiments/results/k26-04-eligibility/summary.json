@@ -1,0 +1,252 @@
+{
+ "i26_07_flags": {
+  "agree": true,
+  "differences": []
+ },
+ "i26_07_opened_during_derivation": 0,
+ "i26_07_pins": {
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f"
+ },
+ "inputs": {
+  "as9": {
+   "total": 12,
+   "with_pairs": 12
+  },
+  "checked": {
+   "SAT": 169,
+   "UNSAT": 143,
+   "total": 312
+  },
+  "not_timed": {
+   "SAT": 46,
+   "UNSAT": 51,
+   "total": 97
+  },
+  "timed": {
+   "SAT": 123,
+   "UNSAT": 92,
+   "total": 215
+  }
+ },
+ "inputs_pinned": {
+  "as9-futoshiki-large/manifest.json": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "q24-08-archive-reconcile/reconcile.json": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c",
+  "u24-08-archive-table/archive_table.json": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+ },
+ "modules": {
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8",
+  "experiments/claude_i26_04_explicit_pairs.py": "d8a3c81f80b965281817c48aa435c8b2241b3ae1d60832908650ac8dfbc9d4da"
+ },
+ "pairs": {
+  "as9": {
+   "by_requirement_overlapping": {
+    "checker on certified": 0,
+    "clock or unfinished outcome": 0,
+    "exit": 36,
+    "load": 0,
+    "result": 0,
+    "same-run comparator": 0
+   },
+   "combinations": {
+    "exit": 36
+   },
+   "disjoint_first_missing": {
+    "checker on certified": 0,
+    "clock or unfinished outcome": 0,
+    "exit": 36,
+    "load": 0,
+    "result": 0,
+    "same-run comparator": 0
+   },
+   "eligible": 0,
+   "inputs": 12,
+   "outcomes": {
+    "fit / fit": 30,
+    "timeout / timeout": 6
+   },
+   "rows": 36
+  },
+  "checked": {
+   "by_requirement_overlapping": {
+    "checker on certified": 0,
+    "clock or unfinished outcome": 0,
+    "exit": 24,
+    "load": 0,
+    "result": 0,
+    "same-run comparator": 0
+   },
+   "combinations": {
+    "exit": 24
+   },
+   "disjoint_first_missing": {
+    "checker on certified": 0,
+    "clock or unfinished outcome": 0,
+    "exit": 24,
+    "load": 0,
+    "result": 0,
+    "same-run comparator": 0
+   },
+   "eligible": 0,
+   "originals": 4,
+   "outcomes": {
+    "fit / timeout": 9,
+    "over / timeout": 4,
+    "timeout / timeout": 11
+   },
+   "rows": 24
+  }
+ },
+ "requirements": [
+  "same-run comparator",
+  "result",
+  "clock or unfinished outcome",
+  "load",
+  "checker on certified",
+  "exit"
+ ],
+ "selected": {
+  "by_kind": {
+   "copied": {
+    "by_requirement_overlapping": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 4,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 4
+    },
+    "combinations": {
+     "same-run comparator + exit": 4
+    },
+    "disjoint_first_missing": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 0,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 4
+    },
+    "eligible": 0,
+    "rows": 4
+   },
+   "missing": {
+    "by_requirement_overlapping": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 199,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 199
+    },
+    "combinations": {
+     "same-run comparator + exit": 199
+    },
+    "disjoint_first_missing": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 0,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 199
+    },
+    "eligible": 0,
+    "rows": 199
+   },
+   "paired": {
+    "by_requirement_overlapping": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 3,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 0
+    },
+    "combinations": {
+     "exit": 3
+    },
+    "disjoint_first_missing": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 3,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 0
+    },
+    "eligible": 0,
+    "rows": 3
+   },
+   "unpaired": {
+    "by_requirement_overlapping": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 9,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 9
+    },
+    "combinations": {
+     "same-run comparator + exit": 9
+    },
+    "disjoint_first_missing": {
+     "checker on certified": 0,
+     "clock or unfinished outcome": 0,
+     "exit": 0,
+     "load": 0,
+     "result": 0,
+     "same-run comparator": 9
+    },
+    "eligible": 0,
+    "rows": 9
+   }
+  },
+  "comparator_kinds": {
+   "copied": 4,
+   "missing": 199,
+   "paired": 3,
+   "unpaired": 9
+  },
+  "exclusions": {
+   "by_requirement_overlapping": {
+    "checker on certified": 0,
+    "clock or unfinished outcome": 0,
+    "exit": 215,
+    "load": 0,
+    "result": 0,
+    "same-run comparator": 212
+   },
+   "combinations": {
+    "exit": 3,
+    "same-run comparator + exit": 212
+   },
+   "disjoint_first_missing": {
+    "checker on certified": 0,
+    "clock or unfinished outcome": 0,
+    "exit": 3,
+    "load": 0,
+    "result": 0,
+    "same-run comparator": 212
+   },
+   "eligible": 0,
+   "rows": 215
+  },
+  "in_explicit_pair": 3
+ },
+ "selected_vs_pairs": {
+  "checked_originals_with_pairs": [
+   "02401",
+   "02807",
+   "02870",
+   "02903"
+  ],
+  "pairs_without_a_selected_side": 21,
+  "selected_calls_in_a_pair": [
+   "02401",
+   "02807",
+   "02903"
+  ]
+ },
+ "task": "K26-04"
+}

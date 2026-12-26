@@ -1,0 +1,247 @@
+{
+ "files": {
+  "log_originals.csv": "56141114765e7dda9161ad93a5fd7a2b19b61abdcda2119e5e55eb822190c89b",
+  "logs.csv": "8c188a7384bd6d566223ed00e89b43e47eb15b609d9c4472c65b22f9656900e2",
+  "overlap.csv": "1abcb2bad8b5a0ce65cc0ab780eb1c1ad51653e81012149843314ca127893091",
+  "unmatched.csv": "56081620c0192ac921a00e044814ad5191bd8ad8d8e09ab9dd927b6c0039093c"
+ },
+ "inputs": {
+  "d25-02-recovery-export/recovery_export.json": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44",
+  "e25-05-timing-companion/positions.csv": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc",
+  "experiments/results/d17-01-ag1-repeats/runs.jsonl": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2",
+  "experiments/results/d17-02-budget/runs.jsonl": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56",
+  "experiments/results/k20-20-exit-records/runs.jsonl": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687",
+  "experiments/results/k20-21-r1908-fresh/run.json": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00",
+  "experiments/results/k20-22-replay-cpu/run.json": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886",
+  "experiments/results/r19-02-low-load/runs.jsonl": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6",
+  "experiments/results/s19-02-quiet/runs.jsonl": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4",
+  "experiments/results/t19-15-23/run.json": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518",
+  "u24-08-archive-table/archive_table.csv": "672d55a9a765384151bd3d036bc24598f7046e9f3c5bd0b3aee2a95cca5ca49d"
+ },
+ "log_originals": {
+  "by_status": {
+   "failed": 19,
+   "matched": 222,
+   "over 10 s": 9,
+   "unmatched": 10
+  },
+  "pairs": 260
+ },
+ "matched": {
+  "by_class": {
+   "different_set": 6,
+   "exact": 213,
+   "other_run_bytes": 15,
+   "same_run_tag": 18
+  },
+  "positions": 252,
+  "verdicts": {
+   "SAT": 147,
+   "UNSAT": 105,
+   "note": "positions, not originals",
+   "total": 252
+  }
+ },
+ "module": {
+  "path": "experiments/claude_f25_02_timing_fields.py",
+  "sha256": "4db29e894f65de55174d53e09a1d63fedbfe6f147ddb5f0f89c2971fd649a1f3"
+ },
+ "outside_union": {
+  "SAT": 46,
+  "UNSAT": 51,
+  "not_observed_in_any_log": {
+   "SAT": 45,
+   "UNSAT": 48,
+   "total": 93
+  },
+  "observed_detail": {
+   "01257": {
+    "k20-22-replay-cpu/run.json": {
+     "over_10_s": 1,
+     "status": "over 10 s"
+    }
+   },
+   "02298": {
+    "d17-02-budget/runs.jsonl": {
+     "failed": 3,
+     "status": "failed"
+    },
+    "k20-20-exit-records/runs.jsonl": {
+     "failed": 3,
+     "status": "failed"
+    },
+    "s19-02-quiet/runs.jsonl": {
+     "failed": 2,
+     "over_10_s": 1,
+     "status": "over 10 s"
+    }
+   },
+   "02798": {
+    "d17-02-budget/runs.jsonl": {
+     "failed": 3,
+     "status": "failed"
+    },
+    "k20-20-exit-records/runs.jsonl": {
+     "failed": 3,
+     "status": "failed"
+    },
+    "s19-02-quiet/runs.jsonl": {
+     "failed": 1,
+     "over_10_s": 2,
+     "status": "over 10 s"
+    }
+   },
+   "02870": {
+    "d17-01-ag1-repeats/runs.jsonl": {
+     "failed": 8,
+     "status": "failed"
+    },
+    "d17-02-budget/runs.jsonl": {
+     "failed": 2,
+     "status": "failed"
+    },
+    "k20-20-exit-records/runs.jsonl": {
+     "failed": 2,
+     "status": "failed"
+    },
+    "r19-02-low-load/runs.jsonl": {
+     "failed": 4,
+     "over_10_s": 4,
+     "status": "over 10 s"
+    },
+    "s19-02-quiet/runs.jsonl": {
+     "over_10_s": 2,
+     "status": "over 10 s"
+    }
+   }
+  },
+  "observed_not_qualifying": {
+   "failed": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "ids": [],
+    "total": 0
+   },
+   "over 10 s": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "ids": [
+     "01257",
+     "02298",
+     "02798",
+     "02870"
+    ],
+    "total": 4
+   },
+   "unmatched": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "ids": [],
+    "total": 0
+   }
+  },
+  "total": 97
+ },
+ "rows": {
+  "by_class": {
+   "failed": 100,
+   "matched": 252,
+   "over 10 s": 17,
+   "unmatched": 30
+  },
+  "by_reason": {
+   "failed: deadline": 29,
+   "failed: timeout": 71,
+   "matched: different_set": 6,
+   "matched: exact": 213,
+   "matched: other_run_bytes": 15,
+   "matched: same_run_tag": 18,
+   "over 10 s: clock + checker > 10 s": 4,
+   "over 10 s: fits_10s false": 13,
+   "unmatched: unsupported": 30
+  },
+  "total": 399
+ },
+ "task": "H26-04",
+ "union": {
+  "SAT": 123,
+  "UNSAT": 92,
+  "by_best_class": {
+   "exact": 213,
+   "other_run_bytes": 2
+  },
+  "equals_u24_08_timed": true,
+  "originals_by_number_of_logs": {
+   "1": 210,
+   "2": 3,
+   "3": 2
+  },
+  "remove_one_log": {
+   "d17-01-ag1-repeats/runs.jsonl": {
+    "exclusive": 0,
+    "union_without": 215,
+    "union_without_SAT": 123,
+    "union_without_UNSAT": 92
+   },
+   "d17-02-budget/runs.jsonl": {
+    "exclusive": 0,
+    "union_without": 215,
+    "union_without_SAT": 123,
+    "union_without_UNSAT": 92
+   },
+   "k20-20-exit-records/runs.jsonl": {
+    "exclusive": 0,
+    "union_without": 215,
+    "union_without_SAT": 123,
+    "union_without_UNSAT": 92
+   },
+   "k20-21-r1908-fresh/run.json": {
+    "exclusive": 4,
+    "union_without": 211,
+    "union_without_SAT": 121,
+    "union_without_UNSAT": 90
+   },
+   "k20-22-replay-cpu/run.json": {
+    "exclusive": 199,
+    "union_without": 16,
+    "union_without_SAT": 9,
+    "union_without_UNSAT": 7
+   },
+   "r19-02-low-load/runs.jsonl": {
+    "exclusive": 1,
+    "union_without": 214,
+    "union_without_SAT": 122,
+    "union_without_UNSAT": 92
+   },
+   "s19-02-quiet/runs.jsonl": {
+    "exclusive": 6,
+    "union_without": 209,
+    "union_without_SAT": 122,
+    "union_without_UNSAT": 87
+   },
+   "t19-15-23/run.json": {
+    "exclusive": 0,
+    "union_without": 215,
+    "union_without_SAT": 123,
+    "union_without_UNSAT": 92
+   }
+  },
+  "total": 215
+ },
+ "unmatched": {
+  "all_in_union": true,
+  "by_log": {
+   "k20-20-exit-records/runs.jsonl": 5,
+   "t19-15-23/run.json": 25
+  },
+  "originals": [
+   "02583",
+   "02807",
+   "02871",
+   "02895",
+   "02903"
+  ],
+  "positions": 30,
+  "union_without_unmatched_positions": 215
+ }
+}

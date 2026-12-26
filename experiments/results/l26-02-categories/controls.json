@@ -1,0 +1,222 @@
+{
+ "call: the same two calls exchanged (coverage)": {
+  "detected": true,
+  "edited": "i26-07 coverage.csv",
+  "examples": {
+   "i26-07 coverage.csv kind": [
+    "00003 call: record 'k20-22-replay-cpu/run.json $.y2018.rows[14]', raw 'k20-22-replay-cpu/run.json $.y2018.rows[149]'",
+    "00003 call 'k20-22-replay-cpu/run.json $.y2018.rows[14]' is not a raw fit position on its digest"
+   ],
+   "i26-07 coverage.csv mode": [
+    "00003 call: record 'k20-22-replay-cpu/run.json $.y2018.rows[14]', raw 'k20-22-replay-cpu/run.json $.y2018.rows[149]'",
+    "00003 call 'k20-22-replay-cpu/run.json $.y2018.rows[14]' is not a raw fit position on its digest"
+   ]
+  },
+  "levels": {
+   "i26-07 coverage.csv kind": [
+    "L3 identity"
+   ],
+   "i26-07 coverage.csv mode": [
+    "L3 identity"
+   ]
+  }
+ },
+ "call: two SAT pooled missing-comparator calls exchanged": {
+  "detected": true,
+  "edited": "k26-04 selected.csv",
+  "examples": {
+   "k26-04 selected.csv kind": [
+    "00003 call: record 'k20-22-replay-cpu/run.json $.y2018.rows[14]', raw 'k20-22-replay-cpu/run.json $.y2018.rows[149]'",
+    "00003 call 'k20-22-replay-cpu/run.json $.y2018.rows[14]' is not a raw fit position on its digest"
+   ]
+  },
+  "levels": {
+   "k26-04 selected.csv kind": [
+    "L3 identity"
+   ]
+  }
+ },
+ "kind: assignment SAT paired <-> SAT unpaired": {
+  "detected": true,
+  "edited": "k26-04 selected.csv",
+  "examples": {
+   "k26-04 selected.csv kind": [
+    "02583 kind: record 'paired', raw 'unpaired'",
+    "02401 kind: record 'unpaired', raw 'paired'"
+   ]
+  },
+  "levels": {
+   "k26-04 selected.csv kind": [
+    "L3 identity"
+   ]
+  }
+ },
+ "kind: assignment SAT paired <-> SAT unpaired (coverage wording)": {
+  "detected": true,
+  "edited": "i26-07 coverage.csv",
+  "examples": {
+   "i26-07 coverage.csv kind": [
+    "02583 kind: record 'paired', raw 'unpaired'",
+    "02401 kind: record 'unpaired', raw 'paired'"
+   ]
+  },
+  "levels": {
+   "i26-07 coverage.csv kind": [
+    "L3 identity"
+   ]
+  }
+ },
+ "kind: assignment SAT paired <-> UNSAT unpaired": {
+  "detected": true,
+  "edited": "k26-04 selected.csv",
+  "examples": {
+   "k26-04 selected.csv kind": [
+    "02582 kind: record 'paired', raw 'unpaired'",
+    "02401 kind: record 'unpaired', raw 'paired'"
+   ]
+  },
+  "levels": {
+   "k26-04 selected.csv kind": [
+    "L2 named at each verdict",
+    "L3 identity"
+   ]
+  }
+ },
+ "kind: labels paired <-> unpaired": {
+  "detected": true,
+  "edited": "k26-04 selected.csv",
+  "examples": {
+   "k26-04 selected.csv kind": [
+    "02903 kind: record 'unpaired', raw 'paired'",
+    "02807 kind: record 'unpaired', raw 'paired'"
+   ]
+  },
+  "levels": {
+   "k26-04 selected.csv kind": [
+    "L1 named totals",
+    "L2 named at each verdict",
+    "L3 identity"
+   ]
+  }
+ },
+ "kind: labels paired <-> unpaired (coverage wording)": {
+  "detected": true,
+  "edited": "i26-07 coverage.csv",
+  "examples": {
+   "i26-07 coverage.csv kind": [
+    "02903 kind: record 'unpaired', raw 'paired'",
+    "02807 kind: record 'unpaired', raw 'paired'"
+   ]
+  },
+  "levels": {
+   "i26-07 coverage.csv kind": [
+    "L1 named totals",
+    "L2 named at each verdict",
+    "L3 identity"
+   ]
+  }
+ },
+ "mode: assignment SAT pooled <-> SAT serial": {
+  "detected": true,
+  "edited": "j26-02 originals.csv",
+  "examples": {
+   "j26-02 originals.csv mode": [
+    "00003 mode: record 'serial', raw 'pooled'",
+    "02401 mode: record 'pooled', raw 'serial'"
+   ]
+  },
+  "levels": {
+   "j26-02 originals.csv mode": [
+    "L3 identity"
+   ]
+  }
+ },
+ "mode: assignment SAT pooled <-> UNSAT serial": {
+  "detected": true,
+  "edited": "j26-02 originals.csv",
+  "examples": {
+   "j26-02 originals.csv mode": [
+    "00003 mode: record 'serial', raw 'pooled'",
+    "02582 mode: record 'pooled', raw 'serial'"
+   ]
+  },
+  "levels": {
+   "j26-02 originals.csv mode": [
+    "L2 named at each verdict",
+    "L3 identity"
+   ]
+  }
+ },
+ "mode: labels pooled <-> serial": {
+  "detected": true,
+  "edited": "j26-02 originals.csv",
+  "examples": {
+   "j26-02 originals.csv mode": [
+    "02737 mode: record 'serial', raw 'pooled'",
+    "02813 mode: record 'serial', raw 'pooled'"
+   ]
+  },
+  "levels": {
+   "j26-02 originals.csv mode": [
+    "L1 named totals",
+    "L2 named at each verdict",
+    "L3 identity"
+   ]
+  }
+ },
+ "mode: labels pooled <-> serial (coverage)": {
+  "detected": true,
+  "edited": "i26-07 coverage.csv",
+  "examples": {
+   "i26-07 coverage.csv mode": [
+    "02737 mode: record 'serial', raw 'pooled'",
+    "02813 mode: record 'serial', raw 'pooled'"
+   ]
+  },
+  "levels": {
+   "i26-07 coverage.csv mode": [
+    "L1 named totals",
+    "L2 named at each verdict",
+    "L3 identity"
+   ]
+  }
+ },
+ "timing category: assignment UNSAT unfinished only <-> UNSAT completed over budget": {
+  "detected": true,
+  "edited": "j26-02 originals.csv",
+  "examples": {
+   "j26-02 originals.csv timing_category": [
+    "02298 timing_category: record 'unfinished only', raw 'completed over budget'",
+    "d9748eb30378b8eb timing_category: record 'completed over budget', raw 'unfinished only'"
+   ]
+  },
+  "levels": {
+   "j26-02 originals.csv timing_category": [
+    "L3 identity"
+   ]
+  }
+ },
+ "timing category: labels unfinished only <-> completed over budget": {
+  "detected": true,
+  "edited": "i26-07 coverage.csv",
+  "examples": {
+   "i26-07 coverage.csv timing_category": [
+    "01257 timing_category: record 'unfinished only', raw 'completed over budget'",
+    "02870 timing_category: record 'unfinished only', raw 'completed over budget'"
+   ]
+  },
+  "levels": {
+   "i26-07 coverage.csv timing_category": [
+    "L1 named totals",
+    "L2 named at each verdict",
+    "L3 identity"
+   ]
+  }
+ },
+ "unchanged copies": {
+  "detected": false,
+  "edited": null,
+  "examples": {},
+  "levels": {}
+ }
+}

@@ -1,0 +1,1879 @@
+{
+ "command": "python3 -B -m experiments.claude_k26_06_reader [--tables DIR]",
+ "head": "cb30f74d68ddb4cd5fd224e3de6f9c4140546950",
+ "inputs_unchanged": {
+  "i26_07": {
+   "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+   "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+   "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+   "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+   "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+   "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+  },
+  "k26_01": {
+   "changes.csv": "5774895a6e286e56ffa27d8833c3f8282bebe14882674bdd60e9a11491a9662e",
+   "tables.json": "12b376bd50b1b6f8e3850a1fd99b0e0becd0194c05c2cda2088f1cd6ede75aab",
+   "verification.json": "3a94a6844cef1cf408c2f1d275dd5e1132bcef092c7a7e6a375b9ab12cee9ede"
+  }
+ },
+ "pins": {
+  "experiments/claude_j26_08_tests.py": "35c7e215d08da2dca1ec30e5d3c8ef2447a4db606e2626ac29077c3b612e4a7c",
+  "experiments/claude_k26_02_runs.py": "d15b18fa56f44f7f02b3af123ee7a55430c825db6a398109f029760a1ff96c05",
+  "experiments/claude_k26_06_reader.py": "acbabefa6b6bdb7acdbe2d9dc9d50f02d019c954ea618d596506ed47de079760",
+  "experiments/results/cnf-opus-dec26-afternoon-review/controls.json": "94dfcd16966098dd89d62d76cef1f79b37a6529bcbed295c05b6254e0e5a2de6",
+  "experiments/results/cnf-opus-dec26-afternoon-review/controls.py": "e86298c636c52a1638124edfaea698f9070aae1c243dac5198cb80e1d35e666d",
+  "experiments/results/cnf-opus-dec26-noon-review/controls.py": "896d213094587c916b8467e57b2ab318e62573e009ff2ed4ae621ae9595bcd28"
+ },
+ "runs": [
+  {
+   "args": [],
+   "case": "I26-07, default invocation",
+   "exit": 4,
+   "failing": [],
+   "group": "original",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/01 original/tables"
+   ],
+   "case": "original: --tables DIR (path with spaces)",
+   "exit": 4,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/01 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables=<tmp>/copies with spaces/01 original/tables"
+   ],
+   "case": "original: --tables=DIR",
+   "exit": 4,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/01 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/01 original moved/tables"
+   ],
+   "case": "original: after a move, --tables DIR",
+   "exit": 4,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/01 original moved/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables=<tmp>/copies with spaces/01 original moved/tables"
+   ],
+   "case": "original: after a move, --tables=DIR",
+   "exit": 4,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/01 original moved/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/05 companion/tables"
+   ],
+   "case": "companion: --tables DIR (path with spaces)",
+   "exit": 0,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/05 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "OK: the tables agree with the records; the change log is complete"
+   ],
+   "verdict": "OK"
+  },
+  {
+   "args": [
+    "--tables=<tmp>/copies with spaces/05 companion/tables"
+   ],
+   "case": "companion: --tables=DIR",
+   "exit": 0,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/05 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "OK: the tables agree with the records; the change log is complete"
+   ],
+   "verdict": "OK"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/05 companion moved/tables"
+   ],
+   "case": "companion: after a move, --tables DIR",
+   "exit": 0,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/05 companion moved/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "OK: the tables agree with the records; the change log is complete"
+   ],
+   "verdict": "OK"
+  },
+  {
+   "args": [
+    "--tables=<tmp>/copies with spaces/05 companion moved/tables"
+   ],
+   "case": "companion: after a move, --tables=DIR",
+   "exit": 0,
+   "failing": [],
+   "group": "forms",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/05 companion moved/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "OK: the tables agree with the records; the change log is complete"
+   ],
+   "verdict": "OK"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/09 original/tables"
+   ],
+   "case": "unchanged",
+   "exit": 4,
+   "failing": [],
+   "group": "noon (original)",
+   "not_checked": [],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/09 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/10 original/tables"
+   ],
+   "case": "false qualification",
+   "exit": 1,
+   "failing": [
+    "change log",
+    "eligibility",
+    "exclusions",
+    "per-original"
+   ],
+   "group": "noon (original)",
+   "not_checked": [],
+   "prior": {
+    "i26_08": 1,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/10 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: 1 failure(s)",
+    "  02401 comparison_qualifies: table 'True'; records 'False'",
+    "per-original: 1 failure(s)",
+    "  pairs: 02401 comparison_qualifies 'True' without a qualifying pair (no explicit pair with exits on both sides)",
+    "change log: 7 failure(s)",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  records: missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "  values: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'comparison",
+    "eligibility: 1 failure(s)",
+    "  coverage.csv 02401 comparison_qualifies: table 'True'; derived 'False'",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/11 original/tables"
+   ],
+   "case": "false receipt",
+   "exit": 1,
+   "failing": [
+    "change log",
+    "per-original"
+   ],
+   "group": "noon (original)",
+   "not_checked": [],
+   "prior": {
+    "i26_08": 1,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/11 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: 1 failure(s)",
+    "  receipts: 02401 check_receipt: table 'R19-02 02401_p1_v7k23', F25-08 'R19-02 02401_p0_v7k23'",
+    "change log: 7 failure(s)",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  records: missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "  values: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'comparison",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/12 original/tables"
+   ],
+   "case": "wrong partner",
+   "exit": 1,
+   "failing": [
+    "exclusions",
+    "pairs"
+   ],
+   "group": "noon (original)",
+   "not_checked": [],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/12 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: 1 failure(s)",
+    "  02401: labelled paired, but raw pair indices differ: r19-02-low-load/runs.jsonl line 1 $ pair 0, r19-02-low-load/runs.jsonl line 3 $ pair 1",
+    "exclusions: 1 failure(s)",
+    "  02401 comparison_observation: table 'r19-02-low-load/runs.jsonl line 3 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'; records 'r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/13 original/tables"
+   ],
+   "case": "wrong sum",
+   "exit": 1,
+   "failing": [
+    "change log",
+    "pairs",
+    "timing"
+   ],
+   "group": "noon (original)",
+   "not_checked": [],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/13 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: 1 failure(s)",
+    "  02401 timing_clock_plus_checker: table '14.902', records '4.902'",
+    "pairs: 1 failure(s)",
+    "  02401: timing_clock_plus_checker '14.902'; raw 4.845 + 0.057 = 4.902 at r19-02-low-load/runs.jsonl line 1 $",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 7 failure(s)",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  records: missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "  values: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'comparison",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/14 original/tables"
+   ],
+   "case": "wrong source ID",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/14 original/tables",
+    "file list: OK",
+    "identity: 3 failure(s)",
+    "  coverage.csv: id 02807 on 2 rows",
+    "  coverage.csv line 136: source 99dd29fe2144db7c id '02807'; reference '02401'",
+    "  coverage.csv / positions.csv: 99dd29fe2144db7c id '02807' / '02401'",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/15 original/tables"
+   ],
+   "case": "duplicate position",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/15 original/tables",
+    "file list: OK",
+    "identity: 3 failure(s)",
+    "  positions.csv: 313 data rows; the reference has 312",
+    "  positions.csv: source 0ee8d3406fcea81c on lines [2, 314] (identical repeat)",
+    "  positions.csv: id 00003 on 2 rows",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/16 original/tables"
+   ],
+   "case": "duplicate outside",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/16 original/tables",
+    "file list: OK",
+    "identity: 2 failure(s)",
+    "  outside_312.csv: 13 data rows; the reference has 12",
+    "  outside_312.csv: digest 6a7669fa5b44eb88 on lines [2, 14] (identical repeat)",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/17 original/tables"
+   ],
+   "case": "duplicate unresolved",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/17 original/tables",
+    "file list: OK",
+    "identity: 3 failure(s)",
+    "  unresolved.csv: 23 data rows; the reference has 22",
+    "  unresolved.csv: source 9b8fc9a624339440 on lines [2, 24] (identical repeat)",
+    "  unresolved.csv: id 02186 on 2 rows",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/18 original/tables"
+   ],
+   "case": "swapped population count",
+   "exit": 1,
+   "failing": [
+    "summary"
+   ],
+   "group": "noon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "timing"
+   ],
+   "prior": {
+    "i26_08": 0,
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/18 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: 1 failure(s)",
+    "  census.fit_on_checked: 342; records 282",
+    "answers: NOT CHECKED (summary failed)",
+    "timing: NOT CHECKED (summary failed)",
+    "pairs: NOT CHECKED (summary failed)",
+    "exclusions: NOT CHECKED (summary failed)",
+    "per-original: NOT CHECKED (summary failed)",
+    "change log: NOT CHECKED (summary failed)",
+    "eligibility: NOT CHECKED (summary failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/19 companion/tables"
+   ],
+   "case": "unchanged",
+   "exit": 0,
+   "failing": [],
+   "group": "noon (companion)",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/19 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "OK: the tables agree with the records; the change log is complete"
+   ],
+   "verdict": "OK"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/20 companion/tables"
+   ],
+   "case": "false qualification",
+   "exit": 1,
+   "failing": [
+    "change log",
+    "eligibility",
+    "exclusions",
+    "per-original"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/20 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: 1 failure(s)",
+    "  02401 comparison_qualifies: table 'True'; records 'False'",
+    "per-original: 1 failure(s)",
+    "  pairs: 02401 comparison_qualifies 'True' without a qualifying pair (no explicit pair with exits on both sides)",
+    "change log: 1 failure(s)",
+    "  values: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'comparison",
+    "eligibility: 1 failure(s)",
+    "  coverage.csv 02401 comparison_qualifies: table 'True'; derived 'False'",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/21 companion/tables"
+   ],
+   "case": "false receipt",
+   "exit": 1,
+   "failing": [
+    "change log",
+    "per-original"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/21 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: 1 failure(s)",
+    "  receipts: 02401 check_receipt: table 'R19-02 02401_p1_v7k23', F25-08 'R19-02 02401_p0_v7k23'",
+    "change log: 1 failure(s)",
+    "  values: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'comparison",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/22 companion/tables"
+   ],
+   "case": "wrong partner",
+   "exit": 1,
+   "failing": [
+    "exclusions",
+    "pairs"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/22 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: 1 failure(s)",
+    "  02401: labelled paired, but raw pair indices differ: r19-02-low-load/runs.jsonl line 1 $ pair 0, r19-02-low-load/runs.jsonl line 3 $ pair 1",
+    "exclusions: 1 failure(s)",
+    "  02401 comparison_observation: table 'r19-02-low-load/runs.jsonl line 3 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'; records 'r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/23 companion/tables"
+   ],
+   "case": "wrong sum",
+   "exit": 1,
+   "failing": [
+    "change log",
+    "pairs",
+    "timing"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/23 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: 1 failure(s)",
+    "  02401 timing_clock_plus_checker: table '14.902', records '4.902'",
+    "pairs: 1 failure(s)",
+    "  02401: timing_clock_plus_checker '14.902'; raw 4.845 + 0.057 = 4.902 at r19-02-low-load/runs.jsonl line 1 $",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 1 failure(s)",
+    "  values: tables.json unchanged_fields ['id', 'source', 'verdict', 'answer_replayed', 'answer_evidence', 'answer_record', 'timing', 'timing_call', 'timing_clock_plus_checker', 'timing_logs', 'check', 'check_receipt', 'comparison', 'comparison",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/24 companion/tables"
+   ],
+   "case": "wrong source ID",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/24 companion/tables",
+    "file list: OK",
+    "identity: 3 failure(s)",
+    "  coverage.csv: id 02807 on 2 rows",
+    "  coverage.csv line 136: source 99dd29fe2144db7c id '02807'; reference '02401'",
+    "  coverage.csv / positions.csv: 99dd29fe2144db7c id '02807' / '02401'",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/25 companion/tables"
+   ],
+   "case": "duplicate position",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/25 companion/tables",
+    "file list: OK",
+    "identity: 3 failure(s)",
+    "  positions.csv: 313 data rows; the reference has 312",
+    "  positions.csv: source 0ee8d3406fcea81c on lines [2, 314] (identical repeat)",
+    "  positions.csv: id 00003 on 2 rows",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/26 companion/tables"
+   ],
+   "case": "duplicate outside",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/26 companion/tables",
+    "file list: OK",
+    "identity: 2 failure(s)",
+    "  outside_312.csv: 13 data rows; the reference has 12",
+    "  outside_312.csv: digest 6a7669fa5b44eb88 on lines [2, 14] (identical repeat)",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/27 companion/tables"
+   ],
+   "case": "duplicate unresolved",
+   "exit": 1,
+   "failing": [
+    "identity"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/27 companion/tables",
+    "file list: OK",
+    "identity: 3 failure(s)",
+    "  unresolved.csv: 23 data rows; the reference has 22",
+    "  unresolved.csv: source 9b8fc9a624339440 on lines [2, 24] (identical repeat)",
+    "  unresolved.csv: id 02186 on 2 rows",
+    "summary: NOT CHECKED (identity failed)",
+    "answers: NOT CHECKED (identity failed)",
+    "timing: NOT CHECKED (identity failed)",
+    "pairs: NOT CHECKED (identity failed)",
+    "exclusions: NOT CHECKED (identity failed)",
+    "per-original: NOT CHECKED (identity failed)",
+    "change log: NOT CHECKED (identity failed)",
+    "eligibility: NOT CHECKED (identity failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/28 companion/tables"
+   ],
+   "case": "swapped population count",
+   "exit": 1,
+   "failing": [
+    "summary"
+   ],
+   "group": "noon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "pairs",
+    "per-original",
+    "timing"
+   ],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/28 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: 1 failure(s)",
+    "  census.fit_on_checked: 342; records 282",
+    "answers: NOT CHECKED (summary failed)",
+    "timing: NOT CHECKED (summary failed)",
+    "pairs: NOT CHECKED (summary failed)",
+    "exclusions: NOT CHECKED (summary failed)",
+    "per-original: NOT CHECKED (summary failed)",
+    "change log: NOT CHECKED (summary failed)",
+    "eligibility: NOT CHECKED (summary failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/29 original/tables"
+   ],
+   "case": "complete all six omissions",
+   "exit": 1,
+   "failing": [
+    "change log"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/29 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 6 failure(s)",
+    "  explanation: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 timeouts; no r",
+    "  explanation: h26-04-union-by-log/union.json (summary) log_originals.pairs: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 timeouts; no row of d9748",
+    "  explanation: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 t",
+    "  explanation: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (9 t",
+    "  explanation: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb: 'J26-06 reconciliation of r1901 and T19-15'; bound to 9 positions k20-22-replay-cpu/run.json $.r1901.rows[...] (digest d9748eb30378b8eb) (",
+    "  explanation: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout: 'J26-06 reconciliation of r1901 and T19-15'; bound to I26-01 census: timeouts in the unread sections (r1901 timeouts 9, T19-15 timeouts 12), expected 'K26",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/30 original/tables"
+   ],
+   "case": "stale output digest",
+   "exit": 1,
+   "failing": [
+    "file list"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "identity",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/30 original/tables",
+    "file list: 1 failure(s)",
+    "  files: 'changes.csv' listed 0000000000000000; bytes f39dcc1cc9255e4d",
+    "identity: NOT CHECKED (file list failed)",
+    "summary: NOT CHECKED (file list failed)",
+    "answers: NOT CHECKED (file list failed)",
+    "timing: NOT CHECKED (file list failed)",
+    "pairs: NOT CHECKED (file list failed)",
+    "exclusions: NOT CHECKED (file list failed)",
+    "per-original: NOT CHECKED (file list failed)",
+    "change log: NOT CHECKED (file list failed)",
+    "eligibility: NOT CHECKED (file list failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/31 original/tables"
+   ],
+   "case": "replace one corrected value",
+   "exit": 1,
+   "failing": [
+    "change log"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [],
+   "prior": {
+    "j26_07": 1
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/31 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 7 failure(s)",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  records: missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "  values: h26-04-union-by-log/union.json (summary) rows.total: corrected '481'; records '480'",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/32 original/tables"
+   ],
+   "case": "remove input digest",
+   "exit": 1,
+   "failing": [
+    "file list"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "identity",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/32 original/tables",
+    "file list: 1 failure(s)",
+    "  inputs: missing 'h26-04-union-by-log/union.json'",
+    "identity: NOT CHECKED (file list failed)",
+    "summary: NOT CHECKED (file list failed)",
+    "answers: NOT CHECKED (file list failed)",
+    "timing: NOT CHECKED (file list failed)",
+    "pairs: NOT CHECKED (file list failed)",
+    "exclusions: NOT CHECKED (file list failed)",
+    "per-original: NOT CHECKED (file list failed)",
+    "change log: NOT CHECKED (file list failed)",
+    "eligibility: NOT CHECKED (file list failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/33 original/tables"
+   ],
+   "case": "remove output digest",
+   "exit": 1,
+   "failing": [
+    "file list"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "identity",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/33 original/tables",
+    "file list: 1 failure(s)",
+    "  files: missing 'changes.csv'",
+    "identity: NOT CHECKED (file list failed)",
+    "summary: NOT CHECKED (file list failed)",
+    "answers: NOT CHECKED (file list failed)",
+    "timing: NOT CHECKED (file list failed)",
+    "pairs: NOT CHECKED (file list failed)",
+    "exclusions: NOT CHECKED (file list failed)",
+    "per-original: NOT CHECKED (file list failed)",
+    "change log: NOT CHECKED (file list failed)",
+    "eligibility: NOT CHECKED (file list failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/34 original/tables"
+   ],
+   "case": "change task label",
+   "exit": 1,
+   "failing": [
+    "file list"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "identity",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/34 original/tables",
+    "file list: 1 failure(s)",
+    "  task: 'H26-08'; reviewed scope 'I26-07'",
+    "identity: NOT CHECKED (file list failed)",
+    "summary: NOT CHECKED (file list failed)",
+    "answers: NOT CHECKED (file list failed)",
+    "timing: NOT CHECKED (file list failed)",
+    "pairs: NOT CHECKED (file list failed)",
+    "exclusions: NOT CHECKED (file list failed)",
+    "per-original: NOT CHECKED (file list failed)",
+    "change log: NOT CHECKED (file list failed)",
+    "eligibility: NOT CHECKED (file list failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/35 original/tables"
+   ],
+   "case": "shift one count between fields",
+   "exit": 1,
+   "failing": [
+    "change log"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/35 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 8 failure(s)",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  records: missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "  counts: changes.by_field['h26-08-coverage-table/coverage.csv comparison_observation']: 8; records 9",
+    "  counts: changes.by_field['h26-08-coverage-table/coverage.csv timing_missing']: 2; records 1",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/36 original/tables"
+   ],
+   "case": "swap two source explanations",
+   "exit": 1,
+   "failing": [
+    "change log"
+   ],
+   "group": "afternoon (original)",
+   "not_checked": [],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/36 original/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 8 failure(s)",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  records: missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  records: missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  records: missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "  explanation: h26-08-coverage-table/coverage.csv 02401 comparison_observation: 'I26-03: d9748eb30378b8eb has nine r1901 timeouts'; bound to r19-02-low-load/runs.jsonl line 2 $ (arm v7k25, result timeout, printed clock 10.0), expected 'I26-04",
+    "  explanation: h26-08-coverage-table/coverage.json (summary) totals.outside_by_missing_condition['did not finish']: 'I26-04/I26-05: a timeout clock is a placeholder'; bound to I26-07 coverage.csv timing_missing recount; moved: d9748eb30378b8e",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/37 companion/tables"
+   ],
+   "case": "remove input digest",
+   "exit": 1,
+   "failing": [
+    "file list"
+   ],
+   "group": "afternoon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "identity",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/37 companion/tables",
+    "file list: 1 failure(s)",
+    "  inputs: missing 'h26-04-union-by-log/union.json'",
+    "identity: NOT CHECKED (file list failed)",
+    "summary: NOT CHECKED (file list failed)",
+    "answers: NOT CHECKED (file list failed)",
+    "timing: NOT CHECKED (file list failed)",
+    "pairs: NOT CHECKED (file list failed)",
+    "exclusions: NOT CHECKED (file list failed)",
+    "per-original: NOT CHECKED (file list failed)",
+    "change log: NOT CHECKED (file list failed)",
+    "eligibility: NOT CHECKED (file list failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/38 companion/tables"
+   ],
+   "case": "remove output digest",
+   "exit": 1,
+   "failing": [
+    "file list"
+   ],
+   "group": "afternoon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "identity",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/38 companion/tables",
+    "file list: 1 failure(s)",
+    "  files: missing 'changes.csv'",
+    "identity: NOT CHECKED (file list failed)",
+    "summary: NOT CHECKED (file list failed)",
+    "answers: NOT CHECKED (file list failed)",
+    "timing: NOT CHECKED (file list failed)",
+    "pairs: NOT CHECKED (file list failed)",
+    "exclusions: NOT CHECKED (file list failed)",
+    "per-original: NOT CHECKED (file list failed)",
+    "change log: NOT CHECKED (file list failed)",
+    "eligibility: NOT CHECKED (file list failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/39 companion/tables"
+   ],
+   "case": "change task label",
+   "exit": 1,
+   "failing": [
+    "file list"
+   ],
+   "group": "afternoon (companion)",
+   "not_checked": [
+    "answers",
+    "change log",
+    "eligibility",
+    "exclusions",
+    "identity",
+    "pairs",
+    "per-original",
+    "summary",
+    "timing"
+   ],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/39 companion/tables",
+    "file list: 1 failure(s)",
+    "  task: 'H26-08'; reviewed scope 'I26-07'",
+    "identity: NOT CHECKED (file list failed)",
+    "summary: NOT CHECKED (file list failed)",
+    "answers: NOT CHECKED (file list failed)",
+    "timing: NOT CHECKED (file list failed)",
+    "pairs: NOT CHECKED (file list failed)",
+    "exclusions: NOT CHECKED (file list failed)",
+    "per-original: NOT CHECKED (file list failed)",
+    "change log: NOT CHECKED (file list failed)",
+    "eligibility: NOT CHECKED (file list failed)",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/40 companion/tables"
+   ],
+   "case": "shift one count between fields",
+   "exit": 1,
+   "failing": [
+    "change log"
+   ],
+   "group": "afternoon (companion)",
+   "not_checked": [],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/40 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 2 failure(s)",
+    "  counts: changes.by_field['h26-08-coverage-table/coverage.csv comparison_observation']: 8; records 9",
+    "  counts: changes.by_field['h26-08-coverage-table/coverage.csv timing_missing']: 2; records 1",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [
+    "--tables",
+    "<tmp>/copies with spaces/41 companion/tables"
+   ],
+   "case": "swap two source explanations",
+   "exit": 1,
+   "failing": [
+    "change log"
+   ],
+   "group": "afternoon (companion)",
+   "not_checked": [],
+   "prior": {
+    "j26_07": 0
+   },
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/copies with spaces/41 companion/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: 2 failure(s)",
+    "  explanation: h26-08-coverage-table/coverage.csv 02401 comparison_observation: 'I26-03: d9748eb30378b8eb has nine r1901 timeouts'; bound to r19-02-low-load/runs.jsonl line 2 $ (arm v7k25, result timeout, printed clock 10.0), expected 'I26-04",
+    "  explanation: h26-08-coverage-table/coverage.json (summary) totals.outside_by_missing_condition['did not finish']: 'I26-04/I26-05: a timeout clock is a placeholder'; bound to I26-07 coverage.csv timing_missing recount; moved: d9748eb30378b8e",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "FAILED"
+   ],
+   "verdict": "FAILED"
+  },
+  {
+   "args": [],
+   "case": "clean checkout: original, default invocation",
+   "exit": 4,
+   "failing": [],
+   "group": "checkout",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables=<tmp>/clone companion 43/tables"
+   ],
+   "case": "clean checkout: companion from the clone's files, --tables=DIR",
+   "exit": 0,
+   "failing": [],
+   "group": "checkout",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/clone companion 43/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "OK: the tables agree with the records; the change log is complete"
+   ],
+   "verdict": "OK"
+  },
+  {
+   "args": [],
+   "case": "clean checkout moved: original, default invocation",
+   "exit": 4,
+   "failing": [],
+   "group": "checkout",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: LEGACY (the reviewed 17-entry I26-07 log; 6 entries missing)",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.by_status.failed",
+    "  missing: h26-04-union-by-log/union.json (summary) log_originals.pairs",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.UNSAT",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.not_observed_in_any_log.total",
+    "  missing: h26-04-union-by-log/union.json (summary) outside_union.observed_detail.d9748eb30378b8eb",
+    "  missing: h26-04-union-by-log/union.json (summary) rows.by_reason.failed: timeout",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "LEGACY: the tables agree with the records; the change log is the 17-entry I26-07 log"
+   ],
+   "verdict": "LEGACY"
+  },
+  {
+   "args": [
+    "--tables=<tmp>/clone companion 45/tables"
+   ],
+   "case": "clean checkout moved: companion from the clone's files, --tables=DIR",
+   "exit": 0,
+   "failing": [],
+   "group": "checkout",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: <tmp>/clone companion 45/tables",
+    "file list: OK",
+    "identity: OK",
+    "summary: OK",
+    "answers: OK",
+    "timing: OK",
+    "pairs: OK",
+    "exclusions: OK",
+    "per-original: OK",
+    "change log: OK (complete: 23 entries, each bound to its source)",
+    "eligibility: OK",
+    "compared with the reviewed I26-07 wording only (not derived from source records): outside_312.csv kind, unresolved.csv checked_answer, unresolved.csv timing, unresolved.csv comparison",
+    "OK: the tables agree with the records; the change log is complete"
+   ],
+   "verdict": "OK"
+  },
+  {
+   "args": [],
+   "case": "clean checkout moved: no Git history (GIT_DIR empty)",
+   "exit": 2,
+   "failing": [],
+   "group": "checkout",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [],
+   "stdout": [
+    "tables: experiments/results/i26-07-corrected-tables",
+    "reference: UNAVAILABLE (CalledProcessError: Command ['git', 'rev-parse', '13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl'] returned non-zero exit status 128.)",
+    "INCOMPLETE: nothing was checked"
+   ],
+   "verdict": "INCOMPLETE"
+  },
+  {
+   "args": [
+    "--table",
+    "experiments/results/i26-07-corrected-tables"
+   ],
+   "case": "unknown option",
+   "exit": 3,
+   "failing": [],
+   "group": "usage",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [
+    "usage error: unknown argument '--table'",
+    "usage: python3 -B -m experiments.claude_k26_06_reader [--tables DIR]"
+   ],
+   "stdout": [],
+   "verdict": "usage error"
+  },
+  {
+   "args": [
+    "--tables="
+   ],
+   "case": "empty value",
+   "exit": 3,
+   "failing": [],
+   "group": "usage",
+   "not_checked": [],
+   "prior": null,
+   "stderr": [
+    "usage error: --tables needs a directory",
+    "usage: python3 -B -m experiments.claude_k26_06_reader [--tables DIR]"
+   ],
+   "stdout": [],
+   "verdict": "usage error"
+  }
+ ],
+ "task": "K26-07",
+ "verdicts": {
+  "afternoon (companion)": {
+   "FAILED": 5
+  },
+  "afternoon (original)": {
+   "FAILED": 8
+  },
+  "checkout": {
+   "INCOMPLETE": 1,
+   "LEGACY": 2,
+   "OK": 2
+  },
+  "forms": {
+   "LEGACY": 4,
+   "OK": 4
+  },
+  "noon (companion)": {
+   "FAILED": 9,
+   "OK": 1
+  },
+  "noon (original)": {
+   "FAILED": 9,
+   "LEGACY": 1
+  },
+  "original": {
+   "LEGACY": 1
+  },
+  "usage": {
+   "usage error": 2
+  }
+ }
+}

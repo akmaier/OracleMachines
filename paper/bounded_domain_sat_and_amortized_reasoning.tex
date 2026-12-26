@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{267f8682}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d72da7f1}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25395,13 +25395,25 @@ with two completed calls come from the separate AS9 panel.
 
 The closest completed sums on either side of the ten-second
 budget were 9.835 and 10.135 seconds. We checked the selected
-times directly against the logs. The table reader alone accepted
+times directly against the logs. An earlier reader accepted
 seven altered copies, including one that substituted a timeout
-from the next trial on the same input and arm. The original
-table passed the independent check.
+from the next trial on the same input and arm. The revised
+reader rejected all nine incorrect copies and accepted the
+original table.
+
+We also checked the change log against the earlier tables.
+All 17 entries were correct, but six additional changes in
+the summary followed from restoring the two missing sections.
+For example, the timeout count rose from 71 to 92. Completing
+the log on a copy cleared all six notices. Five separate
+metadata edits still passed the reader, including removal of
+an input digest. We checked all 13 input and five output
+digests separately on the original files.
 
 \href{https://github.com/akmaier/OracleMachines/blob/267f8682/research/opus-results/2026-12-26-noon-review.md}{Pair counts and timing limits.}
 \href{https://github.com/akmaier/OracleMachines/tree/267f8682/experiments/results/cnf-opus-dec26-noon-review}{Independent recount and copy tests.}
+\href{https://github.com/akmaier/OracleMachines/blob/d72da7f1/research/opus-results/2026-12-26-afternoon-review.md}{Revised reader and change log.}
+\href{https://github.com/akmaier/OracleMachines/tree/d72da7f1/experiments/results/cnf-opus-dec26-afternoon-review}{Checks on the revised reader.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

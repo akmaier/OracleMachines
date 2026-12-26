@@ -1,0 +1,910 @@
+{
+ "command": "python3 -B -m experiments.claude_h26_02_receipt_counts --check [DIR]",
+ "copies": [
+  {
+   "case": "results['alternate SAT'] = true",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = 1.0",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: float 1.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = null",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: null None, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = \"1\"",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: str '1', expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = [1]",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: list [1], expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = {\"n\": 1}",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: dict {'n': 1}, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = -1",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: -1, expected a count >= 0",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = NaN",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json: NaN is not a JSON number",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = 1e0",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.results['alternate SAT']: float 1.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results: 'alternate SAT' repeated (1 then 1)",
+   "group": "repeated key",
+   "output": [
+    "replay.json: repeated key 'alternate SAT'",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results: 'alternate SAT' missing",
+   "group": "well-typed",
+   "output": [
+    "replay.json results: {'alternate UNSAT': 3, 'selected SAT': 116, 'selected UNSAT': 92}, recounted {'selected SAT': 116, 'selected UNSAT': 92, 'alternate SAT': 1, 'alternate UNSAT': 3}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results: extra key with 0",
+   "group": "well-typed",
+   "output": [
+    "replay.json results: {'alternate SAT': 1, 'alternate UNSAT': 3, 'extra': 0, 'selected SAT': 116, 'selected UNSAT': 92}, recounted {'selected SAT': 116, 'selected UNSAT': 92, 'alternate SAT': 1, 'alternate UNSAT': 3}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results: extra key with 1",
+   "group": "well-typed",
+   "output": [
+    "replay.json results: {'alternate SAT': 1, 'alternate UNSAT': 3, 'extra': 1, 'selected SAT': 116, 'selected UNSAT': 92}, recounted {'selected SAT': 116, 'selected UNSAT': 92, 'alternate SAT': 1, 'alternate UNSAT': 3}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results['alternate SAT'] = 2",
+   "group": "well-typed",
+   "output": [
+    "replay.json results: {'alternate SAT': 2, 'alternate UNSAT': 3, 'selected SAT': 116, 'selected UNSAT': 92}, recounted {'selected SAT': 116, 'selected UNSAT': 92, 'alternate SAT': 1, 'alternate UNSAT': 3}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = true",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = 1.0",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: float 1.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = null",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: null None, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = \"1\"",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: str '1', expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = [1]",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: list [1], expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = {\"n\": 1}",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: dict {'n': 1}, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = -1",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: -1, expected a count >= 0",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = NaN",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json: NaN is not a JSON number",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = 1e0",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: float 1.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers: 'verifier/verify_certificate_v4.py' repeated (1 then 1)",
+   "group": "repeated key",
+   "output": [
+    "replay.json: repeated key 'verifier/verify_certificate_v4.py'",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers: 'verifier/verify_certificate_v4.py' missing",
+   "group": "well-typed",
+   "output": [
+    "replay.json verifiers: {'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_model.py': 117}, recounted {'verifier/verify_model.py': 117, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers: extra key with 0",
+   "group": "well-typed",
+   "output": [
+    "replay.json verifiers: {'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7, 'extra': 0, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'verifier/verify_model.py': 117}, recounted {'verifier/verify_model.py': 117, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers: extra key with 1",
+   "group": "well-typed",
+   "output": [
+    "replay.json verifiers: {'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7, 'extra': 1, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'verifier/verify_model.py': 117}, recounted {'verifier/verify_model.py': 117, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers['verifier/verify_certificate_v4.py'] = 2",
+   "group": "well-typed",
+   "output": [
+    "replay.json verifiers: {'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 2, 'verifier/verify_model.py': 117}, recounted {'verifier/verify_model.py': 117, 'verifier/verify_certificate_v11.py': 87, 'verifier/verify_certificate_v4.py': 1, 'experiments/results/cnf-opus-dec16-noon/check_saved.py': 7}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "checked = 212.0",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.checked: float 212.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "checked = true",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.checked: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "checked = null",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.checked: null None, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "originals = 209.0",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.originals: float 209.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "originals = true",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.originals: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "originals = null",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.originals: null None, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "locations = 476.0",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.locations: float 476.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "locations = true",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.locations: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "locations = null",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.locations: null None, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "locations_tsv = [digest]",
+   "group": "ill-typed count",
+   "output": [
+    "replay.json $.locations_tsv: list ['61aaa8406521e3c55974a8de7dd2ff30f3e1d8a3fc95db742d881db50c, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "top-level results missing",
+   "group": "missing key",
+   "output": [
+    "replay.json: keys ['checked', 'locations', 'locations_tsv', 'originals', 'receipts', 'verifiers'], expected ['checked', 'locations', 'locations_tsv', 'originals', 'receipts', 'results', 'verifiers']",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "top-level extra key",
+   "group": "extra key",
+   "output": [
+    "replay.json: keys ['checked', 'locations', 'locations_tsv', 'note', 'originals', 'receipts', 'results', 'verifiers'], expected ['checked', 'locations', 'locations_tsv', 'originals', 'receipts', 'results', 'verifiers']",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "top-level checked repeated",
+   "group": "repeated key",
+   "output": [
+    "replay.json: repeated key 'checked'",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].evidence as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].evidence: list ['selected'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].evidence as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].evidence: dict {'value': 'selected'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].id as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].id: list ['00003'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].id as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].id: dict {'value': '00003'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].line as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].line: list [2], expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].line as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].line: dict {'value': 2}, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].result as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].result: list ['accepted'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].result as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].result: dict {'value': 'accepted'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].verdict as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].verdict: list ['SAT'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].verdict as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].verdict: dict {'value': 'SAT'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].verifier as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].verifier: list ['verifier/verify_model.py'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].verifier as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].verifier: dict {'value': 'verifier/verify_model.py'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].evidence as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].evidence: list ['selected'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].evidence as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].evidence: dict {'value': 'selected'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].id as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].id: list ['02160'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].id as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].id: dict {'value': '02160'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].line as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].line: list [123], expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].line as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].line: dict {'value': 123}, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].result as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].result: list ['accepted'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].result as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].result: dict {'value': 'accepted'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].verdict as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].verdict: list ['UNSAT'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].verdict as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].verdict: dict {'value': 'UNSAT'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].verifier as a list",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].verifier: list ['verifier/verify_certificate_v11.py'], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[121].verifier as an object",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[121].verifier: dict {'value': 'verifier/verify_certificate_v11.py'}, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].line = 2.0",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].line: float 2.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].line = True",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].line: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].line = '2'",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].line: str '2', expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].id = None",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].id: null None, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].verifier = None",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].verifier: null None, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0].id = 3",
+   "group": "ill-typed receipt field",
+   "output": [
+    "replay.json $.receipts[0].id: int 3, expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0] without verifier",
+   "group": "missing key",
+   "output": [
+    "replay.json $.receipts[0]: keys ['evidence', 'id', 'line', 'result', 'verdict'], expected ['evidence', 'id', 'line', 'result', 'verdict', 'verifier']",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0] with an extra key",
+   "group": "extra key",
+   "output": [
+    "replay.json $.receipts[0]: keys ['evidence', 'id', 'line', 'result', 'verdict', 'verifier', 'x'], expected ['evidence', 'id', 'line', 'result', 'verdict', 'verifier']",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0] with id repeated",
+   "group": "repeated key",
+   "output": [
+    "replay.json: repeated key 'id'",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0] a list",
+   "group": "ill-typed receipt",
+   "output": [
+    "replay.json $.receipts[0]: list, expected an object",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts[0] null",
+   "group": "ill-typed receipt",
+   "output": [
+    "replay.json $.receipts[0]: null, expected an object",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "receipts an object",
+   "group": "ill-typed receipt",
+   "output": [
+    "replay.json $.receipts: dict {'0': {'evidence': 'selected', 'id': '00003', 'line': 2, 're, expected list",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "replay.json a list",
+   "group": "ill-typed receipt",
+   "output": [
+    "replay.json: list, expected an object",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "replay.json not UTF-8",
+   "group": "ill-typed receipt",
+   "output": [
+    "replay.json: not strict UTF-8 JSON ('utf-8' codec can't decode byte 0xff in position 216: invalid start byte)",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  }
+ ],
+ "g26_02_controls": [
+  {
+   "case": "unchanged",
+   "errors": 0,
+   "rc": 0,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "duplicated line (00054, line 4)",
+   "errors": 4,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "duplicated line, another receipt moved onto it (00051 line 3 -> line 4)",
+   "errors": 7,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "skipped omission (random3__164_15, line 278)",
+   "errors": 6,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "skipped omission (02156, the alternate model)",
+   "errors": 7,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "receipt on the line without replacement (02582 line 148 -> 147)",
+   "errors": 4,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "incorrect receipt, right input: verifier v11 -> v4 (00054)",
+   "errors": 2,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "incorrect receipt, right input: evidence alternate -> selected (02156)",
+   "errors": 2,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "incorrect receipt, right input: 02156 linked to its selected-model record",
+   "errors": 2,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "incorrect receipt, right input: 02582 linked to its selected-certificate record",
+   "errors": 3,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "omitted file of a repeated original changed (random3__164_15 line 277: cnf -> rup)",
+   "errors": 4,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "omitted files of a repeated original swapped (random3__164_15 lines 277, 278)",
+   "errors": 3,
+   "rc": 1,
+   "same_as_g26_02": true
+  },
+  {
+   "case": "omitted file of a repeated original changed (random3__200_22 line 318: rup -> another deposit)",
+   "errors": 3,
+   "rc": 1,
+   "same_as_g26_02": true
+  }
+ ],
+ "inputs": {
+  "g26_02_controls": {
+   "path": "g26-02-replay-links/controls.json",
+   "sha256": "e16280de1b8a9516ba8f94dfee528e664bfbebcbe3654f551aa6ecb609c9b941"
+  },
+  "g26_02_module": {
+   "path": "experiments/claude_g26_02_replay_links.py",
+   "sha256": "a7f01fe3c66f63d74292fd2765ffff27708be274e9780750137959126918019a"
+  },
+  "links": {
+   "path": "g26-02-replay-links/links.tsv",
+   "sha256": "344feb38dc8030527b3c16b25fa7c377c50226776f081c1a2def191744b3affa"
+  },
+  "originals": {
+   "experiments/results/cnf-opus-dec26-midnight-review/replay.json": "b9206470f05156841828f87cfcb8866dba8e3bc5670bf0470eb1aae5752f96e7",
+   "experiments/results/f25-05-recovery-locations/locations.tsv": "61aaa8406521e3c55974a8de7dd2ff30f3e1d8a3fc95db742d881db50c155b01"
+  },
+  "review_controls": {
+   "path": "cnf-opus-dec26-early-review/controls.py",
+   "sha256": "ee78fc6049d699aba3128c3a25b3984ec2e8030c8a17edc047e041242ba4c457"
+  }
+ },
+ "originals_unchanged": true,
+ "retained": {
+  "links": 212,
+  "links_tsv": "344feb38dc8030527b3c16b25fa7c377c50226776f081c1a2def191744b3affa",
+  "on_reviewed": {
+   "output": [
+    "OK"
+   ],
+   "rc": 0,
+   "stderr": ""
+  },
+  "originals": 209
+ },
+ "review_examples": [
+  {
+   "case": "unchanged",
+   "output": [
+    "OK"
+   ],
+   "rc": 0
+  },
+  {
+   "case": "results count one as 1.0",
+   "output": [
+    "replay.json $.results['alternate SAT']: float 1.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results count one as True",
+   "output": [
+    "replay.json $.results['alternate SAT']: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers count one as 1.0",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: float 1.0, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "verifiers count one as True",
+   "output": [
+    "replay.json $.verifiers['verifier/verify_certificate_v4.py']: bool True, expected int",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "results count one as 2",
+   "output": [
+    "replay.json results: {'alternate SAT': 2, 'alternate UNSAT': 3, 'selected SAT': 116, 'selected UNSAT': 92}, recounted {'selected SAT': 116, 'selected UNSAT': 92, 'alternate SAT': 1, 'alternate UNSAT': 3}"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "list for id",
+   "output": [
+    "replay.json $.receipts[0].id: list [], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "list for verifier",
+   "output": [
+    "replay.json $.receipts[0].verifier: list [], expected str",
+    "not checked: links and counts (replay.json is not well-typed, so no row is counted)"
+   ],
+   "rc": 1
+  },
+  {
+   "case": "changed result",
+   "output": [
+    "receipt 0 (line 2, 00003): result 'rejected', the line links to 'accepted'"
+   ],
+   "rc": 1
+  }
+ ],
+ "summary": {
+  "copies": 79,
+  "copies_by_group": {
+   "extra key": 2,
+   "ill-typed count": 28,
+   "ill-typed receipt": 5,
+   "ill-typed receipt field": 30,
+   "missing key": 2,
+   "repeated key": 4,
+   "well-typed": 8
+  },
+  "g26_02_controls": 13,
+  "rejected": 79,
+  "review_examples": 9
+ },
+ "task": "H26-02"
+}

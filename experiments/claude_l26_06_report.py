@@ -6,7 +6,8 @@ One command builds it from the accepted pieces, each imported or run unchanged a
   L26-05  the claims of each population and their status (verified / not eligible / no checked answer / failed /
           unavailable)
 The L26-02 and L26-03 comparisons are added to the export's named cross-checks before the claims are judged, so a
-category or exclusion disagreement fails the claim it supports.
+category or exclusion disagreement fails the claim it supports; if they cannot run (for example a historical reference
+is unavailable), the claims they support are marked unavailable instead of verified.
 Populations kept separate: 312 checked originals (215 timed, 97 without a qualifying time), the comparisons of the 215,
 12 AS9 inputs, 22 unresolved labels, 480 calls in the eight logs, 60 explicit pairs (24 on checked originals, 36 on
 AS9 inputs) and the change log.
@@ -17,7 +18,7 @@ Outputs: experiments/results/l26-06-report/{report.md, report.csv, report.json}
                cross-checks, every claim with its status, the module pins
 Read-only reproduction (rebuilds in a temporary directory and compares byte for byte; writes nothing):
   python3 -B -m experiments.claude_l26_06_report --check
-Build: python3 -B -m experiments.claude_l26_06_report [--out DIR]
+Build: python3 -B -m experiments.claude_l26_06_report [--out DIR]  (exit 0 all verified, 1 a check failed, 2 unavailable)
 Written by Opus (Claude Opus 5.5) for todo.md task L26-06.
 """
 import argparse
@@ -28,6 +29,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -48,6 +50,7 @@ OUT = R / 'l26-06-report'
 OUTPUTS = ('report.md', 'report.csv', 'report.json')
 PAIRS = ('k26-04-eligibility/pairs.csv', 'ab34a717dd8d2772aef8a826516c7f6b0901d9155a872babdf86da85fd02639a')
 CMD = 'python3 -B -m experiments.claude_l26_06_report --check'
+NAMED = ('comparator kinds', 'timed:', 'untimed categories')  # claim prefixes the L26-02 and L26-03 checks support
 
 
 def link(p):
@@ -91,9 +94,20 @@ def build(out):
         export_exit, rec = l5.export([], rec_dir)
     finally:
         shutil.rmtree(rec_dir)
-    extra, named, combos = named_checks()
+    try:
+        extra, named, combos = named_checks()
+        missing = None
+    except (subprocess.SubprocessError, OSError) as e:  # e.g. a historical reference is unavailable
+        extra, named, combos = [], None, None
+        missing = f'the L26-02 and L26-03 checks could not run ({type(e).__name__})'
     rec['cross_checks'] = rec['cross_checks'] + extra
     rows = l5.report(rec)
+    if missing:  # the claims these checks support are not confirmed
+        for r in rows:
+            for c in r['claims']:
+                if any(x.startswith(NAMED) for x in c['cross_checks']) and not c['status'].startswith('check failed'):
+                    c['status'] = (c['status'] + '; ' if c['status'].startswith('unavailable') else
+                                   'unavailable: ') + missing
     by = {r['population'].split(' (')[0]: r for r in rows}
     pairs = list(csv.DictReader(io.StringIO((R / PAIRS[0]).read_text())))
     assert sha256((R / PAIRS[0]).read_bytes()).hexdigest() == PAIRS[1]
@@ -116,16 +130,17 @@ def build(out):
              detail='one row per original; answers replayed', claims=claims(('checked originals', None)),
              sources=['u24-08-archive-table/archive_table.csv', 'i26-07-corrected-tables/coverage.csv']),
         dict(population='… timed within 10 s (selected call, clock + checker)', total=tm['total'], SAT=tm['SAT'],
-             UNSAT=tm['UNSAT'], detail=fmt(named['mode'], ('pooled', 'serial')),
+             UNSAT=tm['UNSAT'], detail=fmt(named['mode'], ('pooled', 'serial')) if named else tm['subsets'],
              claims=claims(('timed within 10 s', None)),
              sources=['j26-02-selected-times/originals.csv', 'l26-02-categories/observations.csv']),
         dict(population='… without a qualifying time', total=un['total'], SAT=un['SAT'], UNSAT=un['UNSAT'],
-             detail='; '.join(f'{k}: {n}' for k, n in combos.items()),
+             detail='; '.join(f'{k}: {n}' for k, n in combos.items()) if combos else un['disjoint_remainder'],
              claims=claims(('checked originals without a qualifying time', None)),
              sources=['l26-03-exclusions/inputs.csv', 'l26-03-exclusions/memberships.csv',
                       'l26-03-exclusions/overruns.csv']),
         dict(population='Comparisons of the 215 timed calls', total=cp['total'], SAT=cp['SAT'], UNSAT=cp['UNSAT'],
-             detail=fmt(named['kind'], ('paired', 'unpaired', 'copied', 'missing')) + '; eligible 0',
+             detail=fmt(named['kind'], ('paired', 'unpaired', 'copied', 'missing')) + '; eligible 0' if named
+             else cp['subsets'],
              claims=claims(('comparisons of the timed calls', None)),
              sources=['k26-04-eligibility/selected.csv', 'k26-04-eligibility/summary.json']),
         dict(population='AS9 inputs outside the 312 (manifest labels)', total=a9['total'], SAT=a9['SAT'],
@@ -222,7 +237,8 @@ def main(argv=None):
     if diff is not None:
         print('identical to the committed report' if not diff else f'differs from the committed report: {diff}')
         return 1 if diff else 0
-    return 0 if all(t['status'] == 'verified' for t in table) else 1
+    st = {t['status'] for t in table}
+    return 1 if 'check failed' in st else 2 if 'unavailable' in st else 0
 
 
 if __name__ == '__main__':

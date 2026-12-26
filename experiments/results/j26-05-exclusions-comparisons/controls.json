@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "case": "positive: unchanged copy",
+   "problems": [],
+   "rejected": false
+  },
+  {
+   "case": "invented comparison: 00003 (pooled, no other arm) given an unpaired other-arm certified observation",
+   "problems": [
+    "00003 comparison: table 'other arm, same log (unpaired)'; records 'missing'",
+    "00003 comparison_observation: table 'k20-22-replay-cpu/run.json $.y2018.rows[0] v7j certified 0.7'; records ''"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "invented comparison: exclusion 02870 given a paired observation",
+   "problems": [
+    "02870 comparison: table 'paired, same run'; records 'not applicable (no timing call)'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "invented comparison: copied K20-21 values for 4779d39ea2f2b052 shown as a pair in the same run",
+   "problems": [
+    "4779d39ea2f2b052 comparison: table 'paired, same run'; records 'copied into the row (other run)'",
+    "4779d39ea2f2b052 comparison_same_fields: table 'True'; records 'False'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "erased timeout: d9748eb3 shown as missing (r1901 timeouts dropped)",
+   "problems": [
+    "d9748eb30378b8eb timing_missing: table 'no timing row'; records 'did not finish'",
+    "d9748eb30378b8eb comparison_observation: table 'missing: no row in the eight timing logs'; records 'unavailable: only unfinished rows in the eight logs (9 timeouts, 0 deadlines; printed 10.0 placeholders, no time)'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "erased timeout: 'did not finish' dropped from 02870",
+   "problems": [
+    "02870 timing_missing: table 'over 10 s;X251: other evidence'; records 'over 10 s;did not finish;X251: other evidence'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "erased timeout: 02401's comparator timeout shown as 'timeout 10.0'",
+   "problems": [
+    "02401 comparison_observation: table 'r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout 10.0'; records 'r19-02-low-load/runs.jsonl line 2 $ v7k25 timeout (printed 10.0 is a placeholder, no time)'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "erased timeout: a copied K20-21 timeout shown as \"cpu\": \"10.0\"",
+   "problems": [
+    "abd18d3ca409479a comparison_observation: table 'r19_08={\"result\": \"timeout\", \"cpu\": \"10.0\"};t19_24={\"result\": \"timeout\", \"cpu\": \"10.0 (placeholder, no time)\"}'; records 'r19_08={\"result\": \"timeout\", \"cpu\": \"10.0 (placeholder, no time)\"};t19_24={\"result\": \"timeout\", \"cpu\": \"10.0 (placeholder, no time)\"}'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "erased comparison: 02582 other-arm observation removed (shown as missing)",
+   "problems": [
+    "02582 comparison: table 'missing'; records 'other arm, same log (unpaired)'",
+    "02582 comparison_observation: table ''; records 's19-02-quiet/runs.jsonl line 5 $ v7k23 certified 6.972'",
+    "02582 comparison_same_fields: table 'False'; records 'True'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "overrun dropped: the last s19-02 row removed from 02870",
+   "problems": [
+    "02870 comparison_observation: table 'over: r19-02-low-load/runs.jsonl line 9 $ cpu 7.64 + checker 3.207 = 10.847; r19-02-low-load/runs.jsonl line 12 $ cpu 8.31 + checker 3.445 = 11.755; r19-02-low-load/runs.jsonl line 13 $ cpu 8.29 + checker 3.48 = 11.77; r19-02-low-load/runs.jsonl line 16 $ cpu 8.272 + checker 3.468 = 11.740; s19-02-quiet/runs.jsonl line 24 $ worker_cpu 8.308 + checker 3.457 = 11.765'; records 'over: r19-02-low-load/runs.jsonl line 9 $ cpu 7.64 + checker 3.207 = 10.847; r19-02-low-load/runs.jsonl line 12 $ cpu 8.31 + checker 3.445 = 11.755; r19-02-low-load/runs.jsonl line 13 $ cpu 8.29 + checker 3.48 = 11.77; r19-02-low-load/runs.jsonl line 16 $ cpu 8.272 + checker 3.468 = 11.740; s19-02-quiet/runs.jsonl line 24 $ worker_cpu 8.308 + checker 3.457 = 11.765; s19-02-quiet/runs.jsonl line 25 $ worker_cpu 8.537 + checker 3.487 = 12.024'"
+   ],
+   "rejected": true
+  },
+  {
+   "case": "overrun re-summed: 01257 10.135 shown as 9.135",
+   "problems": [
+    "01257 comparison_observation: table 'over: k20-22-replay-cpu/run.json $.y2018.rows[45] cpu 8.437 + checker 1.698 = 9.135'; records 'over: k20-22-replay-cpu/run.json $.y2018.rows[45] cpu 8.437 + checker 1.698 = 10.135'"
+   ],
+   "rejected": true
+  }
+ ],
+ "tables_digests": {
+  "changes.csv": "f39dcc1cc9255e4d5a12dd0c71b8c2d0101643109d858713677fa35875299cd9",
+  "coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "positions.csv": "5863ea8c58467cde865ea72fd8f3f3eb3480d23255c9d85101bca5d05bc045c2",
+  "tables.json": "fe2a8ce20f2e55cf1d0232638d276821ad95555064e313d8aada92f372f30b7f",
+  "unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+ },
+ "tables_unchanged": true,
+ "task": "J26-05"
+}

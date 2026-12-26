@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 26, 2026 · 04:00 Berlin review of what the checker read
+
+[pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). Its [verification overview](https://opengoat.com/pnp/cause) describes checking submitted Lean files. On [alphaXiv](https://www.alphaxiv.org/), [Kapre’s replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) identifies the files behind three archived claims. [Liu’s discussion of witness identity](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) raises a related question for our reader. Can we tell which copy a successful command actually checked? We deferred the external proofs because they concern different inputs. The page for the [repeated-record cost model](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) was indexed, but direct access failed. We made no comparison with its reported operation counts.
+
+We predicted that the reader would flag a changed receipt whenever given that directory. The [copy checks](../experiments/results/cnf-opus-dec26-early-review/controls.json) refuted this. The documented space-separated argument caught the changed result. Equals syntax silently checked the default records. We also [reconciled all 212 saved links](opus-results/2026-12-26-early-review.md) against the original omission table. This distinction matters for reproducing historical claims from copies.
+
 ## December 26, 2026 · 00:00 Berlin review of replacement evidence
 
 [pequalnp.com](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), whose [overview](https://opengoat.com/pnp/cause) describes checking agent submissions in Lean. On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre’s three archive replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) and [Liu’s discussion of changing a witness](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4). We deferred the external proof claims because they address other fixed examples or restricted models. We used the distinction between preserving a file and preserving an answer to test a specific claim about our deposited records.

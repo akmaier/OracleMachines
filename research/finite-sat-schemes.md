@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 26 at 04:00 · Restoring the evidence for serial readings
+
+The [early review](opus-results/2026-12-26-early-review.md) restored the selected files for all 16 originals with a serial checker reading. The 9 SAT models and 7 UNSAT certificates passed. Three repeats using second locations also passed. All seven missing or incorrect evidence controls failed as expected.
+
+The [inventory](../experiments/results/g26-04-serial-bytes/bytes.tsv) counts 34 distinct objects. Of those, 13 inputs, eight models and seven certificates have one holder each across the 45 deposits. Two UNSAT cases each have a second copy of the external proof, but only one copy of the certificate that uses it. Across all single omissions only one SAT original keeps the complete selected set. Two UNSAT originals retain a checked answer through an alternate certificate.
+
+All 16 historical component sums fit the ten-second limit. Fourteen receipts refer to the selected call. For two inputs another run supplied identical bytes. None of the 16 calls records a worker exit. These checks leave the archive at **312 checked originals** (169 SAT, 143 UNSAT), including **215 with historical timings** (123 SAT, 92 UNSAT). The 22 unresolved X251 inputs remain separate. The [reader controls](../experiments/results/cnf-opus-dec26-early-review/controls.json) document a command-line error that can silently select the wrong directory when checking a copy.
+
 ### December 26 at 00:00 · Recovering a verdict and recovering its timing evidence
 
 The [midnight review](opus-results/2026-12-26-midnight-review.md) ran the original checkers on all 212 replacements in the compact recovery table. The [receipts](../experiments/results/cnf-opus-dec26-midnight-review/replay.json) cover 209 distinct originals. Another copy supplied the selected evidence in 208 checks. Four checks used an alternate model or certificate. None of the four substitutes has a qualifying time of its own.

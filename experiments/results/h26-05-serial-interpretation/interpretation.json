@@ -1,0 +1,386 @@
+{
+ "controls": {
+  "duplicate position: 02582 S19-02 line 6 (its selected reading) listed twice": {
+   "errors": [
+    "positions: s19-02-quiet/runs.jsonl line 6 $ appears 2 times"
+   ],
+   "naive_position_counts": {
+    "pooled": 199,
+    "serial": 79,
+    "serial with exit": 5
+   }
+  },
+  "omitted match: 02401 R19-02 line 1 (its only matched position) removed": {
+   "errors": [
+    "companion 02401: selected position r19-02-low-load/runs.jsonl line 1 $ is not among the positions"
+   ],
+   "naive_position_counts": {
+    "pooled": 199,
+    "serial": 77,
+    "serial with exit": 5
+   }
+  }
+ },
+ "files": {
+  "originals.csv": "7752722914a1abce0d03af2d43c3f3f072d65d1d407671f188582bfd079bbec0",
+  "positions.csv": "45de56d772c49a8c039b0c6660b1ff9251e73c0db48ac2cbf914ab47c1520a3f"
+ },
+ "inputs": {
+  "d17-01-ag1-repeats/runs.jsonl": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2",
+  "d17-02-budget/runs.jsonl": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56",
+  "e25-05-timing-companion/positions.csv": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc",
+  "f25-08-companion/companion.csv": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+  "h26-04-union-by-log/log_originals.csv": "56141114765e7dda9161ad93a5fd7a2b19b61abdcda2119e5e55eb822190c89b",
+  "k20-20-exit-records/runs.jsonl": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687",
+  "r19-02-low-load/runs.jsonl": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6",
+  "s19-02-quiet/runs.jsonl": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4"
+ },
+ "kinds": {
+  "252 matched positions": {
+   "both": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "total": 0
+   },
+   "pooled only": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial only": {
+    "SAT": 9,
+    "UNSAT": 7,
+    "total": 16
+   }
+  },
+  "F25-08 selection": {
+   "pooled": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial": {
+    "SAT": 9,
+    "UNSAT": 7,
+    "total": 16
+   }
+  },
+  "all 282 qualifying positions": {
+   "both": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "total": 0
+   },
+   "pooled only": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial only": {
+    "SAT": 9,
+    "UNSAT": 7,
+    "total": 16
+   }
+  }
+ },
+ "module": {
+  "path": "experiments/claude_f25_02_timing_fields.py",
+  "sha256": "4db29e894f65de55174d53e09a1d63fedbfe6f147ddb5f0f89c2971fd649a1f3"
+ },
+ "positions": {
+  "by_kind": {
+   "pooled": 199,
+   "serial": 78,
+   "serial with exit": 5
+  },
+  "by_kind_and_relation": {
+   "pooled / same call": 199,
+   "serial / by content": 33,
+   "serial / different set": 6,
+   "serial / same call": 14,
+   "serial / unmatched": 25,
+   "serial with exit / unmatched": 5
+  },
+  "by_relation": {
+   "by content": 33,
+   "different set": 6,
+   "same call": 213,
+   "unmatched": 30
+  },
+  "total": 282
+ },
+ "readings": [
+  {
+   "kept": {
+    "SAT": 123,
+    "UNSAT": 92,
+    "total": 215
+   },
+   "lost": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "total": 0
+   },
+   "lost_ids": {
+    "SAT": [],
+    "UNSAT": []
+   },
+   "reading": "any qualifying timing (pooled or serial)"
+  },
+  {
+   "kept": {
+    "SAT": 9,
+    "UNSAT": 7,
+    "total": 16
+   },
+   "lost": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "lost_ids": "the 199 pooled-only originals (114 SAT, 85 UNSAT); see originals.csv",
+   "reading": "serial required"
+  },
+  {
+   "kept": {
+    "SAT": 9,
+    "UNSAT": 5,
+    "total": 14
+   },
+   "lost": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "lost_ids": {
+    "SAT": [],
+    "UNSAT": [
+     "02582",
+     "02830"
+    ]
+   },
+   "reading": "serial, receipt from the same call"
+  },
+  {
+   "kept": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "total": 0
+   },
+   "lost": {
+    "SAT": 9,
+    "UNSAT": 7,
+    "total": 16
+   },
+   "lost_ids": {
+    "SAT": [
+     "02401",
+     "02583",
+     "02807",
+     "02871",
+     "02895",
+     "02903",
+     "03446",
+     "4779d39ea2f2b052",
+     "abd18d3ca409479a"
+    ],
+    "UNSAT": [
+     "02582",
+     "02774",
+     "02776",
+     "02830",
+     "02910",
+     "992c071e4b8fe218",
+     "a2e7b37318bada8d"
+    ]
+   },
+   "reading": "serial, recorded exit"
+  },
+  {
+   "kept": {
+    "SAT": 2,
+    "UNSAT": 2,
+    "total": 4
+   },
+   "lost": {
+    "SAT": 7,
+    "UNSAT": 5,
+    "total": 12
+   },
+   "lost_ids": {
+    "SAT": [
+     "02401",
+     "02583",
+     "02807",
+     "02871",
+     "02895",
+     "02903",
+     "03446"
+    ],
+    "UNSAT": [
+     "02582",
+     "02774",
+     "02776",
+     "02830",
+     "02910"
+    ]
+   },
+   "reading": "serial, every logged call of the original qualifying (no row over 10 s or failed)"
+  },
+  {
+   "kept": {
+    "SAT": 7,
+    "UNSAT": 2,
+    "total": 9
+   },
+   "lost": {
+    "SAT": 2,
+    "UNSAT": 5,
+    "total": 7
+   },
+   "lost_ids": {
+    "SAT": [
+     "02401",
+     "03446"
+    ],
+    "UNSAT": [
+     "02582",
+     "02774",
+     "02776",
+     "02830",
+     "02910"
+    ]
+   },
+   "reading": "serial, every logged call in the selected call's arm qualifying"
+  }
+ ],
+ "repeated_serial": [
+  {
+   "by_content": 2,
+   "id": "02582",
+   "matched_serial": 2,
+   "reading_max": "9.279",
+   "reading_min": "8.317",
+   "same_call": 0,
+   "verdict": "UNSAT"
+  },
+  {
+   "by_content": 1,
+   "id": "02583",
+   "matched_serial": 2,
+   "reading_max": "4.054",
+   "reading_min": "2.862",
+   "same_call": 1,
+   "verdict": "SAT"
+  },
+  {
+   "by_content": 2,
+   "id": "02774",
+   "matched_serial": 3,
+   "reading_max": "6.717",
+   "reading_min": "6.693",
+   "same_call": 1,
+   "verdict": "UNSAT"
+  },
+  {
+   "by_content": 2,
+   "id": "02776",
+   "matched_serial": 3,
+   "reading_max": "6.739",
+   "reading_min": "6.465",
+   "same_call": 1,
+   "verdict": "UNSAT"
+  },
+  {
+   "by_content": 5,
+   "id": "02807",
+   "matched_serial": 6,
+   "reading_max": "5.405",
+   "reading_min": "3.400",
+   "same_call": 1,
+   "verdict": "SAT"
+  },
+  {
+   "by_content": 3,
+   "id": "02830",
+   "matched_serial": 3,
+   "reading_max": "9.644",
+   "reading_min": "8.547",
+   "same_call": 0,
+   "verdict": "UNSAT"
+  },
+  {
+   "by_content": 2,
+   "id": "02871",
+   "matched_serial": 3,
+   "reading_max": "9.835",
+   "reading_min": "3.819",
+   "same_call": 1,
+   "verdict": "SAT"
+  },
+  {
+   "by_content": 3,
+   "id": "02895",
+   "matched_serial": 4,
+   "reading_max": "8.659",
+   "reading_min": "3.564",
+   "same_call": 1,
+   "verdict": "SAT"
+  },
+  {
+   "by_content": 5,
+   "id": "02903",
+   "matched_serial": 6,
+   "reading_max": "6.777",
+   "reading_min": "4.196",
+   "same_call": 1,
+   "verdict": "SAT"
+  },
+  {
+   "by_content": 2,
+   "id": "02910",
+   "matched_serial": 3,
+   "reading_max": "9.263",
+   "reading_min": "9.253",
+   "same_call": 1,
+   "verdict": "UNSAT"
+  },
+  {
+   "by_content": 2,
+   "id": "03446",
+   "matched_serial": 3,
+   "reading_max": "9.300",
+   "reading_min": "9.255",
+   "same_call": 1,
+   "verdict": "SAT"
+  },
+  {
+   "by_content": 2,
+   "id": "4779d39ea2f2b052",
+   "matched_serial": 3,
+   "reading_max": "9.501",
+   "reading_min": "9.470",
+   "same_call": 1,
+   "verdict": "SAT"
+  },
+  {
+   "by_content": 2,
+   "id": "abd18d3ca409479a",
+   "matched_serial": 3,
+   "reading_max": "9.794",
+   "reading_min": "9.700",
+   "same_call": 1,
+   "verdict": "SAT"
+  }
+ ],
+ "selected_serial": {
+  "SAT": 9,
+  "UNSAT": 7,
+  "by_relation": {
+   "by content": 2,
+   "same call": 14
+  },
+  "total": 16
+ },
+ "task": "H26-05"
+}

@@ -1,0 +1,367 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": 15,
+    "controls": {
+      "changed result": {
+        "code": 1,
+        "exception": "",
+        "reported_copy": true,
+        "result": "FAILED"
+      },
+      "equals syntax on changed result": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": false,
+        "result": "OK"
+      },
+      "list for id": {
+        "code": 1,
+        "exception": "TypeError",
+        "reported_copy": false,
+        "result": ""
+      },
+      "list for verifier": {
+        "code": 1,
+        "exception": "TypeError",
+        "reported_copy": false,
+        "result": ""
+      },
+      "missing argument": {
+        "code": 1,
+        "exception": "IndexError",
+        "reported_copy": false,
+        "result": ""
+      },
+      "repeated flag with changed second copy": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": false,
+        "result": "OK"
+      },
+      "results count one as 1.0": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": true,
+        "result": "OK"
+      },
+      "results count one as 2": {
+        "code": 1,
+        "exception": "",
+        "reported_copy": true,
+        "result": "FAILED"
+      },
+      "results count one as True": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": true,
+        "result": "OK"
+      },
+      "unchanged": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": true,
+        "result": "OK"
+      },
+      "unknown option on changed result": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": false,
+        "result": "OK"
+      },
+      "verifiers count one as 1.0": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": true,
+        "result": "OK"
+      },
+      "verifiers count one as True": {
+        "code": 0,
+        "exception": "",
+        "reported_copy": true,
+        "result": "OK"
+      }
+    },
+    "inventory": {
+      "absent_alternates": 5,
+      "calls": {
+        "SAT": 9,
+        "UNSAT": 7
+      },
+      "critical": {
+        "43": {
+          "at_risk": 15,
+          "critical_pairs": 19,
+          "files": 8,
+          "outcomes": {
+            "lost": 16,
+            "verdict only": 3
+          }
+        },
+        "45": {
+          "at_risk": 15,
+          "critical_pairs": 19,
+          "files": 8,
+          "outcomes": {
+            "lost": 15,
+            "verdict only": 4
+          }
+        }
+      },
+      "digests": 34,
+      "historical_match": {
+        "exact": 14,
+        "other_run_bytes": 2
+      },
+      "logs": 8,
+      "members": 40,
+      "mixed_outcomes": [
+        "02582",
+        "random3__200_12"
+      ],
+      "receipts": 212,
+      "restored": {
+        "SAT": 10,
+        "UNSAT": 9
+      },
+      "single_by_role": {
+        "cert.json": 7,
+        "cnf": 13,
+        "model.json": 8
+      },
+      "single_decoded_bytes": 46293596,
+      "single_holder": 28
+    },
+    "serial": {
+      "accepted": 19,
+      "calls": 16,
+      "controls": {
+        "missing external proof (992c071e: no rup under the certificate's proof name)": "missing-file error",
+        "missing input (SAT 02401: no w.cnf)": "missing-file error",
+        "missing input (UNSAT 02774: no w.cnf)": "missing-file error",
+        "wrong external proof (992c071e with a2e7b373's rup under its proof name)": "semantic failure",
+        "wrong input (02774's certificate with 02776's cnf)": "semantic failure",
+        "wrong model (02401 with 03446's model: cnf_sha256 of another input)": "semantic failure",
+        "wrong model (02401 with variable 2 flipped to false)": "semantic failure"
+      },
+      "restores": 19,
+      "second_holder": [
+        "4779d39ea2f2b052",
+        "992c071e4b8fe218",
+        "a2e7b37318bada8d"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec26-early-review/audit.json",
+      "sha256": "70e1944abbe5d0b17dfe5f877bac6c183ada7853ba52248b0b800bfc2793f163"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-early-review/audit.py",
+      "sha256": "d0f4dc19fada044ebc13fb161b37da66fb3ece857c5d3ebace8f4b5dbcd05d9a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-early-review/controls.json",
+      "sha256": "3c655b0da59c647b008f7fe348990e956c778a9bc2bb9080dde75657fe24b45f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-early-review/controls.py",
+      "sha256": "ee78fc6049d699aba3128c3a25b3984ec2e8030c8a17edc047e041242ba4c457"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-early-review.md",
+      "sha256": "b1124ca7f3f45f290d4bb8d221785371761160126eec1ace93ea2398fd0ae649"
+    },
+    {
+      "path": "experiments/results/g26-01-strict-check/controls.json",
+      "sha256": "b1d7f87e5f57fa3620f8e9e3860e9373c4c845d82da6716937764a9a4242c484"
+    },
+    {
+      "path": "experiments/results/g26-02-replay-links/controls.json",
+      "sha256": "e16280de1b8a9516ba8f94dfee528e664bfbebcbe3654f551aa6ecb609c9b941"
+    },
+    {
+      "path": "experiments/results/g26-02-replay-links/links.tsv",
+      "sha256": "344feb38dc8030527b3c16b25fa7c377c50226776f081c1a2def191744b3affa"
+    },
+    {
+      "path": "experiments/results/g26-03-serial-spof/critical.tsv",
+      "sha256": "6395221bcaf74c05ef0ee2979ea4ac015733a396f6dee3da72cd08da93958ba6"
+    },
+    {
+      "path": "experiments/results/g26-03-serial-spof/serial_spof.json",
+      "sha256": "5a51b9225bcbc9c7f31066d18d062e3faebba79e6cde04e5924ede83d7c65e4c"
+    },
+    {
+      "path": "experiments/results/g26-04-serial-bytes/bytes.tsv",
+      "sha256": "0d19e7af1fdd216528da3e97fed5ff8d2d85562c63ac221315760083f736facd"
+    },
+    {
+      "path": "experiments/results/g26-04-serial-bytes/calls.tsv",
+      "sha256": "ffdf372ead3740f9fd07feb1502e9aa6857373cd7e25513b7ed1ddd6f2b7f321"
+    },
+    {
+      "path": "experiments/results/g26-04-serial-bytes/serial_bytes.json",
+      "sha256": "327c4d9486116fc823f6177857261c4b75553fc21a33c11a4fbd0be5f7520825"
+    },
+    {
+      "path": "experiments/results/g26-05-alternate-timings/alternate_timings.json",
+      "sha256": "9752c1928753abee92b7d43e5478f56f0b99215950d302fba1a3aed7cc5faab8"
+    },
+    {
+      "path": "experiments/results/g26-05-alternate-timings/roles.tsv",
+      "sha256": "7cfeccd52eb8314e7297d09465e17a7b3cf483f63d78e2f63d22b506da2312e6"
+    },
+    {
+      "path": "experiments/results/g26-06-mixed-cases/locations.tsv",
+      "sha256": "cfc2aca2ee942525706829e62d194927d194c6656fe976c8bfcd16a260e51084"
+    },
+    {
+      "path": "experiments/results/g26-06-mixed-cases/mixed_cases.json",
+      "sha256": "a96def3cf32e83a9d8b65da1f55c80140f7a7bf0b8c6bcd6fbfa017be0f7af71"
+    },
+    {
+      "path": "experiments/results/g26-07-serial-restore/restore.json",
+      "sha256": "d7d861221cbaaaa804b96aed3e4fe5db030625c5d602158601330edc68e3d2dc"
+    },
+    {
+      "path": "experiments/results/g26-07-serial-restore/restore.tsv",
+      "sha256": "cd9f020420df775c8de9d64dfc99ccc1e02441704053a2009e66f1fab84e831c"
+    },
+    {
+      "path": "experiments/results/g26-08-verify/demo.json",
+      "sha256": "e3aecbd26aa054ee06bc99418f8b408394ad79771643f33e691454e45739ba6a"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-01-strict-check.md",
+      "sha256": "3fed2b6fae882ed0d0fe6ff5ff1c4903de293fcdd9c7af2dcc699d02ff61a615"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-02-replay-links.md",
+      "sha256": "52c9b460fa16c7be5c45a54fcd70f765c6875f10ced9bcef6f53edecb1f393aa"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-03-serial-spof.md",
+      "sha256": "85c21ba198971e14bf98e6a1536db987c1e25784cf75bb7b6626573b7ef89b52"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-04-serial-bytes.md",
+      "sha256": "da79a43ad9ac80480fe06057324e6550cb4b601f399af7c0e5898d7c31d9b5f0"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-05-alternate-timings.md",
+      "sha256": "fc54d8d7518fe3cb1d0d0bb89598876b47089c9f2e17fd2a2f43c357be2f5905"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-06-mixed-cases.md",
+      "sha256": "a7c25decddd9b6cb6053b2d5595b43746f25854ee1367683e936129c6ea55a7f"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-07-serial-restore.md",
+      "sha256": "b56d0ea089d102228b436369cb96e8d05ae177ac89b7c8bb14928116381ad5da"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-G26-08-verify.md",
+      "sha256": "7c549755b4d903edcf9602c50572b71c5b2200a5e1ed10e0941876b198cd5602"
+    },
+    {
+      "path": "experiments/claude_g26_01_strict_check.py",
+      "sha256": "75de0022037d70ca2ef6dd88c6d7174d29e55500bcc91c612f37e647d044c252"
+    },
+    {
+      "path": "experiments/claude_g26_02_replay_links.py",
+      "sha256": "a7f01fe3c66f63d74292fd2765ffff27708be274e9780750137959126918019a"
+    },
+    {
+      "path": "experiments/claude_g26_03_serial_spof.py",
+      "sha256": "c701f3279c7283eed133066138bb7e944be2844759ef7bc4531e28863003a07a"
+    },
+    {
+      "path": "experiments/claude_g26_04_serial_bytes.py",
+      "sha256": "34e33d105fa0448d35fbdd530533ae0621e24ae4e8606dbde70710ac5e0874c3"
+    },
+    {
+      "path": "experiments/claude_g26_05_alternate_timings.py",
+      "sha256": "ed8622ea040799a1d6b7624bcd1104df057f240d83825b9571f8965e06cbba36"
+    },
+    {
+      "path": "experiments/claude_g26_06_mixed_cases.py",
+      "sha256": "f2d6bebef0df227b7193f29fe4b32b0e3aed345c621bc6d8488d57ddf121e478"
+    },
+    {
+      "path": "experiments/claude_g26_07_serial_restore.py",
+      "sha256": "de8b62a9dd572d90c1b3181b88a55035387da2c68a588b3eff309c2e798e62fa"
+    },
+    {
+      "path": "experiments/claude_g26_08_verify.py",
+      "sha256": "2114312c39f544651da39087d074c1171a7635ed2e8f337cabc769fb63ce035c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/audit.json",
+      "sha256": "7812a7665c5e8a11aeea7e0775d660cedd36fbfbd55f40b47e400eb19358663e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/audit.py",
+      "sha256": "ca215e5bfbdbd9888e42f735b60d2f15d55f527b44c56508c7617de5d511dc70"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/controls.json",
+      "sha256": "6228518a2e3920a1eeb6e46791c8bafcd8d6681f09b29b3a58afd7316e955187"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/controls.py",
+      "sha256": "272954f631c5056f0578eead2f90842b7056c21836186743040faf402b5f3d32"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/replay.json",
+      "sha256": "b9206470f05156841828f87cfcb8866dba8e3bc5670bf0470eb1aae5752f96e7"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-midnight-review/replay.py",
+      "sha256": "032f62de7114abc44b1f7d7b5d5949c61147c8fa545fe2076521b072bd798111"
+    },
+    {
+      "path": "experiments/results/f25-08-companion/companion.csv",
+      "sha256": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4"
+    },
+    {
+      "path": "experiments/results/f25-05-recovery-locations/locations.tsv",
+      "sha256": "61aaa8406521e3c55974a8de7dd2ff30f3e1d8a3fc95db742d881db50c155b01"
+    },
+    {
+      "path": "experiments/results/c25-07-portable-manifest/manifest.json",
+      "sha256": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical measurements only. Distinct deposit files in the 45-file inventory. No new verdicts. Publication held before upload.",
+  "local_pdf_sha256": "738492658454c8076d4de0c0ec023487844bff19a0cad02ddcb45e44211422ff",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "7f8092603661b0571b7b340f24e3f37d59106474b7364437daec9520364a1525"
+  },
+  "pages": 466,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "4b91fd26d36a5369747f74024d30abd42e98b261",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    457,
+    458,
+    466
+  ]
+}

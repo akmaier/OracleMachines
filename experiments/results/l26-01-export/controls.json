@@ -1,0 +1,220 @@
+{
+ "cases": {
+  "correct pair": {
+   "change_log": {
+    "status": "verified",
+    "subsets": "original 17 entries, exit 4, LEGACY: LEGACY 17-entry log; companion 23 entries, exit 0, OK: complete 23-entry log",
+    "total": 23
+   },
+   "companion_called_complete": true,
+   "cross_checks_agree": true,
+   "exporter_exit": 0,
+   "other_rows": [
+    "verified"
+   ],
+   "runs": {
+    "companion": {
+     "change_log_stage": "OK",
+     "entries": 23,
+     "exit": 0,
+     "role_check": [],
+     "verdict": "OK"
+    },
+    "original": {
+     "change_log_stage": "LEGACY",
+     "entries": 17,
+     "exit": 4,
+     "role_check": [],
+     "verdict": "LEGACY"
+    }
+   }
+  },
+  "reversed roles": {
+   "change_log": {
+    "status": "check failed: change log (companion), original role: reader exit 0 (expected 4); verdict 'OK' (expected 'LEGACY'); change log stage 'OK' (expected 'LEGACY'); 23 change entries (expected 17); changes.csv 5774895a (expected f39dcc1c); tables.json 12b376bd (expected fe2a8ce2), companion role: reader exit 4 (expected 0); verdict 'LEGACY' (expected 'OK'); change log stage 'LEGACY' (expected 'OK'); 17 change entries (expected 23); changes.csv f39dcc1c (expected 5774895a); tables.json fe2a8ce2 (expected 12b376bd)",
+    "subsets": "original 23 entries, exit 0, OK: not LEGACY 17-entry log; companion 17 entries, exit 4, LEGACY: not complete 23-entry log",
+    "total": 17
+   },
+   "companion_called_complete": false,
+   "cross_checks_agree": true,
+   "exporter_exit": 1,
+   "other_rows": [
+    "verified"
+   ],
+   "runs": {
+    "companion": {
+     "change_log_stage": "LEGACY",
+     "entries": 17,
+     "exit": 4,
+     "role_check": [
+      "reader exit 4 (expected 0)",
+      "verdict 'LEGACY' (expected 'OK')",
+      "change log stage 'LEGACY' (expected 'OK')",
+      "17 change entries (expected 23)",
+      "changes.csv f39dcc1c (expected 5774895a)",
+      "tables.json fe2a8ce2 (expected 12b376bd)"
+     ],
+     "verdict": "LEGACY"
+    },
+    "original": {
+     "change_log_stage": "OK",
+     "entries": 23,
+     "exit": 0,
+     "role_check": [
+      "reader exit 0 (expected 4)",
+      "verdict 'OK' (expected 'LEGACY')",
+      "change log stage 'OK' (expected 'LEGACY')",
+      "23 change entries (expected 17)",
+      "changes.csv 5774895a (expected f39dcc1c)",
+      "tables.json 12b376bd (expected fe2a8ce2)"
+     ],
+     "verdict": "OK"
+    }
+   }
+  },
+  "stale companion digest": {
+   "change_log": {
+    "status": "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked), change log (companion, not checked), companion role: reader exit 1 (expected 0); verdict 'FAILED' (expected 'OK'); change log stage 'NOT CHECKED' (expected 'OK'); tables.json 6c97192f (expected 12b376bd)",
+    "subsets": "original 17 entries, exit 4, LEGACY: LEGACY 17-entry log; companion 23 entries, exit 1, FAILED: not complete 23-entry log",
+    "total": 23
+   },
+   "companion_called_complete": false,
+   "cross_checks_agree": true,
+   "exporter_exit": 1,
+   "other_rows": [
+    "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked)",
+    "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked), answers (companion, not checked)",
+    "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked), pairs (companion, not checked), exclusions (companion, not checked), eligibility (companion, not checked)",
+    "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked), pairs (companion, not checked), per-original (companion, not checked), eligibility (companion, not checked)",
+    "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked), per-original (companion, not checked), eligibility (companion, not checked)",
+    "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked), timing (companion, not checked)",
+    "check failed: file list (companion), identity (companion, not checked), summary (companion, not checked), timing (companion, not checked), exclusions (companion, not checked)"
+   ],
+   "runs": {
+    "companion": {
+     "change_log_stage": "NOT CHECKED",
+     "entries": 23,
+     "exit": 1,
+     "role_check": [
+      "reader exit 1 (expected 0)",
+      "verdict 'FAILED' (expected 'OK')",
+      "change log stage 'NOT CHECKED' (expected 'OK')",
+      "tables.json 6c97192f (expected 12b376bd)"
+     ],
+     "verdict": "FAILED"
+    },
+    "original": {
+     "change_log_stage": "LEGACY",
+     "entries": 17,
+     "exit": 4,
+     "role_check": [],
+     "verdict": "LEGACY"
+    }
+   }
+  },
+  "two legacy copies": {
+   "change_log": {
+    "status": "check failed: change log (companion), companion role: reader exit 4 (expected 0); verdict 'LEGACY' (expected 'OK'); change log stage 'LEGACY' (expected 'OK'); 17 change entries (expected 23); changes.csv f39dcc1c (expected 5774895a); tables.json fe2a8ce2 (expected 12b376bd)",
+    "subsets": "original 17 entries, exit 4, LEGACY: LEGACY 17-entry log; companion 17 entries, exit 4, LEGACY: not complete 23-entry log",
+    "total": 17
+   },
+   "companion_called_complete": false,
+   "cross_checks_agree": true,
+   "exporter_exit": 1,
+   "other_rows": [
+    "verified"
+   ],
+   "runs": {
+    "companion": {
+     "change_log_stage": "LEGACY",
+     "entries": 17,
+     "exit": 4,
+     "role_check": [
+      "reader exit 4 (expected 0)",
+      "verdict 'LEGACY' (expected 'OK')",
+      "change log stage 'LEGACY' (expected 'OK')",
+      "17 change entries (expected 23)",
+      "changes.csv f39dcc1c (expected 5774895a)",
+      "tables.json fe2a8ce2 (expected 12b376bd)"
+     ],
+     "verdict": "LEGACY"
+    },
+    "original": {
+     "change_log_stage": "LEGACY",
+     "entries": 17,
+     "exit": 4,
+     "role_check": [],
+     "verdict": "LEGACY"
+    }
+   }
+  },
+  "unavailable history": {
+   "change_log": {
+    "status": "unavailable: reader INCOMPLETE (exit 2) on original, companion",
+    "subsets": "original 17 entries, exit 2, INCOMPLETE: not LEGACY 17-entry log; companion 23 entries, exit 2, INCOMPLETE: not complete 23-entry log",
+    "total": 23
+   },
+   "companion_called_complete": false,
+   "cross_checks_agree": true,
+   "exporter_exit": 2,
+   "other_rows": [
+    "unavailable: reader INCOMPLETE (exit 2) on original, companion"
+   ],
+   "runs": {
+    "companion": {
+     "change_log_stage": "absent",
+     "entries": 23,
+     "exit": 2,
+     "role_check": [
+      "reader exit 2 (expected 0)",
+      "verdict 'INCOMPLETE' (expected 'OK')",
+      "change log stage 'absent' (expected 'OK')"
+     ],
+     "verdict": "INCOMPLETE"
+    },
+    "original": {
+     "change_log_stage": "absent",
+     "entries": 17,
+     "exit": 2,
+     "role_check": [
+      "reader exit 2 (expected 4)",
+      "verdict 'INCOMPLETE' (expected 'LEGACY')",
+      "change log stage 'absent' (expected 'LEGACY')"
+     ],
+     "verdict": "INCOMPLETE"
+    }
+   }
+  }
+ },
+ "correct_differs_from_k26_08_only_in": [
+  "change log entries (frozen H26 -> corrected): reader_verifies",
+  "change log entries (frozen H26 -> corrected): sources",
+  "change log entries (frozen H26 -> corrected): status",
+  "change log entries (frozen H26 -> corrected): subsets"
+ ],
+ "correct_equals_committed": true,
+ "evening": {
+  "exit": 0,
+  "identical_to_controls_json": true,
+  "k26_08_exports": {
+   "correct": {
+    "companion_exit": 0,
+    "status": "verified; original: LEGACY 17-entry log, companion: complete"
+   },
+   "legacy_in_companion_slot": {
+    "companion_exit": 4,
+    "status": "verified; original: LEGACY 17-entry log, companion: complete"
+   },
+   "stale_digest": {
+    "companion_exit": 1,
+    "status": "check failed: change log"
+   }
+  },
+  "stdout_sha256": "13a65d8208a4af2a8b77b52f6888ae6a05b4766ffbf136a3e117f585a914a7f6"
+ },
+ "inputs_unchanged": true,
+ "modules": {
+  "experiments/claude_l26_01_export.py": "24375d14785cca9b5640548110b2af11a0753981e47693a7754713d8d1e84f15"
+ },
+ "task": "L26-01"
+}

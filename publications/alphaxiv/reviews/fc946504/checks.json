@@ -1,0 +1,403 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": 21,
+    "checked": 22,
+    "controls": {
+      "changed result": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "equals syntax on changed result": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "list for id": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "list for verifier": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "missing argument": {
+        "code": 3,
+        "reported_copy": false,
+        "result": "",
+        "traceback": false
+      },
+      "repeated flag with changed second copy": {
+        "code": 3,
+        "reported_copy": false,
+        "result": "",
+        "traceback": false
+      },
+      "results count one as 1.0": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "results count one as 2": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "results count one as True": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "unchanged": {
+        "code": 0,
+        "reported_copy": true,
+        "result": "OK",
+        "traceback": false
+      },
+      "unknown option on changed result": {
+        "code": 3,
+        "reported_copy": false,
+        "result": "",
+        "traceback": false
+      },
+      "verifiers count one as 1.0": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      },
+      "verifiers count one as True": {
+        "code": 1,
+        "reported_copy": true,
+        "result": "FAILED",
+        "traceback": false
+      }
+    },
+    "rows": {
+      "checked": {
+        "SAT": 169,
+        "UNSAT": 143
+      },
+      "correction": {
+        "digest": "d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380",
+        "rows": [
+          "k20-22-replay-cpu/run.json $.r1901.rows[0]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[1]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[2]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[3]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[4]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[5]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[6]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[7]",
+          "k20-22-replay-cpu/run.json $.r1901.rows[8]"
+        ]
+      },
+      "different_evidence": {
+        "02583": 2,
+        "992c071e4b8fe218": 2,
+        "a2e7b37318bada8d": 2
+      },
+      "no_rows": {
+        "SAT": 45,
+        "UNSAT": 47
+      },
+      "only_timeouts": {
+        "UNSAT": 1
+      },
+      "over_budget": {
+        "SAT": 1,
+        "UNSAT": 3
+      },
+      "pairs": {
+        "02401": [
+          "r19-02-low-load/runs.jsonl line 1 $",
+          "r19-02-low-load/runs.jsonl line 2 $"
+        ],
+        "02807": [
+          "d17-01-ag1-repeats/runs.jsonl line 10 $",
+          "d17-01-ag1-repeats/runs.jsonl line 9 $"
+        ],
+        "02903": [
+          "d17-01-ag1-repeats/runs.jsonl line 26 $",
+          "d17-01-ag1-repeats/runs.jsonl line 25 $"
+        ]
+      },
+      "pooled": {
+        "SAT": 114,
+        "UNSAT": 85
+      },
+      "positions": 282,
+      "raw": {
+        "deadline": 29,
+        "fit": 342,
+        "over": 17,
+        "timeout": 92
+      },
+      "same_call": 213,
+      "selected_files": 246,
+      "serial": {
+        "SAT": 9,
+        "UNSAT": 7
+      },
+      "timed": {
+        "SAT": 123,
+        "UNSAT": 92
+      },
+      "unresolved_labels": {
+        "SAT": 8,
+        "UNSAT": 14
+      },
+      "verified": 252
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec26-morning-review/audit.json",
+      "sha256": "cda4bfbd296ab59758145100ac3ffedc30eb6f15f1eb3c329ded30f685e3d43d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-morning-review/audit.py",
+      "sha256": "c2ecab03330d69650ef5f83527ce894ade5292b5c0b941095adeac28c9b2e49a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-morning-review/controls.json",
+      "sha256": "2a1c47a58ffee1d8bb6e94dfc127199ce3365050673fd1ae30a1082d3a905539"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec26-morning-review/controls.py",
+      "sha256": "8cb7d836e81578a25541fb7714ce9d6834eefdbcf36c3b2536a7444054818cc1"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-morning-review.md",
+      "sha256": "009047ca11e82b9d35230bb9e081b9b0b3cbe21ee8cc0bd415d5f3349de00e49"
+    },
+    {
+      "path": "experiments/results/h26-01-reader/controls.json",
+      "sha256": "291f67830d31081cc0dd688a185c7d51a9c6f01a2dc811670afb325a5add2bae"
+    },
+    {
+      "path": "experiments/results/h26-02-receipt-counts/controls.json",
+      "sha256": "5322163126223142f7f130222fe2ffe6075599a43e49697c704a31772f26ca9f"
+    },
+    {
+      "path": "experiments/results/h26-03-reader/controls.json",
+      "sha256": "b684777e2bf4e6d016317c63b832be8449bbf14a4215844372b170a69d47a08e"
+    },
+    {
+      "path": "experiments/results/h26-03-reader/reads.tsv",
+      "sha256": "2b3a93284e349ee1b37473689bfdeced5bc19e0d35d4c0920a2edb7c6802cefb"
+    },
+    {
+      "path": "experiments/results/h26-04-union-by-log/log_originals.csv",
+      "sha256": "56141114765e7dda9161ad93a5fd7a2b19b61abdcda2119e5e55eb822190c89b"
+    },
+    {
+      "path": "experiments/results/h26-04-union-by-log/logs.csv",
+      "sha256": "8c188a7384bd6d566223ed00e89b43e47eb15b609d9c4472c65b22f9656900e2"
+    },
+    {
+      "path": "experiments/results/h26-04-union-by-log/overlap.csv",
+      "sha256": "1abcb2bad8b5a0ce65cc0ab780eb1c1ad51653e81012149843314ca127893091"
+    },
+    {
+      "path": "experiments/results/h26-04-union-by-log/union.json",
+      "sha256": "3a1de635cd2a59353ef53c9f91f8f71d74d959ce04e18b323d2afa93588293a0"
+    },
+    {
+      "path": "experiments/results/h26-04-union-by-log/unmatched.csv",
+      "sha256": "56081620c0192ac921a00e044814ad5191bd8ad8d8e09ab9dd927b6c0039093c"
+    },
+    {
+      "path": "experiments/results/h26-05-serial-interpretation/interpretation.json",
+      "sha256": "4b30f79f0c8261190d131baf982a62d5f950e010a6d1609bfd36d2c0d6fa7b82"
+    },
+    {
+      "path": "experiments/results/h26-05-serial-interpretation/originals.csv",
+      "sha256": "7752722914a1abce0d03af2d43c3f3f072d65d1d407671f188582bfd079bbec0"
+    },
+    {
+      "path": "experiments/results/h26-05-serial-interpretation/positions.csv",
+      "sha256": "45de56d772c49a8c039b0c6660b1ff9251e73c0db48ac2cbf914ab47c1520a3f"
+    },
+    {
+      "path": "experiments/results/h26-06-outside-union/outside.csv",
+      "sha256": "4a978ecd01168a728c75ed3e0cb5e09ae8a1f9cfaae5ae75050a4c7ffbc46158"
+    },
+    {
+      "path": "experiments/results/h26-06-outside-union/outside.json",
+      "sha256": "e1a241a47c143fed6fc261f331697b1bc6179e852278325ece40f7a26f3a8b10"
+    },
+    {
+      "path": "experiments/results/h26-06-outside-union/x251_unavailable.csv",
+      "sha256": "24f6dc4029df9e9777904559c64ebd8fe80ecaa05dc729c243fb3bd7a1012e60"
+    },
+    {
+      "path": "experiments/results/h26-07-comparable-budget/budget.json",
+      "sha256": "353f115b94e1b665b2d7ac9cd1beb1f02628f6dc2c595d7b686d3e6a4b1af176"
+    },
+    {
+      "path": "experiments/results/h26-07-comparable-budget/comparators.csv",
+      "sha256": "ea5c084571c4c3c6dd6000996c5eb6f3e51e0cfa7d36404fda2c9a2fa7b341e2"
+    },
+    {
+      "path": "experiments/results/h26-07-comparable-budget/fields.csv",
+      "sha256": "1d4fc3dc8b70b2f9fe7e8981c1ab967464aea52b39484ce5ec4cea1c02b1aa2c"
+    },
+    {
+      "path": "experiments/results/h26-07-comparable-budget/recount.csv",
+      "sha256": "34205d0400e6b3914cf6e2df2e6240c48678c78fe5ce06651d62a94fb7152e02"
+    },
+    {
+      "path": "experiments/results/h26-08-coverage-table/coverage.csv",
+      "sha256": "0bcf2167d514fd1cfdc60a2ba3ff6c245d6f0b05d4d4f2ebbeb056d82bedc05b"
+    },
+    {
+      "path": "experiments/results/h26-08-coverage-table/coverage.json",
+      "sha256": "04d3047c0abcfa05656b9e29b9e679cb6fcdbb824a91a51244d5af7d31f158a6"
+    },
+    {
+      "path": "experiments/results/h26-08-coverage-table/unresolved.csv",
+      "sha256": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-01-reader.md",
+      "sha256": "af6b985512bf68c811f8452fae3a9e11e69e2bf374c2a92df61dd3239bac72d8"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-02-receipt-counts.md",
+      "sha256": "0d2689e835c1d5bb212d0563f367bb7efb9045cade27bf91db445b520a5072b9"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-03-clean-checkout.md",
+      "sha256": "3559864ffd1f0a0cad79bc34cc3d19ee670f3ec0b2390ca6db75973f92f09a42"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-04-union-by-log.md",
+      "sha256": "4b09323e10dc9ce6d2ad9a97affce5db8d0ea2efb915eb4fd0fefc9cdd1348f9"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-05-serial-interpretation.md",
+      "sha256": "9a3e5dc54d6c1404193995ab2080023c57d356327805910dbe222327d8318116"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-06-outside-union.md",
+      "sha256": "1841f8f1f0b60fd057a2d6d5a9dcf22806b87b843e9239ee213abb035ae5ce1a"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-07-comparable-budget.md",
+      "sha256": "8267d493144e205265cad775a710d8163000d96a481e82855ba482f43618a578"
+    },
+    {
+      "path": "research/opus-results/2026-12-26-H26-08-coverage-table.md",
+      "sha256": "056f8c1180faaa6e1a8d35dde6882b529e5996fc33ff04aedeb167c7a6d07307"
+    },
+    {
+      "path": "experiments/claude_h26_01_controls.py",
+      "sha256": "d213ea6a7f3aab4d7093ab20d9ea46eca97a1dcfedab856f2817a3399aad4551"
+    },
+    {
+      "path": "experiments/claude_h26_01_reader.py",
+      "sha256": "7b33e9ee7bdc4949be8b8b27f41f1c7b8f039c025d34bcaf33ef69dffeff38d2"
+    },
+    {
+      "path": "experiments/claude_h26_02_receipt_counts.py",
+      "sha256": "d24816d282a8947b594c6ff664ecde3646c2a10bddd31d764359bbb3cff80751"
+    },
+    {
+      "path": "experiments/claude_h26_03_controls.py",
+      "sha256": "0bce8196d7ab5aa4fb98e14be5e63a69dd70b2053b9fd9269a2f06ac3e302480"
+    },
+    {
+      "path": "experiments/claude_h26_03_reader.py",
+      "sha256": "13d02bf333cbc9e095675e8f772d08e463c37309eac295e43b2d726d9fee0bf8"
+    },
+    {
+      "path": "experiments/claude_h26_04_union_by_log.py",
+      "sha256": "09a330cb62a9acfbffcad1d7f88cf07417183b05c113bcf94fd4da6ef59f5675"
+    },
+    {
+      "path": "experiments/claude_h26_05_serial_interpretation.py",
+      "sha256": "b9c7302c5b11449c8dcee72efb1ea641c9eeba05612f83d7d4e4c4fb10c82333"
+    },
+    {
+      "path": "experiments/claude_h26_06_outside_union.py",
+      "sha256": "e995e16b5f659e667ad110a1037eb099e7b99e54d2221ccac9ff568b82333b48"
+    },
+    {
+      "path": "experiments/claude_h26_07_comparable_budget.py",
+      "sha256": "4a5685366b497d20de1ad4f87598fc3c0f3b20ceb7b18e6587e291e8c0452e96"
+    },
+    {
+      "path": "experiments/claude_h26_08_coverage_table.py",
+      "sha256": "451701ab46d7fda0c61ef47da5b14e2c3d2621aecaf83a463ba9f4fd5e0dca80"
+    },
+    {
+      "path": "experiments/results/f25-08-companion/companion.csv",
+      "sha256": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4"
+    },
+    {
+      "path": "experiments/results/e25-05-timing-companion/positions.csv",
+      "sha256": "44a78233072e9070d4dc9c698f3a2aa11d68033e8de62d614eb97f08e18988dc"
+    },
+    {
+      "path": "experiments/results/c25-07-portable-manifest/manifest.json",
+      "sha256": "7675497a234aa9bc3fc7f4daa0e4590a9434314885326b27f53bffd3bc08fd3a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec23-evening-review/audit.json",
+      "sha256": "a39a3f249e68797b4d64ac6bce8d94ec4bf9769b26619a746e10b2b9e2ae87c2"
+    },
+    {
+      "path": "experiments/results/q24-08-archive-reconcile/reconcile.json",
+      "sha256": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c"
+    },
+    {
+      "path": "experiments/results/as9-futoshiki-large/manifest.json",
+      "sha256": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7"
+    },
+    {
+      "path": "experiments/results/u24-08-archive-table/archive_table.json",
+      "sha256": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4"
+    },
+    {
+      "path": "experiments/results/d25-02-recovery-export/recovery_export.json",
+      "sha256": "2dd9117769c0ff8985ebcb04762ea13eaf67dbdd35b30098c6db64cbf27ffb44"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical measurements only. H26-03 differs only in the checkout commit or directory. No paired row has a recorded exit. Publication held before upload.",
+  "local_pdf_sha256": "5c35ee7b89e10b0df195faa212a6011d2b99b596b36c7c4efeb4a3a5405b846a",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "e5078a0ac69c06a28b380c6491442405c30f32649a30fdf996f21417d2bda98a"
+  },
+  "pages": 466,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "fc9465047bcc97d2126e75a836d98599dc285763",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    458,
+    459,
+    466
+  ]
+}

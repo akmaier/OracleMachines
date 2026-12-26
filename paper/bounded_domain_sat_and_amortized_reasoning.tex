@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{4b91fd26}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fc946504}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25342,6 +25342,48 @@ the archived answers and add no timing measurements.
 
 \href{https://github.com/akmaier/OracleMachines/blob/4b91fd26/research/opus-results/2026-12-26-early-review.md}{Serial evidence and limits of the reader command.}
 \href{https://github.com/akmaier/OracleMachines/tree/4b91fd26/experiments/results/cnf-opus-dec26-early-review}{Inventory checks and controls on copies.}
+
+\paragraph{What can we compare under a common budget?}
+We matched all 480 rows of the eight historical logs to their
+originals. The table counts each checked input once. An input
+with a completed call over budget and a timeout appears in the
+third row unless it also has a qualifying call.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Observation & SAT & UNSAT & Total \\
+\midrule
+Within budget, pooled checker & 114 & 85 & 199 \\
+Within budget, serial checker & 9 & 7 & 16 \\
+All completed calls over budget & 1 & 3 & 4 \\
+Timeouts only & 0 & 1 & 1 \\
+No observation & 45 & 47 & 92 \\
+\midrule
+Checked originals & 169 & 143 & 312 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two sections of the logs explain the difference between the
+399 rows in the initial comparison and the full 480. Nine
+timeouts in the \texttt{r1901} section of K20-22 refer to one
+checked UNSAT input. The section header identifies the input.
+Counting only the 2018 section would leave it among the inputs
+with no observation. The other 72 rows concern twelve AS9 inputs
+outside the checked archive.
+
+Of 252 calls with verified records, 246 used the selected files.
+The remaining six used different evidence for three inputs.
+Both counts cover the same 215 originals. Among the selected
+calls, only three had an explicitly paired second arm. All
+three second arms timed out. The printed ten seconds in a
+timeout row is a placeholder. No paired row records a worker
+exit, so these observations cannot establish a speedup under
+a rule requiring exit records for both arms.
+
+\href{https://github.com/akmaier/OracleMachines/blob/fc946504/research/opus-results/2026-12-26-morning-review.md}{Review of the historical comparison.}
+\href{https://github.com/akmaier/OracleMachines/tree/fc946504/experiments/results/cnf-opus-dec26-morning-review}{Full row audit and reader checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

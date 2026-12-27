@@ -1,0 +1,59 @@
+{
+ "a linked table absent (memberships.csv)": {
+  "absent": [
+   "experiments/results/l26-03-exclusions/memberships.csv"
+  ],
+  "changed_blobs": [],
+  "findings": [
+   "report.md \u2026 without a qualifying time: ../l26-03-exclusions/memberships.csv does not resolve to a file",
+   "report.json \u2026 without a qualifying time: l26-03-exclusions/memberships.csv does not resolve to a file",
+   "report.csv \u2026 without a qualifying time: l26-03-exclusions/memberships.csv does not resolve to a file"
+  ],
+  "n_findings": 3
+ },
+ "a linked table changed (overruns.csv, one byte)": {
+  "absent": [],
+  "changed_blobs": [
+   "experiments/results/l26-03-exclusions/overruns.csv"
+  ],
+  "findings": [],
+  "n_findings": 0
+ },
+ "report.csv: one source dropped": {
+  "absent": [],
+  "changed_blobs": [
+   "experiments/results/l26-06-report/report.csv"
+  ],
+  "findings": [
+   "\u2026 timed within 10 s (selected call, clock + checker): formats name different sources {\"report.csv\": [\"experiments/results/j26-02-selected-times/originals.csv\"], \"report.json\": [\"experiments/results/j26-02-selected-times/originals.csv\", \"experiments/results/l26-02-categories/observations.csv\"], \"report.md\": [\"experiments/results/j26-02-selected-times/originals.csv\", \"experiments/results/l26-02-categories/observations.csv\"]}"
+  ],
+  "n_findings": 1
+ },
+ "report.json: the explicit-pairs source replaced by selected.csv (formats disagree)": {
+  "absent": [],
+  "changed_blobs": [
+   "experiments/results/l26-06-report/report.json"
+  ],
+  "findings": [
+   "Explicit pairs: formats name different sources {\"report.csv\": [\"experiments/results/k26-04-eligibility/pairs.csv\"], \"report.json\": [\"experiments/results/k26-04-eligibility/selected.csv\"], \"report.md\": [\"experiments/results/k26-04-eligibility/pairs.csv\"]}"
+  ],
+  "n_findings": 1
+ },
+ "report.md: one link points to an absent file": {
+  "absent": [],
+  "changed_blobs": [
+   "experiments/results/l26-06-report/report.md"
+  ],
+  "findings": [
+   "Explicit pairs: formats name different sources {\"report.csv\": [\"experiments/results/k26-04-eligibility/pairs.csv\"], \"report.json\": [\"experiments/results/k26-04-eligibility/pairs.csv\"], \"report.md\": [\"experiments/results/k26-04-eligibility/pair.csv\"]}",
+   "report.md Explicit pairs: ../k26-04-eligibility/pair.csv does not resolve to a file"
+  ],
+  "n_findings": 2
+ },
+ "unchanged": {
+  "absent": [],
+  "changed_blobs": [],
+  "findings": [],
+  "n_findings": 0
+ }
+}

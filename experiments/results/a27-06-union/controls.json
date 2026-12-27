@@ -1,0 +1,56 @@
+{
+ "controls": {
+  "a checked original listed twice": {
+   "findings": [
+    "checked original 0ee8d3406fcea81c appears 2 times"
+   ],
+   "rejected": true
+  },
+  "a pooled reading relabelled serial in J26-02": {
+   "findings": [
+    "00003: U24-08 timing pooled but J26-02 serial"
+   ],
+   "rejected": true
+  },
+  "a selected-call receipt relabelled (same call -> by content)": {
+   "findings": [
+    "00003: selected-call receipt 'receipt by content (another call, equal bytes)' but I26-02 relation 'verified, selected files, selected call'"
+   ],
+   "rejected": true
+  },
+  "a timed original marked untimed": {
+   "findings": [
+    "00003: U24-08 timed False but J26-02 selected call present",
+    "00003: timed False but L26-03 exclusion absent",
+    "00003: untimed but in U24-05 per_input"
+   ],
+   "rejected": true
+  },
+  "all-records classes of 02401 (SAT) and 00054 (UNSAT) exchanged (class totals kept)": {
+   "findings": [
+    "00054: U24-08 classes differ from U24-05 per_input",
+    "02401: U24-08 classes differ from U24-05 per_input"
+   ],
+   "rejected": true
+  },
+  "an AS9 input added as a checked original": {
+   "findings": [
+    "AS9 digest 6a7669fa5b44eb88 is also a checked original",
+    "random3__200_9: timed False but L26-03 exclusion absent"
+   ],
+   "rejected": true
+  },
+  "an unresolved label added as a checked original": {
+   "findings": [
+    "unresolved digest 9b8fc9a624339440 is also a checked original",
+    "02186: timed False but L26-03 exclusion absent"
+   ],
+   "rejected": true
+  },
+  "unchanged": {
+   "findings": [],
+   "rejected": false
+  }
+ },
+ "task": "A27-06"
+}

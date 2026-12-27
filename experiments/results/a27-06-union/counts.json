@@ -1,0 +1,332 @@
+{
+ "disjoint": {
+  "checker reading (215)": {
+   "pooled": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "serial": {
+    "SAT": 9,
+    "UNSAT": 7,
+    "total": 16
+   }
+  },
+  "input evidence of the qualifying calls (215)": {
+   "digest in own row": {
+    "SAT": 6,
+    "UNSAT": 0,
+    "total": 6
+   },
+   "pre-call table and check": {
+    "SAT": 3,
+    "UNSAT": 7,
+    "total": 10
+   },
+   "worker digest in its witness, measured later": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "input evidence over all records (312)": {
+   "input digest: elsewhere in the producing record: file header": {
+    "SAT": 0,
+    "UNSAT": 1,
+    "total": 1
+   },
+   "input digest: producing row": {
+    "SAT": 44,
+    "UNSAT": 26,
+    "total": 70
+   },
+   "neither: short label": {
+    "SAT": 0,
+    "UNSAT": 5,
+    "total": 5
+   },
+   "neither: table + check": {
+    "SAT": 1,
+    "UNSAT": 9,
+    "total": 10
+   },
+   "neither: table only": {
+    "SAT": 115,
+    "UNSAT": 85,
+    "total": 200
+   },
+   "witness digest, every witness file identified": {
+    "SAT": 9,
+    "UNSAT": 15,
+    "total": 24
+   },
+   "witness digest, not every witness file identified": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   }
+  },
+  "input evidence over all records, timed (215)": {
+   "input digest: producing row": {
+    "SAT": 6,
+    "UNSAT": 1,
+    "total": 7
+   },
+   "neither: table + check": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "neither: table only": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "witness digest, every witness file identified": {
+    "SAT": 2,
+    "UNSAT": 1,
+    "total": 3
+   },
+   "witness digest, not every witness file identified": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   }
+  },
+  "input evidence over all records, without a qualifying time (97)": {
+   "input digest: elsewhere in the producing record: file header": {
+    "SAT": 0,
+    "UNSAT": 1,
+    "total": 1
+   },
+   "input digest: producing row": {
+    "SAT": 38,
+    "UNSAT": 25,
+    "total": 63
+   },
+   "neither: short label": {
+    "SAT": 0,
+    "UNSAT": 5,
+    "total": 5
+   },
+   "neither: table + check": {
+    "SAT": 0,
+    "UNSAT": 6,
+    "total": 6
+   },
+   "neither: table only": {
+    "SAT": 1,
+    "UNSAT": 0,
+    "total": 1
+   },
+   "witness digest, every witness file identified": {
+    "SAT": 7,
+    "UNSAT": 14,
+    "total": 21
+   }
+  },
+  "receipt of the selected call (215)": {
+   "receipt by content (another call, equal bytes)": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "receipt from the same call": {
+    "SAT": 123,
+    "UNSAT": 90,
+    "total": 213
+   }
+  },
+  "why no qualifying time (97)": {
+   "did not finish": {
+    "SAT": 0,
+    "UNSAT": 1,
+    "total": 1
+   },
+   "no timing row": {
+    "SAT": 44,
+    "UNSAT": 44,
+    "total": 88
+   },
+   "no timing row;X251: other evidence": {
+    "SAT": 1,
+    "UNSAT": 1,
+    "total": 2
+   },
+   "no timing row;timeout-only files": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "over 10 s": {
+    "SAT": 1,
+    "UNSAT": 0,
+    "total": 1
+   },
+   "over 10 s;did not finish;X251: other evidence": {
+    "SAT": 0,
+    "UNSAT": 3,
+    "total": 3
+   }
+  }
+ },
+ "overlaps_before_selection": {
+  "position classes of each checked original (312)": {
+   "deadline+fit+over+timeout": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "deadline+fit+timeout": {
+    "SAT": 5,
+    "UNSAT": 3,
+    "total": 8
+   },
+   "deadline+over+timeout": {
+    "SAT": 0,
+    "UNSAT": 3,
+    "total": 3
+   },
+   "fit": {
+    "SAT": 116,
+    "UNSAT": 87,
+    "total": 203
+   },
+   "fit+timeout": {
+    "SAT": 2,
+    "UNSAT": 0,
+    "total": 2
+   },
+   "no position": {
+    "SAT": 45,
+    "UNSAT": 47,
+    "total": 92
+   },
+   "over": {
+    "SAT": 1,
+    "UNSAT": 0,
+    "total": 1
+   },
+   "timeout": {
+    "SAT": 0,
+    "UNSAT": 1,
+    "total": 1
+   }
+  },
+  "position classes of the unresolved and AS9 inputs": {
+   "AS9 input | fit": 10,
+   "AS9 input | timeout": 2,
+   "unresolved X251 label | no position": 22
+  },
+  "qualifying class x all-records class (215)": {
+   "digest in own row | input digest: producing row": {
+    "SAT": 6,
+    "UNSAT": 0,
+    "total": 6
+   },
+   "pre-call table and check | input digest: producing row": {
+    "SAT": 0,
+    "UNSAT": 1,
+    "total": 1
+   },
+   "pre-call table and check | neither: table + check": {
+    "SAT": 1,
+    "UNSAT": 3,
+    "total": 4
+   },
+   "pre-call table and check | witness digest, every witness file identified": {
+    "SAT": 2,
+    "UNSAT": 1,
+    "total": 3
+   },
+   "pre-call table and check | witness digest, not every witness file identified": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "worker digest in its witness, measured later | neither: table only": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "receipt relations of the in-budget positions of each checked original (312)": {
+   "no in-budget position": {
+    "SAT": 46,
+    "UNSAT": 51,
+    "total": 97
+   },
+   "no verified record+verified, different files+verified, selected files, another call with identical bytes+verified, selected files, selected call": {
+    "SAT": 1,
+    "UNSAT": 0,
+    "total": 1
+   },
+   "no verified record+verified, selected files, another call with identical bytes+verified, selected files, selected call": {
+    "SAT": 4,
+    "UNSAT": 0,
+    "total": 4
+   },
+   "verified, different files+verified, selected files, selected call": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "verified, selected files, another call with identical bytes": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "verified, selected files, another call with identical bytes+verified, selected files, selected call": {
+    "SAT": 3,
+    "UNSAT": 3,
+    "total": 6
+   },
+   "verified, selected files, selected call": {
+    "SAT": 115,
+    "UNSAT": 85,
+    "total": 200
+   }
+  }
+ },
+ "pins": {
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "i26-07-corrected-tables/coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "i26-07-corrected-tables/outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "i26-07-corrected-tables/unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974",
+  "j26-02-selected-times/originals.csv": "672a95e4173301daed630c39593bb68c329589352c64070a354166ce8cb15ab9",
+  "l26-03-exclusions/inputs.csv": "58f7b79335bc1e0c58143aac3fc5aa5c789a27451c506aacfbe550727d70891d",
+  "u24-05-two-summaries/summaries.json": "fac3e90be0749ce52ae0b1610b75a349627db88d047b5a018885f0675227e38b",
+  "u24-08-archive-table/archive_table.csv": "672d55a9a765384151bd3d036bc24598f7046e9f3c5bd0b3aee2a95cca5ca49d"
+ },
+ "populations": {
+  "AS9 inputs (manifest labels)": {
+   "SAT": 6,
+   "UNSAT": 6,
+   "total": 12
+  },
+  "checked originals": {
+   "SAT": 169,
+   "UNSAT": 143,
+   "total": 312
+  },
+  "distinct digests": 346,
+  "records": 346,
+  "timed (selected position)": {
+   "SAT": 123,
+   "UNSAT": 92,
+   "total": 215
+  },
+  "unresolved X251 labels (labels, no checked answer)": {
+   "SAT": 8,
+   "UNSAT": 14,
+   "total": 22
+  },
+  "without a qualifying time": {
+   "SAT": 46,
+   "UNSAT": 51,
+   "total": 97
+  }
+ },
+ "task": "A27-06"
+}

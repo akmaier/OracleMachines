@@ -1,0 +1,820 @@
+{
+ "controls": [
+  {
+   "control": "JSON split: SAT absent",
+   "details": {
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept.SAT absent (half split)",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept.SAT absent (half split)"
+   },
+   "expected": {
+    "same_call.SAT": "half split",
+    "same_call.UNSAT": "half split"
+   },
+   "fields": 90,
+   "fields_usable": 88,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.SAT": "half split",
+    "same_call.UNSAT": "half split"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON split: total absent",
+   "details": {
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels[2].kept.total absent"
+   },
+   "expected": {
+    "same_call.total": "missing key"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.total": "missing key"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON split: SAT null",
+   "details": {
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept.SAT is null",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept: the other half is null"
+   },
+   "expected": {
+    "same_call.SAT": "null",
+    "same_call.UNSAT": "split unusable"
+   },
+   "fields": 90,
+   "fields_usable": 88,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.SAT": "null",
+    "same_call.UNSAT": "split unusable"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON split: total null",
+   "details": {
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels[2].kept.total is null"
+   },
+   "expected": {
+    "same_call.total": "null"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.total": "null"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON split: SAT true",
+   "details": {
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept.SAT = true, a Boolean, not a count",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept: the other half is boolean"
+   },
+   "expected": {
+    "same_call.SAT": "boolean",
+    "same_call.UNSAT": "split unusable"
+   },
+   "fields": 90,
+   "fields_usable": 88,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.SAT": "boolean",
+    "same_call.UNSAT": "split unusable"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON zero: R4 total false",
+   "details": {
+    "r4.total": "experiments/results/b27-06-receipts/summary.json levels[3].kept.total = false, a Boolean, not a count"
+   },
+   "expected": {
+    "r4.total": "boolean"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "r4"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "r4.total": "boolean"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON split: SAT -1, UNSAT 214 (sum kept)",
+   "details": {
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept.SAT = -1, negative",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept: the other half is negative"
+   },
+   "expected": {
+    "same_call.SAT": "negative",
+    "same_call.UNSAT": "split unusable"
+   },
+   "fields": 90,
+   "fields_usable": 88,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.SAT": "negative",
+    "same_call.UNSAT": "split unusable"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON split: total \"213\" (string)",
+   "details": {
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels[2].kept.total = '213' (str), not a count"
+   },
+   "expected": {
+    "same_call.total": "wrong type"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.total": "wrong type"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON split: SAT + UNSAT != total",
+   "details": {
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept: SAT 124 + UNSAT 90 != total 213",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept: SAT 124 + UNSAT 90 != total 213"
+   },
+   "expected": {
+    "same_call.SAT": "split unusable",
+    "same_call.UNSAT": "split unusable"
+   },
+   "fields": 90,
+   "fields_usable": 88,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.SAT": "split unusable",
+    "same_call.UNSAT": "split unusable"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON container: kept is a list",
+   "details": {
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept is list, expected an object",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels[2].kept is list, expected an object",
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels[2].kept is list, expected an object"
+   },
+   "expected": {
+    "same_call.SAT": "wrong type",
+    "same_call.UNSAT": "wrong type",
+    "same_call.total": "wrong type"
+   },
+   "fields": 90,
+   "fields_usable": 87,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.SAT": "wrong type",
+    "same_call.UNSAT": "wrong type",
+    "same_call.total": "wrong type"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON container: levels is an object",
+   "details": {
+    "r4.SAT": "experiments/results/b27-06-receipts/summary.json levels is Obj, expected a list",
+    "r4.UNSAT": "experiments/results/b27-06-receipts/summary.json levels is Obj, expected a list",
+    "r4.total": "experiments/results/b27-06-receipts/summary.json levels is Obj, expected a list",
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels is Obj, expected a list",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels is Obj, expected a list",
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels is Obj, expected a list"
+   },
+   "expected": {
+    "r4.SAT": "wrong type",
+    "r4.UNSAT": "wrong type",
+    "r4.total": "wrong type",
+    "same_call.SAT": "wrong type",
+    "same_call.UNSAT": "wrong type",
+    "same_call.total": "wrong type"
+   },
+   "fields": 90,
+   "fields_usable": 84,
+   "numbers_affected": [
+    "r4",
+    "same_call"
+   ],
+   "numbers_fully_usable": 36,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "r4.SAT": "wrong type",
+    "r4.UNSAT": "wrong type",
+    "r4.total": "wrong type",
+    "same_call.SAT": "wrong type",
+    "same_call.UNSAT": "wrong type",
+    "same_call.total": "wrong type"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON container: levels null",
+   "details": {
+    "r4.SAT": "experiments/results/b27-06-receipts/summary.json levels is NoneType, expected a list",
+    "r4.UNSAT": "experiments/results/b27-06-receipts/summary.json levels is NoneType, expected a list",
+    "r4.total": "experiments/results/b27-06-receipts/summary.json levels is NoneType, expected a list",
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels is NoneType, expected a list",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels is NoneType, expected a list",
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels is NoneType, expected a list"
+   },
+   "expected": {
+    "r4.SAT": "wrong type",
+    "r4.UNSAT": "wrong type",
+    "r4.total": "wrong type",
+    "same_call.SAT": "wrong type",
+    "same_call.UNSAT": "wrong type",
+    "same_call.total": "wrong type"
+   },
+   "fields": 90,
+   "fields_usable": 84,
+   "numbers_affected": [
+    "r4",
+    "same_call"
+   ],
+   "numbers_fully_usable": 36,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "r4.SAT": "wrong type",
+    "r4.UNSAT": "wrong type",
+    "r4.total": "wrong type",
+    "same_call.SAT": "wrong type",
+    "same_call.UNSAT": "wrong type",
+    "same_call.total": "wrong type"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON duplicate: total twice in kept",
+   "details": {
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels[2].kept.total appears twice"
+   },
+   "expected": {
+    "same_call.total": "duplicate key"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "same_call"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "same_call.total": "duplicate key"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON duplicate: \"levels\" twice at top level",
+   "details": {
+    "r4.SAT": "experiments/results/b27-06-receipts/summary.json levels appears twice",
+    "r4.UNSAT": "experiments/results/b27-06-receipts/summary.json levels appears twice",
+    "r4.total": "experiments/results/b27-06-receipts/summary.json levels appears twice",
+    "same_call.SAT": "experiments/results/b27-06-receipts/summary.json levels appears twice",
+    "same_call.UNSAT": "experiments/results/b27-06-receipts/summary.json levels appears twice",
+    "same_call.total": "experiments/results/b27-06-receipts/summary.json levels appears twice"
+   },
+   "expected": {
+    "r4.SAT": "duplicate key",
+    "r4.UNSAT": "duplicate key",
+    "r4.total": "duplicate key",
+    "same_call.SAT": "duplicate key",
+    "same_call.UNSAT": "duplicate key",
+    "same_call.total": "duplicate key"
+   },
+   "fields": 90,
+   "fields_usable": 84,
+   "numbers_affected": [
+    "r4",
+    "same_call"
+   ],
+   "numbers_fully_usable": 36,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {
+    "r4.SAT": "duplicate key",
+    "r4.UNSAT": "duplicate key",
+    "r4.total": "duplicate key",
+    "same_call.SAT": "duplicate key",
+    "same_call.UNSAT": "duplicate key",
+    "same_call.total": "duplicate key"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON duplicate: off the path (\"task\" twice)",
+   "details": {},
+   "expected": {},
+   "fields": 90,
+   "fields_usable": 90,
+   "numbers_affected": [],
+   "numbers_fully_usable": 38,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {},
+   "statuses_match": true
+  },
+  {
+   "control": "JSON legitimate zero: same_call 0 / 0 / 0",
+   "details": {},
+   "expected": {},
+   "fields": 90,
+   "fields_usable": 90,
+   "numbers_affected": [],
+   "numbers_fully_usable": 38,
+   "ok_fields_with_changed_value": [
+    "same_call.SAT",
+    "same_call.UNSAT",
+    "same_call.total"
+   ],
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "statuses": {},
+   "statuses_match": true
+  },
+  {
+   "control": "JSON int: joint null",
+   "details": {
+    "joint.value": "experiments/results/c27-06-scope/summary.json joint_receipt_and_clean_exit_by_call is null"
+   },
+   "expected": {
+    "joint.value": "null"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "joint"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/c27-06-scope/summary.json",
+   "statuses": {
+    "joint.value": "null"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON int: joint false",
+   "details": {
+    "joint.value": "experiments/results/c27-06-scope/summary.json joint_receipt_and_clean_exit_by_call = false, a Boolean, not a count"
+   },
+   "expected": {
+    "joint.value": "boolean"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "joint"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/c27-06-scope/summary.json",
+   "statuses": {
+    "joint.value": "boolean"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON int: exits_in_282 -5",
+   "details": {
+    "exits_in_282.value": "experiments/results/c27-06-scope/summary.json exits_in_282 = -5, negative"
+   },
+   "expected": {
+    "exits_in_282.value": "negative"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "exits_in_282"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/c27-06-scope/summary.json",
+   "statuses": {
+    "exits_in_282.value": "negative"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON positions: positions null",
+   "details": {
+    "unreceipted.positions": "experiments/results/c27-06-scope/summary.json partition.no verified record.positions is null"
+   },
+   "expected": {
+    "unreceipted.positions": "null"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "unreceipted"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/c27-06-scope/summary.json",
+   "statuses": {
+    "unreceipted.positions": "null"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON len: over_clean an object",
+   "details": {
+    "over_clean.value": "experiments/results/c27-06-scope/summary.json clean_over_budget_exits is Obj, expected a list"
+   },
+   "expected": {
+    "over_clean.value": "wrong type"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "over_clean"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/c27-06-scope/summary.json",
+   "statuses": {
+    "over_clean.value": "wrong type"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON len: not_recounted a string",
+   "details": {
+    "not_recounted.value": "experiments/results/c27-03-trace/summary.json not_recounted is str, expected a list"
+   },
+   "expected": {
+    "not_recounted.value": "wrong type"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "not_recounted"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/c27-03-trace/summary.json",
+   "statuses": {
+    "not_recounted.value": "wrong type"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "JSON len: arm_sensitive a list",
+   "details": {
+    "arm_sensitive.value": "experiments/results/c27-04-selected/summary.json key_sensitivity.arm dropped.changed_from_selected_group is list, expected an object"
+   },
+   "expected": {
+    "arm_sensitive.value": "wrong type"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "arm_sensitive"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/c27-04-selected/summary.json",
+   "statuses": {
+    "arm_sensitive.value": "wrong type"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV: total blank",
+   "details": {
+    "timed.total": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call' total blank"
+   },
+   "expected": {
+    "timed.total": "missing key"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "timed"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {
+    "timed.total": "missing key"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV: total -215",
+   "details": {
+    "timed.total": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call' total = '-215', negative"
+   },
+   "expected": {
+    "timed.total": "negative"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "timed"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {
+    "timed.total": "negative"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV: total True",
+   "details": {
+    "timed.total": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call' total = 'True', a Boolean, not a count"
+   },
+   "expected": {
+    "timed.total": "boolean"
+   },
+   "fields": 90,
+   "fields_usable": 89,
+   "numbers_affected": [
+    "timed"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {
+    "timed.total": "boolean"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV: SAT blank only (half split)",
+   "details": {
+    "timed.SAT": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call': half split SAT='' UNSAT='92'",
+    "timed.UNSAT": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call': half split SAT='' UNSAT='92'"
+   },
+   "expected": {
+    "timed.SAT": "half split",
+    "timed.UNSAT": "half split"
+   },
+   "fields": 90,
+   "fields_usable": 88,
+   "numbers_affected": [
+    "timed"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {
+    "timed.SAT": "half split",
+    "timed.UNSAT": "half split"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV: SAT 2.5",
+   "details": {
+    "timed.SAT": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call' SAT = '2.5', not a count",
+    "timed.UNSAT": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call': the other half is wrong type"
+   },
+   "expected": {
+    "timed.SAT": "wrong type",
+    "timed.UNSAT": "split unusable"
+   },
+   "fields": 90,
+   "fields_usable": 88,
+   "numbers_affected": [
+    "timed"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {
+    "timed.SAT": "wrong type",
+    "timed.UNSAT": "split unusable"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV: row duplicated (same values)",
+   "details": {
+    "timed.SAT": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call' appears 2 times",
+    "timed.UNSAT": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call' appears 2 times",
+    "timed.total": "experiments/results/b27-03-ledger/ledger.csv row 'checked originals with a qualifying in-budget call' appears 2 times"
+   },
+   "expected": {
+    "timed.SAT": "duplicate key",
+    "timed.UNSAT": "duplicate key",
+    "timed.total": "duplicate key"
+   },
+   "fields": 90,
+   "fields_usable": 87,
+   "numbers_affected": [
+    "timed"
+   ],
+   "numbers_fully_usable": 37,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {
+    "timed.SAT": "duplicate key",
+    "timed.UNSAT": "duplicate key",
+    "timed.total": "duplicate key"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV: column SAT repeated",
+   "details": {
+    "checked.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "checked.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "checked.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "checked_positions.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "checked_positions.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "checked_positions.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "clean.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "clean.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "clean.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "exits.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "exits.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "exits.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "fit_positions.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "fit_positions.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "fit_positions.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "killed_certified.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "killed_certified.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "killed_certified.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "positions.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "positions.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "positions.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "timed.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "timed.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "timed.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "untimed.SAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "untimed.UNSAT": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated",
+    "untimed.total": "experiments/results/b27-03-ledger/ledger.csv column ['SAT'] repeated"
+   },
+   "expected": {
+    "checked.SAT": "duplicate key",
+    "checked.UNSAT": "duplicate key",
+    "checked.total": "duplicate key",
+    "checked_positions.SAT": "duplicate key",
+    "checked_positions.UNSAT": "duplicate key",
+    "checked_positions.total": "duplicate key",
+    "clean.SAT": "duplicate key",
+    "clean.UNSAT": "duplicate key",
+    "clean.total": "duplicate key",
+    "exits.SAT": "duplicate key",
+    "exits.UNSAT": "duplicate key",
+    "exits.total": "duplicate key",
+    "fit_positions.SAT": "duplicate key",
+    "fit_positions.UNSAT": "duplicate key",
+    "fit_positions.total": "duplicate key",
+    "killed_certified.SAT": "duplicate key",
+    "killed_certified.UNSAT": "duplicate key",
+    "killed_certified.total": "duplicate key",
+    "positions.SAT": "duplicate key",
+    "positions.UNSAT": "duplicate key",
+    "positions.total": "duplicate key",
+    "timed.SAT": "duplicate key",
+    "timed.UNSAT": "duplicate key",
+    "timed.total": "duplicate key",
+    "untimed.SAT": "duplicate key",
+    "untimed.UNSAT": "duplicate key",
+    "untimed.total": "duplicate key"
+   },
+   "fields": 90,
+   "fields_usable": 63,
+   "numbers_affected": [
+    "checked",
+    "checked_positions",
+    "clean",
+    "exits",
+    "fit_positions",
+    "killed_certified",
+    "positions",
+    "timed",
+    "untimed"
+   ],
+   "numbers_fully_usable": 29,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {
+    "checked.SAT": "duplicate key",
+    "checked.UNSAT": "duplicate key",
+    "checked.total": "duplicate key",
+    "checked_positions.SAT": "duplicate key",
+    "checked_positions.UNSAT": "duplicate key",
+    "checked_positions.total": "duplicate key",
+    "clean.SAT": "duplicate key",
+    "clean.UNSAT": "duplicate key",
+    "clean.total": "duplicate key",
+    "exits.SAT": "duplicate key",
+    "exits.UNSAT": "duplicate key",
+    "exits.total": "duplicate key",
+    "fit_positions.SAT": "duplicate key",
+    "fit_positions.UNSAT": "duplicate key",
+    "fit_positions.total": "duplicate key",
+    "killed_certified.SAT": "duplicate key",
+    "killed_certified.UNSAT": "duplicate key",
+    "killed_certified.total": "duplicate key",
+    "positions.SAT": "duplicate key",
+    "positions.UNSAT": "duplicate key",
+    "positions.total": "duplicate key",
+    "timed.SAT": "duplicate key",
+    "timed.UNSAT": "duplicate key",
+    "timed.total": "duplicate key",
+    "untimed.SAT": "duplicate key",
+    "untimed.UNSAT": "duplicate key",
+    "untimed.total": "duplicate key"
+   },
+   "statuses_match": true
+  },
+  {
+   "control": "CSV legitimate zero and blank: killed 0 / 2 kept, exits blank split",
+   "details": {},
+   "expected": {},
+   "fields": 90,
+   "fields_usable": 90,
+   "numbers_affected": [],
+   "numbers_fully_usable": 38,
+   "ok_fields_with_changed_value": [],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {},
+   "statuses_match": true
+  },
+  {
+   "control": "CSV legitimate zero: timed 0 / 0 / 0",
+   "details": {},
+   "expected": {},
+   "fields": 90,
+   "fields_usable": 90,
+   "numbers_affected": [],
+   "numbers_fully_usable": 38,
+   "ok_fields_with_changed_value": [
+    "timed.SAT",
+    "timed.UNSAT",
+    "timed.total"
+   ],
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "statuses": {},
+   "statuses_match": true
+  }
+ ],
+ "task": "D27-02"
+}

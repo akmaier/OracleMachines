@@ -1,0 +1,535 @@
+{
+ "counts": {
+  "formulas": 252,
+  "sat": 92,
+  "sat_criterion_holds_but_no_fixed_model": 0,
+  "sat_literal_criterion_fails": 10,
+  "sat_without_fixed_model": 10,
+  "unsat": 160,
+  "unsat_layered_ok": 160,
+  "unsat_up_refuted": 159,
+  "unsat_without_fixed_linear_proof": 1
+ },
+ "criterion_gap": {
+  "max_clauses": 4,
+  "sat_symmetric_criterion_holds": 2288,
+  "smallest": [
+   {
+    "F": [
+     [
+      -3
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "aut": 2,
+    "clauses": 3,
+    "literals": 6,
+    "models": [
+     [
+      1,
+      -2,
+      -3
+     ],
+     [
+      -1,
+      2,
+      -3
+     ]
+    ]
+   },
+   {
+    "F": [
+     [
+      -3
+     ],
+     [
+      -1,
+      -2,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "aut": 2,
+    "clauses": 3,
+    "literals": 6,
+    "models": [
+     [
+      1,
+      -2,
+      -3
+     ],
+     [
+      -1,
+      2,
+      -3
+     ]
+    ]
+   },
+   {
+    "F": [
+     [
+      -3
+     ],
+     [
+      -1,
+      2
+     ],
+     [
+      1,
+      -2,
+      3
+     ]
+    ],
+    "aut": 2,
+    "clauses": 3,
+    "literals": 6,
+    "models": [
+     [
+      1,
+      2,
+      -3
+     ],
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ]
+   }
+  ],
+  "vars": 3,
+  "without_fixed_model": 272
+ },
+ "sat_positive_control": {
+  "orbit_selection": {
+   "equivariant": true,
+   "orbit_size": 4,
+   "well_defined": true
+  },
+  "row": {
+   "F": [
+    [
+     -1,
+     -2
+    ]
+   ],
+   "aut": 2,
+   "clauses": 1,
+   "fixed_models": 1,
+   "flipped_variable": null,
+   "label": "SAT",
+   "literal_criterion": true,
+   "literals": 2,
+   "model_orbits": 2,
+   "models": 3,
+   "vars": 2
+  },
+  "witness": [
+   -1,
+   -2
+  ]
+ },
+ "sat_without_fixed_model": [
+  [
+   [
+    -1,
+    -2
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  [
+   [
+    -1,
+    -2
+   ],
+   [
+    1,
+    -2
+   ]
+  ],
+  [
+   [
+    -1,
+    -2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    -1,
+    2
+   ],
+   [
+    1,
+    -2
+   ]
+  ],
+  [
+   [
+    -1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    1,
+    -2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  [
+   [
+    -2
+   ],
+   [
+    -1,
+    -2
+   ],
+   [
+    1,
+    -2
+   ]
+  ],
+  [
+   [
+    -1
+   ],
+   [
+    -1,
+    -2
+   ],
+   [
+    -1,
+    2
+   ]
+  ],
+  [
+   [
+    -1,
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  [
+   [
+    1
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ ],
+ "smallest_sat_without_fixed_model": {
+  "class_selection": {
+   "equivariant": true,
+   "orbit_size": 4,
+   "well_defined": true
+  },
+  "models": [
+   [
+    -1,
+    2
+   ],
+   [
+    -1,
+    -2
+   ]
+  ],
+  "orbit_selection": [
+   {
+    "equivariant": false,
+    "orbit_size": 4,
+    "well_defined": false
+   },
+   {
+    "equivariant": false,
+    "orbit_size": 4,
+    "well_defined": false
+   }
+  ],
+  "row": {
+   "F": [
+    [
+     -1,
+     -2
+    ],
+    [
+     -1,
+     2
+    ]
+   ],
+   "aut": 2,
+   "clauses": 2,
+   "fixed_models": 0,
+   "flipped_variable": 2,
+   "label": "SAT",
+   "literal_criterion": false,
+   "literals": 4,
+   "model_orbits": 1,
+   "models": 2,
+   "vars": 2
+  }
+ },
+ "smallest_unsat_without_fixed_linear_proof": {
+  "class_selection": {
+   "equivariant": true,
+   "orbit_size": 1,
+   "well_defined": true
+  },
+  "empty_alone_accepted": false,
+  "orbit_selection": {
+   "equivariant": false,
+   "orbit_size": 1,
+   "well_defined": false
+  },
+  "proof": [
+   [
+    1
+   ],
+   []
+  ],
+  "row": {
+   "F": [
+    [
+     -1,
+     -2
+    ],
+    [
+     -1,
+     2
+    ],
+    [
+     1,
+     -2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "aut": 8,
+   "clauses": 4,
+   "fixed_linear_accepted": null,
+   "fixed_linear_proof": null,
+   "label": "UNSAT",
+   "layered_invariant_and_accepted": true,
+   "layered_proof": [
+    [
+     [
+      -2
+     ],
+     [
+      -1
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ]
+    ],
+    [
+     []
+    ]
+   ],
+   "literals": 8,
+   "up_refutes": false,
+   "vars": 2
+  }
+ },
+ "star": [
+  {
+   "aut": 2,
+   "fixed_models": [
+    [
+     -1,
+     2,
+     3
+    ],
+    [
+     1,
+     -2,
+     -3
+    ],
+    [
+     1,
+     2,
+     3
+    ]
+   ],
+   "model_orbits": 4,
+   "models": 5,
+   "n": 2
+  },
+  {
+   "aut": 6,
+   "fixed_models": [
+    [
+     -1,
+     2,
+     3,
+     4
+    ],
+    [
+     1,
+     -2,
+     -3,
+     -4
+    ],
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ],
+   "model_orbits": 5,
+   "models": 9,
+   "n": 3
+  },
+  {
+   "aut": 24,
+   "fixed_models": [
+    [
+     -1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     1,
+     -2,
+     -3,
+     -4,
+     -5
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "model_orbits": 6,
+   "models": 17,
+   "n": 4
+  },
+  {
+   "aut": 120,
+   "fixed_models": [
+    [
+     -1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     1,
+     -2,
+     -3,
+     -4,
+     -5,
+     -6
+    ],
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   ],
+   "model_orbits": 7,
+   "models": 33,
+   "n": 5
+  }
+ ],
+ "unsat_positive_control": {
+  "row": {
+   "F": [
+    [
+     -1
+    ],
+    [
+     1
+    ]
+   ],
+   "aut": 2,
+   "clauses": 2,
+   "fixed_linear_accepted": true,
+   "fixed_linear_proof": [
+    []
+   ],
+   "label": "UNSAT",
+   "layered_invariant_and_accepted": true,
+   "layered_proof": [
+    [
+     []
+    ]
+   ],
+   "literals": 2,
+   "up_refutes": true,
+   "vars": 1
+  }
+ },
+ "unsat_without_fixed_linear_proof": [
+  [
+   [
+    -1,
+    -2
+   ],
+   [
+    -1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ ]
+}

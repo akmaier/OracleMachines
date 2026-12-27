@@ -1,0 +1,237 @@
+{
+ "counts": {
+  "120 sides of the 60 explicit pairs": {
+   "clean": 0,
+   "clean_and_bound": 0,
+   "exit_records": 0,
+   "positions": 120
+  },
+  "16 serial selected calls": {
+   "clean": 0,
+   "clean_and_bound": 0,
+   "exit_records": 0,
+   "positions": 16
+  },
+  "215 selected calls": {
+   "clean": 0,
+   "clean_and_bound": 0,
+   "exit_records": 0,
+   "positions": 215
+  },
+  "252 of the 282 with a verified receipt": {
+   "clean": 0,
+   "clean_and_bound": 0,
+   "exit_records": 0,
+   "positions": 252
+  },
+  "282 fit positions on checked inputs": {
+   "clean": 5,
+   "clean_and_bound": 5,
+   "exit_records": 5,
+   "positions": 282
+  },
+  "30 of the 282 without a verified receipt": {
+   "clean": 5,
+   "clean_and_bound": 5,
+   "exit_records": 5,
+   "positions": 30
+  },
+  "all 480 positions": {
+   "clean": 7,
+   "clean_and_bound": 7,
+   "exit_records": 38,
+   "positions": 480
+  }
+ },
+ "exit_records_by_log": {
+  "k20-20-exit-records/runs.jsonl (lines)": 38
+ },
+ "exit_records_by_population_class": [
+  {
+   "bound": "not bound",
+   "clean": "not clean",
+   "cls": "deadline",
+   "n": 29,
+   "population": "checked"
+  },
+  {
+   "bound": "bound",
+   "clean": "clean",
+   "cls": "fit",
+   "n": 5,
+   "population": "checked"
+  },
+  {
+   "bound": "bound",
+   "clean": "clean",
+   "cls": "over",
+   "n": 2,
+   "population": "checked"
+  },
+  {
+   "bound": "not bound",
+   "clean": "not clean",
+   "cls": "over",
+   "n": 2,
+   "population": "checked"
+  }
+ ],
+ "five": [
+  {
+   "answer": true,
+   "event_cpu": "3.45",
+   "event_sha256": "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7",
+   "final": "certified",
+   "id": "02583",
+   "position": "k20-20-exit-records/runs.jsonl line 10 $",
+   "receipt": "no verified record",
+   "returncode": 0,
+   "signal": null,
+   "verdict": "SAT"
+  },
+  {
+   "answer": true,
+   "event_cpu": "4.069",
+   "event_sha256": "1eff9688fed841678da9b540ce94839e2ff82e0691c52a14e2557ae30a28f8da",
+   "final": "certified",
+   "id": "02807",
+   "position": "k20-20-exit-records/runs.jsonl line 20 $",
+   "receipt": "no verified record",
+   "returncode": 0,
+   "signal": null,
+   "verdict": "SAT"
+  },
+  {
+   "answer": true,
+   "event_cpu": "4.349",
+   "event_sha256": "e1087bfa3c2b11e3139a9df748fba343b7afa8fb4af522eada588cec8ed18585",
+   "final": "certified",
+   "id": "02871",
+   "position": "k20-20-exit-records/runs.jsonl line 28 $",
+   "receipt": "no verified record",
+   "returncode": 0,
+   "signal": null,
+   "verdict": "SAT"
+  },
+  {
+   "answer": true,
+   "event_cpu": "4.035",
+   "event_sha256": "2355d38a4fd1b679a7f2e79c8ba48a2e4ed2ba0c3578c73873256bcd6e01d3aa",
+   "final": "certified",
+   "id": "02895",
+   "position": "k20-20-exit-records/runs.jsonl line 31 $",
+   "receipt": "no verified record",
+   "returncode": 0,
+   "signal": null,
+   "verdict": "SAT"
+  },
+  {
+   "answer": true,
+   "event_cpu": "4.886",
+   "event_sha256": "13392f928619463b2b22585d8e0353e5a87502bc0737b8f32fab3980905ce849",
+   "final": "certified",
+   "id": "02903",
+   "position": "k20-20-exit-records/runs.jsonl line 32 $",
+   "receipt": "no verified record",
+   "returncode": 0,
+   "signal": null,
+   "verdict": "SAT"
+  }
+ ],
+ "l26_08": [
+  {
+   "from_raw_rows": {
+    "215 selected calls": {
+     "clean": 0,
+     "clean_and_bound": 0,
+     "exit_records": 0,
+     "positions": 215
+    }
+   },
+   "l26_08_recomputed": "215 missing an exit",
+   "l26_08_source": "k26-04 selected.csv missing",
+   "line": "25261",
+   "statement": "None of these 215 calls has a recorded exit code."
+  },
+  {
+   "from_raw_rows": {
+    "282 fit positions on checked inputs": {
+     "clean": 5,
+     "clean_and_bound": 5,
+     "exit_records": 5,
+     "positions": 282
+    },
+    "30 of the 282 without a verified receipt": {
+     "clean": 5,
+     "clean_and_bound": 5,
+     "exit_records": 5,
+     "positions": 30
+    }
+   },
+   "l26_08_recomputed": "282 fit rows on checked; 30 unmatched",
+   "l26_08_source": "i26-01 positions.csv cls 'fit' and in_312; i26-02 positions.csv 'no verified record'",
+   "line": "25261",
+   "statement": "The five clean exits elsewhere in the 282 rows"
+  },
+  {
+   "from_raw_rows": {
+    "16 serial selected calls": {
+     "clean": 0,
+     "clean_and_bound": 0,
+     "exit_records": 0,
+     "positions": 16
+    }
+   },
+   "l26_08_recomputed": "the two without a selected-call receipt (['02582', '02830']) are ['within 10 s, serial', 'within 10 s, serial']",
+   "l26_08_source": "i26-02 positions.csv; j26-02 originals.csv timing; k26-04 selected.csv missing",
+   "line": "25338",
+   "statement": "Fourteen receipts refer to the selected call. For two inputs we matched identical bytes from a different run. None of the 16 selected calls has a recorded worker exit."
+  },
+  {
+   "from_raw_rows": {
+    "120 sides of the 60 explicit pairs": {
+     "clean": 0,
+     "clean_and_bound": 0,
+     "exit_records": 0,
+     "positions": 120
+    },
+    "215 selected calls": {
+     "clean": 0,
+     "clean_and_bound": 0,
+     "exit_records": 0,
+     "positions": 215
+    }
+   },
+   "l26_08_recomputed": "pairs without an exit 60 of 60",
+   "l26_08_source": "k26-04 pairs.csv missing; selected.csv missing",
+   "line": "25381",
+   "statement": "No paired row records a worker exit"
+  }
+ ],
+ "modules": {
+  "experiments/claude_i26_04_explicit_pairs.py": "d8a3c81f80b965281817c48aa435c8b2241b3ae1d60832908650ac8dfbc9d4da",
+  "experiments/claude_k26_04_eligibility.py": "a4d9f7706d1d93a9f86aaa5847859e2fb6b2614544e94083de879106ee17a0e7"
+ },
+ "pins": {
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "j26-02-selected-times/originals.csv": "672a95e4173301daed630c39593bb68c329589352c64070a354166ce8cb15ab9",
+  "l26-08-manuscript/claims.csv": "035341f833470bcde764aa3ce2a23c23b039c5eed3b1345174793eb62475c1fe"
+ },
+ "task": "A27-05",
+ "unmatched": {
+  "by_log": {
+   "k20-20-exit-records/runs.jsonl": 5,
+   "t19-15-23/run.json": 25
+  },
+  "by_verdict": {
+   "SAT": 30
+  },
+  "originals": 5,
+  "originals_timed_by_another_call": 5,
+  "originals_with_a_verified_receipt_elsewhere": 5,
+  "with_exit_record": {
+   "clean, bound": 5,
+   "none": 25
+  }
+ }
+}

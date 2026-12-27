@@ -1,0 +1,395 @@
+{
+ "axes": {
+  "input_identity": "how the input digest of a call is established (U24-08 qualifying_class for the qualifying call; strongest_class over all records of the digest)",
+  "output_authentication": "whether the call's model or certificate files are verified (I26-07 check; I26-02 relation and verified record)"
+ },
+ "not_the_qualifying_class": [
+  {
+   "first_strongest_record": "r19-02-low-load/runs.jsonl line 1 $.sha256 [R19-02 02401_p0_v7k23]",
+   "id": "02401",
+   "qualifying_class": "digest in own row",
+   "receipt": "receipt from the same call",
+   "strongest_class": "input digest: producing row",
+   "strongest_where": "the selected call",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "cnf-opus-dec14-review/w6-audit.json $.selected_replay[5].v7.checked_artifact_sha256 [K22-04 (Dec 14 review) 02582__v7, complete]",
+   "id": "02582",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt by content (another call, equal bytes)",
+   "strongest_class": "witness digest, every witness file identified",
+   "strongest_where": "not a call row of the 480",
+   "verdict": "UNSAT"
+  },
+  {
+   "first_strongest_record": "k20-20-exit-records/runs.jsonl line 10 $.exit.last_event.sha256 [K20-20 02583__v7k25, qualifying]",
+   "id": "02583",
+   "qualifying_class": "digest in own row",
+   "receipt": "receipt from the same call",
+   "strongest_class": "input digest: producing row",
+   "strongest_where": "another call on the digest",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "s19-02-quiet/runs.jsonl line 11 $ [S19-02 02774__v7k23, AG1 ledger]",
+   "id": "02774",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "neither: table + check",
+   "strongest_where": "the selected call",
+   "verdict": "UNSAT"
+  },
+  {
+   "first_strongest_record": "s19-02-quiet/runs.jsonl line 14 $ [S19-02 02776__v7k23, AG1 ledger]",
+   "id": "02776",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "neither: table + check",
+   "strongest_where": "the selected call",
+   "verdict": "UNSAT"
+  },
+  {
+   "first_strongest_record": "d17-01-ag1-repeats/runs.jsonl line 10 $.sha256 [D17-01 02807_p0_v7k25]",
+   "id": "02807",
+   "qualifying_class": "digest in own row",
+   "receipt": "receipt from the same call",
+   "strongest_class": "input digest: producing row",
+   "strongest_where": "the selected call",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "k20-20-exit-records/runs.jsonl line 21 $.exit.last_event.sha256 [K20-20 02830__v7k23, over 10 s]",
+   "id": "02830",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt by content (another call, equal bytes)",
+   "strongest_class": "input digest: producing row",
+   "strongest_where": "another call on the digest",
+   "verdict": "UNSAT"
+  },
+  {
+   "first_strongest_record": "k20-20-exit-records/runs.jsonl line 28 $.exit.last_event.sha256 [K20-20 02871__v7k25, qualifying]",
+   "id": "02871",
+   "qualifying_class": "digest in own row",
+   "receipt": "receipt from the same call",
+   "strongest_class": "input digest: producing row",
+   "strongest_where": "another call on the digest",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "k20-20-exit-records/runs.jsonl line 31 $.exit.last_event.sha256 [K20-20 02895__v7k25, qualifying]",
+   "id": "02895",
+   "qualifying_class": "digest in own row",
+   "receipt": "receipt from the same call",
+   "strongest_class": "input digest: producing row",
+   "strongest_where": "another call on the digest",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "d17-01-ag1-repeats/runs.jsonl line 26 $.sha256 [D17-01 02903_p0_v7k25]",
+   "id": "02903",
+   "qualifying_class": "digest in own row",
+   "receipt": "receipt from the same call",
+   "strongest_class": "input digest: producing row",
+   "strongest_where": "the selected call",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "s19-02-quiet/runs.jsonl line 33 $ [S19-02 02910__v7k23, AG1 ledger]",
+   "id": "02910",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "neither: table + check",
+   "strongest_where": "the selected call",
+   "verdict": "UNSAT"
+  },
+  {
+   "first_strongest_record": "s19-02-quiet/runs.jsonl line 36 $ [S19-02 03446__v7k23, AG1 ledger]",
+   "id": "03446",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "neither: table + check",
+   "strongest_where": "the selected call",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "k20-21-r1908-fresh/run.json $.rows[2].witness_sha256 [K20-21 4779d39ea2f2b052_0, qualifying, complete]",
+   "id": "4779d39ea2f2b052",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "witness digest, every witness file identified",
+   "strongest_where": "the selected call",
+   "verdict": "SAT"
+  },
+  {
+   "first_strongest_record": "k20-21-r1908-fresh/run.json $.rows[3].witness_sha256 [K20-21 992c071e4b8fe218_0, qualifying]",
+   "id": "992c071e4b8fe218",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "witness digest, not every witness file identified",
+   "strongest_where": "the selected call",
+   "verdict": "UNSAT"
+  },
+  {
+   "first_strongest_record": "k20-21-r1908-fresh/run.json $.rows[1].witness_sha256 [K20-21 a2e7b37318bada8d_0, qualifying]",
+   "id": "a2e7b37318bada8d",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "witness digest, not every witness file identified",
+   "strongest_where": "the selected call",
+   "verdict": "UNSAT"
+  },
+  {
+   "first_strongest_record": "k20-21-r1908-fresh/run.json $.rows[0].witness_sha256 [K20-21 abd18d3ca409479a_0, qualifying, complete]",
+   "id": "abd18d3ca409479a",
+   "qualifying_class": "pre-call table and check",
+   "receipt": "receipt from the same call",
+   "strongest_class": "witness digest, every witness file identified",
+   "strongest_where": "the selected call",
+   "verdict": "SAT"
+  }
+ ],
+ "pins": {
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "i26-07-corrected-tables/coverage.csv": "f06bbfccdc6cc972cf0cd9679787674f3122c5bebf4d939cd999b7c54dfddb69",
+  "j26-02-selected-times/originals.csv": "672a95e4173301daed630c39593bb68c329589352c64070a354166ce8cb15ab9",
+  "u24-05-two-summaries/summaries.json": "fac3e90be0749ce52ae0b1610b75a349627db88d047b5a018885f0675227e38b",
+  "u24-08-archive-table/archive_table.csv": "672d55a9a765384151bd3d036bc24598f7046e9f3c5bd0b3aee2a95cca5ca49d"
+ },
+ "qualifying": {
+  "digest in own row": {
+   "SAT": 6,
+   "UNSAT": 0,
+   "total": 6
+  },
+  "pre-call table and check": {
+   "SAT": 3,
+   "UNSAT": 7,
+   "total": 10
+  },
+  "worker digest in its witness, measured later": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  }
+ },
+ "qualifying_record_is_selected": {
+  "False": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  },
+  "True": {
+   "SAT": 123,
+   "UNSAT": 90,
+   "total": 213
+  }
+ },
+ "qualifying_record_not_selected": [
+  {
+   "id": "02582",
+   "qualifying_class": "pre-call table and check",
+   "qualifying_position": "s19-02-quiet/runs.jsonl line 5 $",
+   "qualifying_records": "2",
+   "qualifying_relation": "verified, selected files, another call with identical bytes",
+   "receipt": "receipt by content (another call, equal bytes)",
+   "selected": "s19-02-quiet/runs.jsonl line 6 $",
+   "selected_relation": "verified, selected files, another call with identical bytes",
+   "verdict": "UNSAT"
+  },
+  {
+   "id": "a2e7b37318bada8d",
+   "qualifying_class": "pre-call table and check",
+   "qualifying_position": "k20-21-r1908-fresh/run.json $.rows[11]",
+   "qualifying_records": "3",
+   "qualifying_relation": "verified, different files",
+   "receipt": "receipt from the same call",
+   "selected": "k20-21-r1908-fresh/run.json $.rows[1]",
+   "selected_relation": "verified, selected files, selected call",
+   "verdict": "UNSAT"
+  }
+ ],
+ "qualifying_x_receipt": {
+  "digest in own row | receipt from the same call": {
+   "SAT": 6,
+   "UNSAT": 0,
+   "total": 6
+  },
+  "pre-call table and check | receipt by content (another call, equal bytes)": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  },
+  "pre-call table and check | receipt from the same call": {
+   "SAT": 3,
+   "UNSAT": 5,
+   "total": 8
+  },
+  "worker digest in its witness, measured later | receipt from the same call": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  }
+ },
+ "qualifying_x_strongest": {
+  "digest in own row | input digest: producing row": {
+   "SAT": 6,
+   "UNSAT": 0,
+   "total": 6
+  },
+  "pre-call table and check | input digest: producing row": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "pre-call table and check | neither: table + check": {
+   "SAT": 1,
+   "UNSAT": 3,
+   "total": 4
+  },
+  "pre-call table and check | witness digest, every witness file identified": {
+   "SAT": 2,
+   "UNSAT": 1,
+   "total": 3
+  },
+  "pre-call table and check | witness digest, not every witness file identified": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  },
+  "worker digest in its witness, measured later | neither: table only": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  }
+ },
+ "qualifying_x_strongest_where": {
+  "digest in own row | another call on the digest": {
+   "SAT": 3,
+   "UNSAT": 0,
+   "total": 3
+  },
+  "digest in own row | the selected call": {
+   "SAT": 3,
+   "UNSAT": 0,
+   "total": 3
+  },
+  "pre-call table and check | another call on the digest": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "pre-call table and check | not a call row of the 480": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "pre-call table and check | the selected call": {
+   "SAT": 3,
+   "UNSAT": 5,
+   "total": 8
+  },
+  "worker digest in its witness, measured later | the selected call": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  }
+ },
+ "reading_x_qualifying": {
+  "pooled | worker digest in its witness, measured later": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  },
+  "serial | digest in own row": {
+   "SAT": 6,
+   "UNSAT": 0,
+   "total": 6
+  },
+  "serial | pre-call table and check": {
+   "SAT": 3,
+   "UNSAT": 7,
+   "total": 10
+  }
+ },
+ "receipt": {
+  "receipt by content (another call, equal bytes)": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  },
+  "receipt from the same call": {
+   "SAT": 123,
+   "UNSAT": 90,
+   "total": 213
+  }
+ },
+ "receipt_x_strongest": {
+  "receipt by content (another call, equal bytes) | input digest: producing row": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "receipt by content (another call, equal bytes) | witness digest, every witness file identified": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "receipt from the same call | input digest: producing row": {
+   "SAT": 6,
+   "UNSAT": 0,
+   "total": 6
+  },
+  "receipt from the same call | neither: table + check": {
+   "SAT": 1,
+   "UNSAT": 3,
+   "total": 4
+  },
+  "receipt from the same call | neither: table only": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  },
+  "receipt from the same call | witness digest, every witness file identified": {
+   "SAT": 2,
+   "UNSAT": 0,
+   "total": 2
+  },
+  "receipt from the same call | witness digest, not every witness file identified": {
+   "SAT": 0,
+   "UNSAT": 2,
+   "total": 2
+  }
+ },
+ "strongest_where": {
+  "another call on the digest": {
+   "SAT": 3,
+   "UNSAT": 1,
+   "total": 4
+  },
+  "not a call row of the 480": {
+   "SAT": 0,
+   "UNSAT": 1,
+   "total": 1
+  },
+  "the selected call": {
+   "SAT": 120,
+   "UNSAT": 90,
+   "total": 210
+  }
+ },
+ "task": "B27-05",
+ "verifier_of_selected_record": {
+  "verify_certificate_v11.py": {
+   "SAT": 0,
+   "UNSAT": 92,
+   "total": 92
+  },
+  "verify_model.py": {
+   "SAT": 123,
+   "UNSAT": 0,
+   "total": 123
+  }
+ }
+}

@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 27 at 08:00 · Seven selected groups have repeated observations
+
+The [morning review](opus-results/2026-12-27-morning-review.md) grouped calls by original, log, section and recorded arm. Of 215 originals with a qualifying time, 199 have only one observation anywhere and nine have further observations only in other groups. Of the seven with repetitions in the selected group, four lack an arm label, two have four completions within budget each, and 02401 has one completion within budget and three timeouts. The log keys cannot establish identical conditions or a repeatability rate.
+
+The [independent count](../experiments/results/cnf-opus-dec27-morning-review/audit.json) keeps 312 checked originals (169 SAT, 143 UNSAT), including 215 with a qualifying time (123 SAT, 92 UNSAT). Requiring a receipt from the selected call leaves 213 (123 SAT, 90 UNSAT). For 02582 and 02830, another call authenticates identical file contents. None of the 252 in-budget calls with a verified record has a recorded clean exit. This limits the timing evidence and leaves the checked verdicts intact. The [isolated check](../experiments/results/cnf-opus-dec27-morning-review/history.json) now passes without the current Git commit. A missing receipt summary still prevents the reader from reporting which checks ran.
+
 ### December 27 at 04:00 · How many timed originals also have unfinished calls?
 
 The [early review](opus-results/2026-12-27-early-review.md) counted the 480 historical positions by digest. Among 215 timed originals, all recorded calls fit the budget on 203 (116 SAT, 87 UNSAT). Another 12 (7 SAT, 5 UNSAT) have both a qualifying call and a timeout. Two of those 12 also have completed overruns. The other 97 checked originals still lack a qualifying time. Calls from different logs can have different conditions. These counts describe the archive and do not estimate reproducibility under identical conditions.

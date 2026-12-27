@@ -1,0 +1,324 @@
+{
+ "HEAD differs in one linked file, --head not requested": {
+  "exit": 0,
+  "expected_exit": 0,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 74
+  },
+  "findings": [],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 0,
+  "n_missing": 0,
+  "status": "verified",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "HEAD differs in one linked file, working files as inventory, --head requested": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 74
+  },
+  "findings": [],
+  "head": "check failed",
+  "missing": [],
+  "n_findings": 0,
+  "n_missing": 0,
+  "status": "verified",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "a computation-only file changed (L26-06 module, one appended byte)": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 1,
+   "missing": 0,
+   "verified": 73
+  },
+  "findings": [
+   "experiments/claude_l26_06_report.py: blob 740de0bd29879b63da891ad58b67728843280394 (15643 B) differs from the inventory b757b6468ddcdf1c2492a1762adc973fe11260ed (15642 B)"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 1,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "a computation-only file missing (L26-02 categories module)": {
+  "exit": 2,
+  "expected_exit": 2,
+  "files": {
+   "changed": 0,
+   "missing": 1,
+   "verified": 73
+  },
+  "findings": [],
+  "head": "not requested",
+  "missing": [
+   "experiments/claude_l26_02_categories.py: missing (computation only)"
+  ],
+  "n_findings": 0,
+  "n_missing": 1,
+  "status": "unavailable",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "a linked file changed (overruns.csv 12.156 -> 12.157)": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 1,
+   "missing": 0,
+   "verified": 73
+  },
+  "findings": [
+   "experiments/results/l26-03-exclusions/overruns.csv: blob f1f5db7297e3c86c2a67a80f98bf8db70e680894 (2246 B) differs from the inventory 7d85eaf36f3056e798361543e75c35a9c4856046 (2246 B)"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 1,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "a linked file missing (memberships.csv)": {
+  "exit": 2,
+  "expected_exit": 2,
+  "files": {
+   "changed": 0,
+   "missing": 1,
+   "verified": 73
+  },
+  "findings": [],
+  "head": "not requested",
+  "missing": [
+   "report.md \u2026 without a qualifying time: ../l26-03-exclusions/memberships.csv names a missing file experiments/results/l26-03-exclusions/memberships.csv",
+   "report.json \u2026 without a qualifying time: l26-03-exclusions/memberships.csv names a missing file experiments/results/l26-03-exclusions/memberships.csv",
+   "report.csv \u2026 without a qualifying time: l26-03-exclusions/memberships.csv names a missing file experiments/results/l26-03-exclusions/memberships.csv"
+  ],
+  "n_findings": 0,
+  "n_missing": 4,
+  "status": "unavailable",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "inventory altered to match a changed linked file (blob and size re-recorded)": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 0
+  },
+  "findings": [
+   "experiments/results/a27-04-links/files.csv: sha256 7d2b45ba5719a02025fc792a16650f073d933f68d11222d698ea059976fecf35 differs from the reviewed 7edab120ba6c6a6698fd6e683c76493ed2a3dcac7fcd77c74e95907a7bd96bfd"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 1,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "inventory altered: one blob changed": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 0
+  },
+  "findings": [
+   "experiments/results/a27-04-links/files.csv: sha256 d2acab47a62dd3a0361479df8ab37d35d3241e856966d01106e54d7d4554513b differs from the reviewed 7edab120ba6c6a6698fd6e683c76493ed2a3dcac7fcd77c74e95907a7bd96bfd"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 1,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "inventory altered: one linked file dropped": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 0
+  },
+  "findings": [
+   "experiments/results/a27-04-links/files.csv: sha256 b2eaf59d01c52fd2d088d7093d87702e595c3355217bab1d202915e38b8339c1 differs from the reviewed 7edab120ba6c6a6698fd6e683c76493ed2a3dcac7fcd77c74e95907a7bd96bfd"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 1,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "inventory missing": {
+  "exit": 2,
+  "expected_exit": 2,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 0
+  },
+  "findings": [],
+  "head": "not requested",
+  "missing": [
+   "experiments/results/a27-04-links/files.csv: missing"
+  ],
+  "n_findings": 0,
+  "n_missing": 1,
+  "status": "unavailable",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "one Markdown link points to another inventory file (formats disagree)": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 1,
+   "missing": 0,
+   "verified": 73
+  },
+  "findings": [
+   "Explicit pairs: formats name different files {\"report.csv\": [\"experiments/results/k26-04-eligibility/pairs.csv\"], \"report.json\": [\"experiments/results/k26-04-eligibility/pairs.csv\"], \"report.md\": [\"experiments/results/k26-04-eligibility/selected.csv\"]}",
+   "experiments/results/l26-06-report/report.md: blob 0af42646f40ac33b9fe80a3de10cf4aa10bbb80a (4445 B) differs from the inventory f94c79455431a3914183be85791260bbe9f8c4e8 (4442 B)"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 2,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "path base changed: report.csv paths written relative to the repository root": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 1,
+   "missing": 0,
+   "verified": 73
+  },
+  "findings": [
+   "AS9 inputs outside the 312 (manifest labels): formats name different files {\"report.csv\": [\"experiments/results/experiments/results/i26-07-corrected-tables/outside_312.csv\"], \"report.json\": [\"experiments/results/i26-07-corrected-tables/outside_312.csv\"], \"report.md\": [\"experiments/results/i26-07-corrected-tables/outside_312.csv\"]}",
+   "Calls in the eight timing logs: formats name different files {\"report.csv\": [\"experiments/results/experiments/results/i26-07-corrected-tables/tables.json\", \"experiments/results/experiments/results/i26-01-log-sections/positions.csv\"], \"report.json\": [\"experiments/results/i26-07-corrected-tables/tables.json\", \"experiments/results/i26-01-log-sections/positions.csv\"], \"report.md\": [\"experiments/results/i26-07-corrected-tables/tables.json\", \"experiments/results/i26-01-log-sections/positions.csv\"]}",
+   "Change log (frozen H26 \u2192 corrected): formats name different files {\"report.csv\": [\"experiments/results/experiments/results/k26-01-complete-changes/changes.csv\", \"experiments/results/experiments/results/i26-07-corrected-tables/changes.csv\"], \"report.json\": [\"experiments/results/k26-01-complete-changes/changes.csv\", \"experiments/results/i26-07-corrected-tables/changes.csv\"], \"report.md\": [\"experiments/results/k26-01-complete-changes/changes.csv\", \"experiments/results/i26-07-corrected-tables/changes.csv\"]}"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 42,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "path base changed: report.json paths written relative to the report directory (../)": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 1,
+   "missing": 0,
+   "verified": 73
+  },
+  "findings": [
+   "AS9 inputs outside the 312 (manifest labels): formats name different files {\"report.csv\": [\"experiments/results/i26-07-corrected-tables/outside_312.csv\"], \"report.json\": [\"experiments/i26-07-corrected-tables/outside_312.csv\"], \"report.md\": [\"experiments/results/i26-07-corrected-tables/outside_312.csv\"]}",
+   "Calls in the eight timing logs: formats name different files {\"report.csv\": [\"experiments/results/i26-07-corrected-tables/tables.json\", \"experiments/results/i26-01-log-sections/positions.csv\"], \"report.json\": [\"experiments/i26-07-corrected-tables/tables.json\", \"experiments/i26-01-log-sections/positions.csv\"], \"report.md\": [\"experiments/results/i26-07-corrected-tables/tables.json\", \"experiments/results/i26-01-log-sections/positions.csv\"]}",
+   "Change log (frozen H26 \u2192 corrected): formats name different files {\"report.csv\": [\"experiments/results/k26-01-complete-changes/changes.csv\", \"experiments/results/i26-07-corrected-tables/changes.csv\"], \"report.json\": [\"experiments/k26-01-complete-changes/changes.csv\", \"experiments/i26-07-corrected-tables/changes.csv\"], \"report.md\": [\"experiments/results/k26-01-complete-changes/changes.csv\", \"experiments/results/i26-07-corrected-tables/changes.csv\"]}"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 42,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "path base changed: report.md links written relative to experiments/results": {
+  "exit": 1,
+  "expected_exit": 1,
+  "files": {
+   "changed": 1,
+   "missing": 0,
+   "verified": 73
+  },
+  "findings": [
+   "AS9 inputs outside the 312 (manifest labels): formats name different files {\"report.csv\": [\"experiments/results/i26-07-corrected-tables/outside_312.csv\"], \"report.json\": [\"experiments/results/i26-07-corrected-tables/outside_312.csv\"], \"report.md\": [\"experiments/results/l26-06-report/i26-07-corrected-tables/outside_312.csv\"]}",
+   "Calls in the eight timing logs: formats name different files {\"report.csv\": [\"experiments/results/i26-07-corrected-tables/tables.json\", \"experiments/results/i26-01-log-sections/positions.csv\"], \"report.json\": [\"experiments/results/i26-07-corrected-tables/tables.json\", \"experiments/results/i26-01-log-sections/positions.csv\"], \"report.md\": [\"experiments/results/l26-06-report/i26-07-corrected-tables/tables.json\", \"experiments/results/l26-06-report/i26-01-log-sections/positions.csv\"]}",
+   "Change log (frozen H26 \u2192 corrected): formats name different files {\"report.csv\": [\"experiments/results/k26-01-complete-changes/changes.csv\", \"experiments/results/i26-07-corrected-tables/changes.csv\"], \"report.json\": [\"experiments/results/k26-01-complete-changes/changes.csv\", \"experiments/results/i26-07-corrected-tables/changes.csv\"], \"report.md\": [\"experiments/results/l26-06-report/k26-01-complete-changes/changes.csv\", \"experiments/results/l26-06-report/i26-07-corrected-tables/changes.csv\"]}"
+  ],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 42,
+  "n_missing": 0,
+  "status": "check failed",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "unchanged, Git disabled": {
+  "exit": 0,
+  "expected_exit": 0,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 74
+  },
+  "findings": [],
+  "head": "not requested",
+  "missing": [],
+  "n_findings": 0,
+  "n_missing": 0,
+  "status": "verified",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "unchanged, Git disabled, --head requested": {
+  "exit": 2,
+  "expected_exit": 2,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 74
+  },
+  "findings": [],
+  "head": "unavailable",
+  "missing": [],
+  "n_findings": 0,
+  "n_missing": 0,
+  "status": "verified",
+  "traceback": false,
+  "tree_preserved": true
+ },
+ "unchanged, own Git repository, --head requested": {
+  "exit": 0,
+  "expected_exit": 0,
+  "files": {
+   "changed": 0,
+   "missing": 0,
+   "verified": 74
+  },
+  "findings": [],
+  "head": "verified",
+  "missing": [],
+  "n_findings": 0,
+  "n_missing": 0,
+  "status": "verified",
+  "traceback": false,
+  "tree_preserved": true
+ }
+}

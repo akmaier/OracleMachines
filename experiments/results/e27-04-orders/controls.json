@@ -1,0 +1,121 @@
+{
+ "controls": [
+  {
+   "as_expected": true,
+   "classified_as": "reorder",
+   "control": "qualifying reordered (02583: another record first)",
+   "counts_changed": [
+    "by_first_entry.first_qualifying_elsewhere"
+   ],
+   "expected": "reorder",
+   "length": [
+    10,
+    10
+   ],
+   "list": "qualifying_records",
+   "original": "02583"
+  },
+  {
+   "as_expected": true,
+   "classified_as": "lost member",
+   "control": "qualifying member lost (02583: the selected call removed)",
+   "counts_changed": [
+    "by_first_entry.first_qualifying_elsewhere",
+    "by_membership.first_qualifying_elsewhere"
+   ],
+   "expected": "lost member",
+   "length": [
+    10,
+    9
+   ],
+   "list": "qualifying_records",
+   "original": "02583"
+  },
+  {
+   "as_expected": true,
+   "classified_as": "lost member",
+   "control": "qualifying member lost without a count change (02583: the last entry removed)",
+   "counts_changed": [],
+   "expected": "lost member",
+   "length": [
+    10,
+    9
+   ],
+   "list": "qualifying_records",
+   "original": "02583"
+  },
+  {
+   "as_expected": true,
+   "classified_as": "reorder",
+   "control": "strongest reordered (02774: a record of another call first)",
+   "counts_changed": [
+    "by_first_entry.strongest_another_call"
+   ],
+   "expected": "reorder",
+   "length": [
+    3,
+    3
+   ],
+   "list": "strongest_records",
+   "original": "02774"
+  },
+  {
+   "as_expected": true,
+   "classified_as": "lost member",
+   "control": "strongest member lost (02774: the selected call removed)",
+   "counts_changed": [
+    "by_first_entry.strongest_another_call",
+    "by_membership.strongest_another_call"
+   ],
+   "expected": "lost member",
+   "length": [
+    3,
+    2
+   ],
+   "list": "strongest_records",
+   "original": "02774"
+  },
+  {
+   "as_expected": true,
+   "classified_as": "lost member",
+   "control": "strongest reordered and a member lost (02774)",
+   "counts_changed": [
+    "by_first_entry.strongest_another_call"
+   ],
+   "expected": "lost member",
+   "length": [
+    3,
+    2
+   ],
+   "list": "strongest_records",
+   "original": "02774"
+  },
+  {
+   "as_expected": true,
+   "classified_as": "reorder",
+   "control": "strongest reordered within one class (02582: two not-a-call-row entries swapped)",
+   "counts_changed": [],
+   "expected": "reorder",
+   "length": [
+    3,
+    3
+   ],
+   "list": "strongest_records",
+   "original": "02582"
+  },
+  {
+   "as_expected": true,
+   "classified_as": "other change",
+   "control": "member duplicated (02582: first strongest entry repeated)",
+   "counts_changed": [],
+   "expected": "other change",
+   "length": [
+    3,
+    4
+   ],
+   "list": "strongest_records",
+   "original": "02582"
+  }
+ ],
+ "task": "E27-04"
+}

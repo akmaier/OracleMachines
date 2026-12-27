@@ -1,0 +1,322 @@
+{
+ "controls": {
+  "blank -> 0 / 0 in the record with a matching label": {
+   "edits": [
+    "record blank split -> 0 / 0, label given both zero"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+    "C27-03 trace: ok | 312 of 312 field checks ok",
+    "   D27-08 record | positions in the eight timing logs | key resolves to the value: disagreement | saved (480, 0, 0) | against (480, '', '') | the key reaches another value",
+    "   D27-08 record | positions in the eight timing logs | value: disagreement | saved (480, 0, 0) | against (480, '', '') | differs from the rebuilt trace",
+    "   D27-08 record | positions in the eight timing logs | split state: disagreement | saved given, both zero | against unavailable (blank) | ",
+    "   D27-08 record | positions in the eight timing logs | split adds up: disagreement | saved 0 + 0 | against 480 | ",
+    "   D27-08 record | positions in the eight timing logs | value vs fresh recount: disagreement | saved (480, 0, 0) | against (480, '', '') | split given where the recount has none",
+    "D27-08 record: disagreement | 240 of 245 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: D27-08 record | positions in the eight timing logs | key resolves to the value, D27-08 record | positions in the eight timing logs | value, D27-08 record | positions in the eight timing logs | split state, D27-08 record | positions in the eight timing logs | split adds up, D27-08 record | positions in the eight timing logs | value vs fresh recount, D27-08 record",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "D27-08 record | positions in the eight timing logs | split state: disagreement",
+    "D27-08 record | positions in the eight timing logs | value vs fresh recount: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "blank -> 0 / 0 in the trace with a matching label": {
+   "edits": [
+    "trace blank split -> 0 / 0, label given both zero"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+    "   C27-03 trace | positions in the eight timing logs | key resolves to the value: disagreement | saved (480, 0, 0) | against (480, '', '') | the key reaches another value",
+    "   C27-03 trace | positions in the eight timing logs | value: disagreement | saved (480, 0, 0) | against (480, '', '') | differs from the rebuilt trace",
+    "   C27-03 trace | positions in the eight timing logs | split state: disagreement | saved given, both zero | against unavailable (blank) | ",
+    "   C27-03 trace | positions in the eight timing logs | split adds up: disagreement | saved 0 + 0 | against 480 | ",
+    "   C27-03 trace | positions in the eight timing logs | value vs fresh recount: disagreement | saved (480, 0, 0) | against (480, '', '') | split given where the recount has none",
+    "C27-03 trace: disagreement | 308 of 313 field checks ok",
+    "D27-08 record: ok | 244 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: C27-03 trace | positions in the eight timing logs | key resolves to the value, C27-03 trace | positions in the eight timing logs | value, C27-03 trace | positions in the eight timing logs | split state, C27-03 trace | positions in the eight timing logs | split adds up, C27-03 trace | positions in the eight timing logs | value vs fresh recount, C27-03 trace",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 trace | positions in the eight timing logs | split state: disagreement",
+    "C27-03 trace | positions in the eight timing logs | value vs fresh recount: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "blank -> 0 / 0 in the trace, label left blank": {
+   "edits": [
+    "trace blank split -> 0 / 0, label kept"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+    "   C27-03 trace | positions in the eight timing logs | key resolves to the value: disagreement | saved (480, 0, 0) | against (480, '', '') | the key reaches another value",
+    "   C27-03 trace | positions in the eight timing logs | value: disagreement | saved (480, 0, 0) | against (480, '', '') | differs from the rebuilt trace",
+    "   C27-03 trace | positions in the eight timing logs | split state: disagreement | saved unavailable (blank) | against unavailable (blank) | label does not match its own values (given, both zero)",
+    "   C27-03 trace | positions in the eight timing logs | split adds up: disagreement | saved 0 + 0 | against 480 | ",
+    "   C27-03 trace | positions in the eight timing logs | value vs fresh recount: disagreement | saved (480, 0, 0) | against (480, '', '') | split given where the recount has none",
+    "C27-03 trace: disagreement | 308 of 313 field checks ok",
+    "D27-08 record: ok | 244 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: C27-03 trace | positions in the eight timing logs | key resolves to the value, C27-03 trace | positions in the eight timing logs | value, C27-03 trace | positions in the eight timing logs | split state, C27-03 trace | positions in the eight timing logs | split adds up, C27-03 trace | positions in the eight timing logs | value vs fresh recount, C27-03 trace",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 trace | positions in the eight timing logs | split state: disagreement",
+    "C27-03 trace | positions in the eight timing logs | value: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "complete": {
+   "edits": [],
+   "exit": 0,
+   "expected_exit": 0,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+    "C27-03 trace: ok | 312 of 312 field checks ok",
+    "D27-08 record: ok | 244 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: none",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 trace: ok",
+    "D27-08 record: ok"
+   ],
+   "stderr_empty": true
+  },
+  "consistent edit of both tables: 408 -> 409 with the recount text": {
+   "edits": [
+    "trace 408 -> 409 in total and recount",
+    "record 408 -> 409"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+    "   C27-03 trace | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+    "   C27-03 trace | positions on checked originals | value: disagreement | saved (409, '', '') | against (408, '', '') | differs from the rebuilt trace",
+    "   C27-03 trace | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+    "   C27-03 trace | positions on checked originals | recount: disagreement | saved 409 ( / ) | against 408 ( / ) | saved recount differs from the fresh recount",
+    "C27-03 trace: disagreement | 308 of 312 field checks ok",
+    "   D27-08 record | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+    "   D27-08 record | positions on checked originals | value: disagreement | saved (409, '', '') | against (408, '', '') | differs from the rebuilt trace",
+    "   D27-08 record | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+    "D27-08 record: disagreement | 241 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: C27-03 trace | positions on checked originals | key resolves to the value, C27-03 trace | positions on checked originals | value, C27-03 trace | positions on checked originals | value vs fresh recount, C27-03 trace | positions on checked originals | recount, C27-03 trace, D27-08 record | positions on checked originals | key resolves to the value, D27-08 record | positions on checked originals | value, D27-08 record | positions on checked originals | value vs fresh recount, D27-08 record",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 trace | positions on checked originals | value vs fresh recount: disagreement",
+    "C27-03 trace | positions on checked originals | recount: disagreement",
+    "D27-08 record | positions on checked originals | value vs fresh recount: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "consistent edit of three tables: 408 -> 409 also in the B27-08 record the rebuild reads": {
+   "edits": [
+    "trace 408 -> 409 in total and recount",
+    "record 408 -> 409",
+    "B27-08 record 408 -> 409"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: disagreement | exit 1 | 42 rows | identical to the committed: prose.csv",
+    "C27-03 rebuilt verdicts: disagreement | positions on checked originals",
+    "   (a rebuilt row takes its value from the B27-08 record; its fresh recount is kept)",
+    "   C27-03 trace | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+    "   C27-03 trace | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+    "   C27-03 trace | positions on checked originals | recount: disagreement | saved 409 ( / ) | against 408 ( / ) | saved recount differs from the fresh recount",
+    "C27-03 trace: disagreement | 309 of 312 field checks ok",
+    "   D27-08 record | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+    "   D27-08 record | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+    "D27-08 record: disagreement | 242 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: C27-03 rebuild, C27-03 rebuilt verdicts, C27-03 trace | positions on checked originals | key resolves to the value, C27-03 trace | positions on checked originals | value vs fresh recount, C27-03 trace | positions on checked originals | recount, C27-03 trace, D27-08 record | positions on checked originals | key resolves to the value, D27-08 record | positions on checked originals | value vs fresh recount, D27-08 record",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 rebuilt verdicts: disagreement",
+    "C27-03 trace | positions on checked originals | value vs fresh recount: disagreement",
+    "C27-03 trace | positions on checked originals | recount: disagreement",
+    "D27-08 record | positions on checked originals | value vs fresh recount: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "declared input removed: i26-01 positions.csv": {
+   "edits": [
+    "i26-01 positions.csv removed"
+   ],
+   "exit": 2,
+   "expected_exit": 2,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: missing input | not run | missing: i26-01-log-sections/positions.csv",
+    "missing input: C27-03 rebuild",
+    "disagreement: none",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 rebuild: missing input"
+   ],
+   "stderr_empty": true
+  },
+  "recount text 480 -> 481, total kept": {
+   "edits": [
+    "trace recount 480 -> 481, total kept"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+    "   C27-03 trace | positions in the eight timing logs | recount: disagreement | saved 481 ( / ) | against 480 ( / ) | saved recount differs from the fresh recount",
+    "C27-03 trace: disagreement | 311 of 312 field checks ok",
+    "D27-08 record: ok | 244 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: C27-03 trace | positions in the eight timing logs | recount, C27-03 trace",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 trace | positions in the eight timing logs | recount: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "same-value key exchange in the record": {
+   "edits": [
+    "record keys exchanged between the two 199 (114 / 85) rows"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+    "C27-03 trace: ok | 312 of 312 field checks ok",
+    "   D27-08 record | ... with a single observation | key: disagreement | saved [\"qualifying_x_receipt\", \"worker digest in its witness, measured later | receipt from the same call\"] | against [\"only_fit\", \"single_observation\"] | key differs from the rebuilt trace",
+    "   D27-08 record | ... with a single observation | key resolves to the value: disagreement | saved (199, 114, 85) | against None | the key reaches another value",
+    "   D27-08 record | worker digest measured later, same-call receipt | key: disagreement | saved [\"only_fit\", \"single_observation\"] | against [\"qualifying_x_receipt\", \"worker digest in its witness, measured later | receipt from the same call\"] | key differs from the rebuilt trace",
+    "   D27-08 record | worker digest measured later, same-call receipt | key resolves to the value: disagreement | saved (199, 114, 85) | against None | the key reaches another value",
+    "D27-08 record: disagreement | 240 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: D27-08 record | ... with a single observation | key, D27-08 record | ... with a single observation | key resolves to the value, D27-08 record | worker digest measured later, same-call receipt | key, D27-08 record | worker digest measured later, same-call receipt | key resolves to the value, D27-08 record",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "D27-08 record | worker digest measured later, same-call receipt | key: disagreement",
+    "D27-08 record | ... with a single observation | key: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "same-value key exchange in the trace": {
+   "edits": [
+    "trace keys exchanged between the two 199 (114 / 85) rows"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+    "   C27-03 trace | ... with a single observation | key: disagreement | saved [\"qualifying_x_receipt\", \"worker digest in its witness, measured later | receipt from the same call\"] | against [\"only_fit\", \"single_observation\"] | key differs from the rebuilt trace",
+    "   C27-03 trace | ... with a single observation | key resolves to the value: disagreement | saved (199, 114, 85) | against None | the key reaches another value",
+    "   C27-03 trace | worker digest measured later, same-call receipt | key: disagreement | saved [\"only_fit\", \"single_observation\"] | against [\"qualifying_x_receipt\", \"worker digest in its witness, measured later | receipt from the same call\"] | key differs from the rebuilt trace",
+    "   C27-03 trace | worker digest measured later, same-call receipt | key resolves to the value: disagreement | saved (199, 114, 85) | against None | the key reaches another value",
+    "C27-03 trace: disagreement | 308 of 312 field checks ok",
+    "D27-08 record: ok | 244 of 244 field checks ok",
+    "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+    "missing input: none",
+    "disagreement: C27-03 trace | ... with a single observation | key, C27-03 trace | ... with a single observation | key resolves to the value, C27-03 trace | worker digest measured later, same-call receipt | key, C27-03 trace | worker digest measured later, same-call receipt | key resolves to the value, C27-03 trace",
+    "structural error: none",
+    "failure: none",
+    "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "C27-03 trace | worker digest measured later, same-call receipt | key: disagreement",
+    "C27-03 trace | ... with a single observation | key: disagreement"
+   ],
+   "stderr_empty": true
+  }
+ },
+ "task": "E27-02"
+}

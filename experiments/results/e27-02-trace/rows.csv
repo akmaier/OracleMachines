@@ -1,0 +1,43 @@
+denominator,unit,fresh_recount,recount_from,recounted_here,saved_interpretations,depends_on_saved_interpretation
+positions in the eight timing logs,positions,480 ( / ),I26-01: all rows,yes,,no
+positions on checked originals,positions,408 ( / ),I26-01: in_312,yes,I26-01 in_312,yes
+in-budget (fit) positions on checked originals,positions,282 ( / ),I26-01: in_312 and cls fit,yes,I26-01 in_312|I26-01 cls,yes
+checked originals,originals,312 (169 / 143),U24-08: all rows,yes,,no
+checked originals with a qualifying in-budget call,originals,215 (123 / 92),J26-02: timing_category within 10 s (= I26-01 originals with a fit position),yes,J26-02 timing_category,yes
+checked originals without a qualifying time,originals,97 (46 / 51),J26-02: other timing categories,yes,J26-02 timing_category,yes
+reason memberships of the 97 exclusions,reason memberships,,,"no: D27-06, partly inherited",,
+timed originals by checker reading,originals,215 ( / ),J26-02: pooled + serial,yes,J26-02 timing,yes
+over-budget positions on checked originals,positions,17 ( / ),I26-01: in_312 and cls over,yes,I26-01 in_312|I26-01 cls,yes
+comparisons of the selected calls,selected calls,,,no: E27-01 (D27-05 list),,
+explicit pairs,pairs,60 ( / ),I26-04: pairs.csv rows,yes,,no
+"selected, serial and paired positions, united by identity",positions,,,no: E27-01 (D27-05 list),,
+"exit records on the united selected, serial and paired positions",exit records,0 ( / ),B27-03 exits.csv: in_union,yes,B27-03 in_union,yes
+exit records in the eight logs,exit records,38 ( / ),B27-03 exits.csv rows,yes,,no
+clean exits in the eight logs,exit records,7 (5 / 2),B27-03 exits.csv: state clean,yes,B27-03 state,yes
+clean exits on in-budget calls on checked originals,exit records,5 (5 / 0),B27-03 exits.csv: state clean and in_budget_checked,yes,B27-03 state|B27-03 in_budget_checked,yes
+exits killed by signal 24 after a final certified event,exit records,2 (0 / 2),B27-03 exits.csv: state killed after a final certified event,yes,B27-03 state,yes
+in-budget checked positions without a verified receipt,positions,30 ( / ),I26-02: relation no verified record,yes,I26-02 relation,yes
+AS9 inputs outside the 312,inputs,12 (6 / 6),"I26-01: distinct digests not in the 312, by AS9 label",yes,I26-01 in_312|I26-01 label,yes
+unresolved X251 labels,labels,,,"no: D27-06, partly inherited",,
+change log entries,log entries,,,"no: D27-06, partly inherited",,
+input evidence classes of the checked originals,originals,312 (169 / 143),U24-08: one class row per original,yes,,no
+timed originals with mixed outcomes,originals,12 (7 / 5),"I26-01 positions of the 215 by original; condition = (log, section, arm), a missing arm kept as its own value",yes,J26-02 timing_category|I26-01 in_312|I26-01 cls,yes
+... fit and failure in one condition (a true repetition),originals,1 (1 / 0),"I26-01 positions of the 215 by original; condition = (log, section, arm), a missing arm kept as its own value",yes,J26-02 timing_category|I26-01 in_312|I26-01 cls,yes
+"... fit and failure in one log, across arms only",originals,6 (5 / 1),"I26-01 positions of the 215 by original; condition = (log, section, arm), a missing arm kept as its own value",yes,J26-02 timing_category|I26-01 in_312|I26-01 cls,yes
+... fit and failure only across logs,originals,5 (1 / 4),"I26-01 positions of the 215 by original; condition = (log, section, arm), a missing arm kept as its own value",yes,J26-02 timing_category|I26-01 in_312|I26-01 cls,yes
+timed originals with only in-budget positions,originals,203 (116 / 87),"I26-01 positions of the 215 by original; condition = (log, section, arm), a missing arm kept as its own value",yes,J26-02 timing_category|I26-01 in_312|I26-01 cls,yes
+... with a single observation,originals,199 (114 / 85),"I26-01 positions of the 215 by original; condition = (log, section, arm), a missing arm kept as its own value",yes,J26-02 timing_category|I26-01 in_312|I26-01 cls,yes
+... with three repetitions of one condition,originals,4 (2 / 2),"I26-01 positions of the 215 by original; condition = (log, section, arm), a missing arm kept as its own value",yes,J26-02 timing_category|I26-01 in_312|I26-01 cls,yes
+"worker digest measured later, same-call receipt",originals,199 (114 / 85),U24-08 qualifying_class x I26-02 relation at the J26-02 selected call,yes,J26-02 timing_category|J26-02 timing_call|U24-08 qualifying_class|I26-02 relation,yes
+"pre-call table and check, same-call receipt",originals,8 (3 / 5),U24-08 qualifying_class x I26-02 relation at the J26-02 selected call,yes,J26-02 timing_category|J26-02 timing_call|U24-08 qualifying_class|I26-02 relation,yes
+"pre-call table and check, receipt by identical content",originals,2 (0 / 2),U24-08 qualifying_class x I26-02 relation at the J26-02 selected call,yes,J26-02 timing_category|J26-02 timing_call|U24-08 qualifying_class|I26-02 relation,yes
+"digest in own row, same-call receipt",originals,6 (6 / 0),U24-08 qualifying_class x I26-02 relation at the J26-02 selected call,yes,J26-02 timing_category|J26-02 timing_call|U24-08 qualifying_class|I26-02 relation,yes
+first qualifying record not on the selected call,originals,,,no: E27-01 (D27-04 list),,
+strongest record on another call on the digest,originals,,,no: E27-01 (D27-04 list),,
+strongest record not a call row,originals,,,no: E27-01 (D27-04 list),,
+R1 at least one in-budget position,originals,215 (123 / 92),"I26-02 relations and labels, J26-02 selected calls, B27-03 exits.csv",yes,J26-02 timing_category|J26-02 timing_call|I26-02 relation|I26-02 record_label|B27-03 state|B27-03 answer,yes
+R2 an own-file verified receipt on an in-budget position,originals,215 (123 / 92),"I26-02 relations and labels, J26-02 selected calls, B27-03 exits.csv",yes,J26-02 timing_category|J26-02 timing_call|I26-02 relation|I26-02 record_label|B27-03 state|B27-03 answer,yes
+R3 a receipt on the selected call,originals,213 (123 / 90),"I26-02 relations and labels, J26-02 selected calls, B27-03 exits.csv",yes,J26-02 timing_category|J26-02 timing_call|I26-02 relation|I26-02 record_label|B27-03 state|B27-03 answer,yes
+R4 a clean exit on the selected call,originals,0 (0 / 0),"I26-02 relations and labels, J26-02 selected calls, B27-03 exits.csv",yes,J26-02 timing_category|J26-02 timing_call|I26-02 relation|I26-02 record_label|B27-03 state|B27-03 answer,yes
+R4' a receipt and a clean exit on any one call,originals,0 (0 / 0),"I26-02 relations and labels, J26-02 selected calls, B27-03 exits.csv",yes,J26-02 timing_category|J26-02 timing_call|I26-02 relation|I26-02 record_label|B27-03 state|B27-03 answer,yes
+originals lost for a wrong answer,originals,0 (0 / 0),"I26-02 relations and labels, J26-02 selected calls, B27-03 exits.csv",yes,J26-02 timing_category|J26-02 timing_call|I26-02 relation|I26-02 record_label|B27-03 state|B27-03 answer,yes

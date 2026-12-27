@@ -1,0 +1,277 @@
+{
+ "controls": {
+  "committed tables, history unavailable (GIT_DIR empty)": {
+   "exit": 2,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "findings": [
+      "not verified: experiments.claude_l26_02_categories could not rebuild (exit 1: subprocess.CalledProcessError)"
+     ],
+     "status": "unavailable"
+    },
+    "l26-03-exclusions/inputs.csv": {
+     "findings": [
+      "not verified: experiments.claude_l26_03_exclusions could not rebuild (exit 1: subprocess.CalledProcessError)"
+     ],
+     "status": "unavailable"
+    },
+    "l26-03-exclusions/memberships.csv": {
+     "findings": [
+      "not verified: experiments.claude_l26_03_exclusions could not rebuild (exit 1: subprocess.CalledProcessError)"
+     ],
+     "status": "unavailable"
+    },
+    "l26-03-exclusions/overruns.csv": {
+     "findings": [
+      "not verified: experiments.claude_l26_03_exclusions could not rebuild (exit 1: subprocess.CalledProcessError)"
+     ],
+     "status": "unavailable"
+    }
+   }
+  },
+  "inputs.csv: file absent": {
+   "exit": 2,
+   "tables": {
+    "l26-03-exclusions/inputs.csv": {
+     "findings": [
+      "file absent"
+     ],
+     "status": "unavailable"
+    }
+   }
+  },
+  "inputs: combinations of a SAT and an UNSAT input exchanged (totals kept)": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/inputs.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380 combination: table 'no timing row', rebuild 'did not finish'",
+      "acfe09e167cb732c5f1273bb59e5b7e45c01b587ccb77ce00a9c44dddb5f4e01 combination: table 'did not finish', rebuild 'no timing row'"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "inputs: not UTF-8": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/inputs.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "unreadable: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "memberships.csv: file absent": {
+   "exit": 2,
+   "tables": {
+    "l26-03-exclusions/memberships.csv": {
+     "findings": [
+      "file absent"
+     ],
+     "status": "unavailable"
+    }
+   }
+  },
+  "memberships: a reason renamed": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/memberships.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380 | did not finish: missing",
+      "d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380 | no timing row (renamed): not in the rebuild"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "memberships: evidence of an over-budget membership changed": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/memberships.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "1a6f8c77391a3fe962100a93b4bb8057057548b8ed20f79dbf36c3abcef02849 | over 10 s evidence: table 'changed', rebuild 'k20-22-replay-cpu/run.json $.y2018.rows[45] = 10.135'"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "memberships: one membership duplicated": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/memberships.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "d9748eb30378b8ebb61a912262b3252acc641022257e3841afd38cf01fd62380 | did not finish: 2 rows"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "memberships: truncated mid-row": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/memberships.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "unreadable: rows with 5 fields expected, lines [59]"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "observations.csv: file absent": {
+   "exit": 2,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "findings": [
+      "file absent"
+     ],
+     "status": "unavailable"
+    }
+   }
+  },
+  "observations: 02401 / 02583 paired <-> unpaired (review control)": {
+   "exit": 1,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2 kind: table 'unpaired', rebuild 'paired'",
+      "92c5ef9ab49749b4acdbc972ec35d7a8ce0cf0ff905137daa862900f9d972ec7 kind: table 'paired', rebuild 'unpaired'"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "observations: empty file": {
+   "exit": 1,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "unreadable: empty file"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "observations: one row removed": {
+   "exit": 1,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "0ee8d3406fcea81c497e29da29eae92b24b7db12c3ae1c432ac69edcdae5e9f3: missing"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "observations: rows reversed (content unchanged)": {
+   "exit": 0,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "bytes": "bytes differ",
+     "findings": [],
+     "status": "verified"
+    }
+   }
+  },
+  "observations: verdicts of 02401 and an UNSAT input exchanged": {
+   "exit": 1,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "a2f478ff018256b60fd1ac4dcce4ed3f0c4399cd50dcb4bd5364034cbe013f72 verdict: table 'SAT', rebuild 'UNSAT'",
+      "99dd29fe2144db7cc987b6d6c19d233543e80e610a3efb63517e517fe7e855d2 verdict: table 'UNSAT', rebuild 'SAT'"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "overruns.csv: file absent": {
+   "exit": 2,
+   "tables": {
+    "l26-03-exclusions/overruns.csv": {
+     "findings": [
+      "file absent"
+     ],
+     "status": "unavailable"
+    }
+   }
+  },
+  "overruns: a sum changed (12.156 -> 12.157)": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/overruns.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "d17-02-budget/runs.jsonl line 6 $ sum: table '12.157', rebuild '12.156'"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "overruns: an overrun moved to another original": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/overruns.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "d17-02-budget/runs.jsonl line 6 $ original: table '02830', rebuild '02582'"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "overruns: header column renamed": {
+   "exit": 1,
+   "tables": {
+    "l26-03-exclusions/overruns.csv": {
+     "bytes": "bytes differ",
+     "findings": [
+      "header ['position', 'original', 'verdict', 'clock_name', 'clock', 'checker', 'sum', 'original_status'] differs from the rebuild ['position', 'original', 'verdict', 'clock_field', 'clock', 'checker', 'sum', 'original_status']"
+     ],
+     "status": "check failed"
+    }
+   }
+  },
+  "unchanged": {
+   "exit": 0,
+   "tables": {
+    "l26-02-categories/observations.csv": {
+     "bytes": "identical to the rebuild",
+     "findings": [],
+     "status": "verified"
+    },
+    "l26-03-exclusions/inputs.csv": {
+     "bytes": "identical to the rebuild",
+     "findings": [],
+     "status": "verified"
+    },
+    "l26-03-exclusions/memberships.csv": {
+     "bytes": "identical to the rebuild",
+     "findings": [],
+     "status": "verified"
+    },
+    "l26-03-exclusions/overruns.csv": {
+     "bytes": "identical to the rebuild",
+     "findings": [],
+     "status": "verified"
+    }
+   }
+  }
+ },
+ "modules": {
+  "experiments/claude_l26_02_categories.py": "f2cb89e89ae40c8375d638067a915f3c17df84875202fa8a32fb02d4919c959c",
+  "experiments/claude_l26_03_exclusions.py": "3488cce4c8fd5b3176267fe678b45491d0f64c818a45df1c41993c4ecda9d08e"
+ },
+ "task": "A27-03"
+}

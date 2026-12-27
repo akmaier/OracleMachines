@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 28 at 00:00 · How many witnesses can one original represent?
+
+For $n\ge2$ the connected CNF $\bigwedge_{i=1}^{n}(x_0\lor x_i)$ has **exactly $n+2$ witness classes** under signed symmetries preserving the formula. When the center is true, the number of true leaves gives $n+1$ classes. A false center forces all leaves true and gives one more. Thus every finite classification whose labels must preserve full witness identity up to those symmetries fails on some input. The classes partition the proof objects, yet their projections onto original inputs overlap. This argument imposes no bound on a reusable rule carrying extra data.
+
+All six archived model pairs in the 307-input survey remain distinct even under symmetries of their respective originals. The [counts](../experiments/results/cnf-opus-dec28-midnight-review/projection.json) differ on clauses of a fixed width with exactly one true literal. The [proof and review](opus-results/2026-12-28-midnight-review.md) also refute the proposed equivalence between classifying every decomposition and having one narrow decomposition per formula. No original verdict or timing changed. The 47 UNSAT inputs with only other certificate formats still have checked answers.
+
 ### December 27 at 20:00 · Evidence lists and omissions
 
 The [evening review](opus-results/2026-12-27-evening-review.md) confirms **312 checked originals** (169 SAT, 143 UNSAT). There are 215 qualifying recorded times (123 SAT, 92 UNSAT), including 213 receipts on the selected call, and 97 originals without qualifying times (46 SAT, 51 UNSAT). We traced the eight copied results on four selected calls to their earlier log positions. Those records omit the arm. All three explicitly paired counterparts timed out. The evidence supports no new speed estimate.

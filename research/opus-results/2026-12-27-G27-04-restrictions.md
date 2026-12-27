@@ -1,5 +1,7 @@
 # G27-04 — Exhaustive, disjoint and compositional at every depth, and where each restriction bites
 
+**[December 28 review](2026-12-28-midnight-review.md).** Use labelled tables together with the signed identifications of the shared variables. Renaming classes in isolation do not determine a composite. Restrict Theorem 4 to valid open prefixes or contexts ending in an empty clause. The examples below are witnesses of failure. No universal minimality claim is accepted.
+
 Task (todo.md G27-04): for the proof language stated in G27-01, prove exhaustiveness and disjointness, including repeated composition, or exhibit a precise failing case. Identify every restriction needed for the result to extend beyond the example family.
 
 **Result:**

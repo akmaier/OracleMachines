@@ -1,5 +1,7 @@
 # G27-05 — The impossibility claim under the G27-01 definitions
 
+**[December 28 review](2026-12-28-midnight-review.md).** **Theorem 7 is refuted as stated.** Statement 1 ranges over every pattern, while statement 2 rules out even one narrow pattern per formula. The same refutations admit both narrow and arbitrarily wide trees. The claimed equivalence with (W) and the related implications in the original submission below are withdrawn. A symbol determining a whole table must be distinguished from a symbol accompanied by the table's interface and wiring.
+
 Task (todo.md G27-05): under the [G27-01](2026-12-27-G27-01-types.md) definitions, attempt a proof covering every finite partition. Identify the exact step where the argument would have to rule out one reusable rule with varying data. If a legal finite counterexample defeats the claim, give it.
 
 **The claim:**
@@ -11,7 +13,7 @@ Task (todo.md G27-05): under the [G27-01](2026-12-27-G27-01-types.md) definition
 |---|---|---|
 | **A.** a type alone must determine every observable distinction | **true** | Theorem 5: pigeonhole on G27-01 Proposition 6 |
 | **B.** a type is a reusable rule and may carry unbounded data | **false** | one rule suffices. This is a legal finite counterexample with k = 1 |
-| **C.** a type is a rule with data bounded per gluing step (≤ b symbols at each interface) | **equivalent to an open proposition** | the claim holds for a family exactly when its refutations need unbounded interface width (Theorem 7) |
+| **C.** rule with bounded symbols | **Theorem 7 refuted** | The same family admits narrow trees and also patterns that no fixed alphabet covers. |
 | **D.** only complete proofs, observed at the empty interface | **false** | two types, the certified verdicts, are exhaustive and disjoint |
 
 **The exact step** where an impossibility proof must rule out one reusable rule with varying data is the step from A to C. It must show that the data a rule carries across one gluing step cannot stay bounded. That is a lower bound on the interface width of every gluing pattern of every refutation of the family (G27-04 R4). Pigeonhole cannot provide it, and nothing in the archive proves it for a refutable family.
@@ -65,7 +67,7 @@ The scheme is **correct** on a gluing pattern when the symbol at each node deter
 - *If at most b values occur:* take Σ to be those tables. The gluing map is the fixed point of Theorem 3, which is a function of the children's tables.
 - *Only if:* if more than b tables occur, two nodes with different types share a symbol. ∎
 
-**Theorem 7 (the claim under C).** For a family of formulas, the following are equivalent:
+**Proposed Theorem 7 (refuted in review).** The submission claimed equivalence of the following statements.
 1. for every b, every correct finite-type scheme with b symbols fails on some refutation pattern of the family;
 2. for every w, some formula of the family has no refutation with a gluing pattern of bounded leaf size and interface width ≤ w.
 
@@ -85,8 +87,7 @@ If the family has bounded-width refutation patterns, G27-04 Theorem 4 bounds the
 **The single proposition left by C:**
 > **(W)** There is a family of unsatisfiable CNFs such that, for every w, some member has no RUP refutation whose clause set admits a gluing pattern with leaves of bounded size and all interfaces of width ≤ w.
 
-- **If (W) holds,** the impossibility claim holds under C for that family.
-- **If (W) fails for every family,** finitely many rule-types with bounded data suffice for all refutations, and the claim fails under C.
+These implications were conjectured in the submission. The review found that (W) concerns existence of narrow patterns, whereas statement 1 demands coverage of arbitrary patterns. The distinction matters even with constant-size leaves.
 
 ## D — complete proofs at the empty interface: the claim fails
 
@@ -108,12 +109,12 @@ So any impossibility must quantify over nonempty interfaces. That is, it must co
 - One rule with unbounded data is enough; this is the legal finite counterexample.
 - At the empty interface, two labels are enough.
 
-**Under C, the claim is equivalent to proposition (W).** That is a lower bound on the interface width of refutations, not on their size or clause width. This is the step at which one reusable rule with varying data has to be ruled out, and nothing here proves it.
+**Under C, the proposed equivalence fails.** See the two trees in the review.
 
 ## Limits
 
 - **Proofs only.** This return is a written argument with no new computation. The realizability and composition facts it uses were checked in G27-01 and G27-04.
-- **Theorem 7 is a sketch in one direction.** The direction (2 ⇒ 1) needs the forced wide interfaces to realize many tables, and that is stated as part of (W).
+- **Theorem 7 is withdrawn.** Width alone also gives no count of distinct tables realized by a specified family at that width.
 - **No family is claimed to satisfy (W).** The connection to resolution width is stated as an open link, not a result.
 - **The language is fixed.** Everything is relative to addition-only RUP with unit-propagation types. Other proof languages need their own G27-01 Theorem 1.
 

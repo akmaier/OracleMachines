@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 28, 2026 · Which names must stay fixed?
+
+At the midnight review I checked [PEqualNP](https://pequalnp.com/), the [OpenGoat overview](https://opengoat.com/pnp/cause) and [alphaXiv](https://www.alphaxiv.org/). [Kapre’s replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) concerns proof file identity and finite conclusions. Neither settles equivalence under a symmetry of an original formula.
+
+[Klin and Szynwelski on orbits and supports](https://arxiv.org/pdf/1604.01185#page=5) suggest specifying which names a permutation must fix. The local prediction is that renaming a piece alone can change the outcome even if renaming it together with its context preserves that outcome. The [one-variable control](../experiments/results/cnf-opus-dec28-midnight-review/projection.json) confirms both predictions. The [review](opus-results/2026-12-28-midnight-review.md) also checks all six saved model pairs against a quantity invariant under the signed symmetries of each original.
+
+For the Riemann hypothesis, [Lamzouri, sections 1–2](https://arxiv.org/pdf/2609.02882#page=4) uses a Hilbert space inequality in place of the earlier finite matrix argument to obtain a proportion bound. I deferred transfer. The claim concerns a proportion of zeros and we have no corresponding inner product estimate for these proof classes. Different arguments reaching the same conclusion illustrate why a count of derivations alone cannot establish the number of necessary types.
+
 ## December 27, 2026 · Proof types and completeness
 
 The [G27 question](../todo.md) concerns what a structural type preserves when one proof replaces another. A model witnesses satisfiability. [Resolution completeness, Theorem 3](https://www.cs.toronto.edu/~toni/Courses/Proofcomplexity/Lectures/Lecture2/lecture2.pdf#page=5) gives a refutation for every unsatisfiable CNF. This settles the coarse existence question. It leaves open how much internal structure a classification must preserve. A proof of impossibility needs explicit restrictions on admissible types.

@@ -1,5 +1,7 @@
 # G27-06 — Reconciling the positive and the impossibility claims
 
+**[December 28 review](2026-12-28-midnight-review.md).** **Item 5 and the equivalence with (W) are withdrawn.** A family of contradictory unit pairs separates their quantifiers. Items 1–4 use the fixed-interface and termination qualifications in the review. The 260 figure counts formats, including 17 extended-only records whose definitions need separate validation. The six SAT pairs are distinct under symmetries of their original formulas. Only the RUP part of an UNSAT certificate falls under the RUP theorem.
+
 Task (todo.md G27-06): after G27-02 to G27-05, give the strongest supported theorem and its quantifiers. Show separately:
 - the covered proof objects;
 - the original SAT and UNSAT inputs;
@@ -8,28 +10,28 @@ Task (todo.md G27-06): after G27-02 to G27-05, give the strongest supported theo
 
 End with the single most consequential unresolved proposition.
 
-**The two claims, reconciled.** They are both true, about different quantities, and they meet at one open proposition.
+**Scope after review.** Fixed labelled interfaces admit a finite classification. Growing interfaces can require unboundedly many data values. The proposed equivalence for bounded symbols fails.
 
 **The positive claim is true for rules.** One fixed composition rule types every addition-only RUP proof object at every depth and size. At each interface width the types form a finite, exhaustive and disjoint set that equals what a surrounding proof can observe.
 
 **The impossibility claim is true for data:**
 - At growing interface width, no finite set of types can carry all observable distinctions.
-- A finite set of rules with *bounded data per step* suffices for a family exactly when its refutations have bounded-width gluing patterns.
+- A bound on the width of one pattern per formula does not bound the width of every pattern of that formula.
 - Whether some unsatisfiable family forces unbounded width is open.
 
 ## The strongest supported theorem
 
-**Theorem (G27-01 Theorems 1 and 3, G27-04 Theorem 4, G27-05 Theorems 5 and 7).** Restrict to addition-only RUP and unit-propagation types of pieces with their lemmas (R2, R5). Let contexts add premises and lemmas over the interface and fresh variables (R3). Then:
+**Reviewed claims.** Items 1–4 assume valid open prefixes, labelled interfaces with specified wiring, addition-only RUP and fresh context variables. Width bounds on the table count refer to a fixed width.
 
 1. **(Exact observation)** For every piece (D, X) and every piece (D′, X), every context accepts D and D′ alike **iff** τ_X(D) = τ_X(D′). If the tables differ, a context of at most |X| + 2 premises and the empty clause separates them.
 2. **(One rule, every depth)** For every finite gluing pattern whose glued pieces share only interface variables (R1), the type of every node is the least fixed point of its children's types restricted to its interface.
 3. **(Finite at each width)** For every w, the set T_w of types at width ≤ w is finite, with at most (4^w + 1)^(3^w) members. It is also large: at least 2^(2^w)/(2^w·w!) up to signed renaming. Every pattern with all interfaces ≤ w (R4) is typed exhaustively and disjointly by T_w.
 4. **(No finite set of data-level types)** For every k there is a w with more than k types at width w. Hence every partition into k labels that must determine the type merges two observably different pieces.
-5. **(Reduction)** For a family of formulas, a finite-type scheme with bounded data per gluing step exists **iff** the family's refutations admit gluing patterns of bounded leaf size and bounded interface width. The direction from unbounded width to failure is a sketch, stated as part of (W) below.
+5. **(Withdrawn reduction)** Theorem 7 fails on the contradictory-unit family in the review.
 
 **Quantifiers.** The theorem quantifies over pieces, contexts, patterns, k and w. It says nothing about which formula families have bounded-width patterns.
 
-**What each restriction costs.** G27-04 gives a checked smallest failing case for dropping each of R1–R5.
+**What each restriction costs.** G27-04 gives examples for R1–R5. Global minimality remains unproved.
 
 ## Covered proof objects
 
@@ -44,15 +46,15 @@ End with the single most consequential unresolved proposition.
 
 ## Original inputs
 
-**The population.** I22-05's 307 indexed originals, as surveyed by [G27-03](2026-12-27-G27-03-multiple.md). This is 312 checked originals less K22-04's December 14 trial originals, which have no index entry.
+**The population.** I22-05 indexes 307 originals as surveyed by [G27-03](2026-12-27-G27-03-multiple.md). Of the six K22-04 originals, 02582 was indexed and five others were outside this survey.
 
 | | SAT | UNSAT | Total |
 |---|---:|---:|---:|
 | indexed originals | 164 | 143 | 307 |
-| **covered:** a checked proof object in a covered language | **164** (models) | **96** (RUP or extended RUP) | **260** |
+| **represented:** model, RUP or extended RUP format | **164** | **96** (79 ordinary, 17 extended only) | **260** |
 | only a certificate in another language | 0 | **47** | 47 |
 | two or more different checked descriptions | 6 | 15 | 21 |
-| two descriptions **of different covered type** | **6** | **0** | 6 |
+| model pairs separated by a signed symmetry invariant of the original | **6** | outside scope | 6 |
 
 **The 47 UNSAT originals in other languages:**
 
@@ -72,12 +74,12 @@ They are not *uncovered inputs*. They are inputs whose archived proof lies outsi
 
 ## Overlaps
 
-- **SAT: the type projection overlaps.** All six SAT originals with two checked models carry two different types, on any interface that contains a variable where the models differ (5 to 37,964 such variables).
+- **SAT.** The six pairs are distinct on any fixed labelled interface exposing a differing bit. On full models, even allowing signed symmetries of the original preserves their distinction.
 - **UNSAT, structure: overlaps.** Fifteen originals carry two or more different checked descriptions:
   - 12 extended RUP plus RUP;
   - 2 adder chain plus RUP;
   - random3__200_12 with two RUP proofs sharing 143 of about 12,000 lemmas.
-- **UNSAT, complete type: no overlap.** Every complete refutation has type ⊥. The 15 structural overlaps collapse to one complete type per original.
+- **UNSAT, complete RUP type.** A completed RUP refutation gives a conflict at every assignment. This does not classify the other certificate languages.
 - **Where structure becomes visible.** It becomes a type difference only in prefixes. G27-01 gives the example inside one proof: the original prefix of 164_15 and its trimmed version have the same type at the shared conclusion but differ globally on 261 dropped lemmas.
 
 ## Genuine remainder
@@ -89,22 +91,12 @@ They are not *uncovered inputs*. They are inputs whose archived proof lies outsi
 
 **Evidential:**
 - **Uniqueness.** For the 286 originals with one checked description, the archive does not show uniqueness. Any refutable original with a refutation has others, and any SAT original with two models has two witness types.
-- **Outside the survey.** K22-04's trial originals and the 22 X251 labels without checked files.
+- **Outside the survey.** Five K22-04 trial originals and the 22 X251 labels without checked files.
 - **Plain and blinded variants.** The six pairs in K20-13 are probably renamings of each other. That was not tested.
 
-## The single most consequential unresolved proposition
+## Question retained from the submission
 
-> **(W)** There is a family of unsatisfiable CNFs such that, for every w, some member has no RUP refutation whose clause set can be glued from pieces of bounded size along interfaces of at most w variables.
-
-**If (W) holds:** for that family, every finite set of proof types with bounded data per step fails. That is the impossibility claim in its strongest meaningful form.
-
-**If (W) fails for every family:** finitely many rule-types with bounded data suffice for every refutation. The rule is the one fixed-point rule, and the data is bounded by |T_w|.
-
-**Why it is the decisive one:**
-- It is the only remaining premise in the reduction.
-- The other open items change only the language or the observation, not the answer.
-
-**The nearest known tool** is resolution width lower bounds (Ben-Sasson and Wigderson). Whether wide clauses force wide interfaces under bounded leaves is exactly the missing link, and it has not been proved here.
+(W) asks whether some family lacks a uniform bound on the interface width of even its best decompositions, with a uniform leaf bound. Theorem 7 instead tests coverage of every decomposition. The [counterexample](2026-12-28-midnight-review.md) separates the questions. Any use of (W) must specify the leaf measure, allowed node arity, treatment of original premises and whether the interface is supplied independently.
 
 ## Sources
 

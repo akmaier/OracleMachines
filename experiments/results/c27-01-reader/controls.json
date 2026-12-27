@@ -1,0 +1,168 @@
+{
+ "files": 131,
+ "modules": {
+  "experiments/claude_a27_07_isolated.py": "2c14cdd71dfc531a7a0bf75ac74e8c207707349639387ad764a2582c3e92e2cb",
+  "experiments/claude_b27_08_record.py": "2c2e375faa1c0ce74be96a79e1afb4dc51fda2fe5e8f27509d4fd285bf1630d5"
+ },
+ "objects": {
+  "blob": 13,
+  "commit": 8,
+  "tree": 32
+ },
+ "omitted_file": "experiments/results/b27-06-receipts/summary.json",
+ "results": {
+  "complete": {
+   "B27-08 --check": {
+    "detail": [],
+    "exit": 0,
+    "file_not_found": false,
+    "input_tree_preserved": true,
+    "lines": [
+     "B27-07 combined check: exit 0",
+     "B27-04 mixed outcomes: exit 0 outputs identical",
+     "B27-05 classes and receipts: exit 0 outputs identical",
+     "B27-06 receipt requirements: exit 0 outputs identical",
+     "B27-08 record: exit 0 outputs identical"
+    ],
+    "stderr_empty": true,
+    "traceback": false
+   },
+   "C27-01 --check": {
+    "detail": [],
+    "exit": 0,
+    "file_not_found": false,
+    "input_tree_preserved": true,
+    "lines": [
+     "B27-07 combined check: ok (exit 0)",
+     "B27-04 mixed outcomes: ok (exit 0; positions.csv identical; originals.csv identical; summary.json identical)",
+     "B27-05 classes and receipts: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-06 receipt requirements: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-08 record: ok (42 rows identical)"
+    ],
+    "stderr_empty": true,
+    "traceback": false
+   },
+   "files": 131,
+   "head_resolves": false,
+   "objects": 53
+  },
+  "summary empty": {
+   "B27-08 --check": {
+    "detail": [],
+    "exit": 1,
+    "file_not_found": false,
+    "input_tree_preserved": true,
+    "lines": [],
+    "stderr_empty": false,
+    "traceback": true
+   },
+   "C27-01 --check": {
+    "detail": [
+     "invalid: R1 at least one in-budget position <- experiments/results/b27-06-receipts/summary.json empty",
+     "invalid: R2 an own-file verified receipt on an in-budget position <- experiments/results/b27-06-receipts/summary.json empty",
+     "invalid: R3 a receipt on the selected call <- experiments/results/b27-06-receipts/summary.json empty",
+     "invalid: R4 a clean exit on the selected call <- experiments/results/b27-06-receipts/summary.json empty",
+     "invalid: R4' a receipt and a clean exit on any one call <- experiments/results/b27-06-receipts/summary.json empty",
+     "invalid: originals lost for a wrong answer <- experiments/results/b27-06-receipts/summary.json empty",
+     "limit: in-budget calls with a receipt and a clean exit on the same call",
+     "limit: selected calls authenticated by their own receipt"
+    ],
+    "exit": 1,
+    "file_not_found": false,
+    "input_tree_preserved": true,
+    "lines": [
+     "B27-07 combined check: ok (exit 0)",
+     "B27-04 mixed outcomes: ok (exit 0; positions.csv identical; originals.csv identical; summary.json identical)",
+     "B27-05 classes and receipts: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-06 receipt requirements: invalid (exit 0; originals.csv identical; summary.json invalid (empty); controls.json identical)",
+     "B27-08 record: invalid (36 rows identical, 6 rows invalid)",
+     "invalid: experiments/results/b27-06-receipts/summary.json (empty) -> checks: B27-06 receipt requirements, B27-08 record; record rows: 6; limits: 2"
+    ],
+    "stderr_empty": true,
+    "traceback": false
+   },
+   "files": 131,
+   "head_resolves": false,
+   "objects": 53
+  },
+  "summary malformed (first half only)": {
+   "B27-08 --check": {
+    "detail": [],
+    "exit": 1,
+    "file_not_found": false,
+    "input_tree_preserved": true,
+    "lines": [],
+    "stderr_empty": false,
+    "traceback": true
+   },
+   "C27-01 --check": {
+    "detail": [
+     "invalid: R1 at least one in-budget position <- experiments/results/b27-06-receipts/summary.json malformed (JSONDecodeError)",
+     "invalid: R2 an own-file verified receipt on an in-budget position <- experiments/results/b27-06-receipts/summary.json malformed (JSONDecodeError)",
+     "invalid: R3 a receipt on the selected call <- experiments/results/b27-06-receipts/summary.json malformed (JSONDecodeError)",
+     "invalid: R4 a clean exit on the selected call <- experiments/results/b27-06-receipts/summary.json malformed (JSONDecodeError)",
+     "invalid: R4' a receipt and a clean exit on any one call <- experiments/results/b27-06-receipts/summary.json malformed (JSONDecodeError)",
+     "invalid: originals lost for a wrong answer <- experiments/results/b27-06-receipts/summary.json malformed (JSONDecodeError)",
+     "limit: in-budget calls with a receipt and a clean exit on the same call",
+     "limit: selected calls authenticated by their own receipt"
+    ],
+    "exit": 1,
+    "file_not_found": false,
+    "input_tree_preserved": true,
+    "lines": [
+     "B27-07 combined check: ok (exit 0)",
+     "B27-04 mixed outcomes: ok (exit 0; positions.csv identical; originals.csv identical; summary.json identical)",
+     "B27-05 classes and receipts: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-06 receipt requirements: invalid (exit 0; originals.csv identical; summary.json invalid (malformed (JSONDecodeError)); controls.json identical)",
+     "B27-08 record: invalid (36 rows identical, 6 rows invalid)",
+     "invalid: experiments/results/b27-06-receipts/summary.json (malformed (JSONDecodeError)) -> checks: B27-06 receipt requirements, B27-08 record; record rows: 6; limits: 2"
+    ],
+    "stderr_empty": true,
+    "traceback": false
+   },
+   "files": 131,
+   "head_resolves": false,
+   "objects": 53
+  },
+  "summary omitted": {
+   "B27-08 --check": {
+    "detail": [],
+    "exit": 1,
+    "file_not_found": true,
+    "input_tree_preserved": true,
+    "lines": [],
+    "stderr_empty": false,
+    "traceback": true
+   },
+   "C27-01 --check": {
+    "detail": [
+     "unavailable: R1 at least one in-budget position <- experiments/results/b27-06-receipts/summary.json missing",
+     "unavailable: R2 an own-file verified receipt on an in-budget position <- experiments/results/b27-06-receipts/summary.json missing",
+     "unavailable: R3 a receipt on the selected call <- experiments/results/b27-06-receipts/summary.json missing",
+     "unavailable: R4 a clean exit on the selected call <- experiments/results/b27-06-receipts/summary.json missing",
+     "unavailable: R4' a receipt and a clean exit on any one call <- experiments/results/b27-06-receipts/summary.json missing",
+     "unavailable: originals lost for a wrong answer <- experiments/results/b27-06-receipts/summary.json missing",
+     "limit: in-budget calls with a receipt and a clean exit on the same call",
+     "limit: selected calls authenticated by their own receipt"
+    ],
+    "exit": 2,
+    "file_not_found": false,
+    "input_tree_preserved": true,
+    "lines": [
+     "B27-07 combined check: ok (exit 0)",
+     "B27-04 mixed outcomes: ok (exit 0; positions.csv identical; originals.csv identical; summary.json identical)",
+     "B27-05 classes and receipts: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-06 receipt requirements: unavailable (exit 0; originals.csv identical; summary.json unavailable (missing); controls.json identical)",
+     "B27-08 record: unavailable (36 rows identical, 6 rows unavailable)",
+     "unavailable: experiments/results/b27-06-receipts/summary.json (missing) -> checks: B27-06 receipt requirements, B27-08 record; record rows: 6; limits: 2"
+    ],
+    "stderr_empty": true,
+    "traceback": false
+   },
+   "files": 130,
+   "head_resolves": false,
+   "objects": 53
+  }
+ },
+ "task": "C27-01"
+}

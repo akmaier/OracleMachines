@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7acc9623}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{f8dbec4c}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25378,8 +25378,19 @@ The first two rows credit any qualifying call on an input.
 All recorded calls were within budget on 203 of these originals
 (116 SAT and 87 UNSAT). The other twelve (seven SAT and five
 UNSAT) also had a timeout. Two of those twelve had completed
-overruns as well. The logs include different configurations,
-so the counts do not measure repeatability under fixed conditions.
+overruns as well.
+
+How often do we observe the selected configuration again?
+We grouped calls on each original by log, section and recorded
+arm. Of the 215 originals, 199 appear only once in the entire
+archive. Another nine have further observations only in other
+groups. Thus 208 originals (118 SAT and 90 UNSAT) appear only
+once in their selected group. Four of the remaining seven
+have three completions within budget each, with no arm label.
+Two have four completions within budget each on the same
+recorded arm. For input 02401, one call finished within budget
+and three timed out on the same arm. Even equal group keys
+cannot establish identical load or machine conditions.
 
 Two sections of the logs explain the difference between the
 399 rows in the initial comparison and the full 480. Nine
@@ -25391,8 +25402,16 @@ with no observation. The AS9 section accounts for the other 72 rows.
 Of the 282 calls within budget on checked inputs, 252 have
 verified records. Of these, 246 used the selected files.
 The remaining six used different evidence for three inputs.
-Both sets cover the same 215 originals. Among the 215 selected
-calls, only three had an explicitly paired second arm. All
+The 252 records and the subset of 246 cover the same 215
+originals. Requiring a receipt from the selected call itself
+leaves 213 originals (123 SAT and 90 UNSAT). On UNSAT inputs
+02582 and 02830, the receipt comes from another call with
+identical file contents. None of the 252 calls with verified
+records has a recorded clean worker exit. This limits the
+timing evidence without changing the checked verdicts.
+
+Among the 215 selected calls, only three had an explicitly
+paired second arm. All
 three second arms timed out. The printed ten seconds in a
 timeout row is a placeholder. No paired row records a worker
 exit, so these observations cannot establish a speedup under
@@ -25442,15 +25461,18 @@ rebuilds the tables and checks the saved summary against a
 fresh export. It detected the exchanged labels and rejected a
 total edited from 215 to 216, even when the subtotals agreed.
 
-We reproduced all 18 totals in the ledger with 108 working
-files and 53 historical Git objects. Six of seven supporting
-checks passed in that copy. The remaining check compares the
-linked files with the current Git tree. Supplying the reviewed
-commit and its trees made the full command pass.
+An earlier check required the current Git tree to identify
+74 linked files. The revised reader compares those files with
+a fixed inventory. We verified all 42 rows of its report
+against the source records. With 130 working files and 53
+historical Git objects, the full command passed without a
+current commit or index. Removing only the receipt summary
+from the copy stopped the reader before it could report
+which checks had succeeded.
 
-\href{https://github.com/akmaier/OracleMachines/blob/7acc9623/research/opus-results/2026-12-27-early-review.md}{Review of counts and controls.}
-\href{https://github.com/akmaier/OracleMachines/tree/7acc9623/experiments/results/cnf-opus-dec27-early-review}{Independent recount and isolated replay.}
-\href{https://github.com/akmaier/OracleMachines/blob/7acc9623/research/opus-results/2026-12-27-A27-08-ledger.md}{Ledger and reproduction command.}
+\href{https://github.com/akmaier/OracleMachines/blob/f8dbec4c/research/opus-results/2026-12-27-morning-review.md}{Review of repeated calls and receipts.}
+\href{https://github.com/akmaier/OracleMachines/tree/f8dbec4c/experiments/results/cnf-opus-dec27-morning-review}{Independent recount and isolated replay.}
+\href{https://github.com/akmaier/OracleMachines/blob/f8dbec4c/research/opus-results/2026-12-27-B27-08-record.md}{Reader record and reproduction command.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -1,0 +1,276 @@
+{
+ "basis": {
+  "prior": 4,
+  "raw": 12,
+  "raw + prior": 2
+ },
+ "ledger": [
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "positions in the eight timing logs",
+   "detail": "fit 342, over 17, timeout 92, deadline 29",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "total": 480
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "positions on checked originals",
+   "detail": "on 220 originals; AS9 72 on 12 inputs",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "total": 408
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "in-budget (fit) positions on checked originals",
+   "detail": "on 215 originals",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "total": 282
+  },
+  {
+   "SAT": 169,
+   "UNSAT": 143,
+   "basis": "prior",
+   "denominator": "checked originals",
+   "detail": "answers replayed (Dec 24 noon review); verdicts from U24-08 / L22-04",
+   "evidence": "U24-08 archive_table.json",
+   "total": 312
+  },
+  {
+   "SAT": 123,
+   "UNSAT": 92,
+   "basis": "raw",
+   "denominator": "checked originals with a qualifying in-budget call",
+   "detail": "a fit row on the digest under 10 s (clock + checker); the selected position is F25-08's",
+   "evidence": "J26-02 reference via L26-02 reference()",
+   "total": 215
+  },
+  {
+   "SAT": 46,
+   "UNSAT": 51,
+   "basis": "raw",
+   "denominator": "checked originals without a qualifying time",
+   "detail": "107 reason memberships: X251: other evidence 5, did not finish 4, no timing row 92, over 10 s 4, timeout-only files 2",
+   "evidence": "J26-05 reference via L26-03 reference()",
+   "total": 97
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "timed originals by checker reading",
+   "detail": "pooled 199 (114 / 85), serial 16 (9 / 7)",
+   "evidence": "producing driver at the log's commit (J26-02 reference)",
+   "total": 215
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "over-budget positions on checked originals",
+   "detail": "on 6 originals",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "total": 17
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "comparisons of the selected calls",
+   "detail": "copied 4, missing 199, paired 3, unpaired 9; eligible 0",
+   "evidence": "K26-04 derive",
+   "total": 215
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "explicit pairs",
+   "detail": "on checked 24 (4 originals), AS9 36; two completed sides on checked 0; eligible 0",
+   "evidence": "I26-04 check; K26-04 derive",
+   "total": 60
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "exit records in the eight logs",
+   "detail": "clean 7; signal 24 31",
+   "evidence": "A27-05 census",
+   "total": 38
+  },
+  {
+   "SAT": 5,
+   "UNSAT": 0,
+   "basis": "raw",
+   "denominator": "clean exits bound to their rows among the in-budget checked positions",
+   "detail": "final event digest = row input, return code 0, no signal, certified, answer = verdict",
+   "evidence": "A27-05 census",
+   "total": 5
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw + prior",
+   "denominator": "in-budget checked positions without a verified receipt",
+   "detail": "of 282 (raw); receipt relation from I26-02 (accepted Dec 25); the 5 clean exits are all among them",
+   "evidence": "A27-05 census; I26-02 positions.csv",
+   "total": 30
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "exit records on the selected, serial and paired calls",
+   "detail": "215 selected 0, 16 serial 0, 120 pair sides 0",
+   "evidence": "A27-05 census",
+   "total": 0
+  },
+  {
+   "SAT": 6,
+   "UNSAT": 6,
+   "basis": "raw + prior",
+   "denominator": "AS9 inputs outside the 312",
+   "detail": "digests: positions not on a checked original (raw); labels from the AS9 manifest, not checked answers",
+   "evidence": "K26-04 load_inputs; I26-07 outside_312.csv",
+   "total": 12
+  },
+  {
+   "SAT": 8,
+   "UNSAT": 14,
+   "basis": "prior",
+   "denominator": "unresolved X251 labels",
+   "detail": "labels only, no checked file (P24-08)",
+   "evidence": "I26-07 unresolved.csv",
+   "total": 22
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "prior",
+   "denominator": "change log entries",
+   "detail": "complete 23-entry log; the original is the 17-entry legacy log (K26-01, K26-03; L26-01 roles)",
+   "evidence": "K26-01 changes.csv",
+   "total": 23
+  },
+  {
+   "SAT": 169,
+   "UNSAT": 143,
+   "basis": "prior",
+   "denominator": "input evidence classes of the checked originals",
+   "detail": "input digest: elsewhere in the producing record: file header 1, input digest: producing row 70, neither: short label 5, neither: table + check 10, neither: table only 200, witness digest, every witness file identified 24, witness digest, not every witness file identified 2",
+   "evidence": "U24-08 / U24-05 classes, reconciled by A27-06 counts.json",
+   "total": 312
+  }
+ ],
+ "modules": {
+  "experiments/claude_a27_01_record.py": "cf69aa02431e008d9f67b4a32eabf9e9e8cd88f923933f5e8ef154c92d6b4bee",
+  "experiments/claude_a27_02_checks.py": "3a2bcaa74628dcb52f216ea9bcefc2d2f52547a214d8a3d3d2e63e82c245a0b3",
+  "experiments/claude_a27_03_tables.py": "2096bd987f780be04b826dfd16d173e6d8295873eef01bead595660603110acf",
+  "experiments/claude_a27_04_links.py": "41458b0c6f3023f29a6a96af304df65517547298e8ed7a784dcb23d613bcec95",
+  "experiments/claude_a27_05_exits.py": "ab595441378f45d6333a38210df0a04e2fd9388bcc4ee036bb2e58846ebc714c",
+  "experiments/claude_a27_06_union.py": "2f3b2f316021afd52843a39e8cc0e966dcf554d0319ce067bd52a563a5ff2436",
+  "experiments/claude_i26_04_explicit_pairs.py": "d8a3c81f80b965281817c48aa435c8b2241b3ae1d60832908650ac8dfbc9d4da",
+  "experiments/claude_k26_04_eligibility.py": "a4d9f7706d1d93a9f86aaa5847859e2fb6b2614544e94083de879106ee17a0e7",
+  "experiments/claude_l26_02_categories.py": "f2cb89e89ae40c8375d638067a915f3c17df84875202fa8a32fb02d4919c959c",
+  "experiments/claude_l26_03_exclusions.py": "3488cce4c8fd5b3176267fe678b45491d0f64c818a45df1c41993c4ecda9d08e",
+  "experiments/claude_l26_04_replay_scope.py": "2d51289d603dd8d822e1473aba60bee0247633982a0f68f5c49c8c97aee1467d",
+  "experiments/claude_l26_06_report.py": "29b38c47823b19915f65f40fab0faebd95625694c61643866605b56bce0aea82"
+ },
+ "pins": {
+  "a27-06-union/counts.json": "ecae578b95cad73e51df2e9df675253322e260d8c1de9d33de305bb73b71eb9b",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "i26-07-corrected-tables/outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "i26-07-corrected-tables/unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974",
+  "k26-01-complete-changes/changes.csv": "5774895a6e286e56ffa27d8833c3f8282bebe14882674bdd60e9a11491a9662e"
+ },
+ "reproduce": "python3 -B -m experiments.claude_a27_08_ledger --check",
+ "supporting_checks": {
+  "A27-01 saved record": {
+   "command": "python3 -B -m experiments.claude_a27_01_record --out <temporary directory>",
+   "compared": [
+    "report.csv",
+    "report.json"
+   ]
+  },
+  "A27-02 named checks": {
+   "command": "python3 -B -m experiments.claude_a27_02_checks --out <temporary directory>",
+   "compared": [
+    "checks.csv",
+    "claims.csv"
+   ]
+  },
+  "A27-03 linked tables": {
+   "command": "python3 -B -m experiments.claude_a27_03_tables --out <temporary directory>",
+   "compared": [
+    "tables.csv",
+    "findings.json"
+   ]
+  },
+  "A27-04 links": {
+   "command": "python3 -B -m experiments.claude_a27_04_links --out <temporary directory>",
+   "compared": [
+    "links.csv",
+    "files.csv",
+    "summary.json"
+   ]
+  },
+  "A27-05 exits": {
+   "command": "python3 -B -c <output directory redirected> experiments.claude_a27_05_exits <temporary directory>",
+   "compared": [
+    "exits.csv",
+    "unmatched.csv",
+    "summary.json",
+    "controls.json"
+   ]
+  },
+  "A27-06 union": {
+   "command": "python3 -B -c <output directory redirected> experiments.claude_a27_06_union <temporary directory>",
+   "compared": [
+    "union.csv",
+    "counts.json",
+    "controls.json"
+   ]
+  },
+  "L26-06 report --check": {
+   "command": "python3 -B -m experiments.claude_l26_06_report --check",
+   "compared": []
+  }
+ },
+ "task": "A27-08",
+ "unsupported": [
+  {
+   "claim": "a coverage or success rate for arbitrary inputs",
+   "why": "every count is on a fixed historical archive (312 checked originals); A27-06 derives no rate"
+  },
+  {
+   "claim": "a matched speed comparison or speedup on any input",
+   "why": "no selected call has a qualifying comparison (0 of 215) and no explicit pair qualifies (0 of 60)"
+  },
+  {
+   "claim": "a timing claim from the five clean exits",
+   "why": "they are on calls without a verified receipt (the 30); their originals are timed by other calls, which record no exit"
+  },
+  {
+   "claim": "checked answers for the 22 unresolved X251 labels or the 12 AS9 inputs",
+   "why": "both enter only as labels (no checked file; manifest labels)"
+  },
+  {
+   "claim": "authentication of the 30 unmatched in-budget calls by their own receipts",
+   "why": "I26-02 finds no verified record for them"
+  },
+  {
+   "claim": "that L26-08 recomputed the five clean exits",
+   "why": "L26-08 carried the five from the Dec 25 noon review; A27-05 recomputes it from the raw rows"
+  },
+  {
+   "claim": "that any exit count other than the five rests on a recorded exit",
+   "why": "the 215 selected, 16 serial and 120 pair sides have no exit record; 31 of the 38 records are SIGXCPU kills"
+  }
+ ]
+}

@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 27 at 20:00 · Evidence lists and omissions
+
+The [evening review](opus-results/2026-12-27-evening-review.md) confirms **312 checked originals** (169 SAT, 143 UNSAT). There are 215 qualifying recorded times (123 SAT, 92 UNSAT), including 213 receipts on the selected call, and 97 originals without qualifying times (46 SAT, 51 UNSAT). We traced the eight copied results on four selected calls to their earlier log positions. Those records omit the arm. All three explicitly paired counterparts timed out. The evidence supports no new speed estimate.
+
+A count based on the first entry can vary with display order. Reordering the strongest lists can place a non-call entry first on **1 to 200** of the 215 originals. Only one such list lacks a call entirely. The full membership counts are invariant under reordering.
+
+The [ledger check](opus-results/2026-12-27-E27-08-record.md) now rejects the 333-position edit. [Independent tests](../experiments/results/cnf-opus-dec27-evening-review/history.json) found two remaining omissions it accepts. Removing the checked-originals row or its verdict split from both copies passed. Both are present in the archived data. Of the 13 blank splits, at least one can be reconstructed from its source, since the 215 selected calls have recorded verdicts.
+
 ### December 27 at 16:00 · How many selected calls have a comparison?
 
 Of the 215 calls selected for timing, 199 have no comparison, four carry copied fields without an identifiable comparison call, nine have another arm without an explicit pair and three have an explicit pair. All three counterparts timed out. The 199 without a comparison are exactly the 199 pooled readings with just one observation. The [position audit](../experiments/results/cnf-opus-dec27-afternoon-review/audit.json) counted 332 distinct positions across the selected calls and pair sides, including 72 outside the checked population. None of those 332 positions has a worker exit record.

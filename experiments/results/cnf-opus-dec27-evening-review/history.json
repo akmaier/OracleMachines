@@ -1,0 +1,229 @@
+{
+  "cases": {
+    "complete": {
+      "detected": true,
+      "exit": 0,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "displayed totals: 42 of 42 rows agree with their regenerated lists",
+        "E27-08 rebuild: ok | record.csv identical",
+        "missing input: none",
+        "disagreement: none",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 0
+    },
+    "missing_and_wrong_total": {
+      "detected": true,
+      "exit": 1,
+      "files": 54,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "   selected, serial and paired positions, united by identity: disagreement | total 333 vs regenerated 332 | D27-05 lists union.csv: distinct position",
+        "displayed totals: 38 of 42 rows agree with their regenerated lists; 3 without a regenerated list",
+        "E27-08 rebuild: missing input | not rebuilt | missing: D27-04 lists, E27-04 orders, row first qualifying record not on the selected call, row strongest record on another call on the digest, row strongest record not a call row",
+        "missing input: D27-04 lists, E27-04 orders, row first qualifying record not on the selected call, row strongest record on another call on the digest, row strongest record not a call row, E27-08 rebuild",
+        "disagreement: row selected, serial and paired positions, united by identity",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "missing_source": {
+      "detected": true,
+      "exit": 2,
+      "files": 54,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "displayed totals: 39 of 42 rows agree with their regenerated lists; 3 without a regenerated list",
+        "E27-08 rebuild: missing input | not rebuilt | missing: D27-04 lists, E27-04 orders, row first qualifying record not on the selected call, row strongest record on another call on the digest, row strongest record not a call row",
+        "missing input: D27-04 lists, E27-04 orders, row first qualifying record not on the selected call, row strongest record on another call on the digest, row strongest record not a call row, E27-08 rebuild",
+        "disagreement: none",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 2
+    },
+    "row_duplicated_both": {
+      "detected": true,
+      "exit": 1,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "   checked originals: structural error | row repeated",
+        "   checked originals: structural error | row repeated",
+        "displayed totals: 41 of 43 rows agree with their regenerated lists",
+        "E27-08 rebuild: ok | record.csv identical",
+        "missing input: none",
+        "disagreement: none",
+        "structural error: row checked originals",
+        "failure: none",
+        "E27-08 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "row_removed_both": {
+      "detected": false,
+      "exit": 0,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "displayed totals: 41 of 41 rows agree with their regenerated lists",
+        "E27-08 rebuild: ok | record.csv identical",
+        "missing input: none",
+        "disagreement: none",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "row_removed_one": {
+      "detected": true,
+      "exit": 1,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "displayed totals: 41 of 41 rows agree with their regenerated lists",
+        "E27-08 rebuild: disagreement | record.csv differs",
+        "missing input: none",
+        "disagreement: E27-08 rebuild",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "split_removed_both": {
+      "detected": false,
+      "exit": 0,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "displayed totals: 42 of 42 rows agree with their regenerated lists",
+        "E27-08 rebuild: ok | record.csv identical",
+        "missing input: none",
+        "disagreement: none",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "split_removed_one": {
+      "detected": true,
+      "exit": 1,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "displayed totals: 42 of 42 rows agree with their regenerated lists",
+        "E27-08 rebuild: disagreement | record.csv differs",
+        "missing input: none",
+        "disagreement: E27-08 rebuild",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "wrong_split_both": {
+      "detected": true,
+      "exit": 1,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "   checked originals: disagreement | split 143 / 169 vs regenerated 169 / 143 | C27-03 recount: U24-08: all rows",
+        "displayed totals: 41 of 42 rows agree with their regenerated lists",
+        "E27-08 rebuild: ok | record.csv identical",
+        "missing input: none",
+        "disagreement: row checked originals",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "wrong_total_both": {
+      "detected": true,
+      "exit": 1,
+      "files": 55,
+      "lines": [
+        "C27-03 rebuild: ok | exit 0 | regenerated: rows.csv",
+        "D27-04 lists: ok | exit 0 | regenerated: originals.csv",
+        "D27-05 lists: ok | exit 0 | regenerated: calls.csv, union.csv",
+        "D27-06 lists: ok | exit 0 | regenerated: memberships.csv, x251.csv, changes.csv",
+        "E27-04 orders: ok | exit 0 | outputs identical",
+        "E27-06 changes: ok | exit 0 | outputs identical",
+        "   selected, serial and paired positions, united by identity: disagreement | total 333 vs regenerated 332 | D27-05 lists union.csv: distinct position",
+        "displayed totals: 41 of 42 rows agree with their regenerated lists",
+        "E27-08 rebuild: ok | record.csv identical",
+        "missing input: none",
+        "disagreement: row selected, serial and paired positions, united by identity",
+        "structural error: none",
+        "failure: none",
+        "E27-08 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    }
+  },
+  "files": 55,
+  "historical_objects": {
+    "blob": 9,
+    "commit": 9,
+    "tree": 36
+  },
+  "missed": [
+    "row_removed_both",
+    "split_removed_both"
+  ]
+}

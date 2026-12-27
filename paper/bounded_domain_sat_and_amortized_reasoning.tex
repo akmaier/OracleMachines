@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{c971305a}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7acc9623}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25260,8 +25260,15 @@ Only two chosen calls identify a complete witness. For the two
 certificates the separate proof digests come from later records.
 None of these 215 calls has a recorded exit code. Of 282 calls
 within budget on checked inputs, 30 lack a matching verified
-record. All five clean exits occur among these 30. Each final
-event identifies the input, but the archived model is missing.
+record. These are six calls each on five SAT inputs. Each input
+has a different selected call with a verified record.
+
+The eight logs contain 38 worker exit records. Seven show a
+clean exit, five within budget and two over budget. All five
+in-budget exits occur among the 30 unmatched calls. Each final
+event identifies the input. The other 31 workers terminated
+with signal 24. Two had already reported a certified result,
+so a final event alone cannot establish a clean exit.
 
 The timing table illustrates a second risk. Its total CPU column
 copies the field \texttt{total\_cpu}, present for nine chosen calls.
@@ -25367,6 +25374,13 @@ Checked originals & 169 & 143 & 312 \\
 \end{tabular}
 \end{center}
 
+The first two rows credit any qualifying call on an input.
+All recorded calls were within budget on 203 of these originals
+(116 SAT and 87 UNSAT). The other twelve (seven SAT and five
+UNSAT) also had a timeout. Two of those twelve had completed
+overruns as well. The logs include different configurations,
+so the counts do not measure repeatability under fixed conditions.
+
 Two sections of the logs explain the difference between the
 399 rows in the initial comparison and the full 480. Nine
 timeouts in the \texttt{r1901} section of K20-22 refer to one
@@ -25423,13 +25437,20 @@ The combined report reproduced with 70 working files and the
 same 53 historical objects. Four of its 16 linked tables lie
 outside that file set. Exchanging two category labels in a copy
 of one linked table left the report unchanged. We checked all
-four tables separately against the records. A separate command
-that reads saved summaries accepted a total edited to 216.
-We obtained the figure of 215 from the logged calls.
+four tables separately against the records. The new reader
+rebuilds the tables and checks the saved summary against a
+fresh export. It detected the exchanged labels and rejected a
+total edited from 215 to 216, even when the subtotals agreed.
 
-\href{https://github.com/akmaier/OracleMachines/blob/c971305a/research/opus-results/2026-12-27-midnight-review.md}{Review of counts and controls.}
-\href{https://github.com/akmaier/OracleMachines/tree/c971305a/experiments/results/cnf-opus-dec27-midnight-review}{Independent recount and copy tests.}
-\href{https://github.com/akmaier/OracleMachines/blob/c971305a/experiments/results/l26-06-report/report.md}{Coverage report and reproduction command.}
+We reproduced all 18 totals in the ledger with 108 working
+files and 53 historical Git objects. Six of seven supporting
+checks passed in that copy. The remaining check compares the
+linked files with the current Git tree. Supplying the reviewed
+commit and its trees made the full command pass.
+
+\href{https://github.com/akmaier/OracleMachines/blob/7acc9623/research/opus-results/2026-12-27-early-review.md}{Review of counts and controls.}
+\href{https://github.com/akmaier/OracleMachines/tree/7acc9623/experiments/results/cnf-opus-dec27-early-review}{Independent recount and isolated replay.}
+\href{https://github.com/akmaier/OracleMachines/blob/7acc9623/research/opus-results/2026-12-27-A27-08-ledger.md}{Ledger and reproduction command.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

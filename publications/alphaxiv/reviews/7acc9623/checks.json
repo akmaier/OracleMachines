@@ -1,0 +1,359 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "audit": {
+      "by_position": {
+        "deadline+fit+over+timeout": {
+          "SAT": 0,
+          "UNSAT": 2,
+          "total": 2
+        },
+        "deadline+fit+timeout": {
+          "SAT": 5,
+          "UNSAT": 3,
+          "total": 8
+        },
+        "deadline+over+timeout": {
+          "SAT": 0,
+          "UNSAT": 3,
+          "total": 3
+        },
+        "fit": {
+          "SAT": 116,
+          "UNSAT": 87,
+          "total": 203
+        },
+        "fit+timeout": {
+          "SAT": 2,
+          "UNSAT": 0,
+          "total": 2
+        },
+        "no position": {
+          "SAT": 45,
+          "UNSAT": 47,
+          "total": 92
+        },
+        "over": {
+          "SAT": 1,
+          "UNSAT": 0,
+          "total": 1
+        },
+        "timeout": {
+          "SAT": 0,
+          "UNSAT": 1,
+          "total": 1
+        }
+      },
+      "by_qualifying_class": {
+        "digest in own row": {
+          "SAT": 6,
+          "UNSAT": 0,
+          "total": 6
+        },
+        "pre-call table and check": {
+          "SAT": 3,
+          "UNSAT": 7,
+          "total": 10
+        },
+        "worker digest in its witness, measured later": {
+          "SAT": 114,
+          "UNSAT": 85,
+          "total": 199
+        }
+      },
+      "checked": {
+        "SAT": 169,
+        "UNSAT": 143
+      },
+      "digests": 346,
+      "exit_records": {
+        "deadline signal 24": 29,
+        "fit clean": 5,
+        "over clean": 2,
+        "over signal 24": 2
+      },
+      "ledger_totals": 18,
+      "mixed": {
+        "SAT": 7,
+        "UNSAT": 5
+      },
+      "no_time": {
+        "SAT": 46,
+        "UNSAT": 51
+      },
+      "only_fit": {
+        "SAT": 116,
+        "UNSAT": 87
+      },
+      "timed": {
+        "SAT": 123,
+        "UNSAT": 92
+      },
+      "unmatched_counts": {
+        "02583": 6,
+        "02807": 6,
+        "02871": 6,
+        "02895": 6,
+        "02903": 6
+      }
+    },
+    "byte_identical": 25,
+    "checked": 25,
+    "history": {
+      "added_objects": 12054,
+      "distinct_experiments_trees": 12060,
+      "historical_objects": {
+        "blob": 13,
+        "commit": 8,
+        "tree": 32
+      },
+      "results": {
+        "historical_objects_only": {
+          "exit": 1,
+          "failed": [
+            "A27-04 links"
+          ],
+          "ledger_identical": true
+        },
+        "with_reviewed_head_and_trees": {
+          "exit": 0,
+          "failed": [],
+          "ledger_identical": true
+        }
+      },
+      "reviewed_head": "c13325609864634cdd907494d59ff5683966b810",
+      "traced_references": 38,
+      "working_bytes": 3633142,
+      "working_files": 108
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec27-early-review/audit.json",
+      "sha256": "bfd42689fe89525116f98c1b7cf6dc224a9197d53609fec944dc6bd7ce330115"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-early-review/audit.py",
+      "sha256": "5b8b0d4c0840ecb14ab63b79ec15276a1d66bb0142e05b4a6966f51f5b5f16d7"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-early-review/history.json",
+      "sha256": "130263573787b57a20d1dec37d7602114b8ee841df6e84d40f2309d03a471b51"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-early-review/history.py",
+      "sha256": "cf0eab12083656ae3e2a8a8b9b0188f99543d1c47e31de9cc0d63fa039aa9e39"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-early-review.md",
+      "sha256": "4b7a631aa7b1f9efa94671c5b210892330f82ff4c01b0a919048d173e37ea4e5"
+    },
+    {
+      "path": "experiments/results/a27-01-record/controls.json",
+      "sha256": "aa684513adf5c8da3e4729944f5282c93fa768ea6f7a0e9bb51576d23cb4c3ce"
+    },
+    {
+      "path": "experiments/results/a27-01-record/report.csv",
+      "sha256": "efb6fde23c632fbe16a410c03e389eff713413217463477a4a4ac8def387f314"
+    },
+    {
+      "path": "experiments/results/a27-01-record/report.json",
+      "sha256": "8819765a3afac2e9e8df1d41a072e2d10fbf8e1d066ca3a84ebb3365742b9a8b"
+    },
+    {
+      "path": "experiments/results/a27-02-checks/checks.csv",
+      "sha256": "0115a15a05c1af0906bc827524aeb4e26623e515380b1dfbb345feaffe938e5e"
+    },
+    {
+      "path": "experiments/results/a27-02-checks/claims.csv",
+      "sha256": "c26352c7a6ebb4817302dca6efc69c2e607b74333d5d822e21cb6939978e80cc"
+    },
+    {
+      "path": "experiments/results/a27-02-checks/controls.json",
+      "sha256": "67819aac01ed465ea7fc36d2767cb5b5d4834f0da82411442647d749a1d8c32f"
+    },
+    {
+      "path": "experiments/results/a27-03-tables/controls.json",
+      "sha256": "43a0c32a43031aafb4d2e9088483331c67e87eac581efe2350fb410b38fffe55"
+    },
+    {
+      "path": "experiments/results/a27-03-tables/findings.json",
+      "sha256": "d1a0eff69a4179f0fa53f0cc560cece92d5f233f898e6c3d3799c7fc43db033e"
+    },
+    {
+      "path": "experiments/results/a27-03-tables/tables.csv",
+      "sha256": "03b7d013a38b6c232f8f241f30ce236324261637aec2bfb55327cf9772ab1148"
+    },
+    {
+      "path": "experiments/results/a27-04-links/controls.json",
+      "sha256": "3c215d3de40419d59a835d40c4465cb250aeb89d4b1a75807f3a4734f2608542"
+    },
+    {
+      "path": "experiments/results/a27-04-links/files.csv",
+      "sha256": "7edab120ba6c6a6698fd6e683c76493ed2a3dcac7fcd77c74e95907a7bd96bfd"
+    },
+    {
+      "path": "experiments/results/a27-04-links/links.csv",
+      "sha256": "d68990a6a37cc1933d4556366e056576bab92754ef5e2db7d01cca7f49ab136d"
+    },
+    {
+      "path": "experiments/results/a27-04-links/summary.json",
+      "sha256": "9235ce5c65abfa2b016f47a1829d792e5d6b98f6e452d77c9c3f5c3f5d3d25ac"
+    },
+    {
+      "path": "experiments/results/a27-05-exits/controls.json",
+      "sha256": "9b3c99faee15c57542235009e865d35ef82dd7f921f985232bf0f68be6511050"
+    },
+    {
+      "path": "experiments/results/a27-05-exits/exits.csv",
+      "sha256": "7cdf4a8cfd2a9bd4644d3bf53e359834f54f778f7f659a04b13f7ec43594e7b6"
+    },
+    {
+      "path": "experiments/results/a27-05-exits/summary.json",
+      "sha256": "d37aee089a1965a9d3d1d54b137a4d639d84615bbfd9dfb98c38e5cb716fc12b"
+    },
+    {
+      "path": "experiments/results/a27-05-exits/unmatched.csv",
+      "sha256": "726687065b275f083347b556990d596f2e5446f91ea6d205d5e9f2db0d878041"
+    },
+    {
+      "path": "experiments/results/a27-06-union/controls.json",
+      "sha256": "b7937798f7e81b6c3103ccec0bae90a72124f79d6fae130e1c4e26a8e2fc1fd7"
+    },
+    {
+      "path": "experiments/results/a27-06-union/counts.json",
+      "sha256": "ecae578b95cad73e51df2e9df675253322e260d8c1de9d33de305bb73b71eb9b"
+    },
+    {
+      "path": "experiments/results/a27-06-union/union.csv",
+      "sha256": "d2a22e5b6d9f86d8fa72155b9167b0894e0b9429f08cf64756fad325defefa94"
+    },
+    {
+      "path": "experiments/results/a27-07-isolated/files.json",
+      "sha256": "40f8d5327858eb58b4c084a2123547b4d1fdc623b38f338b04f0b3dcb6da9d93"
+    },
+    {
+      "path": "experiments/results/a27-07-isolated/results.json",
+      "sha256": "21ed34805f394f2153d70e50b4e5aebbf85d4472e11d9b6fcf1b36947de3f413"
+    },
+    {
+      "path": "experiments/results/a27-08-ledger/dependencies.json",
+      "sha256": "6d64298d0ee2919633ba8ce6de5003478340163a867706ed6e5dd748566218ee"
+    },
+    {
+      "path": "experiments/results/a27-08-ledger/ledger.csv",
+      "sha256": "1b4786f05b8f05d675486230f1c7b9aa2ab82a80298bb851ba48a266f7cdc80f"
+    },
+    {
+      "path": "experiments/results/a27-08-ledger/ledger.json",
+      "sha256": "0592544e54f2369a1d81394685327428d2973dd94dd0901a18f4d95087a161e3"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-01-record.md",
+      "sha256": "71971bbbb8b4c69de779708e53ddd21c19b706f383963a97650bcb2ea474afa5"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-02-checks.md",
+      "sha256": "5335454fb29af4a2cea5b9d2be9ba036dfe5a0e3a768e3db53e2cad112e96efc"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-03-tables.md",
+      "sha256": "1cb06929dee708f2996697cadc6f5a70664006df0f6ba7448422595ffcd27928"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-04-links.md",
+      "sha256": "b2caa24f66ad0ce926d84b23e09fcd2df6e1f9a96a83fd435f3f95ab6f0327fb"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-05-exits.md",
+      "sha256": "a974af9a46d566272ff426db17180a6498c7c047de6e5d55442b8dd9f4e1f09c"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-06-union.md",
+      "sha256": "29115a26a9274f664d3d3d8463fea75c808d866a31bde7440b8cfa83031d9067"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-07-isolated.md",
+      "sha256": "48953d2c2682b5ba512259d6ce414e04b9797d623bc844ac6092a0e3434d79dc"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-A27-08-ledger.md",
+      "sha256": "85002d35d57b0a0c7e7f0124262b9c8d233c263c1ba9fa048cc057571f85e8fd"
+    },
+    {
+      "path": "experiments/claude_a27_01_record.py",
+      "sha256": "cf69aa02431e008d9f67b4a32eabf9e9e8cd88f923933f5e8ef154c92d6b4bee"
+    },
+    {
+      "path": "experiments/claude_a27_02_checks.py",
+      "sha256": "3a2bcaa74628dcb52f216ea9bcefc2d2f52547a214d8a3d3d2e63e82c245a0b3"
+    },
+    {
+      "path": "experiments/claude_a27_03_tables.py",
+      "sha256": "2096bd987f780be04b826dfd16d173e6d8295873eef01bead595660603110acf"
+    },
+    {
+      "path": "experiments/claude_a27_04_links.py",
+      "sha256": "41458b0c6f3023f29a6a96af304df65517547298e8ed7a784dcb23d613bcec95"
+    },
+    {
+      "path": "experiments/claude_a27_05_exits.py",
+      "sha256": "ab595441378f45d6333a38210df0a04e2fd9388bcc4ee036bb2e58846ebc714c"
+    },
+    {
+      "path": "experiments/claude_a27_06_union.py",
+      "sha256": "2f3b2f316021afd52843a39e8cc0e966dcf554d0319ce067bd52a563a5ff2436"
+    },
+    {
+      "path": "experiments/claude_a27_07_isolated.py",
+      "sha256": "2c14cdd71dfc531a7a0bf75ac74e8c207707349639387ad764a2582c3e92e2cb"
+    },
+    {
+      "path": "experiments/claude_a27_08_ledger.py",
+      "sha256": "09d880fe82aaab3cd6baed1cceae00b288bdc04d1ef61cbfbce3e456689beff5"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/audit.json",
+      "sha256": "4cf1c74106058f21a05ab9f4f70b91983da660915a48a5081b4bf9e1cc68587c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/audit.py",
+      "sha256": "1b3c22a979acce0c5cafac95fe31a56611b4351b8f7f706435fb7d4dd4612eec"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/controls.json",
+      "sha256": "ed55487a82021e5eaee63c198b397693f997079070036e1dfee53f2400987353"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-midnight-review/controls.py",
+      "sha256": "8ec377e8b3c543ef84379e3bf95bb09c3178e7113497b13a1a4e15f09e4e1466"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical measurements only. The combined check also needs the reviewed Git tree. No matched speed comparison is available. Publication held before upload.",
+  "local_pdf_sha256": "bbb52144fd9b3d9ee634afc5fada228bbd512119a18521e1461be18e0b9c2ff9",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "e91c29934615e23cb5ea57dadff525fa36d4f964435abe24004457d3da58e701"
+  },
+  "pages": 467,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "7acc96236224891cc62882223a8052a52616176a",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    457,
+    458,
+    459,
+    467
+  ]
+}

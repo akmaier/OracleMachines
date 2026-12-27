@@ -1,0 +1,113 @@
+{
+  "cases": {
+    "absent_input": {
+      "detected": true,
+      "exit": 2,
+      "files": 51,
+      "lines": [
+        "D27-03 joins: ok | exit 0 | outputs identical",
+        "D27-04 lists: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+        "D27-05 calls: ok | exit 0 | outputs identical",
+        "D27-06 origins: ok | exit 0 | outputs identical",
+        "D27-08 record: ok | record, ties and summary identical",
+        "missing input: D27-04 lists",
+        "disagreement: none",
+        "failure: none",
+        "D27-08 final status: exit 2 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 2
+    },
+    "both_tables": {
+      "detected": false,
+      "exit": 0,
+      "files": 52,
+      "lines": [
+        "D27-03 joins: ok | exit 0 | outputs identical",
+        "D27-04 lists: ok | exit 0 | outputs identical",
+        "D27-05 calls: ok | exit 0 | outputs identical",
+        "D27-06 origins: ok | exit 0 | outputs identical",
+        "D27-08 record: ok | record, ties and summary identical",
+        "missing input: none",
+        "disagreement: none",
+        "failure: none",
+        "D27-08 final status: exit 0 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "complete": {
+      "detected": true,
+      "exit": 0,
+      "files": 52,
+      "lines": [
+        "D27-03 joins: ok | exit 0 | outputs identical",
+        "D27-04 lists: ok | exit 0 | outputs identical",
+        "D27-05 calls: ok | exit 0 | outputs identical",
+        "D27-06 origins: ok | exit 0 | outputs identical",
+        "D27-08 record: ok | record, ties and summary identical",
+        "missing input: none",
+        "disagreement: none",
+        "failure: none",
+        "D27-08 final status: exit 0 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 0
+    },
+    "earlier_recount_only": {
+      "detected": false,
+      "exit": 0,
+      "files": 52,
+      "lines": [
+        "D27-03 joins: ok | exit 0 | outputs identical",
+        "D27-04 lists: ok | exit 0 | outputs identical",
+        "D27-05 calls: ok | exit 0 | outputs identical",
+        "D27-06 origins: ok | exit 0 | outputs identical",
+        "D27-08 record: ok | record, ties and summary identical",
+        "missing input: none",
+        "disagreement: none",
+        "failure: none",
+        "D27-08 final status: exit 0 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "record_only": {
+      "detected": true,
+      "exit": 1,
+      "files": 52,
+      "lines": [
+        "D27-03 joins: ok | exit 0 | outputs identical",
+        "D27-04 lists: ok | exit 0 | outputs identical",
+        "D27-05 calls: ok | exit 0 | outputs identical",
+        "D27-06 origins: ok | exit 0 | outputs identical",
+        "D27-08 record: disagreement | differs: record.csv",
+        "missing input: none",
+        "disagreement: D27-08 record",
+        "failure: none",
+        "D27-08 final status: exit 1 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    },
+    "trace_only": {
+      "detected": true,
+      "exit": 1,
+      "files": 52,
+      "lines": [
+        "D27-03 joins: ok | exit 0 | outputs identical",
+        "D27-04 lists: ok | exit 0 | outputs identical",
+        "D27-05 calls: ok | exit 0 | outputs identical",
+        "D27-06 origins: ok | exit 0 | outputs identical",
+        "D27-08 record: disagreement | differs: record.csv",
+        "missing input: none",
+        "disagreement: D27-08 record",
+        "failure: none",
+        "D27-08 final status: exit 1 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+      ],
+      "required": 1
+    }
+  },
+  "historical_objects": {
+    "blob": 9,
+    "commit": 9,
+    "tree": 36
+  },
+  "traced_references": 9,
+  "working_bytes": 1714787
+}

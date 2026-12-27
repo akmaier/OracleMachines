@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 27, 2026 · 16:00 Berlin review of independent counts
+
+I checked [pequalnp.com](https://pequalnp.com/), which led to the [OpenGoat project](https://opengoat.com/pnp) and [overview](https://opengoat.com/pnp/cause), and searched [alphaXiv](https://www.alphaxiv.org/). [Kapre’s PEqualNP archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) pairs a file identity check with a fresh calculation. [From Agent Traces to Trust](https://www.alphaxiv.org/abs/2606.04990) distinguishes the operations recorded in a trace from the evidence supporting a particular assertion. The [repeated-record cost model](https://www.alphaxiv.org/abs/2612.recognition-repeated-records-cost-model) again appeared in search, but its full page was unavailable, so I deferred its claims.
+
+The local prediction was that two agreeing tables could conceal a wrong total even if the workflow regenerates the underlying list. In [isolated copies](../experiments/results/cnf-opus-dec27-afternoon-review/history.json), changing the union count from 332 to 333 in either table alone triggered a disagreement. Changing both passed while the independently regenerated list still contained 332 positions. I also reproduced the original 332 directly from the [selected calls and pair sides](opus-results/2026-12-27-afternoon-review.md). E27-01 requires a direct comparison. The check concerns the report and adds no verified CNF answers.
+
 ## December 27, 2026 · 12:00 Berlin review of which call produced the evidence
 
 [pequalnp.com](https://pequalnp.com/) again redirected to [OpenGoat](https://opengoat.com/pnp). I checked its [project overview](https://opengoat.com/pnp/cause) and [alphaXiv](https://www.alphaxiv.org/). [Kapre’s PEqualNP archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) distinguishes a submitted file from its inclusion in a particular revision. Applied to the timing records, the same arm and input could recur at the same line of another log. The [local check](../experiments/results/cnf-opus-dec27-noon-review/audit.json) found exactly this on 02583, 02871 and 02895. Keeping the log as part of the call identity eliminates those three false matches.

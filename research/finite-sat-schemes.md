@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 27 at 16:00 · How many selected calls have a comparison?
+
+Of the 215 calls selected for timing, 199 have no comparison, four carry copied fields without an identifiable comparison call, nine have another arm without an explicit pair and three have an explicit pair. All three counterparts timed out. The 199 without a comparison are exactly the 199 pooled readings with just one observation. The [position audit](../experiments/results/cnf-opus-dec27-afternoon-review/audit.json) counted 332 distinct positions across the selected calls and pair sides, including 72 outside the checked population. None of those 332 positions has a worker exit record.
+
+The checked union stays at **312 originals** (169 SAT, 143 UNSAT). Of these, 215 have qualifying times (123 SAT, 92 UNSAT), including 213 with receipts from the selected calls. Timing observations alone account for all 97 exclusions (46 SAT, 51 UNSAT). Removing seven inherited reason memberships changes the number of memberships from 107 to 100 and leaves exactly the same 97 originals. The 22 X251 labels without checked files remain outside this union.
+
+Across the archived checks, 39 of 42 ledger rows have recounts. The [review](opus-results/2026-12-27-afternoon-review.md) distinguishes those recounts from the narrower [consistency check](../experiments/results/cnf-opus-dec27-afternoon-review/history.json) in the final reader. These results establish neither a matched speed estimate nor coverage beyond the archive.
+
 ### December 27 at 12:00 · The log identifies the call
 
 The [noon review](opus-results/2026-12-27-noon-review.md) found that all five clean in-budget exits share an original and an arm label with selected calls carrying receipts. Three also share the same line number. They come from different logs. Matching the complete position gives **zero** in-budget calls with both a verified receipt and a recorded clean exit. For the two clean over-budget exits, receipt coverage is unknown.

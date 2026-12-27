@@ -194,12 +194,14 @@ def recount():
     r1 = timed
     r2 = [i for i in r1 if any(x['relation'] in (SAME, OTHER) and x['record_label'] == verdict[i] for x in by_id[i])]
     r3 = [i for i in r2 if rel[i] == SAME]
-    clean = [e for e in E if e['state'] == 'clean' and e['answer'] == e['verdict']]
+    answer = {'True': 'SAT', 'False': 'UNSAT'}  # exits.csv records the boolean answer (satisfiable)
+    clean = [e for e in E if e['state'] == 'clean' and answer.get(e['answer']) == e['verdict']]
+    assert len(clean) == 7, 'clean exits whose answer equals the verdict'
     r4 = [i for i in r3 if any(e['position'] == selected[i] for e in clean)]
     r4b = sorted({e['id'] for e in clean if e['position'] in I and I[e['position']]['relation'] in (SAME, OTHER)})
     wrong = sorted({x['id'] for x in I.values() if x['relation'] != 'no verified record' and x['record_label']
                     and x['record_label'] != verdict[x['id']]} |
-                   {e['id'] for e in E if e['position'] in sel_pos and e['answer'] and e['answer'] != e['verdict']})
+                   {e['id'] for e in E if e['position'] in sel_pos and e['answer'] and answer[e['answer']] != e['verdict']})
     how = 'I26-02 relations and labels, J26-02 selected calls, B27-03 exits.csv'
     for den, ids in (('R1 at least one in-budget position', r1),
                      ('R2 an own-file verified receipt on an in-budget position', r2),

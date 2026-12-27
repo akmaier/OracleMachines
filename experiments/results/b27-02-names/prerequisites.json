@@ -1,0 +1,114 @@
+{
+ "build": {
+  "exit": 0,
+  "traceback": false
+ },
+ "modules": {
+  "experiments/claude_a27_02_checks.py": "3a2bcaa74628dcb52f216ea9bcefc2d2f52547a214d8a3d3d2e63e82c245a0b3",
+  "experiments/claude_l26_06_report.py": "29b38c47823b19915f65f40fab0faebd95625694c61643866605b56bce0aea82"
+ },
+ "prerequisites": {
+  "K26-06 readers (original, companion)": {
+   "checks": [],
+   "claims": [
+    "checked originals: 312 checked originals, SAT / UNSAT by U24-08 verdict",
+    "checked originals: answers replayed from the U24-08 record",
+    "timed within 10 s: 215 selected calls within 10 s (clock + checker), pooled / serial split",
+    "checked originals without a qualifying time: 97 exclusions, categories and overlapping reasons",
+    "comparisons of the timed calls: comparator kind of each selected call",
+    "comparisons of the timed calls: no selected call has a qualifying comparison",
+    "AS9 inputs outside the 312: 12 AS9 inputs, rows and pairs per input",
+    "unresolved X251 labels: 22 unresolved IDs and labels against P24-08",
+    "unresolved X251 labels: no checked answer, timing or comparison for the 22",
+    "positions in the eight timing logs: 480 census positions",
+    "explicit pairs on checked originals: 24 explicit pairs on 4 checked originals",
+    "explicit pairs on checked originals: no explicit pair on a checked original qualifies",
+    "AS9 inputs outside the 312: no AS9 pair qualifies",
+    "change log entries: complete 23-entry change log for the companion; 17-entry legacy log for the original"
+   ],
+   "n_checks": 0,
+   "n_claims": 14,
+   "produces": "reader stages of every claim",
+   "status": "available"
+  },
+  "L26-01 export": {
+   "checks": [
+    "checked: U24-08 vs audit.json",
+    "checked: U24-08 vs I26-07 subtotals",
+    "timed: J26-02 vs audit.json",
+    "timed: J26-02 vs I26-07 subtotals",
+    "timed: J26-02 vs K26-04 selected",
+    "untimed categories vs audit.json other",
+    "reason 'X251: other evidence' vs I26-07 subtotals",
+    "reason 'did not finish' vs I26-07 subtotals",
+    "reason 'no timing row' vs I26-07 subtotals",
+    "reason 'over 10 s' vs I26-07 subtotals",
+    "reason 'timeout-only files' vs I26-07 subtotals",
+    "comparator kinds: K26-04 vs audit.json",
+    "eligible comparisons: K26-04 vs I26-07 subtotals",
+    "pairs on checked: K26-04 vs I26-07 subtotals",
+    "AS9 inputs: outside_312.csv vs tables.json",
+    "AS9 fit positions: outside_312.csv vs census",
+    "unresolved: unresolved.csv vs tables.json",
+    "data CSVs: original vs companion input"
+   ],
+   "claims": [
+    "checked originals: 312 checked originals, SAT / UNSAT by U24-08 verdict",
+    "checked originals: answers replayed from the U24-08 record",
+    "timed within 10 s: 215 selected calls within 10 s (clock + checker), pooled / serial split",
+    "checked originals without a qualifying time: 97 exclusions, categories and overlapping reasons",
+    "comparisons of the timed calls: comparator kind of each selected call",
+    "comparisons of the timed calls: no selected call has a qualifying comparison",
+    "AS9 inputs outside the 312: 12 AS9 inputs, rows and pairs per input",
+    "unresolved X251 labels: 22 unresolved IDs and labels against P24-08",
+    "unresolved X251 labels: no checked answer, timing or comparison for the 22",
+    "positions in the eight timing logs: 480 census positions",
+    "explicit pairs on checked originals: 24 explicit pairs on 4 checked originals",
+    "explicit pairs on checked originals: no explicit pair on a checked original qualifies",
+    "AS9 inputs outside the 312: no AS9 pair qualifies"
+   ],
+   "n_checks": 18,
+   "n_claims": 13,
+   "produces": "the export of the coverage tables (claude_l26_05_status.export)",
+   "status": "available"
+  },
+  "L26-02 categories": {
+   "checks": [
+    "comparator kinds kind by name at each verdict and by identity: i26-07 coverage.csv vs raw (L26-02)",
+    "timed: mode by name at each verdict and by identity: i26-07 coverage.csv vs raw (L26-02)",
+    "untimed categories timing_category by name at each verdict and by identity: i26-07 coverage.csv vs raw (L26-02)",
+    "timed: mode by name at each verdict and by identity: j26-02 originals.csv vs raw (L26-02)",
+    "untimed categories timing_category by name at each verdict and by identity: j26-02 originals.csv vs raw (L26-02)",
+    "comparator kinds kind by name at each verdict and by identity: k26-04 selected.csv vs raw (L26-02)"
+   ],
+   "claims": [
+    "timed within 10 s: 215 selected calls within 10 s (clock + checker), pooled / serial split",
+    "checked originals without a qualifying time: 97 exclusions, categories and overlapping reasons",
+    "comparisons of the timed calls: comparator kind of each selected call"
+   ],
+   "n_checks": 6,
+   "n_claims": 3,
+   "produces": "claude_l26_02_categories.reference (named categories from the raw positions)",
+   "status": "available"
+  },
+  "L26-03 exclusions": {
+   "checks": [
+    "untimed categories: exclusions by identity, reason and verdict: i26-07 coverage.csv vs raw (L26-03)"
+   ],
+   "claims": [
+    "checked originals without a qualifying time: 97 exclusions, categories and overlapping reasons"
+   ],
+   "n_checks": 1,
+   "n_claims": 1,
+   "produces": "claude_l26_03_exclusions.reference (the 97 exclusions from the raw rows)",
+   "status": "available"
+  }
+ },
+ "reviewed": {
+  "a27_02_checks": "0115a15a05c1af0906bc827524aeb4e26623e515380b1dfbb345feaffe938e5e",
+  "names": 25,
+  "record": "experiments/results/l26-06-report/report.json",
+  "sha256": "99ad42839bcdaeb7b0163f13ba745a745584d443829266d89bd1d0be97f93880"
+ },
+ "task": "B27-02"
+}

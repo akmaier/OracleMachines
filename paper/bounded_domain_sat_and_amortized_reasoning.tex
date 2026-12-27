@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{f8dbec4c}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{e707ce2e}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25389,7 +25389,16 @@ once in their selected group. Four of the remaining seven
 have three completions within budget each, with no arm label.
 Two have four completions within budget each on the same
 recorded arm. For input 02401, one call finished within budget
-and three timed out on the same arm. Even equal group keys
+and three timed out on the same arm.
+
+The arm label matters. Omitting it changes the groups for
+twelve originals and raises the number of repeated groups
+from seven to sixteen. The number containing both a completion
+within budget and a failure rises from one to seven. For
+example, on input 02807 all four calls on the selected arm
+finished within budget. All four calls on the other arm in
+that log timed out. The 203 selected calls without an arm
+label were grouped by log and section. Even equal group keys
 cannot establish identical load or machine conditions.
 
 Two sections of the logs explain the difference between the
@@ -25410,9 +25419,19 @@ identical file contents. None of the 252 calls with verified
 records has a recorded clean worker exit. This limits the
 timing evidence without changing the checked verdicts.
 
+The five clean exits within budget all came from a later
+run. Matching by input digest and arm would incorrectly
+assign all five to selected calls with verified receipts.
+Even requiring the same line number leaves three false
+matches. For example, line 10 in both D17-02 and K20-20
+refers to input 02583 on arm \texttt{v7k25}. The receipt
+belongs to the former call and the exit to the latter.
+We therefore kept the log identity in the position key.
+Receipt coverage of the two clean exits over budget is unknown.
+
 Among the 215 selected calls, only three had an explicitly
-paired second arm. All
-three second arms timed out. The printed ten seconds in a
+paired second arm. All three second arms timed out. The
+printed ten seconds in a
 timeout row is a placeholder. No paired row records a worker
 exit, so these observations cannot establish a speedup under
 a rule requiring exit records for both arms.
@@ -25461,18 +25480,28 @@ rebuilds the tables and checks the saved summary against a
 fresh export. It detected the exchanged labels and rejected a
 total edited from 215 to 216, even when the subtotals agreed.
 
-An earlier check required the current Git tree to identify
-74 linked files. The revised reader compares those files with
-a fixed inventory. We verified all 42 rows of its report
-against the source records. With 130 working files and 53
-historical Git objects, the full command passed without a
-current commit or index. Removing only the receipt summary
-from the copy stopped the reader before it could report
-which checks had succeeded.
+The reader checks 74 linked files against a fixed inventory.
+All 42 ledger rows match their source records. The reader
+also recounts 34 of them from supporting tables. Thirteen
+rows leave the verdict split blank. Only three rows explicitly
+report zero in both columns. Even with the unit and verdict
+split included, five groups of rows have identical values.
+Their source keys distinguish the claims.
 
-\href{https://github.com/akmaier/OracleMachines/blob/f8dbec4c/research/opus-results/2026-12-27-morning-review.md}{Review of repeated calls and receipts.}
-\href{https://github.com/akmaier/OracleMachines/tree/f8dbec4c/experiments/results/cnf-opus-dec27-morning-review}{Independent recount and isolated replay.}
-\href{https://github.com/akmaier/OracleMachines/blob/f8dbec4c/research/opus-results/2026-12-27-B27-08-record.md}{Reader record and reproduction command.}
+We reproduced all 38 entries of the compact report with
+155 working files and 53 historical Git objects, without a
+current commit or index. Removing the saved receipt summary
+left 36 entries available. The reader marked both the count
+of 213 and the observed zero for clean exits on selected
+calls as unavailable. Exchanging the SAT and UNSAT counts
+at fixed total triggered a disagreement. Removing only the
+total field from an otherwise readable summary exposed a
+remaining limitation. The ledger detected the missing field,
+but the compact reader stopped before printing its final status.
+
+\href{https://github.com/akmaier/OracleMachines/blob/e707ce2e/research/opus-results/2026-12-27-noon-review.md}{Review of call identity and evidence.}
+\href{https://github.com/akmaier/OracleMachines/tree/e707ce2e/experiments/results/cnf-opus-dec27-noon-review}{Independent recount and isolated replay.}
+\href{https://github.com/akmaier/OracleMachines/blob/e707ce2e/research/opus-results/2026-12-27-C27-08-report.md}{Compact report and reproduction command.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

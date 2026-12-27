@@ -1,0 +1,490 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "audit": {
+      "by_original_and_arm": 5,
+      "clean_exit_comparisons": [
+        {
+          "arm": "v7k25",
+          "exit_in_budget": true,
+          "exit_position": "k20-20-exit-records/runs.jsonl line 10 $",
+          "id": "02583",
+          "same_line": true,
+          "selected_position": "d17-02-budget/runs.jsonl line 10 $"
+        },
+        {
+          "arm": "v7k25",
+          "exit_in_budget": true,
+          "exit_position": "k20-20-exit-records/runs.jsonl line 20 $",
+          "id": "02807",
+          "same_line": false,
+          "selected_position": "d17-01-ag1-repeats/runs.jsonl line 10 $"
+        },
+        {
+          "arm": "v7k23",
+          "exit_in_budget": false,
+          "exit_position": "k20-20-exit-records/runs.jsonl line 21 $",
+          "id": "02830",
+          "same_line": true,
+          "selected_position": "s19-02-quiet/runs.jsonl line 21 $"
+        },
+        {
+          "arm": "v7k25",
+          "exit_in_budget": true,
+          "exit_position": "k20-20-exit-records/runs.jsonl line 28 $",
+          "id": "02871",
+          "same_line": true,
+          "selected_position": "d17-02-budget/runs.jsonl line 28 $"
+        },
+        {
+          "arm": "v7k25",
+          "exit_in_budget": true,
+          "exit_position": "k20-20-exit-records/runs.jsonl line 31 $",
+          "id": "02895",
+          "same_line": true,
+          "selected_position": "d17-02-budget/runs.jsonl line 31 $"
+        },
+        {
+          "arm": "v7k25",
+          "exit_in_budget": true,
+          "exit_position": "k20-20-exit-records/runs.jsonl line 32 $",
+          "id": "02903",
+          "same_line": false,
+          "selected_position": "d17-01-ag1-repeats/runs.jsonl line 26 $"
+        },
+        {
+          "arm": "v7k23t",
+          "exit_in_budget": false,
+          "exit_position": "k20-20-exit-records/runs.jsonl line 6 $",
+          "id": "02582",
+          "same_line": true,
+          "selected_position": "s19-02-quiet/runs.jsonl line 6 $"
+        }
+      ],
+      "compact_keys": 38,
+      "equal_with_units": [
+        [
+          "... with a single observation",
+          "worker digest measured later, same-call receipt"
+        ],
+        [
+          "R1 at least one in-budget position",
+          "R2 an own-file verified receipt on an in-budget position",
+          "checked originals with a qualifying in-budget call"
+        ],
+        [
+          "R4 a clean exit on the selected call",
+          "R4' a receipt and a clean exit on any one call",
+          "originals lost for a wrong answer"
+        ],
+        [
+          "checked originals",
+          "input evidence classes of the checked originals"
+        ],
+        [
+          "first qualifying record not on the selected call",
+          "pre-call table and check, receipt by identical content"
+        ]
+      ],
+      "equal_without_units": [
+        [
+          "... with a single observation",
+          "worker digest measured later, same-call receipt"
+        ],
+        [
+          "R1 at least one in-budget position",
+          "R2 an own-file verified receipt on an in-budget position",
+          "checked originals with a qualifying in-budget call"
+        ],
+        [
+          "R4 a clean exit on the selected call",
+          "R4' a receipt and a clean exit on any one call",
+          "originals lost for a wrong answer"
+        ],
+        [
+          "checked originals",
+          "input evidence classes of the checked originals"
+        ],
+        [
+          "comparisons of the selected calls",
+          "timed originals by checker reading"
+        ],
+        [
+          "exits killed by signal 24 after a final certified event",
+          "first qualifying record not on the selected call",
+          "pre-call table and check, receipt by identical content"
+        ]
+      ],
+      "false_matches_in_budget_with_arm_and_line": [
+        "02583",
+        "02871",
+        "02895"
+      ],
+      "in_budget_joint_by_call": 0,
+      "ledger_rows": 42,
+      "missing_arm": {
+        "SAT": 116,
+        "UNSAT": 87,
+        "total": 203
+      },
+      "mixed": [
+        "02401"
+      ],
+      "mixed_without_arm": [
+        "02401",
+        "02582",
+        "02583",
+        "02807",
+        "02871",
+        "02895",
+        "02903"
+      ],
+      "selected_repeats": {
+        "SAT": 5,
+        "UNSAT": 2,
+        "total": 7
+      },
+      "without_arm_changed": [
+        "02401",
+        "02582",
+        "02583",
+        "02774",
+        "02776",
+        "02807",
+        "02830",
+        "02871",
+        "02895",
+        "02903",
+        "02910",
+        "03446"
+      ]
+    },
+    "byte_identical": 21,
+    "checked": 21,
+    "history": {
+      "cases": {
+        "changed_split": {
+          "exit": 1,
+          "files": 155,
+          "last_error": "",
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: disagreement | raw exit 0",
+            "B27-08 record: disagreement | 1 rows differs from the committed record; 36 rows identical; 5 rows not reproduced (B27-06 receipt requirements: disagreement)",
+            "missing input: none",
+            "disagreement: B27-06 receipt requirements, B27-08 record",
+            "internal failure: none",
+            "exit 1 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 1",
+            "C27-03 trace: disagreement | exit 1 | outputs differ: rows.csv, summary.json, controls.json",
+            "combined: exit 1 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: ok | exit 0 | outputs identical",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+            "C27-08 report: disagreement | 38 of 38 numbers resolved | report differs: report.md, report.json",
+            "C27-08 combined: exit 1 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "traceback": false
+        },
+        "complete": {
+          "exit": 0,
+          "files": 155,
+          "last_error": "",
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: ok | raw exit 0",
+            "B27-08 record: ok | 42 rows identical",
+            "missing input: none",
+            "disagreement: none",
+            "internal failure: none",
+            "exit 0 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 0",
+            "C27-03 trace: ok | exit 0 | outputs identical",
+            "combined: exit 0 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: ok | exit 0 | outputs identical",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+            "C27-08 report: ok | 38 of 38 numbers resolved | report identical",
+            "C27-08 combined: exit 0 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "traceback": false
+        },
+        "missing_total": {
+          "exit": 1,
+          "files": 155,
+          "last_error": "KeyError: 'total'",
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: disagreement | raw exit 0",
+            "B27-08 record: disagreement | 36 rows identical; 1 rows key does not resolve; 5 rows not reproduced (B27-06 receipt requirements: disagreement)",
+            "missing input: none",
+            "disagreement: B27-06 receipt requirements, B27-08 record",
+            "internal failure: none",
+            "exit 1 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 1",
+            "C27-03 trace: disagreement | exit 1 | outputs differ: rows.csv, summary.json, controls.json",
+            "combined: exit 1 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: ok | exit 0 | outputs identical",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical"
+          ],
+          "traceback": true
+        },
+        "omitted": {
+          "exit": 2,
+          "files": 154,
+          "last_error": "",
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: missing input | raw exit 0",
+            "B27-08 record: missing input | 36 rows identical; 6 rows source missing",
+            "missing input: B27-06 receipt requirements, B27-08 record",
+            "disagreement: none",
+            "internal failure: none",
+            "exit 2 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 2",
+            "C27-03 trace: missing input | exit 2 | outputs differ: rows.csv, prose.csv, summary.json, controls.json | missing source files: b27-06-receipts/summary.json",
+            "combined: exit 2 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: ok | exit 0 | outputs identical",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+            "C27-08 report: missing input | 36 of 38 numbers resolved; unavailable: r4, same_call | report differs: report.md, report.json",
+            "C27-08 combined: exit 2 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "traceback": false
+        }
+      },
+      "file": "experiments/results/b27-06-receipts/summary.json",
+      "historical_objects": {
+        "blob": 13,
+        "commit": 8,
+        "tree": 32
+      },
+      "traced_references": 14,
+      "working_bytes": 4432194
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/audit.json",
+      "sha256": "55efa07b05ae36ce996d3b8871cd2ddfa836d59feb3bde655c5dd5599fa9b13c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/audit.py",
+      "sha256": "42acf89a2a78bd4b67b71a45160315df4ff97c480c43504ccc2b16a94523e828"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/history.json",
+      "sha256": "655e56256ac4a17af2ec337540e5ae14d4db692e64f39bdc92bf4d5d9c38d2a8"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/history.py",
+      "sha256": "89bba1251298b46072e9fa9fa69f0ec657054182aaa68c5d67265d6443c558fe"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-noon-review.md",
+      "sha256": "f9a666563b5862b1b9cce74112863d171a229ab21497f0d868b5de8ed3664845"
+    },
+    {
+      "path": "experiments/results/c27-01-reader/controls.json",
+      "sha256": "9f43a39fff560a3281eb8a1e78f15a601ef0a89818f2b6f7e275abc49b106302"
+    },
+    {
+      "path": "experiments/results/c27-02-failures/controls.json",
+      "sha256": "bb759c9ee338607f7f8016c1b8bc4e8a41d70c465fb7f7dbda3c5b9fdae60fa4"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/controls.json",
+      "sha256": "969979b525580716f82d166f216d67e4446bf3493432b899f4226af1e13ac81b"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/prose.csv",
+      "sha256": "bfd76be7f78fe3b44807cda7d9026fb500a36d6ba168ecba46a8ba9872209f00"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/rows.csv",
+      "sha256": "280d7d05b1f9286fe4562bf8bd2f40bdff702773ed65ba87237ec9494318ba3e"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/summary.json",
+      "sha256": "ff238cc4fc4721de550aa7eef8e83c2b1a91b111ea3991582744adfe020f3d3b"
+    },
+    {
+      "path": "experiments/results/c27-04-selected/originals.csv",
+      "sha256": "637832faf4852bdc84e5c20f7412aaac3de14171a5ffa1ad3e36648404f0f77c"
+    },
+    {
+      "path": "experiments/results/c27-04-selected/summary.json",
+      "sha256": "868564803413c13d0c34c4dea587062aef691abbee89a2f60de2cbe440718a80"
+    },
+    {
+      "path": "experiments/results/c27-05-lists/controls.json",
+      "sha256": "8b19ffdfa10d7b0ffefd0b7dfc80686d489a0497b778d8565a34386a23bea71d"
+    },
+    {
+      "path": "experiments/results/c27-05-lists/originals.csv",
+      "sha256": "d0d01d144cc9a448386474f1d216b8f1a8414db509b8953710310610d04955c4"
+    },
+    {
+      "path": "experiments/results/c27-05-lists/summary.json",
+      "sha256": "90b010a4a4fd4b3aaf83821e245bc014f41433a493dbf24407ae98d9e7880c84"
+    },
+    {
+      "path": "experiments/results/c27-06-scope/controls.json",
+      "sha256": "9e16829697e1eab06d894978705958456c31d92bbaaca8a34dbcfc707d84f438"
+    },
+    {
+      "path": "experiments/results/c27-06-scope/exits.csv",
+      "sha256": "74722bdf71ae38aa98df4af9d5917fc930d52e1a53cbede742ab8f5f8318fb97"
+    },
+    {
+      "path": "experiments/results/c27-06-scope/positions.csv",
+      "sha256": "7aca22c36df109099bc3c8df9143c2f93506d8670918decb333060686cecc1e7"
+    },
+    {
+      "path": "experiments/results/c27-06-scope/summary.json",
+      "sha256": "912c0a33970ead8e5847613cc1ad5cc2a43babc16dc20222e619346fcb1bd6cc"
+    },
+    {
+      "path": "experiments/results/c27-07-isolated/manifest.json",
+      "sha256": "0c21491ed758782933ae24f4291932b49f061536ac35234561518fa501ee9d79"
+    },
+    {
+      "path": "experiments/results/c27-07-isolated/results.json",
+      "sha256": "26c2ae6f858e98b115b5b2c62b6afb8ce2b7b37b4c4a1923a6d6f88889faca61"
+    },
+    {
+      "path": "experiments/results/c27-08-report/manifest.json",
+      "sha256": "0301607e04cc675eda2d6fdaa0145a4b343a6a64c6297d890454f4b6ab60426d"
+    },
+    {
+      "path": "experiments/results/c27-08-report/missing_summary.json",
+      "sha256": "cef9d2986a66ca2c3f5758b3efedb14672fd81a68ce1881c348eb2e54d7dd5a4"
+    },
+    {
+      "path": "experiments/results/c27-08-report/report.json",
+      "sha256": "7a112f103f85b47fb55c046524e0bbb67f0325330a7719d76255901b52805985"
+    },
+    {
+      "path": "experiments/results/c27-08-report/report.md",
+      "sha256": "b256168c0923200deba147332f218b4d4712b9f6227bebac8297e5579fe75761"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-01-reader.md",
+      "sha256": "89ecb246605386a4cd8b8c483c79fbb8edc4e5370bcee1d3f0225ecdb126b641"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-02-failures.md",
+      "sha256": "2b3d9f0eeca3232dd63a2e9181849b8757198f00c0b68a85fd60a193579b0576"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-03-trace.md",
+      "sha256": "49065a1cda845dac7f3cbcddcae9ad412dd4625b9a5909b209c7516b711e8209"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-04-selected.md",
+      "sha256": "2698962700d12fe334bfb528f458c8a5931a04d2a41833fad7907bf13a9918de"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-05-lists.md",
+      "sha256": "afa12f35df013f0cf99b4ac8f67b08225003ebe9df7471119aaa23c3daa3dc8b"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-06-scope.md",
+      "sha256": "5f74e6a1666cccf8af785d9b7404bc1d8d75175caba07f03fc6da88812a2f093"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-07-isolated.md",
+      "sha256": "82068075595b1c1ad66e216d50425cb647d9bb063d8665ea43bc7ea06f4da063"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-C27-08-report.md",
+      "sha256": "d3611fb708828db337b99cde3182d3c79f6f4257557e664b62fccd52d8fe052e"
+    },
+    {
+      "path": "experiments/claude_c27_01_reader.py",
+      "sha256": "8b84e78719bbcd7c310a69b7510adeaad2f99aca5854f2d23f7c0a6374b70cf1"
+    },
+    {
+      "path": "experiments/claude_c27_02_failures.py",
+      "sha256": "7e75065ad69585a83a073bfe0efc644ddd03700c6d6978bd20f765bc34b596e8"
+    },
+    {
+      "path": "experiments/claude_c27_03_trace.py",
+      "sha256": "78bad08f7b82feb5add18c4ea8ebfdd121f90fe0a943948ba90750d57d3e633a"
+    },
+    {
+      "path": "experiments/claude_c27_04_selected.py",
+      "sha256": "aa74af10e152e3685e2749a76877010f41e41ae2233c210eb6b3ec6d6a613bd9"
+    },
+    {
+      "path": "experiments/claude_c27_05_lists.py",
+      "sha256": "078985a1b8f30ea1c4c8d329d1233786f704f332edeff280f1c47ca8c1aee9d4"
+    },
+    {
+      "path": "experiments/claude_c27_06_scope.py",
+      "sha256": "93572673e3dbe066a38fb1a713f36fa53e6e003dfd180fe10d56f114de9b2141"
+    },
+    {
+      "path": "experiments/claude_c27_07_isolated.py",
+      "sha256": "c5323f3abf720f414c8e09270e5c922e0c9fb3467dad1cab2c0027384a64968a"
+    },
+    {
+      "path": "experiments/claude_c27_08_report.py",
+      "sha256": "b84fc8fc6a99cb608bc458d4a573bcac13f6409d7eb14d1b66fb5a53423228d3"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-morning-review/audit.json",
+      "sha256": "d0328f8e1a366fc4f2f31e9ee280d896dcd5cc208fa6dda3c47c6d44c5b68cd4"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-morning-review/audit.py",
+      "sha256": "6fe0d165d1dc11f524447f7338ad1f3cce3adc343926629e42998b8589fcc5da"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-morning-review/history.json",
+      "sha256": "985d078ae452c0da6fd82dbece9cb7f1541cb5129f778cf592c10e9979077138"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-morning-review/history.py",
+      "sha256": "257c9b1cd9cb18c0d7d5b1e84c7a1f64a8459fa970f6c54e8e33c81f2b89fb36"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical measurements only. A missing total field still prevents final reporting. No matched speed comparison is available. Publication held before upload.",
+  "local_pdf_sha256": "73c3ac068b2fe81d3c0a201f942ae231c16cb14f50513ab99f56893f2acaedd2",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "02a04e7259903b1385bf1acc6400c5735ffe42ff02c5836d3b2230268a7f2e69"
+  },
+  "pages": 468,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "e707ce2e2a844cec577b749216d38c96c9dd0497",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    457,
+    458,
+    459,
+    460,
+    467,
+    468
+  ]
+}

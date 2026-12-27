@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026, publication revision 27 December 2026}
+\date{8 November 2026, publication revision 28 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{eb0417f4}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9213d9f2}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25546,6 +25546,83 @@ identify 123 SAT and 92 UNSAT originals.
 \href{https://github.com/akmaier/OracleMachines/blob/eb0417f4/research/opus-results/2026-12-27-evening-review.md}{Review of the selected calls and ledger.}
 \href{https://github.com/akmaier/OracleMachines/tree/eb0417f4/experiments/results/cnf-opus-dec27-evening-review}{Independent counts and isolated controls.}
 \href{https://github.com/akmaier/OracleMachines/blob/eb0417f4/research/opus-results/2026-12-27-E27-08-record.md}{Ledger and reproduction command.}
+
+\subsection{When do proof classes partition the original formulas?}
+
+Suppose that every proof of an original formula $F$ receives exactly one
+label. For each label $t$, let $P_t$ contain the originals with at least
+one proof bearing $t$. The union of the $P_t$ consists of precisely the
+originals with a classified proof. The sets are pairwise disjoint if and
+only if all proofs of each original receive the same label. Indeed, two
+labels on one original put that original in the intersection of their
+two sets. Conversely, an intersection supplies two such proofs.
+
+Consider full satisfying assignments as witnesses. A signed renaming
+is a bijection on literals that commutes with negation. A symmetry of $F$
+is a signed renaming preserving its clause set. We identify witnesses on
+the variables of $F$ when a symmetry of $F$ carries one to the other.
+These equivalence classes are the orbits of the witnesses. We call a
+labelling faithful if equal labels on a fixed original imply membership
+in the same orbit.
+
+\begin{proposition}
+For each $n\ge 2$ there is a connected formula with $n$ binary clauses
+and exactly $n+2$ witness orbits. Consequently no fixed finite number
+of labels permits a faithful labelling of all full witnesses. Even with
+unlimited labels, a faithful labelling of all witnesses fails to project
+to disjoint sets of originals.
+\end{proposition}
+
+\begin{proof}
+Take the star
+\[
+ F_n=\bigwedge_{i=1}^{n}(x_0\lor x_i).
+\]
+Every variable occurs and all occurrences are positive, so no symmetry
+flips a sign. Only the center $x_0$ occurs $n$ times. The center is
+therefore fixed, and every permutation of the leaves is a symmetry.
+When the center is true, the number of true leaves ranges from zero to
+$n$. Two such witnesses are in the same orbit precisely when those
+counts agree. When the center is false, every leaf must be true. This
+gives one further orbit. For any proposed bound $k$, take $n$ with
+$n+2>k$. Faithfulness requires at least $n+2$ labels on $F_n$ alone.
+The same original then belongs to more than one projected set.
+\end{proof}
+
+Adding refutation classes cannot remove this intersection. One could
+instead select a single witness or label the original by the set of its
+witness orbits. Both choices change what we classify. A rule carrying
+a variable amount of data can also describe many orbits. The proposition
+gives no lower bound on the number of such rules.
+
+\paragraph{Evidence from the archive.}
+Among 307 indexed originals, six had two deposited models each.
+All six pairs lie in different orbits within their respective originals.
+For a fixed width, count the distinct clauses containing exactly one
+true literal. A symmetry preserves this count because it permutes
+clauses and preserves the truth of each transported literal. The counts
+differed at width two for five pairs. For original \texttt{02156} the
+width-three counts were 206 and 198. Equal counts would be inconclusive.
+On $F_2$, a true center with false leaves and a false center with true
+leaves both give two clauses with one true literal, yet the center is fixed.
+
+\paragraph{What a refutation example establishes.}
+A proposed converse confused a statement about every decomposition of
+a proof with the existence of one decomposition per proof. Take both
+unit clauses on each of $n$ variables as premises and the empty clause
+as the sole proof line. Keep the first pair and the proof line together
+as a closed piece. The pair suffices to justify the line. In a tree of
+the remaining premises, expose a variable at a node if it occurs both
+inside and outside that node. Joining each opposite pair first keeps
+every interface of width at most one. In another tree of the very same
+proof, join the remaining positive units in a chain before meeting the
+negative units. The first $j$ positive units expose $j$ variables for
+$1\le j\le n-1$. Thus a label that specifies the exact interface arity
+needs unboundedly many values across all these trees, even though each
+proof admits a narrow tree. This invalidates the proposed converse.
+
+\href{https://github.com/akmaier/OracleMachines/blob/9213d9f2/research/opus-results/2026-12-28-midnight-review.md}{Proof review and counterexample.}
+\href{https://github.com/akmaier/OracleMachines/tree/9213d9f2/experiments/results/cnf-opus-dec28-midnight-review}{Checked model pairs.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

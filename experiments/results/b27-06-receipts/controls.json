@@ -1,0 +1,82 @@
+{
+ "controls": {
+  "negative: a killed exit added on the selected call": {
+   "expected": [
+    "R3 receipt on the selected call",
+    "not clean"
+   ],
+   "id": "00003",
+   "lost_next": "not clean: killed, no final event",
+   "ok": true,
+   "other_originals_changed": 0,
+   "reached": "R3 receipt on the selected call"
+  },
+  "negative: the clean exit added, but the receipt removed (no verified record)": {
+   "expected": [
+    "R1 in-budget position",
+    "missing"
+   ],
+   "id": "00003",
+   "lost_next": "missing: no verified record",
+   "ok": true,
+   "other_originals_changed": 0,
+   "reached": "R1 in-budget position"
+  },
+  "negative: the receipt only by identical content": {
+   "expected": [
+    "R2 verified receipt on an in-budget position",
+    "other call"
+   ],
+   "id": "00003",
+   "lost_next": "other call: receipt by identical content only",
+   "ok": true,
+   "other_originals_changed": 0,
+   "reached": "R2 verified receipt on an in-budget position"
+  },
+  "positive: a clean bound exit added on the selected call": {
+   "expected": [
+    "R4 clean exit on the selected call",
+    ""
+   ],
+   "id": "00003",
+   "lost_next": "",
+   "ok": true,
+   "other_originals_changed": 0,
+   "reached": "R4 clean exit on the selected call"
+  },
+  "unchanged": {
+   "expected": [
+    "R3 receipt on the selected call",
+    "missing"
+   ],
+   "id": "00003",
+   "lost_next": "missing: no exit record",
+   "ok": true,
+   "other_originals_changed": 0,
+   "reached": "R3 receipt on the selected call"
+  },
+  "wrong answer: a clean exit answering UNSAT": {
+   "expected": [
+    "R3 receipt on the selected call",
+    "wrong answer"
+   ],
+   "id": "00003",
+   "lost_next": "wrong answer: exit answer contradicts the verdict",
+   "ok": true,
+   "other_originals_changed": 0,
+   "reached": "R3 receipt on the selected call"
+  },
+  "wrong answer: the verified record says UNSAT": {
+   "expected": [
+    "R1 in-budget position",
+    "wrong answer"
+   ],
+   "id": "00003",
+   "lost_next": "wrong answer: verified record contradicts the verdict",
+   "ok": true,
+   "other_originals_changed": 0,
+   "reached": "R1 in-budget position"
+  }
+ },
+ "task": "B27-06"
+}

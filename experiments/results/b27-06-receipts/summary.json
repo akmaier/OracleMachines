@@ -1,0 +1,119 @@
+{
+ "alternative_R4_any_one_call": {
+  "SAT": 0,
+  "UNSAT": 0,
+  "ids": [],
+  "total": 0
+ },
+ "levels": [
+  {
+   "kept": {
+    "SAT": 123,
+    "UNSAT": 92,
+    "total": 215
+   },
+   "lost": {
+    "SAT": 46,
+    "UNSAT": 51,
+    "total": 97
+   },
+   "lost_by_reason": {
+    "missing: no in-budget position": {
+     "SAT": 46,
+     "UNSAT": 51,
+     "ids": "97 ids, see originals.csv",
+     "total": 97
+    }
+   },
+   "requirement": "R1 in-budget position"
+  },
+  {
+   "kept": {
+    "SAT": 123,
+    "UNSAT": 92,
+    "total": 215
+   },
+   "lost": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "total": 0
+   },
+   "lost_by_reason": {},
+   "requirement": "R2 verified receipt on an in-budget position"
+  },
+  {
+   "kept": {
+    "SAT": 123,
+    "UNSAT": 90,
+    "total": 213
+   },
+   "lost": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "lost_by_reason": {
+    "other call: receipt by identical content only": {
+     "SAT": 0,
+     "UNSAT": 2,
+     "ids": [
+      "02582",
+      "02830"
+     ],
+     "total": 2
+    }
+   },
+   "requirement": "R3 receipt on the selected call"
+  },
+  {
+   "kept": {
+    "SAT": 0,
+    "UNSAT": 0,
+    "total": 0
+   },
+   "lost": {
+    "SAT": 123,
+    "UNSAT": 90,
+    "total": 213
+   },
+   "lost_by_reason": {
+    "missing: no exit record": {
+     "SAT": 123,
+     "UNSAT": 90,
+     "ids": "213 ids, see originals.csv",
+     "total": 213
+    }
+   },
+   "requirement": "R4 clean exit on the selected call"
+  }
+ ],
+ "originals_with_a_clean_exit_on_a_call_without_receipt": {
+  "SAT": 5,
+  "UNSAT": 0,
+  "ids": [
+   "02583",
+   "02807",
+   "02871",
+   "02895",
+   "02903"
+  ],
+  "total": 5
+ },
+ "pins": {
+  "b27-03-ledger/exits.csv": "5635b984db9feb43459f6e94de81b4892ace8ec7b3026d53bd74f54cc75a21d5",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "j26-02-selected-times/originals.csv": "672a95e4173301daed630c39593bb68c329589352c64070a354166ce8cb15ab9"
+ },
+ "start": {
+  "SAT": 169,
+  "UNSAT": 143,
+  "total": 312
+ },
+ "task": "B27-06",
+ "wrong_answers": {
+  "SAT": 0,
+  "UNSAT": 0,
+  "total": 0
+ }
+}

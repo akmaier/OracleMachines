@@ -1,0 +1,113 @@
+{
+ "entries": 8,
+ "inputs": [
+  "i26-01-log-sections/positions.csv",
+  "i26-02-verified-vs-selected/positions.csv",
+  "u24-08-archive-table/archive_table.csv",
+  "j26-02-selected-times/originals.csv",
+  "h26-04-union-by-log/union.json",
+  "h26-04-union-by-log/log_originals.csv",
+  "h26-05-serial-interpretation/originals.csv",
+  "h26-05-serial-interpretation/interpretation.json",
+  "k26-01-complete-changes/changes.csv",
+  "d27-06-origins/changes.csv"
+ ],
+ "kinds": {
+  "editorial label": 2,
+  "numeric or structured": 6
+ },
+ "matched_column_sum": 246,
+ "not_observed": {
+  "UNSAT": 47,
+  "total": 92
+ },
+ "observed_detail_frozen_plus_d9748": true,
+ "observed_detail_recounted": {
+  "01257": {
+   "k20-22-replay-cpu/run.json": {
+    "over_10_s": 1,
+    "status": "over 10 s"
+   }
+  },
+  "02298": {
+   "d17-02-budget/runs.jsonl": {
+    "failed": 3,
+    "status": "failed"
+   },
+   "k20-20-exit-records/runs.jsonl": {
+    "failed": 3,
+    "status": "failed"
+   },
+   "s19-02-quiet/runs.jsonl": {
+    "failed": 2,
+    "over_10_s": 1,
+    "status": "over 10 s"
+   }
+  },
+  "02798": {
+   "d17-02-budget/runs.jsonl": {
+    "failed": 3,
+    "status": "failed"
+   },
+   "k20-20-exit-records/runs.jsonl": {
+    "failed": 3,
+    "status": "failed"
+   },
+   "s19-02-quiet/runs.jsonl": {
+    "failed": 1,
+    "over_10_s": 2,
+    "status": "over 10 s"
+   }
+  },
+  "02870": {
+   "d17-01-ag1-repeats/runs.jsonl": {
+    "failed": 8,
+    "status": "failed"
+   },
+   "d17-02-budget/runs.jsonl": {
+    "failed": 2,
+    "status": "failed"
+   },
+   "k20-20-exit-records/runs.jsonl": {
+    "failed": 2,
+    "status": "failed"
+   },
+   "r19-02-low-load/runs.jsonl": {
+    "failed": 4,
+    "over_10_s": 4,
+    "status": "over 10 s"
+   },
+   "s19-02-quiet/runs.jsonl": {
+    "over_10_s": 2,
+    "status": "over 10 s"
+   }
+  },
+  "d9748eb30378b8eb": {
+   "k20-22-replay-cpu/run.json": {
+    "failed": 9,
+    "status": "failed"
+   }
+  }
+ },
+ "originals_where_the_two_differ": [
+  "02583",
+  "992c071e4b8fe218",
+  "a2e7b37318bada8d"
+ ],
+ "reproduce": "python3 -B -m experiments.claude_e27_06_changes",
+ "rule_reproduces_frozen_on_the_399_rows_read": {
+  "log_originals.by_status.failed": true,
+  "log_originals.pairs": true,
+  "outside_union.not_observed_in_any_log.UNSAT": true,
+  "outside_union.not_observed_in_any_log.total": true,
+  "outside_union.observed_detail.d9748eb30378b8eb": true
+ },
+ "selected_file_positions": 246,
+ "status": {
+  "label traced; the count in it (252) is the verified positions, the per-original column it summarises counts selected-file positions (246)": 1,
+  "label traced; values are selected-file positions": 1,
+  "recounted, equals the corrected value": 6
+ },
+ "task": "E27-06",
+ "verified_positions": 252
+}

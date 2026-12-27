@@ -1,0 +1,309 @@
+{
+ "definitions": {
+  "condition": "(log, section, arm); arm empty where the log records none",
+  "mixed": "a fit position and any over, timeout or deadline position",
+  "repetition": "same log, section and arm"
+ },
+ "mixed": {
+  "SAT": 7,
+  "UNSAT": 5,
+  "by_kind": {
+   "other conditions only": {
+    "SAT": 1,
+    "UNSAT": 5,
+    "total": 6
+   },
+   "repetitions and other conditions": {
+    "SAT": 6,
+    "UNSAT": 0,
+    "total": 6
+   }
+  },
+  "by_outcome_set": {
+   "deadline+fit+over+timeout": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "deadline+fit+timeout": {
+    "SAT": 5,
+    "UNSAT": 3,
+    "total": 8
+   },
+   "fit+timeout": {
+    "SAT": 2,
+    "UNSAT": 0,
+    "total": 2
+   }
+  },
+  "fit_and_failure_only_across_logs": {
+   "SAT": 1,
+   "UNSAT": 4,
+   "total": 5
+  },
+  "fit_and_failure_share_a_condition": {
+   "SAT": 1,
+   "UNSAT": 0,
+   "total": 1
+  },
+  "fit_and_failure_share_a_log_only": {
+   "SAT": 5,
+   "UNSAT": 1,
+   "total": 6
+  },
+  "per_original": [
+   {
+    "conditions": 7,
+    "fit_vs_failure_pairs": "other log 11;repetition 3;same log, other arm 4",
+    "id": "02401",
+    "logs": 5,
+    "mixed_within_a_condition": 1,
+    "mixed_within_a_log": 1,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 19,
+    "selected": "r19-02-low-load/runs.jsonl line 1 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "SAT"
+   },
+   {
+    "conditions": 9,
+    "fit_vs_failure_pairs": "other log 12;same log, other arm 2",
+    "id": "02582",
+    "logs": 3,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 1,
+    "outcome_set": "deadline+fit+over+timeout",
+    "positions": 9,
+    "selected": "s19-02-quiet/runs.jsonl line 6 $",
+    "selected_receipt": "verified, selected files, another call with identical bytes",
+    "verdict": "UNSAT"
+   },
+   {
+    "conditions": 10,
+    "fit_vs_failure_pairs": "other log 36;same log, other arm 4",
+    "id": "02583",
+    "logs": 4,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 2,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 14,
+    "selected": "d17-02-budget/runs.jsonl line 10 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "SAT"
+   },
+   {
+    "conditions": 9,
+    "fit_vs_failure_pairs": "other log 18",
+    "id": "02774",
+    "logs": 3,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 0,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 9,
+    "selected": "s19-02-quiet/runs.jsonl line 11 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "UNSAT"
+   },
+   {
+    "conditions": 9,
+    "fit_vs_failure_pairs": "other log 18",
+    "id": "02776",
+    "logs": 3,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 0,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 9,
+    "selected": "s19-02-quiet/runs.jsonl line 14 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "UNSAT"
+   },
+   {
+    "conditions": 6,
+    "fit_vs_failure_pairs": "other log 32;same log, other arm 16",
+    "id": "02807",
+    "logs": 5,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 1,
+    "outcome_set": "fit+timeout",
+    "positions": 16,
+    "selected": "d17-01-ag1-repeats/runs.jsonl line 10 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "SAT"
+   },
+   {
+    "conditions": 9,
+    "fit_vs_failure_pairs": "other log 18",
+    "id": "02830",
+    "logs": 3,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 0,
+    "outcome_set": "deadline+fit+over+timeout",
+    "positions": 9,
+    "selected": "s19-02-quiet/runs.jsonl line 21 $",
+    "selected_receipt": "verified, selected files, another call with identical bytes",
+    "verdict": "UNSAT"
+   },
+   {
+    "conditions": 10,
+    "fit_vs_failure_pairs": "other log 39;same log, other arm 6",
+    "id": "02871",
+    "logs": 4,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 3,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 14,
+    "selected": "d17-02-budget/runs.jsonl line 28 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "SAT"
+   },
+   {
+    "conditions": 10,
+    "fit_vs_failure_pairs": "other log 36;same log, other arm 4",
+    "id": "02895",
+    "logs": 4,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 2,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 14,
+    "selected": "d17-02-budget/runs.jsonl line 31 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "SAT"
+   },
+   {
+    "conditions": 6,
+    "fit_vs_failure_pairs": "other log 32;same log, other arm 16",
+    "id": "02903",
+    "logs": 5,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 1,
+    "outcome_set": "fit+timeout",
+    "positions": 16,
+    "selected": "d17-01-ag1-repeats/runs.jsonl line 26 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "SAT"
+   },
+   {
+    "conditions": 9,
+    "fit_vs_failure_pairs": "other log 18",
+    "id": "02910",
+    "logs": 3,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 0,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 9,
+    "selected": "s19-02-quiet/runs.jsonl line 33 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "UNSAT"
+   },
+   {
+    "conditions": 9,
+    "fit_vs_failure_pairs": "other log 18",
+    "id": "03446",
+    "logs": 3,
+    "mixed_within_a_condition": 0,
+    "mixed_within_a_log": 0,
+    "outcome_set": "deadline+fit+timeout",
+    "positions": 9,
+    "selected": "s19-02-quiet/runs.jsonl line 36 $",
+    "selected_receipt": "verified, selected files, selected call",
+    "verdict": "SAT"
+   }
+  ],
+  "positions": 147,
+  "positions_by_cls": {
+   "deadline": 21,
+   "fit": 71,
+   "over": 7,
+   "timeout": 48
+  },
+  "reading": {
+   "within 10 s, serial": {
+    "SAT": 7,
+    "UNSAT": 5,
+    "total": 12
+   }
+  },
+  "selected_receipt": {
+   "verified, selected files, another call with identical bytes": {
+    "SAT": 0,
+    "UNSAT": 2,
+    "total": 2
+   },
+   "verified, selected files, selected call": {
+    "SAT": 7,
+    "UNSAT": 3,
+    "total": 10
+   }
+  },
+  "total": 12
+ },
+ "only_fit": {
+  "SAT": 116,
+  "UNSAT": 87,
+  "by_conditions": {
+   "1": {
+    "SAT": 116,
+    "UNSAT": 87,
+    "total": 203
+   }
+  },
+  "by_kind": {
+   "repetitions only": {
+    "SAT": 2,
+    "UNSAT": 2,
+    "total": 4
+   },
+   "single observation": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "by_logs": {
+   "1": {
+    "SAT": 116,
+    "UNSAT": 87,
+    "total": 203
+   }
+  },
+  "by_positions": {
+   "1": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   },
+   "3": {
+    "SAT": 2,
+    "UNSAT": 2,
+    "total": 4
+   }
+  },
+  "selected_receipt": {
+   "verified, selected files, selected call": {
+    "SAT": 116,
+    "UNSAT": 87,
+    "total": 203
+   }
+  },
+  "single_observation": {
+   "SAT": 114,
+   "UNSAT": 85,
+   "total": 199
+  },
+  "single_observation_by_log": {
+   "k20-22-replay-cpu/run.json": {
+    "SAT": 114,
+    "UNSAT": 85,
+    "total": 199
+   }
+  },
+  "total": 203
+ },
+ "pins": {
+  "cnf-opus-dec27-early-review/audit.json": "bfd42689fe89525116f98c1b7cf6dc224a9197d53609fec944dc6bd7ce330115",
+  "i26-01-log-sections/positions.csv": "fdb35a9c043ba67e54006d2abbcf119df68e394b09a006280687556a7cd6b9b0",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "j26-02-selected-times/originals.csv": "672a95e4173301daed630c39593bb68c329589352c64070a354166ce8cb15ab9"
+ },
+ "task": "B27-04"
+}

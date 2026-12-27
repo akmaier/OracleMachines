@@ -1,0 +1,45 @@
+{
+ "controls": {
+  "negative: exit moved to a call of the same original outside the 282": {
+   "cls": "timeout",
+   "detected_as_expected": true,
+   "expected": 0,
+   "joint": [],
+   "to": "d17-02-budget/runs.jsonl line 8 $"
+  },
+  "negative: exit moved to another call of the same original without a receipt": {
+   "detected_as_expected": true,
+   "expected": 0,
+   "joint": [],
+   "to": "t19-15-23/run.json $.T19-23[0]"
+  },
+  "positive: exit moved to a call of the same original with a same-call receipt": {
+   "detected_as_expected": true,
+   "expected": 1,
+   "joint": [
+    "d17-02-budget/runs.jsonl line 10 $"
+   ],
+   "to": "d17-02-budget/runs.jsonl line 10 $"
+  },
+  "unchanged": {
+   "detected_as_expected": true,
+   "expected": 0,
+   "joint": [],
+   "to": "k20-20-exit-records/runs.jsonl line 10 $"
+  }
+ },
+ "exit_position": "k20-20-exit-records/runs.jsonl line 10 $",
+ "exit_relation": "no verified record",
+ "join_by_original_instead_of_position": {
+  "count": 5,
+  "originals": [
+   "02583",
+   "02807",
+   "02871",
+   "02895",
+   "02903"
+  ],
+  "reading": "each of these originals has a clean exit on one call and a verified receipt on another; an input-level join would count them, a call-level join counts 0"
+ },
+ "original": "02583"
+}

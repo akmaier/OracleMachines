@@ -1,0 +1,110 @@
+{
+ "clean_over_budget_exits": [
+  {
+   "answer": "UNSAT",
+   "arm": "v7k23",
+   "checker_cpu": "1.812",
+   "clock": "9.463",
+   "clock_field": "worker_cpu",
+   "clock_plus_checker": "11.275",
+   "digest_bound": "True",
+   "final_event": "certified",
+   "id": "02830",
+   "position": "k20-20-exit-records/runs.jsonl line 21 $",
+   "receipt": "unknown: outside the 282 that I26-02 relates; no receipt relation exists for this call, which is not evidence of absence",
+   "returncode": "0",
+   "signal": "none",
+   "verdict": "UNSAT"
+  },
+  {
+   "answer": "UNSAT",
+   "arm": "v7k23t",
+   "checker_cpu": "3.239",
+   "clock": "8.39",
+   "clock_field": "worker_cpu",
+   "clock_plus_checker": "11.629",
+   "digest_bound": "True",
+   "final_event": "certified",
+   "id": "02582",
+   "position": "k20-20-exit-records/runs.jsonl line 6 $",
+   "receipt": "unknown: outside the 282 that I26-02 relates; no receipt relation exists for this call, which is not evidence of absence",
+   "returncode": "0",
+   "signal": "none",
+   "verdict": "UNSAT"
+  }
+ ],
+ "exit_records": 38,
+ "exits_by_partition_and_state": {
+  "no verified record | clean": 5,
+  "outside the 282 (receipt coverage unknown) | clean": 2,
+  "outside the 282 (receipt coverage unknown) | killed after a final certified event": 2,
+  "outside the 282 (receipt coverage unknown) | killed, no final event": 29
+ },
+ "exits_in_282": 5,
+ "exits_in_282_detail": [
+  {
+   "id": "02583",
+   "position": "k20-20-exit-records/runs.jsonl line 10 $",
+   "relation": "no verified record",
+   "state": "clean"
+  },
+  {
+   "id": "02807",
+   "position": "k20-20-exit-records/runs.jsonl line 20 $",
+   "relation": "no verified record",
+   "state": "clean"
+  },
+  {
+   "id": "02871",
+   "position": "k20-20-exit-records/runs.jsonl line 28 $",
+   "relation": "no verified record",
+   "state": "clean"
+  },
+  {
+   "id": "02895",
+   "position": "k20-20-exit-records/runs.jsonl line 31 $",
+   "relation": "no verified record",
+   "state": "clean"
+  },
+  {
+   "id": "02903",
+   "position": "k20-20-exit-records/runs.jsonl line 32 $",
+   "relation": "no verified record",
+   "state": "clean"
+  }
+ ],
+ "exits_on_selected_calls": 0,
+ "joint_receipt_and_clean_exit_by_call": 0,
+ "partition": {
+  "no verified record": {
+   "SAT": 30,
+   "UNSAT": 0,
+   "by_relation": {
+    "no verified record": 30
+   },
+   "originals": 5,
+   "positions": 30
+  },
+  "verified, different files": {
+   "SAT": 2,
+   "UNSAT": 4,
+   "by_relation": {
+    "verified, different files": 6
+   },
+   "originals": 3,
+   "positions": 6
+  },
+  "verified, selected files": {
+   "SAT": 145,
+   "UNSAT": 101,
+   "by_relation": {
+    "verified, selected files, another call with identical bytes": 33,
+    "verified, selected files, selected call": 213
+   },
+   "originals": 215,
+   "positions": 246
+  }
+ },
+ "qualifying_positions": 282,
+ "task": "C27-06"
+}

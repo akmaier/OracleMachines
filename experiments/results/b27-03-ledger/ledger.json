@@ -1,0 +1,417 @@
+{
+ "a27_08_pins": {
+  "a27-06-union/counts.json": "ecae578b95cad73e51df2e9df675253322e260d8c1de9d33de305bb73b71eb9b",
+  "i26-02-verified-vs-selected/positions.csv": "b64bb4673c5b7431f2a9bea2380734967fc17e20e64689b68cbed4b15645e407",
+  "i26-07-corrected-tables/outside_312.csv": "3eda2806bac0672cc0f2e88016a2d134a4e6af4715c08fc1b697d45237afe7f0",
+  "i26-07-corrected-tables/unresolved.csv": "3e80921e88c7907f68277233875153ff29cd0da308fecbf49d3610afb84ef974",
+  "k26-01-complete-changes/changes.csv": "5774895a6e286e56ffa27d8833c3f8282bebe14882674bdd60e9a11491a9662e"
+ },
+ "basis": {
+  "prior": 4,
+  "raw": 14,
+  "raw + prior": 4
+ },
+ "exclusions": {
+  "SAT": 46,
+  "UNSAT": 51,
+  "equal_raw_rule_and_prior_selection": true,
+  "inputs": 97,
+  "memberships": 107,
+  "prior_records": [
+   {
+    "path": "experiments/results/u24-08-archive-table/archive_table.json",
+    "sha256": "f3596690daa79fec1e43dad892aa0b20850a860057a3a6ca8f0e7b952a3c7df4",
+    "supplies": "the 312 checked originals with verdicts; the timeout_only flag (reason 'timeout-only files')"
+   },
+   {
+    "path": "experiments/results/q24-08-archive-reconcile/reconcile.json",
+    "sha256": "2968c6727705dd64caef40d82dddebfcda165235749ccb28db3dc20f1b2aae6c",
+    "supplies": "the reference rows of the I26-01 census (log rows to digests)"
+   },
+   {
+    "path": "experiments/results/as9-futoshiki-large/manifest.json",
+    "sha256": "8c7fad959daff0cc5cdc9534dc85440375d2e6e3c7935555da7bbf252acb20a7",
+    "supplies": "AS9 digests, kept out of the census of checked originals"
+   },
+   {
+    "path": "experiments/results/f25-08-companion/companion.csv",
+    "sha256": "1f4c207368c9c15e6da95316fc72e47182a79d16c8304993a1b8c3a7b3276cb4",
+    "supplies": "the recorded (selected) call per original: an exclusion is an original with none (here checked against the raw rule: no in-budget position)"
+   },
+   {
+    "path": "experiments/results/p24-08-unknowns/unknowns.json",
+    "sha256": "7f7d7722b0721d3b24983d133e752ad1b24fb4b98881f33ae337bdf5e687417b",
+    "supplies": "P24-08 category 'other completed evidence' (reason 'X251: other evidence')"
+   }
+  ],
+  "raw_logs": {
+   "experiments/results/d17-01-ag1-repeats/runs.jsonl": "42d2751c4419876010ba40c6bfbf8142dc4025fea95602863caed3e7966f09d2",
+   "experiments/results/d17-02-budget/runs.jsonl": "57bbeaed7305eabb8d6e7814de7266786ce2ef36dd76d63864f97438e501dd56",
+   "experiments/results/k20-20-exit-records/runs.jsonl": "faa7061c294faf2be44b0666a7696a66b6130a68eed3b07541f8088290f98687",
+   "experiments/results/k20-21-r1908-fresh/run.json": "5a4ac9ade41794d742c28f87772a42c0c551384fbf742e0e5f0ee2aa67d5cf00",
+   "experiments/results/k20-22-replay-cpu/run.json": "1f15d813ab2eaa727188e4b7a28c6360fe31659811fd903afad96730d4d7d886",
+   "experiments/results/r19-02-low-load/runs.jsonl": "c6d908f0743ae612a2f4445cfdf13b6452f545690b4c5f7efdc5d5a33c0c00e6",
+   "experiments/results/s19-02-quiet/runs.jsonl": "c4bfa1fbcc5cd4e70f3b282c82844ed69a2568b0c6d1b0dadc78a814a42a77a4",
+   "experiments/results/t19-15-23/run.json": "6a97a3495d28ae87c3abb1f34d5bd0e2815d42a4133520d79f76044041896518"
+  },
+  "reasons": [
+   {
+    "SAT": 45,
+    "UNSAT": 47,
+    "basis": "raw",
+    "memberships": 92,
+    "prior": [
+     "experiments/results/u24-08-archive-table/archive_table.json",
+     "experiments/results/q24-08-archive-reconcile/reconcile.json",
+     "experiments/results/as9-futoshiki-large/manifest.json"
+    ],
+    "reason": "no timing row",
+    "rule": "no position on the digest among the 480 rows of the eight history-pinned logs"
+   },
+   {
+    "SAT": 1,
+    "UNSAT": 3,
+    "basis": "raw",
+    "memberships": 4,
+    "prior": [
+     "experiments/results/u24-08-archive-table/archive_table.json",
+     "experiments/results/q24-08-archive-reconcile/reconcile.json",
+     "experiments/results/as9-futoshiki-large/manifest.json"
+    ],
+    "reason": "over 10 s",
+    "rule": "a completed position with clock + checker of 10 s or more (cls 'over')"
+   },
+   {
+    "SAT": 0,
+    "UNSAT": 4,
+    "basis": "raw",
+    "memberships": 4,
+    "prior": [
+     "experiments/results/u24-08-archive-table/archive_table.json",
+     "experiments/results/q24-08-archive-reconcile/reconcile.json",
+     "experiments/results/as9-futoshiki-large/manifest.json"
+    ],
+    "reason": "did not finish",
+    "rule": "a timeout or deadline position (printed 10.0 is a placeholder)"
+   },
+   {
+    "SAT": 0,
+    "UNSAT": 2,
+    "basis": "prior",
+    "memberships": 2,
+    "prior": [
+     "experiments/results/u24-08-archive-table/archive_table.json"
+    ],
+    "reason": "timeout-only files",
+    "rule": "U24-08 timeout_only flag, not recomputed"
+   },
+   {
+    "SAT": 1,
+    "UNSAT": 4,
+    "basis": "prior",
+    "memberships": 5,
+    "prior": [
+     "experiments/results/p24-08-unknowns/unknowns.json"
+    ],
+    "reason": "X251: other evidence",
+    "rule": "P24-08 category 'other completed evidence', not recomputed"
+   }
+  ]
+ },
+ "exits": {
+  "clean_in_budget_checked": 5,
+  "clean_over_budget": 2,
+  "final_event_certified": 9,
+  "receipts": {
+   "no verified record": 5,
+   "none (outside the 282: I26-02 relates in-budget positions on checked originals only)": 33
+  },
+  "records": 38,
+  "states": {
+   "clean": 7,
+   "killed after a final certified event": 2,
+   "killed, no final event": 29
+  }
+ },
+ "modules": {
+  "experiments/claude_a27_08_ledger.py": "09d880fe82aaab3cd6baed1cceae00b288bdc04d1ef61cbfbce3e456689beff5",
+  "experiments/claude_i26_01_log_sections.py": "1c57e3e4c6d2572f65a9a7b6498fb17cdfcaa8394779e85cb3fc085eb58eb9a8",
+  "experiments/claude_j26_05_exclusions_comparisons.py": "32a0cdfcd90c37f48f3b7cd2ffec1b45b109ea420472c6f2523a81eb00d4cc3b"
+ },
+ "rows": [
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "positions in the eight timing logs",
+   "detail": "fit 342, over 17, timeout 92, deadline 29",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "prior_dependencies": "",
+   "total": 480
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "positions on checked originals",
+   "detail": "on 220 originals; AS9 72 on 12 inputs",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "prior_dependencies": "",
+   "total": 408
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "in-budget (fit) positions on checked originals",
+   "detail": "on 215 originals",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "prior_dependencies": "",
+   "total": 282
+  },
+  {
+   "SAT": 169,
+   "UNSAT": 143,
+   "basis": "prior",
+   "denominator": "checked originals",
+   "detail": "answers replayed (Dec 24 noon review); verdicts from U24-08 / L22-04",
+   "evidence": "U24-08 archive_table.json",
+   "prior_dependencies": "",
+   "total": 312
+  },
+  {
+   "SAT": 123,
+   "UNSAT": 92,
+   "basis": "raw",
+   "denominator": "checked originals with a qualifying in-budget call",
+   "detail": "a fit row on the digest under 10 s (clock + checker); the selected position is F25-08's",
+   "evidence": "J26-02 reference via L26-02 reference()",
+   "prior_dependencies": "",
+   "total": 215
+  },
+  {
+   "SAT": 46,
+   "UNSAT": 51,
+   "basis": "raw + prior",
+   "denominator": "checked originals without a qualifying time",
+   "detail": "membership raw: no in-budget position among the 480 (equal to the 97 originals without an F25-08 recorded call); the 312 and their verdicts are prior (U24-08); 107 reason memberships, see the next row",
+   "evidence": "J26-05 reference via L26-03 reference(); prior: u24-08-archive-table/archive_table.json, q24-08-archive-reconcile/reconcile.json, as9-futoshiki-large/manifest.json, f25-08-companion/companion.csv, p24-08-unknowns/unknowns.json",
+   "prior_dependencies": "experiments/results/u24-08-archive-table/archive_table.json@f3596690daa7 experiments/results/q24-08-archive-reconcile/reconcile.json@2968c6727705 experiments/results/as9-futoshiki-large/manifest.json@8c7fad959daf experiments/results/f25-08-companion/companion.csv@1f4c207368c9 experiments/results/p24-08-unknowns/unknowns.json@7f7d7722b072",
+   "total": 97
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw + prior",
+   "denominator": "reason memberships of the 97 exclusions",
+   "detail": "no timing row 92 (45 / 47, raw); over 10 s 4 (1 / 3, raw); did not finish 4 (0 / 4, raw); timeout-only files 2 (0 / 2, prior); X251: other evidence 5 (1 / 4, prior); raw 100, prior 7",
+   "evidence": "J26-05 reference via L26-03 reference(); prior: U24-08 timeout_only, P24-08 categories",
+   "prior_dependencies": "experiments/results/u24-08-archive-table/archive_table.json@f3596690daa7 experiments/results/p24-08-unknowns/unknowns.json@7f7d7722b072 experiments/results/q24-08-archive-reconcile/reconcile.json@2968c6727705 experiments/results/as9-futoshiki-large/manifest.json@8c7fad959daf",
+   "total": 107
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "timed originals by checker reading",
+   "detail": "pooled 199 (114 / 85), serial 16 (9 / 7)",
+   "evidence": "producing driver at the log's commit (J26-02 reference)",
+   "prior_dependencies": "",
+   "total": 215
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "over-budget positions on checked originals",
+   "detail": "on 6 originals",
+   "evidence": "eight history-pinned logs via K26-04 load_inputs (I26-01 census, I26-04 rows)",
+   "prior_dependencies": "",
+   "total": 17
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "comparisons of the selected calls",
+   "detail": "copied 4, missing 199, paired 3, unpaired 9; eligible 0",
+   "evidence": "K26-04 derive",
+   "prior_dependencies": "",
+   "total": 215
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "explicit pairs",
+   "detail": "on checked 24 (4 originals), AS9 36; two completed sides on checked 0; eligible 0",
+   "evidence": "I26-04 check; K26-04 derive",
+   "prior_dependencies": "",
+   "total": 60
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "selected, serial and paired positions, united by identity",
+   "detail": "selected 215, serial 16 (all within the selected: 16), pair sides 120 (within the selected 3); on checked originals 260, AS9 72",
+   "evidence": "K26-04 load_inputs (F25-08 selection), L26-02 reference (mode), I26-04 check (pairs)",
+   "prior_dependencies": "",
+   "total": 332
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "exit records on the united selected, serial and paired positions",
+   "detail": "0 of 332 positions has an exit record",
+   "evidence": "A27-05 census",
+   "prior_dependencies": "",
+   "total": 0
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "exit records in the eight logs",
+   "detail": "clean (return code 0, no signal) 7; killed by signal 24 (return code -24) 31: 2 after a final certified event, 29 with no final event; final event certified 9 (= 7 clean + 2 killed)",
+   "evidence": "A27-05 census",
+   "prior_dependencies": "",
+   "total": 38
+  },
+  {
+   "SAT": 5,
+   "UNSAT": 2,
+   "basis": "raw",
+   "denominator": "clean exits in the eight logs",
+   "detail": "return code 0, no signal, final event certified on the row's digest, answer = verdict; in-budget on checked originals 5, over budget 2 (02582, 02830)",
+   "evidence": "A27-05 census",
+   "prior_dependencies": "",
+   "total": 7
+  },
+  {
+   "SAT": 5,
+   "UNSAT": 0,
+   "basis": "raw",
+   "denominator": "clean exits on in-budget calls on checked originals",
+   "detail": "5 of the 7 clean exits; each on one of the 30 positions without a verified receipt (I26-02 'no verified record'), one per original: 02583, 02807, 02871, 02895, 02903",
+   "evidence": "A27-05 census",
+   "prior_dependencies": "",
+   "total": 5
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 2,
+   "basis": "raw",
+   "denominator": "exits killed by signal 24 after a final certified event",
+   "detail": "return code -24 with a final event marked certified, over budget, on 02582, 02830; counting the final event as a clean termination would give 9 instead of 7",
+   "evidence": "A27-05 census",
+   "prior_dependencies": "",
+   "total": 2
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw + prior",
+   "denominator": "in-budget checked positions without a verified receipt",
+   "detail": "of 282 (raw); receipt relation from I26-02 (accepted Dec 25); 5 SAT originals with 6 calls each; 5 of the 30 carry a clean exit, one per original",
+   "evidence": "A27-05 census; I26-02 positions.csv",
+   "prior_dependencies": "",
+   "total": 30
+  },
+  {
+   "SAT": 6,
+   "UNSAT": 6,
+   "basis": "raw + prior",
+   "denominator": "AS9 inputs outside the 312",
+   "detail": "digests: positions not on a checked original (raw); labels from the AS9 manifest, not checked answers",
+   "evidence": "K26-04 load_inputs; I26-07 outside_312.csv",
+   "prior_dependencies": "",
+   "total": 12
+  },
+  {
+   "SAT": 8,
+   "UNSAT": 14,
+   "basis": "prior",
+   "denominator": "unresolved X251 labels",
+   "detail": "labels only, no checked file (P24-08)",
+   "evidence": "I26-07 unresolved.csv",
+   "prior_dependencies": "",
+   "total": 22
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "prior",
+   "denominator": "change log entries",
+   "detail": "complete 23-entry log; the original is the 17-entry legacy log (K26-01, K26-03; L26-01 roles)",
+   "evidence": "K26-01 changes.csv",
+   "prior_dependencies": "",
+   "total": 23
+  },
+  {
+   "SAT": 169,
+   "UNSAT": 143,
+   "basis": "prior",
+   "denominator": "input evidence classes of the checked originals",
+   "detail": "input digest: elsewhere in the producing record: file header 1, input digest: producing row 70, neither: short label 5, neither: table + check 10, neither: table only 200, witness digest, every witness file identified 24, witness digest, not every witness file identified 2",
+   "evidence": "U24-08 / U24-05 classes, reconciled by A27-06 counts.json",
+   "prior_dependencies": "",
+   "total": 312
+  }
+ ],
+ "task": "B27-03",
+ "union": {
+  "pair_sides": 120,
+  "pair_sides_within_selected": 3,
+  "selected": 215,
+  "serial": 16,
+  "serial_and_pair_sides": 3,
+  "serial_within_selected": 16,
+  "union": 332,
+  "union_on_as9": 72,
+  "union_on_checked": 260
+ },
+ "unsupported": [
+  {
+   "claim": "a coverage or success rate for arbitrary inputs",
+   "why": "every count is on a fixed historical archive (312 checked originals); A27-06 derives no rate"
+  },
+  {
+   "claim": "a matched speed comparison or speedup on any input",
+   "why": "no selected call has a qualifying comparison (0 of 215) and no explicit pair qualifies (0 of 60)"
+  },
+  {
+   "claim": "a timing claim from the five clean in-budget exits",
+   "why": "they are on calls without a verified receipt (the 30); their originals are timed by other calls, which record no exit"
+  },
+  {
+   "claim": "checked answers for the 22 unresolved X251 labels or the 12 AS9 inputs",
+   "why": "both enter only as labels (no checked file; manifest labels)"
+  },
+  {
+   "claim": "authentication of the 30 unmatched in-budget calls by their own receipts",
+   "why": "I26-02 finds no verified record for them"
+  },
+  {
+   "claim": "that L26-08 recomputed the five clean in-budget exits",
+   "why": "L26-08 carried the five from the Dec 25 noon review; A27-05 recomputes it from the raw rows"
+  },
+  {
+   "claim": "that the five are all the clean exits in the logs",
+   "why": "there are 7 clean exits; 2 are on over-budget calls (02582, 02830)"
+  },
+  {
+   "claim": "that a final event marked certified shows a clean exit",
+   "why": "2 records carry one and were killed by signal 24 (return code -24)"
+  },
+  {
+   "claim": "that any selected, serial or paired position has a recorded exit",
+   "why": "none of the 332 positions in their union has an exit record"
+  },
+  {
+   "claim": "that the 97 exclusions and 107 memberships are recomputed from raw rows alone",
+   "why": "the 312 and their verdicts are U24-08's; 7 memberships (timeout-only files, X251 other evidence) are read from U24-08 and P24-08"
+  }
+ ]
+}

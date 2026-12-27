@@ -1,0 +1,201 @@
+{
+ "checkout": {
+  "exit": 0,
+  "lines": 20
+ },
+ "results": {
+  "all four": {
+   "all_names_present": true,
+   "exit": 1,
+   "files": 138,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 52,
+   "output_equals_checkout": false,
+   "status_lines": [
+    "B27-07 combined check: missing input | raw exit 2",
+    "B27-04 mixed outcomes: missing input | raw exit 1, traceback",
+    "B27-05 classes and receipts: missing input | raw exit 1, traceback",
+    "B27-06 receipt requirements: missing input | raw exit 1, traceback",
+    "B27-08 record: disagreement, missing input | 2 rows differs from the committed record; 6 rows not reproduced (B27-04 mixed outcomes: missing input); 7 rows not reproduced (B27-05 classes and receipts: missing input); 5 rows not reproduced (B27-06 receipt requirements: missing input); 22 rows not reproduced (B27-07 combined check: missing input)",
+    "missing input: B27-07 combined check, B27-04 mixed outcomes, B27-05 classes and receipts, B27-06 receipt requirements, B27-08 record",
+    "disagreement: B27-08 record",
+    "internal failure: none",
+    "C27-02 reader: exit 1",
+    "C27-03 trace: missing input | exit 2 | outputs differ: rows.csv, prose.csv, summary.json, controls.json | missing source files: i26-01-log-sections/positions.csv"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  },
+  "both edits": {
+   "all_names_present": true,
+   "exit": 1,
+   "files": 139,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "output_equals_checkout": false,
+   "status_lines": [
+    "B27-07 combined check: ok | raw exit 0",
+    "B27-04 mixed outcomes: disagreement | raw exit 0",
+    "B27-05 classes and receipts: ok | raw exit 0",
+    "B27-06 receipt requirements: disagreement | raw exit 0",
+    "B27-08 record: disagreement | 2 rows differs from the committed record; 29 rows identical; 6 rows not reproduced (B27-04 mixed outcomes: disagreement); 5 rows not reproduced (B27-06 receipt requirements: disagreement)",
+    "missing input: none",
+    "disagreement: B27-04 mixed outcomes, B27-06 receipt requirements, B27-08 record",
+    "internal failure: none",
+    "C27-02 reader: exit 1",
+    "C27-03 trace: disagreement | exit 1 | outputs differ: rows.csv, summary.json, controls.json"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  },
+  "both omissions": {
+   "all_names_present": true,
+   "exit": 2,
+   "files": 138,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 52,
+   "output_equals_checkout": false,
+   "status_lines": [
+    "B27-07 combined check: missing input | raw exit 2",
+    "B27-04 mixed outcomes: missing input | raw exit 1, traceback",
+    "B27-05 classes and receipts: missing input | raw exit 1, traceback",
+    "B27-06 receipt requirements: missing input | raw exit 1, traceback",
+    "B27-08 record: missing input | 7 rows not reproduced (B27-04 mixed outcomes: missing input); 7 rows not reproduced (B27-05 classes and receipts: missing input); 6 rows not reproduced (B27-06 receipt requirements: missing input); 22 rows not reproduced (B27-07 combined check: missing input)",
+    "missing input: B27-07 combined check, B27-04 mixed outcomes, B27-05 classes and receipts, B27-06 receipt requirements, B27-08 record",
+    "disagreement: none",
+    "internal failure: none",
+    "C27-02 reader: exit 2",
+    "C27-03 trace: missing input | exit 2 | outputs differ: rows.csv, prose.csv, summary.json, controls.json | missing source files: i26-01-log-sections/positions.csv"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  },
+  "complete": {
+   "all_names_present": true,
+   "exit": 0,
+   "files": 139,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "output_equals_checkout": true,
+   "status_lines": [
+    "B27-07 combined check: ok | raw exit 0",
+    "B27-04 mixed outcomes: ok | raw exit 0",
+    "B27-05 classes and receipts: ok | raw exit 0",
+    "B27-06 receipt requirements: ok | raw exit 0",
+    "B27-08 record: ok | 42 rows identical",
+    "missing input: none",
+    "disagreement: none",
+    "internal failure: none",
+    "C27-02 reader: exit 0",
+    "C27-03 trace: ok | exit 0 | outputs identical"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  },
+  "historical blob omitted": {
+   "all_names_present": true,
+   "exit": 2,
+   "files": 139,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 52,
+   "output_equals_checkout": false,
+   "status_lines": [
+    "B27-07 combined check: missing input | raw exit 2",
+    "B27-04 mixed outcomes: ok | raw exit 0",
+    "B27-05 classes and receipts: ok | raw exit 0",
+    "B27-06 receipt requirements: ok | raw exit 0",
+    "B27-08 record: missing input | 20 rows identical; 22 rows not reproduced (B27-07 combined check: missing input)",
+    "missing input: B27-07 combined check, B27-08 record",
+    "disagreement: none",
+    "internal failure: none",
+    "C27-02 reader: exit 2",
+    "C27-03 trace: ok | exit 0 | outputs identical"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  },
+  "positions omitted": {
+   "all_names_present": true,
+   "exit": 2,
+   "files": 138,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "output_equals_checkout": false,
+   "status_lines": [
+    "B27-07 combined check: missing input | raw exit 2",
+    "B27-04 mixed outcomes: missing input | raw exit 1, traceback",
+    "B27-05 classes and receipts: missing input | raw exit 1, traceback",
+    "B27-06 receipt requirements: missing input | raw exit 1, traceback",
+    "B27-08 record: missing input | 7 rows not reproduced (B27-04 mixed outcomes: missing input); 7 rows not reproduced (B27-05 classes and receipts: missing input); 6 rows not reproduced (B27-06 receipt requirements: missing input); 22 rows not reproduced (B27-07 combined check: missing input)",
+    "missing input: B27-07 combined check, B27-04 mixed outcomes, B27-05 classes and receipts, B27-06 receipt requirements, B27-08 record",
+    "disagreement: none",
+    "internal failure: none",
+    "C27-02 reader: exit 2",
+    "C27-03 trace: missing input | exit 2 | outputs differ: rows.csv, prose.csv, summary.json, controls.json | missing source files: i26-01-log-sections/positions.csv"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  },
+  "split swapped": {
+   "all_names_present": true,
+   "exit": 1,
+   "files": 139,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "output_equals_checkout": false,
+   "status_lines": [
+    "B27-07 combined check: ok | raw exit 0",
+    "B27-04 mixed outcomes: ok | raw exit 0",
+    "B27-05 classes and receipts: ok | raw exit 0",
+    "B27-06 receipt requirements: disagreement | raw exit 0",
+    "B27-08 record: disagreement | 1 rows differs from the committed record; 36 rows identical; 5 rows not reproduced (B27-06 receipt requirements: disagreement)",
+    "missing input: none",
+    "disagreement: B27-06 receipt requirements, B27-08 record",
+    "internal failure: none",
+    "C27-02 reader: exit 1",
+    "C27-03 trace: disagreement | exit 1 | outputs differ: rows.csv, summary.json, controls.json"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  },
+  "total edited": {
+   "all_names_present": true,
+   "exit": 1,
+   "files": 139,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "output_equals_checkout": false,
+   "status_lines": [
+    "B27-07 combined check: ok | raw exit 0",
+    "B27-04 mixed outcomes: disagreement | raw exit 0",
+    "B27-05 classes and receipts: ok | raw exit 0",
+    "B27-06 receipt requirements: ok | raw exit 0",
+    "B27-08 record: disagreement | 1 rows differs from the committed record; 35 rows identical; 6 rows not reproduced (B27-04 mixed outcomes: disagreement)",
+    "missing input: none",
+    "disagreement: B27-04 mixed outcomes, B27-08 record",
+    "internal failure: none",
+    "C27-02 reader: exit 1",
+    "C27-03 trace: disagreement | exit 1 | outputs differ: rows.csv, summary.json, controls.json"
+   ],
+   "stderr_empty": true,
+   "traceback": false
+  }
+ },
+ "task": "C27-07"
+}

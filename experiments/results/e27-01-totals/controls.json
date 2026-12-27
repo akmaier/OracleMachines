@@ -1,0 +1,293 @@
+{
+ "controls": {
+  "blank union split written as 0 / 0 in the trace": {
+   "edits": [
+    "trace split blank -> 0 / 0 on the union row"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "   selected, serial and paired positions, united by identity | C27-03 trace: disagreement | c27-03-trace/rows.csv | split 0 / 0 given, but the regenerated list has no verdicts",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 4 of 5 saved references ok | disagreement",
+    "missing input: none",
+    "disagreement: selected, serial and paired positions, united by identity | C27-03 trace",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "selected, serial and paired positions, united by identity | C27-03 trace: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "complete": {
+   "edits": [],
+   "exit": 0,
+   "expected_exit": 0,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+    "missing input: none",
+    "disagreement: none",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [],
+   "stderr_empty": true
+  },
+  "declared input removed: u24-08 archive_table.json": {
+   "edits": [
+    "u24-08 archive_table.json removed"
+   ],
+   "exit": 2,
+   "expected_exit": 2,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: missing input | no regenerated list",
+    "strongest record on another call on the digest: missing input | no regenerated list",
+    "strongest record not a call row: missing input | no regenerated list",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+    "missing input: D27-04 regeneration, first qualifying record not on the selected call, strongest record on another call on the digest, strongest record not a call row",
+    "disagreement: none",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "D27-04 regeneration: missing input",
+    "first qualifying record not on the selected call: missing input",
+    "comparisons of the selected calls: observed 215",
+    "selected, serial and paired positions, united by identity: observed 332"
+   ],
+   "stderr_empty": true
+  },
+  "one table: C27-03 trace 333": {
+   "edits": [
+    "trace 333"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "   selected, serial and paired positions, united by identity | C27-03 trace: disagreement | c27-03-trace/rows.csv | total 333 vs observed 332",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 4 of 5 saved references ok | disagreement",
+    "missing input: none",
+    "disagreement: selected, serial and paired positions, united by identity | C27-03 trace",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "selected, serial and paired positions, united by identity | C27-03 trace: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "one table: D27-08 record 333": {
+   "edits": [
+    "record 333"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "   selected, serial and paired positions, united by identity | D27-08 record: disagreement | d27-08-record/record.csv | total 333 vs observed 332",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 4 of 5 saved references ok | disagreement",
+    "missing input: none",
+    "disagreement: selected, serial and paired positions, united by identity | D27-08 record",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "selected, serial and paired positions, united by identity | D27-08 record: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "preserved list length 332: committed union with one repeated position": {
+   "edits": [
+    "committed union: last position replaced by a repeat of the first"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "   selected, serial and paired positions, united by identity | committed list: disagreement | d27-05-calls/union.csv | repeated identities: d17-01-ag1-repeats/runs.jsonl line 1 $",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 4 of 5 saved references ok | disagreement",
+    "missing input: none",
+    "disagreement: selected, serial and paired positions, united by identity | committed list",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "selected, serial and paired positions, united by identity | committed list: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "preserved total 4, split 3 / 1 -> 2 / 2 in both tables": {
+   "edits": [
+    "trace split 2 / 2",
+    "record split 2 / 2"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "   strongest record on another call on the digest | C27-03 trace: disagreement | c27-03-trace/rows.csv | split 2 / 2 vs observed 3 / 1",
+    "   strongest record on another call on the digest | D27-08 record: disagreement | d27-08-record/record.csv | split 2 / 2 vs observed 3 / 1",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 3 of 5 saved references ok | disagreement",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+    "missing input: none",
+    "disagreement: strongest record on another call on the digest | C27-03 trace, strongest record on another call on the digest | D27-08 record",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "strongest record on another call on the digest | C27-03 trace: disagreement",
+    "strongest record on another call on the digest | D27-08 record: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "three saved totals 333 (trace, record, recount summary)": {
+   "edits": [
+    "trace 333",
+    "record 333",
+    "recount summary 333"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "   selected, serial and paired positions, united by identity | C27-03 trace: disagreement | c27-03-trace/rows.csv | total 333 vs observed 332",
+    "   selected, serial and paired positions, united by identity | D27-08 record: disagreement | d27-08-record/record.csv | total 333 vs observed 332",
+    "   selected, serial and paired positions, united by identity | recount summary: disagreement | d27-05-calls/summary.json | total 333 vs observed 332",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 2 of 5 saved references ok | disagreement",
+    "missing input: none",
+    "disagreement: selected, serial and paired positions, united by identity | C27-03 trace, selected, serial and paired positions, united by identity | D27-08 record, selected, serial and paired positions, united by identity | recount summary",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "selected, serial and paired positions, united by identity | C27-03 trace: disagreement",
+    "selected, serial and paired positions, united by identity | D27-08 record: disagreement",
+    "selected, serial and paired positions, united by identity | recount summary: disagreement"
+   ],
+   "stderr_empty": true
+  },
+  "two tables: trace and record 333 (the afternoon control)": {
+   "edits": [
+    "trace 333",
+    "record 333"
+   ],
+   "exit": 1,
+   "expected_exit": 1,
+   "head_resolves": false,
+   "index_exists": false,
+   "input_tree_preserved": true,
+   "lines": [
+    "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+    "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+    "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+    "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+    "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+    "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+    "   selected, serial and paired positions, united by identity | C27-03 trace: disagreement | c27-03-trace/rows.csv | total 333 vs observed 332",
+    "   selected, serial and paired positions, united by identity | D27-08 record: disagreement | d27-08-record/record.csv | total 333 vs observed 332",
+    "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 3 of 5 saved references ok | disagreement",
+    "missing input: none",
+    "disagreement: selected, serial and paired positions, united by identity | C27-03 trace, selected, serial and paired positions, united by identity | D27-08 record",
+    "structural error: none",
+    "failure: none",
+    "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+   ],
+   "lost": [],
+   "ok": true,
+   "required": [
+    "selected, serial and paired positions, united by identity | C27-03 trace: disagreement",
+    "selected, serial and paired positions, united by identity | D27-08 record: disagreement"
+   ],
+   "stderr_empty": true
+  }
+ },
+ "task": "E27-01"
+}

@@ -1,0 +1,95 @@
+{
+ "controls": [
+  {
+   "as_expected": true,
+   "control": "qualifying order changed (02583: another record moved before the selected call)",
+   "counts_changed": [
+    "by_first_entry.first_qualifying_elsewhere"
+   ],
+   "detected_as": "order changed",
+   "expected": [
+    "by_first_entry.first_qualifying_elsewhere"
+   ],
+   "length": [
+    10,
+    10
+   ],
+   "list": "qualifying_records",
+   "original": "02583",
+   "same_sorted_content": true
+  },
+  {
+   "as_expected": true,
+   "control": "qualifying record lost (02583: the selected call removed)",
+   "counts_changed": [
+    "by_first_entry.first_qualifying_elsewhere",
+    "by_membership.first_qualifying_elsewhere"
+   ],
+   "detected_as": "record lost",
+   "expected": [
+    "by_first_entry.first_qualifying_elsewhere",
+    "by_membership.first_qualifying_elsewhere"
+   ],
+   "length": [
+    10,
+    9
+   ],
+   "list": "qualifying_records",
+   "original": "02583",
+   "same_sorted_content": false
+  },
+  {
+   "as_expected": true,
+   "control": "strongest order changed (02774: a tied record of another call moved first)",
+   "counts_changed": [
+    "by_first_entry.strongest_another_call"
+   ],
+   "detected_as": "order changed",
+   "expected": [
+    "by_first_entry.strongest_another_call"
+   ],
+   "length": [
+    3,
+    3
+   ],
+   "list": "strongest_records",
+   "original": "02774",
+   "same_sorted_content": true
+  },
+  {
+   "as_expected": true,
+   "control": "strongest record lost (02774: the selected call removed)",
+   "counts_changed": [
+    "by_first_entry.strongest_another_call",
+    "by_membership.strongest_another_call"
+   ],
+   "detected_as": "record lost",
+   "expected": [
+    "by_first_entry.strongest_another_call",
+    "by_membership.strongest_another_call"
+   ],
+   "length": [
+    3,
+    2
+   ],
+   "list": "strongest_records",
+   "original": "02774",
+   "same_sorted_content": false
+  },
+  {
+   "as_expected": true,
+   "control": "strongest order changed (02582: list reversed)",
+   "counts_changed": [],
+   "detected_as": "order changed",
+   "expected": [],
+   "length": [
+    3,
+    3
+   ],
+   "list": "strongest_records",
+   "original": "02582",
+   "same_sorted_content": true
+  }
+ ],
+ "task": "D27-04"
+}

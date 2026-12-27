@@ -1,0 +1,443 @@
+{
+ "exit_rule": "1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0",
+ "files": 133,
+ "modules": {
+  "experiments/claude_a27_07_isolated.py": "2c14cdd71dfc531a7a0bf75ac74e8c207707349639387ad764a2582c3e92e2cb",
+  "experiments/claude_b27_08_record.py": "2c2e375faa1c0ce74be96a79e1afb4dc51fda2fe5e8f27509d4fd285bf1630d5",
+  "experiments/claude_c27_01_reader.py": "8b84e78719bbcd7c310a69b7510adeaad2f99aca5854f2d23f7c0a6374b70cf1"
+ },
+ "objects": {
+  "blob": 13,
+  "commit": 8,
+  "tree": 32
+ },
+ "results": {
+  "all four": {
+   "C27-02 --check": {
+    "exit": 1,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: missing input | raw exit 2",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "   missing: history 13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl",
+     "   L26-06 report --check: exit 1",
+     "   A27-01 saved record: exit 2 outputs differ: report.csv, report.json",
+     "   B27-02 named comparisons: exit 2 outputs differ: checks.csv, claims.csv, prerequisites.json",
+     "   A27-03 linked tables: exit 2 outputs differ: tables.csv, findings.json",
+     "   B27-01 portable links: exit 2 outputs differ: links.csv, files.csv, summary.json",
+     "   A27-05 exits: exit 1 TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json",
+     "   A27-06 union: exit 1 TRACEBACK outputs differ: union.csv, counts.json, controls.json",
+     "   B27-03 corrected ledger: exit 1 TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv",
+     "B27-04 mixed outcomes: missing input | raw exit 1, traceback",
+     "   output positions.csv: not rebuilt",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-05 classes and receipts: internal failure, missing input | killed (time limit 0.05 s)",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-06 receipt requirements: missing input | raw exit 1, traceback",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-08 record: disagreement, internal failure, missing input | 1 rows differs from the committed record; 6 rows not reproduced (B27-04 mixed outcomes: missing input); 7 rows not reproduced (B27-05 classes and receipts: internal failure, missing input); 6 rows not reproduced (B27-06 receipt requirements: missing input); 22 rows not reproduced (B27-07 combined check: missing input)",
+     "   differs from the committed record: timed originals with mixed outcomes <- experiments/results/b27-04-mixed/summary.json",
+     "missing input: B27-07 combined check, B27-04 mixed outcomes, B27-05 classes and receipts, B27-06 receipt requirements, B27-08 record",
+     "disagreement: B27-08 record",
+     "internal failure: B27-05 classes and receipts, B27-08 record",
+     "exit 1 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [
+    "i26-01 positions.csv missing",
+    "historical blob missing (13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl)",
+    "b27-04-mixed/summary.json: mixed total 12 -> 13, SAT 7 -> 8",
+    "B27-05 killed by a 0.05 s time limit"
+   ],
+   "files": 132,
+   "head_resolves": false,
+   "objects": 52
+  },
+  "child fails": {
+   "C27-02 --check": {
+    "exit": 1,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: ok | raw exit 0",
+     "   L26-06 report --check: exit 0",
+     "   A27-01 saved record: exit 0 outputs identical",
+     "   B27-02 named comparisons: exit 0 outputs identical",
+     "   A27-03 linked tables: exit 0 outputs identical",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 0 outputs identical",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 0 outputs identical",
+     "B27-04 mixed outcomes: ok | raw exit 0",
+     "B27-05 classes and receipts: internal failure | killed (time limit 0.05 s)",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "B27-06 receipt requirements: ok | raw exit 0",
+     "B27-08 record: internal failure | 35 rows identical; 7 rows not reproduced (B27-05 classes and receipts: internal failure)",
+     "missing input: none",
+     "disagreement: none",
+     "internal failure: B27-05 classes and receipts, B27-08 record",
+     "exit 1 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [
+    "B27-05 killed by a 0.05 s time limit"
+   ],
+   "files": 133,
+   "head_resolves": false,
+   "objects": 53
+  },
+  "complete": {
+   "C27-01 --check": {
+    "exit": 0,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: ok (exit 0)",
+     "   L26-06 report --check: exit 0",
+     "   A27-01 saved record: exit 0 outputs identical",
+     "   B27-02 named comparisons: exit 0 outputs identical",
+     "   A27-03 linked tables: exit 0 outputs identical",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 0 outputs identical",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 0 outputs identical",
+     "B27-04 mixed outcomes: ok (exit 0; positions.csv identical; originals.csv identical; summary.json identical)",
+     "B27-05 classes and receipts: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-06 receipt requirements: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-08 record: ok (42 rows identical)"
+    ],
+    "traceback": false
+   },
+   "C27-02 --check": {
+    "exit": 0,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: ok | raw exit 0",
+     "   L26-06 report --check: exit 0",
+     "   A27-01 saved record: exit 0 outputs identical",
+     "   B27-02 named comparisons: exit 0 outputs identical",
+     "   A27-03 linked tables: exit 0 outputs identical",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 0 outputs identical",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 0 outputs identical",
+     "B27-04 mixed outcomes: ok | raw exit 0",
+     "B27-05 classes and receipts: ok | raw exit 0",
+     "B27-06 receipt requirements: ok | raw exit 0",
+     "B27-08 record: ok | 42 rows identical",
+     "missing input: none",
+     "disagreement: none",
+     "internal failure: none",
+     "exit 0 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [],
+   "files": 133,
+   "head_resolves": false,
+   "objects": 53
+  },
+  "historical blob missing": {
+   "C27-01 --check": {
+    "exit": 2,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: unavailable (exit 2)",
+     "   L26-06 report --check: exit 1",
+     "   A27-01 saved record: exit 2 outputs differ: report.csv, report.json",
+     "   B27-02 named comparisons: exit 2 outputs differ: checks.csv, claims.csv, prerequisites.json",
+     "   A27-03 linked tables: exit 2 outputs differ: tables.csv, findings.json",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 1 TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 1 TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv",
+     "B27-04 mixed outcomes: ok (exit 0; positions.csv identical; originals.csv identical; summary.json identical)",
+     "B27-05 classes and receipts: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-06 receipt requirements: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-08 record: ok (42 rows identical)"
+    ],
+    "traceback": false
+   },
+   "C27-02 --check": {
+    "exit": 2,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: missing input | raw exit 2",
+     "   missing: history 13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl",
+     "   L26-06 report --check: exit 1",
+     "   A27-01 saved record: exit 2 outputs differ: report.csv, report.json",
+     "   B27-02 named comparisons: exit 2 outputs differ: checks.csv, claims.csv, prerequisites.json",
+     "   A27-03 linked tables: exit 2 outputs differ: tables.csv, findings.json",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 1 TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 1 TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv",
+     "B27-04 mixed outcomes: ok | raw exit 0",
+     "B27-05 classes and receipts: ok | raw exit 0",
+     "B27-06 receipt requirements: ok | raw exit 0",
+     "B27-08 record: missing input | 20 rows identical; 22 rows not reproduced (B27-07 combined check: missing input)",
+     "missing input: B27-07 combined check, B27-08 record",
+     "disagreement: none",
+     "internal failure: none",
+     "exit 2 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [
+    "historical blob missing (13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl)"
+   ],
+   "files": 133,
+   "head_resolves": false,
+   "objects": 52
+  },
+  "positions and blob missing": {
+   "C27-01 --check": {
+    "exit": 2,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: unavailable (exit 2)",
+     "   L26-06 report --check: exit 1",
+     "   A27-01 saved record: exit 2 outputs differ: report.csv, report.json",
+     "   B27-02 named comparisons: exit 2 outputs differ: checks.csv, claims.csv, prerequisites.json",
+     "   A27-03 linked tables: exit 2 outputs differ: tables.csv, findings.json",
+     "   B27-01 portable links: exit 2 outputs differ: links.csv, files.csv, summary.json",
+     "   A27-05 exits: exit 1 TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json",
+     "   A27-06 union: exit 1 TRACEBACK outputs differ: union.csv, counts.json, controls.json",
+     "   B27-03 corrected ledger: exit 1 TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv",
+     "B27-04 mixed outcomes: failed (exit 1, traceback; positions.csv differs; originals.csv differs; summary.json differs)",
+     "B27-05 classes and receipts: failed (exit 1, traceback; originals.csv differs; summary.json differs; controls.json differs)",
+     "B27-06 receipt requirements: failed (exit 1, traceback; originals.csv differs; summary.json differs; controls.json differs)",
+     "B27-08 record: ok (42 rows identical)"
+    ],
+    "traceback": false
+   },
+   "C27-02 --check": {
+    "exit": 2,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: missing input | raw exit 2",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "   missing: history 13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl",
+     "   L26-06 report --check: exit 1",
+     "   A27-01 saved record: exit 2 outputs differ: report.csv, report.json",
+     "   B27-02 named comparisons: exit 2 outputs differ: checks.csv, claims.csv, prerequisites.json",
+     "   A27-03 linked tables: exit 2 outputs differ: tables.csv, findings.json",
+     "   B27-01 portable links: exit 2 outputs differ: links.csv, files.csv, summary.json",
+     "   A27-05 exits: exit 1 TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json",
+     "   A27-06 union: exit 1 TRACEBACK outputs differ: union.csv, counts.json, controls.json",
+     "   B27-03 corrected ledger: exit 1 TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv",
+     "B27-04 mixed outcomes: missing input | raw exit 1, traceback",
+     "   output positions.csv: not rebuilt",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-05 classes and receipts: missing input | raw exit 1, traceback",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-06 receipt requirements: missing input | raw exit 1, traceback",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-08 record: missing input | 7 rows not reproduced (B27-04 mixed outcomes: missing input); 7 rows not reproduced (B27-05 classes and receipts: missing input); 6 rows not reproduced (B27-06 receipt requirements: missing input); 22 rows not reproduced (B27-07 combined check: missing input)",
+     "missing input: B27-07 combined check, B27-04 mixed outcomes, B27-05 classes and receipts, B27-06 receipt requirements, B27-08 record",
+     "disagreement: none",
+     "internal failure: none",
+     "exit 2 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [
+    "i26-01 positions.csv missing",
+    "historical blob missing (13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl)"
+   ],
+   "files": 132,
+   "head_resolves": false,
+   "objects": 52
+  },
+  "positions missing": {
+   "C27-01 --check": {
+    "exit": 2,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: unavailable (exit 2)",
+     "   L26-06 report --check: exit 1",
+     "   A27-01 saved record: exit 2 outputs differ: report.csv, report.json",
+     "   B27-02 named comparisons: exit 2 outputs differ: checks.csv, claims.csv, prerequisites.json",
+     "   A27-03 linked tables: exit 2 outputs differ: tables.csv, findings.json",
+     "   B27-01 portable links: exit 2 outputs differ: links.csv, files.csv, summary.json",
+     "   A27-05 exits: exit 1 TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json",
+     "   A27-06 union: exit 1 TRACEBACK outputs differ: union.csv, counts.json, controls.json",
+     "   B27-03 corrected ledger: exit 1 TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv",
+     "B27-04 mixed outcomes: failed (exit 1, traceback; positions.csv differs; originals.csv differs; summary.json differs)",
+     "B27-05 classes and receipts: failed (exit 1, traceback; originals.csv differs; summary.json differs; controls.json differs)",
+     "B27-06 receipt requirements: failed (exit 1, traceback; originals.csv differs; summary.json differs; controls.json differs)",
+     "B27-08 record: ok (42 rows identical)"
+    ],
+    "traceback": false
+   },
+   "C27-02 --check": {
+    "exit": 2,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: missing input | raw exit 2",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "   L26-06 report --check: exit 1",
+     "   A27-01 saved record: exit 2 outputs differ: report.csv, report.json",
+     "   B27-02 named comparisons: exit 2 outputs differ: checks.csv, claims.csv, prerequisites.json",
+     "   A27-03 linked tables: exit 2 outputs differ: tables.csv, findings.json",
+     "   B27-01 portable links: exit 2 outputs differ: links.csv, files.csv, summary.json",
+     "   A27-05 exits: exit 1 TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json",
+     "   A27-06 union: exit 1 TRACEBACK outputs differ: union.csv, counts.json, controls.json",
+     "   B27-03 corrected ledger: exit 1 TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv",
+     "B27-04 mixed outcomes: missing input | raw exit 1, traceback",
+     "   output positions.csv: not rebuilt",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-05 classes and receipts: missing input | raw exit 1, traceback",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-06 receipt requirements: missing input | raw exit 1, traceback",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "   missing: experiments/results/i26-01-log-sections/positions.csv",
+     "B27-08 record: missing input | 7 rows not reproduced (B27-04 mixed outcomes: missing input); 7 rows not reproduced (B27-05 classes and receipts: missing input); 6 rows not reproduced (B27-06 receipt requirements: missing input); 22 rows not reproduced (B27-07 combined check: missing input)",
+     "missing input: B27-07 combined check, B27-04 mixed outcomes, B27-05 classes and receipts, B27-06 receipt requirements, B27-08 record",
+     "disagreement: none",
+     "internal failure: none",
+     "exit 2 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [
+    "i26-01 positions.csv missing"
+   ],
+   "files": 132,
+   "head_resolves": false,
+   "objects": 53
+  },
+  "total altered": {
+   "C27-01 --check": {
+    "exit": 1,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: ok (exit 0)",
+     "   L26-06 report --check: exit 0",
+     "   A27-01 saved record: exit 0 outputs identical",
+     "   B27-02 named comparisons: exit 0 outputs identical",
+     "   A27-03 linked tables: exit 0 outputs identical",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 0 outputs identical",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 0 outputs identical",
+     "B27-04 mixed outcomes: differs (exit 0; positions.csv identical; originals.csv identical; summary.json differs)",
+     "B27-05 classes and receipts: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-06 receipt requirements: ok (exit 0; originals.csv identical; summary.json identical; controls.json identical)",
+     "B27-08 record: differs (1 rows differs, 41 rows identical)",
+     "   differs: timed originals with mixed outcomes <- experiments/results/b27-04-mixed/summary.json committed row differs"
+    ],
+    "traceback": false
+   },
+   "C27-02 --check": {
+    "exit": 1,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: ok | raw exit 0",
+     "   L26-06 report --check: exit 0",
+     "   A27-01 saved record: exit 0 outputs identical",
+     "   B27-02 named comparisons: exit 0 outputs identical",
+     "   A27-03 linked tables: exit 0 outputs identical",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 0 outputs identical",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 0 outputs identical",
+     "B27-04 mixed outcomes: disagreement | raw exit 0",
+     "   output summary.json: differs",
+     "B27-05 classes and receipts: ok | raw exit 0",
+     "B27-06 receipt requirements: ok | raw exit 0",
+     "B27-08 record: disagreement | 1 rows differs from the committed record; 35 rows identical; 6 rows not reproduced (B27-04 mixed outcomes: disagreement)",
+     "   differs from the committed record: timed originals with mixed outcomes <- experiments/results/b27-04-mixed/summary.json",
+     "missing input: none",
+     "disagreement: B27-04 mixed outcomes, B27-08 record",
+     "internal failure: none",
+     "exit 1 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [
+    "b27-04-mixed/summary.json: mixed total 12 -> 13, SAT 7 -> 8"
+   ],
+   "files": 133,
+   "head_resolves": false,
+   "objects": 53
+  },
+  "total altered and child fails": {
+   "C27-02 --check": {
+    "exit": 1,
+    "input_tree_preserved": true,
+    "stderr_empty": true,
+    "stdout": [
+     "B27-07 combined check: ok | raw exit 0",
+     "   L26-06 report --check: exit 0",
+     "   A27-01 saved record: exit 0 outputs identical",
+     "   B27-02 named comparisons: exit 0 outputs identical",
+     "   A27-03 linked tables: exit 0 outputs identical",
+     "   B27-01 portable links: exit 0 outputs identical",
+     "   A27-05 exits: exit 0 outputs identical",
+     "   A27-06 union: exit 0 outputs identical",
+     "   B27-03 corrected ledger: exit 0 outputs identical",
+     "B27-04 mixed outcomes: disagreement | raw exit 0",
+     "   output summary.json: differs",
+     "B27-05 classes and receipts: internal failure | killed (time limit 0.05 s)",
+     "   output originals.csv: not rebuilt",
+     "   output summary.json: not rebuilt",
+     "   output controls.json: not rebuilt",
+     "B27-06 receipt requirements: ok | raw exit 0",
+     "B27-08 record: disagreement, internal failure | 1 rows differs from the committed record; 28 rows identical; 6 rows not reproduced (B27-04 mixed outcomes: disagreement); 7 rows not reproduced (B27-05 classes and receipts: internal failure)",
+     "   differs from the committed record: timed originals with mixed outcomes <- experiments/results/b27-04-mixed/summary.json",
+     "missing input: none",
+     "disagreement: B27-04 mixed outcomes, B27-08 record",
+     "internal failure: B27-05 classes and receipts, B27-08 record",
+     "exit 1 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)"
+    ],
+    "traceback": false
+   },
+   "edits": [
+    "b27-04-mixed/summary.json: mixed total 12 -> 13, SAT 7 -> 8",
+    "B27-05 killed by a 0.05 s time limit"
+   ],
+   "files": 133,
+   "head_resolves": false,
+   "objects": 53
+  }
+ },
+ "task": "C27-02"
+}

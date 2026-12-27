@@ -1,0 +1,196 @@
+{
+ "modules": {
+  "experiments/claude_a27_01_record.py": "cf69aa02431e008d9f67b4a32eabf9e9e8cd88f923933f5e8ef154c92d6b4bee",
+  "experiments/claude_a27_03_tables.py": "2096bd987f780be04b826dfd16d173e6d8295873eef01bead595660603110acf",
+  "experiments/claude_a27_05_exits.py": "ab595441378f45d6333a38210df0a04e2fd9388bcc4ee036bb2e58846ebc714c",
+  "experiments/claude_a27_06_union.py": "2f3b2f316021afd52843a39e8cc0e966dcf554d0319ce067bd52a563a5ff2436",
+  "experiments/claude_a27_07_isolated.py": "2c14cdd71dfc531a7a0bf75ac74e8c207707349639387ad764a2582c3e92e2cb",
+  "experiments/claude_b27_01_links.py": "d05bec57e3d9978e6dad619e9c74e4d5bbdf7b436f2b6e9a9b3865162cdfc885",
+  "experiments/claude_b27_02_names.py": "b0d5f2b96e305c2fbccb11a1c4746d9b5ca778b4623c68a6737ee347f38834d6",
+  "experiments/claude_b27_03_ledger.py": "fa0b9f42fb45dc4e54a45b6669234726ecd01361ddedf4e18f50817319a0d4fa",
+  "experiments/claude_l26_04_replay_scope.py": "2d51289d603dd8d822e1473aba60bee0247633982a0f68f5c49c8c97aee1467d",
+  "experiments/claude_l26_06_report.py": "29b38c47823b19915f65f40fab0faebd95625694c61643866605b56bce0aea82"
+ },
+ "review_control": {
+  "command": "python3 -B experiments/results/cnf-opus-dec27-early-review/history.py",
+  "exit": 0,
+  "history_json_sha256": "130263573787b57a20d1dec37d7602114b8ee841df6e84d40f2309d03a471b51",
+  "history_py_sha256": "cf0eab12083656ae3e2a8a8b9b0188f99543d1c47e31de9cc0d63fa039aa9e39",
+  "identical_to_history_json": true
+ },
+ "scenarios": {
+  "absent table": {
+   "checks": {
+    "A27-01 saved record": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "A27-03 linked tables": {
+     "exit": 2,
+     "said": "outputs differ: tables.csv, findings.json"
+    },
+    "A27-05 exits": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "A27-06 union": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-01 portable links": {
+     "exit": 2,
+     "said": "outputs differ: links.csv, files.csv, summary.json"
+    },
+    "B27-02 named comparisons": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-03 corrected ledger": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "L26-06 report --check": {
+     "exit": 0,
+     "said": ""
+    }
+   },
+   "edit": "experiments/results/l26-03-exclusions/memberships.csv removed",
+   "exit": 2,
+   "files": 113,
+   "head_resolves": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "traceback": false
+  },
+  "all declared": {
+   "checks": {
+    "A27-01 saved record": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "A27-03 linked tables": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "A27-05 exits": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "A27-06 union": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-01 portable links": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-02 named comparisons": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-03 corrected ledger": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "L26-06 report --check": {
+     "exit": 0,
+     "said": ""
+    }
+   },
+   "edit": "none",
+   "exit": 0,
+   "files": 114,
+   "head_resolves": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "traceback": false
+  },
+  "changed table": {
+   "checks": {
+    "A27-01 saved record": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "A27-03 linked tables": {
+     "exit": 1,
+     "said": "outputs differ: tables.csv, findings.json"
+    },
+    "A27-05 exits": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "A27-06 union": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-01 portable links": {
+     "exit": 1,
+     "said": "outputs differ: files.csv, summary.json"
+    },
+    "B27-02 named comparisons": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-03 corrected ledger": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "L26-06 report --check": {
+     "exit": 0,
+     "said": ""
+    }
+   },
+   "edit": "experiments/results/l26-03-exclusions/overruns.csv: sum 12.156 -> 12.157",
+   "exit": 1,
+   "files": 114,
+   "head_resolves": false,
+   "input_tree_preserved": true,
+   "objects": 53,
+   "traceback": false
+  },
+  "missing historical blob": {
+   "checks": {
+    "A27-01 saved record": {
+     "exit": 2,
+     "said": "outputs differ: report.csv, report.json"
+    },
+    "A27-03 linked tables": {
+     "exit": 2,
+     "said": "outputs differ: tables.csv, findings.json"
+    },
+    "A27-05 exits": {
+     "exit": 1,
+     "said": "TRACEBACK outputs differ: exits.csv, unmatched.csv, summary.json, controls.json"
+    },
+    "A27-06 union": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-01 portable links": {
+     "exit": 0,
+     "said": "outputs identical"
+    },
+    "B27-02 named comparisons": {
+     "exit": 2,
+     "said": "outputs differ: checks.csv, claims.csv, prerequisites.json"
+    },
+    "B27-03 corrected ledger": {
+     "exit": 1,
+     "said": "TRACEBACK outputs differ: ledger.csv, ledger.json, exits.csv"
+    },
+    "L26-06 report --check": {
+     "exit": 1,
+     "said": ""
+    }
+   },
+   "edit": "blob of 13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl (a1313cf227b0e98b619e36e5bfa8f069ac72b04e) left out",
+   "exit": 2,
+   "files": 114,
+   "head_resolves": false,
+   "input_tree_preserved": true,
+   "objects": 52,
+   "traceback": false
+  }
+ },
+ "task": "B27-07"
+}

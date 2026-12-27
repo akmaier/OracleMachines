@@ -1,0 +1,654 @@
+{
+  "added_proof_blocks": 0,
+  "added_subsections": 1,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "audit": {
+      "changes": {
+        "equals I26-07 coverage.csv": 10,
+        "not recounted": 8,
+        "recounted, equal": 5
+      },
+      "checked_positions": 260,
+      "comparison_kinds": {
+        "copied": {
+          "SAT": 2,
+          "UNSAT": 2,
+          "total": 4
+        },
+        "missing": {
+          "SAT": 114,
+          "UNSAT": 85,
+          "total": 199
+        },
+        "paired": {
+          "SAT": 3,
+          "total": 3
+        },
+        "unpaired": {
+          "SAT": 4,
+          "UNSAT": 5,
+          "total": 9
+        }
+      },
+      "exclusions": {
+        "SAT": 46,
+        "UNSAT": 51,
+        "total": 97
+      },
+      "first_qualifying_elsewhere": [
+        "02582",
+        "a2e7b37318bada8d"
+      ],
+      "inherited_reasons": 7,
+      "ledger": 42,
+      "movable_first_strongest": 209,
+      "overlap": 3,
+      "pair_sides": 120,
+      "pooled_single_without_comparator": {
+        "SAT": 114,
+        "UNSAT": 85,
+        "total": 199
+      },
+      "raw_reasons": 100,
+      "same_content_only": [
+        "02582",
+        "02830"
+      ],
+      "selected": 215,
+      "serial": 16,
+      "statuses": {
+        "partly inherited": 3,
+        "recounted": 39
+      },
+      "unchecked_labels": {
+        "SAT": 8,
+        "UNSAT": 14
+      },
+      "union": 332
+    },
+    "byte_identical": 32,
+    "checked": 32,
+    "fields": {
+      "cases": {
+        "absent_source": {
+          "exit": 1,
+          "files": 157,
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "   L26-06 report --check: exit 0",
+            "   A27-01 saved record: exit 0 outputs identical",
+            "   B27-02 named comparisons: exit 0 outputs identical",
+            "   A27-03 linked tables: exit 0 outputs identical",
+            "   B27-01 portable links: exit 0 outputs identical",
+            "   A27-05 exits: exit 0 outputs identical",
+            "   A27-06 union: exit 0 outputs identical",
+            "   B27-03 corrected ledger: exit 0 outputs identical",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: ok | raw exit 0",
+            "B27-08 record: ok | 42 rows identical",
+            "missing input: none",
+            "disagreement: none",
+            "internal failure: none",
+            "exit 0 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 0",
+            "C27-03 trace: ok | exit 0 | outputs identical",
+            "combined: exit 0 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: missing input | exit 0 | outputs differ: summary.json",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+            "compact report: disagreement | 30 of 38 numbers and 68 of 90 fields usable | saved C27-08 report.md differs | saved report.json differs",
+            "   arm_dropped_failure.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   arm_dropped_failure.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   arm_dropped_failure.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   arm_sensitive.value: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   elsewhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   elsewhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   elsewhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   selected_no_arm.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   selected_no_arm.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   selected_no_arm.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "missing input: C27-04 selected group",
+            "structural error: none",
+            "disagreement: compact report",
+            "failure: none",
+            "D27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 2
+        },
+        "absent_source_and_changed_report": {
+          "exit": 1,
+          "files": 157,
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "   L26-06 report --check: exit 0",
+            "   A27-01 saved record: exit 0 outputs identical",
+            "   B27-02 named comparisons: exit 0 outputs identical",
+            "   A27-03 linked tables: exit 0 outputs identical",
+            "   B27-01 portable links: exit 0 outputs identical",
+            "   A27-05 exits: exit 0 outputs identical",
+            "   A27-06 union: exit 0 outputs identical",
+            "   B27-03 corrected ledger: exit 0 outputs identical",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: ok | raw exit 0",
+            "B27-08 record: ok | 42 rows identical",
+            "missing input: none",
+            "disagreement: none",
+            "internal failure: none",
+            "exit 0 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 0",
+            "C27-03 trace: ok | exit 0 | outputs identical",
+            "combined: exit 0 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: missing input | exit 0 | outputs differ: summary.json",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+            "compact report: disagreement | 30 of 38 numbers and 68 of 90 fields usable | saved C27-08 report.md differs | saved report.json differs",
+            "   arm_dropped_failure.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   arm_dropped_failure.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   arm_dropped_failure.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   arm_sensitive.value: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   elsewhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   elsewhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   elsewhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   one_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   repeats_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   selected_no_arm.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   selected_no_arm.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "   selected_no_arm.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+            "missing input: C27-04 selected group",
+            "structural error: none",
+            "disagreement: compact report",
+            "failure: none",
+            "D27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 1
+        },
+        "complete": {
+          "exit": 0,
+          "files": 158,
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "   L26-06 report --check: exit 0",
+            "   A27-01 saved record: exit 0 outputs identical",
+            "   B27-02 named comparisons: exit 0 outputs identical",
+            "   A27-03 linked tables: exit 0 outputs identical",
+            "   B27-01 portable links: exit 0 outputs identical",
+            "   A27-05 exits: exit 0 outputs identical",
+            "   A27-06 union: exit 0 outputs identical",
+            "   B27-03 corrected ledger: exit 0 outputs identical",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: ok | raw exit 0",
+            "B27-08 record: ok | 42 rows identical",
+            "missing input: none",
+            "disagreement: none",
+            "internal failure: none",
+            "exit 0 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 0",
+            "C27-03 trace: ok | exit 0 | outputs identical",
+            "combined: exit 0 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: ok | exit 0 | outputs identical",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+            "compact report: ok | 38 of 38 numbers and 90 of 90 fields usable | saved C27-08 report.md identical | saved report.json identical",
+            "missing input: none",
+            "structural error: none",
+            "disagreement: none",
+            "failure: none",
+            "D27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 0
+        },
+        "missing_total": {
+          "exit": 1,
+          "files": 158,
+          "lines": [
+            "B27-07 combined check: ok | raw exit 0",
+            "   L26-06 report --check: exit 0",
+            "   A27-01 saved record: exit 0 outputs identical",
+            "   B27-02 named comparisons: exit 0 outputs identical",
+            "   A27-03 linked tables: exit 0 outputs identical",
+            "   B27-01 portable links: exit 0 outputs identical",
+            "   A27-05 exits: exit 0 outputs identical",
+            "   A27-06 union: exit 0 outputs identical",
+            "   B27-03 corrected ledger: exit 0 outputs identical",
+            "B27-04 mixed outcomes: ok | raw exit 0",
+            "B27-05 classes and receipts: ok | raw exit 0",
+            "B27-06 receipt requirements: disagreement | raw exit 0",
+            "   output summary.json: differs",
+            "B27-08 record: disagreement | 36 rows identical; 1 rows key does not resolve; 5 rows not reproduced (B27-06 receipt requirements: disagreement)",
+            "   key does not resolve: R3 a receipt on the selected call <- experiments/results/b27-06-receipts/summary.json",
+            "missing input: none",
+            "disagreement: B27-06 receipt requirements, B27-08 record",
+            "internal failure: none",
+            "exit 1 (1 if any disagreement or internal failure; otherwise 2 if any missing input; otherwise 0)",
+            "C27-02 reader: exit 1",
+            "C27-03 trace: disagreement | exit 1 | outputs differ: rows.csv, summary.json, controls.json",
+            "combined: exit 1 (1 if either reports a disagreement or failure; otherwise 2 if either reports missing input; otherwise 0)",
+            "C27-04 selected group: ok | exit 0 | outputs identical",
+            "C27-05 record lists: ok | exit 0 | outputs identical",
+            "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+            "compact report: structural error | 37 of 38 numbers and 89 of 90 fields usable | saved C27-08 report.md differs | saved report.json differs",
+            "   same_call.total: missing key (structural error) | experiments/results/b27-06-receipts/summary.json levels[2].kept.total absent",
+            "missing input: none",
+            "structural error: compact report",
+            "disagreement: C27-07 combined reader",
+            "failure: none",
+            "D27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 1
+        }
+      },
+      "historical_objects": {
+        "blob": 13,
+        "commit": 8,
+        "tree": 32
+      },
+      "saved_edit_visible": false,
+      "traced_references": 14,
+      "working_bytes": 4501240
+    },
+    "history": {
+      "cases": {
+        "absent_input": {
+          "detected": true,
+          "exit": 2,
+          "files": 51,
+          "lines": [
+            "D27-03 joins: ok | exit 0 | outputs identical",
+            "D27-04 lists: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+            "D27-05 calls: ok | exit 0 | outputs identical",
+            "D27-06 origins: ok | exit 0 | outputs identical",
+            "D27-08 record: ok | record, ties and summary identical",
+            "missing input: D27-04 lists",
+            "disagreement: none",
+            "failure: none",
+            "D27-08 final status: exit 2 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 2
+        },
+        "both_tables": {
+          "detected": false,
+          "exit": 0,
+          "files": 52,
+          "lines": [
+            "D27-03 joins: ok | exit 0 | outputs identical",
+            "D27-04 lists: ok | exit 0 | outputs identical",
+            "D27-05 calls: ok | exit 0 | outputs identical",
+            "D27-06 origins: ok | exit 0 | outputs identical",
+            "D27-08 record: ok | record, ties and summary identical",
+            "missing input: none",
+            "disagreement: none",
+            "failure: none",
+            "D27-08 final status: exit 0 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 1
+        },
+        "complete": {
+          "detected": true,
+          "exit": 0,
+          "files": 52,
+          "lines": [
+            "D27-03 joins: ok | exit 0 | outputs identical",
+            "D27-04 lists: ok | exit 0 | outputs identical",
+            "D27-05 calls: ok | exit 0 | outputs identical",
+            "D27-06 origins: ok | exit 0 | outputs identical",
+            "D27-08 record: ok | record, ties and summary identical",
+            "missing input: none",
+            "disagreement: none",
+            "failure: none",
+            "D27-08 final status: exit 0 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 0
+        },
+        "earlier_recount_only": {
+          "detected": false,
+          "exit": 0,
+          "files": 52,
+          "lines": [
+            "D27-03 joins: ok | exit 0 | outputs identical",
+            "D27-04 lists: ok | exit 0 | outputs identical",
+            "D27-05 calls: ok | exit 0 | outputs identical",
+            "D27-06 origins: ok | exit 0 | outputs identical",
+            "D27-08 record: ok | record, ties and summary identical",
+            "missing input: none",
+            "disagreement: none",
+            "failure: none",
+            "D27-08 final status: exit 0 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 1
+        },
+        "record_only": {
+          "detected": true,
+          "exit": 1,
+          "files": 52,
+          "lines": [
+            "D27-03 joins: ok | exit 0 | outputs identical",
+            "D27-04 lists: ok | exit 0 | outputs identical",
+            "D27-05 calls: ok | exit 0 | outputs identical",
+            "D27-06 origins: ok | exit 0 | outputs identical",
+            "D27-08 record: disagreement | differs: record.csv",
+            "missing input: none",
+            "disagreement: D27-08 record",
+            "failure: none",
+            "D27-08 final status: exit 1 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 1
+        },
+        "trace_only": {
+          "detected": true,
+          "exit": 1,
+          "files": 52,
+          "lines": [
+            "D27-03 joins: ok | exit 0 | outputs identical",
+            "D27-04 lists: ok | exit 0 | outputs identical",
+            "D27-05 calls: ok | exit 0 | outputs identical",
+            "D27-06 origins: ok | exit 0 | outputs identical",
+            "D27-08 record: disagreement | differs: record.csv",
+            "missing input: none",
+            "disagreement: D27-08 record",
+            "failure: none",
+            "D27-08 final status: exit 1 (1 if any disagreement or failure; otherwise 2 if any missing input; otherwise 0)"
+          ],
+          "required": 1
+        }
+      },
+      "historical_objects": {
+        "blob": 9,
+        "commit": 9,
+        "tree": 36
+      },
+      "traced_references": 9,
+      "working_bytes": 1714787
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/cnf-opus-dec27-afternoon-review/audit.json",
+      "sha256": "8415234a3a6041d712cfa86fad1b5a1670b4f69229c7e68fd0fb803b9fb02064"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-afternoon-review/audit.py",
+      "sha256": "63dec631ab6361e09d417802f66108e35e9c8d6ea4675863514b68e9079e56ff"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-afternoon-review/fields.json",
+      "sha256": "0e1df77b6aa9db1437c0497b1e58820b4539cf59d5e5571f0eb674188dfd7907"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-afternoon-review/fields.py",
+      "sha256": "5b1e2927e5c03959dbfe711a5749cc02923f224ddd053e8f832d9f3361ece195"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-afternoon-review/history.json",
+      "sha256": "9caa4e3c757097b262636b4f4ee88f0c1edb143be7c1b6d4cf9b459a008367df"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-afternoon-review/history.py",
+      "sha256": "11491eb2fe2ddf6548565d48b89ec8a801a4abc26517f4e4875019c37a597867"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-afternoon-review.md",
+      "sha256": "dfbd0b7054a7547b9adbb96c8f499eb03f280bdeaf2471a760bf2ccbac5e83fb"
+    },
+    {
+      "path": "experiments/results/d27-01-fields/controls.json",
+      "sha256": "b83a4e39fb1af451bbbd270781b3d963f7cac47f3ec98546ad2973ffdbc4e25d"
+    },
+    {
+      "path": "experiments/results/d27-01-fields/manifest.json",
+      "sha256": "6b7d0ebd9aa9869106441187abdfd6dc8a2c593b1417492050331c954671206c"
+    },
+    {
+      "path": "experiments/results/d27-01-fields/report.json",
+      "sha256": "7019bb09df90bc479691d95caf4c66ce0646b759ad7e06eb677758feafcd1c0c"
+    },
+    {
+      "path": "experiments/results/d27-02-types/copies.json",
+      "sha256": "c3689463d50affa5e3ddf603870cf2358b0ec57a1211a220bd96997369d8fff3"
+    },
+    {
+      "path": "experiments/results/d27-02-types/fields.json",
+      "sha256": "3e193c6bd4835b05f92a00d5d3f99fb7528e69fc7d6fcc8660fdf8a2a801adaa"
+    },
+    {
+      "path": "experiments/results/d27-02-types/manifest.json",
+      "sha256": "61a012586e93eaa87d901fcd6ed29bb5f28f487fe73438a6f6bf89eb0037aeb0"
+    },
+    {
+      "path": "experiments/results/d27-02-types/report.json",
+      "sha256": "8697da57dbe042844843c9b9919a03d1bf77834c92e5678b3e2c7241e3dc8289"
+    },
+    {
+      "path": "experiments/results/d27-03-joins/controls.json",
+      "sha256": "1e681ddba97c1c042467891b8ac06354d1ac4a8134940c96b00e0094f26fd065"
+    },
+    {
+      "path": "experiments/results/d27-03-joins/exits.csv",
+      "sha256": "203ac8be40edc068f2b85c378f71a239e3ac90d984535ab099b9ebc6bbc2ced3"
+    },
+    {
+      "path": "experiments/results/d27-03-joins/joins.csv",
+      "sha256": "09ebc0a6667374bd3609a67e45a005b44d14ef98f45f0a63d53c4a7bebd74b0d"
+    },
+    {
+      "path": "experiments/results/d27-03-joins/summary.json",
+      "sha256": "fa24b9ca65c5e2f67b02eebc642d9d8a0cd53a51b88b6eef6f69f2e00c15a359"
+    },
+    {
+      "path": "experiments/results/d27-04-lists/controls.json",
+      "sha256": "07a7f2c4ca658e727ae7786926c56c8ab49984f8cd62c18c2b2049741e70e2cc"
+    },
+    {
+      "path": "experiments/results/d27-04-lists/originals.csv",
+      "sha256": "dfe817a91158fb06b00be3ac9739af770eb56a4e1d8273275f58becdb2e0101c"
+    },
+    {
+      "path": "experiments/results/d27-04-lists/summary.json",
+      "sha256": "26057526aedc55670b34ab16de8051cf9c8339870eb18b1f6ce1db6d338f0847"
+    },
+    {
+      "path": "experiments/results/d27-05-calls/calls.csv",
+      "sha256": "062f79a2a445f11e682c7afa46681317b2d374782c09bde03d68820bdb97874b"
+    },
+    {
+      "path": "experiments/results/d27-05-calls/summary.json",
+      "sha256": "43fd471993daa8923eb8341821074851db4bc8b4750c1412bab9600ceccc0f0a"
+    },
+    {
+      "path": "experiments/results/d27-05-calls/union.csv",
+      "sha256": "5c5961117ec06a9a8d29c117a2acb756a9f3f781121dedd8dd1fa889bf3b11ea"
+    },
+    {
+      "path": "experiments/results/d27-06-origins/changes.csv",
+      "sha256": "da0f0f6db01aecac8c8185943420b94ab593698d155f3de3230fef5ade7191a9"
+    },
+    {
+      "path": "experiments/results/d27-06-origins/memberships.csv",
+      "sha256": "f94307914b275d2ef0a1d1cac3f890f9b5bbdadc02d34dc3f54783eabc4c3ff9"
+    },
+    {
+      "path": "experiments/results/d27-06-origins/summary.json",
+      "sha256": "153deea883f02ec98a58b08260e505fc57bb2cb4bc3ff7fdda8535ddbe1d800a"
+    },
+    {
+      "path": "experiments/results/d27-06-origins/x251.csv",
+      "sha256": "c1a8f4a8e3f451b7a95f98535d4e40cc710f9af22ac789a04b60b1aec5292529"
+    },
+    {
+      "path": "experiments/results/d27-07-combined/cases.json",
+      "sha256": "f93ede5b7733e521ec29ca696c71fa0c14648db85d0c48b49fad1fa1b3c9c8e3"
+    },
+    {
+      "path": "experiments/results/d27-07-combined/minimal_failure.json",
+      "sha256": "32bb8a746f28cca7f996af0fc7a4df5da1abb4aa431e8c58d148cfaaa90031e9"
+    },
+    {
+      "path": "experiments/results/d27-08-record/examples.json",
+      "sha256": "4ad8958ba41d26d1be8622df27a7ff940ec13893b8c790ce94b30fcfcc79f03c"
+    },
+    {
+      "path": "experiments/results/d27-08-record/manifest.json",
+      "sha256": "6f0a0c1df97d690f0ded18eb72222e09962d60f51762cc6a3f5d8e77291545e3"
+    },
+    {
+      "path": "experiments/results/d27-08-record/record.csv",
+      "sha256": "6636883a561a55c436570515bfb5c62ed1a40584e1593774bb52960777951453"
+    },
+    {
+      "path": "experiments/results/d27-08-record/summary.json",
+      "sha256": "0f8cd38b14e02e0adb9ef97ec97cc427b5560c527a74f5df6693dcc33d5f3894"
+    },
+    {
+      "path": "experiments/results/d27-08-record/ties.json",
+      "sha256": "80c1f4876ea0fa66e1ae20802616b135a03e1bebf948c3cd91e752f232fdf04a"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/controls.json",
+      "sha256": "969979b525580716f82d166f216d67e4446bf3493432b899f4226af1e13ac81b"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/prose.csv",
+      "sha256": "bfd76be7f78fe3b44807cda7d9026fb500a36d6ba168ecba46a8ba9872209f00"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/rows.csv",
+      "sha256": "280d7d05b1f9286fe4562bf8bd2f40bdff702773ed65ba87237ec9494318ba3e"
+    },
+    {
+      "path": "experiments/results/c27-03-trace/summary.json",
+      "sha256": "ff238cc4fc4721de550aa7eef8e83c2b1a91b111ea3991582744adfe020f3d3b"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-01-fields.md",
+      "sha256": "6021f1721c351d36e62f08e4585b16f86f58cb430ddaf4f6d7b8724b9b01145b"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-02-types.md",
+      "sha256": "178a8c064e2f5737b644ffe4425398c9349bd008b6ac219ccddff2e9d15681a4"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-03-joins.md",
+      "sha256": "bee29c8577d051297c5c50d5ed96ee59f21c12768bb47b869b217632b45d79c8"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-04-lists.md",
+      "sha256": "82538d38dace2dfeb0643c3fd1ffad9a732005b34b0ce5cd5eeda07d4d7c588f"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-05-calls.md",
+      "sha256": "91d7117aa888639a3ce8a32d3644d9472548bae36339c710d3458ca09d0ad06d"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-06-origins.md",
+      "sha256": "549cb7525c5e04f80765c7150d11d81e5d41997b9dde0eb3e22a04b9ca3aaa4e"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-07-combined.md",
+      "sha256": "475b34a843981f95f0ee8fefc7896cdf8af91f608589f46cd75b7c058c62c443"
+    },
+    {
+      "path": "research/opus-results/2026-12-27-D27-08-record.md",
+      "sha256": "cd6256c4711985facfd6df1fc22c53dd42bc2254fc4b6955210b25c5ad4f9951"
+    },
+    {
+      "path": "experiments/claude_d27_01_fields.py",
+      "sha256": "2d93f1e636f7090db384a78e7789ae1f8f1464bc9a2eace76b4862ab94fad1ab"
+    },
+    {
+      "path": "experiments/claude_d27_02_types.py",
+      "sha256": "ead4a981bbdaa68af556a3a4bdc35d345fed091240fd0378b40fff6f2bb589ed"
+    },
+    {
+      "path": "experiments/claude_d27_03_joins.py",
+      "sha256": "17edc8224fc8dc8e8865ddef27e0a78dad384ea4d20a749b86b8ccea5f225f10"
+    },
+    {
+      "path": "experiments/claude_d27_04_lists.py",
+      "sha256": "8766d789d35dea7069f036e8b92010d454d557f794b7596084bd160bc701e3cf"
+    },
+    {
+      "path": "experiments/claude_d27_05_calls.py",
+      "sha256": "b9ad2d2c442c757ebf399d1c656957f690c656d03896fb122d150a074eacefdc"
+    },
+    {
+      "path": "experiments/claude_d27_06_origins.py",
+      "sha256": "9cad4c839f7eea8c071a282d605df2f4745258e94e64abb4983080c645be721e"
+    },
+    {
+      "path": "experiments/claude_d27_07_combined.py",
+      "sha256": "2d8fd5de7a311e21a279d7b4ea76afb228653158c81d38973b63029910a83152"
+    },
+    {
+      "path": "experiments/claude_d27_08_record.py",
+      "sha256": "8954416ac6a82259377c6f3cce06d7fd219ccf2d50b5b30a33461d68f3739438"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/audit.json",
+      "sha256": "55efa07b05ae36ce996d3b8871cd2ddfa836d59feb3bde655c5dd5599fa9b13c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/audit.py",
+      "sha256": "42acf89a2a78bd4b67b71a45160315df4ff97c480c43504ccc2b16a94523e828"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/history.json",
+      "sha256": "655e56256ac4a17af2ec337540e5ae14d4db692e64f39bdc92bf4d5d9c38d2a8"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec27-noon-review/history.py",
+      "sha256": "89bba1251298b46072e9fa9fa69f0ec657054182aaa68c5d67265d6443c558fe"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "Historical measurements only. A source omission can conceal a second edit. The ledger reader accepts a consistent wrong total in two saved tables. No matched speed comparison is available. Publication held before upload.",
+  "local_pdf_sha256": "bebfb2c936f56dfd559494f762cc3d7a38e1fade973ff4c35dee28d010f5dfe3",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "1ae9ea09bcb7b94a437cbbd37ffa3f431201933b5287ad0d31a3d17016c70e44"
+  },
+  "pages": 468,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "d667c5b8beada86ca4907f221560674f6643ad03",
+  "revised_subsections": [
+    "13.43 Which checks refer to the same call?",
+    "13.44 Which archived answers can we reproduce?"
+  ],
+  "total_proof_blocks": 109,
+  "visual_pages_inspected": [
+    1,
+    457,
+    458,
+    459,
+    460,
+    467,
+    468
+  ]
+}

@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{e707ce2e}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d667c5b8}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25429,12 +25429,17 @@ belongs to the former call and the exit to the latter.
 We therefore kept the log identity in the position key.
 Receipt coverage of the two clean exits over budget is unknown.
 
-Among the 215 selected calls, only three had an explicitly
-paired second arm. All three second arms timed out. The
-printed ten seconds in a
-timeout row is a placeholder. No paired row records a worker
-exit, so these observations cannot establish a speedup under
-a rule requiring exit records for both arms.
+What comparison is available for each selected call?
+The 199 pooled readings are exactly the originals with one
+observation and no comparison. Four serial readings carry
+copied values whose source calls we could not identify.
+Nine have another arm in the same log section without an
+explicit pairing. Only three of the 215 selected calls have
+an explicitly paired second arm. All three second arms timed
+out. The printed ten seconds in a timeout row is a placeholder.
+No paired row records a worker exit, so these observations
+cannot establish a speedup under a rule requiring exit
+records for both arms.
 
 \href{https://github.com/akmaier/OracleMachines/blob/fc946504/research/opus-results/2026-12-26-morning-review.md}{Review of the historical comparison.}
 \href{https://github.com/akmaier/OracleMachines/tree/fc946504/experiments/results/cnf-opus-dec26-morning-review}{Full row audit and reader checks.}
@@ -25447,6 +25452,12 @@ within budget and one timeout. Four have an overrun and a
 timeout. Both calls timed out in the other eleven. The 36 pairs
 on twelve AS9 inputs account for all 30 pairs with two completed
 calls and six more pairs with two timeouts.
+
+The 120 sides of those pairs overlap the 215 selected calls
+in three positions. All 16 serial calls already belong to
+the selection. We therefore count \(215+120-3=332\) distinct
+positions, of which 260 concern checked originals and 72
+concern AS9 inputs. None has a worker exit record.
 
 The closest completed sums on either side of the ten-second
 budget were 9.835 and 10.135 seconds. We checked the selected
@@ -25481,27 +25492,42 @@ fresh export. It detected the exchanged labels and rejected a
 total edited from 215 to 216, even when the subtotals agreed.
 
 The reader checks 74 linked files against a fixed inventory.
-All 42 ledger rows match their source records. The reader
-also recounts 34 of them from supporting tables. Thirteen
-rows leave the verdict split blank. Only three rows explicitly
-report zero in both columns. Even with the unit and verdict
-split included, five groups of rows have identical values.
-Their source keys distinguish the claims.
+All 42 ledger rows match their source records. We reproduced
+34 earlier recounts and added five, for a total of 39.
+Three rows still rely partly on earlier classifications,
+unverified labels or recorded corrections. For instance, the
+timing logs alone give 100 reasons for excluding 97 originals
+from the timed set. Three inputs each have an overrun and
+an unfinished call. Seven inherited classifications raise
+the count of reasons to 107 without adding any excluded input.
 
-We reproduced all 38 entries of the compact report with
-155 working files and 53 historical Git objects, without a
-current commit or index. Removing the saved receipt summary
-left 36 entries available. The reader marked both the count
-of 213 and the observed zero for clean exits on selected
-calls as unavailable. Exchanging the SAT and UNSAT counts
-at fixed total triggered a disagreement. Removing only the
-total field from an otherwise readable summary exposed a
-remaining limitation. The ledger detected the missing field,
-but the compact reader stopped before printing its final status.
+Five groups of ledger rows agree in unit, total and verdict
+split. Four also have identical members. The exception is a
+pair of rows with two UNSAT originals each. Only 02582 occurs
+in both. One row records a receipt from a different call with
+identical file contents. The other records whether the first
+qualifying entry differs from the selected call. Every selected
+call occurs somewhere in its qualifying list.
 
-\href{https://github.com/akmaier/OracleMachines/blob/e707ce2e/research/opus-results/2026-12-27-noon-review.md}{Review of call identity and evidence.}
-\href{https://github.com/akmaier/OracleMachines/tree/e707ce2e/experiments/results/cnf-opus-dec27-noon-review}{Independent recount and isolated replay.}
-\href{https://github.com/akmaier/OracleMachines/blob/e707ce2e/research/opus-results/2026-12-27-C27-08-report.md}{Compact report and reproduction command.}
+We tested the compact report separately in a copy with
+158 working files and 53 historical Git objects. Deleting a
+required total now leaves 89 of 90 fields usable. Removing a
+whole source table leaves 68 usable fields, but the report
+misclassifies the omission as a disagreement. An additional
+edit to the saved total of checked originals then leaves the
+diagnostic output unchanged.
+
+The ledger check has a separate limitation. With 52 working
+files and 54 historical Git objects, it rebuilt the list of
+332 positions. Changing the count to 333 in either the saved
+trace or the final table triggered a disagreement. Changing
+both copies to 333 passed the check even though the rebuilt
+list still held 332 positions. We verified the count directly
+from the distinct positions in the two sets above.
+
+\href{https://github.com/akmaier/OracleMachines/blob/d667c5b8/research/opus-results/2026-12-27-afternoon-review.md}{Review of the selected calls and ledger.}
+\href{https://github.com/akmaier/OracleMachines/tree/d667c5b8/experiments/results/cnf-opus-dec27-afternoon-review}{Independent counts and isolated controls.}
+\href{https://github.com/akmaier/OracleMachines/blob/d667c5b8/research/opus-results/2026-12-27-D27-08-record.md}{Ledger and reproduction command.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

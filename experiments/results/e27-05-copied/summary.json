@@ -1,0 +1,100 @@
+{
+ "ambiguous_by_time_alone": [
+  "4779d39ea2f2b052 r19_08",
+  "abd18d3ca409479a r19_08",
+  "abd18d3ca409479a t19_24"
+ ],
+ "arm": {
+  "by code only: x257_cdcl_first via AE6.call, blobs identical": 8
+ },
+ "checks": {
+  "K20-21 (selected calls): call path at a66167408 in experiments/claude_k20_21_r1908_fresh.py": true,
+  "K20-21 (selected calls): call path at a66167408 in experiments/claude_k20_22_replay_cpu.py": true,
+  "R19-08: call path at dca91604d in experiments/claude_aq4_skyscrapers.py": true,
+  "R19-08: call path at dca91604d in experiments/claude_r19_08_skyscrapers9.py": true,
+  "T19-24: call path at 2227eda13 in experiments/claude_aq4_skyscrapers.py": true,
+  "T19-24: call path at 2227eda13 in experiments/claude_t19_24_quiet_reruns.py": true,
+  "experiments/claude_ae6_v7k25a.py blob identical at every commit": true,
+  "experiments/claude_aq4_skyscrapers.py blob identical at every commit": true,
+  "experiments/claude_r19_08_skyscrapers9.py blob identical at every commit": true,
+  "r19_08: committed before the K20-21 freeze": true,
+  "r19_08: experiments/results/r19-08-skyscrapers9/eval.jsonl committed once, at f6eb96e98": true,
+  "r19_08: the frozen K20-21 code reads experiments/results/r19-08-skyscrapers9/eval.jsonl": true,
+  "t19_24: committed before the K20-21 freeze": true,
+  "t19_24: experiments/results/t19-24-quiet/r19-08/eval.jsonl committed once, at ce3bc2e98": true,
+  "t19_24: the frozen K20-21 code reads experiments/results/t19-24-quiet/r19-08/eval.jsonl": true,
+  "worker module blob identical at every commit": true
+ },
+ "copied_calls": [
+  "4779d39ea2f2b052",
+  "992c071e4b8fe218",
+  "a2e7b37318bada8d",
+  "abd18d3ca409479a"
+ ],
+ "fields": 8,
+ "reproduce": "python3 -B -m experiments.claude_e27_05_copied",
+ "selected_side": {
+  "file": "da8e5cc9fed0d7f7073bed072a8b6f041ea6be11:experiments/results/k20-21-r1908-fresh/run.json",
+  "frozen_code": "a66167408:experiments/claude_k20_21_r1908_fresh.py"
+ },
+ "sources": {
+  "r19_08": {
+   "code": "dca91604d:experiments/claude_r19_08_skyscrapers9.py",
+   "commit": "f6eb96e98",
+   "eval_json": "experiments/results/r19-08-skyscrapers9/eval.json",
+   "eval_jsonl": "experiments/results/r19-08-skyscrapers9/eval.jsonl",
+   "manifest": "experiments/results/r19-08-skyscrapers9/manifest.json",
+   "run": "R19-08, December 19"
+  },
+  "t19_24": {
+   "code": "2227eda13:experiments/claude_t19_24_quiet_reruns.py",
+   "commit": "ce3bc2e98",
+   "eval_json": "experiments/results/t19-24-quiet/r19-08/eval.json",
+   "eval_jsonl": "experiments/results/t19-24-quiet/r19-08/eval.jsonl",
+   "manifest": "experiments/results/t19-24-quiet/r19-08/manifest.json",
+   "run": "T19-24 rerun of R19-08, December 20"
+  }
+ },
+ "status": {
+  "identified": 8
+ },
+ "task": "E27-05",
+ "time_only": {
+  "1": 5,
+  "3": 3
+ },
+ "worker_blobs": {
+  "2227eda13": "70cde8982f9d3d179abd5dae13d3eba624585b98",
+  "a66167408": "70cde8982f9d3d179abd5dae13d3eba624585b98",
+  "ce3bc2e98": "70cde8982f9d3d179abd5dae13d3eba624585b98",
+  "da8e5cc9f": "70cde8982f9d3d179abd5dae13d3eba624585b98",
+  "dca91604d": "70cde8982f9d3d179abd5dae13d3eba624585b98",
+  "f6eb96e98": "70cde8982f9d3d179abd5dae13d3eba624585b98"
+ },
+ "wrapper_blobs": {
+  "experiments/claude_ae6_v7k25a.py": {
+   "2227eda13": "9298bca97491b0761efcfbb035a0c2030cd98538",
+   "a66167408": "9298bca97491b0761efcfbb035a0c2030cd98538",
+   "ce3bc2e98": "9298bca97491b0761efcfbb035a0c2030cd98538",
+   "da8e5cc9f": "9298bca97491b0761efcfbb035a0c2030cd98538",
+   "dca91604d": "9298bca97491b0761efcfbb035a0c2030cd98538",
+   "f6eb96e98": "9298bca97491b0761efcfbb035a0c2030cd98538"
+  },
+  "experiments/claude_aq4_skyscrapers.py": {
+   "2227eda13": "ff6e19d28f0a113166e3226bd6868ca6a3e8b33e",
+   "a66167408": "ff6e19d28f0a113166e3226bd6868ca6a3e8b33e",
+   "ce3bc2e98": "ff6e19d28f0a113166e3226bd6868ca6a3e8b33e",
+   "da8e5cc9f": "ff6e19d28f0a113166e3226bd6868ca6a3e8b33e",
+   "dca91604d": "ff6e19d28f0a113166e3226bd6868ca6a3e8b33e",
+   "f6eb96e98": "ff6e19d28f0a113166e3226bd6868ca6a3e8b33e"
+  },
+  "experiments/claude_r19_08_skyscrapers9.py": {
+   "2227eda13": "dfd24e6e519efc873144e367ac95d9b06a974d1c",
+   "a66167408": "dfd24e6e519efc873144e367ac95d9b06a974d1c",
+   "ce3bc2e98": "dfd24e6e519efc873144e367ac95d9b06a974d1c",
+   "da8e5cc9f": "dfd24e6e519efc873144e367ac95d9b06a974d1c",
+   "dca91604d": "dfd24e6e519efc873144e367ac95d9b06a974d1c",
+   "f6eb96e98": "dfd24e6e519efc873144e367ac95d9b06a974d1c"
+  }
+ }
+}

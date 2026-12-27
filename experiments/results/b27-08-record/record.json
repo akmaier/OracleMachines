@@ -1,0 +1,692 @@
+{
+ "denominators": 42,
+ "indistinguishable": [
+  {
+   "alternative_a": "a repeatable in-budget result",
+   "alternative_b": "a one-off success under that condition",
+   "population": "199 single-observation originals",
+   "why_not_distinguishable": "one observation per original"
+  },
+  {
+   "alternative_a": "the in-budget call is typical",
+   "alternative_b": "the three timeouts are typical",
+   "population": "02401 in r19-02, arm v7k23",
+   "why_not_distinguishable": "one fit and three timeouts under one condition; no further repetitions"
+  },
+  {
+   "alternative_a": "the condition (log, load, clock reading, arm) caused the difference",
+   "alternative_b": "run-to-run variation",
+   "population": "11 mixed originals across conditions",
+   "why_not_distinguishable": "no condition holds both outcomes"
+  },
+  {
+   "alternative_a": "a clean termination after the certified output",
+   "alternative_b": "a kill after the output was written",
+   "population": "213 selected calls with a receipt",
+   "why_not_distinguishable": "no exit record on any selected call"
+  },
+  {
+   "alternative_a": "the selected call produced the verified bytes",
+   "alternative_b": "only another call did",
+   "population": "02582, 02830",
+   "why_not_distinguishable": "the receipt matches by identical content, not by call"
+  },
+  {
+   "alternative_a": "their outputs were correct",
+   "alternative_b": "their outputs were wrong or absent",
+   "population": "the 30 unreceipted in-budget calls (5 with clean exits)",
+   "why_not_distinguishable": "no verified record exists for them"
+  },
+  {
+   "alternative_a": "the prior classification holds on the raw rows",
+   "alternative_b": "it does not",
+   "population": "7 prior memberships (timeout-only files 2, X251 other evidence 5)",
+   "why_not_distinguishable": "U24-08 and P24-08 are read, not recomputed"
+  }
+ ],
+ "limits": [
+  {
+   "denominator": "R4' a receipt and a clean exit on any one call",
+   "limit": "in-budget calls with a receipt and a clean exit on the same call",
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "total": 0,
+   "value": "0 of 282"
+  },
+  {
+   "denominator": "exit records on the united selected, serial and paired positions",
+   "limit": "selected calls with an exit record",
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "total": 0,
+   "value": "0 of 215 (the union of selected, serial and paired positions: 0 of 332)"
+  },
+  {
+   "denominator": "R3 a receipt on the selected call",
+   "limit": "selected calls authenticated by their own receipt",
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "total": 213,
+   "value": "213 of 215; 02582, 02830 by identical content only"
+  },
+  {
+   "denominator": "clean exits on in-budget calls on checked originals",
+   "limit": "clean in-budget exits on calls with a verified receipt",
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "total": 5,
+   "value": "0 of 5 (all on the 30 unreceipted calls)"
+  },
+  {
+   "denominator": "... with a single observation",
+   "limit": "timed originals resting on a single observation",
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "total": 199,
+   "value": "199 of 215"
+  },
+  {
+   "denominator": "... fit and failure in one condition (a true repetition)",
+   "limit": "mixed originals whose outcomes differ within one condition",
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "total": 1,
+   "value": "1 of 12 (02401)"
+  },
+  {
+   "denominator": "strongest record on another call on the digest",
+   "limit": "strongest input identity on a call other than the selected one",
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "total": 4,
+   "value": "4 of 215, plus 1 from a review file"
+  },
+  {
+   "denominator": "reason memberships of the 97 exclusions",
+   "limit": "reason memberships of the 97 read from prior records, not raw rows",
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "total": 107,
+   "value": "7 of 107"
+  }
+ ],
+ "problems": [],
+ "reproduce": "python3 -B -m experiments.claude_b27_08_record --check",
+ "resolved": 42,
+ "rows": [
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "positions in the eight timing logs",
+   "group": "ledger",
+   "key": "[\"denominator\", \"positions in the eight timing logs\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 480
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "positions on checked originals",
+   "group": "ledger",
+   "key": "[\"denominator\", \"positions on checked originals\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 408
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "in-budget (fit) positions on checked originals",
+   "group": "ledger",
+   "key": "[\"denominator\", \"in-budget (fit) positions on checked originals\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 282
+  },
+  {
+   "SAT": 169,
+   "UNSAT": 143,
+   "basis": "prior",
+   "denominator": "checked originals",
+   "group": "ledger",
+   "key": "[\"denominator\", \"checked originals\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 312
+  },
+  {
+   "SAT": 123,
+   "UNSAT": 92,
+   "basis": "raw",
+   "denominator": "checked originals with a qualifying in-budget call",
+   "group": "ledger",
+   "key": "[\"denominator\", \"checked originals with a qualifying in-budget call\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 215
+  },
+  {
+   "SAT": 46,
+   "UNSAT": 51,
+   "basis": "raw + prior",
+   "denominator": "checked originals without a qualifying time",
+   "group": "ledger",
+   "key": "[\"denominator\", \"checked originals without a qualifying time\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 97
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw + prior",
+   "denominator": "reason memberships of the 97 exclusions",
+   "group": "ledger",
+   "key": "[\"denominator\", \"reason memberships of the 97 exclusions\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 107
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "timed originals by checker reading",
+   "group": "ledger",
+   "key": "[\"denominator\", \"timed originals by checker reading\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 215
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "over-budget positions on checked originals",
+   "group": "ledger",
+   "key": "[\"denominator\", \"over-budget positions on checked originals\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 17
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "comparisons of the selected calls",
+   "group": "ledger",
+   "key": "[\"denominator\", \"comparisons of the selected calls\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 215
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "explicit pairs",
+   "group": "ledger",
+   "key": "[\"denominator\", \"explicit pairs\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 60
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "selected, serial and paired positions, united by identity",
+   "group": "ledger",
+   "key": "[\"denominator\", \"selected, serial and paired positions, united by identity\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 332
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "exit records on the united selected, serial and paired positions",
+   "group": "ledger",
+   "key": "[\"denominator\", \"exit records on the united selected, serial and paired positions\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 0
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw",
+   "denominator": "exit records in the eight logs",
+   "group": "ledger",
+   "key": "[\"denominator\", \"exit records in the eight logs\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 38
+  },
+  {
+   "SAT": 5,
+   "UNSAT": 2,
+   "basis": "raw",
+   "denominator": "clean exits in the eight logs",
+   "group": "ledger",
+   "key": "[\"denominator\", \"clean exits in the eight logs\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 7
+  },
+  {
+   "SAT": 5,
+   "UNSAT": 0,
+   "basis": "raw",
+   "denominator": "clean exits on in-budget calls on checked originals",
+   "group": "ledger",
+   "key": "[\"denominator\", \"clean exits on in-budget calls on checked originals\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 5
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 2,
+   "basis": "raw",
+   "denominator": "exits killed by signal 24 after a final certified event",
+   "group": "ledger",
+   "key": "[\"denominator\", \"exits killed by signal 24 after a final certified event\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 2
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "raw + prior",
+   "denominator": "in-budget checked positions without a verified receipt",
+   "group": "ledger",
+   "key": "[\"denominator\", \"in-budget checked positions without a verified receipt\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 30
+  },
+  {
+   "SAT": 6,
+   "UNSAT": 6,
+   "basis": "raw + prior",
+   "denominator": "AS9 inputs outside the 312",
+   "group": "ledger",
+   "key": "[\"denominator\", \"AS9 inputs outside the 312\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 12
+  },
+  {
+   "SAT": 8,
+   "UNSAT": 14,
+   "basis": "prior",
+   "denominator": "unresolved X251 labels",
+   "group": "ledger",
+   "key": "[\"denominator\", \"unresolved X251 labels\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 22
+  },
+  {
+   "SAT": "",
+   "UNSAT": "",
+   "basis": "prior",
+   "denominator": "change log entries",
+   "group": "ledger",
+   "key": "[\"denominator\", \"change log entries\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 23
+  },
+  {
+   "SAT": 169,
+   "UNSAT": 143,
+   "basis": "prior",
+   "denominator": "input evidence classes of the checked originals",
+   "group": "ledger",
+   "key": "[\"denominator\", \"input evidence classes of the checked originals\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-03-ledger/ledger.csv",
+   "task": "B27-03",
+   "total": 312
+  },
+  {
+   "SAT": 7,
+   "UNSAT": 5,
+   "basis": "raw (I26-01 census of the 480 positions)",
+   "denominator": "timed originals with mixed outcomes",
+   "group": "mixed outcomes",
+   "key": "[\"mixed\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "task": "B27-04",
+   "total": 12
+  },
+  {
+   "SAT": 1,
+   "UNSAT": 0,
+   "basis": "raw (I26-01 census of the 480 positions)",
+   "denominator": "... fit and failure in one condition (a true repetition)",
+   "group": "mixed outcomes",
+   "key": "[\"mixed\", \"fit_and_failure_share_a_condition\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "task": "B27-04",
+   "total": 1
+  },
+  {
+   "SAT": 5,
+   "UNSAT": 1,
+   "basis": "raw (I26-01 census of the 480 positions)",
+   "denominator": "... fit and failure in one log, across arms only",
+   "group": "mixed outcomes",
+   "key": "[\"mixed\", \"fit_and_failure_share_a_log_only\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "task": "B27-04",
+   "total": 6
+  },
+  {
+   "SAT": 1,
+   "UNSAT": 4,
+   "basis": "raw (I26-01 census of the 480 positions)",
+   "denominator": "... fit and failure only across logs",
+   "group": "mixed outcomes",
+   "key": "[\"mixed\", \"fit_and_failure_only_across_logs\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "task": "B27-04",
+   "total": 5
+  },
+  {
+   "SAT": 116,
+   "UNSAT": 87,
+   "basis": "raw (I26-01 census of the 480 positions)",
+   "denominator": "timed originals with only in-budget positions",
+   "group": "mixed outcomes",
+   "key": "[\"only_fit\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "task": "B27-04",
+   "total": 203
+  },
+  {
+   "SAT": 114,
+   "UNSAT": 85,
+   "basis": "raw (I26-01 census of the 480 positions)",
+   "denominator": "... with a single observation",
+   "group": "mixed outcomes",
+   "key": "[\"only_fit\", \"single_observation\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "task": "B27-04",
+   "total": 199
+  },
+  {
+   "SAT": 2,
+   "UNSAT": 2,
+   "basis": "raw (I26-01 census of the 480 positions)",
+   "denominator": "... with three repetitions of one condition",
+   "group": "mixed outcomes",
+   "key": "[\"only_fit\", \"by_kind\", \"repetitions only\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-04-mixed/summary.json",
+   "task": "B27-04",
+   "total": 4
+  },
+  {
+   "SAT": 114,
+   "UNSAT": 85,
+   "basis": "prior (U24-08 / U24-05 classes, I26-02 receipts), reconciled",
+   "denominator": "worker digest measured later, same-call receipt",
+   "group": "classes and receipts",
+   "key": "[\"qualifying_x_receipt\", \"worker digest in its witness, measured later | receipt from the same call\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "task": "B27-05",
+   "total": 199
+  },
+  {
+   "SAT": 3,
+   "UNSAT": 5,
+   "basis": "prior (U24-08 / U24-05 classes, I26-02 receipts), reconciled",
+   "denominator": "pre-call table and check, same-call receipt",
+   "group": "classes and receipts",
+   "key": "[\"qualifying_x_receipt\", \"pre-call table and check | receipt from the same call\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "task": "B27-05",
+   "total": 8
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 2,
+   "basis": "prior (U24-08 / U24-05 classes, I26-02 receipts), reconciled",
+   "denominator": "pre-call table and check, receipt by identical content",
+   "group": "classes and receipts",
+   "key": "[\"qualifying_x_receipt\", \"pre-call table and check | receipt by content (another call, equal bytes)\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "task": "B27-05",
+   "total": 2
+  },
+  {
+   "SAT": 6,
+   "UNSAT": 0,
+   "basis": "prior (U24-08 / U24-05 classes, I26-02 receipts), reconciled",
+   "denominator": "digest in own row, same-call receipt",
+   "group": "classes and receipts",
+   "key": "[\"qualifying_x_receipt\", \"digest in own row | receipt from the same call\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "task": "B27-05",
+   "total": 6
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 2,
+   "basis": "prior (U24-08 / U24-05 classes, I26-02 receipts), reconciled",
+   "denominator": "first qualifying record not on the selected call",
+   "group": "classes and receipts",
+   "key": "[\"qualifying_record_is_selected\", \"False\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "task": "B27-05",
+   "total": 2
+  },
+  {
+   "SAT": 3,
+   "UNSAT": 1,
+   "basis": "prior (U24-08 / U24-05 classes, I26-02 receipts), reconciled",
+   "denominator": "strongest record on another call on the digest",
+   "group": "classes and receipts",
+   "key": "[\"strongest_where\", \"another call on the digest\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "task": "B27-05",
+   "total": 4
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 1,
+   "basis": "prior (U24-08 / U24-05 classes, I26-02 receipts), reconciled",
+   "denominator": "strongest record not a call row",
+   "group": "classes and receipts",
+   "key": "[\"strongest_where\", \"not a call row of the 480\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-05-classes/summary.json",
+   "task": "B27-05",
+   "total": 1
+  },
+  {
+   "SAT": 123,
+   "UNSAT": 92,
+   "basis": "raw + prior (I26-02 receipts, B27-03 exits)",
+   "denominator": "R1 at least one in-budget position",
+   "group": "receipt requirements",
+   "key": "[\"levels\", 0, \"kept\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "task": "B27-06",
+   "total": 215
+  },
+  {
+   "SAT": 123,
+   "UNSAT": 92,
+   "basis": "raw + prior (I26-02 receipts, B27-03 exits)",
+   "denominator": "R2 an own-file verified receipt on an in-budget position",
+   "group": "receipt requirements",
+   "key": "[\"levels\", 1, \"kept\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "task": "B27-06",
+   "total": 215
+  },
+  {
+   "SAT": 123,
+   "UNSAT": 90,
+   "basis": "raw + prior (I26-02 receipts, B27-03 exits)",
+   "denominator": "R3 a receipt on the selected call",
+   "group": "receipt requirements",
+   "key": "[\"levels\", 2, \"kept\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "task": "B27-06",
+   "total": 213
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 0,
+   "basis": "raw + prior (I26-02 receipts, B27-03 exits)",
+   "denominator": "R4 a clean exit on the selected call",
+   "group": "receipt requirements",
+   "key": "[\"levels\", 3, \"kept\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "task": "B27-06",
+   "total": 0
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 0,
+   "basis": "raw + prior (I26-02 receipts, B27-03 exits)",
+   "denominator": "R4' a receipt and a clean exit on any one call",
+   "group": "receipt requirements",
+   "key": "[\"alternative_R4_any_one_call\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "task": "B27-06",
+   "total": 0
+  },
+  {
+   "SAT": 0,
+   "UNSAT": 0,
+   "basis": "raw + prior (I26-02 receipts, B27-03 exits)",
+   "denominator": "originals lost for a wrong answer",
+   "group": "receipt requirements",
+   "key": "[\"wrong_answers\"]",
+   "resolved": true,
+   "source": "experiments/results/b27-06-receipts/summary.json",
+   "task": "B27-06",
+   "total": 0
+  }
+ ],
+ "task": "B27-08",
+ "unsupported": [
+  {
+   "claim": "a coverage or success rate for arbitrary inputs",
+   "from_task": "B27-03",
+   "why": "every count is on a fixed historical archive (312 checked originals); A27-06 derives no rate"
+  },
+  {
+   "claim": "a matched speed comparison or speedup on any input",
+   "from_task": "B27-03",
+   "why": "no selected call has a qualifying comparison (0 of 215) and no explicit pair qualifies (0 of 60)"
+  },
+  {
+   "claim": "a timing claim from the five clean in-budget exits",
+   "from_task": "B27-03",
+   "why": "they are on calls without a verified receipt (the 30); their originals are timed by other calls, which record no exit"
+  },
+  {
+   "claim": "checked answers for the 22 unresolved X251 labels or the 12 AS9 inputs",
+   "from_task": "B27-03",
+   "why": "both enter only as labels (no checked file; manifest labels)"
+  },
+  {
+   "claim": "authentication of the 30 unmatched in-budget calls by their own receipts",
+   "from_task": "B27-03",
+   "why": "I26-02 finds no verified record for them"
+  },
+  {
+   "claim": "that L26-08 recomputed the five clean in-budget exits",
+   "from_task": "B27-03",
+   "why": "L26-08 carried the five from the Dec 25 noon review; A27-05 recomputes it from the raw rows"
+  },
+  {
+   "claim": "that the five are all the clean exits in the logs",
+   "from_task": "B27-03",
+   "why": "there are 7 clean exits; 2 are on over-budget calls (02582, 02830)"
+  },
+  {
+   "claim": "that a final event marked certified shows a clean exit",
+   "from_task": "B27-03",
+   "why": "2 records carry one and were killed by signal 24 (return code -24)"
+  },
+  {
+   "claim": "that any selected, serial or paired position has a recorded exit",
+   "from_task": "B27-03",
+   "why": "none of the 332 positions in their union has an exit record"
+  },
+  {
+   "claim": "that the 97 exclusions and 107 memberships are recomputed from raw rows alone",
+   "from_task": "B27-03",
+   "why": "the 312 and their verdicts are U24-08's; 7 memberships (timeout-only files, X251 other evidence) are read from U24-08 and P24-08"
+  },
+  {
+   "claim": "that the in-budget result of a single-observation original repeats",
+   "from_task": "B27-08",
+   "why": "199 of the 215 timed originals were observed once; no repetition exists to compare"
+  },
+  {
+   "claim": "that outcome differences between logs or arms are run-to-run variation of one condition",
+   "from_task": "B27-08",
+   "why": "11 of the 12 mixed originals differ only between conditions; only 02401 differs within one"
+  },
+  {
+   "claim": "that a stronger input-identity class authenticates the timed call's output",
+   "from_task": "B27-08",
+   "why": "for 02583, 02871, 02895 the strongest identity is on an exit record without a verified receipt; identity and authentication come from different calls"
+  },
+  {
+   "claim": "that any call on this archive is both authenticated and cleanly terminated",
+   "from_task": "B27-08",
+   "why": "R4' holds for 0 originals; the five clean in-budget exits all lack a verified receipt"
+  },
+  {
+   "claim": "a success rate under receipt requirements for other inputs",
+   "from_task": "B27-08",
+   "why": "R1-R4 are counts on the 312 originals of one archive"
+  }
+ ]
+}

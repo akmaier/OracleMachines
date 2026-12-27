@@ -1,0 +1,24 @@
+table,key,field,frozen_found_in_frozen_file,corrected,source
+h26-08-coverage-table/coverage.csv,02401,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,02583,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,02807,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,02871,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,02895,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,02903,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,4779d39ea2f2b052,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,abd18d3ca409479a,comparison_observation,True,equals I26-07 coverage.csv,I26-04/I26-05: a timeout clock is a placeholder
+h26-08-coverage-table/coverage.csv,d9748eb30378b8eb,timing_missing,True,equals I26-07 coverage.csv,I26-01/I26-03: K20-22 r1901 rows
+h26-08-coverage-table/coverage.csv,d9748eb30378b8eb,comparison_observation,True,equals I26-07 coverage.csv,I26-01/I26-03: K20-22 r1901 rows
+h26-05-serial-interpretation/originals.csv,(column),matched,True,not recounted,I26-02: the column counts selected-file matches; every value agrees
+h26-04-union-by-log/union.json,(summary),rows.total,True,"recounted, equal","I26-01: two sections not read (K20-22 r1901 9, T19-15 72)"
+h26-04-union-by-log/union.json,(summary),rows.by_class.failed,True,"recounted, equal",I26-01: + 9 r1901 timeouts + 12 T19-15 timeouts
+h26-04-union-by-log/union.json,(summary),rows.by_class (fit outside the 312),True,not recounted,"I26-01/I26-03: T19-15, AS9 inputs outside the 312"
+h26-04-union-by-log/union.json,(summary),log_originals.by_status.failed,True,not recounted,"K26-01: new (log, original) pair k20-22-replay-cpu/run.json r1901.rows x d9748eb30378b8eb, only 9 timeout rows, status failed"
+h26-04-union-by-log/union.json,(summary),log_originals.pairs,True,not recounted,"K26-01: + 1 (log, original) pair k20-22-replay-cpu/run.json r1901.rows x d9748eb30378b8eb; the other 72 unread rows (T19-15) are outside the 312"
+h26-04-union-by-log/union.json,(summary),outside_union.not_observed_in_any_log.UNSAT,True,not recounted,K26-01: d9748eb30378b8eb (UNSAT) now has rows in k20-22-replay-cpu/run.json r1901.rows; UNSAT count
+h26-04-union-by-log/union.json,(summary),outside_union.not_observed_in_any_log.total,True,not recounted,K26-01: d9748eb30378b8eb (UNSAT) now has rows in k20-22-replay-cpu/run.json r1901.rows; total count
+h26-04-union-by-log/union.json,(summary),outside_union.observed_detail.d9748eb30378b8eb,True,not recounted,K26-01: d9748eb30378b8eb has 9 timeout rows in k20-22-replay-cpu/run.json r1901.rows and no other log row
+h26-04-union-by-log/union.json,(summary),rows.by_reason.failed: timeout,True,"recounted, equal",K26-01: + 9 K20-22 r1901 timeouts + 12 T19-15 timeouts (rows H26-04 did not read)
+h26-05-serial-interpretation/interpretation.json,(summary),kinds['252 matched positions'] (label),True,not recounted,I26-02
+h26-08-coverage-table/coverage.json,(summary),totals.outside_by_missing_condition['no timing row'],True,"recounted, equal",I26-03: d9748eb30378b8eb has nine r1901 timeouts
+h26-08-coverage-table/coverage.json,(summary),totals.outside_by_missing_condition['did not finish'],True,"recounted, equal",I26-03: d9748eb30378b8eb has nine r1901 timeouts

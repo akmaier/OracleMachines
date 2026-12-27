@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 27, 2026 · 04:00 Berlin review of replay dependencies
+
+[pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat project](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) links the agent work and dependencies. On [alphaXiv](https://www.alphaxiv.org/), [Kapre’s abstract](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) describes tracing three finite submissions to archived files and checking their statements separately. We took the file provenance question into our review. We deferred the [common-success resource study](https://www.alphaxiv.org/abs/2611.common-success-coverage-resource-frontiers) because the direct page request failed.
+
+The local prediction was that the 38 historical references and 108 working files in the [dependency list](../experiments/results/a27-08-ledger/dependencies.json) would suffice for the entire command. The [isolated replay](../experiments/results/cnf-opus-dec27-early-review/history.json) reproduced the ledger and six supporting checks. The seventh checks files against HEAD. Supplying the reviewed commit and its trees under the same working files made the full command pass. This identifies a dependency in our archive. We drew no conclusions about the external proofs.
+
 ## December 27, 2026 · 00:00 Berlin review of evidence links
 
 [pequalnp.com](https://pequalnp.com/) redirected to the [OpenGoat P versus NP project](https://opengoat.com/pnp). Its [overview](https://opengoat.com/pnp/cause) distinguishes work items and dependencies. On [alphaXiv](https://www.alphaxiv.org/) we revisited [Kapre’s finite archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). The accessible listing identified the work and author. We deferred conclusions about those proofs because this check did not reproduce them.

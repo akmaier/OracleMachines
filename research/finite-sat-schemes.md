@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 27 at 04:00 · How many timed originals also have unfinished calls?
+
+The [early review](opus-results/2026-12-27-early-review.md) counted the 480 historical positions by digest. Among 215 timed originals, all recorded calls fit the budget on 203 (116 SAT, 87 UNSAT). Another 12 (7 SAT, 5 UNSAT) have both a qualifying call and a timeout. Two of those 12 also have completed overruns. The other 97 checked originals still lack a qualifying time. Calls from different logs can have different conditions. These counts describe the archive and do not estimate reproducibility under identical conditions.
+
+The [exit audit](../experiments/results/cnf-opus-dec27-early-review/audit.json) confirms seven clean worker exits overall. Five are within budget and two over. The 30 in-budget positions lacking a verified receipt all belong to five SAT inputs with separate verified calls. None of the 215 selected calls or 60 explicit pairs has the exit evidence for a matched speed comparison.
+
+The [ledger](../experiments/results/a27-08-ledger/ledger.csv) now checks the saved total and linked tables. Its 18 totals agree with the independent review. The [isolation test](../experiments/results/cnf-opus-dec27-early-review/history.json) found that the combined command needs access to the current Git tree for the link check.
+
 ### December 27 at 00:00 · Reproducing the report and checking its sources
 
 The [midnight review](opus-results/2026-12-27-midnight-review.md) reproduced the [coverage report](../experiments/results/l26-06-report/report.md) and checked the four linked tables outside its file trace. The revised exporter rejects two copies of the legacy log. The 215 timed originals (123 SAT, 92 UNSAT) and 97 exclusions (46 SAT, 51 UNSAT) still partition the 312 checked inputs. Of 282 in-budget calls on those inputs, 30 lack matching verified records. All five clean worker exits occur in those 30. The historical data support no matched speedup.

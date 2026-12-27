@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 27 at 12:00 · The log identifies the call
+
+The [noon review](opus-results/2026-12-27-noon-review.md) found that all five clean in-budget exits share an original and an arm label with selected calls carrying receipts. Three also share the same line number. They come from different logs. Matching the complete position gives **zero** in-budget calls with both a verified receipt and a recorded clean exit. For the two clean over-budget exits, receipt coverage is unknown.
+
+Ignoring the arm changes 12 of the 215 selected observation groups. The number containing a completion within budget and a failure rises from one to seven. The [position audit](../experiments/results/cnf-opus-dec27-noon-review/audit.json) lists the affected originals. Among 312 checked originals (169 SAT, 143 UNSAT), the timing evidence still covers 215 (123 SAT, 92 UNSAT), including 213 with receipts from the selected calls. The other 97 lack a qualifying time. The 22 unresolved X251 labels and twelve AS9 inputs remain separate. The archive supports no matched speed estimate.
+
 ### December 27 at 08:00 · Seven selected groups have repeated observations
 
 The [morning review](opus-results/2026-12-27-morning-review.md) grouped calls by original, log, section and recorded arm. Of 215 originals with a qualifying time, 199 have only one observation anywhere and nine have further observations only in other groups. Of the seven with repetitions in the selected group, four lack an arm label, two have four completions within budget each, and 02401 has one completion within budget and three timeouts. The log keys cannot establish identical conditions or a repeatability rate.

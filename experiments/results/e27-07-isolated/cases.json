@@ -1,0 +1,1099 @@
+{
+ "cases": {
+  "afternoon fields (summary removed + saved report.md 313)": {
+   "edits": [
+    "selected-group summary removed",
+    "saved report.md 313"
+   ],
+   "exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 1
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 1
+   },
+   "files_edited": [
+    "experiments/results/c27-04-selected/summary.json",
+    "experiments/results/c27-08-report/report.md"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [],
+   "named": {
+    "saved report.md 313": [
+     "   saved C27-08 report.md | checked.total: disagreement | saved 313 | resolved 312"
+    ],
+    "selected-group summary removed": [
+     "C27-04 selected group: missing input | exit 0 | outputs differ: summary.json"
+    ]
+   },
+   "ok": true,
+   "probe": false,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 1,
+     "final": "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: ok | exit 0",
+      "C27-04 selected group: missing input | exit 0 | outputs differ: summary.json",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: missing input | 68 of 90 usable | missing input 22 | structural error 0",
+      "   arm_dropped_failure.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   arm_dropped_failure.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   arm_dropped_failure.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   arm_sensitive.value: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   elsewhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   elsewhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   elsewhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   selected_no_arm.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   selected_no_arm.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   selected_no_arm.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "saved C27-08 report.md: disagreement | 41 resolved fields compared (5 of them zero), 22 not compared (field unavailable), 1 differ",
+      "   saved C27-08 report.md | checked.total: disagreement | saved 313 | resolved 312",
+      "saved C27-08 report.json: ok | 68 resolved fields compared (9 of them zero), 22 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 68 resolved fields compared (9 of them zero), 22 not compared (field unavailable)",
+      "missing input: C27-04 selected group, fields",
+      "structural error: none",
+      "disagreement: saved C27-08 report.md",
+      "failure: none",
+      "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  },
+  "afternoon union 333 (both tables)": {
+   "edits": [
+    "union 333 in trace",
+    "union 333 in record"
+   ],
+   "exits": {
+    "E2701": 1,
+    "E2702": 1,
+    "E2703": 1
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 1,
+    "E2702": 1,
+    "E2703": 1
+   },
+   "files_edited": [
+    "experiments/results/c27-03-trace/rows.csv",
+    "experiments/results/d27-08-record/record.csv"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [],
+   "named": {
+    "union 333 in record": [
+     "   selected, serial and paired positions, united by identity | D27-08 record: disagreement | d27-08-record/record.csv | total 333 vs observed 332",
+     "   D27-08 record | selected, serial and paired positions, united by identity | value: disagreement | saved (333, '', '') | against (332, '', '') | differs from the rebuilt trace"
+    ],
+    "union 333 in trace": [
+     "   selected, serial and paired positions, united by identity | C27-03 trace: disagreement | c27-03-trace/rows.csv | total 333 vs observed 332",
+     "   C27-03 trace | selected, serial and paired positions, united by identity | value: disagreement | saved (333, '', '') | against (332, '', '') | differs from the rebuilt trace"
+    ]
+   },
+   "ok": true,
+   "probe": false,
+   "readers": {
+    "E27-01": {
+     "exit": 1,
+     "final": "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "   selected, serial and paired positions, united by identity | C27-03 trace: disagreement | c27-03-trace/rows.csv | total 333 vs observed 332",
+      "   selected, serial and paired positions, united by identity | D27-08 record: disagreement | d27-08-record/record.csv | total 333 vs observed 332",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 3 of 5 saved references ok | disagreement",
+      "missing input: none",
+      "disagreement: selected, serial and paired positions, united by identity | C27-03 trace, selected, serial and paired positions, united by identity | D27-08 record",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 1,
+     "final": "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+      "   C27-03 trace | selected, serial and paired positions, united by identity | key resolves to the value: disagreement | saved (333, '', '') | against (332, '', '') | the key reaches another value",
+      "   C27-03 trace | selected, serial and paired positions, united by identity | value: disagreement | saved (333, '', '') | against (332, '', '') | differs from the rebuilt trace",
+      "C27-03 trace: disagreement | 310 of 312 field checks ok",
+      "   D27-08 record | selected, serial and paired positions, united by identity | key resolves to the value: disagreement | saved (333, '', '') | against (332, '', '') | the key reaches another value",
+      "   D27-08 record | selected, serial and paired positions, united by identity | value: disagreement | saved (333, '', '') | against (332, '', '') | differs from the rebuilt trace",
+      "D27-08 record: disagreement | 242 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: C27-03 trace | selected, serial and paired positions, united by identity | key resolves to the value, C27-03 trace | selected, serial and paired positions, united by identity | value, C27-03 trace, D27-08 record | selected, serial and paired positions, united by identity | key resolves to the value, D27-08 record | selected, serial and paired positions, united by identity | value, D27-08 record",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 1,
+     "final": "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: disagreement | exit 1",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "missing input: none",
+      "structural error: none",
+      "disagreement: C27-07 combined reader",
+      "failure: none",
+      "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": [
+    "C27-07 combined reader: disagreement | exit 1"
+   ]
+  },
+  "changed saved field alone (D27-02 json 313)": {
+   "edits": [
+    "saved D27-02 json 313"
+   ],
+   "exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 1
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 1
+   },
+   "files_edited": [
+    "experiments/results/d27-02-types/report.json"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [],
+   "named": {
+    "saved D27-02 json 313": [
+     "   saved D27-02 report.json | checked.total: disagreement | saved 313 | resolved 312"
+    ]
+   },
+   "ok": true,
+   "probe": false,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 1,
+     "final": "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: ok | exit 0",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: disagreement | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable), 1 differ",
+      "   saved D27-02 report.json | checked.total: disagreement | saved 313 | resolved 312",
+      "missing input: none",
+      "structural error: none",
+      "disagreement: saved D27-02 report.json",
+      "failure: none",
+      "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  },
+  "combination (missing input + changed saved field + consistent tables)": {
+   "edits": [
+    "u24-08 json removed",
+    "saved D27-02 json 313",
+    "408 -> 409 in trace",
+    "408 -> 409 in record"
+   ],
+   "exits": {
+    "E2701": 2,
+    "E2702": 1,
+    "E2703": 1
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 2,
+    "E2702": 1,
+    "E2703": 1
+   },
+   "files_edited": [
+    "experiments/results/c27-03-trace/rows.csv",
+    "experiments/results/d27-02-types/report.json",
+    "experiments/results/d27-08-record/record.csv",
+    "experiments/results/u24-08-archive-table/archive_table.json"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [],
+   "named": {
+    "408 -> 409 in record": [
+     "   D27-08 record | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs"
+    ],
+    "408 -> 409 in trace": [
+     "   C27-03 trace | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+     "   C27-03 trace | positions on checked originals | recount: disagreement | saved 409 ( / ) | against 408 ( / ) | saved recount differs from the fresh recount"
+    ],
+    "saved D27-02 json 313": [
+     "   saved D27-02 report.json | checked.total: disagreement | saved 313 | resolved 312"
+    ],
+    "u24-08 json removed": [
+     "D27-04 regeneration: missing input | not run | missing: u24-08-archive-table/archive_table.json"
+    ]
+   },
+   "ok": true,
+   "probe": false,
+   "readers": {
+    "E27-01": {
+     "exit": 2,
+     "final": "E27-01 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: missing input | no regenerated list",
+      "strongest record on another call on the digest: missing input | no regenerated list",
+      "strongest record not a call row: missing input | no regenerated list",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: D27-04 regeneration, first qualifying record not on the selected call, strongest record on another call on the digest, strongest record not a call row",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 1,
+     "final": "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+      "   C27-03 trace | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+      "   C27-03 trace | positions on checked originals | value: disagreement | saved (409, '', '') | against (408, '', '') | differs from the rebuilt trace",
+      "   C27-03 trace | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+      "   C27-03 trace | positions on checked originals | recount: disagreement | saved 409 ( / ) | against 408 ( / ) | saved recount differs from the fresh recount",
+      "C27-03 trace: disagreement | 308 of 312 field checks ok",
+      "   D27-08 record | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+      "   D27-08 record | positions on checked originals | value: disagreement | saved (409, '', '') | against (408, '', '') | differs from the rebuilt trace",
+      "   D27-08 record | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+      "D27-08 record: disagreement | 241 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: C27-03 trace | positions on checked originals | key resolves to the value, C27-03 trace | positions on checked originals | value, C27-03 trace | positions on checked originals | value vs fresh recount, C27-03 trace | positions on checked originals | recount, C27-03 trace, D27-08 record | positions on checked originals | key resolves to the value, D27-08 record | positions on checked originals | value, D27-08 record | positions on checked originals | value vs fresh recount, D27-08 record",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 1,
+     "final": "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: disagreement | exit 1",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: missing input | exit 1 | not rebuilt (FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/u24-08-archive-table/archive_table.json')",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: disagreement | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable), 1 differ",
+      "   saved D27-02 report.json | checked.total: disagreement | saved 313 | resolved 312",
+      "missing input: C27-05 record lists",
+      "structural error: none",
+      "disagreement: C27-07 combined reader, saved D27-02 report.json",
+      "failure: none",
+      "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": [
+    "C27-07 combined reader: disagreement | exit 1"
+   ]
+  },
+  "complete": {
+   "edits": [],
+   "exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "files_edited": [],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [],
+   "named": {},
+   "ok": true,
+   "probe": false,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 0,
+     "final": "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: ok | exit 0",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "missing input: none",
+      "structural error: none",
+      "disagreement: none",
+      "failure: none",
+      "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  },
+  "consistent tables alone (408 -> 409)": {
+   "edits": [
+    "408 -> 409 in trace",
+    "408 -> 409 in record"
+   ],
+   "exits": {
+    "E2701": 0,
+    "E2702": 1,
+    "E2703": 1
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 1,
+    "E2703": 1
+   },
+   "files_edited": [
+    "experiments/results/c27-03-trace/rows.csv",
+    "experiments/results/d27-08-record/record.csv"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [],
+   "named": {
+    "408 -> 409 in record": [
+     "   D27-08 record | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs"
+    ],
+    "408 -> 409 in trace": [
+     "   C27-03 trace | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+     "   C27-03 trace | positions on checked originals | recount: disagreement | saved 409 ( / ) | against 408 ( / ) | saved recount differs from the fresh recount"
+    ]
+   },
+   "ok": true,
+   "probe": false,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 1,
+     "final": "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: prose.csv, summary.json, controls.json",
+      "   C27-03 trace | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+      "   C27-03 trace | positions on checked originals | value: disagreement | saved (409, '', '') | against (408, '', '') | differs from the rebuilt trace",
+      "   C27-03 trace | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+      "   C27-03 trace | positions on checked originals | recount: disagreement | saved 409 ( / ) | against 408 ( / ) | saved recount differs from the fresh recount",
+      "C27-03 trace: disagreement | 308 of 312 field checks ok",
+      "   D27-08 record | positions on checked originals | key resolves to the value: disagreement | saved (409, '', '') | against (408, '', '') | the key reaches another value",
+      "   D27-08 record | positions on checked originals | value: disagreement | saved (409, '', '') | against (408, '', '') | differs from the rebuilt trace",
+      "   D27-08 record | positions on checked originals | value vs fresh recount: disagreement | saved (409, '', '') | against (408, '', '') | total differs",
+      "D27-08 record: disagreement | 241 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: C27-03 trace | positions on checked originals | key resolves to the value, C27-03 trace | positions on checked originals | value, C27-03 trace | positions on checked originals | value vs fresh recount, C27-03 trace | positions on checked originals | recount, C27-03 trace, D27-08 record | positions on checked originals | key resolves to the value, D27-08 record | positions on checked originals | value, D27-08 record | positions on checked originals | value vs fresh recount, D27-08 record",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 1,
+     "final": "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: disagreement | exit 1",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "missing input: none",
+      "structural error: none",
+      "disagreement: C27-07 combined reader",
+      "failure: none",
+      "E27-03 final status: exit 1 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": [
+    "C27-07 combined reader: disagreement | exit 1"
+   ]
+  },
+  "missing input alone (u24-08 json removed)": {
+   "edits": [
+    "u24-08 json removed"
+   ],
+   "exits": {
+    "E2701": 2,
+    "E2702": 0,
+    "E2703": 2
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 2,
+    "E2702": 0,
+    "E2703": 2
+   },
+   "files_edited": [
+    "experiments/results/u24-08-archive-table/archive_table.json"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [],
+   "named": {
+    "u24-08 json removed": [
+     "D27-04 regeneration: missing input | not run | missing: u24-08-archive-table/archive_table.json"
+    ]
+   },
+   "ok": true,
+   "probe": false,
+   "readers": {
+    "E27-01": {
+     "exit": 2,
+     "final": "E27-01 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: missing input | not run | missing: u24-08-archive-table/archive_table.json",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: missing input | no regenerated list",
+      "strongest record on another call on the digest: missing input | no regenerated list",
+      "strongest record not a call row: missing input | no regenerated list",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: D27-04 regeneration, first qualifying record not on the selected call, strongest record on another call on the digest, strongest record not a call row",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 2,
+     "final": "E27-03 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: missing input | exit 2",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: missing input | exit 1 | not rebuilt (FileNotFoundError: [Errno 2] No such file or directory: 'experiments/results/u24-08-archive-table/archive_table.json')",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "missing input: C27-07 combined reader, C27-05 record lists",
+      "structural error: none",
+      "disagreement: none",
+      "failure: none",
+      "E27-03 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  },
+  "probe: count stored as a number in the saved C27-08 json": {
+   "edits": [
+    "count stored as a number in the saved C27-08 json"
+   ],
+   "exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "files_edited": [
+    "experiments/results/c27-08-report/report.json"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [
+    "count stored as a number in the saved C27-08 json"
+   ],
+   "named": {
+    "count stored as a number in the saved C27-08 json": []
+   },
+   "ok": true,
+   "probe": true,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 0,
+     "final": "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: ok | exit 0",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "missing input: none",
+      "structural error: none",
+      "disagreement: none",
+      "failure: none",
+      "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  },
+  "probe: list hash in the committed D27-04 originals.csv": {
+   "edits": [
+    "list hash in the committed D27-04 originals.csv"
+   ],
+   "exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "files_edited": [
+    "experiments/results/d27-04-lists/originals.csv"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [
+    "list hash in the committed D27-04 originals.csv"
+   ],
+   "named": {
+    "list hash in the committed D27-04 originals.csv": []
+   },
+   "ok": true,
+   "probe": true,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 0,
+     "final": "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: ok | exit 0",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "missing input: none",
+      "structural error: none",
+      "disagreement: none",
+      "failure: none",
+      "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  },
+  "probe: prose entry of the saved C27-08 json": {
+   "edits": [
+    "prose entry of the saved C27-08 json"
+   ],
+   "exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 0
+   },
+   "files_edited": [
+    "experiments/results/c27-08-report/report.json"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [
+    "prose entry of the saved C27-08 json"
+   ],
+   "named": {
+    "prose entry of the saved C27-08 json": []
+   },
+   "ok": true,
+   "probe": true,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 0,
+     "final": "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: ok | exit 0",
+      "C27-04 selected group: ok | exit 0 | outputs identical",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: ok | 90 of 90 usable | missing input 0 | structural error 0",
+      "saved C27-08 report.md: ok | 63 resolved fields compared (5 of them zero), 0 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 90 resolved fields compared (9 of them zero), 0 not compared (field unavailable)",
+      "missing input: none",
+      "structural error: none",
+      "disagreement: none",
+      "failure: none",
+      "E27-03 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  },
+  "probe: summary removed + saved slot of an unavailable field": {
+   "edits": [
+    "selected-group summary removed",
+    "saved slot of an unavailable field (one observation anywhere)"
+   ],
+   "exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 2
+   },
+   "exits_as_expected": true,
+   "expected_exits": {
+    "E2701": 0,
+    "E2702": 0,
+    "E2703": 2
+   },
+   "files_edited": [
+    "experiments/results/c27-04-selected/summary.json",
+    "experiments/results/c27-08-report/report.md"
+   ],
+   "head_resolves": false,
+   "isolated_and_clean": true,
+   "missed": [
+    "saved slot of an unavailable field (one observation anywhere)"
+   ],
+   "named": {
+    "saved slot of an unavailable field (one observation anywhere)": [],
+    "selected-group summary removed": [
+     "C27-04 selected group: missing input | exit 0 | outputs differ: summary.json"
+    ]
+   },
+   "ok": true,
+   "probe": true,
+   "readers": {
+    "E27-01": {
+     "exit": 0,
+     "final": "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "D27-04 regeneration: ok | exit 0 | lists originals.csv regenerated",
+      "D27-05 regeneration: ok | exit 0 | lists calls.csv, union.csv regenerated",
+      "first qualifying record not on the selected call: observed 2 (0 / 2) distinct id | 5 of 5 saved references ok",
+      "strongest record on another call on the digest: observed 4 (3 / 1) distinct id | 5 of 5 saved references ok",
+      "strongest record not a call row: observed 1 (0 / 1) distinct id | 5 of 5 saved references ok",
+      "comparisons of the selected calls: observed 215 (123 / 92) distinct selected | 5 of 5 saved references ok",
+      "selected, serial and paired positions, united by identity: observed 332 ( / ) distinct position | 5 of 5 saved references ok",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-01 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-02": {
+     "exit": 0,
+     "final": "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-03 rebuild: ok | exit 0 | 42 rows | identical to the committed: rows.csv, prose.csv, summary.json, controls.json",
+      "C27-03 trace: ok | 312 of 312 field checks ok",
+      "D27-08 record: ok | 244 of 244 field checks ok",
+      "rows recounted by the rebuilt C27-03: 34 of 42; of these, 29 rest on a saved interpretation and 5 only on row counts",
+      "missing input: none",
+      "disagreement: none",
+      "structural error: none",
+      "failure: none",
+      "E27-02 final status: exit 0 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    },
+    "E27-03": {
+     "exit": 2,
+     "final": "E27-03 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)",
+     "lines": [
+      "C27-07 combined reader: ok | exit 0",
+      "C27-04 selected group: missing input | exit 0 | outputs differ: summary.json",
+      "C27-05 record lists: ok | exit 0 | outputs identical",
+      "C27-06 exit and receipt scope: ok | exit 0 | outputs identical",
+      "fields: missing input | 68 of 90 usable | missing input 22 | structural error 0",
+      "   arm_dropped_failure.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   arm_dropped_failure.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   arm_dropped_failure.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   arm_sensitive.value: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   elsewhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   elsewhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   elsewhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   one_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_anywhere.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_anywhere.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_anywhere.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_selected.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_selected.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   repeats_selected.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   selected_no_arm.total: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   selected_no_arm.SAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "   selected_no_arm.UNSAT: missing file (missing input) | experiments/results/c27-04-selected/summary.json absent",
+      "saved C27-08 report.md: ok | 41 resolved fields compared (5 of them zero), 22 not compared (field unavailable)",
+      "saved C27-08 report.json: ok | 68 resolved fields compared (9 of them zero), 22 not compared (field unavailable)",
+      "saved D27-02 report.json: ok | 68 resolved fields compared (9 of them zero), 22 not compared (field unavailable)",
+      "missing input: C27-04 selected group, fields",
+      "structural error: none",
+      "disagreement: none",
+      "failure: none",
+      "E27-03 final status: exit 2 (1 if any disagreement, structural error or failure; otherwise 2 if any missing input; otherwise 0)"
+     ],
+     "stderr_empty": true
+    }
+   },
+   "unnamed_detection": []
+  }
+ },
+ "files": 171,
+ "manifests": {
+  "experiments/results/e27-01-totals/manifest.json": "9d321f9a",
+  "experiments/results/e27-02-trace/manifest.json": "dcc531c5",
+  "experiments/results/e27-03-saved/manifest.json": "6e29bde7"
+ },
+ "modules": {
+  "experiments/claude_a27_07_isolated.py": "2c14cdd71dfc531a7a0bf75ac74e8c207707349639387ad764a2582c3e92e2cb",
+  "experiments/claude_e27_01_totals.py": "247d53e1",
+  "experiments/claude_e27_02_trace.py": "60f90929",
+  "experiments/claude_e27_03_saved.py": "5ffcba04"
+ },
+ "objects": {
+  "blob": 13,
+  "commit": 8,
+  "tree": 32
+ },
+ "references": [
+  "04466ac3d35db96c4b22fa077e583b23905baa88:experiments/results/k20-20-exit-records/runs.jsonl",
+  "13f524a015504e54e609ef97d37420d3c8a1651b:experiments/results/d17-01-ag1-repeats/runs.jsonl",
+  "13f524a01:experiments/claude_d17_01_ag1_repeats.py",
+  "19d14586c7ccac88ba0ae10579bbf3035d2db42f:experiments/results/r19-02-low-load/runs.jsonl",
+  "19d14586c:experiments/claude_r19_02_low_load.py",
+  "ad0395385ad6c82817a9aa701c167d4eb73717df:experiments/results/t19-15-23/run.json",
+  "ce3bc2e987367f930146bf3cd98e277ea45cd9a2:experiments/results/s19-02-quiet/runs.jsonl",
+  "ce3bc2e98:experiments/claude_d17_02_budget.py",
+  "da8e5cc9f:experiments/claude_k20_21_r1908_fresh.py",
+  "da8e5cc9fed0d7f7073bed072a8b6f041ea6be11:experiments/results/k20-21-r1908-fresh/run.json",
+  "e98aae10d9d631654502a584f78b2e43dd9fdbb3:experiments/results/d17-02-budget/runs.jsonl",
+  "e98aae10d:experiments/claude_d17_02_budget.py",
+  "e990a4ff9799b7017b18f1826ffc8bf05003560a:experiments/results/k20-22-replay-cpu/run.json",
+  "e990a4ff9:experiments/claude_k20_22_replay_cpu.py"
+ ],
+ "task": "E27-07"
+}

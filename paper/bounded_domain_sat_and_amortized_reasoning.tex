@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{5cf68b10}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{90b7cdf6}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25974,12 +25974,141 @@ The verdict and the exact set of attainable $b$ values form a
 finite disjoint partition of originals for this observation. Membership
 of $i$ in the set records exactly whether some witness has count $i$.
 The five-variable example attains $\{1,2,3\}$. This classification
-forgets proof identity and gives no bound on discovery. The binary
-case with two records permitted per leaf remains open for the
-individual prefix bound.
+forgets proof identity and gives no bound on discovery. The next
+result settles the individual prefix bound for binary joins even
+when a leaf can contain several records.
 
 \href{https://github.com/akmaier/OracleMachines/blob/5cf68b10/research/opus-results/2026-12-28-noon-review.md}{Proof review and projection examples.}
 \href{https://github.com/akmaier/OracleMachines/tree/5cf68b10/experiments/results/cnf-opus-dec28-noon-review}{Independent checks.}
+
+\subsection{Binary joins at every fixed leaf cap}
+
+Can larger leaves substitute for the ternary join in Proposition 13.8?
+Even if the meanings of labels are chosen separately for each proof,
+the following obstruction persists. The prefix can depend on the cap.
+We retain the same interface and signed substitution conventions.
+
+\begin{proposition}
+For every fixed leaf cap $L\ge 1$, binary joins give
+$\max_w b(w)=3$ on supplied refutation prefixes. For each such cap
+there is one original with attainable counts $\{1,2,3\}$.
+\end{proposition}
+
+\begin{proof}
+Proposition 13.6 gives the upper bound. We construct a prefix with
+two relevant arities, $n$ and $d>n$. At full exposure, write $K$
+for the number of conflicting total inputs. Each clause excludes the
+points falsifying it. Signed renaming preserves $K$. When two nested
+nodes on the same variables have the same count, their excluded sets
+coincide by inclusion.
+
+\emph{Base records.}
+Choose an odd $n>\max(2,L)$ large enough that
+\[
+ m=n(L-1)+1 < 2^{\lfloor n/2\rfloor}.
+\]
+Take all $n$ positive units and $m$ distinct clauses of width $n$.
+One is the all-negative clause $\kappa$. The other $m-1$ exclude
+distinct points with at least two zeros. There are enough since
+$m\le 2^n-n$. Use as tests the all-ones point and the $n$ points
+with exactly one zero. Each test is excluded by exactly one base
+record, respectively $\kappa$ and the corresponding unit. Call
+these $n+1$ records compulsory. They already give a unit conflict.
+
+\emph{Outer records.}
+Put $r=(L+1)^2$ and $d=n+\max(3,\lceil\log_2 r\rceil)$.
+For each test choose $r$ distinct extensions to $d$ variables
+and add the full clauses excluding those points. There are
+$(n+1)r>4L$ outer records, also more than $(n+m+1)(L-1)$.
+A given test has $T=2^{d-n}\ge r>2L$ possible extensions.
+
+\emph{Forcing a fully exposed subtree.}
+Suppose two classes per arity suffice. A node containing some but
+fewer than all outer records exposes all $d$ variables. Call such
+nodes mixed. There is a leaf with only outer records, since each
+base record can share its leaf with at most $L-1$ outer records.
+Its count is at most $L$. At the lowest common ancestor of the
+outer leaves, both children are mixed and one contains more than
+$2L$ outer records. Thus all mixed counts take only two values,
+a low value at most $L$ and a high value $K_*>2L$. Low nodes have
+only outer records because any base clause excludes at least $T$
+points.
+
+Within each high child of this ancestor select a minimal high
+descendant, allowing the child itself. It has at most $L$ outer
+records. Indeed, if it is internal, two low children could exclude
+at most $2L$ points. So one child is a base-only subtree and the
+other is low. If the selected node's base records $Q$ exclude $q$
+points of the $n$-cube, then
+\[
+ qT\le K_*\le qT+L.
+\]
+Thus two selected nodes have equal $q$ and disjoint records.
+Every test must be excluded by at least one selected $Q$. Otherwise
+each child of the common ancestor accounts for at most $L$ of that
+test's extensions. For a high child this follows because its excluded
+set equals that of its selected descendant. Two children cannot
+account for all $r>2L$ distinct extensions.
+
+If two disjoint base subsets cover the tests, they split the units
+into groups of sizes $i$ and $n-i$. The respective units exclude
+$2^n-2^{n-i}$ and $2^n-2^i$ points. The difference in absolute value
+is at least $2^{\lfloor n/2\rfloor}$ by oddness of $n$. The $m$ full
+base clauses cannot close this gap. So there is just one selected
+node. Its $Q$ contains every compulsory record. It cannot be a leaf.
+Its base-only child therefore contains $Q$, and every node of that
+subtree exposes its whole support because all outer records lie outside.
+
+\emph{A third count at arity $n$.}
+The subtree excludes all $2^n$ points and the high outer count
+is $2^d$. No leaf can mix outer and base records. Such a leaf would
+be high, hence would need every compulsory record to exclude all
+$T>L$ extensions of each test. At most $n(L-1)$ full base clauses
+can share leaves with units. Thus some leaf has only full base
+clauses and excludes at most $L$ points at arity $n$.
+
+Descend in the fully exposed subtree to a minimal node containing
+every compulsory record. It is internal. Each child allows the test
+of a missing compulsory record. The child holding $\kappa$ exposes
+all $n$ variables. Its count must therefore be the low count at
+arity $n$. It cannot contain a unit, which excludes $2^{n-1}>L$
+points. The other child holds all units and lacks $\kappa$, so it
+excludes exactly $2^n-1$ points. This is a third count.
+
+\emph{One original.}
+Take just the compulsory records and one outer clause as premises.
+Join the first $n-1$ units in a chain at full exposure. Attach the
+outer leaf, the last unit and $\kappa$ in turn, exposing the first
+$n+2$ variables, the first $n+1$, then none. Only the unit leaves
+repeat an arity, giving $b=1$. Insert the remaining records before
+the empty line to attain three. Insert also the opposite unit on the
+first variable and join the two opposite units first to obtain the
+clause and conflict description. A pure outer leaf and a large child
+of the common ancestor still force distinct counts at arity $d$,
+giving $b=2$. All insertions are permitted by the initial conflict.
+\end{proof}
+
+For $L=2$ a smaller example uses 19 records on five variables.
+Use $(x_1),(x_2),(x_1\lor x_2),(\neg x_1\lor\neg x_2)$ and the
+full clauses excluding the extensions of $11,01,10$ by the five
+suffixes $000,001,010,011,100$. The same outer count forces a
+fully exposed subtree containing the units and the negative binary
+clause. Indeed, splitting the units between two disjoint covers
+of the tests gives counts three and two on the base, while keeping
+them together gives at least three against at most two. If the
+positive binary clause lies outside the forced triple it is a
+singleton leaf. The six trees on the triple with this additional
+leaf and the 36 trees on all four records each exhibit at least
+three distinct counts at arity two.
+
+Thus binary and ternary joins differ on individual prefixes at every
+fixed leaf cap, although their shared dictionary bounds agree. The
+verdict and the exact set of attained counts partition the originals
+for this observation. Which distinctions survive replacement in a
+larger context remains a separate question.
+
+\href{https://github.com/akmaier/OracleMachines/blob/90b7cdf6/research/opus-results/2026-12-28-afternoon-review.md}{Proof review and small example.}
+\href{https://github.com/akmaier/OracleMachines/tree/90b7cdf6/experiments/results/cnf-opus-dec28-afternoon-review}{Independent checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

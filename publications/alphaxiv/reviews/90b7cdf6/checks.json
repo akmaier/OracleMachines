@@ -1,0 +1,251 @@
+{
+  "added_proof_blocks": 7,
+  "added_subsections": 6,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": 4,
+    "checked": 4,
+    "independent": {
+      "caps": 64,
+      "sample_bounds": [
+        {
+          "L": 1,
+          "copies": 4,
+          "d": 6,
+          "m": 1,
+          "min_gap": 2,
+          "n": 3
+        },
+        {
+          "L": 2,
+          "copies": 9,
+          "d": 13,
+          "m": 10,
+          "min_gap": 16,
+          "n": 9
+        },
+        {
+          "L": 3,
+          "copies": 16,
+          "d": 15,
+          "m": 23,
+          "min_gap": 32,
+          "n": 11
+        },
+        {
+          "L": 4,
+          "copies": 25,
+          "d": 18,
+          "m": 40,
+          "min_gap": 64,
+          "n": 13
+        },
+        {
+          "L": 5,
+          "copies": 36,
+          "d": 19,
+          "m": 53,
+          "min_gap": 64,
+          "n": 13
+        },
+        {
+          "L": 64,
+          "copies": 4225,
+          "d": 78,
+          "m": 4096,
+          "min_gap": 4294967296,
+          "n": 65
+        }
+      ],
+      "small": {
+        "inner": {
+          "11": {
+            "signatures": [
+              [
+                1,
+                3,
+                4
+              ]
+            ],
+            "trees": 6
+          },
+          "15": {
+            "signatures": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                1,
+                3,
+                4
+              ],
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "trees": 36
+          }
+        },
+        "large_pair_candidates": [],
+        "mixed_leaf_counts": [
+          8,
+          9,
+          16,
+          17
+        ],
+        "records": 19,
+        "sole_core_masks": [
+          11,
+          15
+        ]
+      },
+      "witnesses": [
+        {
+          "L": 1,
+          "lengths": [
+            5,
+            20,
+            21
+          ],
+          "prefix_checks": 3,
+          "tested_points": 4
+        },
+        {
+          "L": 2,
+          "lengths": [
+            11,
+            109,
+            110
+          ],
+          "prefix_checks": 3,
+          "tested_points": 10
+        },
+        {
+          "L": 3,
+          "lengths": [
+            13,
+            226,
+            227
+          ],
+          "prefix_checks": 3,
+          "tested_points": 12
+        },
+        {
+          "L": 4,
+          "lengths": [
+            15,
+            403,
+            404
+          ],
+          "prefix_checks": 3,
+          "tested_points": 14
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/l28-01-pairs/pairs.json",
+      "sha256": "b5f2ed9c26eabb720b8174d17722316bd00c74d68ef939251d1e975f2d764b61"
+    },
+    {
+      "path": "experiments/results/l28-02-common/common.json",
+      "sha256": "16b40a75855c838adae09226746944c0b0778cd0866bc75f027b9a5e85574c07"
+    },
+    {
+      "path": "experiments/results/l28-03-spectra/spectra.json",
+      "sha256": "69491b4481ef60246ca33fa4a9102449fa10ba34b024693f5a96c746c3d734eb"
+    },
+    {
+      "path": "experiments/results/l28-04-models/models.json",
+      "sha256": "80082b3dd328ce4ad2f98fb0d19652775e1ad0f384db74eb3746d6b8fccda8c2"
+    },
+    {
+      "path": "experiments/claude_l28_01_pairs.py",
+      "sha256": "194aa1a69c88de124ab17fcacc22a2d83800beaab0ed5a426b7db46cce8d30cd"
+    },
+    {
+      "path": "experiments/claude_l28_02_common.py",
+      "sha256": "2ae0cf3e480e2339e698d285481e0663eaf71794c9cefd449a27e628bc2ca8b0"
+    },
+    {
+      "path": "experiments/claude_l28_03_spectra.py",
+      "sha256": "30ff57ebb74df205f60c9e6f237626a3c968f6bf285ade2069b8ee9f763aaf08"
+    },
+    {
+      "path": "experiments/claude_l28_04_models.py",
+      "sha256": "09f7bb686ff0e73e292e4d3e3568395b78f1b15887bea92237abb7f95119b866"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-01-pairs.md",
+      "sha256": "6e39f0d6fbdc78d0183e5f52b7bd656f050f5c57b910e8cce95ebaeb8d406eb6"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-02-common.md",
+      "sha256": "f75b1970a05da49c007d5f1a7c6abfaf4fc6ad210f6625946156884b35c99e2e"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-03-spectra.md",
+      "sha256": "92f78be11ddfa4e096e1d1a433a9ea60cce094a2184c6557797d300cb35e1f6b"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-04-models.md",
+      "sha256": "d4c6268c3f3cd5890a8d8b39f8bc2a52f1e356c7341238b14aed9809c4f0b52b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-afternoon-review/binary.json",
+      "sha256": "ab253d4d587df4c927c08ea7135a14d10950ad7af566a60bb3e3ed522b8aca42"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-afternoon-review/binary.py",
+      "sha256": "d9adf9445ed00b35f18714031c593a8634453e9ce892a067f9d23ab38c31924b"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-afternoon-review.md",
+      "sha256": "d50712b03e81d5a4931995f5e0043b66ffe1cc6afd7ac848af5a2b9f05446f9e"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "454e5f5fccc6f38350ce97ec6e201c3de7e6520e80540b7c0b5d02fbca8a5939"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "bc4605ef81947b56f5d8c274c180cbee29e1118e86d14a6fccf90f0cca0aae0c"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "fede9c3376a14416ff09300bf606dce0d3d9307051f016c81407ee2965a8ad6a"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "The binary bound is for supplied records, with a different example allowed for each fixed leaf cap. The 42-tree enumeration covers the forced core, with the outer cases excluded by proof. Arity, role, grouping and wiring remain external.",
+  "local_pdf_sha256": "806cf411341685c048c07e79e5d797e64ade2513ea1027babc2c7c2bededbcf8",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "0d5e498ec9be0c1990b063a964bb19bd0d91454dbc2c1f9ce5d433ce733804f1"
+  },
+  "pages": 475,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "90b7cdf6c051a6afe90952d7e0a010d567884572",
+  "revised_subsections": [
+    "13.48 Closing transition",
+    "13.49 Binary joins at every fixed leaf cap"
+  ],
+  "total_proof_blocks": 116,
+  "visual_pages_inspected": [
+    1,
+    465,
+    466,
+    467,
+    468,
+    475
+  ]
+}

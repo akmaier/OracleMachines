@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{90b7cdf6}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{13e718b3}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -26109,6 +26109,100 @@ larger context remains a separate question.
 
 \href{https://github.com/akmaier/OracleMachines/blob/90b7cdf6/research/opus-results/2026-12-28-afternoon-review.md}{Proof review and small example.}
 \href{https://github.com/akmaier/OracleMachines/tree/90b7cdf6/experiments/results/cnf-opus-dec28-afternoon-review}{Independent checks.}
+
+\subsection{Substitution at one named variable}
+
+For marked completed models, attach a context by identifying one
+named variable $x_1$ and keeping private variables disjoint. Merge
+duplicate units. We observe the set of attainable $b$ values after
+regrouping the combined records, with one record per leaf.
+Under \emph{local exposure}, every node may expose any part of its
+support containing all variables shared with the exterior. Under
+\emph{parent visibility}, its interface must additionally be contained
+in the union of its children's interfaces. The lower bound of
+Proposition 13.9 allows all local exposures, and the constructions
+attaining its three counts respect parent visibility.
+
+Under either convention, take binary joins and the two fragments
+$(\neg x_1)$ and $(\neg y),(\neg x_1\lor y)$. Each forces $x_1$
+false and has spectrum $\{1\}$. Attach $(\neg x_1\lor z)$.
+For $z$ false the two completed counts are $(1,1)$, while for $z$
+true they are $(2,1)$. The resulting spectra differ. The accompanying
+finite check enumerates the possible subtree interfaces and table
+dictionaries, including the parent visibility test.
+
+\begin{proposition}
+Under local exposure with any fixed fan-in cap $D\ge2$ and
+singleton leaves, infinitely many fragments with the same projection
+and spectrum at one named variable are pairwise distinguishable
+by their spectra after attachment.
+\end{proposition}
+
+\begin{proof}
+Let $U_q$ consist of the unit $x_1$ and $q$ private positive units.
+Each has one model and count one. For even $n\ge8$ the context
+contains all positive units on $X=\{x_1,\ldots,x_n\}$ and one positive
+clause of each width $2$ through $n$. For $2\le w\le n/2$ take
+the width-$(n-w)$ support to be $X\setminus P_w$, where
+\[
+ P_w=\{x_{w+1},\ldots,x_{2w}\}.
+\]
+Use the first $j$ variables at every remaining width $j$. The sets
+$P_w$ are pairwise incomparable under inclusion. Every glued
+original still has a unique model.
+
+If $p\ge n-1$, attach the private units of $U_p$ to $x_1$ one by one,
+exposing only $x_1$ at the joins. Add the other core units in turn.
+With $i\ge2$ core units present, expose those units and $n+1-i$
+private ones. Attach the nonunit clauses in turn, retaining arity
+$n+1$ except at the empty root. The joins at arity $n+1$ force
+everything. Clause leaves use smaller arities. This gives count one.
+
+Now fix $q$ and suppose count one suffices. Every clause leaf
+exposes all its variables because the units lie outside. Hence
+at arities $2$ through $n$ the only allowed table is the clause
+table, which forces nothing on empty input and excludes one point.
+
+Give a node weight $w$ equal to its number of core units. Follow
+a child of greatest weight from the root to a leaf. The last node
+of weight at least $a\ge2$ has weight in $[a,D(a-1)]$ whenever
+$n\ge a$. Form $q+2$ such intervals starting at $a=2$, each next
+start equal to $D(a-1)+q+1$. Choose $n$ twice the final right
+endpoint. The selected weights differ by more than $q$ and lie
+between two and $n/2$.
+
+Each selected node exposes at least two variables. If the width-$n$
+clause is outside, the $w$ core unit variables are shared. If inside,
+the remaining $n-w$ core variables are shared. Exactly the units
+in the node are forced on empty input, since all clauses are positive.
+
+At arity at most $n$, no forced variable can be exposed. Thus the
+width-$n$ clause is inside and the exposed set is exactly the
+complement in $X$ of the core units present. Every clause touching a
+hidden unit is satisfied. To exclude exactly one total input a
+remaining clause must cover this entire exposed set. Thus the core
+units in the node have variable set $P_w$. These sets are nested
+along a path, so at most one selected node can have this form.
+
+At arity above $n$, between $w+1$ and $w+q$ exposed variables are
+forced, since at most $n-w$ are unforced. The selected weights thus
+require distinct arities. This leaves at least $q+1$ nodes for only
+$q$ arities, a contradiction. Hence the count is two. Starting at
+$q=0$ and choosing each next index larger than all previous thresholds
+$n(q)-1$ gives the claimed family.
+\end{proof}
+
+The proof excludes every finite-valued invariant alone for this
+observation. A rule with unbounded private data, such as the number
+of private units, is outside that claim. The upper construction
+reintroduces private variables when $x_2$ enters. This violates
+parent visibility. The companion argument shows that under strict
+binary parent visibility the same contexts of size $n\ge8$ give
+count two for every number of private units. Whether another family
+gives an infinite separation there remains open.
+
+\href{https://github.com/akmaier/OracleMachines/blob/13e718b3/research/opus-results/2026-12-28-context-review.md}{Context proof and visibility comparison.}
+\href{https://github.com/akmaier/OracleMachines/tree/13e718b3/experiments/results/cnf-opus-dec28-context-review}{Independent checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

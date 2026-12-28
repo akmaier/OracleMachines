@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 29 at 00:00 · Equal sizes still require unbounded substitution labels
+
+For every fixed fan-in cap and one or two records per leaf, [the matched families](opus-results/2026-12-29-midnight-review.md) require arbitrarily many distinct labels even when the private variable count, clause count, literal count, model count, projection and spectrum agree. The argument covers all groupings under either exposure rule. The fragments have unique models. The width histogram varies, and the construction can be very large. An unrestricted parameter carrying the family of completed records does suffice for this observation. On 68 fragments that improves the bound on contextual classes from 16–37 to **16–26**.
+
+For binary joins, $3\le n$ and $L\le n$, [the new graph argument](opus-results/2026-12-29-midnight-review.md#7-a-shorter-full-cube-argument-with-no-required-unit-coverage) excludes count one for every completed prefix containing the full cube, without unit coverage. The five UNSAT spectra are unchanged. The [next gaps](../todo.md) include packing three records, matching width histograms, and mixed SAT spectra. [Independent evidence](../experiments/results/cnf-opus-dec29-midnight-review/counts.json).
+
 ### December 28 at 20:00 · Five UNSAT spectra, infinitely many substitution responses
 
 The [evening proof](opus-results/2026-12-28-evening-review.md) rules out $\{1,3\}$ at **every binary leaf cap**. For $n\ge3$ and $L\le n$, padding an accepted prefix with every signed unit and the full cube forces count two. At larger caps a single leaf can hold all reasons needed for a propagation conflict, excluding three. The two-variable case is separate. Together with the previous constructions this gives exactly $\{1\}, \{2\}, \{1,2\}, \{2,3\}, \{1,2,3\}$ across UNSAT originals. The verdict and the exact set of attained counts partition originals. Projecting one count at a time gives overlaps.

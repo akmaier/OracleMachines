@@ -1,10 +1,8 @@
 """L28-13: audit of the evening proof that the UNSAT spectrum {1, 3} is impossible at every binary leaf cap.
 
 Checks:
-  A. the counterexample to one intermediate sentence of the conflict case ("with just one unit and n >= 4 a
-     conflicting leaf needs at least three nonfull records"): (x1), (-x1 | x2), (-x1 | -x2) with n - 3 full clauses on
-     n = 4..6 variables is a conflicting leaf of n records holding n - 3 full records; the charge of n - 3 full records
-     per unit still holds;
+  A. the tight one-unit case: the unit and the two binaries are all nonfull at n = 4..6.
+     Count each category from the records. The remaining n - 3 records have full width.
   B. all capacity inequalities of the three empty-input cases for n = 3..64, with the exact excess E against
      (T - n) m + N - T for n >= 5, the fraction argument at n = 3, 4 and the asymptotic bound from n = 24;
   C. the lemma itself at n = 3 under the relaxed observer of L28-07 (a sound necessary condition): the full cube
@@ -37,7 +35,9 @@ def part_a():
     rows = []
     for n in (4, 5, 6):
         leaf = [(1,), (-1, 2), (-1, -2)] + [c for c in cube(n) if c[0] < 0][:n - 3]
-        rows.append(dict(n=n, records=len(leaf), full=n - 3, nonfull=2, units=1, conflicts=conflicts(leaf)))
+        rows.append(dict(n=n, records=len(leaf), full=sum(len(c) == n for c in leaf),
+                         nonfull=sum(len(c) < n for c in leaf),
+                         units=sum(len(c) == 1 for c in leaf), conflicts=conflicts(leaf)))
     return rows
 
 
@@ -153,9 +153,10 @@ def main():
     print(d, flush=True)
     e = part_e()
     print(e, flush=True)
-    out = dict(sentence_counterexample=a, capacities=b, capacities_ok=b_ok, min_shortfall_5_to_23=shortfall,
+    out = dict(tight_one_unit_leaves=a, capacities=b, capacities_ok=b_ok, min_shortfall_5_to_23=shortfall,
                lemma_n3_relaxed=c, large_leaf_trees=d, two_variables=e)
-    ok = all(r['conflicts'] for r in a) and b_ok
+    ok = all(r['conflicts'] and r['units'] == 1 and r['nonfull'] == 3
+             and r['full'] + r['nonfull'] == r['records'] == r['n'] for r in a) and b_ok
     ok &= all(not r[k] for r in c for k in r if k.endswith('feasible'))
     ok &= all(max(r['classes_per_arity'].values()) <= 2 for r in d) and e['max_b_at_L1'] <= 2
     OUT.mkdir(parents=True, exist_ok=True)

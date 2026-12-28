@@ -1,0 +1,301 @@
+{
+  "added_proof_blocks": 6,
+  "added_subsections": 5,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": 5,
+    "checked": 5,
+    "independent": {
+      "binary": {
+        "relaxed_palettes": 96,
+        "subsets": 2047,
+        "surviving": 0
+      },
+      "cap_pairs": 120,
+      "cycle": {
+        "models": [
+          [
+            1,
+            2,
+            -3,
+            4
+          ],
+          [
+            1,
+            2,
+            3,
+            -4
+          ]
+        ],
+        "same_original_orbit": false,
+        "same_untagged_orbit": true
+      },
+      "spectra": {
+        "binary_arities": [
+          1,
+          2,
+          2,
+          5,
+          4,
+          3,
+          0
+        ],
+        "opposite_unit_examples": 3,
+        "prefix_lengths": [
+          4,
+          35,
+          36
+        ]
+      },
+      "ternary": {
+        "3": {
+          "P": {
+            "labels": {
+              "0": [
+                "B"
+              ],
+              "1": [
+                "C"
+              ],
+              "2": [
+                "B",
+                "C"
+              ],
+              "3": [
+                "B",
+                "C"
+              ]
+            },
+            "nodes": 20
+          },
+          "chain": {
+            "labels": {
+              "0": [
+                "B"
+              ],
+              "1": [
+                "C"
+              ],
+              "2": [
+                "C",
+                "F"
+              ],
+              "3": [
+                "B",
+                "C"
+              ]
+            },
+            "nodes": 18
+          }
+        },
+        "4": {
+          "P": {
+            "labels": {
+              "0": [
+                "B"
+              ],
+              "1": [
+                "C"
+              ],
+              "2": [
+                "B",
+                "C"
+              ],
+              "4": [
+                "B",
+                "C"
+              ]
+            },
+            "nodes": 36
+          },
+          "chain": {
+            "labels": {
+              "0": [
+                "B"
+              ],
+              "1": [
+                "C"
+              ],
+              "2": [
+                "C",
+                "F"
+              ],
+              "3": [
+                "C",
+                "F"
+              ],
+              "4": [
+                "B",
+                "C"
+              ]
+            },
+            "nodes": 36
+          }
+        },
+        "5": {
+          "P": {
+            "labels": {
+              "0": [
+                "B"
+              ],
+              "1": [
+                "C"
+              ],
+              "2": [
+                "B",
+                "C"
+              ],
+              "5": [
+                "B",
+                "C"
+              ]
+            },
+            "nodes": 68
+          },
+          "chain": {
+            "labels": {
+              "0": [
+                "B"
+              ],
+              "1": [
+                "C"
+              ],
+              "2": [
+                "C",
+                "F"
+              ],
+              "3": [
+                "C",
+                "F"
+              ],
+              "4": [
+                "C",
+                "F"
+              ],
+              "5": [
+                "B",
+                "C"
+              ]
+            },
+            "nodes": 70
+          }
+        }
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "experiments/results/k28-01-single/single.json",
+      "sha256": "5f86b891770e24bcc96f931fff32915acfe6fbd6d81edf4f5a5c44f21784a75a"
+    },
+    {
+      "path": "experiments/results/k28-02-ab/ab.json",
+      "sha256": "f0e4daa6e203cc003b062ab28990f66ab94a97b52aa07a9e33e40a46fb1da1fb"
+    },
+    {
+      "path": "experiments/results/k28-03-caps/caps.json",
+      "sha256": "ab9d61009fb7961278ae0d7725cd6f45d888de5e09da31c8bd8b183c417642db"
+    },
+    {
+      "path": "experiments/results/k28-04-prefixes/prefixes.json",
+      "sha256": "9596b1d5f1afc71e9183c0d34b6e4d590a54b050fe558f00a5ec7993521d6875"
+    },
+    {
+      "path": "experiments/results/k28-05-models/models.json",
+      "sha256": "85dfab6c8d64ea3ce4c4839eef4c4e833f9ae3c884390a1c158ed32e5738c51d"
+    },
+    {
+      "path": "experiments/claude_k28_01_single.py",
+      "sha256": "c5ecb67a9eee634e609f77b117edecb536f6b299982c313330e9af4eaf9cfab9"
+    },
+    {
+      "path": "experiments/claude_k28_02_ab.py",
+      "sha256": "307a7f6c44ba7f0931aeaf367bad15abed4b18c54fe74fcd29c0b36748644163"
+    },
+    {
+      "path": "experiments/claude_k28_03_caps.py",
+      "sha256": "029910fbd11d1864d988bbb64b8ab45f3e38b1073f197a8e4fad4a43e88f1c56"
+    },
+    {
+      "path": "experiments/claude_k28_04_prefixes.py",
+      "sha256": "f4634541d59bc762a97f706e33fb83ac8b63f94b51206e4c942a9657ec75cfb4"
+    },
+    {
+      "path": "experiments/claude_k28_05_models.py",
+      "sha256": "72f47609489a15bb6e6fd3e7086701204fbbfacec1f5f9cfce52a17354cd5dc4"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-K28-01-single.md",
+      "sha256": "ebffd304c20e362cc8995dcec4467776ff0f47e880e2b065dc4806b55b4d94df"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-K28-02-ab.md",
+      "sha256": "a9aea1313dc98b3eec21ba7aa4273ef4cc7f942e231a66cdfc5b06d817db8381"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-K28-03-caps.md",
+      "sha256": "2e6b121ac87dae5d01a1d16f74619160afbf05dc4165649c0afc3b0f7fea1db2"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-K28-04-prefixes.md",
+      "sha256": "e16f24ab18da1ca45363bf1f7854f3c0f8414e85f5c8c8d04bf9eab412a0cf18"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-K28-05-models.md",
+      "sha256": "ea175c27fb82c472c935cd812dcfa3df32f234408b1dd070e62396c57ae00f61"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-K28-06-reconciliation.md",
+      "sha256": "572ad05bf0b712d3f04d581e2a4ee2ee90b2a70736f1522f50637b2e6cb6d9f8"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-noon-review/labels.json",
+      "sha256": "4f86ed99828d215d8cfc4659481295cbf946dea6eb932150412a051228d81bc3"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-noon-review/labels.py",
+      "sha256": "b2dd7dd37ab5fa43b3bff3593d129d3a935094fced03499f44d4e5481b71619b"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-noon-review.md",
+      "sha256": "374892e03cec5afda503ad5cd59ab15829524f917665d979d8a4b039229369d4"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "965d362e8ef07b9fb6e350d95a95d2d01ab3888c069aeb99084615c359790395"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "6647dfb7801a62c3080eed41e1b852bea903a19ed6a1d349dd257a255dc70b4f"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "5787b0c30ef64e0813f8bd4d93b066f3acf4a4c11c50cdb5626ccb92ea24029a"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "limits": "The three-symbol bound concerns shared local table meanings for fixed caps with arity and signed wiring given. The two-symbol ternary bound allows meanings to vary across prefixes. A partition by attainable counts omits individual proof identity and the cost of discovery.",
+  "local_pdf_sha256": "39ab76f21fa476cde2f48ebdce198d8804ae95f2a0dd8297193eba9a5041d548",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "adb53c444f63dbd184fe0b8892bde8edeb1931594eb006b3a34451aa767c9897"
+  },
+  "pages": 474,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "5cf68b10247173104cfc64bcdb61449e868c512d",
+  "revised_subsections": [
+    "13.48 Two labels for one prefix and three for all"
+  ],
+  "total_proof_blocks": 115,
+  "visual_pages_inspected": [
+    1,
+    464,
+    465,
+    466,
+    467,
+    474
+  ]
+}

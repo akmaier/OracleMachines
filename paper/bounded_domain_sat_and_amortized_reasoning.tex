@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{4fd6c3bf}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{5cf68b10}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25852,6 +25852,134 @@ separate. No bound on discovery time follows.
 
 \href{https://github.com/akmaier/OracleMachines/blob/4fd6c3bf/research/opus-results/2026-12-28-morning-review.md}{Proof review and observation counts.}
 \href{https://github.com/akmaier/OracleMachines/tree/4fd6c3bf/experiments/results/cnf-opus-dec28-morning-review}{Independent checks and examples.}
+
+\subsection{Two labels for one prefix and three for all}
+
+For a supplied prefix $w$, let $b(w)$ minimize, over allowed trees
+and exposures, the maximum number of distinct signed table classes
+at any one arity. A shared dictionary fixes the meanings of the
+symbols at each arity across all prefixes. We allow arbitrary
+dependence on arity. Signed wiring and grouping are separate data.
+The leaf cap $L\ge 1$ and the fan-in cap $D\ge 2$ are fixed.
+
+\begin{proposition}
+Three symbols are necessary and sufficient for a shared dictionary
+over all supplied prefixes. If $D\ge 3$, the maximum of $b(w)$ is two.
+\end{proposition}
+
+\begin{proof}
+Proposition 13.6 gives the shared upper bound. In its trace let $k$
+be the number of forced variables before conflict. When $k\ge2$,
+join the first $k-1$ reasons in a chain. Combine that chain, the last
+reason and the conflicting clause in a single ternary join. Attach
+unused records one by one. With full exposure except at the empty
+root, consistent joins have arity below $k$ and positive-arity
+conflicting joins have arity at least $k$. Only the clause table is
+needed in addition at any arity. For one forced variable join the
+two records directly. For zero start with the empty premise.
+The cutoff can depend on the prefix.
+
+Now suppose two symbols have common meanings. Put $H=\max(L,D)$
+and take $t\ge 2^{4L}-1$ with $2^t>8DH$. We first force both
+meanings at every arity $d\ge t$. All examples admit the single
+empty proof line.
+
+\emph{Force a clause.} Take opposite units on $x_1$ and $4L+1$
+full clauses excluding the points with $2^i-1$ initial ones and all
+other bits zero, $0\le i\le4L$. Their pair distances $2^j-2^i$
+for $j>i$ are distinct, since the exponent of two determines $i$.
+Every leaf with a full clause exposes all $d$ variables. Among leaves
+consisting solely of full clauses, two different leaves with at least
+two records have disjoint nonempty sets of pair distances among
+excluded points. Signed renaming preserves distances. Thus there
+are at most two such leaves and at most two leaves with units.
+Together they hold at most $4L$ full clauses. A remaining singleton
+forces the clause table $C_d$.
+
+\emph{Force conflict.} Take $N=2^d$ full clauses and
+\[
+ u=(x_1),\qquad s=(\neg x_1\lor x_2),\qquad
+ v=(\neg x_1\lor\neg x_2).
+\]
+Call a node mixed if it holds some but fewer than $N$ full clauses.
+All mixed nodes expose all variables. At the lowest common ancestor
+of leaves with full clauses, one child contains at least $N/D$ full
+clauses. Some leaf has only full clauses since $N>3L$. It excludes
+at most $L$ points, so even this one prefix needs two classes.
+
+Every mixed node with at least two records excludes at least two
+points. Since $C_d$ is reserved, all such nodes have the same second
+table and exclusion count $K\ge N/D$. Within each such child of
+the common ancestor, descend to a minimal such node. It contains at
+most $H$ full clauses, since it is a leaf or each child with full
+clauses is a singleton. The specials $u,s,v$ exclude disjoint
+fractions $1/2,1/4,1/4$. For each selected node the sum $q$ of its
+special fractions satisfies $qN\le K\le qN+H$. The intervals are
+disjoint and $K>H$, so the selected nodes use disjoint sets of
+specials of equal positive weight.
+
+With one nonsingleton mixed child, $K\ge N-D+1>3N/4+H$, forcing
+$q=1$. With several, weight $1/4$ supplies at most two children,
+accounting together with the singletons for at most
+$2(N/4+H)+D-2<N$ full clauses. The only other disjoint equal
+weights come from $\{u\}$ and $\{s,v\}$. On empty input the former
+node derives a unit and the latter derives nothing. Thus $q=1$
+is forced. All three specials together give constant conflict $B_d$.
+
+\emph{Exclude the pair.} Use Example B of Proposition 13.6 at an
+arity $d$ so large that $2^{d-(t-1+H)}>H$. A subtree containing
+only chain clauses exposes its entire support because the full cube
+lies outside. If its largest index is at least $t$, it must be a
+singleton. Two chain clauses exclude at least two points yet allow
+the all-true assignment, contrary to the available $C$ and $B$.
+
+A minimal nonsingleton mixed node thus contains at most $H$ full
+clauses and at most $t-1+H$ chain clauses. Each chain-only child
+contributes at most one index at least $t$, and a leaf holds at most
+$L$ records. The chain fractions $2^{-i}$ leave at least
+$2^{d-(t-1+H)}>H$ points even for the earliest possible indices.
+The full clauses cannot exclude them all. This node fits neither
+available table, a contradiction.
+\end{proof}
+
+\paragraph{Projection onto the original.}
+For binary joins with singleton leaves take $u,s,v$ above and one
+full clause on five variables. With just these premises join $u$
+to the full clause, then attach $s$ and $v$. Expose respectively the
+first four, the first three and zero variables. Only arity two repeats,
+with two clause leaves. Thus $b=1$. Inserting the other 31 full
+clauses gives $b=3$. Indeed, if two classes sufficed, full leaves
+force $C_5$ and the preceding mixed-node argument at $N=32$,
+$L=1,D=2$ forces constant conflict. Here $N/D>2$,
+$N-D+1>3N/4+2$ and $2(N/4+2)<N$. A minimal nonsingleton mixed
+node must join a single full leaf to all three specials. Their
+binary subtree at arity two contains a clause, a pair and constant
+conflict, excluding respectively one, two or three, and four points.
+This is a third class. Inserting the opposite unit as well gives
+$b=2$ by joining the opposite units first and by the distinct
+exclusion counts at arity five. All insertions pass the check since
+the original already conflicts.
+
+On the satisfiable side retain the original alongside its completed
+assignment units. Join those units first, then the remaining clauses.
+Each nonleaf table forces the exposed assignment, with no conflict
+at the empty root. The empty collection has this same root response.
+Forgetting which units were premises can merge distinct models up
+to symmetry. On a positive four-cycle of binary clauses with the
+extra unit $x_1$, rotation identifies the unmarked completions with
+only $x_3$ or only $x_4$ false. Every symmetry of the original fixes
+vertex 1 and hence vertex 3.
+
+The verdict and the exact set of attainable $b$ values form a
+finite disjoint partition of originals for this observation. Membership
+of $i$ in the set records exactly whether some witness has count $i$.
+The five-variable example attains $\{1,2,3\}$. This classification
+forgets proof identity and gives no bound on discovery. The binary
+case with two records permitted per leaf remains open for the
+individual prefix bound.
+
+\href{https://github.com/akmaier/OracleMachines/blob/5cf68b10/research/opus-results/2026-12-28-noon-review.md}{Proof review and projection examples.}
+\href{https://github.com/akmaier/OracleMachines/tree/5cf68b10/experiments/results/cnf-opus-dec28-noon-review}{Independent checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

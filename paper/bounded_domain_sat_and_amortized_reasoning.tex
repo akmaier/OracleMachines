@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9213d9f2}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a8113c5a}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25623,6 +25623,116 @@ proof admits a narrow tree. This invalidates the proposed converse.
 
 \href{https://github.com/akmaier/OracleMachines/blob/9213d9f2/research/opus-results/2026-12-28-midnight-review.md}{Proof review and counterexample.}
 \href{https://github.com/akmaier/OracleMachines/tree/9213d9f2/experiments/results/cnf-opus-dec28-midnight-review}{Checked model pairs.}
+
+\subsection{How many labels describe a completed refutation?}
+
+Consider an already verified addition-only reverse unit propagation
+(RUP) refutation. Take the set of its premises and lemma clauses,
+including the final empty clause $\square$. Remove duplicate literals,
+duplicate clauses and tautologies. Keep all other records, even when one
+clause implies another. This representation forgets line order.
+
+Group the records in a rooted tree with at most $L$ records per leaf.
+Each record belongs to exactly one leaf. A node exposes an interface
+of variables occurring below it, including all variables shared with the
+exterior. Any variable exposed by a parent must be visible in its
+child wherever it occurs. For each partial assignment of the interface,
+the node's table gives either conflict or the additional interface
+literals derived by unit propagation on its records.
+
+We count labels under the following convention. The arity $d$ is the
+number of interface variables. Given $d$, each label must specify one
+table up to signed renaming. The tree and the signed identifications of
+its variables are supplied separately. A uniform interpretation of a
+label may depend on $d$.
+
+\begin{proposition}
+For each supplied refutation we may choose one tree. For every fixed
+$L\ge 1$, the minimum alphabet covering all such refutations has size one
+with unrestricted fan-in and size two with any fixed fan-in cap $D\ge 2$.
+\end{proposition}
+
+\begin{proof}
+Let $C_d$ denote the table of one positive clause on $d$ variables.
+It describes every single clause exposing its full support after signed
+renaming. At arity zero it is the table of $\square$. Make each record
+a singleton leaf exposing its variables. Join all leaves at a root
+with empty interface. Since $\square$ is among the records, the root
+has table $C_0$. This also covers a tree consisting solely of the
+empty-clause leaf.
+
+For a binary tree, start with the leaf for $\square$ and join the other
+leaves one at a time. Expose all variables below each intermediate join
+and none at the root. Every join contains $\square$. Use a second label
+for the constant conflict table at positive arities and use $C_0$ at
+arity zero. At positive arity $C_d$ has a non-conflicting entry, so the
+two labels describe distinct tables.
+
+For necessity, choose $d\ge 2$ with $N=2^d>L\max(3,D)$. Use all $N$
+full signed clauses on the same $d$ variables and two opposite units
+on the first variable. The sole proof line is $\square$, justified
+by the units. In any admissible tree, a node containing $q$ full clauses
+with $0<q<N$ must expose all $d$ variables. Count its conflicting total
+assignments. Signed renaming preserves this count.
+
+At most three leaves contain a unit or $\square$. Since $N>3L$, some
+leaf contains only full clauses. Its count is at most $L$, as each
+full clause excludes one distinct assignment. Now take a lowest node
+with more than $L$ full clauses. Each child has at most $L$ of them,
+so $L<q\le DL<N$. Its count is at least $q$. We have two different
+tables at the same forced arity, for every choice of tree.
+\end{proof}
+
+The lower bound concerns a supplied proof. The upper bounds apply also
+when one proof per original is enough. Neither counts the information
+in the wiring. In one archived example there are 656 premises and
+9,066 lemma lines, giving 9,722 distinct records with 125,050 literal
+positions. Nor can these tables certify the sequence. For all four
+binary clauses on $x,y$, the checker accepts the two lines $(x),\square$
+and rejects the reverse order. Both give the same records.
+
+\paragraph{Requiring all trees changes the answer.}
+Take opposite units on $4m$ variables. Before the final empty clause,
+include $m$ disjoint blocks of the form $(a\lor b)$ and $m$ of the form
+$(\neg a\lor b)\land(a\lor\neg b)$, each on a separate pair. These
+additional clauses pass the checker because the premises already
+conflict. Across different trees of this same proof, a subtree can group
+$j$ blocks of the first kind and $m-j$ of the second, for $0\le j\le m$.
+The exterior units force all $2m$ variables to be exposed. Count the
+ordered pairs of literals on different variables for which assuming
+the first propagates the second. This invariant is $2j+4(m-j)$.
+Thus $m+1$ different labels are necessary at a common arity.
+
+\begin{proposition}
+If the choice of a concrete unordered tree must commute with every
+signed renaming, no fixed bounds on both fan-in and leaf size cover all
+completed refutations, even with unlimited labels.
+\end{proposition}
+
+\begin{proof}
+Take opposite units on a prime number $p>L$ of variables and the
+single proof line $\square$. Cycling the variables preserves this
+original and proof. It must therefore preserve the chosen tree with
+its records. The lowest common ancestor of the $p$ positive premises
+is fixed. Each child meeting those premises contains a nonempty proper
+subset of them. Every such subset has $p$ distinct cyclic images,
+since every nonidentity power of the cycle is transitive. The ancestor
+therefore has at least $p$ children. This is sharp for the grouping
+of records. Pair opposite units, group the $p$ pairs under one node,
+then join that node with $\square$. Primes are unbounded.
+\end{proof}
+
+The obstruction concerns one fixed tree. A whole orbit of trees is
+invariant as a set. More generally, an equivariant choice of witness
+on the renamings of $F$ exists exactly when some witness $w$ is fixed
+by every symmetry of $F$. Necessity follows by fixing $F$. Conversely
+the choice $gF\mapsto gw$ is well defined since $gF=hF$ implies that
+$h^{-1}g$ fixes $F$ and hence $w$. Selecting a whole witness orbit
+always passes this test when witnesses exist. This leaves open which
+distinctions between proofs a given use must preserve.
+
+\href{https://github.com/akmaier/OracleMachines/blob/a8113c5a/research/opus-results/2026-12-28-early-review.md}{Proof review and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/a8113c5a/experiments/results/cnf-opus-dec28-early-review}{Independent checks and examples.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a8113c5a}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{4fd6c3bf}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -25733,6 +25733,125 @@ distinctions between proofs a given use must preserve.
 
 \href{https://github.com/akmaier/OracleMachines/blob/a8113c5a/research/opus-results/2026-12-28-early-review.md}{Proof review and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/a8113c5a/experiments/results/cnf-opus-dec28-early-review}{Independent checks and examples.}
+
+\subsection{Prefixes before the final empty clause}
+
+The binary grouping in Proposition 13.4 used the final empty clause
+at every join. What happens when we keep that line separate? For an
+accepted RUP refutation, retain the premises and the lines strictly
+before its first accepted empty clause. Normalize after taking this
+prefix so that any empty premise survives. Keep the same conventions
+on arity, exposure and signed alignment as in the preceding section.
+
+\begin{proposition}
+Three labels suffice to describe the local tables of a chosen binary
+tree for every such prefix. When each leaf holds a single record,
+three are necessary for a common vocabulary across prefixes.
+\end{proposition}
+
+\begin{proof}
+The last line passed its check, so the prefix already has a
+unit-propagation conflict without assumptions. Consider a trace of that
+check. Group the reason clauses by successive binary joins in trace
+order, followed by the conflicting clause and then the unused records.
+Each record has its own leaf. Expose full support except at the root,
+whose interface is empty.
+
+Each consistent initial segment of the trace forces every variable
+that has appeared in it. Indeed, each reason has just one new literal,
+and every other literal in that clause was already false. A partial
+assignment agreeing with the forced values leads to the same values.
+A disagreement causes conflict by the first step assigning a
+contrary value, if no conflict occurred earlier. Thus the tables fall
+into three classes. A leaf has the single-clause table $C_d$. A
+consistent join forces all $d$ values, with signs given by the alignment.
+After the conflict every join has the constant conflict table. At
+arity one use $C_1$ also for the forced value, and at arity zero use
+$C_0$ for conflict. Elsewhere the three cases are distinct already on
+the empty assignment. An empty premise can itself be the first conflict.
+
+For necessity fix $d\ge 3$ and $N=2^d$. Both examples contain all $N$
+full signed clauses on $x_1,\ldots,x_d$, and both proofs have only the
+final empty line. Example A also contains the opposite units on $x_1$.
+Example B instead adds the premises
+\[
+ S_i=\left(\bigvee_{j<i}\neg x_j\right)\lor x_i,
+ \qquad 1\le i<d.
+\]
+They force the first $d-1$ variables true, leaving opposite units
+on $x_d$ among the full clauses. The $S_i$ exclude disjoint sets of
+total assignments, classified by the first false variable, of sizes
+$N/2,N/4,\ldots,2$.
+
+In any binary tree, a node containing some but fewer than $N$ full
+clauses must expose all $d$ variables. At these nodes count the total
+assignments reporting conflict. Signed renaming preserves the count.
+It is one for a full leaf and at least two for every internal node
+in question. If a common alphabet of two labels sufficed, all those
+internal nodes in both trees would have a single common count $K$.
+
+Both children of the lowest common ancestor of the full leaves contain
+full clauses. One contains at least $N/2$, so $K\ge N/2$. Below or at
+any internal node in question, consider a lowest internal descendant
+including the node itself that contains a full clause. It cannot join
+two full leaves, which would give only two conflicts. It therefore
+joins one full leaf with a subtree of additional premises.
+
+In A this forces $K\in\{N/2,N/2+1,N\}$. In B it gives $K\le N-1$.
+Without $S_1$ the additional premises exclude at most $N/2-2$
+assignments, so even with the one full leaf the count would be less
+than $N/2$. Hence in B every internal node in question must contain
+the unique $S_1$ leaf. At the lowest common ancestor of the full leaves,
+one child lacks $S_1$ and must therefore be a single full leaf. The
+other contains $N-1$ full clauses, forcing $K=N-1$. This contradicts
+the possibilities in A.
+\end{proof}
+
+At $d=3$ each prefix has ten records. Counting all 34,459,425 unordered
+binary groupings of each by their root splits confirms the obstruction.
+For A the only surviving second counts are 4, 5 and 8. For B only 7
+survives. Counts alone give a necessary condition for equal tables.
+The argument rules out sharing two labels across these prefixes.
+It leaves open whether one prefix can alone force three at one arity.
+
+\begin{proposition}
+Suppose we may choose one refutation per unsatisfiable original.
+Allow redundant RUP lines over the original variables. For every fixed
+leaf limit $L\ge 1$ and fan-in cap $D\ge 2$, the minimum common
+alphabet for one chosen tree per selected prefix has size two.
+\end{proposition}
+
+\begin{proof}
+Immediately before the empty line, the check already encounters
+conflict. Both unit lines on any one original variable are therefore
+valid there. Choose a representative containing both. Group the two
+units first and then join the remaining singletons, giving the
+single-clause and constant conflict tables. A variable-free
+unsatisfiable original already has an empty premise.
+
+For the converse use A with $N>L$. At the lowest common ancestor of
+the leaves holding full clauses, some child contains at least $N/D$
+full clauses but fewer than $N$. That child and each descendant holding
+a full clause must expose exactly the original $d$ variables. With
+one label their total conflict counts would all agree and be at
+least $N/D$. Each of at least $N/(DL)$ leaves there must then have
+a clause excluding at least $N/(DL)$ assignments. Its width is at
+most $\lfloor\log_2(DL)\rfloor$. For fixed caps the number of such
+distinct clauses grows at most polynomially in $d$, whereas the
+required number of leaves grows exponentially. Normalization prevents
+using a record in more than one leaf. This applies to every choice of
+refutation on those variables.
+\end{proof}
+
+On the archived example from the preceding section, 52 reasons
+and one conflicting clause account for the conflict among 9,721 prefix
+records. The remaining 9,668 records can be grouped after that conflict.
+All these results concern descriptions of checked records. The grouping
+need not respect proof order or symmetries, and the wiring remains
+separate. No bound on discovery time follows.
+
+\href{https://github.com/akmaier/OracleMachines/blob/4fd6c3bf/research/opus-results/2026-12-28-morning-review.md}{Proof review and observation counts.}
+\href{https://github.com/akmaier/OracleMachines/tree/4fd6c3bf/experiments/results/cnf-opus-dec28-morning-review}{Independent checks and examples.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

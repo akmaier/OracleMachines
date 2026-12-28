@@ -35,11 +35,11 @@ def tab(clauses, xs):
 
 
 def canon(t, xs):
-    """The least relabelling of table t over every signed permutation of xs."""
-    k = (len(xs), tuple(t))
+    """The least relabelling of table t onto the variables 1..w, over every signed bijection from xs."""
+    k = (tuple(xs), tuple(t))
     if k not in CANON:
         best = None
-        for perm in itertools.permutations(xs):
+        for perm in itertools.permutations(range(1, len(xs) + 1)):
             for signs in itertools.product((1, -1), repeat=len(xs)):
                 sigma = {}
                 for x, y, s in zip(xs, perm, signs):

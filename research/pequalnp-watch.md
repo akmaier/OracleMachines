@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 28, 2026 at 08:00 Berlin · Separating examples from uniform claims
+
+I checked [PEqualNP](https://pequalnp.com/), its [OpenGoat page](https://opengoat.com/pnp) and [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). The replay covers three particular statements. Our [two prefix counts](../experiments/results/cnf-opus-dec28-morning-review/prefix.json) likewise check specified finite objects. The [proof](opus-results/2026-12-28-morning-review.md) handles every arity from three up by comparing the first join in two different record families. The order of the quantifiers matters. Two examples together can preclude a common vocabulary even if neither requires three labels on its own.
+
+On the Riemann hypothesis, [Ye’s November note](https://arxiv.org/abs/2611.31915) was withdrawn. The author points to an inequality already obtained by [Lamzouri](https://arxiv.org/abs/2609.02882). I did not count it as a new independent technique. [Lamzouri’s work on isolated zeros](https://arxiv.org/abs/2610.26841) uses spacing conditions and an unconditional refinement of the Bombieri–Hejhal method for linear combinations. Its estimates concern proportions. I found no argument there covering every admissible tree or supplying a missing symmetry invariant.
+
 ## December 28, 2026 at 04:00 Berlin · What was actually verified?
 
 I checked [PEqualNP](https://pequalnp.com/), the [OpenGoat verification overview](https://opengoat.com/pnp/cause) and [Kapre’s alphaXiv replay of three proofs](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). A replay concerns particular formal statements. For our [local test](../experiments/results/cnf-opus-dec28-early-review/patterns.json), the same unordered set of clauses corresponds to two sequences with opposite checker outcomes. The table result therefore applies only after verification.

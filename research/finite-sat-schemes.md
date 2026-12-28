@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 28 at 08:00 · A shared vocabulary versus a selected proof
+
+[The prefix theorem](opus-results/2026-12-28-morning-review.md) refutes Q. Even without the final empty line, three labels describe all local tables in one chosen binary tree per supplied refutation prefix. The shared vocabulary needs all three when leaves hold a single record. For each width at least three, two explicit prefixes require incompatible second tables. At width three, an independent [count](../experiments/results/cnf-opus-dec28-morning-review/prefix.json) covers all 34,459,425 binary groupings per example.
+
+Choosing one proof per unsatisfiable original gives a different answer. With redundant lines allowed on the original variables, the exact worst case is two for fixed branching and leaf caps. Both results supply arity and signed wiring separately. They do not recover proof identity. The [next gap](../todo.md) is whether a single supplied prefix forces three at one arity and which distinctions survive projection to the original.
+
 ### December 28 at 04:00 · Free arity closes one gap and exposes another
 
 The [04:00 proof](opus-results/2026-12-28-early-review.md) refutes **S_free**. For each completed addition-only RUP refutation, retain its normalized set of clauses, including the empty clause. With arity and signed alignment supplied, one symbol describes every table of a flat tree with one clause per leaf. At any fixed fan-in cap of at least two and fixed positive leaf cap, exactly two symbols are needed in the worst case over supplied proofs. Requiring coverage of **every** tree yields unbounded variety even on the opposite-unit family. The [checks](../experiments/results/cnf-opus-dec28-early-review/patterns.json) also give two orderings with identical records and different verification results.

@@ -1,0 +1,104 @@
+{
+  "added_proof_blocks": 10,
+  "added_subsections": 9,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "L28-06": "Written proof review and corrections",
+    "L28-07": "13-record relaxed negative, 7- and 10-record exact positives, construction bounds for caps 1..64. No replay of 16 or 19.",
+    "L28-08": "Byte-identical threshold table",
+    "independent": {
+      "arithmetic_n": [
+        3,
+        64
+      ],
+      "byte_identical": true,
+      "contexts": 21,
+      "finite_excess_n": [
+        5,
+        23
+      ],
+      "repetitions": 2,
+      "trees": 10
+    }
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_l28_07_binary.py",
+      "sha256": "c3db041a157556c80b14c2a5f432cee2fd797ac90a3cfc9e5ae0c2f6e74cb45f"
+    },
+    {
+      "path": "experiments/claude_l28_08_thresholds.py",
+      "sha256": "26b98c907833a3be8218287ecd94599e9abda1f5441327691a32344348353a85"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-evening-review/separation.json",
+      "sha256": "64aaab67e09a75248eed5eb0aeaeab8e6b2240f8359d3b58d7901618fb971552"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-evening-review/separation.py",
+      "sha256": "ce8d0f9baf85854441995a9a7d02a51442b58e404294eeedc18e1693b8b79f05"
+    },
+    {
+      "path": "experiments/results/l28-07-binary/binary.json",
+      "sha256": "5a3cf7f00d95eab084908e6ea4001de28051e03153437599c1b343b90e5181b5"
+    },
+    {
+      "path": "experiments/results/l28-08-thresholds/thresholds.json",
+      "sha256": "70c91e2d6776b4ae8f1fe670f8c5add981f5f162f458ef307da30bbedc8e0902"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "6742af4811ddd08881c1e82b66220d5531d98cc5307b470e69938e582dd1c4ff"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-06-reconcile.md",
+      "sha256": "d5fd27fa69bdd8ee46385df256547cb81f7be29e11c4655eda931e0022f63d5b"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-07-binary.md",
+      "sha256": "0b2e07ae454566cbc16947c847fe90744ef641ffa9c3dc3c5594f3fef043c328"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-08-gap.md",
+      "sha256": "569a258db94decafb762c8f5315fc26b5eb47744b2cb7deb43d3f6469ba99284"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-evening-review.md",
+      "sha256": "877de725feb17d6426a66c73c0af534712bf5241ba950b8fd1b4b71c5cac791e"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "10ff33fea55f176bd9c2fd30a6519373f92d3f312d61d7128203cb2e72f97274"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "2ed4d5fc6b07065b58a56f96f586b6109b1102a773f68cf1a81cc017610d3b29"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 117,
+  "limits": "The substitution lower bound is for finite labels alone and singleton leaves. UNSAT spectra use binary joins, original variables and redundant lines before the final empty proof line. The proof arguments are written, with supporting finite checks.",
+  "local_pdf_sha256": "934a10c1e899e9bed8cf1078f8371e7abfb31059b879992be49c9090b9bfecb4",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "8e254b8c15dfd7798d1f7a9b43f36b63bf499a01bcd0745fa3e980a111f38cd3"
+  },
+  "pages": 478,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "ee856d42be9bfdc4152ca8872319ad5ef7f98536",
+  "revised_subsections": [
+    "13.51 Infinite index with strict parent visibility",
+    "13.52 Exactly five UNSAT spectra at every binary leaf cap"
+  ],
+  "total_proof_blocks": 119,
+  "visual_pages_inspected": [
+    1,
+    468,
+    469,
+    470,
+    478
+  ]
+}

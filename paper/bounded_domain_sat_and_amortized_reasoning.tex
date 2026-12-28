@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{13e718b3}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ee856d42}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -26198,11 +26198,211 @@ of private units, is outside that claim. The upper construction
 reintroduces private variables when $x_2$ enters. This violates
 parent visibility. The companion argument shows that under strict
 binary parent visibility the same contexts of size $n\ge8$ give
-count two for every number of private units. Whether another family
-gives an infinite separation there remains open.
+count two for every number of private units. The next construction
+changes the allowed clause widths to obtain a strict separation.
 
 \href{https://github.com/akmaier/OracleMachines/blob/13e718b3/research/opus-results/2026-12-28-context-review.md}{Context proof and visibility comparison.}
 \href{https://github.com/akmaier/OracleMachines/tree/13e718b3/experiments/results/cnf-opus-dec28-context-review}{Independent checks.}
+
+\subsection{Infinite index with strict parent visibility}
+
+\begin{proposition}
+For singleton leaves and any fixed fan-in cap $D\ge2$, infinitely
+many fragments at one named variable can be distinguished by their
+spectra after attachment, even under parent visibility. All the
+fragments have the same projection, the same count and a unique model.
+\end{proposition}
+
+\begin{proof}
+Use $U_q$ from Proposition 13.10, starting with $q\ge1$. The change
+to the context is to omit the clause of width two. This allows a pair
+of private units to arrive at once. For $q+2$ successive intervals take
+\[
+ a_1=3,\qquad h_i=D(a_i-1),\qquad a_{i+1}=h_i+q+1,\qquad n=2h_{q+2}.
+\]
+On $X$ retain all positive units and one positive clause at each
+width from three through $n$. Keep the supports $X\setminus P_w$
+for $3\le w\le n/2$ and use the first $j$ variables at every
+remaining width $j$. Only $x_1$ is identified. The combined original
+still has a unique model.
+
+First attach $U_q$. Suppose one table per arity suffices. At
+arities three through $n$ the clause leaves require no forces on
+empty input and exactly one conflicting total input. Weight a node
+by its number of core units. On a path always choosing a heaviest
+child, the last weight at least $a_i$ belongs to $[a_i,h_i]$.
+Each selected node has arity at least three. If the width-$n$ clause
+is outside, the $w$ unit variables are shared. If it is inside,
+the other $n-w$ core variables are shared.
+
+At arity at most $n$, no unit can be exposed. The width-$n$
+clause must therefore be inside and the exposed set is precisely
+the complement in $X$ of the core units inside. Every clause meeting
+a hidden unit is satisfied. To exclude exactly one total input,
+a remaining clause must cover this entire exposed set and none
+can be shorter. The core units inside must be $P_w$. These sets are
+incomparable, so this is possible at most once along the path.
+Above arity $n$ the forced count is in $[w+1,w+q]$, since at most
+$n-w$ variables can be unforced. The intervals for the selected
+weights are disjoint. At least $q+1$ different arities would be
+needed above $n$, where only $q$ are available. The units-first
+tree gives count two.
+
+Now attach $U_p$ for $p\ge 2t$, where $t=2n-4$. Start with the
+width-$n$ clause. Form $t$ pairs of private units, exposing both
+members of each pair. Join the pairs successively to the clause
+tree, keeping all variables visible. The successive arities are
+\[
+ n+2,\ n+4,\ \ldots,\ n+2t.
+\]
+There are $n-3$ shorter clauses and $n$ core units left, or $t+1$
+records. Attach these individually. Drop one private variable at
+the first join and two at each of the next $t-1$ joins, retaining
+all core variables. The arities now descend through
+\[
+ n+2t-1,\ n+2t-3,\ \ldots,\ n+1.
+\]
+Expose nothing at the last core join and at all joins attaching
+surplus private units. Every shared variable remains visible, and
+no forgotten variable returns. Only unit leaves and identical pairs
+repeat positive arities. Empty interfaces all agree. The count is one.
+
+Choose each successive index larger than all earlier indices and
+at least all their thresholds $4n-8$. The earlier member's context
+distinguishes every pair in the resulting sequence.
+\end{proof}
+
+For binary joins, $q=1$ gives $n=44$ and distinguishes one private
+unit from 168. The infinite sequence excludes every finite label
+alone for this observation, regardless of how the labels are
+assigned. A finite rule allowed an unbounded private parameter
+is outside this conclusion.
+
+\subsection{Exactly five UNSAT spectra at every binary leaf cap}
+
+\begin{proposition}
+Fix binary joins and a leaf cap $L\ge1$. For normalized prefixes
+of addition-only RUP refutations over the original variables, allowing
+redundant additions before the final empty proof line, the possible
+spectra across UNSAT originals under either exposure convention are
+\[
+ \{1\},\quad\{2\},\quad\{1,2\},\quad\{2,3\},\quad\{1,2,3\}.
+\]
+\end{proposition}
+
+\begin{proof}
+We first show that whenever three occurs, two occurs too. Let $n\ge3$
+and $L\le n$. Extend any accepted prefix after its propagation
+conflict by adding all missing full clauses and all missing signed
+units. These additions are legal. Joining opposite units first
+and then attaching singleton leaves gives at most two tables per
+arity. We show that one is impossible.
+
+Write $N=2^n$. At the lowest common ancestor of the leaves containing
+full clauses, both children hold some but fewer than all full clauses.
+Both children and every full-clause leaf expose all $n$ variables.
+Under the one-table assumption they have the same empty-input status,
+number of forces when consistent, and number of conflicting total
+inputs. The leaves must hold $N$ distinct full records between them.
+
+\emph{Conflict on empty input.}
+The unique possible leaf with an empty premise holds at most $n-1$
+full records. Every other conflicting full leaf needs a unit.
+For $n=3$ a sole unit, one other nonunit and a full clause cannot
+conflict. They can at most assign three successive variables.
+Each such leaf therefore needs two units, giving total capacity at
+most $2+3=5<8$. For $n\ge4$ a leaf with a single unit needs at
+least three nonfull records. With only two, at most two variables
+can be assigned before a full clause could fire. A leaf with at
+least two units holds at most $n-2\le 2(n-3)$ full records.
+Charging $n-3$ per unit thus bounds the total by
+$(n-1)+2n(n-3)<2^n$.
+
+\emph{No conflict and $h\ge1$ forces.}
+On each side of the ancestor every full leaf contains a distinct
+unit among that child's $h$ forced literals. There are at most $h$
+such leaves per side. Each needs at least $\min(h,n-1)$ nonfull
+records, since a full clause can first force a literal only after
+$n-1$ assignments and earlier forces need distinct reasons. The
+total capacity is at most
+\[
+ 2h\bigl(n-\min(h,n-1)\bigr).
+\]
+Its maxima for $n=3,4,5$ are $6,8,12$. For $n\ge6$ the bound
+$2n(n-1)<2^n$ applies, with decreasing ratio.
+
+\emph{No conflict and no forces.}
+Neither child contains any unit. All signed units lie outside
+the ancestor. Thus the ancestor itself exposes all $n$ variables.
+It excludes every point, so each full leaf must do the same, using
+neither units nor the empty premise. For $n=3,4$ the excluded
+fraction is at most $(n-1)/4+1/N<1$. For $n\ge5$ at least four
+nonfull records are needed since $3/4+n/N<1$. There are at least
+$m=\lceil N/(n-4)\rceil$ full leaves.
+
+Set $j=\lceil\log_2 n\rceil$ and $T=2^j$. A width-$i$ record
+excludes fraction $2^{-i}$. Scale these fractions by $T$ and give
+each leaf a baseline of $n$ for at most $n$ records. Each full
+record incurs a deficit $1-T/N$. Only records of width below $j$
+can contribute a surplus, and each occurs at most once. Summing
+the necessary coverage over all full leaves requires
+\[
+ E=\sum_{i=2}^{j-1}(T-2^i)\binom ni
+ \ \ge\ (T-n)m+N-T.
+\]
+For $5\le n\le23$ direct integer substitution gives a minimum
+shortfall of 60 at six. For $n\ge24$ the binomial expansion
+weighted by $4^{-i}$ and $T<2n$ give
+\[
+ E\le T4^{j-1}(5/4)^n < 2n^3(5/4)^n < N/2 < N-T.
+\]
+Indeed $2n^3(5/8)^n<1/2$ at 24 and the ratio of successive terms
+is at most $(25/24)^3(5/8)<1$. This excludes the last case.
+
+For $L\ge n+1$ one leaf can hold a reason for each propagated
+assignment and the final conflict record. All further joins with
+singleton leaves conflict, so three is impossible. For at most
+two variables an empty premise or opposite units give the same
+upper bound directly. Otherwise a conflicting prefix must start
+with a unit. On two variables take both units if present, or a
+unit and the binary clause forcing the second variable. Attach
+every binary clause satisfied at that point, then the unique
+falsified binary clause at the empty root. The only arity-two
+tables are the clause and the fully forced pair.
+
+\emph{Attainment.}
+On one variable opposite units give $\{1\}$. For $n\ge\max(3,L)$,
+the full cube together with all signed units gives $\{2\}$ by
+the preceding argument for every prefix. Opposite units on $x_1$
+and just positive units on the remaining variables give $\{1,2\}$.
+Expose the singletons fully and every join, starting with the
+opposite pair, at arity zero to get one. Padding gives two, and
+the opposite pair precludes three. Proposition 13.9 gives
+$\{1,2,3\}$.
+
+For $\{2,3\}$ use the three-count prefix in Proposition 13.9 as
+premises and include every full clause on the $d$ outer variables,
+enlarging $d$ as necessary. The same proof forces three because
+every test retains all the required extensions and the lower bounds
+on the number of outer records still hold. Appending opposite units
+gives at most two. To exclude one for any prefix, consider the two
+children of the common ancestor of the full-clause leaves. One
+excludes at least half the cube. With just one table at arity $d$,
+every full leaf must then exclude at least half. Some record in
+each such leaf has width at most $\lfloor\log_2(2L)\rfloor$.
+At fixed $L$ there are only polynomially many distinct records
+of these widths in $d$, whereas at least $2^d/L$ leaves require
+them. This is impossible for sufficiently large $d$.
+\end{proof}
+
+The count partitions supplied witnesses within a verdict. The
+existential projections overlap, even three ways on a single UNSAT
+original. Recording the verdict and the whole attained set gives
+disjoint and exhaustive classes of originals. This does not select
+an individual proof or cover arbitrary substitution observations.
+
+\href{https://github.com/akmaier/OracleMachines/blob/ee856d42/research/opus-results/2026-12-28-evening-review.md}{Proof review and constructions.}
+\href{https://github.com/akmaier/OracleMachines/tree/ee856d42/experiments/results/cnf-opus-dec28-evening-review}{Independent checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -2,6 +2,14 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 28, 2026 at 04:00 Berlin · What was actually verified?
+
+I checked [PEqualNP](https://pequalnp.com/), the [OpenGoat verification overview](https://opengoat.com/pnp/cause) and [Kapre’s alphaXiv replay of three proofs](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). A replay concerns particular formal statements. For our [local test](../experiments/results/cnf-opus-dec28-early-review/patterns.json), the same unordered set of clauses corresponds to two sequences with opposite checker outcomes. The table result therefore applies only after verification.
+
+For the Riemann hypothesis, [Knausgård’s preprint](https://arxiv.org/abs/2610.08965) uses local estimates over consecutive zeros with telescoping corrections. It discloses three assumptions recording external checks. [Cobeli and Zaharescu](https://arxiv.org/abs/2610.23467) study a union of conditions on zeros. Neither proportion statement gives exhaustive coverage. The useful distinction here is that an exact count on specified finite blocks needs a separate argument to cover all decompositions. Our lower bound uses the first node exceeding the leaf limit, which exists in every bounded-degree tree of the example. No analytic estimate is assumed.
+
+For [H28-03](opus-results/2026-12-28-H28-03-quantifiers.md) I checked [Ben-Sasson and Wigderson, Definition 4.3 and Theorem 4.4](https://people.inf.ethz.ch/emo/SatSem05/Papers/BensassonWidgerson01.pdf#page=8) in the original article. The balanced cut uses one third through two thirds of the vertices, and the theorem requires a connected graph and odd total charge. The corrected claim records connectedness. Width and the number of different tables at a given width are separate quantities.
+
 ## December 28, 2026 · Which names must stay fixed?
 
 At the midnight review I checked [PEqualNP](https://pequalnp.com/), the [OpenGoat overview](https://opengoat.com/pnp/cause) and [alphaXiv](https://www.alphaxiv.org/). [Kapre’s replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) concerns proof file identity and finite conclusions. Neither settles equivalence under a symmetry of an original formula.

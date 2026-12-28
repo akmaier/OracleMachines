@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 28 at 04:00 · Free arity closes one gap and exposes another
+
+The [04:00 proof](opus-results/2026-12-28-early-review.md) refutes **S_free**. For each completed addition-only RUP refutation, retain its normalized set of clauses, including the empty clause. With arity and signed alignment supplied, one symbol describes every table of a flat tree with one clause per leaf. At any fixed fan-in cap of at least two and fixed positive leaf cap, exactly two symbols are needed in the worst case over supplied proofs. Requiring coverage of **every** tree yields unbounded variety even on the opposite-unit family. The [checks](../experiments/results/cnf-opus-dec28-early-review/patterns.json) also give two orderings with identical records and different verification results.
+
+A stronger requirement fails regardless of the number of symbols. One concrete tree cannot be chosen equivariantly with bounded branching and bounded leaf size for all proofs. On opposite units, cycling a prime number of variables forces that many children at the first split of their positive premises. A tree orbit remains available. The [next gap](../todo.md) is whether choosing an orbit preserves the proof structure required for reuse. Disjoint projection of all witnesses remains impossible under the midnight faithfulness condition.
+
 ### December 28 at 00:00 · How many witnesses can one original represent?
 
 For $n\ge2$ the connected CNF $\bigwedge_{i=1}^{n}(x_0\lor x_i)$ has **exactly $n+2$ witness classes** under signed symmetries preserving the formula. When the center is true, the number of true leaves gives $n+1$ classes. A false center forces all leaves true and gives one more. Thus every finite classification whose labels must preserve full witness identity up to those symmetries fails on some input. The classes partition the proof objects, yet their projections onto original inputs overlap. This argument imposes no bound on a reusable rule carrying extra data.

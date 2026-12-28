@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 28 at 16:00 · The exact effect of branching on local labels
+
+[The binary lower bound](opus-results/2026-12-28-afternoon-review.md) refutes R. For every fixed leaf cap a single supplied prefix can force **three** signed table classes at some arity in every binary tree. The 19-record example covers two records per leaf. Allowing ternary joins drops the worst case to **two** per prefix. The common dictionary needs three for every fixed cap pair. These are counts of local table meanings, leaving arity, grouping and signed wiring separate.
+
+For every fixed binary leaf cap an original has prefixes attaining **all three counts**. Grouping by verdict and exact set of attained counts gives a finite disjoint partition of originals for that observation. The [five UNSAT spectra](opus-results/2026-12-28-L28-03-spectra.md) at binary singleton caps all occur for larger binary leaves. Whether {1,3} can also occur there remains open. On the [SAT side](opus-results/2026-12-28-L28-04-models.md), both singleton spectra occur at every cap pair. The mixed case at general caps and preservation under context substitution are the [next gaps](../todo.md).
+
 ### December 28 at 12:00 · One proof, a shared dictionary and a partition of originals
 
 [The noon theorem](opus-results/2026-12-28-noon-review.md) gives a sharp bound of **three shared table labels** for normalized supplied prefixes before the final empty line, for every fixed leaf cap and branching cap. Signed wiring, arity and grouping remain external. A ternary join gives **two per prefix** if the labels can change meaning between proofs. For binary singleton leaves a single prefix can force three. The two-record binary case remains open.

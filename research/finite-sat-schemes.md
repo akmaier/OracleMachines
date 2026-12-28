@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 28 · What survives substitution at one shared variable?
+
+The [context proof](opus-results/2026-12-28-context-review.md) distinguishes two interface rules for completed SAT records. At binary singleton caps the same verdict, projection and spectrum can give different spectra after attachment under **either** rule. Under local exposure there are infinitely many distinguishable fragments even with one named interface variable, for every fixed branching cap and singleton leaves. Any finite-valued invariant alone fails for that observation.
+
+The upper construction reintroduces hidden private variables, which strict parent visibility forbids. Under the strict binary rule this family loses the separation. The general strict question and the version with variable private data remain open. The 16:00 binary maximum and its three-count original hold under both conventions.
+
 ### December 28 at 16:00 · The exact effect of branching on local labels
 
 [The binary lower bound](opus-results/2026-12-28-afternoon-review.md) refutes R. For every fixed leaf cap a single supplied prefix can force **three** signed table classes at some arity in every binary tree. The 19-record example covers two records per leaf. Allowing ternary joins drops the worst case to **two** per prefix. The common dictionary needs three for every fixed cap pair. These are counts of local table meanings, leaving arity, grouping and signed wiring separate.

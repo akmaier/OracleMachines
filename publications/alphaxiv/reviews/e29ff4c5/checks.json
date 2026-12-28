@@ -1,0 +1,255 @@
+{
+  "added_proof_blocks": 12,
+  "added_subsections": 11,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "L28-09": "Orbit totals and the seven-full-clause exception. No full per-model replay.",
+    "L28-11": "Supports, windows and reintroduction. No full negative search.",
+    "L28-16": "Six unit cases and numerical range. No full negative search.",
+    "byte_identical": [
+      "L28-10",
+      "L28-12",
+      "L28-13 (corrected and run twice)",
+      "L28-14",
+      "L28-15"
+    ],
+    "independent": {
+      "byte_identical": true,
+      "repetitions": 2,
+      "results": {
+        "completions": {
+          "completion_families": 26,
+          "original_orbits": 37,
+          "sample": 68
+        },
+        "full_cube": {
+          "capacity_n": [
+            3,
+            128
+          ],
+          "matching_layers": 9,
+          "small_leaf_sets": 7890
+        },
+        "matched_example": {
+          "added_units": 6,
+          "both_before": [
+            [
+              [
+                8193,
+                16384
+              ]
+            ],
+            [
+              [
+                65,
+                128
+              ]
+            ]
+          ],
+          "clause_count_bits": 32767,
+          "cutoffs": [
+            8192,
+            64
+          ],
+          "equal_counts": true,
+          "larger_cutoff_high_arities": 6,
+          "literal_count_bits": 32782,
+          "n": 32768,
+          "private": 32767,
+          "smaller_cutoff_windows": [
+            [
+              65,
+              128
+            ],
+            [
+              135,
+              268
+            ],
+            [
+              275,
+              548
+            ],
+            [
+              555,
+              1108
+            ],
+            [
+              1115,
+              2228
+            ],
+            [
+              2235,
+              4468
+            ],
+            [
+              4475,
+              8948
+            ]
+          ]
+        },
+        "orbit_counts": {
+          "1": 1,
+          "2": 11,
+          "3": 72,
+          "4": 340,
+          "5": 1181,
+          "6": 3213,
+          "7": 6723
+        },
+        "width_counts": {
+          "signed_subsets": 4862,
+          "superincreasing_vectors": 196
+        }
+      }
+    }
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_l28_09_sat.py",
+      "sha256": "face7426f013b7a60327c919d5c2f4c6597c038a619cd0a89d2740b21bf53406"
+    },
+    {
+      "path": "experiments/claude_l28_10_ctx.py",
+      "sha256": "cb9da3a8a4312791dbbdd2c50d573cb453275981800b60aa9400749d73244683"
+    },
+    {
+      "path": "experiments/claude_l28_11_context.py",
+      "sha256": "1a2c943062c8ab634207a2e566e35ee25d743ea3695308b6b07186b0b427f4ad"
+    },
+    {
+      "path": "experiments/claude_l28_12_strict.py",
+      "sha256": "27e27b2182d374f58897ee6bd8fa4f30ce122c6613a0fe20867cc35b6698d9f3"
+    },
+    {
+      "path": "experiments/claude_l28_13_audit.py",
+      "sha256": "8b87b6189e475f4078d68a67573de3d1c61a18b2285fac3ed894014050cd69d1"
+    },
+    {
+      "path": "experiments/claude_l28_14_pairs.py",
+      "sha256": "6f2004eb96854f542472f6c3dcae07900cba7cc3d4b8df0bf741c727314f753c"
+    },
+    {
+      "path": "experiments/claude_l28_15_count.py",
+      "sha256": "dbe15b99a699d92eb6e8a7fde6fd56703558cf6bc57ef7a3eb3b3c664f1bded7"
+    },
+    {
+      "path": "experiments/claude_l28_16_units.py",
+      "sha256": "059fafa3816342021d70e6e1dda7cb4ee970fb6c104f53975618fb01a34bdd93"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-midnight-review/counts.json",
+      "sha256": "a98a70b6529edbf747c0bbba80ad6e1162f3b21b86d2c784e505e0d353f190ec"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-midnight-review/counts.py",
+      "sha256": "1fef59c175bb78254fd7f8fd98012bbc5ab308e177d2f5ccce3d0a0cadfd6e33"
+    },
+    {
+      "path": "experiments/results/l28-09-sat/sat.json",
+      "sha256": "61cce11d9754701e3a1e6423ab043517452a0b0e01e9a7fb510ad0277b0703e0"
+    },
+    {
+      "path": "experiments/results/l28-10-ctx/ctx.json",
+      "sha256": "6ca9077873cfc19dc3e3cf814871e524b52949fd80a96389220e54f4cef09b6e"
+    },
+    {
+      "path": "experiments/results/l28-11-context/context.json",
+      "sha256": "13443479ad471e0580fb38f75627806e56eac4d17c4bb94311177586983df084"
+    },
+    {
+      "path": "experiments/results/l28-12-strict/strict.json",
+      "sha256": "51053cf30df96ab89e045494d31077ceae868f3a6f0dc54b4323ee2882655172"
+    },
+    {
+      "path": "experiments/results/l28-13-audit/audit.json",
+      "sha256": "f286d5dd4c5b024c237bcb8abf55797deb00873da1253c18b853d9b6e4a70f5a"
+    },
+    {
+      "path": "experiments/results/l28-14-pairs/pairs.json",
+      "sha256": "4da6dde06869f91b48a033a93a46f94aa2e70d40262331cb997047150614711b"
+    },
+    {
+      "path": "experiments/results/l28-15-count/count.json",
+      "sha256": "957201f5ca1a2e170be36168b64bde5185c77b28a46d04d201c6d5839ae2d106"
+    },
+    {
+      "path": "experiments/results/l28-16-units/units.json",
+      "sha256": "322935dcea3212187f89543d54edfcb1a8e55efd03395546daa1fff02586c6e0"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "621967c7e4276d966f5d4f74db741c5a789f12da56c830ad0cd1cece148629b4"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-09-sat.md",
+      "sha256": "cf5d45cfd2b251c59d39a602acbb4ea42645d5316fdefcc3b51a73e0a4636314"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-10-ctx.md",
+      "sha256": "fb2bd8867f8430f4bd1a5d8068e40f89004f71742a9294fc9c97f91bb7559c95"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-11-context.md",
+      "sha256": "81c9542f59191bfcd83506996c6aa61c6efbc8f5b838f9da889e783f67ddb768"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-12-strict.md",
+      "sha256": "085aa9e8e02d7185aea0fdf0e8e8d8596101a7098f8d4ef24f0c123693f03012"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-13-audit.md",
+      "sha256": "44c6ea20811c8f8df887b02a38fa1f4e085353bcce87266957f04b5f64ce547e"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-14-pairs.md",
+      "sha256": "b573d59ae2abd2762936c8855af91e8064796f23a97cb5302e2c0d985d601bb4"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-15-count.md",
+      "sha256": "2f86ddab3773cfebb6fd598c2cc64c2f3fdc9ea7191204622c31a91248b5a4d7"
+    },
+    {
+      "path": "research/opus-results/2026-12-28-L28-16-units.md",
+      "sha256": "06d88d192953ddcdadffbbebb18f699daf054fc058f5dab9467eef8ab585d1a7"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-midnight-review.md",
+      "sha256": "1eab0aadfffd906fbeb05f88cc1d15ab7fbf565918cff8d571aa754abdd505d6"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "e42c0d3d706ee968fa54838c4397625bc201b0f82df19b58a87b3a97ce805335"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "d21c463b4a18c552a69c6ebf34bb78d5138c6a945b747925c77d2c9bc550e732"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 119,
+  "limits": "The substitution result holds with the three size counts, for one or two records per leaf and fixed branching. The evidence checks integer multiplicities without expanding the large example. The full-cube result assumes binary joins and L <= n with n >= 3. Both proofs are written arguments.",
+  "local_pdf_sha256": "d82de2a0b75c29330ac692e535367f7b856d2d60e872bba3f920eeec13146abf",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "46dbf025611215b3c80666f14322b00264ae892a115b52045a98410cfebb09eb"
+  },
+  "pages": 481,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "e29ff4c5f10c2ce9e0eef248d2bf6eb249da7374",
+  "revised_subsections": [
+    "13.53 Substitution with equal variable, clause and literal counts",
+    "13.54 The full cube without prescribed unit coverage"
+  ],
+  "total_proof_blocks": 121,
+  "visual_pages_inspected": [
+    1,
+    470,
+    471,
+    472,
+    473,
+    481
+  ]
+}

@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026, publication revision 28 December 2026}
+\date{8 November 2026, publication revision 29 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ee856d42}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{e29ff4c5}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -26403,6 +26403,210 @@ an individual proof or cover arbitrary substitution observations.
 
 \href{https://github.com/akmaier/OracleMachines/blob/ee856d42/research/opus-results/2026-12-28-evening-review.md}{Proof review and constructions.}
 \href{https://github.com/akmaier/OracleMachines/tree/ee856d42/experiments/results/cnf-opus-dec28-evening-review}{Independent checks.}
+
+\subsection{Substitution with equal variable, clause and literal counts}
+
+The private unit count distinguishes the fragments in Proposition
+13.11. We now hold three size counts fixed within each family, and
+allow a pair of records to share a leaf.
+
+\begin{proposition}
+Fix $D\ge2$ and $L\in\{1,2\}$. For every $k$ there are $k$ marked
+originals at one named interface variable with equal private variable
+count, clause count, total literal count, projection and spectrum,
+each with a unique model. Every two can be distinguished by their
+spectra after attachment and regrouping. This holds under both
+exposure conventions.
+\end{proposition}
+
+\begin{proof}
+\emph{The matched originals.}
+Let $n=Rm$, $R\ge4$, $m\ge2$ and $2^m\ge64n^2$. The fragment
+$F_m$ has all positive units on $X=\{x_1,\ldots,x_n\}$, with
+interface $x_1$. Add $c_j$ clauses at each width $m<j\le n$.
+All contain positive $x_1$ and their falsifying sets are pairwise
+disjoint. For $m<j\le n-3$ put $c_j=2n\,2^{j-m-1}$.
+Write $B=\sum c_j$ and $J=\sum jc_j$ over these initial widths.
+For the remaining widths take
+\[
+ c_{n-2}=2^{n-7}-(n-1)B+J,\quad
+ c_{n-1}=2^{n-5}+(n-2)B-J,\quad c_n=2^{n-2}.
+\]
+The adjustments cancel both $B$ and $J$ in the respective totals.
+Thus the numbers of records and literal occurrences, including units,
+depend only on $n$. Each $c_j$ exceeds the sum of all earlier
+multiplicities by at least $2n$. For the last three this follows
+from $nB<2^{n-8}$, since $B<2n\,2^{n-3-m}$.
+
+Take the full clauses excluding exactly the points beginning with
+$01$. For shorter clauses take disjoint falsifying prefixes beginning
+with $00$, so each clause contains positive $x_1,x_2$. The geometric
+sequence uses at most fraction $n^2/2^m\le1/64$ of the cube. Widths
+$n-2,n-1$ use at most $1/32$ and $1/16+1/128$. Since the sum is
+below $1/4$, at every depth in increasing order we can choose
+$c_j$ unused length-$j$ prefixes under $00$. The positive units
+already specify the only model.
+
+\emph{Occupying all large arities.}
+Attach the unit fragment $U_q$ of Proposition 13.10, with $0\le q<n$,
+and merge the common unit. Suppose one table per arity suffices.
+Call a leaf pure if it contains only nonunit clauses. Packing clauses
+with units can remove at most $n+q$ clauses from pure leaves.
+The remaining multiplicities are positive and still strictly exceed
+the sums of their predecessors.
+
+A pure leaf exposes its whole support because of the exterior units.
+Its table determines its multiset of widths. For shortest width $j$,
+the smallest partial input giving conflict or any new force has size
+$j-1$, by falsifying all but one literal of a shortest clause.
+The conflicting fraction on total inputs is the sum of $2^{-w}$
+over the widths $w$, by disjointness. Subtracting $2^{-j}$ gives
+zero or the contribution of the second record.
+
+Draw a graph with one vertex per width and a simple edge for each
+distinct pair of different widths occurring in a pure leaf. Mark
+a vertex for a singleton or for a pair of equal widths. A component
+with fewer patterns than vertices would be an unmarked tree.
+Then the total remaining multiplicities on its two colour classes
+would agree, since every leaf contributes one to each. The largest
+width in the component precludes equality. Thus at least $n-m$
+patterns occur. They require distinct arities in $[m+1,n]$.
+Every arity in this interval therefore carries a pure table.
+It forces nothing on empty input, with total conflicting fraction
+positive and at most $2^{-m}<1/4$.
+
+\emph{Few private units.}
+Take $a_1=m+1$, $h_i=D(a_i-1)$ and $a_{i+1}=h_i+q+1$.
+Suppose $h_{q+1}\le n/2$. Weight nodes by their number of core
+units. A heaviest-child path as in Proposition 13.11 gives $q+1$
+nodes with weights $w$ in the successive intervals $[a_i,h_i]$,
+since every leaf has weight at most two.
+
+On empty input the units present are the only forces in each
+selected node. A shorter nonunit clause is satisfied or retains
+both positive initial literals. An unsatisfied full clause retains
+at least $n-w\ge2$ variables. If a full clause is outside then all
+$w$ core units are exposed. If all full clauses are inside then
+all other $n-w$ core variables are exposed. Hence the arity is
+at least $m+1$.
+
+At arity at most $n$ no unit could be exposed. All full clauses
+would be inside, with precisely the core variables lacking internal
+units exposed. If $x_1$ is hidden, its unit satisfies every clause.
+Otherwise at least a quarter of total exposed inputs conflict.
+Set $x_1=0,x_2=1$, where the latter condition is automatic if
+$x_2$ is hidden. Each such input together with the hidden units
+falsifies a full clause. Both alternatives contradict the pure table.
+
+At arity above $n$ the forced count is in $[w+1,w+q]$, since at
+most $n-w$ exposed variables are unforced. These ranges are disjoint
+for selected weights. We need $q+1$ distinct arities and have only
+$q$. Thus the units-first upper bound of two is attained.
+
+\emph{More private units.}
+For $p=2(R-1)$ attach $U_p$ instead. Begin with a full clause and
+join $R-1$ pairs of private units, keeping everything visible.
+Arity increases from $n$ by steps of two to $n+p$. Divide the core
+units into $R$ blocks of size $m$ with $x_1$ in the first block.
+Build each by fully exposed binary unit joins, using only
+fully forced tables through arity $m$.
+
+Attach the first block and drop one private variable. At this
+unchanged interface attach all remaining nonunit clauses as
+singletons. Each join has the same table because the unit $x_1$
+satisfies every clause. An input contradicting a unit conflicts,
+and otherwise only the remaining visible units are forced.
+Attach blocks two through $R-1$, dropping two private variables at
+each step. The descent uses $n+p-1,n+p-3,\ldots,n+1$. Attach
+the last block at the empty root. The clause leaves use arities
+$m+1$ through $n$. No hidden variable returns. The count is one.
+
+\emph{Arbitrarily many distinctions at a common size.}
+Take $R_1=2D$ and $R_{i+1}=4D^{2R_i-1}$ up to $R_k$. Choose a
+common sufficiently large multiple $n$ so that every $m_i=n/R_i$
+satisfies the size condition and $m_i\ge2R_k$. With $q=0$ every
+fragment has spectrum $\{2\}$. For $i<j$ attach $q=2(R_i-1)$
+private units. The count for $F_{m_i}$ is one, while for $F_{m_j}$
+\[
+ h_{q+1}\le D^{q+1}\left(m_j+\frac{q}{D-1}\right)
+ \le 2D^{q+1}m_j\le n/2.
+\]
+Thus the latter count is two, as claimed.
+\end{proof}
+
+For example, at $D=2$, $n=32768$ and cutoffs $8192,64$, six
+additional private units distinguish the fragments. The smaller
+cutoff gives final endpoint $8948<16384$. This calculation uses
+the interval test directly. The accompanying checks evaluate
+multiplicities as integers without expanding the exponential list.
+
+No finite label together with the three size counts suffices.
+The width histogram varies. A sufficient unbounded parameter is the
+set of completed record sets for each interface assignment, up to
+signed private renaming fixing the interface. Forget the origin of
+unit records only after completion. For each compatible pair of
+models, extend a matching private renaming by the identity on the
+context. The combined trees correspond in both directions. This
+preserves the set of counts, with no assertion about proof identity.
+
+For example, $(x_1),(\neg x_1\lor x_2)$ and the same original
+with $(x_2)$ added have different clause counts but identical
+completions. They agree after every attachment. In the 68-fragment
+sample, 37 private isomorphism types give 26 completion families.
+The responses on 68 test contexts distinguish 16 classes. Thus
+between 16 and 26 contextual classes occur on the sample under
+local binary singleton exposure.
+
+\subsection{The full cube without prescribed unit coverage}
+
+\begin{proposition}
+For binary joins, $n\ge3$, $L\le n$, a normalized completed
+prefix containing all $2^n$ full clauses has $b\ge2$, regardless
+of which unit records it contains.
+\end{proposition}
+
+\begin{proof}
+Suppose $b=1$. At the lowest common ancestor of the full-clause
+leaves both children and every full-clause leaf expose all $n$
+variables. The conflict and positive-force cases of Proposition
+13.12 use only an upper bound on the number of units and apply
+unchanged. A unit itself counts as one nonfull record.
+
+Otherwise take the child holding at least $2^{n-1}$ full clauses.
+Its $t$ leaves containing full clauses have neither units nor
+an empty premise. The least size of a partial input giving conflict
+or a new force is $w-1$, where $w$ is the shortest width. Such
+inputs at this size falsify all but one literal of some shortest
+clause. The child and each of the $t$ leaves have the same $w$
+and the same number of these inputs by signed table equivalence.
+If $w=n$, each leaf excludes at most $n$ points, while the child
+excludes at least $2^{n-1}>n$. Thus $2\le w<n$.
+
+In the actual coordinates, every such input of each leaf is also
+one of the child's, since the width-$w$ clause persists. Equal
+cardinality makes the sets identical despite the freedom to rewire.
+Fix $w-2$ literals from a shortest clause in a full-clause leaf.
+Form a simple graph with one edge for each pair of signed literals
+completing that fixed set to a shortest clause in any of the $t$
+leaves. Use only incident vertices. Falsifying the fixed literals
+and any one vertex gives an input of the specified kind. It must
+do so in every leaf. Hence each leaf contributes an incident edge
+at that vertex. Distinct records give distinct edges, so the
+minimum degree is at least $t$. At least $t(t+1)/2$ nonfull records
+are used. This leaves room for at most
+\[
+ tn-t(t+1)/2\le n(n-1)/2<2^{n-1}
+\]
+full records, a contradiction.
+\end{proof}
+
+A single opposite pair therefore suffices with the cube to realize
+two after a propagation conflict. The five spectra in Proposition
+13.12 are unchanged. The argument concerns completed prefixes and
+makes no claim about discovering proofs.
+
+\href{https://github.com/akmaier/OracleMachines/blob/e29ff4c5/research/opus-results/2026-12-29-midnight-review.md}{Matched constructions and proof review.}
+\href{https://github.com/akmaier/OracleMachines/tree/e29ff4c5/experiments/results/cnf-opus-dec29-midnight-review}{Independent checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 28 at 12:00 · One proof, a shared dictionary and a partition of originals
+
+[The noon theorem](opus-results/2026-12-28-noon-review.md) gives a sharp bound of **three shared table labels** for normalized supplied prefixes before the final empty line, for every fixed leaf cap and branching cap. Signed wiring, arity and grouping remain external. A ternary join gives **two per prefix** if the labels can change meaning between proofs. For binary singleton leaves a single prefix can force three. The two-record binary case remains open.
+
+One five-variable original admits refutations of minimum counts **1, 2 and 3**. Thus the individual counts project to overlapping classes. The verdict together with the exact set of attainable counts partitions originals disjointly and exhaustively at every size. It is the coarsest partition answering which counts occur. This finite observation loses proof identity. On the SAT side a marked four-cycle shows why the original must remain part of a completed record. [Independent checks](../experiments/results/cnf-opus-dec28-noon-review/labels.json) · [Next gap](../todo.md) · Determine which distinctions under substitution the spectrum loses.
+
 ### December 28 at 08:00 · A shared vocabulary versus a selected proof
 
 [The prefix theorem](opus-results/2026-12-28-morning-review.md) refutes Q. Even without the final empty line, three labels describe all local tables in one chosen binary tree per supplied refutation prefix. The shared vocabulary needs all three when leaves hold a single record. For each width at least three, two explicit prefixes require incompatible second tables. At width three, an independent [count](../experiments/results/cnf-opus-dec28-morning-review/prefix.json) covers all 34,459,425 binary groupings per example.

@@ -7,11 +7,11 @@ Task (todo.md K28-06): reconcile the claims for original coverage. Give a precis
 - **With a tree rule fixed, one theorem (Theorem 1) decides every case:**
   - **All proofs.** The partition is disjoint exactly when the witness label is constant on each original's witnesses.
   - **Orbit selection.** It always gives a disjoint, exhaustive and renaming-invariant partition, provided the label is renaming-invariant. The partition depends on a choice.
-  - **Proof selection.** It is always disjoint and exhaustive. It is renaming-invariant only under the conditions of H28-01.
+  - **Proof selection.** It is always disjoint and exhaustive. Its induced label is invariant exactly when the composite is constant on renamed copies. H28-01 concerns the stronger requirement of equivariant witness choice.
 - **Which labels pass under all proofs?** Every local label examined so far is either a function of the original or overlaps:
   - **Overlapping labels** (Table 2):
     - the least vocabulary of a supplied prefix ([K28-01](2026-12-28-K28-01-single.md)): P_d gives 3 and P_d with (¬x₁) gives 2;
-    - the least vocabulary of a model ([K28-05](2026-12-28-K28-05-models.md)): the star F₂ gives 1 or 2;
+    - the least signed vocabulary of a model ([K28-05](2026-12-28-K28-05-models.md)): the star F₂ gives 1 or 2;
     - every witness-faithful label (the midnight review).
   - **Functions of the original** (Table 2):
     - the minimum over refutations, which is at most 2 by the 08:00 review;
@@ -19,7 +19,7 @@ Task (todo.md K28-06): reconcile the claims for original coverage. Give a precis
 
 ## Objects
 
-**Witnesses.** W(F) is the set of completed models M(F, a) of F if F is satisfiable (K28-05), and otherwise its accepted addition-only RUP refutations over the original variables. A refutation is represented by its normalized prefix record set, with the final line kept separate.
+**Witnesses.** W(F) is the set of completed models M(F, a) of F if F is satisfiable (K28-05), and otherwise its accepted addition-only RUP refutations over the original variables. Retain F and its original unit roles. A refutation retains its line order. The local vocabulary observer uses only its normalized prefix record set, with the final line kept separate.
 
 **Local equivalence.** A *local equivalence* is a rule E that classifies node tables: G27-01 tables on an interface, up to signed renaming, unsigned renaming or fixed names.
 
@@ -42,7 +42,7 @@ The *least-vocabulary* label replaces τ by the minimum over all trees.
 2. **Orbit selection.** Let o(F) be an Aut(F)-orbit of witnesses, chosen equivariantly; such a choice always exists ([H28-01](2026-12-28-H28-01-selection.md) Theorem 2). If λ is renaming-invariant, then λ(o(F)) is well defined, and the sets P_t are disjoint, exhaustive and closed under renaming. The partition depends on the choice of o, unless λ is constant on W(F).
 3. **Proof selection.** For any selection s(F) ∈ W(F), the sets P_t are disjoint and exhaustive.
    - They are closed under renaming if s is equivariant and λ is renaming-invariant. An equivariant s exists **iff** every F has an Aut(F)-fixed witness (H28-01 Theorem 1).
-   - Without that, closure under renaming holds exactly when λ ∘ s is constant on renaming classes of originals. Selecting a witness within a chosen orbit achieves this, which reduces to case 2.
+   - Without that, closure under renaming holds exactly when λ ∘ s is constant on renaming classes of originals. When λ is invariant, selecting any witness within the equivariantly chosen orbit in (2) achieves this.
 
 *Proof.*
 - (1) Two sets P_t and P_u share F iff F has witnesses labelled t and u.
@@ -50,34 +50,34 @@ The *least-vocabulary* label replaces τ by the minimum over all trees.
 - (3) Each original has one label. The renaming statements are H28-01 together with (2). ∎
 
 **The tree rule matters for renaming invariance.**
-- **A minimum is invariant.** The least-vocabulary label is a minimum over all trees, so it is renaming-invariant.
-- **A naming rule is not.** A tree rule that uses variable names is not. The units-first tree of K28-05 orders the units by name; under unsigned labels its labelling separates models within one witness class.
-- **Under signed labels it is the same for all models of F**, but it changes when F is renamed, since the shape follows the order.
+- **The signed minimum is invariant.** Renaming transports all allowed trees and preserves signed table equality. Unsigned labels need a separate check under sign changes.
+- **A naming rule can break invariance.** The units-first tree of K28-05 orders the units by name; under unsigned labels its labelling separates models within one witness class.
+- **Under signed labels it is the same for all models of F**, but using names to determine the order need not respect renaming.
 
 ## Table 2 · The local labels examined so far
 
 | Label of a witness | Verdict | Constant on W(F)? | All proofs | Orbit selection | Proof selection |
 |---|---|---|---|---|---|
-| least classes per arity of the supplied prefix, (L, D) = (1, 2) | UNSAT | **no**: P_d gives 3 (K28-01); the same original with the redundant line (¬x₁) gives 2 | overlaps on P_d | disjoint, invariant, by choice | disjoint; invariant only with a fixed refutation |
-| the same, at (2, 2) or (1, 3) | UNSAT | not established. No supplied example needs three ([K28-03](2026-12-28-K28-03-caps.md)), but 1 versus 2 can still differ between refutations | open | as above | as above |
+| least classes per arity of the supplied prefix, (L, D) = (1, 2) | UNSAT | **no**: P_d gives 3 (K28-01); the same original with the redundant line (¬x₁) gives 2 | overlaps on P_d | disjoint, invariant, by choice | disjoint; invariant label possible by orbit choice |
+| the same, at (2, 2) or (1, 3) | UNSAT | **no**. The [noon review](2026-12-28-noon-review.md) gives count 1 with units alone and count 2 after inserting the full cube, at every fixed cap pair | overlaps | as above | as above |
 | least classes per arity, minimized over all refutations over the original variables, (1, 2) | UNSAT | **yes**, by definition. It is at most 2 for every original, by the 08:00 review's two-unit refutation | disjoint; values in {1, 2} | — | — |
 | one interpretation shared by all refutations of a family | UNSAT | a property of the family, not a witness label. A_d and B_d need three together, two each ([K28-02](2026-12-28-K28-02-ab.md)) | — | — | — |
-| ordered proof up to simultaneous renaming, or all prefix tables with one alignment | UNSAT | **no**: G_m has C(m+2, 2) classes ([K28-04](2026-12-28-K28-04-prefixes.md)) | overlaps | disjoint, by choice | disjoint; invariant only with a fixed ordering |
-| final table, or any observation of a complete proof | UNSAT | **yes**: one class | disjoint; this is the verdict | — | — |
-| least signed classes per arity of M(F, a) | SAT | **no**: the star F₂ has models needing 1 and models needing 2 (K28-05) | overlaps on F₂ | disjoint, by choice | disjoint; invariant on the star (3 fixed models), not on XOR |
+| ordered proof up to simultaneous renaming, or all prefix tables with one alignment | UNSAT | **no**: G_m has C(m+2, 2) classes ([K28-04](2026-12-28-K28-04-prefixes.md)) | overlaps | disjoint, by choice | disjoint; invariant label possible by orbit choice |
+| final table at the empty interface after the accepted empty line | UNSAT | **yes**: one class | disjoint; this is the verdict | — | — |
+| least signed classes per arity of M(F, a) | SAT | **no**: the star F₂ has models needing 1 and models needing 2 (K28-05) | overlaps on F₂ | disjoint, by choice | disjoint, invariant label possible even on XOR |
 | units-first labelling, signed | SAT | **yes** for a fixed variable order (K28-05 Theorem 1) | disjoint, but a function of F and the order | — | — |
-| witness class (model up to Aut(F)) | SAT | **no**: n + 2 classes on the star (midnight review) | overlaps | disjoint, by choice | disjoint; invariant on the star, not on XOR |
+| witness class (model up to Aut(F)) | SAT | **no**: n + 2 classes on the star (midnight review) | overlaps | disjoint, by choice | disjoint, invariant label possible even on XOR |
 
 **Reading the table.**
-- **Under all proofs**, only two kinds of label project disjointly:
-  - labels already determined by the original, such as a minimum over its witnesses, the verdict, or the observation of a complete proof;
+- **Under all proofs**, disjointness means the label factors through the original. This includes both of these examples.
+  - labels already determined by the original, such as a minimum over its witnesses, the verdict, or the final empty-interface table;
   - labels whose tree rule ignores the witness, as in units-first.
 
-  Every label that retains something of the particular witness overlaps on an explicit original, and does so on both verdicts:
+  The following labels vary between witnesses of a single original.
   - on UNSAT: the supplied vocabulary, or the order;
   - on SAT: the per-model vocabulary, or the witness class.
 - **Orbit selection** turns any renaming-invariant label into a partition. But it records a chosen orbit, not the witness supplied.
-- **Proof selection** additionally needs a fixed witness for invariance. The star has one, while XOR, G_m's orderings and prime-cycle trees do not.
+- **Equivariant choice of a witness** additionally needs a fixed witness. XOR has one model orbit and no fixed model. Both choices give the same orbit label.
 
 ## Missing assumptions
 
@@ -103,6 +103,8 @@ The *least-vocabulary* label replaces τ by the minimum over all trees.
 - **What it would settle.**
   - If Lemma (R) holds, the per-prefix three-table distinction exists only at (L, D) = (1, 2).
   - If it fails, the counterexample measures how far the binary argument of K28-01 extends.
+
+**Review update.** [The noon proof](2026-12-28-noon-review.md) establishes R for D ≥ 3. It also excludes two labels with common meanings for *every* fixed pair of caps. R for L ≥ 2 and D = 2 remains open.
 
 ## Limits
 

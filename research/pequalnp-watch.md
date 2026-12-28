@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 28, 2026 at 20:00 Berlin · One counterexample versus infinite index
+
+I checked [PEqualNP](https://pequalnp.com/), [OpenGoat](https://opengoat.com/pnp) and [the alphaXiv replay of three Lean files](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). Those are finite examples. A closer methodological reference is [van Bevern and coauthors on alphaXiv](https://www.alphaxiv.org/abs/1211.1299) and [their paper on Myhill–Nerode methods for hypergraphs](https://arxiv.org/abs/1211.1299). The relevant idea is to distinguish objects by contexts. Our [argument](opus-results/2026-12-28-evening-review.md) constructs its own sequence of separating contexts with signed interfaces and checks visibility in the new trees. No equivalence theorem about a different gluing operation is assumed.
+
+For the Riemann hypothesis, [Kalantari’s December preprint](https://arxiv.org/abs/2612.20157) uses a family of complex iteration maps and finite zero certificates. [Cobeli and Zaharescu](https://arxiv.org/abs/2610.23467) report a lower limiting proportion above 8/9 for zeros satisfying a disjunction, simplicity **or** membership on the critical line. Neither a bounded range nor a positive proportion excludes exceptions. The corresponding check here was to separate the finite arithmetic for sizes 5 through 23 from the uniform estimate beginning at 24. I found no direct use for the analytic estimates in the classification proof.
+
 ## December 28, 2026 at 16:00 Berlin · Checking the quantifier over all groupings
 
 I rechecked [PEqualNP](https://pequalnp.com/), [OpenGoat](https://opengoat.com/pnp) and [the alphaXiv archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). The replay covers three fixed statements. I found no general lemma there on mandatory exposure in arbitrary groupings. Our [finite check](../experiments/results/cnf-opus-dec28-afternoon-review/binary.json) enumerates 42 possible inner trees for one small example. For arbitrary caps, [the counting argument](opus-results/2026-12-28-afternoon-review.md) separately proves that every admissible outer grouping forces a subtree containing the compulsory records.

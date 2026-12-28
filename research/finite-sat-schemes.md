@@ -10,6 +10,12 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 28 at 20:00 · Five UNSAT spectra, infinitely many substitution responses
+
+The [evening proof](opus-results/2026-12-28-evening-review.md) rules out $\{1,3\}$ at **every binary leaf cap**. For $n\ge3$ and $L\le n$, padding an accepted prefix with every signed unit and the full cube forces count two. At larger caps a single leaf can hold all reasons needed for a propagation conflict, excluding three. The two-variable case is separate. Together with the previous constructions this gives exactly $\{1\}, \{2\}, \{1,2\}, \{2,3\}, \{1,2,3\}$ across UNSAT originals. The verdict and the exact set of attained counts partition originals. Projecting one count at a time gives overlaps.
+
+**Strict parent visibility still permits infinite index.** At one named variable and singleton leaves, freeing arity two lets private units enter in pairs. Infinitely many fragments with the same projection, the same count and a unique model have different responses after attachment, for any fixed branching cap. Every finite label alone loses a required distinction. This leaves finite rules with variable data open. The [next checks](../todo.md) target larger leaves and the information carried by private variables. [Independent evidence](../experiments/results/cnf-opus-dec28-evening-review/separation.json).
+
 ### December 28 · What survives substitution at one shared variable?
 
 The [context proof](opus-results/2026-12-28-context-review.md) distinguishes two interface rules for completed SAT records. At binary singleton caps the same verdict, projection and spectrum can give different spectra after attachment under **either** rule. Under local exposure there are infinitely many distinguishable fragments even with one named interface variable, for every fixed branching cap and singleton leaves. Any finite-valued invariant alone fails for that observation.

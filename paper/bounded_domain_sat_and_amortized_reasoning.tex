@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{abf7d249}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ce2696d8}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27025,6 +27025,113 @@ projections can overlap as the two-type fibre shows.
 
 \href{https://github.com/akmaier/OracleMachines/blob/abf7d249/research/opus-results/2026-12-29-morning-review.md}{Proof review and cases.}
 \href{https://github.com/akmaier/OracleMachines/tree/abf7d249/experiments/results/cnf-opus-dec29-morning-review}{Replay and certificates.}
+
+\subsection{A four-variable context closes the local classification}
+
+\begin{proposition}
+With singleton leaves, binary joins, one named variable and at most
+one private variable per fragment, equality of the two completion
+families is necessary and sufficient for equality of responses to
+all contexts under local exposure as well as strict visibility.
+Among the 98 satisfiable declared originals there are exactly 28
+classes under either rule, and among the earlier 68 there are 26.
+\end{proposition}
+
+\begin{proof}
+Only $BI$ versus $IP$ remains at one boundary value, up to reversing
+that value. Keep the notation of the previous subsection. Take
+positive units on $1,3,4,5$ in the context $K$, and add
+\[
+ (3,5),\quad (3,4),\quad (1,-4),\quad (1,-5),\quad (1,3,4,5).
+\]
+Position 1 is shared. The fragment supplies units 1 and 2, with
+$I=(1,-2)$ and either $B=(1,2)$ or $P=(-1,2)$. Merge unit 1.
+Each side now has twelve records and exactly the all-true model.
+
+For $IP$, expose every position until the final two joins. Join
+unit 1 with $(3,5)$ and unit 4 with $I$. Join the results and
+attach $(1,-5)$ and $(1,-4)$ successively. On all five positions
+this leaves units 1 and 4, the clause $(3,5)$ and free position 2.
+In the other branch join unit 5 with $(3,4)$ and unit 3 with $P$.
+Join those results and attach $(1,3,4,5)$. Here the units are 3
+and 5, the remaining clause is $P$, and position 4 is free.
+
+At arity three each table is a unit with a disjoint binary clause.
+At arity five the signed map taking $1,2,3,4,5$ to $-3,5,1,2,4$
+takes the second branch to the first. Clauses satisfied by a
+present unit leave every partial-input response unchanged. A
+contradiction to that unit already gives conflict. Join the two
+branches exposing just 2, forced by unit 1 and $P$. Attach unit 2
+at the empty root. The unary tables agree, the binary leaves are
+signed copies, and the width-four leaf is alone at its arity.
+This strict tree gives $b=1$. The certificate checks 1,477 partial
+inputs over its 23 nodes.
+
+For $BI$, let $t(A)$ count satisfying assignments on the support
+of record subset $A$. Every hidden position has its unit in $A$.
+A total exposed input therefore has a unique extension respecting
+the hidden units, and propagation detects every falsified record
+on that extension. Thus $t(A)$ counts the nonconflicting total
+inputs at every legal exposure. A common table requires a common
+count. Every leaf here is fully exposed, so the counts at arities
+1, 2 and 4 must be 1, 3 and 15 respectively. At arity zero the
+count is one.
+
+For each nonempty subset retain partial maps from arities 3 and 5
+to counts. A singleton starts with the empty map. At each unordered
+split merge consistent child maps. Try each arity from the shared
+size through the support size, inserting $t(A)$ and rejecting
+disagreement with a fixed or recorded count. Induction includes
+every local tree with one table per arity. Equal counts are used
+only as a necessary condition.
+
+Of the 4,095 subsets, 598 admit a map. Precisely 16 root splits
+have maps on both children, one pair of maps per split. All pairs
+agree at three, but at arity five eight pairs require 3 and 5,
+and eight require 3 and 6. No root map survives. The units-first
+upper bound gives $b=2$ even locally. Pinning at the differing
+boundary value now separates the last pair. Equal families still
+transport every tree under private renaming, with no restriction
+on context size.
+\end{proof}
+
+Deleting either of the first two displayed clauses of $K$ gives
+two on both sides. Deleting any one of the last three gives one
+on both sides. This checks sensitivity to each clause individually.
+It leaves the least possible context size open.
+
+\paragraph{The next domain.}
+Fix one boundary value and exactly two private variables.
+Normalize one supplied model to all true. There are nine binary
+and seven ternary nonunits available. The private swap has five
+orbits on each group of clauses, fixing $2^{10}$ subsets.
+Consequently there are $(2^{16}+2^{10})/2=33{,}280$ individual
+types. Each can be pinned with units. At least 16 compatible
+single-completion tests would be necessary to distinguish them
+all, since each returns only one bit on a singleton.
+
+To enumerate nonempty fibres, retain all nonunits and any subset
+of the two private units as premises. Normalize the compatible
+private values and collect their types modulo the swap. Every
+original realizing the marked model is included, since the named
+unit makes no difference at a fixed boundary. There are 4,483
+two-type fibres, 348 with three and 18 with four. An independent
+enumeration from pairs of marked assignments and their common
+nonunits gives the same 4,849 multiple fibres. These 38,129
+nonempty fibres bound the possible distinctions from above.
+Whether every pair can be distinguished remains open. To separate
+$A$ from $A\cup\{p\}$, one test must give every member of $A$ the
+same value and $p$ the opposite value.
+
+\paragraph{Size of the earlier mixed example.}
+For $L=D=3$, $n=336$, $m=18$ and $q=1$, the clean and pure
+leaf conditions reduce to $C-1>2(672-18)$ and
+$B>2(337+317C)$. Taking $C=1{,}310$ and $B=831{,}215$ reduces
+the nonunit count from 9,406,656 to 1,246,485. The supports,
+weight intervals and order of attachment remain unchanged.
+
+\href{https://github.com/akmaier/OracleMachines/blob/ce2696d8/research/opus-results/2026-12-29-noon-review.md}{Proof review and cases.}
+\href{https://github.com/akmaier/OracleMachines/tree/ce2696d8/experiments/results/cnf-opus-dec29-noon-review}{Replay and certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

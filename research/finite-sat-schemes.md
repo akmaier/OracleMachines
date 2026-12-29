@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 29 at 08:00 · Exact substitution classes with one private variable
+
+The [morning proof](opus-results/2026-12-29-morning-review.md) reduces equality under all attachments to tests with a single supplied context completion, at **every size**. Assigning all context units as premises isolates one boundary value. Take the union over compatible models to recover arbitrary attachments.
+
+With singleton leaves, binary joins and strict visibility, equality of completion families is necessary and sufficient on all satisfiable fragments with one named and at most one private variable. The contexts are unrestricted in size. Seven small tests distinguish all **28** families across 98 satisfiable declared originals, including unused variables. On the earlier 68 originals the exact count is **26**, up from a lower bound of 16. The [certificates](../experiments/results/cnf-opus-dec29-morning-review/counts.json) separate successful trees from obstructions over all trees.
+
+**Next gap.** Local exposure permits a hidden variable to return. Its bounds are 26–28 over the declared domain and 24–26 on the earlier census. Resolve the sole potential identification per boundary sign, BI versus IP. Test R separates them under strict visibility and gives one for both locally. The general necessity question for larger private parts also remains open. See [N29](../todo.md).
+
 ### December 29 at 04:00 · Complete lists for the count, infinite distinctions for substitution
 
 The [dawn proof](opus-results/2026-12-29-dawn-review.md) closes the three-record gap for every fixed leaf and fan-in cap. Grouping cannot free the required arities when the ordinary clause supports are incomparable. The same SAT original can have two models with minimum counts one and two at any cap pair. The [checks](../experiments/results/cnf-opus-dec29-dawn-review/counts.json) include the previously open three-by-three case.

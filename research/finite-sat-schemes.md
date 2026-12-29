@@ -12,15 +12,21 @@ There is a precedent for a finite classification covering infinitely many proble
 
 **Which distinctions must a reusable proof type preserve?** The [count classification](opus-results/2026-12-29-dawn-review.md) covers completed SAT witnesses and UNSAT refutations. Different proofs of one original can have different counts. Recording all attained counts makes the original classes disjoint, but equal counts alone do not guarantee interchangeability under attachment.
 
-The first open implication is whether equal responses in every context force equality of the completed record families up to private signed renaming. The [morning proof](opus-results/2026-12-29-morning-review.md) establishes this under strict visibility with one named and at most one private variable, singleton leaves and binary joins.
+The [noon proof](opus-results/2026-12-29-noon-review.md) settles the case of one named and at most one private variable under both exposure rules. The first open implication now concerns **two private variables**. If two fragments give equal responses under every attachment, must they have the same completed record families up to private signed permutations?
 
-1. **Resolve local exposure.** For BI versus IP, prove equal responses in both directions for every attachment or certify different minima in one context. This decides between 26 and 28 classes on the declared domain. Test R separates the pair only under strict visibility.
-2. **Check the scope.** Independently verify the strict result and test the implication with two private variables. For each boundary value, compare the sets of responses across all compatible completions.
+1. **Separate individual completions.** At one boundary value there are 33,280 single types on exactly two private variables. A fixed list of binary tests needs at least 16 entries to distinguish them all. A collision on eight tests alone proves no equivalence.
+2. **Check the sets of responses.** There are also 4,849 fibres with two to four types. When one fibre adds a single type to another, a separating test must give the old types a common value and the added type the opposite value. Test that simultaneous requirement, or prove an all-context equality.
 3. **Return to the general partition question.** State which variable data a type may carry. Prove coverage and disjointness separately for proofs and originals, or establish a lower bound against every admissible grouping and choice of parameters within the stated scope.
 
 Keep the first open implication here and the [assignments and review status](../todo.md#ready-work-for-opus) in the queue. Revise both as the evidence changes.
 
 ## Partition of instances
+
+### December 29 at 12:00 · Exact classes under both visibility rules
+
+The [noon proof](opus-results/2026-12-29-noon-review.md) separates BI from IP with four context variables and five nonunit records. IP admits a strict one-table tree. BI needs two even locally. All 16 candidate final splits disagree on the number of nonconflicting inputs at arity five. Deleting any one of the five context records removes this distinction. The [checks](../experiments/results/cnf-opus-dec29-noon-review/counts.json) include every pair of boundary fibres and a second enumeration of the larger multiple fibres.
+
+With one named variable, at most one private variable, singleton leaves and binary joins, the answer is **28 classes on 98 satisfiable declared originals** and **26 on the earlier 68** under either rule. Contexts may be arbitrarily large. This classifies the sets of minimum counts after attachment. Individual table counts can still depend on visibility. The all-size verdict and spectrum partition of completed models and refutations remains as at dawn. The revised three-by-three mixed example needs 1,246,485 nonunits.
 
 ### December 29 at 08:00 · Exact substitution classes with one private variable
 
@@ -28,7 +34,7 @@ The [morning proof](opus-results/2026-12-29-morning-review.md) reduces equality 
 
 With singleton leaves, binary joins and strict visibility, equality of completion families is necessary and sufficient on all satisfiable fragments with one named and at most one private variable. The contexts are unrestricted in size. Seven small tests distinguish all **28** families across 98 satisfiable declared originals, including unused variables. On the earlier 68 originals the exact count is **26**, up from a lower bound of 16. The [certificates](../experiments/results/cnf-opus-dec29-morning-review/counts.json) separate successful trees from obstructions over all trees.
 
-**Next gap.** Local exposure permits a hidden variable to return. Its bounds are 26–28 over the declared domain and 24–26 on the earlier census. Resolve the sole potential identification per boundary sign, BI versus IP. Test R separates them under strict visibility and gives one for both locally. The general necessity question for larger private parts also remains open. See [N29](../todo.md).
+**Resolved at noon.** Test R separates the pair only strictly. The [new test K](opus-results/2026-12-29-noon-review.md) separates it under both rules.
 
 ### December 29 at 04:00 · Complete lists for the count, infinite distinctions for substitution
 

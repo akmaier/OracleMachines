@@ -10,6 +10,14 @@ There is a precedent for a finite classification covering infinitely many proble
 
 ## Partition of instances
 
+### December 29 at 04:00 · Complete lists for the count, infinite distinctions for substitution
+
+The [dawn proof](opus-results/2026-12-29-dawn-review.md) closes the three-record gap for every fixed leaf and fan-in cap. Grouping cannot free the required arities when the ordinary clause supports are incomparable. The same SAT original can have two models with minimum counts one and two at any cap pair. The [checks](../experiments/results/cnf-opus-dec29-dawn-review/counts.json) include the previously open three-by-three case.
+
+For completed witnesses, verdict and minimum count are disjoint and exhaustive. For originals, use verdict and **all** attained counts. SAT realizes exactly {1}, {2}, {1,2}. UNSAT realizes the same three when ternary joins are allowed and additionally {2,3}, {1,2,3} when joins are binary. These lists span all finite sizes. Projection by existence alone overlaps.
+
+For substitution at one named variable, even a finite label plus the full unsigned incidence structure and all joint sign counts of any fixed order fails. The explicit pairs have unique given models. This leaves unrestricted private data open. **Next gap.** Decide whether equality of the sets of completed records modulo private renaming is necessary for identical responses under every attachment. An all-context identification of two different families would disprove necessity. The [N29 queue](../todo.md) also tests the new proofs independently.
+
 ### December 29 at 00:00 · Equal sizes still require unbounded substitution labels
 
 For every fixed fan-in cap and one or two records per leaf, [the matched families](opus-results/2026-12-29-midnight-review.md) require arbitrarily many distinct labels even when the private variable count, clause count, literal count, model count, projection and spectrum agree. The argument covers all groupings under either exposure rule. The fragments have unique models. The width histogram varies, and the construction can be very large. An unrestricted parameter carrying the family of completed records does suffice for this observation. On 68 fragments that improves the bound on contextual classes from 16–37 to **16–26**.

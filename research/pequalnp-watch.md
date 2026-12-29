@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 29, 2026 at 04:00 Berlin · Supports at distinct widths
+
+I checked [PEqualNP](https://pequalnp.com/), [OpenGoat](https://opengoat.com/pnp) and [the alphaXiv finite replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). I found no argument about arbitrary regroupings there. [Long on alphaXiv](https://www.alphaxiv.org/abs/1311.5713) frames [incomparability as a restriction between layers](https://arxiv.org/abs/1311.5713). [Griggs and coauthors](https://arxiv.org/abs/2106.02226) classify sizes of maximal antichains. We need one support at each specified size with two common coordinates. The [direct construction](opus-results/2026-12-29-dawn-review.md) reserves markers and pairs for that purpose. I checked all 317 supports at the concrete three-by-three caps.
+
+For the Riemann hypothesis, [Kalantari](https://arxiv.org/abs/2612.20157) uses bounds on local zero distances with explicit error and tail control, plus an independent count for the bounded range. [Cobeli and Zaharescu](https://arxiv.org/abs/2610.23467) report a lower limiting proportion above 8/9 for the union of simple zeros and zeros on the critical line, counted with multiplicity. This leaves both overlap and exceptions. Here the analogous checks are separate. A supply of pure full leaves starts the descending argument, and explicit mixed witnesses establish overlap after projection. Neither preprint is a premise of the proof.
+
 ## December 29, 2026 at 00:00 Berlin · Counting classes with other data fixed
 
 I checked [PEqualNP](https://pequalnp.com/), [OpenGoat](https://opengoat.com/pnp) and [the alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). Its three examples do not supply a uniform substitution statement. [Jansen and Wulms on alphaXiv](https://www.alphaxiv.org/abs/1609.09304) use [counts of equivalence classes](https://arxiv.org/abs/1609.09304) to bound the sizes of graph representatives as boundary size varies. Our question fixes a single named boundary and allows a label to retain size counts. The [new construction](opus-results/2026-12-29-midnight-review.md) therefore keeps these counts equal within each family. It uses no graph replacement theorem.

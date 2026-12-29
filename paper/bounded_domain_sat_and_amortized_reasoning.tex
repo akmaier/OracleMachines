@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ce2696d8}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ec736504}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27132,6 +27132,174 @@ weight intervals and order of attachment remain unchanged.
 
 \href{https://github.com/akmaier/OracleMachines/blob/ce2696d8/research/opus-results/2026-12-29-noon-review.md}{Proof review and cases.}
 \href{https://github.com/akmaier/OracleMachines/tree/ce2696d8/experiments/results/cnf-opus-dec29-noon-review}{Replay and certificates.}
+
+\subsection{Distinguishing different models of the same original}
+
+\paragraph{A square of completions.}
+Take singleton leaves and binary joins. The fragment with unit 1
+and clauses $(1,-3),(1,-2,-3),(1,-2,3)$ has four models.
+Positions 2 and 3 can each be positive, negative or unspecified in
+the original. These nine restrictions are the faces of the square.
+Tests $A,B$ both supply positive units on $1,4,5$. Test $A$ adds
+$(1,4,5),(1,-4,5)$ and $B$ adds $(1,4),(-1,-4,5)$.
+Control $J$ supplies only units 1 and 4. In order of the signs on
+positions 2 and 3 the exact minima are
+\[
+\begin{array}{lcccc}
+ & ++ & +- & -+ & --\\
+ A\text{ under both rules} & 1&1&2&2\\
+ B\text{ under both rules} & 2&1&2&1\\
+ J\text{ locally} &2&1&1&2\\
+ J\text{ strictly} &2&2&2&2 .
+\end{array}
+\]
+The six explicit trees for entries equal to one check 5,418
+partial inputs. The two local trees for $J$ reintroduce 4.
+For each two, enumerating all splits and allowed exposures with
+the necessary counts of nonconflicting total inputs and forces
+on empty input leaves no root state.
+
+The pair $A,B$ reads one coordinate each, so the two sets of
+responses recover every face. Two tests are necessary even for
+the four vertices. Locally $A,J$ still distinguish the four
+vertices, but both sets of responses are $\{1,2\}$ when just
+position 3 is fixed either way or both are free. Only seven faces
+remain distinguishable with these two tests.
+
+\paragraph{Overlapping families.}
+At a fixed boundary value, removing units from a common completed
+type gives the same signed nonunit core up to private renaming,
+including the declared positions. The largest fibre of that core
+comes from leaving all private values free. Exactly the nonempty
+images of its private unit restrictions give the other possible
+nonempty fibres together with the largest one.
+
+With exactly two private variables, the census gives 28,815
+cores. Of these, 24,734 have one type, 3,715 have two, 348 have
+three and 18 have four. Every proper multiple fibre has two types.
+The proper pairs form a path on three vertices in each three-type
+case and a square in each four-type case.
+
+Once the vertices are distinguished, separation within each core
+requires just $348\cdot2+18\cdot4=768$ further comparisons across
+the census, each proper pair against its largest fibre. Indeed,
+a mixed column distinguishes a multiple fibre from every singleton.
+If two pairs share a vertex, its value and the response set determine
+the other endpoint's value in every column. Equal responses would
+identify the two remaining vertices. Disjoint pairs in a square
+exhaust the square, so equal responses would also equal its response.
+Comparisons between distinct cores remain a separate question.
+
+\begin{proposition}
+Fix $L\ge1$, $D\ge2$ and $r\ge1$. At every sufficiently large
+size $n$ there is one signed original on $n$ positions with
+$k=2^r$ models, all having unglued minimum two. Write $U_q$ for
+the shared positive unit and $q$ fresh positive units. There are
+$0=q_0<q_1<\cdots<q_k$ such that the minimum of model $i$ after
+attaching $U_{q_j}$ is one for $i\le j$ and two otherwise,
+under both conventions. All $3^r$ faces obtained by fixing or
+omitting the $r$ private units give different sets of responses
+across the tests.
+\end{proposition}
+
+\begin{proof}
+Use the preceding occupancy and heavy-path arguments with
+$m=8\lceil\log_2 n\rceil$. For $q$ fresh units the last of the
+$q+1$ weight windows ends at
+\[
+ H(q)=D^{q+1}m+(q+1)D\frac{D^q-1}{D-1}.
+\]
+Put $u_i=H(q_{i-1})+r+L$ and
+$q_i=\lceil u_i/(m-1)\rceil$. These integers increase strictly.
+By induction each $q_i$ is bounded independently of $n$ for fixed
+$r,L,D$. Thus $u_k=O(m)$, and for sufficiently large $n$ we
+have $2u_k\le n$ and the earlier occupancy hypotheses hold.
+
+Let $P$ consist of the $r$ positions immediately preceding $t=x_n$.
+Give every other position a positive unit. Order assignments on
+$P$ lexicographically with positive first. Write $S_i$ for the
+last $u_i$ positions and $e_i=n-u_i$. Keep the $C=4Ln$ records
+at each intermediate width $m<j<n$, including the chain clause
+$E_j$ and ordinary clauses with positive $x_1,t$ on incomparable
+supports. The full records are common to all models.
+
+For each assignment $i$ include a full clause $A_i$ with positive
+$x_1$, literals false under $i$ on $P$, and all other literals
+negative. For every $z\in S_i\setminus P$ also include the variant
+making just $z$ positive among those other literals. Fill the
+$B=8L^2n^2$ full records with variants of $A_1$ changing subsets
+of $S_1\setminus P$ of size at least two. The selector signs
+distinguish the groups. There are only $\sum_i(1+u_i-r)$ required
+records and $2^{u_1-r}-1-(u_1-r)$ available fillers, sufficient
+for large $n$. Every nonunit contains positive $x_1$, so precisely
+the positions in $P$ are free.
+
+For $j<i$, set $q=q_j$. Then $H(q)\le u_i-r-L\le n/2$.
+In a putative one-table tree, occupancy forces each arity
+$m+1$ through $n$ to have no force on empty input and between
+one and $L$ conflicting total inputs. Select the last node of
+weight at least $a_l$ on a heaviest path for each window
+$[a_l,h_l]$, where $a_1=m+1$, $h_l=D(a_l-1)$ and
+$a_{l+1}=h_l+q+2$. Its weight $w$ counts its core units.
+Only $x_1$ can be forced beyond the units. Ordinary records have
+two protected positive positions, chain records need $x_1$ false
+to force a negative literal, and full records have at least two
+open positions until $x_1$ is forced.
+
+Write $W$ for the $w$ unit positions. A full record outside
+makes $W$ visible. Otherwise the complement of $W$ in the core
+is visible. The arity is therefore at least $m+1$. At arity
+at most $n$ no unit can be exposed. All full records must be
+inside, with just the complement of $W$ exposed. A hidden $x_1$
+gives zero conflicts. For visible $x_1$, set it false and give
+the other positions their model values. This falsifies $A_i$.
+Flipping one additional $z\in S_i\setminus(P\cup W)$ falsifies
+its variant. These give at least $1+u_i-r-w>L$ distinct conflicts.
+At arities above $n$ the forced counts lie in $[w+1,w+q+1]$.
+These ranges are disjoint across the windows, leaving only $q$
+arities for $q+1$ different counts. This proves the lower bound
+even with local exposure.
+
+For the upper bound at $q_i$, start with $A_i$. Divide $S_i$
+into $q_i$ blocks of at most $m-1$ positions, with $t$ in the
+first. Add one fresh context unit to each block. Join each
+fully exposed block of units to the current node, using the
+successive arities $n+1$ through $n+q_i$. Attach each ordinary
+record after the first block and each other full record once a
+satisfying unit is present. A differing selector suffices for
+another group, and a changed position suffices within group $i$.
+The table is unchanged on every partial input at each attachment.
+
+At the last high interface attach all $E_j$ for $e_i<j<n$.
+Under the suffix units each is satisfied or reduces to $E_{e_i}$,
+the residual of $A_i$. Attach $E_{e_i}$ exposing just its prefix.
+Continue the chain descent through $m+1$ as before, ending with
+the block of units 2 through $m+1$ exposing forced $x_1$, then
+its unit at empty exposure. The tree is strict and uses singleton
+leaves and binary joins. Further isolated units may be attached
+at empty exposure. This proves the threshold matrix.
+
+Use ranks $0,\ldots,k-1$ with positive signs encoded by zero.
+Among the $k-1$ interior columns the number returning only two
+is the least rank on the face. The number containing two is
+the greatest. The binary expansions of these ranks agree at
+each fixed position and differ at every free position. Thus the
+set observation recovers the face.
+\end{proof}
+
+A fixed list of $p$ isolated-unit tests gives at most $p+1$
+distinct vertex profiles by monotonicity, so $k-1$ such tests
+are optimal. Any summary for substitution therefore needs at
+least $2^r$ distinguishable joint label and parameter values
+even given the complete original. An unbounded parameter can
+carry the missing model bits. This is a distinction between
+supplied witnesses, with no bound on discovery. The general
+construction can be extremely large. At $L=3,D=2,r=2$ the
+separate arithmetic example has a 262,171-bit value of $n$.
+Four miniature upper trees check 656,548 partial inputs.
+
+\href{https://github.com/akmaier/OracleMachines/blob/ec736504/research/opus-results/2026-12-29-afternoon-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/ec736504/experiments/results/cnf-opus-dec29-afternoon-review}{Checks and certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

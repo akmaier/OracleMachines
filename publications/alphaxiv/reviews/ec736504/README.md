@@ -1,0 +1,9 @@
+# December 29 afternoon manuscript check
+
+Checkpoint [ec736504](https://github.com/akmaier/OracleMachines/commit/ec7365045d94fa1242c20461fb3a43b46e551dd2) contains the [proof review](../../../research/opus-results/2026-12-29-afternoon-review.md), [fixed witnesses](../../../experiments/results/cnf-opus-dec29-afternoon-review/responses.json) and [census](../../../experiments/results/cnf-opus-dec29-afternoon-review/cores.json). The [manuscript](../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) adds Section 13.59 and Proposition 13.19 on pages 479–481. It gives a lower bound on the information needed to distinguish completed models of one signed original under substitution. The construction permits arbitrary fixed caps. It leaves unrestricted variable data and general necessity for all two-private-variable cores open.
+
+The [checks](checks.json) cover 35 evidence files. Replays of N29-02, 03, 04, 06 and the noon result matched the original JSON. Both new checkers reproduced byte-identical output. The small exact tests cover 5,418 partial inputs in the one-table trees. Four miniature trees exercise the upper construction on another 656,548 inputs. The large examples verify parameter inequalities without materializing the records.
+
+The 489-page draft preserves all 125 proof blocks of the previous draft and adds one. I inspected pages 1, 479–481 and 489. The final build had no warnings or bad boxes. The PDF remains local at `paper/oraclemachines-ec736504.pdf`.
+
+**Publication remains on hold.** Automatic approval review previously declined the alphaXiv upload because it could not confirm approval for the specific PDF. This review made no upload or submission. The [public check](prior-publication-check.json) confirmed that v36 is live and matches the archived PDF byte for byte. Author order, AI disclosure and the publication registry are unchanged.

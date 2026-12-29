@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7c3dcc8c}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{abf7d249}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -26872,6 +26872,159 @@ completed records and give no bound on proof discovery.
 
 \href{https://github.com/akmaier/OracleMachines/blob/7c3dcc8c/research/opus-results/2026-12-29-dawn-review.md}{Proof review and constructions.}
 \href{https://github.com/akmaier/OracleMachines/tree/7c3dcc8c/experiments/results/cnf-opus-dec29-dawn-review}{Independent checks.}
+
+\subsection{Which completed records can a context distinguish?}
+
+Fix one named variable $x$. Contexts share just that variable and
+keep the remaining coordinates private. Allow signed wiring and
+full regrouping after gluing. The observation here is the set of
+minimum counts $b$ over all compatible completed models. An
+incompatible attachment gives the empty set.
+
+For each boundary value $\beta$, let $\mathcal F_\beta(F)$ collect
+the normalized completed records of the models of $F$ at $\beta$,
+up to private signed permutations fixing $x$. Multiplicity is
+discarded. For a single completed context $K$ at that value put
+\[
+ V_\beta(F,K)=\{b(M\cup K):[M]\in\mathcal F_\beta(F)\}.
+\]
+
+\paragraph{Pinning at arbitrary size.}
+Two originals have equal responses in every context if and only
+if these sets agree for every $\beta,K$. Indeed, $K$ itself is
+an original with a unique model because all its model units are
+present. Its completion is unchanged, so testing this original
+isolates the indicated set. Conversely every glued model restricts
+to compatible models and every compatible pair glues. Take the
+union over the context models. A signed interface flip can be
+absorbed into the context. Private signed renaming transports all
+trees and exposures, making the displayed set well defined. Equal
+families therefore suffice at every size. Necessity asks whether
+a difference in these families always has a distinguishing context.
+
+\begin{proposition}
+Use singleton leaves, binary joins and one named variable. For
+satisfiable originals with at most one private variable under
+strict visibility, equality of completion families is necessary
+and sufficient for equality of responses in all contexts. There
+are exactly 28 classes. Contexts on at most five variables suffice
+to distinguish them even though arbitrary context sizes are allowed.
+Under local exposure the class count is between 26 and 28.
+\end{proposition}
+
+\begin{proof}
+Normalize the selected boundary value to true by flipping the
+named variable on both sides. Normalize a private model unit to
+positive as well. Write $X$ for the single unit $x$ and $U$ for
+the two units $x,y$. The eligible binary records are
+\[
+ B=(x\vee y),\qquad I=(x\vee\neg y),\qquad P=(\neg x\vee y).
+\]
+A word denotes $U$ with those clauses. Thus $BI$ is one completed
+type, while $\{B,I\}$ is a set of two types. The nine singleton
+possibilities are $X$ and the eight subsets of binary records
+with $U$. The empty fibre and $\{B,I\}$ complete the list.
+Indeed if both private values occur, each binary record must
+already be satisfied by the named literal. With zero or two such
+records the private flip gives the same type. With one it gives
+the stated two-type set.
+
+First use $X$ as a context and then $Z$ consisting of units
+$x,z$ and $(x\vee z)$ for fresh $z$. The pairs of responses on
+singleton fibres are as follows, omitting singleton braces.
+\[
+\begin{array}{c|cc}
+ \text{Type}&\text{Local}&\text{Strict}\\ \hline
+ X & (1,2)&(1,2)\\
+ U & (1,1)&(1,2)\\
+ I,\ P & (1,1)&(1,1)\\
+ B,\ BP & (2,2)&(2,2)\\
+ BI,\ IP,\ BIP & (2,1)&(2,1)
+\end{array}
+\]
+The two-type fibre gives $\{1,2\}$ on each test. The empty
+fibre gives the empty response. To resolve ties use indices
+$1,2$ for $x,y$, respectively. Each test below contains all
+positive units on the variables of its displayed clauses. Each
+count vector uses the order in the third column.
+\[
+\begin{array}{c|l|l|cc}
+ &\text{Additional clauses}&\text{Types}&\text{Local}&\text{Strict}\\ \hline
+ A&(1,3,4)&X,U,I,P&(2,1,2,2)&(2,1,2,2)\\
+ M&(-1,3,4)&U,I,P&(1,1,2)&(1,2,2)\\
+ Q&(1,3,4,5,6)&B,BP,BI,IP,BIP&(2,1,1,1,2)&(2,1,1,1,2)\\
+ S&(1,3,4,5),(1,-6)&I,P&(1,1)&(2,1)\\
+ R&(1,-3,-4,-5),(-1,6)&BI,IP&(1,1)&(1,2)
+\end{array}
+\]
+
+\emph{Verification of the finite tables.}
+The two initial tests enumerate binary splits, permitted exposures
+and exact signed tables. For the five further tests the accompanying
+certificates give ten trees for the entries equal to one, reusing
+strict trees locally. Each shared variable must be exposed and
+each strictly visible parent position received from a child.
+At each arity one signed map per node is checked on all partial
+inputs against the first table there. The ten trees together give
+$12{,}178$ partial inputs counted over their nodes.
+
+For an example take $Q$ and $BP$. Join $B$ with unit 4 then 3
+and $P$ with unit 6 then 5. Use full exposures. The two branches
+match at arities three and four by flipping $x$ and renaming
+the extra units. Join at arity six and add the context clause,
+already satisfied. Now add unit 1 exposing just 2, forced by $P$.
+Join unit 2 at the empty root. For $BI$ add unit 2 first so $I$
+forces 1. For $IP$ add unit 1 first again.
+
+For negative entries two necessary invariants suffice. On support
+$V$ with exposure $E$ every position in $V\setminus E$ has its
+unit inside, since an exterior unit would make the position shared.
+Thus the number of nonconflicting total inputs equals the number
+of satisfying truth-table rows on $V$. Each total exposed input
+fixes the remaining positions by units. The number of exposed
+forces on empty input is the full propagation count minus
+$|V|-|E|$. Both numbers survive a signed bijection.
+
+For each nonempty subset of the records enumerate all binary splits
+and all permitted exposures. Keep the union of the two children's
+invariant pairs indexed by arity, adding the pair at the node.
+Reject disagreement at any arity. In the strict case retain the
+exposed set to test parent visibility. A nonunit leaf must expose
+all its positions since the units are outside. Some unit is shared.
+The signatures forced by leaf widths are therefore $(2^j-1,0)$
+at $j>1$ and $(1,1)$ at one. Induction shows every tree with one
+table per arity gives a surviving state. For every entry equal to
+two the root has no state. The units-first bound gives equality.
+Positive entries require the independent exact table checks above.
+
+\emph{Counting families.}
+At either boundary value the tests distinguish all strict fibres.
+Any two different families therefore differ on a pinned context.
+Enumerating the subsets of the two or eight possible nonempty
+normalized clauses on one or two declared coordinates gives
+$4+256=260$ presentations. Permit unused coordinates. Evaluating
+all assignments leaves 98 satisfiable originals. After merging
+duplicate units and the private flip, 18 families have one singleton
+fibre and one empty fibre, six have two singleton fibres, two have
+a two-type fibre and an empty one, and two have fibre sizes one and
+two. This gives 28. Locally only $BI$ and $IP$ can still coincide
+at a fixed value. Identifying that pair at both values leaves
+26 distinct signatures.
+\end{proof}
+
+The earlier 68 originals realize 26 families, giving exactly 26
+strict classes and between 24 and 26 local classes. The distinction
+on $R$ illustrates the role of visibility. For $IP$ locally, join
+the width-four clause with units 5, 4 and 3, descending through
+exposures $\{1,3,4\}$, $\{1,3\}$ and $\{1\}$. With unit 2 the
+exposure can return to $\{1,2,3,4,5\}$. Strict visibility forbids
+this return, and the negative certificate covers all other strict
+trees as well. The result leaves necessity for larger private parts
+open. Individual completed types partition witnesses, while their
+projections can overlap as the two-type fibre shows.
+
+\href{https://github.com/akmaier/OracleMachines/blob/abf7d249/research/opus-results/2026-12-29-morning-review.md}{Proof review and cases.}
+\href{https://github.com/akmaier/OracleMachines/tree/abf7d249/experiments/results/cnf-opus-dec29-morning-review}{Replay and certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

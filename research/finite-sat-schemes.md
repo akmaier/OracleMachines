@@ -8,6 +8,18 @@ Rule count also depends on the description language. Any finite portfolio plus d
 
 There is a precedent for a finite classification covering infinitely many problem families. Schaefer classifies satisfiability for each fixed finite Boolean constraint language into tractable cases and an NP-complete remainder. This classifies a *language* by the allowed relations. Our classification of *individual instances* uses how constraints interact, which can expose tractable instances even within a hard language. [Schaefer's dichotomy theorem](https://doi.org/10.1145/800133.804350).
 
+## Current research priority
+
+**Which distinctions must a reusable proof type preserve?** The [count classification](opus-results/2026-12-29-dawn-review.md) covers completed SAT witnesses and UNSAT refutations. Different proofs of one original can have different counts. Recording all attained counts makes the original classes disjoint, but equal counts alone do not guarantee interchangeability under attachment.
+
+The first open implication is whether equal responses in every context force equality of the completed record families up to private signed renaming. The [morning proof](opus-results/2026-12-29-morning-review.md) establishes this under strict visibility with one named and at most one private variable, singleton leaves and binary joins.
+
+1. **Resolve local exposure.** For BI versus IP, prove equal responses in both directions for every attachment or certify different minima in one context. This decides between 26 and 28 classes on the declared domain. Test R separates the pair only under strict visibility.
+2. **Check the scope.** Independently verify the strict result and test the implication with two private variables. For each boundary value, compare the sets of responses across all compatible completions.
+3. **Return to the general partition question.** State which variable data a type may carry. Prove coverage and disjointness separately for proofs and originals, or establish a lower bound against every admissible grouping and choice of parameters within the stated scope.
+
+Keep the first open implication here and the [assignments and review status](../todo.md#ready-work-for-opus) in the queue. Revise both as the evidence changes.
+
 ## Partition of instances
 
 ### December 29 at 08:00 · Exact substitution classes with one private variable

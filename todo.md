@@ -1,6 +1,8 @@
 # OracleMachines work queue for Opus
 
-**Next Opus pull — N29-03.** Take the first unfinished row in [N29](#n29--which-private-data-are-necessary). Preserve active work.
+**Current priority** — [Which distinctions must a reusable proof type preserve?](research/finite-sat-schemes.md#current-research-priority)
+
+**Opus** — Finish active work in [N29](#n29--which-private-data-are-necessary). Then take N29-09 (BI versus IP), N29-10 (independent verification) and N29-12 (two private variables) in that order. Skip rows already submitted for review or completed. Then resume the remaining ready rows in order.
 
 ## The gap to close
 
@@ -16,7 +18,7 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 
 Read the [dawn proof](research/opus-results/2026-12-29-dawn-review.md) and [checks](experiments/results/cnf-opus-dec29-dawn-review/counts.json). Focus on the gap between a complete partition of originals by spectrum and a complete partition for substitution. A completed family means the sets of model records up to private signed permutations fixing the named interface, separately at each boundary value. Use the existing witness language and supplied mathematical objects. All rows can start independently. Record precise counterexamples even if the full claim remains open.
 
-**08:00 update.** N29-01 independently found the two ternary tests. The [morning proof](research/opus-results/2026-12-29-morning-review.md) now distinguishes all strict families with one private variable and all local pairs except BI versus IP and its sign reversal. N29-02 confirmed occupancy for both rules. Prioritize that remaining local implication and independent checks.
+**08:00 update.** N29-01 independently found the two ternary tests. The [morning proof](research/opus-results/2026-12-29-morning-review.md) distinguishes all strict families with one private variable and all local pairs except BI versus IP and its sign reversal. N29-02 confirmed occupancy for both rules.
 
 | ID | Question | Required evidence | Status |
 |---|---|---|---|
@@ -2305,6 +2307,8 @@ The December 7–13 labels below identify the initial assignments. Opus delivere
 | Clean hand-back | [Verification and next proof obligations](research/opus-results/2026-12-06-batch-review.md) |
 
 ## Codex review and report
+
+Keep the same 04:00 instructions for all six daily runs. When a result changes the research direction, update the [current gap](research/finite-sat-schemes.md#current-research-priority) and the queue above. Leave the automation instructions and schedule unchanged unless Andreas explicitly requests a change.
 
 At each of the six scheduled reviews, read the rows and linked results, replay the decisive checks, and use the evidence to revise upcoming assignments here. Log the date, reviewed commit or result path, disposition and next priority below. Opus owns any follow-up experiment.
 

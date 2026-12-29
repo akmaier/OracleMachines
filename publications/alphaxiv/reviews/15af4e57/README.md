@@ -1,0 +1,9 @@
+# December 29 evening manuscript check
+
+Checkpoint [15af4e57](https://github.com/akmaier/OracleMachines/commit/15af4e57d39222ac3dfa1c5cc70488cd8f4132e4) contains the [proof review](../../../research/opus-results/2026-12-29-evening-review.md), [two-spoke census](../../../experiments/results/cnf-opus-dec29-evening-review/counts.json) and [nested comparisons](../../../experiments/results/cnf-opus-dec29-evening-review/squares.json). The [manuscript](../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) adds Section 13.60 and Proposition 13.20 on pages 481–482. It proves the exposure-size and local width bounds and gives exactly 45 strict classes on the two-spoke domain. The local count is either 43 or 45.
+
+The [checks](checks.json) cover 36 evidence files. Replays of N29-09, N29-13, the noon comparison and the afternoon census and responses matched the saved outputs byte for byte. Both new checkers reproduced identical JSON. The strict table in the manuscript agrees with all 15 computed words. The independent nested comparison checks every previously reported separation and adds 63, leaving 79 pairs that agree for any number of isolated units. Attachments containing nonunits remain open.
+
+The 490-page manuscript preserves all 126 proof blocks in the preceding draft and adds one. I inspected pages 1, 481–482 and 490. The final build had no warnings or bad boxes. The PDF remains local at `paper/oraclemachines-15af4e57.pdf`.
+
+**Publication remains on hold.** Automatic approval review previously declined the alphaXiv upload because it could not confirm approval for the specific PDF. This review made no upload or submission. The [public check](prior-publication-check.json) confirmed that v36 is live and matches the archived PDF byte for byte. Author order, AI disclosure and the publication registry are unchanged.

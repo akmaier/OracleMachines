@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ec736504}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{15af4e57}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27300,6 +27300,141 @@ Four miniature upper trees check 656,548 partial inputs.
 
 \href{https://github.com/akmaier/OracleMachines/blob/ec736504/research/opus-results/2026-12-29-afternoon-review.md}{Proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/ec736504/experiments/results/cnf-opus-dec29-afternoon-review}{Checks and certificates.}
+
+\subsection{Two private variables on separate spokes}
+
+The first unresolved implication asks whether equal responses to all
+attachments force equal completed families. Here each of the two
+private variables may occur in one binary clause with the named
+variable. Units and unused positions are allowed. There are no other
+nonunits. The restriction is on the fragment alone.
+
+\begin{proposition}
+On a fixed grouping of any completed model, retaining the records
+and specifying the exposure sizes determines all signed table
+classes. Let $V$ be the support at a node and $S$ its positions
+shared with exterior records. A local size lies between $|S|$ and
+$|V|$. At a strict join with child supports $V_i$ and exposure sizes
+$k_i$ the exact upper endpoint is
+\[
+ |V|-\sum_i(|V_i|-k_i).
+\]
+Every simultaneous choice satisfying these bounds lifts. Under
+local exposure, adding $w-1$ or more fresh isolated units to any
+completed model of maximum width $w\ge2$ gives $b=1$ at every
+choice of caps.
+\end{proposition}
+
+\begin{proof}
+Every optional position in $V\setminus S$ has its unit in the node.
+Write $F$ for the positions forced on empty input. A pin disagreeing
+with a forced value causes conflict. Agreeing pins on $F$ only
+remove already assigned positions from the output, since unit
+propagation can take the empty closure first. The free coordinates
+$V\setminus F$ are all visible. Fix $S$ and match optional exposed
+positions arbitrarily, aligning forced values by signs. This
+transports the entire table for equal sizes, with $|F|-|V|+k$
+visible forced positions at size $k$. Each child omission is absent
+from every sibling and the exterior. Thus the union of child exposures
+contains $S$ and has the displayed size. Choosing the indicated
+number of positions from this union, retaining $S$, lifts the sizes
+bottom up. Locally one may choose anywhere in $V$.
+
+For the width bound attach the $q\ge w-1$ isolated units one by
+one to the first original unit, keeping just that original position
+visible. At the second original unit expose all $q+2>w$ positions,
+including the hidden ones. Add the remaining units with full
+exposure and then the nonunits singly. Arity one and arities above
+$w$ have only fully forced tables. At arities two through $w$ only
+singleton clauses occur, one signed class per width. The last join
+can have empty exposure. The construction uses singleton leaves
+and binary joins.
+\end{proof}
+
+The width argument needs local reappearance. With singleton leaves
+and binary joins, one positive binary clause with both units and
+one fresh isolated unit has strict minimum two, as checked below.
+The size argument also has a boundary on the refutation side.
+The premises $(1),(2,3),(4),(-4)$ admit an empty RUP line.
+Group the first pair against the last. Exposing just 1 or just 2
+at the first pair is legal even strictly. Only the former gives a
+force on empty input. This separates node tables at equal size.
+
+\paragraph{Exact strict partition.}
+Take singleton leaves and binary joins. At a fixed boundary sign,
+normalize the model units to positive, orienting the context with
+the same flip of $x$. A spoke to $v$ contributes $U$ for no clause,
+$B=(x,v)$, $I=(x,-v)$ or $P=(-x,v)$. A word uses one letter on each
+of two different private variables, up to swapping. Conditional on $x$,
+the two endpoints vary independently. The only nonsingleton choice
+on one spoke is $T=\{B,I\}$ when the boundary literal holds and
+the endpoint is free. The 15 unordered pairs from $U,B,I,P,T$
+therefore cover the nonempty families. Each is realized by pinning
+$x$ and the requisite endpoints.
+
+The six strict tests in the linked certificates give the following
+sets of minima, with a star denoting both values. Their order is
+S0 through S5. S0 adds only the shared unit.
+\[
+\begin{array}{c@{\quad}c|c@{\quad}c|c@{\quad}c}
+ UU&112222 & UB&212222 & UI&122221\\
+ UP&112221 & UT&**222* & BB&211112\\
+ BI&121121 & BP&111111 & BT&**11**\\
+ II&122121 & IP&121111 & IT&12*121\\
+ PP&111211 & PT&1*1111 & TT&***1**
+\end{array}
+\]
+Every row entry has a distinct six-symbol word. A pinned test is
+itself an original with a unique model. Equality on all contexts
+therefore forces the same family at each boundary sign, including
+absence. Conversely every glued model restricts to compatible models
+and every compatible pair glues. Private signed renaming fixing $x$
+carries every regrouping and table along. Union over context models
+proves sufficiency for arbitrary context size.
+
+Of $3^3 5^2=675$ labelled originals, 555 have models. Their 1,024
+original/model pairs project to 322, 153, 64 and 16 originals with
+respectively one through four signed word types. Thus 233 originals
+have overlapping memberships. Keeping the two full families instead
+gives 45 disjoint strict classes. Seven local tests leave just $BI$
+against $IP$ up to sign, giving either 43 or 45 classes by sign
+symmetry. The earlier separator on a single private variable gives
+one on both of these two-spoke examples.
+
+The 130 cells have 74 explicit trees checked on 69,706 partial
+inputs and 56 lower certificates. For the latter, enumerate all
+unordered splits of every nonempty subset, retaining every legal
+size and compatible set of arity signatures. Any one-table tree
+survives by induction. All 56 root sets are empty. Two cases need
+a stronger comparison than the number of good total inputs and
+the empty-input forced count. Include the sorted list of additional
+forces after either sign of each initially free coordinate, marking
+conflict separately. Signed bijections preserve this list.
+For example, $\{(1,2),(1,2,3)\}$ and
+$\{(1,2,3),(1,2,-3)\}$ agree on all total inputs and at the
+empty input. Only the first forces 2 on input $-1$.
+
+\paragraph{Nested families beyond the spokes.}
+At a fixed positive boundary, all nonunits in a four-type family
+contain positive 1. Otherwise one of the four private sign choices
+would falsify a clause. The 256 subsets of the eight possible
+clauses give 18 such families, each with nine faces and 16 proper
+inclusions. Of 288 nested pairs, 146 local separations replayed
+independently. The two tests from the preceding subsection add 59
+and 4. In each witness the smaller face has a constant count and
+one added type takes the other value. The remaining 79 comprise
+48 singleton versus pair, 8 singleton versus full and 23 pair
+versus full comparisons.
+
+On the 72 vertices, the first number of fresh isolated units giving
+one is zero for one vertex, one for 17 and two for 54. At zero and
+one the two sides of each remaining inclusion have equal response
+sets. At two and above the width bound applies. Thus the entire
+family of isolated-unit tests misses these 79 distinctions.
+Equivalence under arbitrary attachments remains open.
+
+\href{https://github.com/akmaier/OracleMachines/blob/15af4e57/research/opus-results/2026-12-29-evening-review.md}{Proof review and cases.}
+\href{https://github.com/akmaier/OracleMachines/tree/15af4e57/experiments/results/cnf-opus-dec29-evening-review}{Replay and certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026, publication revision 29 December 2026}
+\date{8 November 2026, publication revision 30 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{15af4e57}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{20a7731e}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27435,6 +27435,175 @@ Equivalence under arbitrary attachments remains open.
 
 \href{https://github.com/akmaier/OracleMachines/blob/15af4e57/research/opus-results/2026-12-29-evening-review.md}{Proof review and cases.}
 \href{https://github.com/akmaier/OracleMachines/tree/15af4e57/experiments/results/cnf-opus-dec29-evening-review}{Replay and certificates.}
+
+\subsection{How large must a distinguishing context be?}
+
+Even for two supplied models of one original, agreement under all
+attachments up to a fixed size cannot certify interchangeability.
+The bound below allows every choice of clauses on the context
+variables and every regrouping of the combined records.
+
+\begin{proposition}
+Fix $L\ge1$, $D\ge2$ and $r\ge1$. Write $k=2^r$ and choose
+$0<c<2^{1-k}$. For every sufficiently large $n$ there is a signed
+original on $n$ positions with exactly $k$ models. Under either
+exposure convention every compatible model gluing with at most
+$p=\lfloor c\log_D n\rfloor$ fresh positions has $b=2$. Yet
+$k-1$ larger contexts of isolated units distinguish all $k$ models
+and all $3^r$ originals obtained by fixing or leaving free each
+selector.
+\end{proposition}
+
+\begin{proof}
+Use the signed construction of Proposition 13.19 with new suffix
+sizes $u_i$ specified below. Recall that $m=8\lceil\log_2 n\rceil$,
+$x=x_1$ is the only shared position and all nonunits of the core
+contain positive $x$. Only the $r$ selectors vary. At each width
+$m<j<n$ retain the chain clause and $C-1$ ordinary clauses on
+the incomparable supports, with $C=4Ln$. Of the $B=8L^2n^2$
+full clauses, group $i$ has an anchor false at marking $i$ after
+flipping $x$, and variants flipping one nonselector of the last
+$u_i$ positions. Put the additional multiple flips in group one.
+
+Assume one table per arity. With $a$ additional context records,
+the occupancy proof still works provided
+\[
+ C-1>(L-1)(2n-1-m+a),\qquad
+ B>(L-1)((n-1-m)C+n+a).
+\]
+Treat every additional record as exceptional alongside core units
+and intermediate chain clauses. The second inequality gives a leaf
+of full clauses alone. The first leaves a clean ordinary record at
+each intermediate width. The same descent by shortest width forces
+arities $m+1$ through $n$ to have no empty-input force and between
+one and $L$ conflicting total inputs.
+
+At marking $i$ consider any node whose number $w$ of core units
+satisfies
+\[
+ m<w\le T_i=u_i-r-L\le n/2.
+\]
+If a full clause is outside, the $w$ unit positions are exposed,
+forcing arity above $n$. Otherwise the remaining $n-w$ core positions
+are exposed. At arity at most $n$ no unit position of the node can
+be visible. For visible $x$, setting it false and varying at most
+one visible nonselector of the suffix from the model values gives
+at least $1+u_i-r-w>L$ distinct conflicts, by the anchor and its
+variants. For hidden $x$ its positive unit satisfies all core
+nonunits. For each assignment on visible fresh positions the
+conflict status is then independent of the $n-w$ exposed core
+positions. The count is zero or a multiple of $2^{n-w}>L$.
+Thus every such node has arity above $n$.
+
+On empty input the only possible core force beyond the $w$ units
+is $x$. A compatible context can only act on the core through $x$
+and cannot make it false. Ordinary clauses have $x,t$ positive,
+chain clauses can only force $x$, and a full clause has at least
+two open positions until satisfied by $x$.
+
+\emph{Arbitrary small contexts.}
+With at most $p$ fresh positions an arity above $n$ omits at most
+$p-1$ core positions. The number of visible forces therefore lies in
+$[w+1-p,w+1+p]$. Fresh positions may remain unforced. Use $p+1$
+windows starting at $a_1=m+1$ with $h_j=D(a_j-1)$ and
+$a_{j+1}=h_j+2p+2$. Set
+\[
+ H=h_{p+1}=D^{p+1}m+(2p+1)D(D^p-1)/(D-1),\qquad
+ u_1=H+r+L.
+\]
+All $T_i\ge H$. Along a heaviest-child path the last node of weight
+at least $a_j$ has weight at most $h_j$. These windows give disjoint
+intervals of possible visible force counts, requiring $p+1$ different
+arities above $n$ when only $p$ are available.
+
+\emph{Larger unit contexts.}
+For $q\ge1$ put
+\[
+ R(q)=2qDm+(q+(D-1)m)q(1+\lfloor\log_2 q\rfloor).
+\]
+With $q$ isolated fresh units, $T_i\ge D R(q)$ suffices for $b=2$.
+To see this, in any subtree of weight at most $T_i$ retain only nodes
+of weight above $m$. If none remain its weight is at most $m$.
+Otherwise these nodes form a rooted tree, all at arities above $n$.
+The terminal nodes are disjoint and each contains a fresh unit,
+so there are at most $q$ terminals and at most $q-1$ branching
+nodes. Charge each retained node its weight less the sum of its
+retained children's weights. The charges telescope to the subtree
+weight. Each terminal or branching node contributes at most $Dm$,
+since omitted children weigh at most $m$.
+
+For a node with just one retained child, charge the integers from
+one above the child's weight through the parent's weight, at most
+$(D-1)m$ integers. At a fixed arity $n+h$ the common empty-input
+force count $f$ satisfies $w+1\le f\le w+q+1$ since all exposed
+fresh positions now have units. Hence the charged integers lie in
+an interval of at most $q+(D-1)m$ integers. Nodes charging the same
+integer at this arity are incomparable because charges on a path
+are disjoint. Each needs at least $h$ fresh unit records. Their
+number is at most $\lfloor q/h\rfloor$. Grouping $h$ in dyadic
+intervals bounds the sum of these floors by
+$q(1+\lfloor\log_2 q\rfloor)$. This proves the subtree bound $R(q)$.
+A lowest node of weight above $T_i$ would then have at most $D$
+children each of weight at most $R(q)$, a contradiction.
+
+\emph{Parameters and separation.}
+Take $q_i=\lceil u_i/(m-1)\rceil$ and
+$u_{i+1}=D R(q_i)+r+L$ for $i<k$. The sequences increase strictly
+with $q_1>p$. We have $H=O(n^c m)$ and $q_1=O(n^c)$.
+While $q_i\le n$ the recurrence gives
+$q_{i+1}=O(q_i(q_i+m))$, hence by induction
+$q_i=O(n^{c2^{i-1}})$. In particular $u_k=o(n)$.
+There are at most $3^{p+1}=o(n)$ different normalized clauses in a
+compatible small context since $c<1/2$ and $D\ge2$. The isolated
+tests also have $o(n)$ additional records. Both occupancy inequalities
+hold for all sufficiently large $n$. The prescribed full records fit
+and group one supplies enough multiple flips.
+
+For $i>j$ the unit-context bound gives two at $q_j$. For $i\le j$
+the strict upper construction of Proposition 13.19 gives one.
+Indeed the suffix splits into $q_i$ blocks of at most $m-1$ positions
+each with one fresh unit. Extra isolated units join at empty exposure.
+The interior columns distinguish the models. The number of columns
+returning only two on a face and the number containing two recover
+its least and greatest zero-based ranks. Their bits recover all
+fixed and free signs.
+\end{proof}
+
+For $L=1,D=2,r=1,c=1/3,n=2^{60}$ the checked parameters give
+$p=20$ and a sufficient separating test with 2,281,036 fresh units.
+This checks integer inequalities only. The proof gives the asymptotic
+claim. Variable parameters can still carry the missing information.
+The result concerns completed models and makes no claim about finding
+proofs or a lower bound for all possible schemes.
+
+\paragraph{Finite comparisons.}
+For the 18 four-type families in the preceding subsection, six more
+pinned columns settle 65 of the 79 outstanding local inclusions.
+One context with positive units on $1,4,5,6,7$ and records
+$(1,4,-5,6,7),(-1,-5,7)$ gives $2,2,1,1$ on both squares 5 and 8.
+This separates the full family from each vertex in both squares.
+The new checks cover 48 trees on 485,022 partial inputs and 52
+lower certificates on 1,245,132 nonempty subsets. For an incomplete
+column, fill each missing vertex consistently on both faces and
+require a distinction for every filling.
+\[
+\begin{array}{lrrr}
+\text{Within one square} & \text{Total} & \text{Separated} & \text{Open}\\
+\text{Proper inclusion} &288&274&14\\
+\text{Intersecting, incomparable} &72&72&0\\
+\text{Disjoint} &288&282&6\\
+\hline
+\text{All} &648&628&20
+\end{array}
+\]
+Twelve squares have all nine faces distinguished. Six vertex
+comparisons and two edge versus full comparisons remain sufficient
+for the positive direction within these squares. The general
+two-private-variable implication, including different cores,
+remains open.
+
+\href{https://github.com/akmaier/OracleMachines/blob/20a7731e/research/opus-results/2026-12-30-midnight-review.md}{Proof and assumptions.}
+\href{https://github.com/akmaier/OracleMachines/tree/20a7731e/experiments/results/cnf-opus-dec30-midnight-review}{Retained certificates and parameter checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

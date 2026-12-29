@@ -1,0 +1,9 @@
+# December 30 midnight manuscript check
+
+Checkpoint [20a7731e](https://github.com/akmaier/OracleMachines/commit/20a7731e748a49abb4013e69ecb1bf3508f98852) contains the [proof review](../../../research/opus-results/2026-12-30-midnight-review.md), [attachment comparisons](../../../experiments/results/cnf-opus-dec30-midnight-review/nested.json) and [size checks](../../../experiments/results/cnf-opus-dec30-midnight-review/bounds.json). Section 13.61 of the [manuscript](../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) spans pages 482–484. Proposition 13.21 shows why a fixed limit on the number of fresh positions cannot certify interchangeability for this table measure. Two models of one original can agree for every context up to a growing size and differ for a larger one. The result allows unbounded parameter data.
+
+The [checks](checks.json) identify 45 evidence files. Replays of N29-12 and the evening census and square comparisons matched the saved outputs byte for byte. Two runs of each new check reproduced the same JSON. The six new contexts distinguish 65 of 79 outstanding inclusions. Across 18 squares, 628 of 648 comparisons now have checked distinctions. The other 20 remain open. The large size examples check integer inequalities. The proof gives the general bound.
+
+The 492-page manuscript preserves all 127 proof blocks of the previous draft and adds one. I inspected pages 1, 482–484 and 492. The final build had no warnings or bad boxes. The PDF remains local at `paper/oraclemachines-20a7731e.pdf`.
+
+**Publication remains on hold.** Automatic approval review previously declined the alphaXiv upload because it could not confirm approval for the specific PDF. This review made no upload or submission. The [public check](prior-publication-check.json) confirmed that v36 is live and matches the archived PDF byte for byte. Author order, AI disclosure and the publication registry are unchanged.

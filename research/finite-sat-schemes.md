@@ -12,15 +12,21 @@ There is a precedent for a finite classification covering infinitely many proble
 
 **Which distinctions must a reusable proof type preserve?** The [count classification](opus-results/2026-12-29-dawn-review.md) covers completed SAT witnesses and UNSAT refutations. Different proofs of one original can have different counts. Recording all attained counts makes the original classes disjoint, but equal counts alone do not guarantee interchangeability under attachment.
 
-The [noon proof](opus-results/2026-12-29-noon-review.md) settles the case of one named and at most one private variable under both exposure rules. The first open implication now concerns **two private variables**. If two fragments give equal responses under every attachment, must they have the same completed record families up to private signed permutations?
+The [afternoon proof](opus-results/2026-12-29-afternoon-review.md) gives arbitrarily many distinct substitution responses among models of **one signed original**. The first open implication remains whether equal responses to every attachment force equal completed families for arbitrary fragments with two private variables, under either exposure rule.
 
-1. **Separate individual completions.** At one boundary value there are 33,280 single types on exactly two private variables. A fixed list of binary tests needs at least 16 entries to distinguish them all. A collision on eight tests alone proves no equivalence.
-2. **Check the sets of responses.** There are also 4,849 fibres with two to four types. When one fibre adds a single type to another, a separating test must give the old types a common value and the added type the opposite value. Test that simultaneous requirement, or prove an all-context equality.
-3. **Return to the general partition question.** State which variable data a type may carry. Prove coverage and disjointness separately for proofs and originals, or establish a lower bound against every admissible grouping and choice of parameters within the stated scope.
+1. **Distinguish singleton types.** There are 33,280 at one boundary value with two private variables. For two distinct types, prove an all-context equality or find a separating attachment. A collision on a bounded test list is inconclusive.
+2. **Work within one signed nonunit core.** Given singleton separation, it suffices to distinguish each of 768 proper two-type fibres from the largest fibre of its core. Two small tests solve one full square. Another pair distinguishes its vertices but merges three faces.
+3. **Compare different cores.** Distinct cores give disjoint sets of types, yet the sets of counts could coincide in every context. Test disjoint multiple fibres separately. State precisely which model or unit data a label can retain. An unbounded parameter can carry all the information the new lower bound requires.
 
 Keep the first open implication here and the [assignments and review status](../todo.md#ready-work-for-opus) in the queue. Revise both as the evidence changes.
 
 ## Partition of instances
+
+### December 29 at 16:00 · Substitution can distinguish models of a single original
+
+For any fixed leaf and fan-in caps, any positive $r$ and every sufficiently large size, the [construction](opus-results/2026-12-29-afternoon-review.md) has $2^r$ models, all with the same unglued count two. Attaching fresh unit clauses distinguishes every model. Fixing or leaving free the $r$ private positions gives $3^r$ originals with distinct sets of responses. This excludes a finite model label even when the decoder knows the original. It permits a finite rule with unbounded model data.
+
+On the [two-private-variable census](../experiments/results/cnf-opus-dec29-afternoon-review/cores.json), 38,129 nonempty fibres belong to 28,815 signed nonunit cores. The [small example](../experiments/results/cnf-opus-dec29-afternoon-review/responses.json) has four models and all nine faces distinguishable with just two contexts. The general construction has very large parameters. Its all-size claim rests on the proof, with arithmetic checks and small tree replays recorded separately.
 
 ### December 29 at 12:00 · Exact classes under both visibility rules
 

@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 29, 2026 at 16:00 Berlin · Separating sets of completed types
+
+[PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). I found no general substitution principle on the landing page or in [alphaXiv’s three finite Lean replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive). A search that included [binary frameproof codes on alphaXiv](https://www.alphaxiv.org/abs/1406.6920) led to a closer analogy. [Cheng and coauthors](https://arxiv.org/abs/1507.00954) define a descendant by allowing each coordinate to take any symbol occurring in the chosen subset. Their separability condition compares all subsets up to a size bound. Here each column is an attachment and only realizable subsets of completed types matter. In the [independent four-model test](opus-results/2026-12-29-afternoon-review.md) four distinct words still produce identical coordinate sets for three different faces. A second pair of columns distinguishes all nine. No bound from coding theory is assumed.
+
+For the Riemann hypothesis, [Adriazola’s single-shift criterion](https://arxiv.org/abs/2612.19682) requires a bound along a sequence with vanishing relative gaps. [Kalantari’s distance estimates](https://arxiv.org/abs/2612.20157) include explicit tail and roundoff control at the chosen centres. Neither preprint establishes a corresponding implication for this problem. I checked the missing step directly here. Adding isolated units preserves one, so two certified endpoints suffice to bracket each threshold. This monotonicity is restricted to that operation.
+
 ## December 29, 2026 at 12:00 Berlin · When can a witness be restricted?
 
 [PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). I found no all-context substitution proof on the public landing page. The [alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) gives a circuit with twelve gates for one specified truth table and leaves minimality open. The [new local separation](opus-results/2026-12-29-noon-review.md) pairs an explicit tree with a separate lower bound over every grouping.

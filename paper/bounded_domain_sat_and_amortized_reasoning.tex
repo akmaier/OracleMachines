@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{e29ff4c5}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7c3dcc8c}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -26607,6 +26607,271 @@ makes no claim about discovering proofs.
 
 \href{https://github.com/akmaier/OracleMachines/blob/e29ff4c5/research/opus-results/2026-12-29-midnight-review.md}{Matched constructions and proof review.}
 \href{https://github.com/akmaier/OracleMachines/tree/e29ff4c5/experiments/results/cnf-opus-dec29-midnight-review}{Independent checks.}
+
+\subsection{Mixed model spectra at every fixed cap pair}
+
+The geometric counts in Proposition 13.13 encounter a packing
+problem at three records per leaf. A width-$j$ record can travel
+with two of width $j+1$, using both of two successive geometric
+layers exactly. This arithmetic possibility leaves the tree question
+open. We instead choose incomparable supports and reserve enough
+full clauses to begin a descending argument.
+
+\begin{proposition}
+Fix $L\ge1$ records per leaf and fan-in at most $D\ge2$.
+There is an original with exactly two models whose completed records
+have respective minima $b=1$ and $b=2$, under either visibility rule.
+\end{proposition}
+
+\begin{proof}
+\emph{Common records.}
+Write $X_j=\{x_1,\ldots,x_j\}$, $X=X_n$, $t=x_n$,
+$r=\lceil\log_2 n\rceil$. Use $m\ge\max(L,3,2r)$, $n\ge3r+1$,
+$n>m+2$ and $2^{m-1}\ge C=4Ln$. There is one unit per core variable
+and one on each of $q<n$ isolated private variables. All are positive
+except possibly the unit on $c=x_{n-1}$. Write
+$E_j=(x_1\vee\neg x_2\vee\cdots\vee\neg x_j)$.
+At each $m<j<n$ take $E_j$ and $C-1$ distinct ordinary clauses on
+one support $S_j$ of size $j$, with $x_1,t$ both positive. There are
+$2^{j-2}$ available. At width $n$ take $B=8L^2n^2$ distinct clauses,
+the anchor $A=E_n$ and variants changing some negatives to positives.
+Use no other records.
+
+For the ordinary supports reserve $x_1,t$, then $r-1$ markers
+$z_i$ and $r$ pairs of positions, all disjoint. For $j\le n-r$
+take the two reserved variables, all markers and one from each
+pair according to the bits of $j$. Complete these $2r+1$ positions
+to size $j$ from the $n-3r-1$ unused coordinates. For $j=n-i$
+with $1\le i<r$ omit just $z_i$ and $i-1$ positions from the pairs.
+Two low widths differ on a pair. Each high width misses a marker
+in every smaller support. Thus these supports are incomparable.
+The intermediate $E_j$ all omit $t$.
+
+\emph{Occupancy.}
+Suppose one table per arity suffices. A clean leaf contains neither
+a unit nor an intermediate $E_j$. Its units are outside, so the
+entire support is exposed. At most
+$(L-1)(n+q+n-1-m)<C-1$ ordinary records can share leaves with
+exceptions. Every intermediate width therefore has an ordinary
+record in a clean leaf. Also some leaf contains full clauses alone
+since
+\[
+ B>(L-1)((n-1-m)C+n+q).
+\]
+This starts the descent. In a clean leaf the shortest width is one
+plus the smallest size of a partial input giving conflict or a new
+force. Falsify all but one literal of a shortest clause. On a
+smaller input nothing can start. Signed renaming preserves this
+quantity. Descend from arity $n$ to $m+1$. If a clean leaf holding
+an ordinary width-$j$ record also holds another width, their union
+has arity strictly above $j$. This contradicts the shortest width
+already established at that arity. Hence each arity in this range
+carries a fully exposed table with all records on one support of
+that size. It forces nothing on empty input and conflicts on one
+through $L$ total inputs.
+
+\emph{Selected nodes.}
+Use $q+1$ intervals given by
+\[
+ a_1=m+1,\qquad h_i=D(a_i-1),\qquad a_{i+1}=h_i+q+2.
+\]
+Assume $h_{q+1}\le n/2$. Weight nodes by their number $w$ of
+core units. Follow a child of greatest weight. The last node of
+weight at least $a_i$ on this path is internal since $L\le m$.
+Its children each have weight at most $a_i-1$, giving
+$a_i\le w\le h_i$. Let $W$ be its core unit variables.
+
+On empty input only units and possibly $x_1$ can be forced here.
+Ordinary records are satisfied or have both $x_1,t$ open.
+The $E_j$ can only force $x_1$, which never becomes false.
+Full clauses have at least $n-w\ge2$ open positions until $x_1$
+is forced, when all nonunits are satisfied. If some full record is
+outside the node, all of $W$ is visible. Otherwise the exterior
+units expose $X\setminus W$. Thus arity is at least $m+1$.
+
+At arity through $n$ occupancy forbids exposing any of the node's
+units. Hence all full clauses are inside and the exposed set is
+exactly $X\setminus W$. If $x_1$ is hidden, its positive unit
+satisfies all clauses of width above one, giving zero conflicts.
+When $x_1$ is visible it will suffice to exhibit more than $L$
+distinct exposed inputs falsifying full clauses with the hidden
+unit values fixed.
+
+At arity above $n$ at most $n-w$ visible variables are unforced.
+The number forced on empty input lies between $w+1$ and $w+q+1$.
+These ranges for the selected nodes are disjoint by the recurrence.
+The nodes would need $q+1$ distinct arities among $n+1,\ldots,n+q$.
+This completes the lower argument once the indicated inputs are given.
+
+\emph{Two completions.}
+Take $q=1$ and $n=2(D^2m+2D)$ for sufficiently large $m$.
+Then $h_2=n/2$, $n/2-1>L$ and $n\le B\le 1+2^{n-2}$.
+Omit just the unit on $c$ from the original. Every variant of $A$
+changes $c$ to positive. Include the change of $c$ alone and that
+of $c$ with each single $z\in X\setminus\{x_1,c\}$. Fill the
+remaining slots distinctly. Exactly two models result since $x_1$
+satisfies every nonunit.
+
+When $c$ is false and $x_1$ visible in the lower argument, set
+$x_1=c=0$ and all other core variables true, optionally changing
+one visible $z$ as above to false. With the hidden units respected,
+at least $n-w-1>L$ distinct exposed inputs falsify the specified
+variants. This forces $b=2$ by the model upper bound obtained
+by joining the units first.
+
+When $c$ is true join $A$ with a fully exposed block of the three
+units on $c,t$ and the private variable. Keep arity $n+1$ while
+attaching all other full and ordinary intermediate clauses singly.
+Each is satisfied by $c$ or $t$. Contradictions to units conflict
+and otherwise these additions do not affect the table.
+
+\emph{Common descent.}
+More generally suppose at this point the positive core units
+present are exactly those on $H=X\setminus X_e$ with $e>m$.
+Here $e=n-2$. All private units are present. All of $X$ and one
+private variable remain visible. Add $E_j$ for $e<j<n$ singly at
+the unchanged interface. They and $A$ all reduce to $E_e$ under
+the suffix units, so these joins also preserve the table on every
+partial input. Attach $E_e$ and expose just $X_e$. The table is
+that of this single clause. For $j=e,\ldots,m+2$ attach the unit
+on $x_j$ and drop that variable, obtaining $E_{j-1}$ on $X_{j-1}$.
+Attach the actual $E_{j-1}$ there as a duplicate residual.
+At $m+1$ join the block of units on $x_2,\ldots,x_{m+1}$ and
+expose just $x_1$, now forced. Join its unit at the empty root.
+
+Build unit blocks by fully exposed binary chains. Arity 1 through
+$m$ uses only fully forced tables and $m+1$ through $n$ only
+single-clause tables. Each dropped variable has no exterior
+occurrence and never returns. This gives $b=1$ under strict visibility.
+\end{proof}
+
+For $L=D=3$ one may take $m=18,n=336$, with intervals $[19,54]$
+and $[57,168]$. There are 317 incomparable supports and
+$9{,}406{,}656$ nonunits. These are counts of a specified example.
+
+\paragraph{Exact images.}
+For each fixed cap pair the SAT spectra over all sizes are exactly
+$\{1\},\{2\},\{1,2\}$. Use a unit, an unglued example below and
+the two completions just proved. For binary UNSAT the five spectra
+of Proposition 13.12 apply. For $D\ge3$ the per-prefix ternary
+upper bound leaves just the three spectra listed for SAT.
+
+To attain these three on UNSAT originals, opposite units on one
+variable alone give one. For two use both signs of every unit and
+all full clauses on sufficiently many variables $n$. In any prefix,
+at the lowest common ancestor of the leaves holding full records,
+some child contains at least $2^n/D$ full records with another
+outside. It exposes all $n$ variables and excludes at least fraction
+$1/D$ of total inputs. Each leaf holding a full record also exposes
+all $n$. With one table per arity each such leaf would have to
+include a record of width at most $\lfloor\log_2(DL)\rfloor$,
+by summing the excluded fractions $2^{-j}$. There are polynomially
+many distinct short records for fixed caps against at least $2^n/L$
+such leaves. Finally start with opposite units on $x_1$ and one
+positive unit per other variable. Join the pair first, then attach
+individual unit leaves, keeping all joins empty in exposure.
+This gives one. Adding all full clauses after conflict and before
+the empty proof line gives two by the same count.
+
+Thus verdict and minimum partition supplied completions. Projecting
+by existence covers originals by completeness but yields overlaps.
+Verdict and the exact set of attained minima partition originals at
+every size. The lists span all sizes collectively.
+
+\subsection{Equal incidence and joint sign counts under substitution}
+
+\begin{proposition}
+Fix $L,D$ as above and a positive integer $s$. For every $k$ there
+are $k$ marked originals with a common unique model, projection
+$x_1=1$, spectrum $\{2\}$, identical unsigned supports with
+multiplicities and identical counts of sign patterns on up to $s$
+named coordinates, even separately by support and number of
+positive literals. Each pair is distinguished after attachment
+at $x_1$ and arbitrary regrouping under either visibility rule.
+\end{proposition}
+
+\begin{proof}
+Put $d=s+1$, $R_1=dD$ and $R_{i+1}=2dD^{2R_i+1}$ up to $R_k$.
+Take $n=(R_k+2)m$ for a common sufficiently large multiple $m$ of
+$d$. Let $H_i$ consist of the final $u_i=R_i m$ variables.
+Use the preceding construction with all positive units, no private
+units initially and identical intermediate records. Only the signs
+in the full clauses vary.
+
+All fragments include $A$ and all singleton changes from $H_1$.
+Divide $H_k\setminus H_1$ into $g=(u_k-u_1)/d$ consecutive
+blocks of $d$ positions respecting every suffix boundary.
+Pair each block with a distinct $d$-subset of $H_1$ by matching
+their positions. The subsets may intersect. Require
+\[
+ \binom{u_1}{d}\ge g,\qquad
+ 0\le B-1-u_1-g2^{d-1}\le 2^{u_1}-\sum_{j=0}^d \binom{u_1}{j}.
+\]
+This is possible since $g$ grows linearly in $m$, $d\ge2$ is fixed,
+$B$ is quadratic and the supply on the right is exponential.
+
+For each block change one endpoint per pair. Count the endpoints
+chosen from the block itself. When the block lies in $H_i$ take
+all choices with count congruent to $d$ modulo two. Otherwise use
+the other parity. A choice using a block endpoint identifies its
+block. Choices wholly in $H_1$ use distinct subsets. Fill the
+remaining slots identically with distinct subsets of $H_1$ of
+size greater than $d$.
+
+Any $s$ inspected positions leave a pair untouched in each block.
+Switching that choice matches the parity classes without changing
+any inspected sign or the number of changes. Thus the joint counts
+agree. Every nonempty change touches $H_i$, since the all-block
+choice is absent outside the suffix. Inside it, every block itself
+occurs as a change set. Together with the singletons this gives
+$u_1+(u_i-u_1)/d$ disjoint nonempty changes.
+
+When $h_{q+1}\le u_i/d$ use the selected nodes of the previous
+proof. For visible $x_1$ the anchor excludes the input with just
+$x_1$ false. Each disjoint change avoiding $W$ excludes a different
+input, setting those additional variables false. There are at least
+\[
+ 1+u_1+(u_i-u_1)/d-w\ \ge\ 1+u_1(1-1/d)>L
+\]
+such inputs including the anchor. Hence $b=2$. This includes $q=0$
+for every fragment since $h_1=Dm$.
+
+For fragment $i$ attach $U_q$ with $q=2R_i$. Begin with $A$ and
+join $R_i$ fully exposed pairs of private units successively.
+The new arities are $n+2,n+4,\ldots,n+2R_i$. Divide $H_i$ into
+$R_i$ blocks of $m$ units with $t$ in the first. Attach the first
+and hide one private variable. Attach the remaining blocks, hiding
+two more private variables each time. Retain all of $X$. This uses
+the disjoint arities $n+2R_i-1,n+2R_i-3,\ldots,n+1$.
+After the first block attach all ordinary intermediate clauses
+singly. After each block attach singly all unused full variants
+with a changed positive literal in that block. Each addition is
+satisfied by a retained unit and preserves the current table.
+All variants are present by the last block. The common descent
+with $e=n-u_i$ now gives $b=1$.
+
+For $i<j$ this same $q=2R_i$ gives
+\[
+ h_{q+1}\le D^{q+1}\left(m+\frac{q+1}{D-1}\right)
+ \le 2D^{q+1}m\le u_j/d
+\]
+by summing the recurrence and choosing $m\ge2R_i+1$ for each
+$i<k$. Thus the glued spectra are $\{1\}$ and $\{2\}$ respectively.
+\end{proof}
+
+Any alphabet smaller than $k$ must merge two of these fragments,
+even if its interpretation depends on the common data. The sign
+counts are histograms without clause identifiers linking different
+queries. Unrestricted private information changes the question.
+For the model spectrum it suffices to retain, per boundary value,
+the set of completed record sets up to private signed renaming.
+Compatible completions glue, every completion restricts to compatible
+ones and renaming transports every tree and exposure. Whether this
+information is necessary remains open. These statements concern
+completed records and give no bound on proof discovery.
+
+\href{https://github.com/akmaier/OracleMachines/blob/7c3dcc8c/research/opus-results/2026-12-29-dawn-review.md}{Proof review and constructions.}
+\href{https://github.com/akmaier/OracleMachines/tree/7c3dcc8c/experiments/results/cnf-opus-dec29-dawn-review}{Independent checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

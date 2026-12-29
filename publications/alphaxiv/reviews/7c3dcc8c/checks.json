@@ -1,0 +1,309 @@
+{
+  "added_proof_blocks": 14,
+  "added_subsections": 13,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "M29-06": "Full 68 by 68 core plus 12 of 708 additional contexts, every 59th starting at index zero.",
+    "byte_identical": [
+      "M29-01",
+      "M29-02",
+      "M29-03",
+      "M29-04",
+      "M29-05",
+      "M29-07",
+      "M29-08"
+    ],
+    "independent": {
+      "byte_identical": true,
+      "repetitions": 2,
+      "results": {
+        "global_check": {
+          "families": 3,
+          "order": 2,
+          "records_per_family": 22
+        },
+        "identities": {
+          "high_partial_inputs": 6561,
+          "intermediate_attachments": 4,
+          "low_arities": [
+            5,
+            4,
+            1,
+            0
+          ]
+        },
+        "mixed": {
+          "D": 3,
+          "L": 3,
+          "full": 8128512,
+          "intermediate": 4032,
+          "m": 18,
+          "n": 336,
+          "nonunits": 9406656,
+          "q": 1,
+          "r": 9,
+          "supports_checked": 317,
+          "windows": [
+            [
+              19,
+              54
+            ],
+            [
+              57,
+              168
+            ]
+          ]
+        },
+        "mixed_cap_pairs": 30,
+        "pair": {
+          "D": 2,
+          "L": 3,
+          "ascending": [
+            524802,
+            524804,
+            524806,
+            524808
+          ],
+          "block_pairs": 261632,
+          "common_fill": 19829882355711,
+          "descending": [
+            524807,
+            524805,
+            524803,
+            524801
+          ],
+          "full": 19829882880000,
+          "intermediate": 6297600,
+          "m": 256,
+          "n": 524800,
+          "nonunits": 23133244876800,
+          "q": 8,
+          "r": 20,
+          "sizes": [
+            1024,
+            524288
+          ],
+          "windows": [
+            [
+              257,
+              512
+            ],
+            [
+              522,
+              1042
+            ],
+            [
+              1052,
+              2102
+            ],
+            [
+              2112,
+              4222
+            ],
+            [
+              4232,
+              8462
+            ],
+            [
+              8472,
+              16942
+            ],
+            [
+              16952,
+              33902
+            ],
+            [
+              33912,
+              67822
+            ],
+            [
+              67832,
+              135662
+            ]
+          ]
+        },
+        "trade": [
+          {
+            "order": 1,
+            "per_side": 2,
+            "projections": 5
+          },
+          {
+            "order": 2,
+            "per_side": 4,
+            "projections": 22
+          },
+          {
+            "order": 3,
+            "per_side": 8,
+            "projections": 93
+          },
+          {
+            "order": 4,
+            "per_side": 16,
+            "projections": 386
+          },
+          {
+            "order": 5,
+            "per_side": 32,
+            "projections": 1586
+          },
+          {
+            "order": 6,
+            "per_side": 64,
+            "projections": 6476
+          }
+        ]
+      }
+    }
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_m29_01_triples.py",
+      "sha256": "c3cd4f58b14e65f01b85d0da69b0380152cc77f19b703f78da6d983df952a88c"
+    },
+    {
+      "path": "experiments/claude_m29_02_packing.py",
+      "sha256": "196472cadd91d5e3759ffcc1c77c7aca385a8059778e59dff363c88c15fc9994"
+    },
+    {
+      "path": "experiments/claude_m29_03_audit.py",
+      "sha256": "0dea876382bf9e1b93a8dd92d52c4b37db47397ff97800da363fe10c75970d63"
+    },
+    {
+      "path": "experiments/claude_m29_04_histogram.py",
+      "sha256": "230a17ba65db743d8efea1a172faf812299393444b1fc988d656e69e00ff76ab"
+    },
+    {
+      "path": "experiments/claude_m29_05_cube.py",
+      "sha256": "2010815c6d2d6816c9324061c0379a98d5385ab55eed6e15c530a418f1571586"
+    },
+    {
+      "path": "experiments/claude_m29_06_sharp.py",
+      "sha256": "b0eeea8edbc469194dd346a9d1cd42cb6fc63f27d8a1ec3cc4af795f691ddd04"
+    },
+    {
+      "path": "experiments/claude_m29_07_mixed.py",
+      "sha256": "a42c26598b58fcbeab3a3484d42e865d1c9727e00346a9395d68e7adf417b72f"
+    },
+    {
+      "path": "experiments/claude_m29_08_proofs.py",
+      "sha256": "a8062be2a141d84c5485440d020e07979db509f053b7dc9829465a5150ed4a4b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-dawn-review/antichain.py",
+      "sha256": "1e8d95a59489bb350998fac4091f9588c3da4b7452b20d745b50190f4cb512a7"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-dawn-review/counts.json",
+      "sha256": "d777c6f4ec92fe29517cbef08b00ea39e132b0740065b9a5b0e260c596533a61"
+    },
+    {
+      "path": "experiments/results/m29-01-triples/triples.json",
+      "sha256": "baea522483d856e32c0c8561a3611c432cc543935867249bfed0d725ec7f30ce"
+    },
+    {
+      "path": "experiments/results/m29-02-packing/packing.json",
+      "sha256": "7f66925e21bb92302121f12ac2bf8dab3a5f2f4f9a052adce9911bdae8666e40"
+    },
+    {
+      "path": "experiments/results/m29-03-audit/audit.json",
+      "sha256": "f359d6e962ceb99eeb7116d6c4140a6de192b5223017dc388365cd50de36aa60"
+    },
+    {
+      "path": "experiments/results/m29-04-histogram/histogram.json",
+      "sha256": "b78a2ac13c71dc2130161445feb43dec8dd96e5a5cea9b227d3b57484c0d0e0f"
+    },
+    {
+      "path": "experiments/results/m29-05-cube/cube.json",
+      "sha256": "2f74cd57c9b5bc02ae7ef8ce3c549f415cab3f6028e96bb8b5849aded624e857"
+    },
+    {
+      "path": "experiments/results/m29-06-sharp/sharp.json",
+      "sha256": "643dbb01b0a34548f3876efd5758fe828f8b043804df7eecccdadfe9c789f3b9"
+    },
+    {
+      "path": "experiments/results/m29-07-mixed/mixed.json",
+      "sha256": "08dd40e47788c301f16ca557836a70bcc7b5e11e0ddb06d0cc2a308c1211151f"
+    },
+    {
+      "path": "experiments/results/m29-08-proofs/proofs.json",
+      "sha256": "3add971758c66ec799782a7c76556e3e811e24b366d7bcb763e19f1b2ac8dd6b"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "25fa48d0bae4974fbb19f71fef8fb74f672900f26f72e33c79e121eb417c7752"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-01-triples.md",
+      "sha256": "6fb82c1d0dee671a40a340fbb5778785547d41c4cc4045af8866a5ff1d92407b"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-02-packing.md",
+      "sha256": "3829bf948d8dfa870d80f7d59954e79e82d05fd903b20750da6ffeef81418248"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-03-audit.md",
+      "sha256": "8449b74c9565646074ff0f2acc57c4a3d92fc98238eec58fa54531827b6f0662"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-04-histogram.md",
+      "sha256": "16cbb2332955c11af5573871d1dbd0f2777f6acf8c6a5a9373d4170be5c5c315"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-05-cube.md",
+      "sha256": "e9f8b09056165e53c4568a94d4f4e1d10c58bc0eb75f5ad3ace79b53edce450e"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-06-sharp.md",
+      "sha256": "084acf0fae1c050e8891b5532e076c9af4f7b340f3f818d4e4aecfe675867fb6"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-07-mixed.md",
+      "sha256": "84b019592ae996cdcf6368eaac5fc9ddc0b372e263b4664a0ee2c28dcf0ae7e5"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-M29-08-proofs.md",
+      "sha256": "9b07938d01bc9f4b7b28a2ca98e31bfcb2ccf6fedcfd422cb61278776fa4f0b6"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-dawn-review.md",
+      "sha256": "2abb0f32d85ebf5c675a806f15141ad76a51094ba696006e080edab56d954bd5"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "432b7f439fd6b5576ccb4cb2decd66047efbc1c60b94ab5ca0b5eb5d3538bc4e"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "a30db268440cf64c84b8e95f44794f4d0626a3e46f0ffc31b67896156900cc07"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 121,
+  "limits": "Fixed caps and sign histograms of any fixed order. The proof concerns completed records. Large multiplicities use exact integer counts. Arbitrary private data are outside the lower bound.",
+  "local_pdf_sha256": "ac7d0901a97e4ba370d9ea69b934c3a65d4db8079327bb4d99aa56633c699482",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "430483444c2b679b40473118db43d5f0f4d50a6fea9e93e722334eec3c394675"
+  },
+  "pages": 484,
+  "passed": true,
+  "previous_proof_blocks_preserved": 109,
+  "previous_published_version": 36,
+  "publication_status": "held_before_upload",
+  "research_checkpoint": "7c3dcc8c9eee0a7a219bd3ffee40c4995bcd951a",
+  "revised_subsections": [
+    "13.55 Mixed model spectra at every fixed cap pair",
+    "13.56 Equal incidence and joint sign counts under substitution"
+  ],
+  "total_proof_blocks": 123,
+  "visual_pages_inspected": [
+    1,
+    473,
+    474,
+    475,
+    476,
+    484
+  ]
+}

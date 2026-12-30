@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7f322ecc}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9163e9e5}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -28233,6 +28233,188 @@ the mixed spectrum witnesses overlap after projection.
 
 \href{https://github.com/akmaier/OracleMachines/blob/7f322ecc/research/opus-results/2026-12-30-afternoon-review.md}{Proof, bounds and limits.}
 \href{https://github.com/akmaier/OracleMachines/tree/7f322ecc/experiments/results/cnf-opus-dec30-afternoon-review}{Tree and refutation checks.}
+
+\subsection{How far can a few isolated positions go?}
+
+Suppose most fresh positions must remain visible because they occur
+in the same exterior clause. Can the few remaining positions still
+change the answer? The following estimate gives the leading constant
+for ruling out a reversal in one regime. A reversal means that an
+earlier mark gives two and a later one gives one. Separating the
+Gray edge from the square requires such a reversal.
+
+\begin{proposition}
+Use the signed originals of Proposition~13.23, with fixed leaf and
+join caps $L,D$, $r$ selectors and a fixed rank order. Attach
+$C=(x,-v_1,\ldots,-v_f)$ and $q=f+p$ positive fresh units,
+of which $p$ are isolated. Write $\ell=\lceil\log_2 n\rceil$,
+$m=8\ell$ and $A=(D-1)m$. Use binary logarithms. Along any sequence
+of local reversals with $p>0$, $\rho=q/p\to\infty$ and
+$\log\rho=o(\log q)$, necessarily
+\[
+           Z=\frac{Aq\log q}{\log\rho},\qquad Z/n\to1 .
+\]
+In this regime, for every fixed $\epsilon>0$ and all sufficiently
+large $n$, above $Z=(1+\epsilon)n$ all ranks give one. Below
+$Z=(1-\epsilon)n$ all give two if $p\le q_0/8$ and $m<f+1\le n$.
+Under strict visibility any reversal requires $q=\Omega(n/m)$.
+\end{proposition}
+
+\begin{proof}
+The one-clause localization gives $q<\lceil n/(m-2)\rceil+2$,
+$f>3q/4$ and $q=\Omega(n/\ell^2)$ for a reversal. In any tree
+attaining one at the later rank, every node with weight
+$m<w\le n-m-1$ must have arity above $n$. Indeed an exception
+would contain all full records and neither $C$ nor any of its
+units. The crossing of the later rank's $T_i$ inside that node
+would require enough isolates to give one at the earlier rank
+with a separate arm for $C$. When $p\le q_0/8$ and $q+f\le n$,
+the isolated subtree bound already excludes such an exception
+at every rank, since $D B(p)\le T_1$.
+
+\paragraph{Counting across the crossing.}
+Take all children of a lowest node weighing more than $n-m-1$.
+Retain nodes of weight above $m$ in their subtrees. Together the
+small roots, at most $q+1$ retained terminals and at most $q$
+branching nodes cost at most $(2q+2)Dm$ in the charge accounting
+of Proposition~13.25. Each terminal needs a fresh unit or $C$.
+The strict bound there with $I=q+f$ gives $O(mq)$ total weight
+at fixed caps. We need a sharper local count.
+
+Write $n+h$ for arity and $F_h$ for the exposed force count at
+empty input. With $s$ absent core positions, $z$ unforced fresh
+positions in the support and $\delta$ indicating an extra force
+on $x$, we have
+\[
+             y=w+s-z=F_h-h-\delta .
+\]
+Every unforced position in the support is exposed. On an upward
+path with $v$ distinct offsets the unary charges total at most
+$(A+1)v$ plus the sum of falls of $s-z$. Indeed, count integers
+up to $y$ in the union of the intervals $[F_h-h-A,F_h-h]$.
+Each unary charge $d$ covers the last $d$ integers through the
+parent's $y$. The increase of the count pays for $d$ except
+for any fall of $s-z$. This telescopes with zero charge at
+branching steps.
+
+Nodes containing $C$ or all full records form at most two paths
+after truncation at their meeting point. Each has at most $q$
+offsets and total falls at most $2q$, since $s$ decreases and
+a fresh position can enter unforced only once. Allow $A$ extra
+at each bottom. Their unary charges cost $O(mq)$ together.
+
+\paragraph{Counting offsets in the remaining forest.}
+A full record and $C$ are both exterior. Every present core
+position and each of the $b$ tied units must stay exposed.
+Writing $e$ for the number of isolates present gives $z=0$ and
+\[
+                       b-s\le h\le b-s+e .
+\]
+Follow a largest child by mass $b+e$ at every step. Both ends of
+the interval are nondecreasing upward. On passing from child $c$
+to parent $v$, the increase in the union of integer intervals is
+at most
+\[
+       \Delta e+\min(\Delta b+s_c-s_v,e_c+1).
+\]
+Put $t=\lceil\log q\rceil$. Initial lengths and increments of $e$
+sum to at most $q+p(1+t)$. There is one path per terminal and a
+nonchosen child has at most half the parent mass. Falls of $s$
+sum to at most $q$ by the disjoint terminals. Tied units in
+omitted siblings contribute at most $q$. At a branch let $a'$ be
+the combined mass of the other retained children. Apart from one
+per branch the remaining cost is at most $\min(a',e_c)$.
+
+Choose an integer $j\ge1$ and put $K=2^j$. If $a'$ is at most
+$1/K$ of parent mass, charge $a'$. Every charged unit descends
+to at most $1/K$ of that mass, giving at most $qt/j$ in all.
+Otherwise charge $e_c$. Even the chosen child then has at most
+$1-1/K$ of parent mass. Since $(1-1/K)^K<1/2$, this costs at
+most $pKt$. Consequently the children's total weight satisfies
+\[
+ n-m-1 < O(mq)+(A+1)\bigl[p(1+t+Kt)+qt/j\bigr].
+\]
+Taking $j=\lfloor\log\rho-2\log\log\rho\rfloor$ makes the
+right side at most $(1+o(1))Z$. This also proves the stated
+small-isolate obstruction below the window, where $q=o(n/m)$.
+
+\paragraph{Constructing the groups.}
+Use a grouping factor $B\ge2$ by successive binary joins. Take
+$N=B^d\le u_1-r$ distinct single flips of nonselectors in the
+chosen suffix. For each, join the full clause to its flipped
+position's unit paired with a fresh tied unit. Add fresh units
+singly until the group has $a$ tied and $s$ isolated units,
+where now $a>s\ge1$, $Na\le f$ and $Ns\le p$. All positions
+are exposed and offsets run from 1 through $a+s$.
+
+For $h=1,B,\ldots,B^{d-1}$ combine $B$ groups of $h$ bases.
+At join $j=2,\ldots,B$ expose all core and all $jha$ tied
+positions. Hide the isolates. Return one per step for
+$w_j(h)=\min(jhs,ha-1)$ steps, each adding $b_0$ unused core
+units in at most $D-1$ fully exposed blocks of size at most $m$.
+The intervals $[jha,jha+w_j(h)]$ are disjoint in increasing
+order across joins and levels. Parallel groups at the same
+offset have equal core weight by induction. All full records
+used are satisfied. Matching the forces with signs and then
+the free positions transports the table on all partial inputs.
+
+Let
+\[
+ W=\sum_h\frac{N}{Bh}\sum_{j=2}^B w_j(h),\qquad
+ b_0=\lfloor(n-N)/W\rfloor .
+\]
+We need $1\le b_0\le A$ and at least
+$\lceil(n-N-b_0W)/(m-1)\rceil$ unused tied units. Each pays
+for a final block of up to $m-1$ core units at a new offset.
+Add remaining fresh units singly, then $C$ and the remaining
+satisfied records at unchanged exposure, ending at empty
+exposure. Nonunit leaves have widths in $(m,n]$. Low blocks
+are fully forced. This proves sufficiency separately at every
+rank.
+
+Above the stated window the earlier large-$q$ construction
+applies for $q\ge\lceil n/(m-2)\rceil+2$. Otherwise
+$q=\Omega(n/\ell^2)$ and $\log q\sim\ell$. Put $k=2^r$ and take
+\[
+\begin{aligned}
+ R&=\lceil f/p\rceil,\quad B=R\lceil\log R\rceil,\quad
+ d=\left\lfloor\log_B\frac{f}{B^2\ell^{k+2}}\right\rfloor,\\
+ a&=\left\lfloor(1-1/\sqrt{\log R})f/N\right\rfloor,\quad
+ s=\lfloor a/R\rfloor .
+\end{aligned}
+\]
+Then $R\sim\rho$, $d\sim\log q/\log\rho\to\infty$,
+$N\le u_1-r$, $Na\sim f$ and $Ns\le p$. Since
+$f/N\ge B^2\ell^{k+2}$, rounding $s$ costs a vanishing fraction.
+All but $O(R)=o(B)$ joins per group use $ha-1$ returns. Thus
+$W\sim dNa\sim q\log q/\log\rho$. We have $AW\ge n-N$ eventually
+and $W=o(n)$. The remaining blocks need at most
+$\lceil W/(m-1)\rceil=O(1+f/\log R)$ tied units, covered by the
+reserve $f-Na$. This proves the upper assertion.
+\end{proof}
+
+\paragraph{Consequences and limits.}
+For $L=1,D=2,r=2$, take $p=\lfloor q_0/8\rfloor$ and
+$f=\lfloor c n\log\ell/(m\ell)\rfloor$. Then $Z/n\to c/3$.
+At $c=1$ all four marks give two locally. At $c=6$ they all
+give one locally and two strictly by the crossing bound.
+Here $m(q+p\log n)=o(n)$ although a child of the crossing
+weighs $\Omega(n)$. Thus the proposed linear estimate fails
+even with all tied positions visible.
+
+The interval left by the two bounds could still contain a
+reversal. The proof assumes no monotonicity in clause width.
+For the excluded tests every compatible completion gives a
+prefix of ones followed by twos, so the two extrema have the
+same union as the entire face. Taking the union over compatible
+completions preserves that equality. This concerns the minimum
+over all regroupings of each completed model. It leaves the
+unrestricted substitution question open for models and
+refutations, including schemes with variable data.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/9163e9e5/research/opus-results/2026-12-30-evening-review.md}{Detailed estimates and overlap checks.}
+\href{https://github.com/akmaier/OracleMachines/tree/9163e9e5/experiments/results/cnf-opus-dec30-evening-review}{Integer checks and reduced trees.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

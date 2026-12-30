@@ -1,5 +1,11 @@
 # External research watch
 
+## December 30, 2026 · 20:00 · From individual checks to uniform bounds
+
+[PEqualNP](https://pequalnp.com/) led to [OpenGoat](https://opengoat.com/pnp). [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) concerns three finite Lean proofs. [Adriazola’s arithmetic criterion](https://arxiv.org/abs/2612.19682) reduces a Riemann hypothesis implication to a weighted estimate at one shift with a condition on sample gaps. The estimate itself remains an assumption in that paper. We used the distinction between selected checks and uniform control. Changing the width here changes the clause and its constraints, so a finite grid cannot establish monotonicity.
+
+The [heavy path decomposition](https://arxiv.org/pdf/2007.04128#page=4) provides the basic largest-child argument. The [evening proof](opus-results/2026-12-30-evening-review.md#2-a-joint-bound-on-the-children-of-the-first-crossing) charges small side branches to units that descend into them and larger ones to isolates in the chosen child. Balancing these charges gives a uniform bound without an interpolation assumption. The finite examples check the accounting separately.
+
 ## December 30, 2026 · 16:00 · Realizing an abstract test
 
 [PEqualNP](https://pequalnp.com/) still led to [OpenGoat](https://opengoat.com/pnp). The [alphaXiv archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) distinguishes three checked finite examples from a general claim. [Danesh's two-interval criterion](https://arxiv.org/abs/2611.10726) for the Riemann hypothesis studies a pair of separated supports and retains a uniform inequality as the outstanding requirement. The relevant methodological question here was whether two disjoint branches could actually share tables at a sequence of arities. An abstract weight recurrence would leave the record condition unproved. The [afternoon construction](opus-results/2026-12-30-afternoon-review.md) realizes each branch using a different single flip and checks the full partial-input response by matching forced and free coordinates. It uses no number-theoretic result.

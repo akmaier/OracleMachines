@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{20a7731e}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d27ab56d}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27604,6 +27604,137 @@ remains open.
 
 \href{https://github.com/akmaier/OracleMachines/blob/20a7731e/research/opus-results/2026-12-30-midnight-review.md}{Proof and assumptions.}
 \href{https://github.com/akmaier/OracleMachines/tree/20a7731e/experiments/results/cnf-opus-dec30-midnight-review}{Retained certificates and parameter checks.}
+
+\subsection{When do tests on models classify the originals?}
+
+Take two free bits and suppose their isolated-unit thresholds
+occur in order $00,01,11,10$. All four models can be told apart.
+Yet the edge fixing the second bit to zero and the whole square
+return the same sets of answers at every test. Both contain
+the earliest and latest models. We give an exact criterion for
+this loss of information and realize it on signed originals.
+
+\pagebreak
+\begin{proposition}
+Fix $r\ge1$ independent selectors, with one completed model per
+vertex of the $r$-cube. Suppose tests $U_q$ adding $q$ isolated
+units distinguish all vertices. Order them by the first $q$ giving
+$b=1$, allowing infinity. A face fixes any subset of the selectors
+by units. The number of distinct response profiles of faces equals
+the number of faces whose extreme vertices differ on every free
+coordinate, counting singletons. Its sharp bounds are
+\[
+  2^r+r2^{r-1}\ \le\ \#\text{profiles}\ \le\ 3^r.
+\]
+Every face is distinguished exactly when parallel edges point the
+same way on each axis, oriented from earlier to later. At most
+$2^{r-1}$ faces share one profile, and this bound is sharp.
+\end{proposition}
+
+\begin{proof}
+One persists on adding an isolated unit by a join at empty exposure.
+The first occurrence of one and the first disappearance of two in
+the union over a face recover its least and greatest thresholds.
+These two determine its profile. For endpoints $a,b$ fix just
+their agreeing coordinates. The resulting face lies inside every
+face with these extrema and has the same extrema. It is the
+unique such face on which the endpoints differ on every free
+coordinate. Vertices and edges always qualify. If the endpoints
+differ on $d\ge1$ bits, at most $2^{r-d}$ faces contain both.
+A repeated endpoint gives only its singleton.
+
+If all faces qualify, each square has opposite extrema. Its two
+parallel edges along either axis therefore agree in direction.
+Successive squares connect any two parallel edges. Conversely flip
+axes to orient every edge increasingly. Edge paths show that the
+coordinatewise least and greatest corners are the extrema on every
+face. Lexicographic order gives one example.
+
+For the other extreme sort by the lexicographic order of successive
+prefix parities, the binary reflected Gray order. On a nontrivial
+face the endpoints choose different bits at the first free position.
+Subsequent fixed bits preserve the difference of running parities.
+At each later free position the least endpoint chooses parity zero
+and the greatest chooses parity one. With different incoming
+parities they choose the same bit. Only vertices and edges qualify.
+Freeing the first bit and arbitrarily fixing the other bits to
+zero or leaving them free gives $2^{r-1}$ faces with endpoints
+$00\ldots0$ and $10\ldots0$.
+\end{proof}
+
+\paragraph{Realization at every sufficiently large size.}
+For either visibility rule and fixed $L,D,r$, use Proposition
+13.21 and assign its suffix lengths $u_i$ in any prescribed order
+of the selector words. Put the literals false at word $i$ on the
+selectors of anchor $A_i$. Distinct words keep the groups
+disjoint. The widths, supports and capacities are unchanged.
+The lower count at rank $i$ uses only that anchor and its
+single flips on nonselectors. In the upper tree a differing selector
+satisfies every other group's clauses once its unit arrives.
+Each same-group variant has a flipped position in the suffix.
+Under all suffix units the anchor has the same prefix residual
+as before, and the late chain clauses are satisfied or have that
+residual. Thus the original strict upper and local lower bounds
+hold at every prescribed cut. Monotonicity orders the thresholds
+between cuts. The general small-context bound is unchanged.
+
+All $4^r$ pairs of original and model are covered. Each marked type
+projects onto $2^r$ faces. Grouping originals by their extreme
+ranks gives disjoint classes for these tests. Even supplementing
+all isolated-unit tests by every attachment up to the growing
+cutoff of Proposition 13.21 leaves the Gray collision intact.
+
+Every further context has at most two outcomes within the largest
+Gray class. Incompatibility is common. Otherwise every face includes
+the same nonempty response from the two common endpoints and the
+only possible enlargement is to both values. Thus even adaptive
+identification needs at least $r-1$ further informative tests in
+the worst case. Abstract binary observations of the trailing
+$r-1$ bits suffice alongside the unit profiles. They report the
+fixed value or both values on each trailing axis. The first bit
+is free exactly when the extrema differ there. Realization by
+admissible attachments remains open. Of the 40,320 orders on
+eight vertices, 384 distinguish all 27 faces. This statement
+concerns completed models. It gives no corresponding inference
+for refutations or for proof discovery.
+
+\paragraph{A minimum attachment.}
+With $L=1,D=2$ take positive units on $1,4,5$, the last two fresh.
+Use $R=\{(1,4,5),(-1,4,5)\}$. In the preceding square indices,
+both visibility rules give
+\[
+\begin{array}{lccccc}
+\text{Nonunits}&3.1&3.2&3.3&13.0&13.1\\
+R&2&1&2&1&2\\
+R\cup\{(1,4)\}&2&1&2&1&2\\
+R\cup\{(1,-4)\}&2&2&2&2&2
+\end{array}
+\]
+In square 3 edge 6 contains vertices 1 and 3. It returns only two,
+while the full square also returns one at vertex 2. Two vertex
+pairs and four endpoint versus edge comparisons also separate.
+All three contexts alone have minimum two and the same complete
+table. Even the unsigned supports of the last two agree.
+Removing either clause from $R$ also erases the distinctions.
+
+With zero or one fresh position the possible compatible marks
+normalize to one and eight cases respectively. With two fresh
+positions and at most one nonunit there are 17 cases, 11 up to
+swapping the fresh variables. With three fresh positions and no
+nonunit there is one more case. In each, all five values coincide
+under each rule. Union over context models preserves those ties.
+Thus $R$ simultaneously minimizes fresh positions and new records
+after merging the shared unit, requiring two and four respectively.
+
+The checks cover 49 trees on 78,825 partial inputs and 116 lower
+checks over 427,916 nonempty subsets. The cumulative local count is
+635 of 648, comprising 279 inclusions, 72 incomparable overlaps
+and 284 disjoint pairs. Fourteen squares are complete. Four vertex
+comparisons and one edge versus full comparison suffice for the
+remaining positive direction within these squares.
+
+\href{https://github.com/akmaier/OracleMachines/blob/d27ab56d/research/opus-results/2026-12-30-dawn-review.md}{Proof and limits.}
+\href{https://github.com/akmaier/OracleMachines/tree/d27ab56d/experiments/results/cnf-opus-dec30-dawn-review}{Order checks and certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

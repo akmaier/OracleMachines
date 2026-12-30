@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026, publication revision 30 December 2026}
+\date{8 November 2026, publication revision 31 December 2026}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9163e9e5}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ef130230}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27303,8 +27303,8 @@ Four miniature upper trees check 656,548 partial inputs.
 
 \subsection{Two private variables on separate spokes}
 
-The first unresolved implication asks whether equal responses to all
-attachments force equal completed families. Here each of the two
+Do equal responses to all attachments force equal completed
+families? Section~13.67 gives a counterexample. Here each of the two
 private variables may occur in one binary clause with the named
 variable. Units and unused positions are allowed. There are no other
 nonunits. The restriction is on the fragment alone.
@@ -28408,13 +28408,167 @@ For the excluded tests every compatible completion gives a
 prefix of ones followed by twos, so the two extrema have the
 same union as the entire face. Taking the union over compatible
 completions preserves that equality. This concerns the minimum
-over all regroupings of each completed model. It leaves the
-unrestricted substitution question open for models and
-refutations, including schemes with variable data.
+over all regroupings of each completed model. The question for
+this Gray example remains open. We can settle the general
+necessity question for models using a different construction.
 
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/9163e9e5/research/opus-results/2026-12-30-evening-review.md}{Detailed estimates and overlap checks.}
 \href{https://github.com/akmaier/OracleMachines/tree/9163e9e5/experiments/results/cnf-opus-dec30-evening-review}{Integer checks and reduced trees.}
+
+\subsection{Different completed families agree under every attachment}
+
+What can we forget about a family of models without changing the
+answers to future observations? A clause with several private
+positions gives a useful order on its completions. The freedom to
+choose a different signed bijection at each node matters here.
+
+\begin{proposition}
+For every $n\ge7$ there are $2^{\lfloor n/7\rfloor}$ connected
+originals on $n$ positions with clauses of width at most four whose
+completed families differ at each boundary sign. Nevertheless, for
+every attachment sharing only the named position, their sets of
+attained model minima are identical. The same examples work for
+every leaf cap $L\ge1$, join cap $D\ge2$ and both visibility rules.
+\end{proposition}
+
+\begin{proof}
+We first transport one tree at a time. Fix a compatible completed
+context. Let $P$ be private positions
+of one clause $C$ which occur in no other nonunit. Orient their
+literals positive. In a supplied completion suppose $c>0$ of
+these positions are true. For any $1\le d\le c$ we can reduce
+their true count to $d$ and preserve all node table classes of a
+given tree. Within $P$ any two placements of the same count are
+equivalent by private permutation. The original unit roles are
+kept separately from the normalized records.
+
+Follow the path from the leaf containing $C$ to the root. At the
+first node containing a satisfying unit on $P$, choose one such
+unit to retain. This includes first meetings inside a leaf and
+simultaneous arrivals. Keep any $d-1$ further satisfying units
+and reverse the other $c-d$. Every record keeps its support.
+Consequently the same grouping and masks satisfy the exterior
+use and strict visibility constraints.
+
+At a node, flip the exposed coordinates of precisely those
+reversed units that lie in the block. Internally use the same
+map on their hidden coordinates as well. If $C$ lies outside
+the block, these units are the only occurrences of those
+coordinates inside it. If $C$ is present and no reversed unit
+has arrived, use the identity. Finally, if $C$ and a reversed
+unit are both present, the retained satisfying unit must also
+be present by choice of the first meeting. We can omit $C$ in
+both table computations while keeping the declared coordinates.
+An input contradicting that unit conflicts on both sides.
+Otherwise propagation may start with the unit, which satisfies
+$C$. The indicated flips now transport the entire table.
+
+This gives a single signed map for every partial input at each
+node. The survivor may depend on the chosen tree. After transport
+a private permutation identifies the result with any desired
+representative of the new count. Thus every tree profile for
+$c$ is available for $d$, and taking minima gives $b_d\le b_c$.
+Here a profile records the shape, arities and local signed
+table classes. The argument applies successively on disjoint
+private groups.
+
+\paragraph{A seven-position example.}
+Use the two common clauses
+\[
+                (x,a,b,c),\qquad (x,d,e,f).
+\]
+Leave $x$ free. Denote by $ij$ the sorted pair of counts of true
+literals on the two private triples. At either fixed sign of $x$
+we obtain the following two families.
+\[
+\begin{array}{c|c|c|c}
+  \text{Original}&\text{Units}&\text{Free private positions}
+                         &\text{Completed types}\\ \hline
+  F & a,d,e,-f & b,c & 12,\ 22,\ 23\\
+  G & a,-c,d,e & b,f & 12,\ 13,\ 22,\ 23
+\end{array}
+\]
+Each original has four marked assignments at that sign. The
+listed counts classify the completed records exactly. We may
+exchange the triples and permute within each. Conversely a signed
+renaming preserves agreement between each private unit and its
+literal in the clause. Thus $13$ really is missing from $F$.
+
+For any pinned context the transport gives
+\[
+ b_{12}\le b_{13}\le b_{23},\qquad
+ b_{12}\le b_{22}\le b_{23}.
+\]
+Both families contain the two endpoints. If their minima coincide,
+every intermediate value is equal to them. If they differ, the
+endpoints already supply both possible values, one and two.
+Consequently each family has exactly the response
+$\{b_{12},b_{23}\}$. Incompatible completions contribute the
+empty set. Taking the union over compatible context completions
+proves equality on all original contexts, including signed
+wiring.
+
+\paragraph{Connected examples at every larger size.}
+Put $r=\lfloor n/7\rfloor$ and $s=n-7r$. Make a path of $r+s$
+positions starting at $x$, with a positive binary clause on
+each edge. Pin all positions except $x$ on the path true.
+At each of the first $r$ positions use it as the shared variable
+of an independent copy of $F$ or $G$, with six new private
+positions. The binary path and its named end fix every position
+on it. The two width-four clauses at each of the first $r$
+positions can be exchanged only with each other.
+
+At a fixed boundary sign, the exact fibre is the product of the
+listed sets. The coordinate projections distinguish all $2^r$
+choices. The all-$12$ and all-$23$ vectors are common lower and
+upper endpoints for every vector under the transport. The same
+two-value argument therefore applies to every product.
+\end{proof}
+
+\paragraph{Union and overlap.}
+At either sign there are $4^r$ marked assignments per original,
+$4^r$ types in the union, $3^r$ types in the intersection of
+all families and $7^r$ original/type incidences. Two products
+choosing $G$ at $j$ common positions intersect in precisely
+$4^j3^{r-j}$ types. The union of attainable tree profiles also
+agrees since the bottom vector can realize every such profile.
+A common tree prescribed in advance for all completions would
+be a different requirement.
+
+\paragraph{A smaller sufficient description.}
+Within a fixed nonunit structure, order types by the transitive
+closure of the comparison just proved, identifying isomorphic
+types and quotienting mutual comparisons. Retain the minimal
+and maximal members of each fibre. Every member lies between
+such extrema and every pinned minimum is increasing and
+two-valued. The retained types therefore give the exact set
+of answers. This uses order convexity as in the
+\href{https://www.cs.cornell.edu/courses/cs6110/2025sp/lectures/powerdomains.pdf}{Egli--Milner
+comparison of sets}. For arbitrary increasing binary tests the
+description is also necessary. Indicators of principal upper
+sets and complements of principal lower sets determine both
+closures. Which distinctions actual attachments can realize
+remains open.
+
+The signed structure, wiring and lists of extremal marks remain
+variable data. The verdict and spectrum partition of completed
+models and refutations is unchanged. The transport requires
+model units and the endpoint argument requires two values.
+It gives no general refutation substitution theorem or lower
+bound against arbitrary parameterizations.
+
+\paragraph{Checks.}
+The finite replay verifies both boundary signs through five
+copies, the private permutations in the first example, and
+548,088 partial inputs across 8,604 interface cases. Reversing
+the first satisfying unit too early or using a private position
+in another clause changes conflict counts in the controls.
+The proof above supplies the unrestricted quantifiers.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/ef130230/research/opus-results/2026-12-31-midnight-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/ef130230/experiments/results/cnf-opus-dec31-midnight-review}{Transport, overlap and control checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

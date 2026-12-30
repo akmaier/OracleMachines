@@ -1,0 +1,7 @@
+# December 31 midnight manuscript check
+
+[Checkpoint ef130230](https://github.com/akmaier/OracleMachines/commit/ef13023007da00a951aa4f1d8c6b717b2c8a553d) contains the [all-attachment counterexample](../../../../research/opus-results/2026-12-31-midnight-review.md). Proposition 13.27 in [Section 13.67](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) gives distinct families with identical sets of model minima for every attachment, under both visibility rules and any fixed caps. The claim concerns completed models. The need to preserve the extremal types and the corresponding refutation question remain open.
+
+The [verification record](checks.json) covers 41 files. The [checks](../../../../experiments/results/cnf-opus-dec31-midnight-review/) include 548,088 partial inputs, both signs through five copies, the 1,900 N29-18 cells and a corrected shortest-suffix example. The three P30 submissions reproduced twice. The 504-page draft preserves all 133 proof blocks in the previous draft including all 130 in v37. Pages 1, 481, 494–496 and 504 were inspected visually. The final build had no warnings or bad boxes.
+
+The [live check](prior-publication-check.json) confirmed that [alphaXiv v37](https://www.alphaxiv.org/abs/2611.bounded-domain-sat-compiled-knowledge-amortized-reasoning) matches the December 30 archive byte for byte. This draft is for the December 31 noon review.

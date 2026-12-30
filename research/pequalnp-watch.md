@@ -1,5 +1,11 @@
 # External research watch
 
+## December 31, 2026 · Midnight · When intermediate elements disappear
+
+[PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) provides finite Lean examples. [Adriazola’s arithmetic criterion](https://arxiv.org/abs/2612.19682) studies when a restricted set of shifts and sample points suffices for a Riemann hypothesis implication. Its required weighted bound remains a separate obligation. For this review the issue was which observations are enough to recover a whole family. No number-theoretic implication was used.
+
+The relevant order-theoretic comparison is the [Egli–Milner order and convex powerdomain](https://www.cs.cornell.edu/courses/cs6110/2025sp/lectures/powerdomains.pdf#page=5). For increasing two-valued tests, filling between comparable members of a finite set cannot add a new response. The [new proof](opus-results/2026-12-31-midnight-review.md) supplies the missing order directly from tree transport and realizes two different sets with common bounds by unit restrictions on actual originals. It leaves open whether every distinction between the reduced sets has a test in the attachment language.
+
 ## December 30, 2026 · 20:00 · From individual checks to uniform bounds
 
 [PEqualNP](https://pequalnp.com/) led to [OpenGoat](https://opengoat.com/pnp). [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) concerns three finite Lean proofs. [Adriazola’s arithmetic criterion](https://arxiv.org/abs/2612.19682) reduces a Riemann hypothesis implication to a weighted estimate at one shift with a condition on sample gaps. The estimate itself remains an assumption in that paper. We used the distinction between selected checks and uniform control. Changing the width here changes the clause and its constraints, so a finite grid cannot establish monotonicity.

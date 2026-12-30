@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d27ab56d}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d596cb89}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27735,6 +27735,134 @@ remaining positive direction within these squares.
 
 \href{https://github.com/akmaier/OracleMachines/blob/d27ab56d/research/opus-results/2026-12-30-dawn-review.md}{Proof and limits.}
 \href{https://github.com/akmaier/OracleMachines/tree/d27ab56d/experiments/results/cnf-opus-dec30-dawn-review}{Order checks and certificates.}
+
+\subsection{How large must a separating attachment be?}
+
+The Gray edge and square above agree on every isolated-unit test.
+We now allow repeated fresh variables in arbitrary clauses. Write
+$I$ for the number of literal occurrences on fresh positions after
+completion and normalization, counting each fresh unit once and
+excluding the shared $x$. This quantity can be much larger than
+the number of positions. All compatible completions of a context
+have the same cost.
+
+\begin{proposition}
+Fix $L,D,r$ as above and $k=2^r$. For every sufficiently large
+$n$ we can realize any prescribed selector order so that adding
+every attachment through cost $q_1=\Theta(n/(\log n)^k)$ to the
+entire collection of isolated-unit tests leaves exactly the same
+partition of the faces. In particular for the Gray square any
+separator of the edge $*0$ from $**$ requires a nonunit and cost
+above $q_1$. This holds under both visibility conventions.
+\end{proposition}
+
+\begin{proof}
+Use the signed construction of the preceding two propositions.
+Put $\ell=\lceil\log_2 n\rceil$, $m=8\ell$, $K=4D^2$, $B(0)=m$
+and for positive $t$ let
+\[
+ B(t)=(2t-1)Dm+((D-1)m+3)t(1+\lfloor\log_2 t\rfloor).
+\]
+Choose new suffix sizes by
+\[
+ q_0=\left\lfloor\frac{n}{32K^k\ell^{k+1}}\right\rfloor,\quad
+ T_i=D B(q_{i-1}),\quad u_i=T_i+r+L,\quad
+ q_i=\lceil u_i/(m-1)\rceil .
+\]
+For $1\le t<n$, $B(t)\le 2Dm\ell t$. Thus for large $n$ we
+have $q_{i-1}<q_i\le K\ell q_{i-1}$, $q_k\le n/(32\ell)$ and
+$u_k\le n/4$. Each $\log q_i=\Theta(\ell)$, giving the asserted
+scale of $q_1$. The full records fit since the required groups
+use $O(kn)$ records and the first suffix permits exponentially
+many fillers in $u_1-r$. The strict upper trees giving one at
+rank $i$ for all $U_q$ with $q\ge q_i$ are unchanged.
+
+Fix a compatible completion at rank $i$ with $I\le q_{i-1}$.
+Suppose one class suffices per arity. Weight a node by its number
+$w$ of core units. There are at most $I\le n$ new records, so
+the occupancy inequalities of Proposition~13.21 still hold.
+Its anchor and hidden-boundary argument forces every node with
+$m<w\le T_i$ above arity $n$.
+
+At such a node write $n+h$ for its arity and $f_h$ for the
+common empty-input force count at that arity. Let $s$ count
+core positions absent from its support, $z$ count fresh positions
+in the support unforced on empty input, and $t$ count fresh
+occurrences inside. Then $s+h\le t$. Any hidden position has
+its unit inside, since an exterior unit would make it shared.
+All unforced positions in the support are therefore visible.
+The forced core positions are the $w$ units and possibly one
+additional $x$, indicated by $\delta$. Counting visible unforced
+positions gives
+\[
+ n+h-f_h=n-s-w-\delta+z,\qquad
+ a=s-z,\qquad y=w+a=f_h-h-\delta .
+\]
+
+In a subtree of weight at most $T_i$ retain only nodes of weight
+above $m$. If none remain its weight is at most $m$. Otherwise
+there are at most $I$ terminals since their fresh occurrences are
+disjoint. Charge each retained node its weight less the sum of
+retained child weights. Charges telescope to the subtree weight.
+Terminals and branching nodes together contribute at most
+$(2I-1)Dm$, since omitted children weigh at most $m$ and $L\le m$.
+
+Choose a child maximizing $t$ at each retained nonterminal.
+These edges partition the vertices into paths. An unchosen child
+has at most half the parent's occurrence count even if siblings
+share variables. Writing $S$ for the top count of each path,
+we have $\sum S\le I(1+\lfloor\log_2 I\rfloor)$ by counting each
+occurrence at successive path tops.
+
+On one path put $A=(D-1)m$. Take the union $J$ of integer intervals
+$[f_h-h-A,f_h-h]$ over its arities. Since $1\le h\le S$,
+$|J|\le(A+1)S$. Write $H(v)$ for the number of its integers at
+most $v$. Along an upward edge from $C$ to $P$ put $d$ equal
+to the parent's charge if it has just one retained child, and
+zero otherwise. Then $d\le A$. The last $d$ integers through
+$y_P$ lie in $J$ even when $\delta_P=1$. Since
+$y_C\le y_P-d+a_C-a_P$ and $H$ is nondecreasing and
+1-Lipschitz on the integers,
+\[
+ d\le H(y_P)-H(y_C)+(a_C-a_P)_+ .
+\]
+This telescopes through branching parents too. Moving upward,
+$s$ decreases by at most $S$ in total. Forced positions stay
+forced in a larger compatible block. Increases of $z$ thus
+require first appearances of fresh positions, at most $S$ in
+all. The unary charges sum to at most $(A+3)S$ per path.
+Together the charges give the subtree bound $B(I)$.
+
+A lowest node above weight $T_i$ would now weigh at most
+$D B(I)\le T_i$, a contradiction. Hence only rank one can
+vary through cost $q_1$. Faces with the same extreme ranks
+agree both on membership of rank one and on presence of a
+later rank. Their responses coincide for each compatible
+completion and hence on taking unions. Incompatibility is
+common. The isolated-unit cuts still distinguish unequal extrema.
+\end{proof}
+
+For $L=1,D=2,r=2,n=2^{180}$ even the previous suffix sizes
+give $2B(I)\le T_2$ through $I=2{,}031{,}338{,}850$. The new
+sizes exclude all contexts on at most 77 fresh positions by
+$I\le 2p3^p$ on $p$ positions. These are arithmetic checks.
+Whether any larger attachment distinguishes the edge is open.
+The argument uses a model unit for every position and does
+not extend directly to refutations.
+
+\paragraph{The local two-spoke comparison.}
+With positive units on $1,2,3$ compare $(1,2),(1,-3)$ with
+$(1,-2),(-1,3)$ at $L=1,D=2$. All 65,536 subsets of compatible
+nonunits on $1,4,5$ with fresh units on $4,5$ give one on
+both sides. On $1,4,5,6$ the 1,383 choices of one or two
+nonunits jointly using all four positions give 1,281 pairs
+of ones and 102 pairs of twos. The earlier equality check
+did not determine the common value. For example
+$(-4,5,6),(-1,4,-5,6)$ requires two on both sides.
+This leaves the local distinction open.
+
+\href{https://github.com/akmaier/OracleMachines/blob/d596cb89/research/opus-results/2026-12-30-morning-review.md}{Path proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/d596cb89/experiments/results/cnf-opus-dec30-morning-review}{Size checks and two-spoke certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

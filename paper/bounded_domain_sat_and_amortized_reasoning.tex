@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d596cb89}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fc7b75a2}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27863,6 +27863,197 @@ This leaves the local distinction open.
 
 \href{https://github.com/akmaier/OracleMachines/blob/d596cb89/research/opus-results/2026-12-30-morning-review.md}{Path proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/d596cb89/experiments/results/cnf-opus-dec30-morning-review}{Size checks and two-spoke certificates.}
+
+\subsection{One binary clause cannot distinguish the Gray edge}
+
+With four distinct thresholds in Gray order, the edge $*0$ and the
+square $**$ agree on isolated units. Could a single clause joining
+the new positions, possibly also touching $x$, tell them apart?
+For a binary clause we can exclude this at every number of units.
+
+\begin{proposition}
+Use the signed originals and suffix sizes of Proposition~13.23
+with any fixed caps and selector count and all sufficiently large $n$.
+Attach $q$ fresh units and one compatible binary clause. In the
+prescribed order of marks the column of minima is a prefix of ones
+followed by twos, allowing empty parts. This holds under both
+visibility conventions. It also holds with one clause of arbitrary
+width having a true fresh literal.
+\end{proposition}
+
+\begin{proof}
+Normalize the fresh units to be positive. Write $d$ for the clause
+width, $f$ for its number of fresh positions and $A=(D-1)m$.
+The earlier proof counted every occurrence. Here we can treat
+the one exceptional clause separately. Write $\lambda(q)$ for
+the bit length of $q$, zero at zero, and put
+\[
+ R(q)=(2q+1)Dm+A+(A+3)(2q+\lceil q\lambda(q)/2\rceil).
+\]
+Assume one table per arity. As before, in any subtree weighing
+at most $T_i$ retain the nodes of weight $w>m$. They have
+arity above $n$. We only use this argument for $q+1\le n$,
+so the occupancy inequalities still hold. The retained terminals
+each contain a fresh unit or the exceptional clause. Terminal and
+branching charges total at most $(2q+1)Dm$.
+
+The retained nodes containing the clause form at most one path.
+The potential in Proposition~13.23 uses only a bound on the number
+of distinct fresh positions at the path top. This path costs at
+most $(A+3)q$, plus $A$ for a possible unary edge to a child
+outside the path. Elsewhere only isolated fresh units remain.
+Continue each path into a child of largest fresh-unit count.
+For child masses summing to $a$ and fractions $p_j$, the sum of
+unchosen masses is at most $aH_2(p)/2$ for Shannon entropy in bits.
+Indeed for $\max p_j\ge1/2$ merge the remaining parts and use
+concavity of binary entropy. Otherwise use
+$H_2(p)\ge-\log_2\max p_j\ge2(1-\max p_j)$.
+These costs telescope against $v\log_2 v/2$ since the parent has
+mass at least $a$. The component roots contribute at most $q$.
+Multiplying the path-top sum by $A+3$ gives the asserted total
+bound $R(q)$ on subtree weight.
+
+Along the construction $R(\lfloor5p/4\rfloor)/B(p)\to5/8$
+for $p=q_j$. The lowest crossing of $T_i$ is impossible when
+$q\le\lfloor5q_{i-1}/4\rfloor$. Thus mark $i$ needs two
+through that count.
+
+\paragraph{Local exposure for a binary clause.}
+We show one at mark $i$ from $q_i+f+1$ onward. A fully forced
+pair would clash with the single binary leaf. Reserve the $f$
+positions and one helper. In each suffix block start with a core
+unit and its isolated marker, hiding the marker. Add a second
+core unit, exposing all three, and continue fully exposed. Each
+block has between two and $m-1$ core units. Use the same start
+in the final prefix block, hiding the helper again on adding
+the third core unit. The former high joins and descent stand.
+If $x$ occurs in the new clause, keep $x$ exposed at the join
+with its own unit. Join the new unit exposing both positions and
+one forced private position. For a fresh-only clause start at
+the old empty root, add one fresh unit exposing it and add the
+other exposing both and $x$. Attach the clause at empty exposure.
+Extra isolated units join there. This uses the permission to
+expose a hidden position again.
+
+\paragraph{Strict exposure for a binary clause.}
+If $D\ge3$ start the unit blocks by a ternary join. When a fresh
+literal is true, use the clause positions as markers and attach
+the satisfied clause at the last high interface. For $(x,-a)$
+join its leaf to the unit on $a$, exposing just the forced $x$.
+This arm joins the core at the end with $x$ still exposed below.
+If $L\ge2$, a true fresh literal instead allows packing the clause
+in the anchor leaf, of arity $n+f$. Include its fresh units in the
+first block with a further marker. Limit pieces to $m-3$ core units.
+For $(x,-a)$ pack the clause with the unit on $a$. Both packed
+options allow fully forced pairs. These constructions need at most
+$\lceil u_i/(m-3)\rceil+2$ fresh units. All sufficient counts
+so far lie below $5q_i/4$ for large $n$.
+
+It remains to consider strict binary joins and singleton leaves.
+For $i\ge2$ and $q\le 3(u_{i-1}+1)+1$ a subtree weighing at
+most $T_i$ now weighs at most $6q+m+2$. To see this retain nodes
+with at least two core units and at least one core nonunit.
+Such a node has arity above $n$ even for $w\le m$. Indeed an
+exterior full record exposes the wide core nonunit and the
+internal units. With all full records inside the same anchor
+obstruction applies. A pure unit subtree cannot reach arity two
+or above, since its first such node would expose a forced pair.
+An omitted child therefore weighs at most one except possibly
+the child containing the new clause. That child weighs at most
+$m$ if omitted, since without core nonunits its support size is
+at most $T_i+q+1<n$ and all core units are shared.
+
+The at most $q$ retained terminals cost at most $2q$, allowing
+$m$ extra once for the exceptional omitted child. Branching
+nodes have both children retained. At most $q$ other unary
+siblings contain fresh units. Every remaining positive charge
+is a single core unit, since a core nonunit with a unit would
+need arity above $n$. At most $q$ introduce previously absent
+positions. Assign each to a retained terminal below it, where
+the number absent is at most the fresh support size. Only $x$
+can already be forced. Each other unit must cause a position
+to drop. Its variable was visible in the retained child, and
+at unchanged arity strict visibility would keep the exposure
+and increase the force count. A drop is permanent because
+there is no exterior occurrence. At most $q$ fresh and $q$ core
+positions drop, the latter since the top arity still exceeds $n$.
+This proves the bound. Twice this bound is less than $T_i$ in
+the indicated range for large $n$, excluding the lowest crossing.
+
+For the matching upper implication give $u_i+1$ distinct full
+records, starting with the anchor, three fresh units each in
+succession. The tables at $n+1,n+2,n+3$ agree across arms by
+signed renaming. Attach a clause with a true fresh literal at
+the first arm using its triple, or reserve one more unit for
+the separate arm forcing $x$. Starting from the first arm, join
+the next arm and then add the next suffix unit, dropping one
+used fresh position. At step $j$ the two arities are
+$n+2j+4$ and $n+2j+3$. All are distinct above $n+3$. After
+the suffix, attach the remaining satisfied records and descend
+the prefix chain with single units all the way to $E_1$.
+The binary residual agrees with the extra leaf. This gives
+one at $3(u_i+1)+1$ and above, completing the strict comparison.
+
+\paragraph{Wider clauses.}
+For $d\ge3$ build forced blocks avoiding size $d$ by jumping from
+$d-1$ to $d+1$ with a pair if needed. Divide the suffix into pieces
+of $m-2$ core units, using $m-1$ when $d=m-1$. Split a forbidden
+last remainder $d-1$ into $1,d-2$. Each piece gets one marker.
+For $d\le n$ a true fresh literal allows adding all remaining fresh
+units at increasing high arities and then attaching the satisfied
+clause. For $d=m$ descend one step farther to $E_m$ and finish
+with $m-1$ units. Otherwise use the usual $m$-unit block.
+The required count $a_i=\lceil u_i/(m-2)\rceil+1$ is below
+$5q_i/4$. For $q\ge P=\lceil n/(m-2)\rceil+2$ the same pieces
+can bind \emph{all} core and fresh units starting from one full
+leaf. If $d>n$, skip arity $d$ with a second marker at the
+relevant join or an extra pair after the pieces. This is possible
+since $n+q>d$ and two spare markers are available. At the top
+attach every remaining record already satisfied, closing the
+last join at empty exposure. This also covers $d>n$ since then
+$q\ge n$.
+
+In every case proved, one at a later rank implies one at all
+earlier ranks. This proves the prefix property.
+\end{proof}
+
+\paragraph{Where one clause could still matter.}
+A remaining clause must be $(x,-v_1,\ldots,-v_f)$ with
+$d\ge3$. Put $p=q-f$. For $p\ge a_i$ reserve the $f$ units
+for a separate arm forcing $x$. Shrink the clause by one unit
+at a time until at most $m$ negatives remain, then join their
+unit block. The core uses the $p$ isolated positions.
+
+If $D R(q)\le n-m-1$, a one-table tree must have a node
+with $m<w\le n-m-1$ and arity at most $n$. Otherwise the same
+path bound applies up to that ceiling and rules out a lowest
+crossing. Such a node contains every full record and exposes at
+least $m+1$ positions. The new clause cannot be inside. Hidden
+$x$ would satisfy all nonunits. Visible $x$ gives at least
+$2^{n-w-1}$ conflicting total inputs by setting it false and
+all exposed clause positions other than $x$ true. Hence the
+clause and all its fresh units are outside, since an exposed
+unit is forbidden. The node weighs more than $T_i$, so the
+earlier lower argument applies inside with just $p$ isolated
+positions. Again the prefix property follows. An exception
+therefore requires
+\[
+ D R(q)>n-m-1,\qquad q<P,\qquad p<a_{k-1}.
+\]
+These are necessary conditions only. Since
+$R(4a_{k-1})/B(q_{k-1})\to2$ and $u_k\le n/4$, more than
+three quarters of the fresh positions must occur in the clause.
+
+For all covered tests, taking the union over compatible
+completions preserves agreement on faces with equal extrema.
+The isolated tests still distinguish different extrema.
+The Gray square thus has four distinct marked profiles and
+eight classes on nine originals for the tests proved here.
+The argument uses model units. General attachments and
+substitution on refutations remain open.
+
+\href{https://github.com/akmaier/OracleMachines/blob/fc7b75a2/research/opus-results/2026-12-30-noon-review.md}{Proof and range checks.}
+\href{https://github.com/akmaier/OracleMachines/tree/fc7b75a2/experiments/results/cnf-opus-dec30-noon-review}{Reduced trees and finite comparisons.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

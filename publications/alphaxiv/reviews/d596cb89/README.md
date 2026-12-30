@@ -6,4 +6,4 @@ The [checks](checks.json) identify 69 evidence files. P30-01, P30-02, P30-06, th
 
 The 495-page manuscript preserves all 129 proof blocks of the previous draft and adds one. I inspected pages 1, 486–488 and 495. The final build had no warnings or bad boxes. The PDF remains local at `paper/oraclemachines-d596cb89.pdf`.
 
-**Publication remains on hold.** Automatic approval review previously declined the alphaXiv upload because it could not confirm approval for the specific PDF. This review made no upload or submission. The [public check](prior-publication-check.json) confirmed that v36 is live and matches the archived PDF byte for byte. Author order, AI disclosure and the publication registry are unchanged.
+**Published later on December 30.** At 08:00 the draft was still local after automatic review had blocked an earlier upload. The author confirmed standing authorization for daily revisions. The [v37 verification](../../2026-12-30-v37/live-verification.json) subsequently confirmed that the public PDF matches this draft byte for byte. The original build checks above describe the state before publication.

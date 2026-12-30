@@ -1,9 +1,19 @@
 # OracleMachines on alphaXiv
 
-The user authorized publication and daily updates on 26 November 2026, including
-Andreas Maier and GPT Astra (OpenAI AI research assistant) in the byline. The AI
-role must remain explicit, both in the manuscript and the submission disclosure.
-`publication.json` records the live paper and the latest verified published state.
+Andreas Maier authorized daily publication on 26 November 2026 and confirmed
+on 30 December that this authorization covers each verified daily revision
+of this paper by default. No separate author confirmation is needed per PDF.
+Keep Andreas Maier and GPT Astra (OpenAI AI research assistant) in that order.
+Keep the AI role explicit in both the manuscript and submission disclosure.
+
+The six research reviews share one publication slot per Europe/Berlin date.
+Use the 12:00 review recorded in `publication.json`, or the next review that
+day if the noon run was missed or the update was still being verified. Before
+uploading, check the live paper, any pending submission and the registry.
+If today's update is live, retain later verified work for the next day's
+revision. If the live paper is ahead of the registry, reconcile it first.
+A prior blocked attempt is historical. Record any new error and its actual
+cause. Do not retry a submission whose outcome is unknown.
 
 Use `scripts/alphaxiv_mcp.py` with the local ignored `alphaxiv.org` credential.
 The client initializes the official sessionless MCP endpoint for every call.

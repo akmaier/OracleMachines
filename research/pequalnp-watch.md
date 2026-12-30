@@ -1,5 +1,9 @@
 # External research watch
 
+## December 30, 2026 · 16:00 · Realizing an abstract test
+
+[PEqualNP](https://pequalnp.com/) still led to [OpenGoat](https://opengoat.com/pnp). The [alphaXiv archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) distinguishes three checked finite examples from a general claim. [Danesh's two-interval criterion](https://arxiv.org/abs/2611.10726) for the Riemann hypothesis studies a pair of separated supports and retains a uniform inequality as the outstanding requirement. The relevant methodological question here was whether two disjoint branches could actually share tables at a sequence of arities. An abstract weight recurrence would leave the record condition unproved. The [afternoon construction](opus-results/2026-12-30-afternoon-review.md) realizes each branch using a different single flip and checks the full partial-input response by matching forced and free coordinates. It uses no number-theoretic result.
+
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
 ## December 30, 2026 · Noon review · Monotonicity under a richer test family

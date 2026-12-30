@@ -1,5 +1,7 @@
 # December 30, 2026 · Noon review · One binary clause cannot separate the Gray edge
 
+**Afternoon correction.** In Section 3 use $6q+m+5$ in place of $6q+m+2$ throughout the strict singleton calculation. A terminal may receive its only fresh positions from the clause. Allow $q+1$ terminals and $q+f$ absent entries, with $f\le2$. The [corrected proof and replay](2026-12-30-afternoon-review.md#5-binary-clauses-and-positive-stars) preserve the conclusion. The noon files record the original calculation.
+
 **First open implication.** Does equality of the sets of responses under all attachments imply equality of the families of completed records at each boundary sign? In the [morning construction](2026-12-30-morning-review.md) the two endpoints $00,10$ are a proper subfamily of $00,01,11,10$. No number of isolated units distinguishes that edge from the full square.
 
 **Theorem.** Adding **one arbitrary compatible binary clause** to any number of fresh units still cannot distinguish them. This holds under both visibility rules, at any fixed leaf and fan-in caps, on the morning family for every sufficiently large core size. More generally, at every fixed selector count, every such column on the marks is a prefix of ones followed by twos in the prescribed order, allowing either part to be empty. This closes both windows in [P30-12](2026-12-30-P30-12-binary.md).

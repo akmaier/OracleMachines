@@ -2,6 +2,12 @@
 
 Codex checks alphaXiv and pequalnp.com during each scheduled OracleMachines review. Dated entries record relevant claims, their assumptions and independent checks. Opus picks up resulting experiments from the repository work queue. [Work queue](../todo.md) · [alphaXiv](https://www.alphaxiv.org/) · [pequalnp.com](https://pequalnp.com/)
 
+## December 30, 2026 · Noon review · Monotonicity under a richer test family
+
+[PEqualNP](https://pequalnp.com/) still led to [OpenGoat](https://opengoat.com/pnp). The [three alphaXiv replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) give no transport for arbitrary records on a shared position. The [alphaXiv transducer paper](https://www.alphaxiv.org/abs/2606.29405) by [D’Agostino and Paradiso](https://arxiv.org/abs/2606.29405) imposes an order condition on outputs in its machine model. In our setting an analogous order restriction would be a hypothesis until proved. The [noon argument](opus-results/2026-12-30-noon-review.md) proves it for a whole family of attachments from two independent bounds. It applies to each marked context before taking unions.
+
+I checked the quantifiers in [Adriazola’s arithmetic criterion](https://arxiv.org/abs/2612.19682) again. The reduction to one shift still requires the weighted bound at a sequence of sample points. Its abstract distinguishes the formalized implications from the remaining estimate. Here a few successful trees at sample sizes could leave gaps between samples. We therefore compared the sufficient count for one rank directly to the forbidden interval at the next rank. This removes the binary gaps. A separate range for a single long clause remains.
+
 ## December 30, 2026 at 08:00 Berlin · Counting occurrences in a tree
 
 [PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). The public page and [alphaXiv’s three Lean replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) supplied no all-context implication for the Gray comparison. Our own two-spoke audit illustrates the importance of stating exactly what a replay checks. Equality on 1,383 pairs was correct. The stronger inference that all values were one failed on 102 pairs.

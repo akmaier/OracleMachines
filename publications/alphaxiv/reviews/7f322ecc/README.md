@@ -1,0 +1,9 @@
+# December 30 afternoon manuscript check
+
+[Checkpoint 7f322ecc](https://github.com/akmaier/OracleMachines/commit/7f322ecc4b446121abbb5fdd092e6d5f611a76e0) contains the [proof and scope](../../../../research/opus-results/2026-12-30-afternoon-review.md). In the [manuscript](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) Section 13.64 now allows a terminal supported by the extra clause alone. Its strict one-clause bound increases by three. The conclusion stands. Section 13.65 on pages 490–492 proves the logarithmic gap between the numbers of isolated units needed under local and strict visibility. It also distinguishes infinitely many positive star sizes at every fixed cap pair. The arm count remains a sufficient integer parameter.
+
+The [checks](checks.json) identify 39 evidence files. P30-08, 11, 13, 14, 15 and N29-08 reproduced their archived JSON twice. All three independent replays matched on two runs. The [growth bounds](../../../../experiments/results/cnf-opus-dec30-afternoon-review/growth.json) compare 48 ranks. In 36 the strict lower bound already excludes the size of the local construction. The remaining 12 expose slack in the finite bounds. The [tree checks](../../../../experiments/results/cnf-opus-dec30-afternoon-review/trees.json) cover 300 positive examples and eight rejected strict returns. The [restricted refutations](../../../../experiments/results/cnf-opus-dec30-afternoon-review/restricted.json) cover both prefixes on six small originals. The large-size claims use the proofs.
+
+The 500-page draft preserves all 130 proof blocks from v37, corrects the noon addition and adds one proof. Pages 1, 488–492 and 500 were inspected visually. The final build had no warnings or bad boxes.
+
+The [live check](prior-publication-check.json) confirmed that today's alphaXiv v37 still matches its archived PDF byte for byte. This draft is for the next daily release.

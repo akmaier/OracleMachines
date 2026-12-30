@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fc7b75a2}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7f322ecc}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -27951,7 +27951,7 @@ so far lie below $5q_i/4$ for large $n$.
 
 It remains to consider strict binary joins and singleton leaves.
 For $i\ge2$ and $q\le 3(u_{i-1}+1)+1$ a subtree weighing at
-most $T_i$ now weighs at most $6q+m+2$. To see this retain nodes
+most $T_i$ now weighs at most $6q+m+5$. To see this retain nodes
 with at least two core units and at least one core nonunit.
 Such a node has arity above $n$ even for $w\le m$. Indeed an
 exterior full record exposes the wide core nonunit and the
@@ -27963,12 +27963,13 @@ the child containing the new clause. That child weighs at most
 $m$ if omitted, since without core nonunits its support size is
 at most $T_i+q+1<n$ and all core units are shared.
 
-The at most $q$ retained terminals cost at most $2q$, allowing
+A terminal may receive its only fresh positions from the clause.
+The at most $q+1$ retained terminals cost at most $2q+2$, allowing
 $m$ extra once for the exceptional omitted child. Branching
 nodes have both children retained. At most $q$ other unary
 siblings contain fresh units. Every remaining positive charge
 is a single core unit, since a core nonunit with a unit would
-need arity above $n$. At most $q$ introduce previously absent
+need arity above $n$. At most $q+2$ introduce previously absent
 positions. Assign each to a retained terminal below it, where
 the number absent is at most the fresh support size. Only $x$
 can already be forced. Each other unit must cause a position
@@ -28054,6 +28055,184 @@ substitution on refutations remain open.
 
 \href{https://github.com/akmaier/OracleMachines/blob/fc7b75a2/research/opus-results/2026-12-30-noon-review.md}{Proof and range checks.}
 \href{https://github.com/akmaier/OracleMachines/tree/fc7b75a2/experiments/results/cnf-opus-dec30-noon-review}{Reduced trees and finite comparisons.}
+
+\subsection{The cost of keeping a position visible}
+
+One might expect the two visibility conventions to differ only by a
+constant factor. The single flips of the full clauses allow a direct
+test of that expectation.
+
+\begin{proposition}
+Use the signed originals and suffix sizes of Proposition~13.23.
+Keep the caps, number of selectors and rank order fixed. For rank
+$i$ let the threshold be the least number of isolated fresh units
+giving one. At every sufficiently large core size the thresholds are
+\[
+  \Theta\bigl(u_i/(m\log n)\bigr)\quad\text{under local exposure},
+  \qquad
+  \Theta(u_i/m)\quad\text{under strict visibility}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $I$ for the number of fresh literal occurrences, counting the
+units once. We give the lower argument even for other attachments
+with $I\le n$. In a putative tree with one table per arity, consider
+a subtree weighing at most $T_i$. Retain nodes with more than $m$
+core units. All have arity greater than $n$. As before, charge each
+its weight less its retained children's weights. For $I>0$ the
+terminals and branching nodes cost at most $(2I-1)Dm$.
+
+\paragraph{Counting changes under strict visibility.}
+Each remaining charge is at most $A=(D-1)m$. First count the nodes
+where an omitted sibling contains a fresh occurrence. There are at
+most $I$. Next count those where a core position enters the support.
+Assign the entry to a retained terminal below it. On one terminal's
+chain a position enters at most once. At the terminal the number
+absent is bounded by the fresh support size, giving at most $I$
+entries in total.
+
+A position dropped from exposure has no exterior occurrence and
+cannot return. Disjoint drops of the same position would have
+exterior occurrences. Thus at most $I$ fresh positions and $I$ core
+positions drop, the latter since the top still exposes more than
+$n$ positions. Without any of these events the exposure stays fixed.
+A newly added core unit was visible in the child because the unit
+was outside. Unless already forced, it changes the force count at
+unchanged arity. Only the single unit on $x$ can already be forced.
+The resulting bound on subtree weight is
+\[
+ H(I)=(2I-1)Dm+4AI+1,\qquad H(0)=m.
+\]
+A lowest crossing of $T_i$ is impossible for $D H(I)\le T_i$.
+
+\paragraph{Counting paths under local exposure.}
+Apply the earlier path estimate to all fresh occurrences. Continue
+each path via the child with most occurrences. The entropy inequality
+in Proposition~13.24 bounds the sum at path tops by
+$I+I\log_2 I/2$. For positive $I$ the subtree weight is at most
+\[
+ J(I)=(2I-1)Dm+(A+3)
+ \bigl(I+\lceil I(1+\lfloor\log_2 I\rfloor)/2\rceil\bigr).
+\]
+Thus $D J(I)\le T_i$ also precludes a crossing. For isolated units
+$I$ is the number of units. These estimates give both lower bounds.
+The earlier strict construction uses $\lceil u_i/(m-1)\rceil$ units.
+
+\paragraph{Realizing the path sum.}
+Write $u=u_i$. Choose the least power of two $Q\ge8$ with
+$Q+mW\ge u$, where $W=Q\log_2 Q/2-Q$. Put
+$b_0=\lfloor(u-Q)/W\rfloor$ and $R=u-Q-b_0W$.
+Minimality gives $Q=\Theta(u/(m\log n))$ since
+$\log u\sim\log n$. For large $n$, $1\le b_0\le m$ and $Q\le u-r$.
+
+Choose $Q$ distinct nonselectors in the suffix. For each such
+position $z$ take the full variant flipping just $z$ in the
+rank's anchor. Join it to the pair of units on $z$ and a separate
+isolated marker. Its clause is satisfied. All these branches have
+the same table at $n+1$, with two forced and $n-1$ free positions.
+
+Join two equal groups of $h$ markers each, exposing the full core
+and only $h+1$ markers. For offsets $h+2$ through $2h$ above $n$,
+add a fully exposed block of $b_0$ unused suffix units and return
+one hidden marker at each step. Double until there is one group,
+omitting the final return and its block. Only isolated markers
+are hidden. The number of blocks used is
+\[
+  \sum_{h=1,2,4,\ldots,Q/2} \frac{Q}{2h}(h-1)-1=W.
+\]
+The levels use disjoint intervals $(h,2h]$. At equal offsets the
+numbers of bound core units agree by induction. All full records
+used so far are satisfied. Matching the forces with signs and then
+the free positions matches the entire partial-input table.
+
+The top exposes $n+Q-1$ positions. Join the unused anchor and
+return the last marker at the unused arity $n+Q$. Bind the remaining
+$R$ suffix units in pieces of at most $m-1$, each with a new marker.
+Each join uses a new arity. The suffix is now complete. Attach the
+remaining satisfied records and the longer chain clauses with the
+anchor's residual, then descend as in Proposition~13.23. The number
+of markers is $P_i=Q+\lceil R/(m-1)\rceil=O(Q)$ since $R<W$
+and $m\ge8\log_2 Q$.
+\end{proof}
+
+\paragraph{Where a long clause could matter.}
+In the exceptional case of Proposition~13.24 let the earlier rank
+$i$ give two and a later one give one. Locally the number $p$ of
+isolated units must be below $P_i$, since the separate clause arm
+can join the construction above at the forced $x$. Strictly we
+need $D H(q+f)>n-m-1$. Otherwise the same strict charge argument
+with this higher weight ceiling forces a middle node at arity at
+most $n$, and the earlier localization applies. Thus the local
+ceiling on $p$ decreases and the strict lower endpoint for $q$
+increases, each by a logarithmic factor.
+
+\paragraph{Several clauses.}
+Let $p$ fresh positions be isolated. Locally the prefix property
+survives arbitrary intersections of clauses when
+$I\le(2-\epsilon)p$ for fixed $0<\epsilon<1$ and the attachment
+uses no consecutive widths within $[2,m]$. If
+$p<\lceil u_i/(m-2)\rceil+m+1$, the bound $J(I)$ excludes one
+at all later ranks since the limiting upper ratio to $B(q_i)$
+is at most $1-\epsilon/2$.
+
+Otherwise take the largest unused low width $g$, either $m$ or
+$m-1$. Give each piece of $g-1$ suffix units a marker, padding the
+last piece with isolates. In building each such block start with
+the marker, hide it at a forbidden width and return it at the next
+width. This uses only allowed forced tables. Use an extra marker
+likewise for the final $g$ prefix units after descent to $E_{g+1}$,
+hiding it at the end. Finish the core holding forced $x$. Join
+unused isolates holding only $x$. With the first nonisolated fresh
+unit return every position seen so far, jumping above all previous
+arities. Add the remaining units and then the satisfied clauses.
+For an attachment width above $n$ the isolates alone exceed every
+width. Combine them at empty exposure and return them with the
+first core unit instead.
+
+For a fixed number of binary clauses $I-p$ is bounded, so the same
+two cases apply without the ratio assumption. Of the 35 pairs up to
+fresh renaming, three require four fresh positions. All 35 preserve
+the order locally. With strict binary joins and singleton leaves,
+30 are covered and five linked pairs remain open. On the covered
+tests the two extreme ranks still give every value on a face.
+Union over compatible completions preserves this equality.
+
+\paragraph{Infinitely many positive stars.}
+Consider the units on $x,y_1,\ldots,y_s$ and clauses $(x,y_j)$
+with boundary $x$. Use a pinned rank $i$ as the context.
+For $2s\le q_{i-1}$ the earlier lower bound gives two.
+For $s=3(u_i+1)$ use the strict triple construction of
+Proposition~13.24. At each completed triple attach its three star
+clauses. The fresh units satisfy them, so the table is unchanged,
+and no dropped position has an exterior use. This gives one.
+For any finite list of sizes choose $n$ putting the whole list in
+the lower interval, then append the larger size just exhibited.
+This proves infinitely many distinguishable sizes at every fixed
+cap pair under either rule. The arm count itself remains a
+sufficient integer parameter.
+
+\paragraph{Stopping at the first propagation conflict.}
+For joins of up to $D\ge3$ children all three refutation spectra
+remain attainable even with this restriction. Truncation at first
+conflict and appending the empty line preserve coverage. For the
+mixed example take positive units on $y_1,\ldots,y_a$ and the four
+clauses $(\pm x,\pm z,-y_1)$, with independent signs. Propagation
+leaves $x,z$ open. Either directly or after adding every full clause,
+the unit $x$ passes reverse unit propagation and causes conflict.
+Each full clause passes because falsifying it fixes an inconsistent
+total assignment. All full clauses together still leave $x,z$ open.
+The full-cube bound forces two for large $a$. The short proof
+attains one by grouping two ternaries with $y_2$, then the third
+with $y_3$, then the fourth with $y_1$. Expose everything at the
+first two joins and only $x,y_2$ at the third. The join arities
+are $4,5,2$. Join $x$ at empty exposure and then every remaining
+unit there. The singleton spectra already have examples conflicting
+on the premises. Individual proofs still have unique minima, and
+the mixed spectrum witnesses overlap after projection.
+
+\href{https://github.com/akmaier/OracleMachines/blob/7f322ecc/research/opus-results/2026-12-30-afternoon-review.md}{Proof, bounds and limits.}
+\href{https://github.com/akmaier/OracleMachines/tree/7f322ecc/experiments/results/cnf-opus-dec30-afternoon-review}{Tree and refutation checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

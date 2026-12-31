@@ -1,0 +1,388 @@
+{
+  "added_proof_blocks_since_v37": 7,
+  "added_subsections_since_v37": 6,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": [
+      "experiments/results/cnf-opus-dec31-dawn-review/columns.json",
+      "experiments/results/cnf-opus-dec31-midnight-review/fibres.json",
+      "experiments/results/cnf-opus-dec31-dawn-review/refutations.json",
+      "experiments/results/cnf-opus-dec31-dawn-review/shared.json",
+      "experiments/results/s31-01-shared/shared.json"
+    ],
+    "independent": {
+      "audit": {
+        "contexts": {
+          "distinct": 183,
+          "excluded_at_1": 98,
+          "inputs": 72049,
+          "local_control_inputs": 6411,
+          "lower_subsets": 21102,
+          "tree_at_2": 85,
+          "visits": 207
+        },
+        "pairs": {
+          "-1": {
+            "columns": 17,
+            "disjoint": 1268,
+            "residual_profiles": {
+              "1": 405,
+              "2": 32
+            },
+            "settled": 831
+          },
+          "1": {
+            "columns": 20,
+            "disjoint": 1268,
+            "residual_profiles": {
+              "1": 405,
+              "2": 32
+            },
+            "settled": 831
+          }
+        }
+      },
+      "byte_identical": true,
+      "matching": {
+        "collective": {
+          "candidates": 4,
+          "distinct_survival_sets": 15,
+          "maximum_matching": 3,
+          "smallest_surviving_set": 1
+        },
+        "interfaces": {
+          "comparisons": 18656,
+          "exposed": 13392,
+          "hidden": 7632,
+          "inputs": 10581616
+        },
+        "small": {
+          "cores": 137,
+          "distinct_survival_sets_summed": 434,
+          "families": 468,
+          "mixed_or_false_candidates": 350,
+          "obstruction": 427,
+          "transfer": 41
+        }
+      },
+      "triangles": {
+        "products": [
+          {
+            "assignments_per_sign": 4,
+            "common": 3,
+            "hubs": 1,
+            "incidences": 7,
+            "originals": 2,
+            "union": 4,
+            "variables": [
+              13,
+              25
+            ]
+          },
+          {
+            "assignments_per_sign": 16,
+            "common": 9,
+            "hubs": 2,
+            "incidences": 49,
+            "originals": 4,
+            "union": 16,
+            "variables": [
+              26,
+              38
+            ]
+          },
+          {
+            "assignments_per_sign": 64,
+            "common": 27,
+            "hubs": 3,
+            "incidences": 343,
+            "originals": 8,
+            "union": 64,
+            "variables": [
+              39,
+              51
+            ]
+          },
+          {
+            "assignments_per_sign": 256,
+            "common": 81,
+            "hubs": 4,
+            "incidences": 2401,
+            "originals": 16,
+            "union": 256,
+            "variables": [
+              52,
+              64
+            ]
+          }
+        ],
+        "scripts": {
+          "changed_derived": 2660,
+          "replays": 3248,
+          "unguarded_rejected": true
+        },
+        "steps": [
+          {
+            "first_choice_images": 32,
+            "matchings_by_image": 42,
+            "maximum": 3,
+            "single_flips": 6
+          },
+          {
+            "first_choice_images": 18,
+            "matchings_by_image": 26,
+            "maximum": 3,
+            "single_flips": 4
+          }
+        ]
+      }
+    },
+    "p30_27": "Checked through the signed boundary reflection of verified positive columns.",
+    "s31_02": "183 distinct contexts by all-split exclusions or strict tree replay."
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_g27_01_types.py",
+      "sha256": "52eeb29d967b782fcac48bb9003a92080ab99789daf75b75e440406b92adfd5d"
+    },
+    {
+      "path": "experiments/claude_k28_01_single.py",
+      "sha256": "c5ecb67a9eee634e609f77b117edecb536f6b299982c313330e9af4eaf9cfab9"
+    },
+    {
+      "path": "experiments/claude_k28_03_caps.py",
+      "sha256": "029910fbd11d1864d988bbb64b8ab45f3e38b1073f197a8e4fad4a43e88f1c56"
+    },
+    {
+      "path": "experiments/claude_l28_05_glue.py",
+      "sha256": "2bb6556e52c6c9e84bb73ece1a1951d4decbfdb9646393d70c76b05f126ad276"
+    },
+    {
+      "path": "experiments/claude_m29_06_sharp.py",
+      "sha256": "b0eeea8edbc469194dd346a9d1cd42cb6fc63f27d8a1ec3cc4af795f691ddd04"
+    },
+    {
+      "path": "experiments/claude_n29_01_families.py",
+      "sha256": "89887010ef9ed82205ca879b728bb9fac5bb39fa62a3a93a757236456698e5fe"
+    },
+    {
+      "path": "experiments/claude_n29_04_upper.py",
+      "sha256": "f2bbca9965aa0a789ce85b6435e3e442a7d93349ddce57b77881f7844343c013"
+    },
+    {
+      "path": "experiments/claude_n29_09_biip.py",
+      "sha256": "7fd3d60a3f726c65c4bfce1bd1e090e9d0a19eadde3387df2c776ba5d71e55b9"
+    },
+    {
+      "path": "experiments/claude_n29_10_counts.py",
+      "sha256": "72b7f65eaf9e831a68e0de4034017fa6e3169fa16a1478fa60916a08f4135521"
+    },
+    {
+      "path": "experiments/claude_n29_12_two.py",
+      "sha256": "6eff553f4f66a67b291706ae0b98d0a2c74d68309610cc3dd7912ed36063a62f"
+    },
+    {
+      "path": "experiments/claude_n29_14_overlap.py",
+      "sha256": "122c1b48cc5f4e70cb47a687bc8105f6355ed90c26e4c3670da0448442fa7e53"
+    },
+    {
+      "path": "experiments/claude_p30_03_edge.py",
+      "sha256": "1e9e8201071031d7935e5bc99bce30c24a15d5e8dde5ad926d071a5c1fcdf702"
+    },
+    {
+      "path": "experiments/claude_p30_27_pairs.py",
+      "sha256": "f378d2f62c4229d01b32edb6e92e718a096df215aec014c74e9753695578fc96"
+    },
+    {
+      "path": "experiments/claude_r31_07_refutations.py",
+      "sha256": "21fa941e966820809c2b290fe3116d01d170c357230bb0a7cb7384570b3dc7ac"
+    },
+    {
+      "path": "experiments/claude_s31_01_shared.py",
+      "sha256": "5d93f6a7a62efb927985bd1cd036a5361b43300ca2c2359d19a372c6e342c34b"
+    },
+    {
+      "path": "experiments/claude_s31_02_ternary.py",
+      "sha256": "0cc2eaf0cf1a6bd0d1a2c8dbd5f6ec76c0e9c219e73d6b8dfbef6354cbac3f2f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-context-review/context.py",
+      "sha256": "05b31e0fa4c1d470921bd0a5dcfe9972c5d203295bd44b0253b8be48190e2883"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-afternoon-review/responses.py",
+      "sha256": "5d76e9b9f8645d9456591cecd96310053323a0cba87d780b47a606461bf6835d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/spokes.py",
+      "sha256": "630f939309dbf9d38636c96871d3613c486a4d168974bb225c440fc73cf73011"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/squares.py",
+      "sha256": "caf65d259951a32ff1a434b984be950ba97bc908a56560bcaa37d801ffabe714"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-morning-review/contexts.py",
+      "sha256": "bcd06b431c57175202f4753bad1831d20b5187c2cfd07e434c6116d5721fb815"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec30-midnight-review/nested.py",
+      "sha256": "a696f56eeba2e8742f9d6f0e66a2b8b4ba43f86de78f8dc7ed1a5f8b5d6db871"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/columns.json",
+      "sha256": "7245135477ec347d0872362972dcc171a901a3232a98d273229dc76a6a2eddb5"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/columns.py",
+      "sha256": "cf3902bc9b10bd1f1ad9656dc7f4a066deff2c01d045b1c118820bcf5f771844"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/refutations.json",
+      "sha256": "3421a86da48c649d23066d5083cfc4f9dfa999cea24242cd285701095928ce5b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/refutations.py",
+      "sha256": "79d1148ead43b60d56c25aa7cf98cc26ad407f0f1dfacbcf4cb22f945781585a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/shared.json",
+      "sha256": "401f393527c17c9778bd1a234118a02a219fd56beb3d9119b686817d97b2da1e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/shared.py",
+      "sha256": "b1018f4b380565353a44952878ea58c5f2ee49f3752766e4649f69f52b973816"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-midnight-review/fibres.json",
+      "sha256": "a67419b7379a33307c764c5cc0731e3fce787691e26a7b26a3e9b33c044d8d75"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-midnight-review/fibres.py",
+      "sha256": "24ede0616a1c97eb58c27efd2bd534b6ba9d2348648021acc05784eb91a6bdbb"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-midnight-review/private.py",
+      "sha256": "f6106368724e022892869310013dc4dfe3c6bb72d6db700df876a1a27ef57e27"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/audit.json",
+      "sha256": "e345017c8e658b2d0b0830dcba40ef0908d86ba0f7133ab48a67e7b255fc94eb"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/audit.py",
+      "sha256": "c7d2f35b74ab29499843a1d4a4d8119e022cde3e954fad070d2d972e2a356f2a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/matching.json",
+      "sha256": "360206accb182d7de8bde26a7c9913bcf7c2de190027768d06451238f006244b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/matching.py",
+      "sha256": "6d67b9125b42b843b851601e333ee5543e82f185b2eb7ddff6bd0c40d4666814"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/triangles.json",
+      "sha256": "ef9bd47059481d3bcc6824eefc2d70ec885905e360f3016ca13ea57e8abe3ab6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/triangles.py",
+      "sha256": "9a92ce988f452617ff2d2e1d7b396f54eea130ff866143a9ee386b9a2dd15a4c"
+    },
+    {
+      "path": "experiments/results/n29-18-fibres/fibres.json",
+      "sha256": "5ee9aa323d33c297b7234edcf8397fe6473defa94d45f3eb2178f4ce002a2545"
+    },
+    {
+      "path": "experiments/results/p30-27-pairs/pairs.json",
+      "sha256": "50b1475d0bc904cbf5406d75f5dec9f7e31d99b4824019178106197e292bbbe3"
+    },
+    {
+      "path": "experiments/results/r31-03-counts/counts.json",
+      "sha256": "c8f13b367e70dff652e3290fb1581ae1dcbac490d45d2dad656981d7b5ed6c95"
+    },
+    {
+      "path": "experiments/results/r31-04-extrema/extrema.json",
+      "sha256": "740fdadff0b1ecf1f9b22801ec676048242f767bd550681513bee92b2fa92415"
+    },
+    {
+      "path": "experiments/results/s31-01-shared/shared.json",
+      "sha256": "3a71babc74f874e30fe63a140e74e6b690bc06092c2df92af7c397cde44f03cc"
+    },
+    {
+      "path": "experiments/results/s31-02-ternary/ternary.json",
+      "sha256": "3e4157400936d601808ba9df321190aeca275c620b0e3a59b83a144085e804fe"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "90faffa99924e46fcabac893cdeff84e3ef6c30972a9fe3475a6061aa7a65d9e"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-dawn-review.md",
+      "sha256": "2abb0f32d85ebf5c675a806f15141ad76a51094ba696006e080edab56d954bd5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-P30-27-pairs.md",
+      "sha256": "ce050c9200843933bcde83449705e349c644209579ec1700ed55290b9d0a85f0"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-S31-01-shared.md",
+      "sha256": "97e272bc9a037e418d1be50c3b6db01555c2aab60e719e44d0e5690b275a6dbf"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-S31-02-ternary.md",
+      "sha256": "6c983b8f4946d7c7162b0cb342bb1cf2c046d6ef5b403c34bbfd0cbabe28ec79"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-dawn-review.md",
+      "sha256": "a71f98fb74c3fef7219cb967125219356f7110f6604389cdd00d318efd82be68"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-midnight-review.md",
+      "sha256": "028ca3f341d1144126c1e2afb397bb6a7c39b0dc7273ab4c71f272d06e45541d"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-morning-review.md",
+      "sha256": "4e28bcda9b930f72607085420e603c14072588444897833baf7e1a9307add027"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "c5b0c5c4e4f260b8f8eedaf7d7253f31aebf41a3677593aa4ff555662e77239f"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "0c8cb3e4a1096a0601348e2a67053dae6a446e349465b9efcf2be541f432b6f6"
+    },
+    {
+      "path": "verifier/verify_certificate.py",
+      "sha256": "59104349a42e05c7c2a4e1c7b8086c9dc56c22b19737d7e66752cc3272abfa86"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 135,
+  "limits": "The matching criterion is exact for fixed layouts. The converse after optimizing over all layouts and the full refutation spectrum remain open.",
+  "local_pdf_sha256": "354151ba2d1f39296f5c8608cd0dc7526f28b70ee3ceef25261bab38553d324e",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "e1c5ec9a34b5608080a67c7aaed36251fac68f1fa764370fab116533e4bd0b7d"
+  },
+  "pages": 507,
+  "passed": true,
+  "previous_proof_blocks_preserved": 130,
+  "previous_published_version": 37,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "68d47a34d010b6f2c3c2a7d1d5b6cf31fbfc5204",
+  "revised_subsections": [
+    "13.68 forward reference",
+    "13.69 An exact matching criterion for preserving every layout"
+  ],
+  "total_proof_blocks": 137,
+  "visual_pages_inspected": [
+    1,
+    497,
+    498,
+    499,
+    507
+  ]
+}

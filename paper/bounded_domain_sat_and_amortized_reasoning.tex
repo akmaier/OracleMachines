@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7ae37293}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{68d47a34}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -28700,8 +28700,8 @@ exposure.
 \paragraph{Scope.}
 The single-occurrence order can now be enlarged by the
 shared-position rule. Keeping extrema still suffices for
-two-valued model observations. Necessity for the enlarged
-order remains open. The signed structure, wiring and lists
+two-valued model observations. Section~13.69 shows that
+necessity fails again. The signed structure, wiring and lists
 of retained types are variable data. On the refutation side
 one restricted substitution is immediate. Add the four
 nonunits above and fix all eight private units as premises,
@@ -28715,6 +28715,168 @@ all-script question open.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/7ae37293/research/opus-results/2026-12-31-dawn-review.md}{Proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/7ae37293/experiments/results/cnf-opus-dec31-dawn-review}{Tree certificates and overlap checks.}
+
+\subsection{An exact matching criterion for preserving every layout}
+
+Fix the signed nonunits, the boundary $x$ and its sign. A layout
+of a completed model specifies the tree, record slots and exposure
+masks. Only the signs of private unit records may change after
+aligning the target with the source. List all placements of the
+allowed target types on this structure by signed private renaming
+fixing $x$. Let $\mathcal T$ consist of their sets of changed unit
+positions. Preserving a layout means keeping the signed propagation
+table class at every node. The representative may depend on the
+tree. Each node may use its own signed interface bijection, uniform
+across its inputs.
+
+\begin{proposition}
+Let $P$ consist of the private positions whose unit satisfies every
+nonunit occurrence of that position, including isolated positions.
+Join each clause to the positions of $P$ in it. For either visibility
+rule, any leaf cap $L\ge1$ and join cap $D\ge2$, every source layout
+under every compatible pinned model attachment admits a preserving
+target placement if and only if
+\[
+  \text{for every matching } M \text{ there exists } T\in\mathcal T
+  \text{ with } T\subseteq P \text{ and } T\cap V_P(M)=\varnothing ,
+\]
+where $V_P(M)$ comprises the matched positions.
+\end{proposition}
+
+\begin{proof}
+Fix a source tree including the attachment. For each clause meeting
+$P$, start at its leaf and move up to the first block containing
+one of its incident units in $P$. Select one such unit. Retaining
+one selecting clause per distinct selected unit gives a matching.
+Choose a placement avoiding all selected units as in the criterion.
+
+At a node containing both a reversed unit and a clause mentioning
+it, that clause already has a retained satisfying unit inside.
+Propagate the retained units first. Inconsistent inputs give
+conflict. Otherwise discard those satisfied clauses while keeping
+the coordinates. The reversed units inside the block are now the
+only occurrences of their positions there. Flip them internally,
+including hidden ones, and restrict to the exposed coordinates for
+the interface map. This carries the full table. All supports and
+exposure inclusions remain unchanged.
+
+Conversely, take a matching meeting every candidate $T$ contained
+in $P$. We give a single obstruction with no extra context.
+For every private position outside $P$ assign its unit to one clause
+where its literal is false. Use separate branches per clause.
+First join the clause with its assigned false units, then with its
+matched unit if any. Complete the tree using all remaining records,
+leaving the boundary unit outside the branches. Use singleton leaves,
+binary joins, full support exposures within branches and an empty
+root mask. This is strictly legal.
+
+If a placement changes any assigned false unit, inspect the block
+just after all the false units assigned to that clause have arrived.
+With $k$ other clause positions free, the number of successful total
+inputs increases from $2^k-1$ to $2^k$. At least one assigned unit
+now satisfies the clause. Otherwise a matched unit must change.
+At its join all assigned false units are intact. The number of
+successful total inputs on that block drops from $2^k$ to $2^k-1$,
+where $k$ counts the positions still free. Signed bijections
+preserve both counts. These branches use disjoint record slots, so
+the obstruction works against every placement at once.
+\end{proof}
+
+\paragraph{One type versus a set.}
+For a single target type $B$, write $B\preceq A$ for transfer from
+$A$ to $B$ under this criterion. Then $b_B(K)\le b_A(K)$ for
+every pinned context $K$. Transfers compose by aligning the
+representatives. Every change on a nonisolated position strictly
+decreases the number of nonunit literals agreeing with their units.
+Changes on isolates alone are signed isomorphisms. Mutual transfer
+of individual types therefore means signed isomorphism.
+
+Consider the three clauses
+\[
+ (x\vee a\vee b),\quad(a\vee b\vee c\vee d),\quad
+ (\neg x\vee c\vee d)
+\]
+with all units positive. Allow one change on $\{a,b\}$ or one on
+$\{c,d\}$. These give two target types distinguished by the sign
+of $x$ on the incident outer clause. Either pair can be matched,
+but all four positions cannot be matched to three clauses.
+Together the two types cover every layout. Neither does so alone.
+This statement concerns a selected collection. Pins allowing both
+types also allow the all-positive source.
+
+\begin{proposition}
+For every $n\ge13$, one model response class under arbitrary
+attachments contains $2^{\lfloor n/13\rfloor}$ different extremal
+descriptions for the order of Section~13.68. All can have the same
+signed nonunits of width at most five.
+\end{proposition}
+
+\begin{proof}
+At a hub $x$ take three disjoint private pairs $A,B,C$. For each of
+the three ways to choose two pairs, take their four positive
+literals together with $x$ as a clause. Use two such components
+sharing only the hub. In each, consider marks with $i=0,1,2$
+negative private units on distinct pairs. At each sign of $x$ the
+level $i$ specifies the component type since the three pairs and
+their members can be permuted. Every private column occurs twice
+and has multiplicity two, so no reduction of Section~13.68 applies.
+
+From level zero any one of six flips reaches level one. From level
+one any flip on the four untouched positions reaches level two.
+At most three positions can be matched. The matching criterion
+therefore gives both transfers, although no predetermined flip
+works on every tree.
+
+In each component allow only the first positions of $A$ and $B$
+to be negative. Pin all remaining private positions true.
+In $F$ leave both candidates free in the first component and fix
+only the first of them negative in the second, the other positive.
+In $G$ leave just the first candidate free in the first component,
+the other positive. Fix the first negative in the second component
+and leave the other free. Each original has four assignments per
+sign. The two components can be exchanged. Their sorted levels
+give exactly the types
+\[
+ F:\ \{01,11,12\},\qquad G:\ \{01,02,11,12\}.
+\]
+All are extremal in the earlier order. For every fixed compatible
+completed context the two transfers imply
+\[
+ b_{12}\le b_{02}\le b_{01},\qquad b_{12}\le b_{11}\le b_{01}.
+\]
+Both endpoints occur on both originals and the minimum takes only
+two possible values. Thus their response sets agree on each pinned
+completion and hence after union over compatible completions.
+
+Take $r=\lfloor n/13\rfloor$ copies on the positive binary path of
+Section~13.68, with $n-13r$ extra tail positions. At each sign the
+$2^r$ distinct product fibres have $4^r$ types in their union,
+$3^r$ in their common intersection and $7^r$ incidences. Two
+intersect in $4^j3^{r-j}$ types when both choose $G$ at exactly
+$j$ common hubs. They share the two endpoint vectors.
+\end{proof}
+
+\paragraph{Data and scope.}
+The all-$G$ original alone forces $4^r$ distinct descriptions per
+sign under mutual layout substitution. With $q$ tags and at most
+$s$ bits of distinguishing data per description, including side
+information, this requires $q(2^{s+1}-1)\ge4^r$. This bound leaves
+open substitution after unrestricted minimization over layouts.
+
+For addition-only RUP, restrict mutable positions to those with a
+unique premise unit, no opposite unit and no derived unit on them.
+Include derived nonunits in the matching graph. Every affected
+clause in the sufficient construction has a retained satisfying
+premise unit. At an affected proof line its negation immediately
+contradicts such a unit. At other lines, propagate the retained
+units first. All affected clauses disappear and the changed units
+touch no assumption on that line. This preserves the given script,
+including the final empty line. Equality over all possible
+refutations is a separate question.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/68d47a34/research/opus-results/2026-12-31-morning-review.md}{Matching proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/68d47a34/experiments/results/cnf-opus-dec31-morning-review}{Layout, product and script checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

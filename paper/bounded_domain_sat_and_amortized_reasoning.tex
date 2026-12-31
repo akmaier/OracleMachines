@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{de14ece2}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fb7f77d9}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -29294,7 +29294,7 @@ Counting gives 23 types in $F$ and 27 in $G$. The four extras
 have marked state $(1,2)$ and feasible blank pairs. In two-digit
 notation these pairs are
 \[
- \{11,21\},\quad\{21,12\},\quad\{21,21\},\quad\{21,22\}.
+ \{11,21\},\quad\{11,22\},\quad\{21,21\},\quad\{21,22\}.
 \]
 Keeping the blanks, let $u,v$ have marked states $(2,2),(1,1)$
 respectively. Both belong to $F$. For the extra $t$, the two
@@ -29385,8 +29385,8 @@ The placement has stayed fixed throughout.
 This finite test describes preservation of every profile.
 With $\Rightarrow$ in the two closure definitions, equality
 of both enlarged closures suffices for identical model spectra.
-Whether it is necessary after minimizing over all groupings
-remains open. A prescribed test tree need never be optimal.
+Section~13.73 shows that this equality can fail even when
+the spectra agree under every model attachment.
 Placements, supports, masks and proof histories remain variable
 data. The hidden-position argument uses the supplied model
 units and gives no corresponding transfer for arbitrary
@@ -29395,6 +29395,172 @@ refutations.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/de14ece2/research/opus-results/2026-12-31-evening-review.md}{Proof and exact order on the 40 keys.}
 \href{https://github.com/akmaier/OracleMachines/tree/de14ece2/experiments/results/cnf-opus-dec31-evening-review}{Unit, boundary and comparison checks.}
+
+\subsection{Preserving support counts across tree cuts}
+
+A common alignment across all slots in Section~13.72 can
+distinguish types even when all model responses agree.
+The reason is that different variables can carry the same
+number of forced values across a cut.
+
+\begin{proposition}
+Consider two completed model placements on the same tree.
+Suppose the full tables agree up to signed renaming at every
+node and the complements of corresponding nodes have equal
+support sizes. Any masks on the first tree can then be matched
+by arity and table class on the second, under either visibility rule.
+\end{proposition}
+\begin{proof}
+Let $N$ be the total number of positions and $W_v$ the support
+outside node $v$. The possible numbers $h_v$ of hidden positions
+obey
+\[
+ 0\le h_v\le N-|W_v|.
+\]
+Under strict visibility add $h_v\ge\sum_u h_u$ at each join,
+summing over the children $u$. A hidden child position is internal
+there, absent from its siblings and necessarily hidden above
+that child. Conversely construct masks upwards, keeping all
+child-hidden positions hidden in the strict case and filling
+the remaining quota from positions internal to the parent.
+These inequalities are therefore sufficient. Equal full tables
+give equal support sizes and hence equal exposed arities.
+
+Every internal position has its own model unit inside the node.
+As in Section~13.72, transpositions of positions forced on empty
+input, with signs chosen to respect the forces, adjust the full
+map to take the source hidden set to the chosen target hidden
+set. Leaving those inputs unset and dropping their outputs gives
+a single signed map on all partial inputs of the exposed table.
+\end{proof}
+
+Write $t\leadsto E$ when every binary tree of single core
+records admits one placement of a member of $E$ satisfying
+these conditions. Keep the boundary unit in its slot, preserve
+the presence of $x$ on each side of each cut and require the
+full maps to fix $x$ positively when present. The placement
+may depend on the tree. To transport an attached tree, project
+to the core and refine as in Section~13.72. On each side of
+a cut add the exterior support size and subtract one precisely
+if both supports contain $x$. Full propagation combines by
+exchange at $x$. The proposition now transports all masks by
+arity and class, even for tied leaves and larger joins. Thus the
+relation composes and preserves the minimum inequality for all
+pinned model attachments.
+
+\begin{proposition}
+For all caps and both visibility rules there are two originals
+on 28 positions with equal model spectra under every pinned
+attachment and different closures of both kinds defined using
+$\Rightarrow$ in Section~13.72.
+\end{proposition}
+\begin{proof}
+Use four private positions $h,a,b,c$. For each spoke
+$i\in\{a,b,c\}$ form $R_i$ from $h$ and the other two spokes,
+all positive, appending the same disjunction on outside
+positions. Only these three rows use the four positions apart
+from their units. With all four units positive the group
+transfers by $\leadsto$ to the type reversing one spoke.
+
+To see this, project to the seven slots. Say a row blocks
+a spoke if some node contains the row with that spoke's unit
+as its only incident private unit. By nesting each row blocks
+at most one spoke. An unblocked spoke can be reversed directly,
+since a retained true unit protects every affected row whenever
+its unit is present. Otherwise the row $R_{j(i)}$ blocking
+$i$ defines a three-cycle $j$. A node containing a row and
+any incident unit must contain the blocked unit.
+
+Exclude $i$ if a rooted subtree contains just $R_i,R_{j(i)}$
+among the rows. At most one such pair can occur by nesting.
+Also exclude $i$ if either side of an edge cut contains the
+$h$ unit and just $R_i$ among the rows. Two different such cuts
+would cross, with $h$, the two isolated rows and the third row
+in the four intersections. At most one more index is excluded.
+
+Choose a remaining $i$. No side with just $R_i$ among the rows
+can separate the $h,i$ units. The case with $h$ was excluded.
+A side with $i$ alone of the two would have to be a rooted
+subtree, since otherwise its complement would contain $h$ and
+$R_{j(i)}$ without their required $i$. A blocking witness
+for $R_{j(i)}$ would contain this subtree. Writing $k$ for
+the third spoke, the witness lacks the $h,k$ units. It lacks
+the $j(i)$ unit since $R_i$ would then require $k$. It also
+lacks $R_k$ since that row with $i$ would require $j(i)$.
+This would give the excluded pair.
+
+Put the positive $h$ unit in the $i$ slot and the negative
+$i$ unit in the $h$ slot. A side with no rows retains its
+support size, and any two rows cover all four positions.
+With one row only $R_i$ could distinguish the swap, which
+the cut argument prevents. With both units present $h$
+satisfies all rows, and with neither there is no change.
+Where only $h$ was present, each row has its blocked spoke
+present. Where only $i$ was present, every incident row was
+satisfied. An unprotected $R_i$ would leave just the $i$ unit.
+A lone $R_i$ is excluded by the cut argument and the only
+possible additional row is $R_{j(i)}$, giving the excluded
+pair. Thus in both one-unit cases the private units satisfy
+every row present on both sides. Match their forced values
+and pair the remaining free private coordinates arbitrarily,
+fixing all exterior positions.
+
+Now repeat the three-arm construction of Section~13.72, replacing
+each group of three private positions by the group of four
+just proved. Append the marker $w$ to all first-group rows
+and $w\vee x$ to all second-group rows. Pin each centre and
+two spokes positive. Pin the last first-group spoke in arm 1
+positive and the last second-group spoke in arm 2 negative.
+This gives $G$. Add $\neg w_3$ for $F$. The arm states now
+count positive spokes, so add one to each digit of the earlier
+keys. The centres are distinguished by their three occurrences,
+the spokes by two. Again $F,G$ have 32 and 48 models and
+23 and 27 types per sign. The four extra keys have marked
+state 23. With blanks fixed the marked states 33 and 22 in
+$F$ give the upper and lower bounds by the exchange above.
+The binary score argument gives identical spectra.
+
+For $\Rightarrow$, pair all marker units cyclically with
+incident negative edges. Within each group pair the three spoke
+units cyclically with distinct incident rows. All these pairs
+can coexist as fully exposed subtrees. Each marker pair detects
+its sign. For a row of width $r$, the paired node has
+$2^{r-1}$ successful total inputs for a positive spoke and
+$2^{r-1}-1$ for a negative one. A global support alignment
+must therefore preserve the entire marked key. Both earlier
+closures restricted to the box recover the families themselves.
+\end{proof}
+
+The same path construction gives $2^k$ distinct closures of
+each earlier kind in one response class for $k=\lfloor n/28\rfloor$
+and $n\ge28$. Per sign the type union, intersection and incidence
+counts are $27^k,23^k,50^k$ as before. Whether all optimized
+responses determine the closures defined with $\leadsto$
+remains open.
+
+\paragraph{A limitation for accepted refutations.}
+Use premises $(a,b),(a,c),(b,c),(d),(b),(c)$ and the four
+signed pairs on $z,y$. Add either $(a,d)$ or $(b,d)$, then
+$(z)$ and the empty line. The first addition follows by $d$,
+assuming $\neg z$ forces both signs of $y$, and the positive
+unit then completes the contradiction. Keep the final line
+outside the tree.
+
+Join $(a,b)$ to the differing addition, join $(a,c)$ to
+$(b,c)$ and combine these pairs at $B$. Add $(d),(b),(c)$
+in order above $B$. Join the other five records separately
+and combine at the root. All full tables and cut sizes agree.
+Exchange $a,b$ where the addition occurs through $B$. Above
+the join with $(d)$ the addition is satisfied. At $B$ the
+only legal three-position exposure hides $a$. The first
+block leaves $(b,c)$ on total inputs to the mask, the second
+also requires $(b,d)$. Six inputs succeed versus five. This
+obstructs transport at the prescribed placement and leaves
+optimization over other trees open.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/fb7f77d9/research/opus-results/2027-01-01-midnight-review.md}{Cut proof and coverage.}
+\href{https://github.com/akmaier/OracleMachines/tree/fb7f77d9/experiments/results/cnf-opus-jan01-midnight-review}{Tree and refutation checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

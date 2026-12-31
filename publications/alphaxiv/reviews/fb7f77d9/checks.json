@@ -1,0 +1,587 @@
+{
+  "added_proof_blocks_since_v38": 7,
+  "added_subsections_since_v38": 3,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": [
+      "experiments/results/u31-08-three/three.json",
+      "experiments/results/w31-02-arms/arms.json",
+      "experiments/results/w31-03-packets/packets.json"
+    ],
+    "independent": {
+      "arms": {
+        "extras": [
+          [
+            [
+              2,
+              3
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ]
+          ]
+        ],
+        "key_pairs_checked": 531441,
+        "models_per_sign": [
+          32,
+          48
+        ],
+        "multiplicities": [
+          {
+            "1": 16,
+            "2": 5,
+            "3": 2
+          },
+          {
+            "1": 14,
+            "2": 7,
+            "3": 4,
+            "4": 2
+          }
+        ],
+        "original_pairs_checked": 64,
+        "support_obstructions": {
+          "4": {
+            "2": [
+              7,
+              8,
+              8
+            ],
+            "3": [
+              8,
+              8,
+              8
+            ]
+          },
+          "5": {
+            "2": [
+              15,
+              16,
+              16
+            ],
+            "3": [
+              16,
+              16,
+              16
+            ]
+          }
+        },
+        "types_per_sign": [
+          23,
+          27
+        ]
+      },
+      "hidden": {
+        "exposed": [
+          2,
+          3,
+          4
+        ],
+        "full_input_pairs": 1227,
+        "full_nodes": 23,
+        "premises": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            -6
+          ],
+          [
+            -5,
+            6
+          ],
+          [
+            -5,
+            -6
+          ]
+        ],
+        "scripts": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              5
+            ],
+            []
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            [
+              5
+            ],
+            []
+          ]
+        ],
+        "successful_totals": [
+          6,
+          5
+        ],
+        "tree": [
+          [
+            [
+              [
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                3
+              ],
+              4
+            ],
+            5
+          ],
+          [
+            [
+              [
+                6,
+                7
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            11
+          ]
+        ]
+      },
+      "strict": {
+        "checks": {
+          "accepted": 23,
+          "excluded": 26,
+          "partial_inputs": 28235,
+          "root_mask_dropped": 23,
+          "subsets": 10726
+        },
+        "cuts": {
+          "-1": [
+            2
+          ],
+          "1": [
+            1
+          ]
+        },
+        "rows": 14
+      },
+      "triangle": {
+        "by_tail_length": {
+          "0": {
+            "inputs": 38796,
+            "maps": 636
+          },
+          "1": {
+            "inputs": 113316,
+            "maps": 636
+          },
+          "2": {
+            "inputs": 336876,
+            "maps": 636
+          }
+        },
+        "swap_only": 102,
+        "trees": 10395,
+        "valid_move_masks": {
+          "1": 176,
+          "10": 90,
+          "11": 93,
+          "12": 90,
+          "13": 93,
+          "14": 88,
+          "15": 156,
+          "16": 18,
+          "17": 90,
+          "18": 117,
+          "19": 93,
+          "2": 176,
+          "20": 90,
+          "21": 88,
+          "22": 93,
+          "23": 156,
+          "24": 16,
+          "25": 205,
+          "26": 205,
+          "27": 318,
+          "28": 44,
+          "29": 103,
+          "3": 657,
+          "30": 103,
+          "31": 160,
+          "32": 18,
+          "33": 90,
+          "34": 90,
+          "35": 88,
+          "36": 117,
+          "37": 93,
+          "38": 93,
+          "39": 156,
+          "4": 176,
+          "40": 16,
+          "41": 205,
+          "42": 44,
+          "43": 103,
+          "44": 205,
+          "45": 318,
+          "46": 103,
+          "47": 160,
+          "48": 16,
+          "49": 44,
+          "5": 657,
+          "50": 205,
+          "51": 103,
+          "52": 205,
+          "53": 103,
+          "54": 318,
+          "55": 160,
+          "57": 30,
+          "58": 30,
+          "59": 60,
+          "6": 657,
+          "60": 30,
+          "61": 60,
+          "62": 60,
+          "63": 432,
+          "7": 1497,
+          "8": 18,
+          "9": 117
+        }
+      }
+    },
+    "scope": "W31-01 byte-identical with global sign quotient. U31-07 independent strict witnesses with optional root masks dropped and all-grouping exclusions. U31-08 abstract only."
+  },
+  "corrected_proof": "13.36 replaces blank pair 21,12 by 11,22. Both notes and the earlier proof checked against the saved enumerations.",
+  "evidence_files": [
+    {
+      "path": "experiments/claude_g27_01_types.py",
+      "sha256": "52eeb29d967b782fcac48bb9003a92080ab99789daf75b75e440406b92adfd5d"
+    },
+    {
+      "path": "experiments/claude_k28_01_single.py",
+      "sha256": "c5ecb67a9eee634e609f77b117edecb536f6b299982c313330e9af4eaf9cfab9"
+    },
+    {
+      "path": "experiments/claude_k28_03_caps.py",
+      "sha256": "029910fbd11d1864d988bbb64b8ab45f3e38b1073f197a8e4fad4a43e88f1c56"
+    },
+    {
+      "path": "experiments/claude_l28_05_glue.py",
+      "sha256": "2bb6556e52c6c9e84bb73ece1a1951d4decbfdb9646393d70c76b05f126ad276"
+    },
+    {
+      "path": "experiments/claude_m29_06_sharp.py",
+      "sha256": "b0eeea8edbc469194dd346a9d1cd42cb6fc63f27d8a1ec3cc4af795f691ddd04"
+    },
+    {
+      "path": "experiments/claude_n29_01_families.py",
+      "sha256": "89887010ef9ed82205ca879b728bb9fac5bb39fa62a3a93a757236456698e5fe"
+    },
+    {
+      "path": "experiments/claude_n29_04_upper.py",
+      "sha256": "f2bbca9965aa0a789ce85b6435e3e442a7d93349ddce57b77881f7844343c013"
+    },
+    {
+      "path": "experiments/claude_n29_09_biip.py",
+      "sha256": "7fd3d60a3f726c65c4bfce1bd1e090e9d0a19eadde3387df2c776ba5d71e55b9"
+    },
+    {
+      "path": "experiments/claude_n29_10_counts.py",
+      "sha256": "72b7f65eaf9e831a68e0de4034017fa6e3169fa16a1478fa60916a08f4135521"
+    },
+    {
+      "path": "experiments/claude_n29_12_two.py",
+      "sha256": "6eff553f4f66a67b291706ae0b98d0a2c74d68309610cc3dd7912ed36063a62f"
+    },
+    {
+      "path": "experiments/claude_s31_03_three.py",
+      "sha256": "64e3046350b4d8045d1cebb2cca438efedcc5827b6a7e7b16ca75439f5739685"
+    },
+    {
+      "path": "experiments/claude_t31_03_collective.py",
+      "sha256": "1759b49ea364f21b93184d9dfdf1edd9ccda701d89fb0afcf5e2b22ffabd4796"
+    },
+    {
+      "path": "experiments/claude_u31_07_width4.py",
+      "sha256": "1b1247bd22109c7dc7478d30912d8b46f0aec9f6175d1a1df145968f0e4130eb"
+    },
+    {
+      "path": "experiments/claude_u31_08_three.py",
+      "sha256": "2ade4a1dd1dfa7131d9afad518cfce2333aa1e8ae4283fcb649800beca12a3ff"
+    },
+    {
+      "path": "experiments/claude_w31_01_trade.py",
+      "sha256": "2992090e74f1f1dbaf3543d79376298639bda0d9aa22d8ed25c38b7689168036"
+    },
+    {
+      "path": "experiments/claude_w31_02_arms.py",
+      "sha256": "c09b1b7a6b7b054875f48486e98d0c8d264b60d31fe0b13b9eb14d90a48522ff"
+    },
+    {
+      "path": "experiments/claude_w31_03_packets.py",
+      "sha256": "9db0db2aa42a8868aaf9366eb1cc26b615f36179d9c738e73c5ce7ab80a5ec75"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-context-review/context.py",
+      "sha256": "05b31e0fa4c1d470921bd0a5dcfe9972c5d203295bd44b0253b8be48190e2883"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-afternoon-review/responses.py",
+      "sha256": "5d76e9b9f8645d9456591cecd96310053323a0cba87d780b47a606461bf6835d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/spokes.py",
+      "sha256": "630f939309dbf9d38636c96871d3613c486a4d168974bb225c440fc73cf73011"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/squares.py",
+      "sha256": "caf65d259951a32ff1a434b984be950ba97bc908a56560bcaa37d801ffabe714"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-morning-review/contexts.py",
+      "sha256": "bcd06b431c57175202f4753bad1831d20b5187c2cfd07e434c6116d5721fb815"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec30-midnight-review/nested.py",
+      "sha256": "a696f56eeba2e8742f9d6f0e66a2b8b4ba43f86de78f8dc7ed1a5f8b5d6db871"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/columns.py",
+      "sha256": "cf3902bc9b10bd1f1ad9656dc7f4a066deff2c01d045b1c118820bcf5f771844"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-evening-review/units.json",
+      "sha256": "16ee08dacd8798eaa1eadef3079a0c1ca46581bfde08b74fb4691ee43d7757dd"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/arms.json",
+      "sha256": "a45ce4a3b735d531b473ae097bd798150c0982b3b5cb4912d85033cf82b14227"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/arms.py",
+      "sha256": "d54734cc0c2edb2ebc82b4a6f224a5b1d0468fed051d01456f476ae50ae5e5fe"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/hidden.json",
+      "sha256": "7efe7fc5cdba503a4fbce5794e16e4948db5104b00e1ff5e41077bb4d62d98e1"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/hidden.py",
+      "sha256": "3ef7df8b5eb8dac734ce631ec55e0dbbbf37e5f8cf9d34c81870a79b3cc3c20a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/strict.json",
+      "sha256": "3926b4d40221d468d6b40ca7b7381fd4e12131570669fa8eafa32b61546d0ad8"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/strict.py",
+      "sha256": "fc2b21bf2e14cc38555bc5c0a57ba3d28e7652a944893c5a7c6eebe3b356b531"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/trade.py",
+      "sha256": "33f49c2490225608f1143dfdebea74dee240fdae3d6ac55600896ca52698e75b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/triangle.json",
+      "sha256": "fac9f8dd3493887a418dfb1266eb861483a6616bba8889b5a97f26465b5eae3b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-midnight-review/triangle.py",
+      "sha256": "6c79fbe141da9a7d61d8769ea21081b1c30da557a34508b3a5dd28a382b2259f"
+    },
+    {
+      "path": "experiments/results/u31-07-width4/width4.json",
+      "sha256": "2cc4e4a51a98200fa0aeebe69eb88d80fbfd32f202c4ae5eadf54a94bf84e20c"
+    },
+    {
+      "path": "experiments/results/u31-08-three/three.json",
+      "sha256": "dcb7cfbeb3689948c20fe1daf40e60412f8fc8b541db38355f0d3d193c78acf4"
+    },
+    {
+      "path": "experiments/results/w31-01-trade/trade.json",
+      "sha256": "a077ddf52c01ca2488335352e2c2e6129bd282d9368792e0eb44ea4e4b819513"
+    },
+    {
+      "path": "experiments/results/w31-02-arms/arms.json",
+      "sha256": "a7e73af69e43c0336bf1b27d6a30f32745ee890a38794bd850d0e8bf93bca77d"
+    },
+    {
+      "path": "experiments/results/w31-03-packets/packets.json",
+      "sha256": "8ee1a496aa6122c84beb915f1ada1944bda4024bc6054cc217e9d6ff0aeaecb9"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "d9e188aaa4c1bd2a1dd54bcf6595a18b4c22f7befde40df89d616c9c46282cfd"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-dawn-review.md",
+      "sha256": "2abb0f32d85ebf5c675a806f15141ad76a51094ba696006e080edab56d954bd5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-07-width4.md",
+      "sha256": "8f778a62f60f5170fc1f2ca93b2ef905aae8fd044a42276e5bdc6fd651c6661b"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-08-three.md",
+      "sha256": "b26cc3d3f9d6a84004b291b5004b40474551415ba3f1fdb9736abf7a8a473471"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-W31-01-trade.md",
+      "sha256": "41f75c876d812d0668f61528d46fdecb48b94b424ee64c6d0c3ee3e7b799fa1d"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-W31-02-arms.md",
+      "sha256": "d21d0a2fddff200a49df08acb62846c729bc8533fd6df5c3d6c0e59079c86482"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-W31-03-packets.md",
+      "sha256": "768c6cbd6140439fb544c7e21028b0138c077ebd0b5f16dd8c2d41ab35630ee6"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-afternoon-review.md",
+      "sha256": "be73ea05d82953cdfc7fb6ca90e29b7393939e1103d0ea2b53c2b334376d76c5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-evening-review.md",
+      "sha256": "e67d1a1bd176343b451b417cbd977e82af2f41d3557fe5a975f2ea6863fbd013"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-noon-review.md",
+      "sha256": "c04acacafc8b51ece3abcf247b7c00fb5fc7ea3267c67b7aa99152cacff1fc2e"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-midnight-review.md",
+      "sha256": "381f2c9dfef29dc6732fd720d6387b8e6755faff6107a4b1958bbb7e3e40767b"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "6a5487ed54a08d17f942faca3c00dc0475e9c9a134599ed4fcd7170d4f5305fa"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "d579baca0c818df9283ea778ee91ab54e79c20c844dc66e5418030e4898f3bfc"
+    },
+    {
+      "path": "verifier/verify_certificate.py",
+      "sha256": "59104349a42e05c7c2a4e1c7b8086c9dc56c22b19737d7e66752cc3272abfa86"
+    },
+    {
+      "path": "verifier/verify_model.py",
+      "sha256": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 143,
+  "limits": "Necessity of cut counts for optimized model scores and the effect of alternative refutation groupings remain open.",
+  "local_pdf_sha256": "4f10f1533d045dd5ca1265d77e2e9970a6eb2c9bb070bbe1aedf7eb809ed1d97",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "42168eb64b6fe3f33fc29132c60dc1e2d34b58c2d4b243c9b7a502dbe549dccd"
+  },
+  "pages": 515,
+  "passed": true,
+  "previous_proof_blocks_preserved": 139,
+  "previous_published_version": 38,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "fb7f77d974171f573f81b7f16c1e8f2e616e9615",
+  "revised_subsections": [
+    "13.72 blank pair and forward reference",
+    "13.73 Preserving support counts across tree cuts"
+  ],
+  "total_proof_blocks": 146,
+  "visual_pages_inspected": [
+    1,
+    504,
+    505,
+    506,
+    507,
+    515
+  ]
+}

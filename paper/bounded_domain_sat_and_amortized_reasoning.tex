@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{0ec24b53}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9fca430d}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -29026,12 +29026,179 @@ with optional pins, singleton leaves and binary joins, the verified
 local tests distinguish all 25 nonempty pairs of interval fibres.
 The strict test suite leaves unresolved comparisons. These counts
 concern completed models. The two closures remain variable data.
-The binary image argument leaves open the three-valued refutation
-case and the necessity of the closures for actual attachments.
+Section~13.71 examines the necessity of these closures for
+actual attachments and the effect of a third abstract value.
 
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/0ec24b53/research/opus-results/2026-12-31-noon-review.md}{Proof and projection details.}
 \href{https://github.com/akmaier/OracleMachines/tree/0ec24b53/experiments/results/cnf-opus-dec31-noon-review}{Matching and score certificates.}
+
+\subsection{Exchanging two clauses hides a collective distinction}
+
+Do the two closures of Section~13.70 have to agree when all
+actual model attachments give the same responses? A difference
+in $C$ can be invisible. The matching test fixes the signed
+nonunit in each slot. Two nonunits with identical support can
+exchange slots when we minimize over trees. They can do so even
+if we keep the tree shape, every exposure and every signed table
+class. In this section a profile retains those observations and
+forgets the identity of the signed record in each slot.
+
+\begin{proposition}
+For every leaf cap $L\ge1$, join cap $d\ge2$ and either visibility
+rule there are two originals with the same signed nonunits on
+29 positions with different $C$ and equal $D$. They have equal
+unions of attainable profiles and equal sets of minimum counts
+under every pinned model attachment.
+\end{proposition}
+
+\begin{proof}
+Put $P=p_1\vee p_2\vee p_3$ and take
+\[
+ A=P\vee r,\qquad B=P\vee\neg r,\qquad J=P\vee r\vee w .
+\]
+Start with the three positive $p$ units and positive $r$. No
+other record mentions these four private variables. Other records
+can involve $w$. We can reverse one $p$ unit, or reverse $r$
+and exchange $A,B$, while retaining every table class. Choose
+the operation separately for each tree.
+
+For each clause go from its leaf to the first node with a $p$
+unit. If a node contains $J$ and $(r)$ but no $p$ unit, use $r$
+to satisfy $J$. Select a true $p$ at each of the first meetings
+of $A,B$. If instead a node contains $J$ and one of $A,B$ but
+no $p$ unit, both have the same first meeting with a $p$ unit.
+Select the same $p$ there and one more for the remaining clause.
+In either case reverse an unselected $p_i$. At any node containing
+that unit, each affected clause there has a retained true unit.
+For $J$ protected by $r$ this follows by nesting of nodes containing
+$J$. Process the retained units first. A contrary input gives
+conflict on both sides. Otherwise the satisfied clauses drop out
+and the sign flip on $p_i$ carries the remaining propagation table.
+At nodes without this unit keep the identity.
+
+In the remaining case reverse $r$ and exchange $A,B$. At nodes
+without $J$ this is exactly a flip of the $r$ coordinate. A node
+with $J$ but no $p$ unit contains none of $A,B,(r)$ and is
+unchanged. At any other node with $J$, a true $p$ unit satisfies
+all of the displayed clauses present. Process it and then use the
+$r$ flip. These changes apply internally to hidden coordinates
+too. Their restrictions to visible positions work on every partial
+input. They fix $w$ and all exterior variables. The slot supports
+stay the same, including in leaves with several records.
+
+To realize this choice on original formulas take four arms indexed
+by $i$, with separate $P_i,r_i,w_i$ and two additional positions
+$h_{i1},h_{i2}$ per arm. Use $A_i,B_i,J_i$ and
+\[
+ H_i=x\vee h_{i1}\vee h_{i2}\vee w_i .
+\]
+Require exactly one positive $w_i$ by their disjunction and the
+six negative binary pairs. Pin $p_{i1},p_{i2},h_{i1}$ positive
+on every arm. Pin $p_{13}$ negative, $r_2$ negative and $h_{32}$
+positive. Call this $G$. In $F$ additionally pin $w_4$ negative.
+Leave $x$ free.
+
+Write a triple $(p,r,h)$ on each arm for the two counts of
+positive units and the truth bit on $r$. Record the marked arm
+with true $w$ first and the other three as a multiset. The binary
+pairs locate the markers with fixed orientation. The width-five
+clauses locate their groups. Within each group $r$ is the only
+nonmarker occurring with both signs. The clause using $x$ and
+the marker identifies its $h$ pair. Arm permutations and the
+permutations within each group of like positions realize all
+identifications described by this key.
+
+At each boundary sign there are nine free bits for each allowed
+marker. We obtain 1,536 models on $F$ and 2,048 on $G$, yielding
+622 and 673 keys. The first three physical arms need distinct
+representatives with $p=2$, $r=0$ and $h=2$, respectively.
+A key in $G$ is absent from $F$ exactly when the marked triple
+is $(3,1,1)$. Otherwise exchange the marked arm in the fourth
+slot with one whose requirement it meets. For each of the 51
+extra keys the other three arms can already fill the three
+required slots.
+
+Fix a compatible pinned attachment. The local argument changes
+the extra key's marked triple to $(2,1,1)$ or $(3,0,1)$.
+Either belongs to $F$ with the other triples unchanged. This
+gives equality of the profile unions by inclusion and bounds
+the extra minimum below by the least minimum on $F$. For the
+other endpoint, $(3,1,2)$ belongs to $F$ and reaches the extra
+key by keeping the first $h$ unit to meet $H$ and reversing the
+other. This is a single fixed-slot transfer, so $D$ agrees.
+Since each model minimum is one or two the full sets of minima
+agree. Taking unions over compatible context completions gives
+the same statement for original model contexts.
+
+Finally match the marked arm's three $p$ positions separately to
+$A,B,J$. Markers and $r$ have both signs, and raising $h$ would
+reverse a unit false on $H$. None is an eligible change.
+The matching therefore prohibits every placement in $F$, so
+each extra key witnesses a difference of $C$.
+\end{proof}
+
+For $n\ge29$ put $k=\lfloor n/29\rfloor$ copies on successive
+hubs of a path rooted at $x$. Use positive binary edges, append
+$n-29k$ fresh positions to the path and pin all other path
+positions true. The rooted binary component fixes each hub.
+Its four clauses $H_i$ locate the copy. A matching in just one
+differing copy distinguishes the collective closures, while
+the exchange applies one copy at a time. This gives $2^k$
+different collective closures in a single model response class.
+At either sign the union has $673^k$ types, the intersection
+$622^k$ and the incidence count is $1295^k$. Two families
+with $a$ common $G$ choices share $622^{k-a}673^a$ types.
+Two type projections overlap on $2^{k-b}$ originals when
+together they require $G$ in $b$ coordinates. Proof tags still
+retain their boundary signs.
+
+\paragraph{The smallest endpoint comparison.}
+For singleton leaves and binary joins the two endpoints each
+suffice separately on one fixed nonunit core with one private
+variable. At a fixed boundary sign the only competition occurs
+for one binary clause true on the boundary. Orient units positive
+and use indices 1 for the boundary and 2 for the private position.
+In type order $(1,2),(1,-2)$ the context with just the boundary
+unit gives minima $(2,1)$. The opposite column $(1,2)$ is
+obtained locally with context clauses $(1,3,4),(1,-3,-4,-5,-6)$
+and strictly with $(1,3,4,5),(1,-6)$. Include all indicated
+context units. Reflect position 1 throughout to change its sign.
+These columns distinguish the three nonempty families by either
+endpoint alone. With zero or both compatible binary clauses the
+private flip already identifies the two marks.
+
+\begin{proposition}
+Let $C$ be a closure on a finite type universe with
+$C(\varnothing)=\varnothing$. Allow every function into a chain
+of at least three values satisfying the inequality in
+Section~13.70 whenever $t\in C(S)$ and $S\ne\varnothing$.
+The largest family with the same images as $B$ under these tests is
+\[
+ \{t:t\in C(B\cap C(\{t\}))\}.
+\]
+\end{proposition}
+\begin{proof}
+Every member of $C(\{t\})$ scores at least $f(t)$. The displayed
+condition forces equality at some such member of $B$. Conversely
+put $U=C(\{t\})$ and $V=C(B\cap U)$. If $t\notin V$, assign
+three increasing values outside $U$, on $U\setminus V$ and on
+$V$. The upper sets are closed, so all inequalities hold. The middle
+value occurs on $t$ and is absent from $B$.
+\end{proof}
+
+For matching, a nontrivial single transfer strictly decreases
+the number of nonunit occurrences agreeing with the units.
+Even the empty matching prevents a collective transfer to
+strictly higher counts. Thus the last proposition recovers
+every family in that abstract language. Realizing the tests for
+accepted refutations is a separate issue. The necessity of $D$
+for actual model attachments also remains open. Signed structures,
+placements and proof histories remain variable data.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/9fca430d/research/opus-results/2026-12-31-afternoon-review.md}{Exchange proof and coverage.}
+\href{https://github.com/akmaier/OracleMachines/tree/9fca430d/experiments/results/cnf-opus-dec31-afternoon-review}{Tree and endpoint certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

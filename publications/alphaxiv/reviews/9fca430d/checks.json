@@ -1,0 +1,335 @@
+{
+  "added_proof_blocks_since_v38": 2,
+  "added_subsections_since_v38": 1,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": [
+      "experiments/results/u31-01-closures/closures.json",
+      "experiments/results/u31-02-arms/arms.json",
+      "experiments/results/u31-03-products/products.json"
+    ],
+    "independent": {
+      "audit": {
+        "excluded": 422,
+        "partial_inputs": 617020,
+        "subsets": 102850,
+        "trees": 754
+      },
+      "binary_partial_inputs": 6608,
+      "exchange": {
+        "exchange": {
+          "blocks": 127,
+          "masks": {
+            "1": 132,
+            "10": 666,
+            "11": 1314,
+            "12": 666,
+            "13": 1314,
+            "14": 1314,
+            "15": 1134,
+            "2": 132,
+            "3": 639,
+            "4": 132,
+            "5": 639,
+            "6": 639,
+            "7": 882,
+            "8": 126,
+            "9": 666
+          },
+          "partial_inputs": 71490,
+          "swap_only": 126,
+          "trees": 10395
+        },
+        "per_sign": {
+          "ambient": 960,
+          "extra": 51,
+          "models": [
+            1536,
+            2048
+          ],
+          "restricted_C": [
+            622,
+            673
+          ],
+          "restricted_D": [
+            788,
+            788
+          ],
+          "types": [
+            622,
+            673
+          ]
+        }
+      },
+      "thresholds": {
+        "family_pairs": 272520,
+        "indistinguishable_pairs": 4025,
+        "systems": 2271,
+        "systems_separating_all": 1863,
+        "tests": 67701
+      }
+    },
+    "scope": "T31-05 survey vectors and separator minima plus U31-04 main tables. The auxiliary U31-04 wider search was superseded by explicit endpoint certificates."
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_g27_01_types.py",
+      "sha256": "52eeb29d967b782fcac48bb9003a92080ab99789daf75b75e440406b92adfd5d"
+    },
+    {
+      "path": "experiments/claude_k28_01_single.py",
+      "sha256": "c5ecb67a9eee634e609f77b117edecb536f6b299982c313330e9af4eaf9cfab9"
+    },
+    {
+      "path": "experiments/claude_k28_03_caps.py",
+      "sha256": "029910fbd11d1864d988bbb64b8ab45f3e38b1073f197a8e4fad4a43e88f1c56"
+    },
+    {
+      "path": "experiments/claude_l28_05_glue.py",
+      "sha256": "2bb6556e52c6c9e84bb73ece1a1951d4decbfdb9646393d70c76b05f126ad276"
+    },
+    {
+      "path": "experiments/claude_m29_06_sharp.py",
+      "sha256": "b0eeea8edbc469194dd346a9d1cd42cb6fc63f27d8a1ec3cc4af795f691ddd04"
+    },
+    {
+      "path": "experiments/claude_n29_01_families.py",
+      "sha256": "89887010ef9ed82205ca879b728bb9fac5bb39fa62a3a93a757236456698e5fe"
+    },
+    {
+      "path": "experiments/claude_n29_04_upper.py",
+      "sha256": "f2bbca9965aa0a789ce85b6435e3e442a7d93349ddce57b77881f7844343c013"
+    },
+    {
+      "path": "experiments/claude_n29_09_biip.py",
+      "sha256": "7fd3d60a3f726c65c4bfce1bd1e090e9d0a19eadde3387df2c776ba5d71e55b9"
+    },
+    {
+      "path": "experiments/claude_n29_10_counts.py",
+      "sha256": "72b7f65eaf9e831a68e0de4034017fa6e3169fa16a1478fa60916a08f4135521"
+    },
+    {
+      "path": "experiments/claude_n29_12_two.py",
+      "sha256": "6eff553f4f66a67b291706ae0b98d0a2c74d68309610cc3dd7912ed36063a62f"
+    },
+    {
+      "path": "experiments/claude_n29_14_overlap.py",
+      "sha256": "122c1b48cc5f4e70cb47a687bc8105f6355ed90c26e4c3670da0448442fa7e53"
+    },
+    {
+      "path": "experiments/claude_p30_03_edge.py",
+      "sha256": "1e9e8201071031d7935e5bc99bce30c24a15d5e8dde5ad926d071a5c1fcdf702"
+    },
+    {
+      "path": "experiments/claude_p30_27_pairs.py",
+      "sha256": "f378d2f62c4229d01b32edb6e92e718a096df215aec014c74e9753695578fc96"
+    },
+    {
+      "path": "experiments/claude_s31_02_ternary.py",
+      "sha256": "0cc2eaf0cf1a6bd0d1a2c8dbd5f6ec76c0e9c219e73d6b8dfbef6354cbac3f2f"
+    },
+    {
+      "path": "experiments/claude_t31_03_collective.py",
+      "sha256": "1759b49ea364f21b93184d9dfdf1edd9ccda701d89fb0afcf5e2b22ffabd4796"
+    },
+    {
+      "path": "experiments/claude_t31_05_layout.py",
+      "sha256": "ae20581d93ac48ca5c087ecd294a6c33c389e9a7ba4dfb1f7400ca425b6e7952"
+    },
+    {
+      "path": "experiments/claude_u31_01_closures.py",
+      "sha256": "997d0306d1d5b486e2d6995bfc20d0e065d8815aa9d918c75ee2c5e49d1517f9"
+    },
+    {
+      "path": "experiments/claude_u31_02_arms.py",
+      "sha256": "b34888d8c8cc5c5836fd3b920023e0d1a59528d079c0932847aa5a808d9c1204"
+    },
+    {
+      "path": "experiments/claude_u31_03_products.py",
+      "sha256": "63d6526a58cbba004d5cfa9fe36003a22e5b65a861331c4eaf59aed1247d5214"
+    },
+    {
+      "path": "experiments/claude_u31_04_detect.py",
+      "sha256": "0fe128a25aea4d7d18d40edc507b4daf1191e3a81fee2cf37867b18839e8954f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-context-review/context.py",
+      "sha256": "05b31e0fa4c1d470921bd0a5dcfe9972c5d203295bd44b0253b8be48190e2883"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-afternoon-review/responses.py",
+      "sha256": "5d76e9b9f8645d9456591cecd96310053323a0cba87d780b47a606461bf6835d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/spokes.py",
+      "sha256": "630f939309dbf9d38636c96871d3613c486a4d168974bb225c440fc73cf73011"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/squares.py",
+      "sha256": "caf65d259951a32ff1a434b984be950ba97bc908a56560bcaa37d801ffabe714"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-morning-review/contexts.py",
+      "sha256": "bcd06b431c57175202f4753bad1831d20b5187c2cfd07e434c6116d5721fb815"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec30-midnight-review/nested.py",
+      "sha256": "a696f56eeba2e8742f9d6f0e66a2b8b4ba43f86de78f8dc7ed1a5f8b5d6db871"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/audit.json",
+      "sha256": "675962cfff7a12c2d781a16caaecd7ca25c090f27d09288813de9173056e658c"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/audit.py",
+      "sha256": "3cfedde4eb88e9258889a7b2d414f83e1a658bb78d9247a10260168ffc8ff30b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/binary.json",
+      "sha256": "222e2ef890f29ba2a92168b10082849dd986c2b429c1a4d69b1b94d66f1fa67d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/binary.py",
+      "sha256": "23600e1b57fb688ecc479f2acd52ee0d35a053ee8289dc521821686a44699be7"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/exchange.json",
+      "sha256": "8460fa931ce0959f563f4202bbd657ab886eb0bb99298c646759dca111a6bd8b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/exchange.py",
+      "sha256": "a1f6ce7f0eb0340da544b45c252eb0d193313672d30709a1b9f538c0e0350819"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/thresholds.json",
+      "sha256": "1e5254f54a6be8c2912cc18c424365d1d706d4fc224a178ef01916394881316e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/thresholds.py",
+      "sha256": "5881ba371cd94f034cb979bda88406d28455fcd03126c2b08c05f1eeefb7aeab"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/columns.py",
+      "sha256": "cf3902bc9b10bd1f1ad9656dc7f4a066deff2c01d045b1c118820bcf5f771844"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-midnight-review/fibres.py",
+      "sha256": "24ede0616a1c97eb58c27efd2bd534b6ba9d2348648021acc05784eb91a6bdbb"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/audit.py",
+      "sha256": "c7d2f35b74ab29499843a1d4a4d8119e022cde3e954fad070d2d972e2a356f2a"
+    },
+    {
+      "path": "experiments/results/t31-05-layout/layout.json",
+      "sha256": "1be7d74789fcae2dd69da7ec4303c46d3630bdf414cc7f29c170632d7eeddd09"
+    },
+    {
+      "path": "experiments/results/u31-01-closures/closures.json",
+      "sha256": "35b11db00e9ed110c112e1139d1b472d5677400d192196f5564aaad1ac2188d9"
+    },
+    {
+      "path": "experiments/results/u31-02-arms/arms.json",
+      "sha256": "f9aebf1a460a40aed39b482d353ff2fcc0d1ac47a5388988b5c105e2ed64e5b1"
+    },
+    {
+      "path": "experiments/results/u31-03-products/products.json",
+      "sha256": "9f1d0c0c28a7811515b12076de137bffc85cf5b29f4751ea08db3f55bfdd0608"
+    },
+    {
+      "path": "experiments/results/u31-04-detect/detect.json",
+      "sha256": "94dbdcc23561b19d1c7ae6867cda9ab965ca7e74988b359df281d75e0a71f36f"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "bbdd3c5f847ba855e426b183b8fe4f30e4c12bb503bc8964ae85fc32028c7209"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-dawn-review.md",
+      "sha256": "2abb0f32d85ebf5c675a806f15141ad76a51094ba696006e080edab56d954bd5"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-morning-review.md",
+      "sha256": "5664a98750c81958aa8afcf451c584cbfdc724f4fd6eba6d97db8ada816023c1"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-noon-review.md",
+      "sha256": "89ed0136e87171532f3f16f451a3e9e3c1dd6f5394111fe8b46dc09f4523bbe9"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-T31-05-layout.md",
+      "sha256": "d274159d4590f020c0e2adff14be92e558df23fe762fe57e064210c8090ce766"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-01-closures.md",
+      "sha256": "6d892bd292378ce831be2079c85f705a77fc424b3f82a19a023b9712fe8d43f1"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-02-arms.md",
+      "sha256": "4279e9aacb1b0f271ac707c2644e296a245b40c21261f934bcb760a74c5862b1"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-03-products.md",
+      "sha256": "aeba0e7da95372fb757c5e1f231fa2854f82de29f40e2c2bea8cbc3ce6c30c6a"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-04-detect.md",
+      "sha256": "d5a61c826071f3dab65dbd1c5d011acdb6d2dd643e0751440ec1db7a2b2e90c9"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-afternoon-review.md",
+      "sha256": "be73ea05d82953cdfc7fb6ca90e29b7393939e1103d0ea2b53c2b334376d76c5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-morning-review.md",
+      "sha256": "4e28bcda9b930f72607085420e603c14072588444897833baf7e1a9307add027"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-noon-review.md",
+      "sha256": "c04acacafc8b51ece3abcf247b7c00fb5fc7ea3267c67b7aa99152cacff1fc2e"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "23f0f7aa49e37a1cfcff9a54e833059cefd4047de8c83375d2bf2e72ee7439db"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "c203c56809d7875fc6df7fe641642258f3e4b1d51f540d76a9b0fb0b35020a6f"
+    },
+    {
+      "path": "verifier/verify_certificate.py",
+      "sha256": "59104349a42e05c7c2a4e1c7b8086c9dc56c22b19737d7e66752cc3272abfa86"
+    },
+    {
+      "path": "verifier/verify_model.py",
+      "sha256": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 139,
+  "limits": "The collective closure need not agree. Necessity of the single-type downward closure and general refutation substitution remain open.",
+  "local_pdf_sha256": "a52dd4ce2012c344be763ffae30dfc036a3c924864b6d712236096e3725d9f41",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "c5fb799c5247cabaacf893321499555a09529417cd414091bce4f28eb5abb9d4"
+  },
+  "pages": 511,
+  "passed": true,
+  "previous_proof_blocks_preserved": 139,
+  "previous_published_version": 38,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "9fca430da3ecff81aef0b682fe71be8cf509b3ba",
+  "revised_subsections": [
+    "13.70 forward reference",
+    "13.71 Exchanging two clauses hides a collective distinction"
+  ],
+  "total_proof_blocks": 141,
+  "visual_pages_inspected": [
+    1,
+    501,
+    502,
+    503,
+    511
+  ]
+}

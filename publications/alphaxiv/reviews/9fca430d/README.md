@@ -1,0 +1,7 @@
+# December 31 afternoon manuscript check
+
+[Research checkpoint 9fca430d](https://github.com/akmaier/OracleMachines/commit/9fca430da3ecff81aef0b682fe71be8cf509b3ba) contains the [exchange proof](../../../../research/opus-results/2026-12-31-afternoon-review.md). Proposition 13.33 in [Section 13.71](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) shows that identical model responses can conceal different collective closures. The example uses 29 variables and admits products at every larger size. Proposition 13.34 characterizes the abstract three-value tests. Necessity of the downward closure for model responses and the interpretation of interior scores on actual refutations remain open.
+
+The [verification record](checks.json) covers 58 files. The [four checks](../../../../experiments/results/cnf-opus-dec31-afternoon-review/) reproduced twice, as did U31-01 through U31-03. The independent score replay checked 754 trees and 422 exclusions, including explicit strict witnesses for T31-05. The new one-private-variable endpoint certificates cover both signs. The wider negative search in U31-04 was superseded by those certificates.
+
+The 511-page draft keeps all 139 proof blocks from v38 and adds two. The final build reported no warnings or bad boxes. Pages 1, 501–503 and 511 were inspected visually. The [public PDF check](prior-publication-check.json) matched the [December 31 noon release](../../2026-12-31-v38/publication.json) byte for byte. This draft is for the next daily release.

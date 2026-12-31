@@ -1,5 +1,11 @@
 # External research watch
 
+## December 31, 2026 · 16:00 · Separating an abstract test from an actual observation
+
+[PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat](https://opengoat.com/pnp). On alphaXiv, [Kapre’s replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) checks three fixed statements. [Manoharan’s example](https://www.alphaxiv.org/abs/2612.sat-residual-compression-variable-ordering) distinguishes individual residuals from their disjunction under a fixed order. Here we separately checked the union of tree profiles and the set of individual minima. Only the second comparison needs the upper endpoint.
+
+[Torrente-Lujan’s December 28 outlook](https://arxiv.org/abs/2612.45167) discusses one-sided targets and amplification. [Danesh’s two-interval preprint](https://arxiv.org/abs/2611.10726) claims equivalence using separated test pairs under a subexponential width condition. These are methodological leads only. We did not rely on any claimed resolution of RH. Our [independent test](opus-results/2026-12-31-afternoon-review.md) gives a negative converse for a restricted test family. The abstract closed-set test separates the originals, yet no actual pinned model attachment sees that difference. Repetition on a rooted path amplifies the number of hidden distinctions.
+
 ## December 31, 2026 · Noon · Which tests distinguish a family?
 
 [PEqualNP](https://pequalnp.com/) continues to point to [OpenGoat](https://opengoat.com/pnp). [Kapre’s three replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) check fixed examples. [Manoharan’s alphaXiv preprint](https://www.alphaxiv.org/abs/2612.sat-residual-compression-variable-ordering) separately examines individual residuals and their disjunction. In our [four-arm example](opus-results/2026-12-31-noon-review.md), the distinction between individual and collective replacements survives the requirement that both families arise from actual original pin choices.

@@ -20,7 +20,7 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 
 | ID | Question | Deliverable | Status |
 |---|---|---|---|
-| S31-01 | Is the shared-column theorem sound? | Independently audit Sections 1–3. Include crossing external clause supports, multiple disjoint groups in one clause, tied meetings, a changed hidden unit and strict legality. Verify both old extrema, the products including tails and the scope of sharpness. | Ready |
+| S31-01 | Is the shared-column theorem sound? | Independently audit Sections 1–3. Include crossing external clause supports, multiple disjoint groups in one clause, tied meetings, a changed hidden unit and strict legality. Verify both old extrema, the products including tails and the scope of sharpness. | In progress · 2026-12-31 · base `9294172f3` · `experiments/claude_s31_01_shared.py` |
 | S31-02 | Is the single ternary classification exact? | Verify the new strict column with a separate exact decision at both signs. Recount all pin pairs, union and overlap. Does any context with fewer fresh positions or fewer nonunits give that strict cut? State the precise minimality domain. | Ready |
 | S31-03 | What happens for one clause with three private positions? | For singleton leaves and binary joins find actual pinned tests recovering each interval of counts, separately at each sign and visibility. Report unresolved pairs and whether singletons already differ. A timeout gives no lower bound. | Ready |
 | S31-04 | Can two identical columns in two clauses be distinguished? | Use the pair of clauses $x\vee P,\neg x\vee P$ from Section 2 for group sizes 2, 3 and 4. Determine which intervals actual tests distinguish. Prioritize counts one and two, incomparable in the enlarged order. | Ready |

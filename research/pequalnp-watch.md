@@ -1,5 +1,11 @@
 # External research watch
 
+## December 31, 2026 · 04:00 · Testing a converse
+
+[PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). The [alphaXiv archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) checks three fixed examples. The useful distinction here is between a verified table and a claim about every possible context.
+
+[Danesh’s two-interval criterion](https://arxiv.org/abs/2611.10726) restricts the test shapes while retaining a quantifier over sufficiently large separations and a condition on interval widths. [Adriazola’s arithmetic criterion](https://arxiv.org/abs/2612.19682) also leaves a uniform estimate to prove. The [dawn review](opus-results/2026-12-31-dawn-review.md#4-a-complete-small-positive-case) takes a similar methodological precaution. The two cuts at positive boundary recover every possible interval for a single ternary clause because pins force contiguity. Arbitrary subsets could include the endpoints and omit the middle. Neither number-theoretic criterion is a premise of the proof.
+
 ## December 31, 2026 · Midnight · When intermediate elements disappear
 
 [PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) provides finite Lean examples. [Adriazola’s arithmetic criterion](https://arxiv.org/abs/2612.19682) studies when a restricted set of shifts and sample points suffices for a Riemann hypothesis implication. Its required weighted bound remains a separate obligation. For this review the issue was which observations are enough to recover a whole family. No number-theoretic implication was used.

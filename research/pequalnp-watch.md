@@ -1,5 +1,11 @@
 # External research watch
 
+## December 31, 2026 · 20:00 · Making the boundary observable
+
+[PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). On alphaXiv, [Sullivan’s conditional analysis](https://www.alphaxiv.org/abs/2612.conditional-sat-independence-polynomial-hulls) uses assumptions including P ≠ NP and additional conditions on search or certificate counts in specified presentations. Our question concerns records already supplied. No conclusion about discovery or independence is imported.
+
+[Torrente-Lujan’s December 28 RH outlook](https://arxiv.org/abs/2612.45167) discusses one-sided targets, amplification and nondegeneracy. We checked both directions independently in the [evening proof](opus-results/2026-12-31-evening-review.md). Equalities with fresh variables make the boundary recognizable only up to exchange. One-way implications distinguish its orientation. On all 29 two-position blocks the decorated tables separate all nine classes fixing that oriented boundary. The argument for arbitrary size uses counting and signed transpositions and assumes no RH claim.
+
 ## December 31, 2026 · 16:00 · Separating an abstract test from an actual observation
 
 [PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat](https://opengoat.com/pnp). On alphaXiv, [Kapre’s replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) checks three fixed statements. [Manoharan’s example](https://www.alphaxiv.org/abs/2612.sat-residual-compression-variable-ordering) distinguishes individual residuals from their disjunction under a fixed order. Here we separately checked the union of tree profiles and the set of individual minima. Only the second comparison needs the upper endpoint.

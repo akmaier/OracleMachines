@@ -20,7 +20,7 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 
 | ID | Question | Deliverable | Status |
 |---|---|---|---|
-| W31-01 | Can the two private units always trade places as claimed? | Audit Section 1 on arbitrary tails. Check ties, hidden coordinates, the single global alignment and the node maps. Independently check the reverse separation, pin fibres and both signs. | Ready |
+| W31-01 | Can the two private units always trade places as claimed? | Audit Section 1 on arbitrary tails. Check ties, hidden coordinates, the single global alignment and the node maps. Independently check the reverse separation, pin fibres and both signs. | In progress · 2026-12-31 · base `ca3af3d87` · `experiments/claude_w31_01_trade.py` |
 | W31-02 | Are both old closures genuinely different? | Reconstruct the 22-position originals without relying on the keys. Verify all signed automorphisms, multiplicities and simultaneous matching obstructions. Check both endpoints for all extras and the products including isolated tails. | Ready |
 | W31-03 | Is the finite test necessary? | Audit the packet construction for unbounded core size. Prove or break the orbit and sign arguments with arbitrary forced variables, coincident classes and multiple packets. Check that projecting back preserves all partial inputs at once. | Ready |
 | W31-04 | Is the test sufficient? | Check the projection of arbitrary attached trees to a binary core, propagation across the boundary and loss of hidden positions under both visibility rules. Check composition. Isolate exactly which steps require the model units. | Ready |

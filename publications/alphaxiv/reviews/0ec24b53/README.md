@@ -1,0 +1,7 @@
+# December 31 noon manuscript check
+
+[Research checkpoint 0ec24b53](https://github.com/akmaier/OracleMachines/commit/0ec24b53c8db4b95a7f4f8038884369807b93a37) contains the [four-arm proof](../../../../research/opus-results/2026-12-31-noon-review.md). Proposition 13.31 in [Section 13.70](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) characterizes the image of a family under every binary test respecting collective transfer. Proposition 13.32 gives complete model families with different minimal types and equal responses against every attachment. The converse for actual attachments and the general refutation question remain open.
+
+The [verification record](checks.json) covers 59 files. The [checks](../../../../experiments/results/cnf-opus-dec31-noon-review/) reproduced twice, including 38,880 matching images, 127 explicit trees and 40 all-grouping exclusions. T31-03 and T31-04 and two earlier checks also reproduced twice. We independently verified the matching totals and alignment claims of T31-01 and T31-02 and all S31-03 test scores. The 509-page manuscript preserves all 137 proof blocks from the morning, including all 130 in v37. The final build had no warnings or bad boxes. Pages 1, 499–501 and 509 were inspected visually.
+
+The [previous release check](prior-publication-check.json) confirmed that [alphaXiv v37](https://www.alphaxiv.org/abs/2611.bounded-domain-sat-compiled-knowledge-amortized-reasoning) matched the December 30 archive before this revision.

@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{68d47a34}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{0ec24b53}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -28877,6 +28877,161 @@ refutations is a separate question.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/68d47a34/research/opus-results/2026-12-31-morning-review.md}{Matching proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/68d47a34/experiments/results/cnf-opus-dec31-morning-review}{Layout, product and script checks.}
+
+\subsection{Collective substitution between complete model families}
+
+Can an original formula conceal a minimal type even under the
+exact layout order of Section~13.69? The two-target example there
+used a selected collection. Here we obtain the effect with all
+models of two original CNFs on the same signed nonunits. The
+identity of the replacement type can depend on the layout.
+
+Fix the boundary sign, private support and signed nonunits.
+Write $t\to S$ when every layout of type $t$ under every compatible
+pinned attachment can be preserved by a placement of some member
+of $S$. Use the matching criterion of Section~13.69. Define
+\[
+ C(S)=\{t:t\to S\},\qquad
+ D(S)=\{t:\exists s\in S,\ s\to\{t\}\}.
+\]
+Thus $C$ measures coverage by the union of layouts and $D$ gives
+the downward closure in the single-type order. Both are extensive,
+monotone and idempotent. For idempotence of $C$, take the target
+layout supplied at the first replacement and apply the second
+replacement to that layout. Compose the alignments and table maps.
+For $D$, compose the two individual transfers.
+
+\begin{proposition}
+Two families have equal images under every function $f$ into
+$\{1,2\}$ satisfying
+\[
+ t\to S\quad\Longrightarrow\quad
+ f(t)\ge\min_{s\in S} f(s) \qquad(S\ne\varnothing)
+\]
+if and only if their $C$ and $D$ closures both agree. Their largest
+equivalent family in this abstract language is $C(S)\cap D(S)$.
+\end{proposition}
+
+\begin{proof}
+The least score on $S$ is the least on $C(S)$, and the greatest
+is the greatest on $D(S)$. These determine the binary image.
+Conversely, assigning 2 on $E$ and 1 elsewhere satisfies the
+implication exactly when $C(E)=E$. The only possible violation
+is a score-one source transferring into entirely score-two targets.
+If $t\in C(A)\setminus C(B)$, assign 2 on $C(B)$. Some member
+of $A$ scores 1, since $A\subseteq C(B)$ would imply $C(A)\subseteq
+C(B)$. If $t\in D(A)\setminus D(B)$, assign 2 on $C(\{t\})$.
+Some member of $A$ scores 2 and no member of $B$ does. Interchange
+the families as needed. Empty families are distinguished directly.
+The intersection in the statement contains $S$ and has the same
+two closures by monotonicity and idempotence. Every equivalent
+family is contained in it.
+\end{proof}
+
+Actual pinned minima satisfy the implication by transporting
+an optimal source tree and then allowing the target to regroup.
+Thus agreement of the closures suffices for all actual contexts.
+The converse for actual contexts requires a further argument.
+
+\begin{proposition}
+For every $n\ge25$, one model response class includes
+$2^{\lfloor n/25\rfloor}$ different sets of minimal single types
+on fixed signed nonunits of width at most nine. The construction
+works for every fixed cap pair and both visibility rules.
+\end{proposition}
+
+\begin{proof}
+At a hub $x$ take four interchangeable arms. Each arm $i$ has two
+private pairs $Q_i,R_i$ and two marker variables $u_i,v_i$.
+Use the global clause and the four arm clauses
+\[
+ x\vee\bigvee_i\bigvee Q_i,\qquad
+ \bigvee Q_i\vee\bigvee R_i\vee u_i\vee\neg v_i
+ \quad (1\le i\le4).
+\]
+Require exactly one true marker in each of the two columns
+$u,v$ by a positive clause and pairwise negative binaries. Add
+$\neg u_i\vee\neg v_i$ on each arm. The two marked arms have
+roles $U$ and $V$ and two arms are blank.
+
+Pin the first position of every pair true, the second position
+of $Q_1$ false and the second position of $R_2$ true. This gives
+$G$. For $F$ additionally pin both markers of arm 3 false. At
+each sign of $x$ there are six free pair bits and respectively
+12 or 6 ordered placements of the markers. Thus $G$ has 768
+marked assignments and $F$ has 384.
+
+Record the counts $(q,r)$ of true positions in the two pairs
+on $U$, on $V$ and on the two blanks in sorted order. The
+width-nine clause identifies the $Q$ positions other than the
+fixed hub. The width-six clauses identify the arms and their
+single-occurrence positions give the $R$ pairs. The two positive
+width-four clauses fix marker orientations. Their signs inside
+arm clauses distinguish the two roles. Permuting arms and
+exchanging members of each pair realizes all identifications
+with the same key after completion.
+
+Call a role with $q=1$ eligible for physical arm 1 and one
+with $r=2$ eligible for arm 2. In $G$ choose distinct eligible
+roles for these arms. In $F$ at least one choice must be marked,
+leaving a blank for arm 3. Of the 160 keys, 134 qualify for $G$
+and 130 for $F$. In each extra key both marked arms have state
+$(2,1)$. Writing $qr$ for a state, the two blanks have states
+\[
+ (11,12),\qquad(11,22),\qquad(12,12),\qquad(12,22).
+\]
+
+Fix any extra type $t$. Reducing $q$ from 2 to 1 on either marked
+arm gives a type in $F$. The four true $Q$ units on those arms
+touch only three clauses. Every matching leaves one of the four
+available. Thus $t\to F$, identifying each formula with its
+fibre. No individual target in $F$ suffices. The markers have
+mixed signs and cannot change in an eligible reversal. A marked
+$r$ cannot increase. Hence any fixed target that could work must
+lower $q$ on a prescribed marked arm. Match both positions of
+that pair to the global clause and its arm clause to block all
+placements of that target.
+
+For the other direction of the score comparison, keep all $q$
+and raise all $r$ to 2. This gives a type in $F$ reaching $t$
+individually, since each $R$ pair touches just one clause.
+Consequently both closures agree. No model attachment distinguishes
+the two originals, even after taking unions over all compatible
+completions.
+
+The extra key with blank states $(11,22)$ is minimal in $G$.
+Only the second blank has $r=2$, so that count must stay. Neither
+marked $q$ can drop in a single-type transfer. Lowering $q$ on
+the second blank can likewise be blocked by matching both of its
+positions. Thus the minimal sets differ.
+
+For $k=\lfloor n/25\rfloor$ copies take a positive binary path
+on the hubs with $n-25k$ extra tail positions. Pin the path true
+except at its named first hub. The binary component of that hub
+fixes the order. The marker binaries are separate. Single transfers
+factor over copies by restricting a matching to one component or
+combining avoiding choices independently. Thus the minimal sets
+are Cartesian products. Replace one copy at a time for equality
+of responses. Per sign, the union of types has size $134^k$,
+the common intersection $130^k$ and the incidence count $264^k$.
+Two families with $j$ common $G$ copies intersect in
+$134^j130^{k-j}$ types.
+\end{proof}
+
+\paragraph{Checks and remaining scope.}
+The finite verification finds 28 versus 30 minimal types and eight
+common maximal types. It compares 38,880 matched multiplicity
+patterns over the 160 keys. Separately, for one width-four clause
+with optional pins, singleton leaves and binary joins, the verified
+local tests distinguish all 25 nonempty pairs of interval fibres.
+The strict test suite leaves unresolved comparisons. These counts
+concern completed models. The two closures remain variable data.
+The binary image argument leaves open the three-valued refutation
+case and the necessity of the closures for actual attachments.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/0ec24b53/research/opus-results/2026-12-31-noon-review.md}{Proof and projection details.}
+\href{https://github.com/akmaier/OracleMachines/tree/0ec24b53/experiments/results/cnf-opus-dec31-noon-review}{Matching and score certificates.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

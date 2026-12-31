@@ -1,5 +1,11 @@
 # External research watch
 
+## December 31, 2026 · 08:00 · Individual and collective transfer
+
+[PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat](https://opengoat.com/pnp). [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) remains a finite check. A closer methodological parallel is [Manoharan’s residual-compression preprint](https://www.alphaxiv.org/abs/2612.sat-residual-compression-variable-ordering), which distinguishes properties of separate residuals from properties of their disjunction. Our [matching example](opus-results/2026-12-31-morning-review.md#1-exact-criterion-for-preserving-every-layout) independently separates coverage by two target types together from coverage by either alone. Realizability as a complete family of an original is another question.
+
+[Doukali’s revised restricted primorial criteria](https://arxiv.org/abs/2612.05104) compare restricted and unrestricted quantities through an explicit correction for finitely many excluded factors. The useful check here was to account for every position excluded from the matching. Each such position has a false occurrence that can be used in a separate branch of the same obstruction. The argument uses no number-theoretic assumption.
+
 ## December 31, 2026 · 04:00 · Testing a converse
 
 [PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). The [alphaXiv archive replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) checks three fixed examples. The useful distinction here is between a verified table and a claim about every possible context.

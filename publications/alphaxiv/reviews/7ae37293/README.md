@@ -1,0 +1,7 @@
+# December 31 dawn manuscript check
+
+[Research checkpoint 7ae37293](https://github.com/akmaier/OracleMachines/commit/7ae37293601175f2f48a115fad4a4d901180d21c) contains the [shared-column proof](../../../../research/opus-results/2026-12-31-dawn-review.md). Proposition 13.28 in [Section 13.68](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) shows that even different extremal descriptions under the single-occurrence rule can give the same responses to every model attachment. For one ternary clause with optional pins, binary joins and singleton leaves, both visibility rules give exactly 14 satisfiable response classes. The need to preserve extrema under the enlarged rule and the general refutation question remain open.
+
+The [verification record](checks.json) covers 53 files. Seven submitted outputs reproduced twice. The [independent checks](../../../../experiments/results/cnf-opus-dec31-dawn-review/) reproduced twice, including 24 explicit trees and the abstract cuts for R31-04, 588,584 partial table inputs for the shared positions and 82,432 RUP extensions. The 505-page draft preserves all 134 proof blocks from the midnight draft, including all 130 in v37. The final build had no warnings or bad boxes. Pages 1, 496, 497 and 505 were inspected visually.
+
+The [live check](prior-publication-check.json) confirmed that [alphaXiv v37](https://www.alphaxiv.org/abs/2611.bounded-domain-sat-compiled-knowledge-amortized-reasoning) matches the December 30 archive byte for byte. This draft is for the December 31 noon review.

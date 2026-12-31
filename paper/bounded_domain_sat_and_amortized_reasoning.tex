@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{ef130230}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{7ae37293}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -28548,8 +28548,8 @@ of answers. This uses order convexity as in the
 comparison of sets}. For arbitrary increasing binary tests the
 description is also necessary. Indicators of principal upper
 sets and complements of principal lower sets determine both
-closures. Which distinctions actual attachments can realize
-remains open.
+closures. The next subsection shows that actual attachments
+can miss a distinction between these closures.
 
 The signed structure, wiring and lists of extremal marks remain
 variable data. The verdict and spectrum partition of completed
@@ -28569,6 +28569,152 @@ The proof above supplies the unrestricted quantifiers.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/ef130230/research/opus-results/2026-12-31-midnight-review.md}{Proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/ef130230/experiments/results/cnf-opus-dec31-midnight-review}{Transport, overlap and control checks.}
+
+\subsection{Which extremal types can an attachment distinguish?}
+
+Fix the signed nonunits and the named position $x$. Generate the
+order in Section~13.67 by signed private isomorphisms and lowering
+a positive count to another positive count on positions occurring
+in just one nonunit. Even keeping only its minimal and maximal
+types can preserve more information than the observations require.
+
+\begin{proposition}
+For every $n\ge9$ there are $2^{\lfloor n/9\rfloor}$ connected
+originals with the same signed nonunits of width at most five,
+distinct sets of minimal types and distinct sets of maximal
+types in this order at each sign of $x$. Their responses to
+every model attachment agree, for any fixed $L\ge1,D\ge2$ under
+either visibility rule.
+\end{proposition}
+
+\begin{proof}
+Suppose the private positions in $P$ occur together in exactly
+the same $t\ge1$ nonunits and have constant signs across these
+occurrences. Orient them positive. For a supplied completion with
+$c$ positive units on $P$ and any compatible completed context,
+we claim that
+\[
+             \min(c,t)\le d\le c
+             \quad\Longrightarrow\quad b_d\le b_c .
+\]
+Here all other units are fixed. The claim is immediate for $d=c$.
+Otherwise, fix an arbitrary tree with its exposures. For each of
+the $t$ clauses take the first block on its path from leaf to root
+containing a positive unit in $P$. Retain one such unit at each
+meeting. At most $t$ units have been retained. Supplement them to
+$d$ and reverse the other positive units in $P$. Permutation
+within $P$ realizes any desired placement at count $d$.
+
+At any node containing a reversed unit every affected clause in
+that block has already met a retained satisfying unit. Process
+those retained units first. Inconsistent inputs give conflict.
+Otherwise discard the satisfied clauses for propagation while
+keeping the coordinates. Only units can still use $P$. Flip the
+reversed units present inside the node, including hidden ones in
+the internal calculation. On exposed coordinates this gives one
+signed bijection carrying the entire table for all partial inputs.
+Use the identity at nodes without a reversed unit inside. The
+grouping, shared positions and exposure inclusions are unchanged.
+This transports every tree with its score, so taking an optimal
+source tree proves the claim. The retained units can depend on
+the chosen tree.
+
+Take two disjoint sets $P,Q$ of four private positions each.
+For each $H\in\{P,Q\}$ use both $x\vee\bigvee H$ and
+$\neg x\vee\bigvee H$. Leave $x$ free. In the following table
+a star means a free position, and $ij$ denotes the two private
+true counts sorted in increasing order.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Original & Pins on $P$ & Pins on $Q$ & Types at either sign\\
+\midrule
+$F$ & $++{*}{*}$ & $+++- $ & $23,33,34$\\
+$G$ & $++-{*}$ & $+++{*}$ & $23,24,33,34$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each original has four marked assignments per sign. Signed
+isomorphisms preserve the numbers of agreements of clause
+literals with their units on the two supports, up to exchange.
+All permutations within the groups and their exchange are
+available. Thus these are exactly the types. Each private
+position occurs twice, so every type is extremal in the
+single-occurrence order. For any compatible pinned completion
+the claim with $t=2$ gives
+\[
+ b_{23}\le b_{24}\le b_{34},\qquad
+ b_{23}\le b_{33}\le b_{34}.
+\]
+Both fibres contain both endpoints. Equal endpoint values force
+a constant column. Unequal endpoint values already supply both
+possible model scores. Taking unions over compatible completions
+proves equality for every attachment.
+
+Put $r=\lfloor n/9\rfloor$ copies on distinct hubs starting at
+$x$, joined by a path of positive binary clauses. Continue the
+path with $n-9r$ extra positions and pin every path position
+except $x$ true. The named end fixes the order of the hubs. A
+tail endpoint occurring once is alone among such positions in
+its edge, so no strict lowering is available there. At either
+sign, the product fibres have $4^r$ types in their union, $3^r$
+in their common intersection and $7^r$ incidences. Two intersect
+in $4^j3^{r-j}$ types if both choose $G$ at exactly $j$ common
+hubs. Each of the $2^r$ choices gives a different fibre with the
+same lower and upper vectors for the enlarged order. Applying
+the claim successively proves the assertion.
+\end{proof}
+
+\paragraph{A converse for a single ternary clause.}
+Fix $(x\vee a\vee b)$ with optional consistent unit pins,
+singleton leaves and binary joins. At a fixed sign of $x$ the
+attainable numbers of true private literals form an interval,
+possibly empty. Remove zero when $x$ is false. Use the boundary
+unit and positive units for all fresh positions. The following
+tests separate every pair of different intervals under each
+visibility rule.
+\begin{center}
+\begin{tabular}{cllccc}
+\toprule
+Sign & Extra nonunits & Visibility & $0$ & $1$ & $2$\\
+\midrule
+$-$ & none & both & --- & 1 & 2\\
+$+$ & none & both & 1 & 2 & 2\\
+$+$ & $\neg x\vee z$ & local & 1 & 1 & 2\\
+$+$ & $\neg v\vee w,\ \neg x\vee u\vee v$ & strict & 1 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the positive sign the two cuts determine both ends of a
+nonempty interval. The negative sign needs one cut. Equal
+intervals suffice by signed private renaming. Among the 27 pin
+choices the 26 satisfiable originals therefore give exactly 14
+response classes. Their 56 labelled assignments realize five
+signed types. Among the 14 pairs of sign fibres, 55 of the 91
+unordered comparisons have a nonempty intersection of marked
+types. The certificates below give the explicit upper trees and
+exclude score one by incompatible counts of satisfying total
+inputs or empty-input forces over every binary split and legal
+exposure.
+
+\paragraph{Scope.}
+The single-occurrence order can now be enlarged by the
+shared-position rule. Keeping extrema still suffices for
+two-valued model observations. Necessity for the enlarged
+order remains open. The signed structure, wiring and lists
+of retained types are variable data. On the refutation side
+one restricted substitution is immediate. Add the four
+nonunits above and fix all eight private units as premises,
+at least two true per group. An addition-only RUP script on
+outside variables passes exactly when it passes on the outside
+premises alone. At each check the private units remove all four
+clauses before propagation on the outside. A derived line using
+a private position can detect its reversal. This leaves the
+all-script question open.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/7ae37293/research/opus-results/2026-12-31-dawn-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/7ae37293/experiments/results/cnf-opus-dec31-dawn-review}{Tree certificates and overlap checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

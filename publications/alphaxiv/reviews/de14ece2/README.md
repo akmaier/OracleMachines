@@ -1,0 +1,7 @@
+# December 31 evening manuscript check
+
+[Research checkpoint de14ece2](https://github.com/akmaier/OracleMachines/commit/de14ece27ca8994ff199c2a7e1bc905c5162c3c8) contains the [private unit exchange and finite profile test](../../../../research/opus-results/2026-12-31-evening-review.md). In [Section 13.72](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) Proposition 13.35 transports a single type, Proposition 13.36 gives two original CNFs with different fixed-slot closures and identical responses, and Proposition 13.37 gives the finite test. Necessity of the enlarged closures after optimizing over trees remains open. The argument requires the units of supplied models.
+
+The [verification record](checks.json) covers 50 evidence files. The [three checks](../../../../experiments/results/cnf-opus-dec31-evening-review/) reproduced twice. Independent score checks reproduced U31-05 and U31-06 and covered 653 trees and 449 exclusions. The afternoon endpoint certificates were replayed as well. The one-variable inequality conjecture fails outside the restricted comparison suite.
+
+The 513-page draft retains all 141 proof blocks of the afternoon draft and adds three. The final build reported no warnings or bad boxes. Pages 1, 503–505 and 513 were inspected visually. The [public PDF check](prior-publication-check.json) matched the [December 31 noon release](../../2026-12-31-v38/publication.json) byte for byte. This draft is for the next daily release.

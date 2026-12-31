@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{9fca430d}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{de14ece2}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -29192,13 +29192,209 @@ the number of nonunit occurrences agreeing with the units.
 Even the empty matching prevents a collective transfer to
 strictly higher counts. Thus the last proposition recovers
 every family in that abstract language. Realizing the tests for
-accepted refutations is a separate issue. The necessity of $D$
-for actual model attachments also remains open. Signed structures,
+accepted refutations is a separate issue. Section~13.72 settles
+the question for $D$ on model attachments. Signed structures,
 placements and proof histories remain variable data.
 
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/9fca430d/research/opus-results/2026-12-31-afternoon-review.md}{Exchange proof and coverage.}
 \href{https://github.com/akmaier/OracleMachines/tree/9fca430d/experiments/results/cnf-opus-dec31-afternoon-review}{Tree and endpoint certificates.}
+
+\subsection{Exchanging private units hides both closure differences}
+
+The downward closure $D$ in Section~13.70 can also vary without
+affecting any model response. This remains true when every
+nonunit has a different support. The distinction concerns the
+placement of the units themselves.
+
+Fix a sign at the named boundary $x$. Write $t\Rightarrow E$
+if for every compatible pinned model attachment and every layout
+of the completed type $t$ we can place a member of $E$ on the
+same tree as follows. Keep the exterior slots fixed, counting
+the merged $x$ unit in the core. Under one unsigned private
+bijection fixing $x$, preserve the support in each slot and all
+exposure masks. Preserve the signed table class at each node.
+The placement can depend on the layout, and each node may use a
+different signed map, common to all its partial inputs. All
+signed records together must give a genuine target completion.
+This profile transfer composes and implies the same minimum
+inequality as in Section~13.70.
+
+\begin{proposition}
+Suppose the only nonunits involving $a,b,p$ are
+\[
+ A=a\vee b\vee p\vee R,\qquad
+ B=a\vee b\vee\neg p\vee S
+\]
+with arbitrary tails away from those positions. With all three
+units positive the source transfers by $\Rightarrow$ to the one
+type obtained by reversing either common unit.
+\end{proposition}
+\begin{proof}
+At the first node above or at the leaf of $B$ containing a common
+unit, call one such unit $a$. If $A$ first meets the three units
+at a node containing $a$ or $p$, reverse $b$ in place. Whenever
+the $b$ unit occurs with an affected row, a retained true unit
+there satisfies that row. Propagate it first. Either both inputs
+conflict or the row can be ignored with its coordinates retained.
+Flip $b$ precisely at nodes containing its unit.
+
+Otherwise $A$ meets $b$ alone first. Whenever $A$ occurs with
+the $p$ unit, the $b$ unit is present. Whenever $B$ occurs
+without the $a$ unit, neither the $b$ unit nor $A$ is present.
+Indeed, two rows together before either common unit would have
+the same first common-unit meeting.
+
+Put the positive $p$ unit in the $b$ slot and the negative $b$
+unit in the $p$ slot. Align the target by interchanging $b,p$.
+Then $A$ is unchanged, $B$ becomes $a\vee\neg b\vee p\vee S$
+and the aligned units are $a,b,\neg p$. With $B$ but no $a$
+unit, flip $b,p$. With both $B$ and the $a$ unit, propagate $a$
+first and flip $p$ if its unit is present. Without $B$ the
+same conditional flip works since $A$ is protected by $b$ when
+the $p$ unit is present. All maps fix the tails and work on
+hidden as well as exposed units. The symmetry of $a,b$ makes
+the target type independent of the tree.
+\end{proof}
+
+\begin{proposition}
+For every pair of caps and either visibility rule, two originals
+on 22 positions with distinct nonunit supports have different
+$C$ and different $D$, yet equal unions of profiles and equal
+spectra under all pinned model attachments, separately per sign.
+\end{proposition}
+\begin{proof}
+Use three arms $(a_i,b_i,p_i,c_i,d_i,q_i,w_i)$ and one $x$.
+Force exactly one marker $w_i$ true by a positive ternary and
+the three negative pairs. Suppressing indices, each arm has
+the four disjunctions
+\[
+ (a,b,p,w),\quad (a,b,-p),\quad
+ (c,d,q,w,x),\quad (c,d,-q,x).
+\]
+Pin $a,c,p,q$ positively in each arm, also $b_1$ positively and
+$d_2$ negatively. Call this $G$. For $F$ add $\neg w_3$.
+For either sign of $x$ there are four free bits after the marker
+choice, hence 32 models of $F$ and 48 of $G$.
+
+An arm state counts the true positions in $(a,b)$ and in
+$(c,d)$, each count one or two. A type records the marked
+state and the unordered pair of blank states. The binary
+triangle fixes markers with their signs. The rows incident
+with each marker distinguish its two groups by width. Opposite
+occurrences identify the mixed position in each group. Conversely
+arm permutations and swaps within common pairs realize all
+equal keys.
+
+Among the 40 keys, $G$ requires distinct representatives for
+first count two and second count one. In $F$ the marked arm
+must serve one of those roles. A marked arm satisfying either
+condition can take the corresponding representative's place.
+Counting gives 23 types in $F$ and 27 in $G$. The four extras
+have marked state $(1,2)$ and feasible blank pairs. In two-digit
+notation these pairs are
+\[
+ \{11,21\},\quad\{21,12\},\quad\{21,21\},\quad\{21,22\}.
+\]
+Keeping the blanks, let $u,v$ have marked states $(2,2),(1,1)$
+respectively. Both belong to $F$. For the extra $t$, the two
+applications of the preceding proposition give
+\[
+ u\Rightarrow\{t\},\qquad t\Rightarrow\{v\},
+ \qquad b_u(K)\ge b_t(K)\ge b_v(K).
+\]
+The two possible scores leave no new value between the endpoints.
+The second transfer preserves every profile of $t$ in $F$.
+The reverse inclusions follow from inclusion of completions.
+
+For the original fixed-slot test, match every true common
+position to a distinct row in its own group. All other private
+positions have mixed signs or false common units. This single
+matching allows only unchanged placements. Consequently each
+old closure restricted to the box recovers the family itself.
+\end{proof}
+
+Link $k=\lfloor n/22\rfloor$ copies for $n\ge22$ by a path of
+positive binary clauses on the hubs starting at $x$. Pin later
+hubs and the remaining isolated positions true. The rooted
+path fixes copy order and the width-five rows locate the arms.
+Thus there are $2^k$ distinct closures of each old kind in one
+response class. Per sign the type union has size $27^k$, the
+common intersection $23^k$ and the incidence count $50^k$.
+Two originals both choosing $G$ at exactly $h$ common positions
+share $27^h23^{k-h}$ types. The corresponding labelled model
+counts replace 27 and 23 by 48 and 32. The projected classes
+overlap even though each completed model has a unique key.
+
+\begin{proposition}
+On a fixed finite core, $t\Rightarrow E$ holds exactly when
+every binary tree on the individual core slots admits one
+support-preserving placement from $E$ whose full tables agree
+at all nodes, including the root, under signed maps fixing $x$
+positively wherever present.
+\end{proposition}
+\begin{proof}
+For sufficiency, remove exterior slots, contract unary chains
+and refine tied leaves and larger joins to binary trees. Every
+old nonempty core subset at a node persists. Take the single
+placement given by the test. At each old node extend its core
+map by identity outside. Full propagation on the union alternates
+the two closures exchanging forces at $x$ until conflict or
+stability. Each step is forced and a stable result is closed
+under all rows. Thus the extended map preserves the full table.
+
+Each hidden position has its model unit inside the node, since
+otherwise the position would also occur outside. Positions
+forced on empty input can exchange under signed transpositions
+matching their forced values, by propagating those values first.
+Compose with target transpositions to map the hidden set to the
+prescribed hidden set. Leave hidden inputs unset and discard
+hidden outputs. The masks still satisfy the same visibility rule.
+
+For necessity fix one test tree, orient $x$ true and let $n$
+count the core positions. At each leaf touching $x$ add a
+separate packet of $2n$ fresh clones $z$ with both clauses for
+$z\leftrightarrow x$ and $n$ guards $y$ with $\neg x\vee y$.
+Expand that leaf by binary joins with the packet clauses.
+All fresh positive units go in a separate sibling tree joined
+to the expansion at a final empty-mask root. Expose full supports
+inside both subtrees. This is a legal strict pinned test.
+
+Consider an original node with $k\ge1$ packets in its expansion.
+The $2kn$ clones and $x$ freely exchange in the full table.
+Assigning any one propagates to all, and when all are unset
+they can be forced only together. Guards also permute freely.
+Some clone maps to a clone since $2kn>kn+n-1$. By exchanges
+on both sides send $x$ to $x$. Its sign is fixed because the
+true singleton succeeds and forces at least $3kn$ fresh outputs.
+The false singleton conflicts or forces at most $2kn+n-1$,
+leaving guards free.
+
+Every clone image exchanges with $x$ by a signed transposition,
+by conjugating the source symmetry. So does every actual clone.
+Conjugating one such exchange by another gives a signed exchange
+of their two other positions fixing $x$. Thus we can align the
+clone sets. Some guard now maps to a guard since $kn>n-1$.
+Use that common position for the same argument to align guards.
+Leaving all fresh inputs unset and dropping fresh outputs
+recovers the rooted core tables, since the packet then sends
+no new force back to $x$. Nodes without $x$ have no packet.
+The placement has stayed fixed throughout.
+\end{proof}
+
+This finite test describes preservation of every profile.
+With $\Rightarrow$ in the two closure definitions, equality
+of both enlarged closures suffices for identical model spectra.
+Whether it is necessary after minimizing over all groupings
+remains open. A prescribed test tree need never be optimal.
+Placements, supports, masks and proof histories remain variable
+data. The hidden-position argument uses the supplied model
+units and gives no corresponding transfer for arbitrary
+refutations.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/de14ece2/research/opus-results/2026-12-31-evening-review.md}{Proof and exact order on the 40 keys.}
+\href{https://github.com/akmaier/OracleMachines/tree/de14ece2/experiments/results/cnf-opus-dec31-evening-review}{Unit, boundary and comparison checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

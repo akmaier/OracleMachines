@@ -1,0 +1,490 @@
+{
+  "added_proof_blocks_since_v38": 5,
+  "added_subsections_since_v38": 2,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": [
+      "experiments/results/u31-05-greatest/greatest.json",
+      "experiments/results/u31-06-incomparable/incomparable.json"
+    ],
+    "independent": {
+      "boundary": {
+        "1": {
+          "blocks": 1,
+          "marked_invariants": 1,
+          "missed_pairs": 0,
+          "partial_inputs": 81,
+          "rooted": 1,
+          "unrooted": 1
+        },
+        "2": {
+          "blocks": 29,
+          "marked_invariants": 9,
+          "missed_pairs": 12,
+          "partial_inputs": 190269,
+          "rooted": 9,
+          "unrooted": 6
+        }
+      },
+      "replay": {
+        "excluded": 449,
+        "partial_inputs": 322655,
+        "subsets": 63367,
+        "trees": 653
+      },
+      "units": {
+        "exchange": [
+          {
+            "blocks": 31,
+            "masks": {
+              "1": 11,
+              "10": 19,
+              "13": 5,
+              "14": 5,
+              "15": 14,
+              "2": 11,
+              "3": 11,
+              "4": 5,
+              "5": 19,
+              "8": 5
+            },
+            "need_swap": 10,
+            "partial_inputs": 4788,
+            "trees": 105
+          },
+          {
+            "blocks": 31,
+            "masks": {
+              "1": 11,
+              "10": 19,
+              "13": 5,
+              "14": 5,
+              "15": 14,
+              "2": 11,
+              "3": 11,
+              "4": 5,
+              "5": 19,
+              "8": 5
+            },
+            "need_swap": 10,
+            "partial_inputs": 13860,
+            "trees": 105
+          }
+        ],
+        "per_sign": {
+          "ambient": 40,
+          "extra": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ]
+          ],
+          "models": [
+            32,
+            48
+          ],
+          "product_copies": 3,
+          "relaxed_box_closures": [
+            34,
+            34
+          ],
+          "relaxed_order_pairs": 387,
+          "types": [
+            23,
+            27
+          ]
+        },
+        "pins": {
+          "fibres": {
+            "()": 3,
+            "(1, 2)": 9,
+            "(1,)": 12,
+            "(2,)": 3
+          },
+          "models": 6,
+          "pairs_sharing_type": 240,
+          "types": {
+            "1": 32,
+            "2": 16
+          }
+        },
+        "reversed_control": {
+          "4": [
+            5,
+            8,
+            8,
+            6,
+            7
+          ],
+          "5": [
+            13,
+            16,
+            16,
+            14,
+            15
+          ]
+        },
+        "separator": {
+          "local_exclusion_high": {
+            "root_states": 0,
+            "subsets": 255,
+            "viable": 28
+          },
+          "partial_inputs": 757,
+          "rows": [
+            [
+              -1,
+              2,
+              3,
+              4
+            ],
+            [
+              -1,
+              2,
+              3,
+              -4
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              -3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              -1,
+              5
+            ]
+          ],
+          "strict_tree": [
+            [
+              [
+                [
+                  [
+                    [
+                      [
+                        8,
+                        6,
+                        "145"
+                      ],
+                      2,
+                      "12345"
+                    ],
+                    1,
+                    "12345"
+                  ],
+                  3,
+                  "235"
+                ],
+                7,
+                "235"
+              ],
+              5,
+              "2"
+            ],
+            4,
+            ""
+          ]
+        }
+      }
+    },
+    "scope": "U31-05 and U31-06 with independent score checks, including wider comparisons. Rechecked the afternoon sign and visibility certificates."
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_g27_01_types.py",
+      "sha256": "52eeb29d967b782fcac48bb9003a92080ab99789daf75b75e440406b92adfd5d"
+    },
+    {
+      "path": "experiments/claude_k28_01_single.py",
+      "sha256": "c5ecb67a9eee634e609f77b117edecb536f6b299982c313330e9af4eaf9cfab9"
+    },
+    {
+      "path": "experiments/claude_k28_03_caps.py",
+      "sha256": "029910fbd11d1864d988bbb64b8ab45f3e38b1073f197a8e4fad4a43e88f1c56"
+    },
+    {
+      "path": "experiments/claude_l28_05_glue.py",
+      "sha256": "2bb6556e52c6c9e84bb73ece1a1951d4decbfdb9646393d70c76b05f126ad276"
+    },
+    {
+      "path": "experiments/claude_m29_06_sharp.py",
+      "sha256": "b0eeea8edbc469194dd346a9d1cd42cb6fc63f27d8a1ec3cc4af795f691ddd04"
+    },
+    {
+      "path": "experiments/claude_n29_01_families.py",
+      "sha256": "89887010ef9ed82205ca879b728bb9fac5bb39fa62a3a93a757236456698e5fe"
+    },
+    {
+      "path": "experiments/claude_n29_04_upper.py",
+      "sha256": "f2bbca9965aa0a789ce85b6435e3e442a7d93349ddce57b77881f7844343c013"
+    },
+    {
+      "path": "experiments/claude_n29_09_biip.py",
+      "sha256": "7fd3d60a3f726c65c4bfce1bd1e090e9d0a19eadde3387df2c776ba5d71e55b9"
+    },
+    {
+      "path": "experiments/claude_n29_10_counts.py",
+      "sha256": "72b7f65eaf9e831a68e0de4034017fa6e3169fa16a1478fa60916a08f4135521"
+    },
+    {
+      "path": "experiments/claude_n29_12_two.py",
+      "sha256": "6eff553f4f66a67b291706ae0b98d0a2c74d68309610cc3dd7912ed36063a62f"
+    },
+    {
+      "path": "experiments/claude_n29_14_overlap.py",
+      "sha256": "122c1b48cc5f4e70cb47a687bc8105f6355ed90c26e4c3670da0448442fa7e53"
+    },
+    {
+      "path": "experiments/claude_p30_03_edge.py",
+      "sha256": "1e9e8201071031d7935e5bc99bce30c24a15d5e8dde5ad926d071a5c1fcdf702"
+    },
+    {
+      "path": "experiments/claude_p30_27_pairs.py",
+      "sha256": "f378d2f62c4229d01b32edb6e92e718a096df215aec014c74e9753695578fc96"
+    },
+    {
+      "path": "experiments/claude_s31_02_ternary.py",
+      "sha256": "0cc2eaf0cf1a6bd0d1a2c8dbd5f6ec76c0e9c219e73d6b8dfbef6354cbac3f2f"
+    },
+    {
+      "path": "experiments/claude_t31_05_layout.py",
+      "sha256": "ae20581d93ac48ca5c087ecd294a6c33c389e9a7ba4dfb1f7400ca425b6e7952"
+    },
+    {
+      "path": "experiments/claude_u31_04_detect.py",
+      "sha256": "0fe128a25aea4d7d18d40edc507b4daf1191e3a81fee2cf37867b18839e8954f"
+    },
+    {
+      "path": "experiments/claude_u31_05_greatest.py",
+      "sha256": "cc7c123a0e2c6bcba90937ce2b25da14d78b11db9d31a767e3e1b318f8cf5100"
+    },
+    {
+      "path": "experiments/claude_u31_06_incomparable.py",
+      "sha256": "e1dfa0bac324bb43adbc385217f0c35387dc85577cfa0d7f073285bb1cf15109"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-context-review/context.py",
+      "sha256": "05b31e0fa4c1d470921bd0a5dcfe9972c5d203295bd44b0253b8be48190e2883"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-afternoon-review/responses.py",
+      "sha256": "5d76e9b9f8645d9456591cecd96310053323a0cba87d780b47a606461bf6835d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/spokes.py",
+      "sha256": "630f939309dbf9d38636c96871d3613c486a4d168974bb225c440fc73cf73011"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/squares.py",
+      "sha256": "caf65d259951a32ff1a434b984be950ba97bc908a56560bcaa37d801ffabe714"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-morning-review/contexts.py",
+      "sha256": "bcd06b431c57175202f4753bad1831d20b5187c2cfd07e434c6116d5721fb815"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec30-midnight-review/nested.py",
+      "sha256": "a696f56eeba2e8742f9d6f0e66a2b8b4ba43f86de78f8dc7ed1a5f8b5d6db871"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/audit.py",
+      "sha256": "3cfedde4eb88e9258889a7b2d414f83e1a658bb78d9247a10260168ffc8ff30b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/binary.json",
+      "sha256": "222e2ef890f29ba2a92168b10082849dd986c2b429c1a4d69b1b94d66f1fa67d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/binary.py",
+      "sha256": "23600e1b57fb688ecc479f2acd52ee0d35a053ee8289dc521821686a44699be7"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/columns.py",
+      "sha256": "cf3902bc9b10bd1f1ad9656dc7f4a066deff2c01d045b1c118820bcf5f771844"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-evening-review/boundary.json",
+      "sha256": "707cff52963612fe326808ff581fd4f1dc41f397d01b722b6c268d7398ffc480"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-evening-review/boundary.py",
+      "sha256": "d3b8254e36a852c6365595c7a3242814305c047947f930702264a8882bb4f105"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-evening-review/replay.json",
+      "sha256": "6a877727bbf32f6d7bf7fe0625ec4b5d670e4fabe7f756c2b50cd28018affc5e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-evening-review/replay.py",
+      "sha256": "91829a1f285dfe0922c305a521c8b6e537b60d0bcbeb522f0b061423ce77ee9d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-evening-review/units.json",
+      "sha256": "16ee08dacd8798eaa1eadef3079a0c1ca46581bfde08b74fb4691ee43d7757dd"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-evening-review/units.py",
+      "sha256": "d3cb8a7b7d61d308532aa0c8c70ca3614387a8d3105c8d5872c06443f562a10a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-midnight-review/fibres.py",
+      "sha256": "24ede0616a1c97eb58c27efd2bd534b6ba9d2348648021acc05784eb91a6bdbb"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/audit.py",
+      "sha256": "c7d2f35b74ab29499843a1d4a4d8119e022cde3e954fad070d2d972e2a356f2a"
+    },
+    {
+      "path": "experiments/results/u31-05-greatest/greatest.json",
+      "sha256": "9924dd01e1ba48cb387b73d63e38ba2417bc3f29aa214b4155cdfaa7efc5d0af"
+    },
+    {
+      "path": "experiments/results/u31-06-incomparable/incomparable.json",
+      "sha256": "ec66eeacef0cdf3196092f073426fd0a701e35cee59ac47ffde8ecddf486da82"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "48580e3feddc07aeebcc845187a5656483abe987e4f0dca71fb6f44a1401d717"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-dawn-review.md",
+      "sha256": "2abb0f32d85ebf5c675a806f15141ad76a51094ba696006e080edab56d954bd5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-05-greatest.md",
+      "sha256": "6886f889a4864a5d0a2a0d0f46e612cdbd81c0d95bb1a9a70bc1bb210135ccb5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-U31-06-incomparable.md",
+      "sha256": "75d2e4ae3d3384d3ddc3043ae9bca9d1d7eef0a0c3273759c954ffb47d6defb5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-afternoon-review.md",
+      "sha256": "be73ea05d82953cdfc7fb6ca90e29b7393939e1103d0ea2b53c2b334376d76c5"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-evening-review.md",
+      "sha256": "8ebc8b2011bafb766033062859bd3da45fefa1efa3f726928dbeb20fe8c92e89"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-morning-review.md",
+      "sha256": "4e28bcda9b930f72607085420e603c14072588444897833baf7e1a9307add027"
+    },
+    {
+      "path": "research/opus-results/2026-12-31-noon-review.md",
+      "sha256": "c04acacafc8b51ece3abcf247b7c00fb5fc7ea3267c67b7aa99152cacff1fc2e"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "31a43d19584832022a21fbb608f150132c4ffa6be5012c569c720529a706d873"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "6996546b4221fd457a49aea4569636aa8d81829398ccae420193133b08dfa623"
+    },
+    {
+      "path": "verifier/verify_certificate.py",
+      "sha256": "59104349a42e05c7c2a4e1c7b8086c9dc56c22b19737d7e66752cc3272abfa86"
+    },
+    {
+      "path": "verifier/verify_model.py",
+      "sha256": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 141,
+  "limits": "Profile preservation has a finite test. Necessity of enlarged closures for optimized scores and arbitrary refutation substitution remain open.",
+  "local_pdf_sha256": "0e558f383699378a66cba4a02cdf69766f9cbbc480bccfdc945f58b851a607e2",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "9dd4538358bcbe81e9a2a95158dcdc889d251389a78e2c5a5ffdb06112d69b6f"
+  },
+  "pages": 513,
+  "passed": true,
+  "previous_proof_blocks_preserved": 139,
+  "previous_published_version": 38,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "de14ece27ca8994ff199c2a7e1bc905c5162c3c8",
+  "revised_subsections": [
+    "13.71 forward reference",
+    "13.72 Exchanging private units hides both closure differences"
+  ],
+  "total_proof_blocks": 144,
+  "visual_pages_inspected": [
+    1,
+    503,
+    504,
+    505,
+    513
+  ]
+}

@@ -1,5 +1,11 @@
 # External research watch
 
+## December 31, 2026 · Noon · Which tests distinguish a family?
+
+[PEqualNP](https://pequalnp.com/) continues to point to [OpenGoat](https://opengoat.com/pnp). [Kapre’s three replays](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) check fixed examples. [Manoharan’s alphaXiv preprint](https://www.alphaxiv.org/abs/2612.sat-residual-compression-variable-ordering) separately examines individual residuals and their disjunction. In our [four-arm example](opus-results/2026-12-31-noon-review.md), the distinction between individual and collective replacements survives the requirement that both families arise from actual original pin choices.
+
+[Danesh’s two-interval criterion](https://arxiv.org/abs/2611.10726) restricts the allowed test shapes and still needs an argument for the converse. [Adriazola’s arithmetic criterion](https://arxiv.org/abs/2612.19682) isolates a remaining estimate at a prescribed shift. For the SAT comparison we identified the two explicit abstract separating tests needed for the converse. Whether actual attachments separate the same original families remains open. Neither number-theoretic result is a premise of the proof.
+
 ## December 31, 2026 · 08:00 · Individual and collective transfer
 
 [PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat](https://opengoat.com/pnp). [Kapre’s alphaXiv replay](https://www.alphaxiv.org/abs/2612.lean-proofs-pequalnp-archive) remains a finite check. A closer methodological parallel is [Manoharan’s residual-compression preprint](https://www.alphaxiv.org/abs/2612.sat-residual-compression-variable-ordering), which distinguishes properties of separate residuals from properties of their disjunction. Our [matching example](opus-results/2026-12-31-morning-review.md#1-exact-criterion-for-preserving-every-layout) independently separates coverage by two target types together from coverage by either alone. Realizability as a complete family of an original is another question.

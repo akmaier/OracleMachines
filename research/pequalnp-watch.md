@@ -1,5 +1,11 @@
 # External research watch
 
+## January 1, 2027 · Midnight · Which information survives projection?
+
+[PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), which still lists P versus NP as open. I found no applicable proof on its public page. On alphaXiv, [Sullivan’s bounded-arithmetic preprint](https://www.alphaxiv.org/abs/2612.bounded-arithmetic-p-np-independence) makes its claim for represented inputs in a specified arithmetic model conditional on joint coverage and safety. The relevant distinction here is simultaneous coverage. The [tree test](opus-results/2027-01-01-midnight-review.md) uses one placement for every node of a given tree. Selecting placements for each node separately would lose the conclusion.
+
+[Holtz’s RH preprint](https://arxiv.org/abs/2612.03144) studies when sampling at fourth powers retains poles in the relevant half-plane and uses a twist to retain a proposed zero. We took only the question about preservation under a restricted observation. Independently, the model proof checks precisely what survives restriction to hidden counts. The paired refutations give a direct counterexample to that step without forced hidden values. Neither preprint supplies a premise of our argument.
+
 ## December 31, 2026 · 20:00 · Making the boundary observable
 
 [PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp). On alphaXiv, [Sullivan’s conditional analysis](https://www.alphaxiv.org/abs/2612.conditional-sat-independence-polynomial-hulls) uses assumptions including P ≠ NP and additional conditions on search or certificate counts in specified presentations. Our question concerns records already supplied. No conclusion about discovery or independence is imported.

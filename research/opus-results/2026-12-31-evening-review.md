@@ -49,7 +49,7 @@ Commas denote disjunction. Pin $a,c,p,q$ positively in each arm, also $b_1$ posi
 
 There are $4\binom{5}{2}=40$ ambient keys. Membership in $G$ requires two distinct arms serving $\alpha=2$ in slot 1 and $\gamma=1$ in slot 2. For $F$ the marked arm must serve one of them. A marked arm satisfying either condition can exchange with its corresponding representative if previously in slot 3. Thus the four extra keys of $G$ have marked state $(1,2)$ and two feasible blanks. In two-digit notation the blank multisets are
 $$
- \{11,21\},\quad\{21,21\},\quad\{21,22\},\quad\{21,12\}.
+ \{11,21\},\quad\{11,22\},\quad\{21,21\},\quad\{21,22\}.
 $$
 Direct counting gives 23 keys in $F$, 27 in $G$.
 

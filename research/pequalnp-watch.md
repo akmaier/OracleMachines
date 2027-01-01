@@ -1,5 +1,11 @@
 # External research watch
 
+## January 1, 2027 · 12:00 · Separate tests and a common witness
+
+[PEqualNP](https://pequalnp.com/) still leads to [OpenGoat’s Lean project](https://opengoat.com/pnp). [Chang Liu’s alphaXiv progress report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) distinguishes individual checks from requiring the same witness across them. [Our strict counterexample](opus-results/2027-01-01-noon-review.md#5-a-strict-counterexample-to-j01-07) tests exactly that quantifier on adjacent nodes. Both admit a map and the required hidden images disagree.
+
+[Danesh’s RH preprint](https://arxiv.org/abs/2611.10726) varies the widths of paired tests with separation. This suggested asking what happens if test width scales with the observed object. The [connected family](opus-results/2027-01-01-noon-review.md#3-connected-cores-at-every-size) defeats even half-size width at arbitrary attachment length. The arguments here are independent of the external claims.
+
 ## January 1, 2027 · 08:00 · Testing a joint observation
 
 [PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), which continues to present P versus NP as open. The alphaXiv note [No Single Catalog Version Explains These Reads](https://www.alphaxiv.org/abs/2612.exact-snapshot-witnesses-catalog-reads) models each read by the versions reproducing it. A common version must lie in their intersection. Here one placement must match both readings at every node. The [marker control](../experiments/results/cnf-opus-jan01-morning-review/markers.py) checks 7,568 ordered unit choices. The first arity alone leaves 688 and the first table leaves 172. Combining with the top table leaves the intended four across four signed examples.

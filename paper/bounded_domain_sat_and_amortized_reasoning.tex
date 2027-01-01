@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{fb7f77d9}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{983a2855}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -29534,9 +29534,9 @@ closures restricted to the box recover the families themselves.
 The same path construction gives $2^k$ distinct closures of
 each earlier kind in one response class for $k=\lfloor n/28\rfloor$
 and $n\ge28$. Per sign the type union, intersection and incidence
-counts are $27^k,23^k,50^k$ as before. Whether all optimized
-responses determine the closures defined with $\leadsto$
-remains open.
+counts are $27^k,23^k,50^k$ as before. Section~13.74 shows
+that the closures defined with $\leadsto$ can also differ
+when all optimized responses agree.
 
 \paragraph{A limitation for accepted refutations.}
 Use premises $(a,b),(a,c),(b,c),(d),(b),(c)$ and the four
@@ -29561,6 +29561,183 @@ optimization over other trees open.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/fb7f77d9/research/opus-results/2027-01-01-midnight-review.md}{Cut proof and coverage.}
 \href{https://github.com/akmaier/OracleMachines/tree/fb7f77d9/experiments/results/cnf-opus-jan01-midnight-review}{Tree and refutation checks.}
+
+\subsection{One-sided capacity for model substitution}
+
+A placement with more internal positions can always leave the
+extra ones exposed. This observation separates the two closures
+of Section~13.73 from the optimized model spectra.
+
+\begin{proposition}
+Fix two placements of completed models with signed-isomorphic
+full tables at each node of the same tree. Every vector of
+exposed arities of the source can be matched on the target,
+including the exposed table classes, if and only if at each
+node the target has at least as many internal positions.
+This holds under both visibility rules.
+\end{proposition}
+\begin{proof}
+Write $I(v)=N-|W_v|$ as in Section~13.73. Increasing $I(v)$
+preserves the local inequalities on hidden counts and leaves
+the strict inequalities between parents and children unchanged.
+The signed exchanges of forced coordinates in that section
+apply after the counts have been chosen. Conversely the source
+can hide all $I(v)$ internal positions at $v$ and exactly those
+positions at each ancestor, hiding nothing elsewhere. Even the
+strict inequalities hold. A deficit at $v$ excludes this arity
+vector since the full arities are equal.
+\end{proof}
+
+Define $t\leadsto_{\ge} E$ by relaxing equality of internal
+counts in $\leadsto$ to this inequality. Retain the rooted
+maps, boundary unit slot, boundary presence on each side and
+one placement for the entire binary tree. The support correction
+for $x$ on attachment is identical on each side of the
+comparison. Use actual complements in the restored tree, so the
+root can hide $x$. The extension argument of Section~13.73 gives
+$b_t(K)\ge\min_{e\in E} b_e(K)$ for any compatible pinned model
+attachment $K$. Composition follows by using the intermediate
+placement as the next source. Thus the sets
+\[
+ C_{\ge}(E)=\{t:t\leadsto_{\ge} E\},\qquad
+ D_{\ge}(E)=\{t:\exists e\in E,\ e\leadsto_{\ge}\{t\}\}
+\]
+preserve the least and greatest scores respectively. Together
+these determine the model spectrum since only 1 and 2 can occur.
+Denote the corresponding exact-count sets by $C_\#,D_\#$.
+
+\begin{proposition}
+For all caps and both visibility rules, on every $n\ge41$
+variables there are $2^{\lfloor(n-2)/39\rfloor}$ originals with
+distinct $C_\#$ and distinct $D_\#$ at each boundary sign but
+identical model spectra under every pinned attachment.
+\end{proposition}
+\begin{proof}
+Use three private spokes $a_0,a_1,a_2$ and three private
+positions $z_0,z_1,z_2$. Apart from their six units their only
+occurrences are in the rows
+\[
+ R_i=\bigvee_{j\ne i} a_j\ \lor\ z_i\ \lor\ T,
+\]
+with a common disjunction $T$ on outside positions. High has
+all six units positive. Low reverses one spoke unit. The
+three choices are isomorphic.
+
+First, high transfers to low under $\leadsto_{\ge}$. Here is
+the finite part of the proof. Index the units by $0,\ldots,5$
+in spoke then pendant order and the three rows by $6,7,8$.
+The private row masks are $14,21,35$ with bit zero least
+significant. A move permutes the unit slots and chooses a
+negative spoke. For each subset $S$ of the nine slots let
+$G(S)$ contain the moves passing both tests below.
+\begin{enumerate}
+\item Private support in $S$ has equal size and private support
+in the complement has no larger size on the target.
+\item Each row present in $S$ either meets a positive private
+unit on both sides or meets no incident private unit on either side.
+\end{enumerate}
+Propagating units first leaves identical untouched rows.
+Fix their positions and all outside variables. Pair the units
+with signs adjusted and pair the remaining free private positions
+arbitrarily. This map respects all partial inputs, including
+those contradicting units. Private support is disjoint from the
+exterior, so restoring the other records preserves both tests.
+
+For each nonempty $S$ count unordered binary trees by their
+surviving move set. A singleton contributes once at $G(S)$.
+For every unordered nonempty split $A,B$ of $S$, add
+\[
+ H_A(U)H_B(V)\quad\hbox{to}\quad H_S(G(S)\cap U\cap V)
+\]
+for each pair of child entries. The unique root split proves
+the recurrence by induction. With all $6!\cdot3$ moves the
+full set gives 70,604 distinct surviving sets on 2,027,025 trees.
+The count at the empty move set is zero. A second check visits
+every tree individually using just 19 listed moves and again
+finds zero failures. Projecting a larger tree onto the nine
+slots and refining as before proves transfer in any surrounding
+completed model.
+
+For a pair of originals use boundary $x$ and positive pin $q$
+with $(x,q)$. Give the three arms markers $w_1,w_2,w_3$,
+their positive triple and three pairwise negative binaries.
+Exactly one marker is true. Add $(x,q,w_i)$ on each arm and
+two disjoint groups as above with tails $w_i$ and $w_i\lor x$.
+Pin all pendants and the first two spokes per group positive.
+Pin the remaining spoke in the first group of arm 1 positive
+and the remaining spoke in the second group of arm 2 negative.
+Call this $G$. Add $\neg w_3$ to obtain $F$.
+
+As before an arm state gives the two positive spoke counts.
+The marked state and unordered blank pair are complete keys.
+Indeed $q$ is identified by the binary at $x$, the markers by
+the other binaries and the groups by their marker and width.
+Spokes and pendants have different occurrence counts, and each
+spoke permutation extends to the corresponding pendants.
+Among 40 keys, $G$ requires distinct arms with first digit 3
+and second digit 2 respectively. In $F$ the marked arm must be
+one of those two. There are 23 common keys and four more in
+$G$. The extras have marked state 23 with blank pairs
+$\{22,32\},\{22,33\},\{32,32\},\{32,33\}$.
+For each extra $t$, replacing 23 by 33 or 22 gives types
+$u,v$ in $F$. The two group transfers give
+$b_u(K)\ge b_t(K)\ge b_v(K)$. Hence the spectra agree.
+
+For exact counts build a single exclusion tree per source
+key. Reserve the $x$ unit. Pair $q$ with $(x,q)$ and each
+marker with its tag $(x,q,w_i)$. Width and boundary presence
+identify leaf categories. Pair arity forces the units since
+$x$ and then $q$ are taken. A positive marker gives four
+successful total inputs and a negative one three.
+
+Pair each spoke to a distinct incident row cyclically. Each
+pair has support equal to the row width $r$ and zero internal
+positions. A nonincident unit increases the support and a
+pendant paired with its own row becomes internal. Marker and
+boundary units are taken, leaving only spokes. Join the three
+pairs in each group. Support 7 or 8 forces one group since
+two rows of a group use five private positions and a row of
+another adds three plus at least one marker in the union.
+Three distinct groups use nine private positions. The three
+pairs therefore use all three spokes. Their successful total
+input counts $2^{r-1}$ or $2^{r-1}-1$ recover the digit.
+Join both groups of one arm. Support 14 forces the same
+marker, since distinct markers give 15. Adding its marker
+pair now gives 15 and forces that same marker again. Join
+the arms and add their positive triple without support growth.
+Append the remaining records above. Every exact placement on
+this tree must have the source key, even when maps vary by
+node. Both exact closures restricted to the box therefore
+recover the actual families.
+
+Take $k=\lfloor(n-2)/39\rfloor$ copies sharing $x,q$ and
+their single binary. Pin spare positions positive. Add the
+positive width-four row on $x$ and the first marker triple,
+then a positive width-six row on consecutive marker triples
+for each path edge. All these rows are satisfied. In the
+exclusion tree the positive triple joining three arms without
+support growth requires a single copy. Attach the unique
+width-four row containing $x$ to the first component without
+growth. Append each next component and then its link without
+growth at the link. Since earlier edges are used, the only
+unused link possible inside the enlarged prefix forces the
+next copy. The ordered keys are thus recovered. The transfers
+still work one group at a time, proving the claim.
+\end{proof}
+
+Per sign the key union, common intersection and total
+incidences are $27^k,23^k,50^k$. For labelled models they are
+$48^k,32^k,80^k$. Two originals with $s$ common $G$ choices
+share $23^{k-s}27^s$ keys. Two keys in the union requiring
+$G$ between them in $r$ coordinates coexist on $2^{k-r}$
+originals. The verdict and full-spectrum partition is unchanged.
+Whether optimized responses force equality of both one-sided
+closures remains open. A minimizing tree can use only a
+subset of the arity vectors or choose a different grouping.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/983a2855/research/opus-results/2027-01-01-dawn-review.md}{Capacity proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/983a2855/experiments/results/cnf-opus-jan01-dawn-review}{Finite exchange and overlap checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

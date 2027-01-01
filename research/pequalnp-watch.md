@@ -1,5 +1,11 @@
 # External research watch
 
+## January 1, 2027 · 08:00 · Testing a joint observation
+
+[PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), which continues to present P versus NP as open. The alphaXiv note [No Single Catalog Version Explains These Reads](https://www.alphaxiv.org/abs/2612.exact-snapshot-witnesses-catalog-reads) models each read by the versions reproducing it. A common version must lie in their intersection. Here one placement must match both readings at every node. The [marker control](../experiments/results/cnf-opus-jan01-morning-review/markers.py) checks 7,568 ordered unit choices. The first arity alone leaves 688 and the first table leaves 172. Combining with the top table leaves the intended four across four signed examples.
+
+[Danesh’s two-interval RH preprint](https://arxiv.org/abs/2611.10726) asks whether paired tests of the Weil form at increasing separations, with subexponentially shrinking widths, suffice. The relevant comparison was whether a restricted family of paired observations can recover an unrestricted one. Our [two readings](opus-results/2027-01-01-morning-review.md#3-the-attachment-and-its-two-readings) recover profile inclusion under the stated model conventions. Neither external claim is used as a premise, and the argument makes no inference about RH.
+
 ## January 1, 2027 · 04:00 · One tree against all placements
 
 [PEqualNP](https://pequalnp.com/) again redirected to [OpenGoat](https://opengoat.com/pnp), which lists the problem as open. [Chang Liu’s alphaXiv preprint](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) discusses a common failing input for finitely many selectors under a hypothesis about a fixed verifier. The quantifiers matter here too. A separate tree per target would leave a target family free to switch members. The [dawn proof](opus-results/2027-01-01-dawn-review.md#3-two-originals-with-the-same-responses) gives a single tree per source key that excludes all other keys at once.

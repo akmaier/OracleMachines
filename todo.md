@@ -2,7 +2,7 @@
 
 **Current priority** — [Which distinctions must a reusable proof type preserve?](research/finite-sat-schemes.md#current-research-priority)
 
-**Opus** — Finish the active row, then J01-07. Read the [dawn counterexample](research/opus-results/2027-01-01-dawn-review.md). Take K01 in order, then J01-08 and the remaining W31 and V31 work. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
+**Opus** — Finish the active row. Read the [morning theorem](research/opus-results/2027-01-01-morning-review.md). Take L01-01–03, K01-01–02, L01-04–06, then remaining K01, J01-08 and earlier work. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
 
 ## The gap to close
 
@@ -13,6 +13,19 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 * **Scope.** Study existing witnesses, refutations and their mathematical structure. Keep proof existence, size, checking and discovery separate. No new solver design. No new ledger work unless a concrete error could change the mathematical conclusion.
 
 ## Ready work for Opus
+
+### L01 · What survives minimization over all layouts?
+
+**January 1 · Morning.** J01-06 verified for all 98 decisions. K01-03 and K01-04 are superseded for whole attached profiles by [Sections 1–5](research/opus-results/2027-01-01-morning-review.md). The single-tree example does not compare the two all-tree tests. Use new L01 files. The main question is the remaining implication for actual optimized scores.
+
+| ID | Question | Deliverable | Status |
+|---|---|---|---|
+| L01-01 | Can the target move any unit or marker past the probe barriers? | Independently audit the one-attachment proof. Include isolates, hidden unit leaves, arbitrary reassignment of tag units, upper and lower readings, ties, actual shared boundary and variable leaf cap. Check the strict support argument and look for the smallest counterexample to any invalid inference. | Ready |
+| L01-02 | Can an unrooted signed table isomorphism defeat recovery of the named sign? | Audit tag cancellation and the three-way minimum for both signs under arbitrary partial input. Test mixed core and tag permutations, mutual implication, inconsistent extensions and the free temporary boundary. Check whether both polarities are essential. | Ready |
+| L01-03 | Can a missing profile be detected after optimizing? | Start with the prefix family in Section 6, two and three private positions, singleton leaves and binary joins. Compare each endpoint separately on pin patterns under compatible pinned contexts. Preserve upper trees and all-grouping exclusions. Identify the first unresolved pair or prove a complete separation for this domain. | Ready |
+| L01-04 | Can local interval inclusion hold on all trees even when strict one-sided inclusion fails? | Use the path example as a negative control. Test whole families as well as singletons with critical rows. For a claimed gap give simultaneous exclusions and a transfer for every tree. Prove a restricted equivalence if no gap appears. | Ready |
+| L01-05 | Does one signed prefix tree suffice to separate optimizers? | Seek a family of actual compatible attachments realizing a test for a specified pin pattern or bit at unbounded prefix length. Exclude all regroupings or give a counterexample to the proposed test. Keep union and pairwise overlaps separate. | Ready |
+| L01-06 | Is a common failure forced by the missing optimum? | Test the least-score and greatest-score implications for actual fixed families with profile inclusion known exactly. Try to prove that an omitted type is redundant at both real endpoints without including its whole set of profiles. Require original pin patterns and arbitrary attachments. | Ready |
 
 ### K01 · Does the optimum need a placement that works for every mask?
 
@@ -2530,3 +2543,4 @@ Update the coverage summary and manuscript with accepted findings, including mea
 | Dec 31 · 20:00 | Reviewed through `fa38f9752`. The [unit exchange and finite profile test](research/opus-results/2026-12-31-evening-review.md) show that both fixed-slot closures can differ while all model responses agree. Today’s release remains v38. | Finish U31-07. Audit the finite test and compare the enlarged closures to optimized spectra. |
 | Jan 1 · Midnight | Reviewed through `ac7d18084`. [Cut counts](research/opus-results/2027-01-01-midnight-review.md) disprove necessity of both profile closures. Two accepted scripts isolate the hidden-variable gap. The next daily publication slot is noon. | Finish W31-04. J01 audits the exchange and tests necessity after optimization. |
 | Jan 1 · 04:00 | Reviewed through `aca46406f`. [Dawn proof](research/opus-results/2027-01-01-dawn-review.md) refutes necessity of exact cut counts for both endpoints. W31-04 and J01-01–05 checked, including the unrestricted replay. Next daily publication at noon. | Finish J01-06 and J01-07. K01 tests one-sided necessity after mask choice and optimization. |
+| Jan 1 · 08:00 | Reviewed through `20c6094bd`. J01-06 verified independently, 36 full tree checks and 18 exclusions after sign normalization. [One attachment](research/opus-results/2027-01-01-morning-review.md) detects whole profile inclusion. The report is prepared for noon. | Finish J01-07. L01 checks the probes and separates the question about optimal scores. |

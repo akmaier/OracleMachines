@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{50beb22b}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{97070d34}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -30102,6 +30102,154 @@ therefore fails. This concerns the given placement only.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/50beb22b/research/opus-results/2027-01-01-noon-review.md}{Width proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/50beb22b/experiments/results/cnf-opus-jan01-noon-review}{Trees, lower certificates and strict counterexample.}
+
+\subsection{How many distinct widths must one test use?}
+\label{sec:many-test-widths}
+
+The previous lower bound limits the largest clause. We now
+allow clauses of arbitrary size and count how many different
+large widths appear in the same attachment. As before, the
+two closures compare profiles against unrestricted contexts.
+
+\begin{proposition}
+Let $s\ge1$, $G=10s+4$, and $n=44s+18+f$ with $f\ge1$.
+There is one connected core on $n$ positions with $3^f$
+pin patterns, all different under each closure. All give
+the optimal spectrum $\{1\}$ against every compatible pinned
+model attachment with at most $s$ distinct clause widths
+above $G$. This holds under both visibility rules and for
+every pair of caps.
+\end{proposition}
+\begin{proof}
+Pin $x,b$ positive. Use the other $n-2$ positions for the
+path on $a_i$ of Proposition~13.44, with rows $R_i,T_i,H$.
+Replace its two wide clauses by the following collection.
+Make the first $44s+16$ path positions into disjoint lists
+$A,B$ of $G$ pairs each and a reserve $Z$ of $2s$ pairs.
+Pin them positive. The final $f$ positions can be free or
+pinned either way.
+
+For each $r=5s+4,\ldots,G$ include two positive clauses
+$U(P,r)$ for each $P=A,B$. Read the list as a matrix with
+two columns. Each clause uses the first $r$ entries of
+one column. Also include pairs of clauses $V(P,r,z)$
+obtained by replacing the last pair of entries by $z$.
+For $P=A$ take every $z$ in $B$. For $P=B$ take every $z$
+in $A$ or $Z$. These distinct records are fixed before
+the attachment is chosen. We retain subsumed records.
+
+Let $F$ be the set of occupied exterior widths greater than
+$G$. Choose $r$ in the stated range so that $h=2r>G$,
+$2h\notin F$, and
+\[
+ 8|F\cap[h,h+\ell-1]|\le\ell
+ \qquad\text{for every integer }\ell\ge1.
+\]
+To see existence, take the leftmost remaining even candidate
+violating the inequality and an interval witnessing the
+failure. If it contains $m$ obstacles its length is at most
+$8m-1$, so it covers at most $4m$ even candidates. Remove
+the bad starts it covers and repeat. These disjoint intervals
+account for at most $4s$ choices. At most $s$ further choices
+have $2h\in F$. There are $5s+1$ choices. In particular
+$h,h+1,h+2$ are clear.
+
+We build a binary tree with singleton leaves and full
+exposure below the empty root interface. Start with one
+base pair of clauses $U(P,r)$ or $V(P,r,z)$. Consider $j$
+consecutive fresh pairs of positive units from the allowed
+opposite list or reserve, disjoint from the base, where
+$1\le j\le r$ and $h+2j\notin F$. We can form a subtree
+with these units and the base, using some auxiliary rows
+and avoiding $F$ at every internal node. Each such node has
+the table of two disjoint width-$r$ clauses and independent
+units on all remaining positions.
+
+For $j=1$ join the two base leaves and append the two units
+singly. For $j\ge2$ choose $1\le i<j$ such that both
+$h+2i$ and $h+2(j-i)$ are clear. At most
+$2\lfloor(2j+1)/8\rfloor<j-1$ splits are barred. Build
+the prefix on the given base and the suffix on $V(P,r,z')$,
+where $z'$ is the last pair in the prefix. At their join
+the extra base rows have support already present in the
+prefix and are satisfied by the units of $z'$. On every
+partial input a disagreement conflicts and otherwise
+propagating these units first removes both rows. Only the
+suffix units are new. Every split cuts at a different pair,
+so no auxiliary row is spent twice.
+
+Build the left side with $U(A,r)$ and the first $r$ pairs
+of $B$ as units. Build the right with $U(B,r)$ and the
+first $r$ pairs of $A$ as units. Both reach $2h$. Grow
+the right side with remaining nonreserve units one at a time.
+When the next arity $w$ is barred, take the least $j\ge1$
+with $h+2j$ and $w-1+2j$ clear. Among the first $2s$
+candidates at most $\lfloor(4s+1)/8\rfloor+s<2s$ are
+excluded. Attach the next $j$ reserve pairs in one subtree
+on $V(B,r,z)$, where $z$ is the last pair of the first $r$
+pairs of $A$ for the first jump and the last reserve pair
+used so far thereafter. This spends another fresh cut.
+Again the base rows are satisfied on the right, and the
+new arity is $w-1+2j$.
+
+Let $m$ count obstacles strictly between $w-1$ and the
+landing arity, including $w$. Minimality gives
+\[
+ j-1\le\lfloor(2j+1)/8\rfloor+m-1
+\]
+since earlier landing sites can hit at most $m-1$ obstacles
+other than $w$. Hence $j\le2m$. The passed intervals are
+disjoint, so $2s$ reserve pairs suffice. For nonempty $F$
+the exterior has at least $\max F-1$ private unit positions,
+enough ordinary increments to pass the final obstacle.
+Append all leftover units on the right.
+
+Append the unused shorter $B$ column clauses to the left,
+where their units are present. Append all remaining rows
+to the right, which has full support and all units except
+the first $r$ pairs of $B$. Longer $B$ columns contain an
+entry beyond $r$. Each auxiliary row based on $B$ has an
+$A$ or reserve unit and each one based on $A$ has an $A$
+unit. The path rows have $x$ or $b$ and each exterior row
+has its satisfying unit. Thus these joins preserve the
+tables. Join the two sides at the root.
+
+At any nonroot internal arity match clause literals and
+signed units separately. These arities exceed $G$ and
+avoid $F$. The leaves agree at each width and the root
+is the only nullary node. This proves the claimed optimum.
+
+Finally the distinguishing path tree of the preceding
+subsection still works. Put every additional row last.
+All have width at least four, leaving the incident pairs,
+the initial vertex and every successive internal edge forced
+in that test. Each different assignment is therefore excluded
+simultaneously. Restricting either closure to these types
+recovers precisely the permitted assignments.
+\end{proof}
+
+There are $2^f$ completed keys and $4^f$ incidences with the
+$3^f$ originals. Opposite pins give disjoint assignment sets.
+Otherwise $u$ jointly free positions give $2^u$ common keys,
+hence $7^f$ intersecting ordered pairs in total. Other
+profiles may be shared. For $n\ge106$ take
+$s=\lfloor(n-18)/88\rfloor$. Then $f\ge(n-18)/2$. Even
+adaptive recovery from optimal responses would require a
+single test using at least $s+1$ different widths above $G$.
+For $s\ge3$ the original attachment of Proposition~13.42
+itself has constant optimum here, since it has just three
+nonunit widths. This leaves unrestricted width sets open.
+A rule carrying variable records and maps can retain more
+information than these responses.
+
+The finite checks cover 231,406 width sets and 56 complete
+layouts with 262,312 nodes. For $s=4$ and occupied large
+widths $58,97,98,99$, the layout avoids the intermediate
+arity 58 and passes directly from 96 to 100.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/97070d34/research/opus-results/2027-01-01-afternoon-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/97070d34/experiments/results/cnf-opus-jan01-afternoon-review}{Width schedules and tree checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

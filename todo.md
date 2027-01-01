@@ -20,7 +20,7 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 
 | ID | Question | Deliverable | Status |
 |---|---|---|---|
-| J01-01 | Are the hidden counts sufficient? | Audit Section 1 including tied leaves, unary contraction, merged units and strict parent visibility. Check the transposition argument against full partial-input tables. Identify any missing root convention. | Ready |
+| J01-01 | Are the hidden counts sufficient? | Audit Section 1 including tied leaves, unary contraction, merged units and strict parent visibility. Check the transposition argument against full partial-input tables. Identify any missing root convention. | In progress · 2027-01-01 · base `2ae66d3d8` · `experiments/claude_j01_01_counts.py` |
 | J01-02 | Can the exchange break at an edge cut? | Audit the three-cycle argument in Section 2 independently of the program. Verify both exclusions and the complements of rooted subtrees. Cross-check direct failures and alternative swaps on all seven-slot trees. | Ready |
 | J01-03 | Do both profile closures really differ? | Rebuild the 28-position box, all unsigned alignments, the simultaneous obstructions and both signs. Check labelled multiplicities, individual projections, products and the corrected four pairs from the 22-position box. | Ready |
 | J01-04 | Are complement sizes ever necessary for transporting exposed arities? | For rooted placements with equal full tables and fixed exterior slots compare exact internal counts to one-sided capacity inequalities. Supply an all-tree separation or prove equivalence in a specified domain. | Ready |

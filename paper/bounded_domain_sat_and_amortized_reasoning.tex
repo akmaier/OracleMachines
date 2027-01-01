@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026, publication revision 31 December 2026}
+\date{8 November 2026, publication revision 1 January 2027}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d709a88a}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{50beb22b}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -29924,6 +29924,184 @@ recover these distinctions remains open.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/d709a88a/research/opus-results/2027-01-01-morning-review.md}{Proof and remaining implication.}
 \href{https://github.com/akmaier/OracleMachines/tree/d709a88a/experiments/results/cnf-opus-jan01-morning-review}{Probe, placement and overlap checks.}
+
+\subsection{How wide must an attachment be to recover a profile?}
+\label{sec:crossed-model-units}
+
+Fix the signed nonunits, the boundary literal, the leaf and
+fan-in caps and either visibility rule of the preceding
+subsection. Let $P_t(K)$ be the set of whole profiles after
+attaching a compatible pinned model $K$ to completion type
+$t$. Write $P_E(K)$ for their union over $E$. Use two
+closures, with $K$ ranging over all such attachments,
+\[
+\begin{aligned}
+ C(E)&=\{t:\ \forall K,\ P_t(K)\subseteq P_E(K)\},\\
+ D(E)&=\{t:\ \exists s\in E,\ \forall K,\ P_s(K)\subseteq P_t(K)\}.
+\end{aligned}
+\]
+The first allows a different match for each profile. The
+second requires one member throughout. A matching profile
+reproduces the score of its layout. Equality of the first
+closures thus preserves the least optimum in each context,
+equality of the second the greatest. The converse asks how
+much of this information the optima retain.
+
+\begin{proposition}
+For every $n\ge8$ there is a connected core on $n$ positions
+with $3^{n-2}$ pin patterns, all different under each closure.
+Against every pinned attachment of clause width at most
+$\lfloor n/2\rfloor$ they all give the same optimal spectrum
+$\{1\}$, with no bound on the number of attached records.
+\end{proposition}
+\begin{proof}
+First suppose two disjoint clauses $A,B$ have maximum width
+$g\ge2$ in a completed model. Start one chain with $A$ and
+append the units of $B$ one by one. Start the other with $B$
+and append the units of $A$, then all remaining units. At
+step $j$ through $g$ each chain has one clause and $j$
+independent units outside it. A signed map matching the
+clause literals and the units separately preserves the full
+table of arity $g+j$. Only one chain uses larger arities.
+One can append a row to either chain without changing its
+table if its support is present and a unit there satisfies
+it. Propagate the units first on every partial input.
+If all remaining rows fit this way, join the chains with
+an empty exposure at the root and full exposure below it.
+The single-record leaves give only one class at each width
+through $g$. This strict binary layout achieves the least
+possible score, one, for every allowed cap pair.
+
+Put $g=\lfloor n/2\rfloor$ and $k=n-2$. Pin $x,b$ positive
+and allow either sign or no pin on each $a_1,\ldots,a_k$.
+Use the following fixed nonunits.
+\[
+\begin{aligned}
+ A&=(x\lor\neg a_1\lor\neg a_3\lor\cdots\lor\neg a_{2g-3}),\\
+ B&=(b\lor a_2\lor a_4\lor\cdots\lor a_{2g-2}),\\
+ H&=(a_1\lor b),\qquad R_i=(x\lor a_i)\quad(1\le i\le k),\\
+ T_i&=(x\lor\neg a_i\lor\neg a_{i+1})\quad(1\le i<k).
+\end{aligned}
+\]
+Every assignment to the path works. Append $H$ to the first
+chain using the unit of $b$. On the second append every
+$R_i,T_i$ using the unit of $x$ and all exterior rows using
+the units of $x$ and the exterior. This proves the score
+assertion.
+
+To distinguish the types use the necessary placement test
+of the preceding subsection. Pair each $R_i$ with the unit
+of $a_i$. Join the $x$ unit to pair one, then append $H$
+and the $b$ unit. For $i=2,\ldots,k$ append pair $i$ and
+then $T_{i-1}$. Finish with $A,B$.
+
+Width and boundary presence identify the $R$ slots and
+$H$. A nonincident unit in an $R$ pair would require two
+shared private positions where only one fits. Each occurs
+elsewhere, including $b$. Hence the pairs permute the
+vertices with their own units. Each private sign is fixed
+by two versus one successful total inputs. If the first
+vertex were $a_j$ for $j\ne1$, the join with $H$ would
+require $a_j,a_1,b$ where only two private positions fit.
+All three occur outside, including $a_j$ in a path triple.
+
+At every subsequent triple the source block forces every
+exposed position on empty input. A new vertex introduced by
+a target triple must be exposed since its unit lies outside.
+It remains unforced since $x$ satisfies the triple. Thus each
+triple must use only selected vertices. Inductively these
+form an initial path with all earlier edges used. Only its
+next vertex and edge permit an unused internal edge. This
+one placement therefore excludes every other assignment,
+even locally. Within the family each closure restricted to
+these types is exactly the set of permitted assignments.
+All $3^k$ sets are different.
+\end{proof}
+
+There are $2^k$ distinct completed assignment keys and $4^k$
+incidences with originals. Two pin patterns have disjoint
+assignment sets for opposite pins and otherwise share $2^f$
+assignments for $f$ jointly free positions. This gives
+$7^k$ intersecting ordered pairs including the diagonal.
+Each assignment has an exclusive diagnostic profile. Other
+profiles can be shared. The bound applies to any encoding
+based solely on bounded-width optimal responses. It leaves
+open both unrestricted attachments and rules carrying signed
+rows, placements and masks as variable data.
+
+Even the complete profile test of the previous subsection
+can be augmented to have constant optimum. Add two clauses
+each on $(5m-1)M+2$ fresh positive pins, disjoint from one
+another and all previous positions. Put all old units and
+rows on the second chain. To test profiles append the new
+records above the previous diagnostic tree, retaining its
+empty root exposure. Width forces the two new clauses outside
+that tree. Any new unit displaced below the top second reading
+would add a visible force there, since its clause lies outside
+and the boundary is already forced. The earlier recovery of
+core slots and rooted tables therefore still applies.
+
+\paragraph{The next width can matter.}
+For singleton leaves and binary joins take positive pins
+$x,b$ and clauses $(x\lor a),(b\lor c),(a\lor b)$. Compare
+$(\neg a,c)$ and $(a,\neg c)$ as choices of units.
+The crossed chains give one through width two. With fresh
+positive pins $z,w$, add $(x\lor z\lor w)$ locally or
+$(x\lor\neg z\lor\neg w)$ strictly. In each case the minima
+are two and one respectively. For each lower certificate
+the necessary signatures of total successes and empty-input
+force counts leave no root state across all $1{,}023$
+nonempty subsets of ten records and all legal binary splits
+and exposures. Explicit upper trees for one were replayed on
+all partial inputs. This gives sharpness for this pair only.
+
+\paragraph{Consistency in accepted refutations.}
+A different limitation occurs for a fixed placement without
+model units. Even if at each node some full-table isomorphism
+maps the internal set onto its counterpart, independently
+hiding the images need only work locally.
+
+\begin{proposition}
+These nodewise isomorphisms need not transport a strict
+exposure on a fixed pair of accepted refutation trees.
+\end{proposition}
+\begin{proof}
+Use a block $C$ of three premises $(a\lor p),(b\lor q),
+(b\lor r)$, the pairs $(u\lor z),(u\lor\neg z)$ for
+$u=p,q,r$, and all four signed pairs on $z,y$.
+Add the units $r,q,z$ in the source and $r,p,z$ in the
+target, then the empty clause. Each addition passes reverse
+unit propagation. The empty clause alone would fail.
+Join $C$ to the first two derived units grouped together
+to form $P$. The other root branch contains the remaining
+premises and derived $z$. Keep the terminal lines only
+in the checked histories.
+
+Use identity on identical subtrees, swap $p,q$ at the
+differing unit and the two-unit bundle, and also swap $a,b$
+at $P$ because $r$ satisfies the third premise. Both roots
+already conflict. At $C,P$ only $a,b$ are internal. Hide
+$a$ at both on the source, expose fully elsewhere below the
+root, and hide everything at the root. Successful total
+exposed inputs have the following counts.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{Source}}&\multicolumn{2}{c}{\text{Target}}\\
+ &\text{Hide }a&\text{Hide }b&\text{Hide }a&\text{Hide }b\\ \hline
+ C&10&12&10&12\\
+ P&4&3&3&4
+\end{array}
+\]
+At $C$ these are five choices times two and three times
+four. At $P$ the units leave one binary constraint and a
+free position. The target must hide $a$ at $C$ and $b$
+at $P$. The other child cannot supply $a$. Strict visibility
+therefore fails. This concerns the given placement only.
+\end{proof}
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/50beb22b/research/opus-results/2027-01-01-noon-review.md}{Width proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/50beb22b/experiments/results/cnf-opus-jan01-noon-review}{Trees, lower certificates and strict counterexample.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

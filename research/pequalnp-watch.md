@@ -1,5 +1,11 @@
 # External research watch
 
+## January 1, 2027 · 20:00 · What stays fixed when two tests are compared?
+
+[PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). I found no new resolution of the profile question there. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) separates a common submitted witness from choices that vary across challenges. In [the control for N01-02](opus-results/2027-01-01-evening-review.md#6-independent-checks-and-scope), each optimum can choose its own tree. The number of positions had also changed across the two challenges. Equalizing it with a single unit makes all eight decisions agree on the tested cores.
+
+[Danesh’s two-interval RH preprint](https://arxiv.org/abs/2611.10726) couples decreasing test widths with increasing separation under a subexponential rate assumption. The independent scale check here is to keep the private core size fixed while lengthening an exterior of one prescribed shape. [The path count](opus-results/2027-01-01-evening-review.md#1-why-a-high-node-has-limited-room) gives a finite threshold for that test. There is no analytic-number-theory premise.
+
 ## January 1, 2027 · 16:00 · Fixing the object before choosing a test
 
 [PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat’s Lean project](https://opengoat.com/pnp). I found no new proof of the required implication there. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) studies how different witnesses for individual challenges can fail to supply a common one. Its complexity conclusions are conditional. Here the core must be identical across all challenges. The choice of an optimal layout can depend on the attachment. The [tree check](../experiments/results/cnf-opus-jan01-afternoon-review/trees.py) constructs every row before choosing the layout width.

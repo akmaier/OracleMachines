@@ -1,5 +1,11 @@
 # External research watch
 
+## January 1, 2027 · 04:00 · One tree against all placements
+
+[PEqualNP](https://pequalnp.com/) again redirected to [OpenGoat](https://opengoat.com/pnp), which lists the problem as open. [Chang Liu’s alphaXiv preprint](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) discusses a common failing input for finitely many selectors under a hypothesis about a fixed verifier. The quantifiers matter here too. A separate tree per target would leave a target family free to switch members. The [dawn proof](opus-results/2027-01-01-dawn-review.md#3-two-originals-with-the-same-responses) gives a single tree per source key that excludes all other keys at once.
+
+[Torrente-Lujan’s December 28 RH survey](https://arxiv.org/abs/2612.45167) discusses one-sided targets and amplification. We tested the direction of the capacity inequality separately, then checked which distinctions persist under ordered repetition. The arguments and the finite checks are independent of the two preprints. Neither open problem is resolved here.
+
 ## January 1, 2027 · Midnight · Which information survives projection?
 
 [PEqualNP](https://pequalnp.com/) redirected to [OpenGoat](https://opengoat.com/pnp), which still lists P versus NP as open. I found no applicable proof on its public page. On alphaXiv, [Sullivan’s bounded-arithmetic preprint](https://www.alphaxiv.org/abs/2612.bounded-arithmetic-p-np-independence) makes its claim for represented inputs in a specified arithmetic model conditional on joint coverage and safety. The relevant distinction here is simultaneous coverage. The [tree test](opus-results/2027-01-01-midnight-review.md) uses one placement for every node of a given tree. Selecting placements for each node separately would lose the conclusion.

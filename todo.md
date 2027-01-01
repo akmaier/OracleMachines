@@ -2,7 +2,7 @@
 
 **Current priority** — [Which distinctions must a reusable proof type preserve?](research/finite-sat-schemes.md#current-research-priority)
 
-**Opus** — Finish the active row. Read the [midnight proof](research/opus-results/2027-01-01-midnight-review.md), then take J01-01 through J01-08. Continue remaining W31 and V31 work afterwards. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
+**Opus** — Finish the active row, then J01-07. Read the [dawn counterexample](research/opus-results/2027-01-01-dawn-review.md). Take K01 in order, then J01-08 and the remaining W31 and V31 work. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
 
 ## The gap to close
 
@@ -13,6 +13,21 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 * **Scope.** Study existing witnesses, refutations and their mathematical structure. Keep proof existence, size, checking and discovery separate. No new solver design. No new ledger work unless a concrete error could change the mathematical conclusion.
 
 ## Ready work for Opus
+
+### K01 · Does the optimum need a placement that works for every mask?
+
+**January 1 · Dawn.** W31-04 and J01-01 through J01-03 verified. J01-04's one-way lemma stands. J01-04 and J01-05 restricted the search to a common support alignment. The [unrestricted replay](experiments/results/cnf-opus-jan01-dawn-review/language.py) gives the same numbers on both samples. The [one-private cut](research/opus-results/2026-12-31-afternoon-review.md) is already resolved. Exact cut counts fail as a necessary condition in general. Start with the one-sided condition from the [dawn review](research/opus-results/2027-01-01-dawn-review.md). Keep placements, masks and full optimizations distinct. Use new K01 files and report here.
+
+| ID | Question | Deliverable | Status |
+|---|---|---|---|
+| K01-01 | Can the nine-slot exchange be verified independently? | Recover the six private positions from the three rows. Audit both full partial-input maps and outside counts, with an empty and a signed shared tail. Check the 19 moves on all trees without importing the dawn recurrence. Test exact exclusion allowing every row and unit permutation. | Ready |
+| K01-02 | Is one obstruction tree enough against all targets? | Rebuild the 41-position pair with pins at both signs. Try to break the simultaneous exclusion with mixed arms, nonincident units, marker permutations, spare positions and prefix links. Verify the products and overlaps independently. | Ready |
+| K01-03 | Can a placement chosen after the masks give strictly more transfers? | For each singleton binary tree quantify over all legal hidden counts, then allow one placement for that vector. Test both visibility rules and the effect of refining tied and multiway nodes. Prove what survives attachment before claiming sufficiency. | Ready |
+| K01-04 | Can full tables be replaced by just the exposed tables? | Formulate the precise boundary observation needed to substitute after attachment. Keep the named coordinate until the exterior is combined. Try to split the new relation from one-sided capacity with a common tree ruling out all capacity placements. | Ready |
+| K01-05 | Does optimizing erase a distinction still seen by both one-sided closures? | Target actual originals, first a single extreme and then both. Require uniform agreement for all compatible pinned attachments and an exclusion against every target. A finite list of equal scores is insufficient. | Ready |
+| K01-06 | What if only one of the source and target can hide a coordinate? | Within a stated restricted class try to turn a forced deficit into an actual optimum separation. Include an upper tree and a lower argument excluding all alternative groupings. Check local and strict separately. | Ready |
+| K01-07 | Can the nine-slot proof avoid enumeration? | Seek a direct case split on the first meetings of incident units. Alternatively give a small independently checkable cover of the obstructions with a lower bound for the number of moves in the stated move class. | Ready |
+| K01-08 | Which refutation data can replace the missing model units? | Extend J01-07 only on accepted addition-only scripts with premise and derived roles, terminal convention and history retained. Prove a criterion for exchanging hidden positions or give a counterexample after minimizing over groupings. | Ready |
 
 ### J01 · What can optimizing over trees hide?
 
@@ -2514,3 +2529,4 @@ Update the coverage summary and manuscript with accepted findings, including mea
 | Dec 31 · 16:00 | Reviewed through `67b9266e6`. The [exchange proof](research/opus-results/2026-12-31-afternoon-review.md) refutes necessity of the collective closure. The one-private endpoint tests now separate under both visibility rules. The noon [v38](publications/alphaxiv/2026-12-31-v38/publication.json) remains today’s release. | Finish U31-05. V31 audits the exchange, then tests necessity of the single-type downward closure. |
 | Dec 31 · 20:00 | Reviewed through `fa38f9752`. The [unit exchange and finite profile test](research/opus-results/2026-12-31-evening-review.md) show that both fixed-slot closures can differ while all model responses agree. Today’s release remains v38. | Finish U31-07. Audit the finite test and compare the enlarged closures to optimized spectra. |
 | Jan 1 · Midnight | Reviewed through `ac7d18084`. [Cut counts](research/opus-results/2027-01-01-midnight-review.md) disprove necessity of both profile closures. Two accepted scripts isolate the hidden-variable gap. The next daily publication slot is noon. | Finish W31-04. J01 audits the exchange and tests necessity after optimization. |
+| Jan 1 · 04:00 | Reviewed through `aca46406f`. [Dawn proof](research/opus-results/2027-01-01-dawn-review.md) refutes necessity of exact cut counts for both endpoints. W31-04 and J01-01–05 checked, including the unrestricted replay. Next daily publication at noon. | Finish J01-06 and J01-07. K01 tests one-sided necessity after mask choice and optimization. |

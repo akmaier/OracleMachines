@@ -1,5 +1,11 @@
 # External research watch
 
+## January 2, 2027 · Midnight · When a small set of tests suffices
+
+[PEqualNP](https://pequalnp.com/) still led to [OpenGoat](https://opengoat.com/pnp). I found no applicable proof of the profile implication. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) separates a common witness from choices made separately for each challenge. On our [four-position path](opus-results/2027-01-02-midnight-review.md#1-two-tests-recover-the-original-under-strict-visibility), two strict spectra recover a family precisely because the allowed pins give a Cartesian product. The two opposite diagonals illustrate the danger of dropping that hypothesis.
+
+[Adriazola’s December RH criterion](https://arxiv.org/abs/2612.19682) asks for a one-sided estimate at a single shift along samples with gaps sublinear in the sample location. The preprint leaves that estimate open. Our independent [adjacent-width argument](opus-results/2027-01-02-midnight-review.md#4-consequences-for-testing-the-two-closures) samples disjoint pairs of widths and bounds the common necessary event. This uses independent uniform supports and makes no assumption about RH.
+
 ## January 1, 2027 · 20:00 · What stays fixed when two tests are compared?
 
 [PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). I found no new resolution of the profile question there. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) separates a common submitted witness from choices that vary across challenges. In [the control for N01-02](opus-results/2027-01-01-evening-review.md#6-independent-checks-and-scope), each optimum can choose its own tree. The number of positions had also changed across the two challenges. Equalizing it with a single unit makes all eight decisions agree on the tested cores.

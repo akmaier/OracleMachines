@@ -78,7 +78,7 @@
 \title{\vspace{-1.0cm}\textbf{Bounded-Domain SAT, Compiled Knowledge,\\and Amortized Reasoning}\\[0.5em]
 \large A perspective on resource accounting for learned reasoning}
 \author{Andreas Maier \and GPT Astra\thanks{OpenAI AI research assistant; credited as an AI research collaborator at the human author\textquotesingle s request.}}
-\date{8 November 2026, publication revision 1 January 2027}
+\date{8 November 2026, publication revision 2 January 2027}
 
 \begin{document}
 \maketitle
@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a26849c5}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{50e89b92}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -30409,6 +30409,185 @@ two visibility rules.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/a26849c5/research/opus-results/2027-01-01-evening-review.md}{Path argument and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/a26849c5/experiments/results/cnf-opus-jan01-evening-review}{Chain, control and exchange checks.}
+
+\subsection{Two tests for a path and a necessary order on dense attachments}
+\label{sec:column-defects}
+
+Use binary joins and singleton leaves. Recall the four-position
+example with rows $(x\lor a),(b\lor c),(a\lor b)$, true $x,b$,
+and each of $a,c$ positive, negative or free. Give both tests
+the same two fresh positive pins $z,w$. In the order
+$++,+-,-+,--$ on $(a,c)$ the verified optima are
+\[
+\begin{array}{lcc}
+\text{Additional clauses} & \text{Strict} & \text{Local}\\
+(x\lor\neg z\lor\neg w) & 1,1,2,2 &1,1,1,1\\
+(\neg x\lor z)\land(x\lor z\lor w)&2,1,2,1&1,1,1,1 .
+\end{array}
+\]
+Strictly the two spectra read the two pins separately.
+A singleton identifies the sign and $\{1,2\}$ means free.
+The model family is the product of those two projections,
+so it and both profile closures are recovered. This fails
+for arbitrary subsets, since the two opposite diagonals
+have the same projections. One test has only three nonempty
+spectra and cannot distinguish nine originals. In the
+eleven-test comparison, each strict endpoint alone distinguishes
+35 of the 36 pairs, missing a different pair. Both endpoints
+together distinguish 33 pairs locally. The certificates
+check 57 complete trees on 137,085 partial inputs and exclude
+score one in the other 31 comparisons by necessary signatures
+on every split and mask.
+
+\begin{proposition}
+On $n\ge2$ positions suppose a completed model has every
+clause width from two to $n$. Under either visibility rule the
+optimum is one exactly when there is one row of each such
+width and these rows are the signed suffixes of an ordered
+list of literals, all false in the model except the last.
+\end{proposition}
+\begin{proof}
+Follow a full row to the root. Every sibling is fully exposed
+since the row is outside. At score one each arity from two to
+$n$ requires the spanning clause table. Its only conflicting
+total input forces every row still active after substituting
+hidden units to span the exposure with the same signs.
+At least one such row is active. Arity one requires a unit.
+
+Each sibling containing a unit is thus that unit alone.
+While two or more units remain outside, their positions are
+exposed and all earlier units must be hidden. With just one
+outside its position is still exposed, so the same hiding
+requirement holds. Consequently the unit about to arrive,
+except the very last, has every incident row already inside.
+Its literal in the residual clause must be false, since
+satisfying the clause would leave the outstanding positions
+free, impossible even at arity one. The residual is therefore
+successively the signed suffix in order of arrival. Each new
+row enters before any of its units, or an earlier unit
+would have remained exposed. It must equal the current
+suffix. Normalization removes duplicates. Conversely peel the
+false units in order, hiding each immediately and joining
+the equal shorter row. Propagating the unit gives exactly
+the shorter clause on all partial inputs. Join the final
+true unit with empty exposure at the root. This is strict.
+\end{proof}
+
+Orient the suffix rows positively. The final binary clause
+implies all the others. Exactly two of the $3\cdot2^{n-2}$
+models have score one. Earlier bits are false and one of
+the last two is true. Each exceptional witness fits $2^n$
+original pin patterns and $2^{n-2}$ patterns admit both.
+Only four have exclusively score one, since earlier pins
+must be negative and exactly one of the last two pins
+must be negative, the other positive or free. The projection counts exhaust
+all $3^n$ originals.
+\[
+\begin{array}{c|cccc}
+&\text{UNSAT}&\{1\}&\{1,2\}&\{2\}\\ \hline
+\text{Count}&3^{n-2}&4&7\cdot2^{n-2}-4&8\cdot3^{n-2}-7\cdot2^{n-2}.
+\end{array}
+\]
+The UNSAT column groups all refutation scores. Both final
+pins are negative, giving an immediate conflict.
+
+\begin{proposition}
+Attach to a completed core with $p$ private positions and
+$R$ records touching them any collection of rows on $x$ and
+$m\ge1$ fresh positions. Each exterior row contains the true
+guard $x$, and every width from two to $W=m+1$ occurs.
+If the optimum is one, substituting at most
+$B=2pR+2\max(0,2p-1)$ exceptional fresh units leaves
+rows whose private supports are suffixes of one order.
+All surviving private literals are false in the model.
+\end{proposition}
+\begin{proof}
+Use the high nodes of Proposition~13.47 and count \emph{all}
+fresh unit leaves below a node by $t$. No fresh position is
+forced before its unit arrives because of the guard.
+Thus the same path bound holds. Indeed the number of unforced
+exposed positions is the full support size minus $t$ minus
+the nondecreasing number of forced core positions. Grouping
+high nodes by successive strict minima of the unforced count
+again gives at most $p+(p-1)$ distinct high values of $t$
+for $p\ge1$. There are no high nodes for $p=0$.
+
+Follow a width-$W$ exterior row to the root. In each sibling
+all fresh positions present and the guard if present must be
+exposed. A low node with a fresh unit can therefore expose only
+that position. In high siblings with fresh units mark minimal
+nodes holding at least two such units, or the sibling root
+if there is only one. All marks are high and disjoint.
+Each now costs a separate core record touching a private
+core position, since only $W$ other positions exist.
+Each contains at most two fresh units. Every further
+fresh unit in that sibling first meets a block containing
+a mark on reaching a node with at least two such units.
+Charge the arrival to one such mark. Each charge strictly
+increases $t$ at a different high node above the mark.
+For $p\ge1$ this gives at most $2p-2$ charges per mark.
+
+Declare these at most $2pR$ positions exceptional.
+Each remaining fresh unit arrives singly from a low sibling.
+At most $\max(0,2p-1)$ such steps start high and as many end
+high, by the distinct respective counts. Exempt these too.
+
+Order the rest by arrival. Before such a step the incoming
+position $z$ is exposed and unforced, excluding arity one.
+An active spanning row on $z$ contains $x$, which cannot be
+hidden since that would satisfy it. The exposure consists of
+$x$ and the outstanding fresh positions. The incoming low
+sibling cannot contain $x$ or any exterior row. It shares
+only $z$ with the old node, since no private core position
+was exposed there. The guard unit remains outside, so $x$
+stays visible. Thus $z$ must be hidden after the step and
+all exterior rows touching it were inside before the step.
+Its literal in the active rows must be false. Otherwise
+all active rows disappear and $x$ is free even if it is
+the only remaining exposure. Earlier hidden units still
+apply and exposing any of them again alongside $x$ would
+violate the spanning table.
+
+After substituting exceptional units, consider a surviving
+row at its first remaining private arrival. It was already
+inside and active. It therefore contains every later
+remaining position. At every such arrival it is still
+active, inductively, since each earlier literal was false.
+This proves the claim.
+\end{proof}
+
+For example, let all private literals be false. Deleting
+the exceptional columns must make all supports comparable.
+For $m=3t$ take the first $3i$ positions and append respectively
+$\{3i+3\},\{3i+1,3i+2\},\{3i+1,3i+2,3i+3\}$ for
+$0\le i<t$. The first two supports in each triple force
+one deletion there. Deleting each third position suffices.
+Hence $t>B$ forces two for every completion.
+
+Alternatively choose one uniform private support of each
+size independently, still with all private literals false.
+For $m\ge8$ take $k=\lfloor m/4\rfloor+2j$ with
+$0\le j<\lfloor m/8\rfloor$. Conditional on a size-$k$
+support, comparability after at most $B$ deletions requires
+that at most $B$ of its elements be missing from the
+size-$(k+1)$ support. The number of choices is at most
+$\sum_{i=0}^{\min(k,B)}\binom{k}{i}\binom{m-k}{i+1}
+\le(B+1)m^{2B+1}$. There are at least
+$2^{\lfloor m/4\rfloor}$ choices overall by selecting
+one element from each of $k+1$ disjoint pairs. Independence
+across the chosen pairs of sizes gives
+\[
+\Pr[\text{some core completion scores one}]
+\le \min\{1,(B+1)m^{2B+1}2^{-\lfloor m/4\rfloor}\}^{\lfloor m/8\rfloor}.
+\]
+This is $2^{-\Omega(m^2)}$ for a fixed core. Comparability after the
+deletions is necessary for any completion to score one. Arbitrary
+attachments can still have other supports and guard signs.
+These bounds leave unrestricted recovery of both closures open.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/50e89b92/research/opus-results/2027-01-02-midnight-review.md}{Proof and projection counts.}
+\href{https://github.com/akmaier/OracleMachines/tree/50e89b92/experiments/results/cnf-opus-jan02-midnight-review}{Path certificates and 8,067 signed checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

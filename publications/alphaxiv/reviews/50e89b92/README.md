@@ -1,0 +1,7 @@
+# January 2 midnight manuscript check
+
+[Research checkpoint 50e89b92](https://github.com/akmaier/OracleMachines/commit/50e89b92f4784d096265d451f0df5bb895b99a73) adds the [strict path tests and the signed suffix condition](../../../../research/opus-results/2027-01-02-midnight-review.md). Section 13.79 of the [manuscript](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) gives the exact all-width classification for completed models with singleton leaves and binary joins. The bound for an attached core assumes a true guard on each exterior row and all widths represented. Recovery of both profile closures under arbitrary attachments remains open.
+
+The [verification record](checks.json) covers 21 evidence files. Both [audits](../../../../experiments/results/cnf-opus-jan02-midnight-review/) reproduced twice. They cover 88 path decisions including the 56 submitted scores and 8,067 completed examples of the suffix condition. Section 13.79 proves the general bound separately.
+
+The 526-page draft preserves all 155 proof blocks of the [evening draft](../a26849c5/checks.json) and adds two. It contains five new proof blocks since [v39](../../2027-01-01-v39/publication.json). The final build had no LaTeX warnings or bad boxes. Pages 1, 516–519 and 526 were inspected visually. The [live PDF check](prior-publication-check.json) matched the January 1 public release byte for byte. The next daily publication slot is January 2 at noon in Berlin.

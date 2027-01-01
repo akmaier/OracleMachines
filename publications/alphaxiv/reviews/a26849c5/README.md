@@ -1,0 +1,7 @@
+# January 1 evening manuscript check
+
+[Research checkpoint a26849c5](https://github.com/akmaier/OracleMachines/commit/a26849c5719760f1937baf092132eb60332c12a1) bounds the [effect of a long nested chain](../../../../research/opus-results/2027-01-01-evening-review.md) on any completed model sharing only the boundary. Section 13.78 of the [manuscript](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) proves the bound for singleton leaves and binary joins. On standalone chains it gives the exact overlap on originals at every size and shows why allowing three children changes the conclusion. Whether arbitrary attachments recover all profile distinctions remains open.
+
+The [verification record](checks.json) covers 26 evidence files. The [checks](../../../../experiments/results/cnf-opus-jan01-evening-review/) include 57 exclusions and 99 explicit layouts for the chains, an equal-size control for N01-02 and an independent comparison for K01-01. The N01-01 schedules and the dawn enumeration matched their archives byte for byte.
+
+The 524-page draft preserves all 153 proof blocks in the [afternoon draft](../97070d34/checks.json) and adds two. It contains three new proof blocks since [v39](../../2027-01-01-v39/publication.json). The final build had no LaTeX warnings or bad boxes. Pages 1, 514–518 and 524 were inspected visually. The [live PDF check](prior-publication-check.json) matched today's public release byte for byte. This draft is for the next daily release.

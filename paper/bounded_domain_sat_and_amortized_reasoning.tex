@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{97070d34}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{a26849c5}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -30250,6 +30250,165 @@ arity 58 and passes directly from 96 to 100.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/97070d34/research/opus-results/2027-01-01-afternoon-review.md}{Proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/97070d34/experiments/results/cnf-opus-jan01-afternoon-review}{Width schedules and tree checks.}
+
+\subsection{When a dense sequence of widths forces the same score}
+\label{sec:dense-nested-widths}
+
+The previous result requires many widths in a single test.
+A natural candidate is the chain
+\[
+ C_i=(x\lor z_1\lor\cdots\lor z_i),\qquad 1\le i\le m,
+\]
+with positive boundary unit $x$ and arbitrary model units
+on its fresh private positions. A long chain can erase the
+distinction in the other direction, by forcing two throughout.
+
+\begin{proposition}
+Use singleton leaves, binary joins and either visibility rule.
+Attach the chain to any completed model with $p\ge1$ private
+positions sharing only $x$. If more than $2p(p+3)$ of the
+private chain units are positive, the optimum is two.
+\end{proposition}
+\begin{proof}
+Suppose instead one class per arity suffices. Write $W=m+1$.
+Under the hypothesis $W\ge p+4$. Call a node high when its
+exposed arity exceeds $W$ and low otherwise. Each nonunit leaf
+exposes all its positions since their units occur elsewhere.
+Thus the required table at arities two through $W$ is a
+single spanning clause. It has no forces on empty input and
+exactly one conflicting total input. A hidden position has
+its own unit inside. On total inputs substitute all hidden
+units. Every remaining unsatisfied row must span the exposure
+and forbid the same input. A shorter residual would exclude
+at least two inputs.
+
+At a node write $t$ for the number of positive chain unit
+leaves below it, counting only private positions. Let $N$ be
+full support size and $u$ the number of exposed positions
+unforced on empty input. A positive $z_i$ cannot be forced
+before its unit appears. Its rows also contain true $x$,
+and propagation on any subcollection is consistent with the
+completed model. The number forced in the full support is
+therefore $t+c$ with $c$ nondecreasing upwards. Since
+hidden positions are forced, $u=N-t-c$, even for masks
+chosen independently at each node.
+
+On any upward path the high nodes have at most $2p-1$
+distinct $t$ values. Indeed, there are at most $p$ high
+arities and thus at most $p$ values of $u$. Read just the
+high nodes. Start a group at each new strict minimum of $u$,
+including the first node. Within a group the increase of $t$
+from first to last is at most the increase in $N$, because
+$u$ never falls below its initial value there. The total
+growth of $N$ across the groups is at most $p-1$, since
+$W+1\le N\le W+p$. Sum one per group plus that growth.
+
+Follow the leaf $C_m$ to the root. Off this path every chain
+position present is exposed since $C_m$ is outside. A low
+node holding a private chain unit thus has arity one and
+holds no chain clause. Consider each sibling subtree along
+the path. If it contains two or more private chain units of
+either sign, mark the minimal nodes containing at least two
+such units. Each has exactly two by binarity and is high.
+Also mark a high sibling root with exactly one such unit.
+These marks are disjoint.
+
+A mark has support at most $p+2+j$, where $j$ is its largest
+chain clause width, using $j=1$ if none is present to allow
+for $x$. This uses nesting. Hence $W-p-1\le j\le W-1$.
+There are at most $p+1$ marks since there is just one chain
+record of each such width. Charge to each mark its own
+positive units, at most two. In a sibling with at least two
+chain units, any positive unit outside the marks first enters
+a node with at least two units of the chain by joining a
+subtree containing a mark. Charge it to one such descendant
+mark. Each charge strictly increases $t$ on that mark's
+upward path of high nodes. The mark already accounts for
+the first count, leaving at most $2p-2$ additional charges
+per mark. This accounts for at most $2p(p+1)$ positives.
+
+Each remaining positive unit arrives on the path from $C_m$
+via a low sibling of arity one. At most $2p-1$ such steps
+start high and at most $2p-1$ end high, by the distinct
+starting and ending counts. A low-to-low step cannot leave
+two or more chain units outside. Otherwise both nodes
+expose at least two positions. At the old node each active
+row spans the exposure, including the incoming positive
+position. All such rows are chain rows and are satisfied
+by the new unit. Old hidden units remain present even if
+re-exposed. The sibling contributes no row on the remaining
+outside chain positions. No active row can span the new
+exposure, a contradiction. Only the last two arrivals can
+be exceptions. Adding $2(2p-1)+2=4p$ gives the bound.
+Joining the model units first always gives at most two.
+\end{proof}
+
+Consequently the family in Proposition~13.46 still has
+identical responses after adding all these long dense tests
+to the earlier sparse tests. Every nonempty family gives
+one on the sparse tests and two on the long chains above
+the bound. Other dense attachments remain open.
+
+\begin{proposition}
+On a single chain with only the boundary unit and the
+private units, the binary singleton optimum is one exactly
+when all private units are negative. Allowing three children
+gives one for every sign pattern, even for any number of
+chains sharing only the boundary.
+\end{proposition}
+\begin{proof}
+With all private units negative, start at $C_m$, append
+the negative unit on $z_m$ and hide that position. The
+residual is exactly the preceding clause. Join that actual
+row, continue downwards, and join the resulting forced $x$
+to its unit at the empty root. For $m=0$ use just the unit.
+
+Conversely, no high node is possible on the single chain.
+Any sibling on the widest clause's path that holds a unit
+contains just that unit, since its full support is shared
+with the widest clause. Suppose a positive private unit
+arrives. The boundary unit cannot already be inside. It
+would satisfy all rows, leaving the incoming variable
+visible and free, impossible both at the forced singleton
+arity and at the occupied larger arities. Thus $x$ and the
+incoming position are exposed before the step. The spanning
+row argument satisfies all active rows at this step, leaving
+at least $x$ visible and free, again impossible.
+
+For three children, start with an incoming subtree exposing
+just the forced $x$, initially the unit leaf. In each chain
+start at the widest clause and join the current block, the
+unit on $z_i$ and $C_{i-1}$ in one step, hiding $z_i$. At
+the last step use the incoming subtree in place of $C_0$.
+Either sign satisfies the longer clause or reduces it to
+the shorter one. The shorter clause gives exactly the desired
+table on all partial inputs. The result again exposes just
+the forced $x$. This iterates and respects strict visibility.
+\end{proof}
+
+The $2^m$ completed keys are distinct for whole profiles.
+Pair each row with its own unit and reserve $x$ as in
+Proposition~13.43. Width fixes each row, and a first wrong
+unit introduces an extra shared position. The two signs give
+$2^i$ versus $2^i-1$ successful total inputs. For binary
+singleton trees, of the $3^m$ originals exactly one has
+spectrum $\{1\}$, exactly $3^m-2^m$ force a positive and
+have $\{2\}$, and $2^m-1$ have both. The projected score
+classes overlap on precisely that last set. With three
+children every one of these originals has spectrum $\{1\}$
+under all the chain attachments just described.
+
+Checks through five private positions include 57 binary
+exclusions and 99 explicit upper trees. In a separate
+control at widths two and three, making the new private
+supports disjoint also increased the number of positions.
+Adding the missing isolated unit to the nested example
+made all eight decisions agree across four tested cores and
+two visibility rules.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/a26849c5/research/opus-results/2027-01-01-evening-review.md}{Path argument and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/a26849c5/experiments/results/cnf-opus-jan01-evening-review}{Chain, control and exchange checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

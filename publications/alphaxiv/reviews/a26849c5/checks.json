@@ -1,0 +1,336 @@
+{
+  "added_proof_blocks_since_v39": 3,
+  "added_subsections_since_v39": 2,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": [
+      "experiments/results/n01-01-arities/arities.json",
+      "experiments/results/cnf-opus-jan01-dawn-review/exchange.json"
+    ],
+    "independent": {
+      "chains": {
+        "original_spectra": {
+          "1": {
+            "both": 1,
+            "one": 1,
+            "two": 1
+          },
+          "2": {
+            "both": 3,
+            "one": 1,
+            "two": 5
+          },
+          "3": {
+            "both": 7,
+            "one": 1,
+            "two": 19
+          },
+          "4": {
+            "both": 15,
+            "one": 1,
+            "two": 65
+          },
+          "5": {
+            "both": 31,
+            "one": 1,
+            "two": 211
+          }
+        },
+        "stats": {
+          "binary_exclusions": 57,
+          "binary_trees": 5,
+          "subsets": 72111,
+          "table_inputs": 66407,
+          "ternary_trees": 94
+        }
+      },
+      "dense": {
+        "checks": {
+          "exclusions": 41,
+          "partial_inputs": 15059,
+          "single": 2,
+          "subsets": 18631,
+          "trees": 15
+        },
+        "decisions": {
+          "T1": {
+            "disjoint_k1": [
+              2,
+              2
+            ],
+            "disjoint_k2": [
+              1,
+              1
+            ],
+            "nested_k1": [
+              2,
+              2
+            ],
+            "nested_k2": [
+              1,
+              1
+            ],
+            "nested_k3": [
+              2,
+              2
+            ],
+            "none": [
+              2,
+              2
+            ],
+            "padded": [
+              1,
+              1
+            ]
+          },
+          "T2": {
+            "disjoint_k1": [
+              2,
+              2
+            ],
+            "disjoint_k2": [
+              1,
+              2
+            ],
+            "nested_k1": [
+              2,
+              2
+            ],
+            "nested_k2": [
+              2,
+              2
+            ],
+            "nested_k3": [
+              2,
+              2
+            ],
+            "none": [
+              2,
+              2
+            ],
+            "padded": [
+              1,
+              2
+            ]
+          },
+          "ab": {
+            "disjoint_k1": [
+              1,
+              1
+            ],
+            "disjoint_k2": [
+              1,
+              2
+            ],
+            "nested_k1": [
+              1,
+              1
+            ],
+            "nested_k2": [
+              2,
+              2
+            ],
+            "nested_k3": [
+              2,
+              2
+            ],
+            "none": [
+              1,
+              2
+            ],
+            "padded": [
+              1,
+              2
+            ]
+          },
+          "x": {
+            "disjoint_k1": [
+              2,
+              2
+            ],
+            "disjoint_k2": [
+              2,
+              2
+            ],
+            "disjoint_k3": [
+              2,
+              2
+            ],
+            "nested_k1": [
+              2,
+              2
+            ],
+            "nested_k2": [
+              2,
+              2
+            ],
+            "nested_k3": [
+              2,
+              2
+            ],
+            "none": [
+              1,
+              1
+            ],
+            "padded": [
+              2,
+              2
+            ]
+          }
+        }
+      },
+      "nine": {
+        "distinct": 2160,
+        "exact_pair_survivors": 0,
+        "independent_trees": {
+          "distinct_sets": 5551,
+          "failures": 0,
+          "no_identity": 20850,
+          "trees": 2027025
+        },
+        "maximal": 2058,
+        "subset_moves_per_tail": 483552,
+        "tails": [
+          "empty",
+          "x",
+          "-x"
+        ]
+      }
+    },
+    "scope": "Checked chain spectra through five private positions, the matched-size dense control and both nine-record exchanges. The all-size bound uses the proof in Section 13.78."
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_k01_01_nine.py",
+      "sha256": "2049dce260d4a0eb3269c525c222b7ba154399310557049cb65bf475fee3a712"
+    },
+    {
+      "path": "experiments/claude_n01_01_arities.py",
+      "sha256": "38fcc8f2b0db63cfe2c41db2f50baeb56923739b04966ff7df7dd24b1f0f4595"
+    },
+    {
+      "path": "experiments/claude_n01_02_dense.py",
+      "sha256": "0cf96f2b82fd8ce9caa8013d6b228c3d125f366d13f7332c0053eb0b3c26f8f9"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-dawn-review/exchange.json",
+      "sha256": "491f498d671d21521402b0c3754dbf89a30f322460fdfc4fa1ec69bc4cfa6075"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-dawn-review/exchange.py",
+      "sha256": "d4637881f9803255498156cf009ef13598aaef2981499def7ef492199309e891"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-evening-review/certificates.json",
+      "sha256": "658df133b5d1c0acc07c2ac8842d2130ae7bc5a5f509f223f2319682d029c652"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-evening-review/chains.json",
+      "sha256": "3a9125048f449fba251f0cb8eb1aef4f0dd2795d47136977de99b21a0320946d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-evening-review/chains.py",
+      "sha256": "d935df6299a944277d1f423122a991af7923fc8d7a2a503cbe2510e35be566bc"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-evening-review/dense.json",
+      "sha256": "b52e9b14643483fc7c924f23a21403026b90b6c6f38ee44c7e70b0813bc8aa06"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-evening-review/dense.py",
+      "sha256": "b22e187e203ffa4036f2ab6ae60ea1eda5ccfd6c6931f69ca6b13cd339a0ea7d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-evening-review/nine.json",
+      "sha256": "c8f650c3121d72d3630ecc76ffd487b945c524a7ab37b7760614e93070f62b83"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-evening-review/nine.py",
+      "sha256": "87c45b3330c06f40b5c3d67cf4a9c1b449569e363141b68eb0f8c3b0efb1e111"
+    },
+    {
+      "path": "experiments/results/k01-01-nine/nine.json",
+      "sha256": "488bce2495b4ebd38691d1ace88709060a2ccee37c75f5c94ed1f69af8a524ec"
+    },
+    {
+      "path": "experiments/results/n01-01-arities/arities.json",
+      "sha256": "deea208f67895e2d14f7083c16f51e5592091e88db0782bd8685a65a2e7b5e6e"
+    },
+    {
+      "path": "experiments/results/n01-02-dense/dense.json",
+      "sha256": "6e4366cb7c5bb4d08636056530b5510347b35c042eb59989407ea9faa8e923d2"
+    },
+    {
+      "path": "publications/alphaxiv/reviews/97070d34/checks.json",
+      "sha256": "2b33ec8019380a8b93d8405490611286c29c7a25c36e618d2b7da1cba75cca6f"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "b6d7520c8a6ba7950b9daaa0bbea95911f94a9da61ef4d9b7e6c541fd6fa0251"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-dawn-review.md",
+      "sha256": "2abb0f32d85ebf5c675a806f15141ad76a51094ba696006e080edab56d954bd5"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-K01-01-nine.md",
+      "sha256": "246f42fdc07735bb0d2ffe2dc024dc1c3b872a68f296b97dd2d4209821417801"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-N01-01-arities.md",
+      "sha256": "3c6f4e62027855cd57f63265b0ac8355fff1b8903599c37671c3ae01739d1577"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-N01-02-dense.md",
+      "sha256": "a67d3a275990932ef5c6678669f77a00ceb42a73443bd4863de4c0076029ddad"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-afternoon-review.md",
+      "sha256": "569a2685b876c56e02d6edb21c9e565b9793e24fef54518c710721eeebddaf41"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-evening-review.md",
+      "sha256": "c6aa9abfcbf06d3622a1c595d8b1a8ede451f0c9edaa7636e11aa9385c01ffb5"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-morning-review.md",
+      "sha256": "2ccdd2d2b224e83a3e25c2d826ff0d4b40ba491c778e7db92b346f25cbab8ca4"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "0b2a8296a99230bcc6076a461fc9b0d9615585ecc0e4b659b9353644ada5faef"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "6c7c204b3fee95cb3efef312cb44073b439ce69d85ca460b7c846a924d695402"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 153,
+  "limits": "The dense nested chain lower bound requires binary joins with singleton leaves. Necessity for optimal spectra over unrestricted attachments remains open.",
+  "local_pdf_sha256": "1b77b1f55539f81413840887b2c3b4d55b45d9f663cd8b8798038d9e0ab50649",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "50180034e8d0f105355278b5db4f0d1afbbc44172cb10b583c4466415f9f1f62"
+  },
+  "pages": 524,
+  "passed": true,
+  "previous_proof_blocks_preserved": 152,
+  "previous_published_version": 39,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "a26849c5719760f1937baf092132eb60332c12a1",
+  "revised_subsections": [
+    "13.78 When a dense sequence of widths forces the same score"
+  ],
+  "total_proof_blocks": 155,
+  "visual_pages_inspected": [
+    1,
+    514,
+    515,
+    516,
+    517,
+    518,
+    524
+  ]
+}

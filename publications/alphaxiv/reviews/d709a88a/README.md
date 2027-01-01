@@ -1,0 +1,7 @@
+# January 1 morning manuscript check
+
+[Research checkpoint d709a88a](https://github.com/akmaier/OracleMachines/commit/d709a88a54a1076d12e6f2d236ddf78f9337b02b) includes the [proof and scope](../../../../research/opus-results/2027-01-01-morning-review.md). In [Section 13.75](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) Proposition 13.42 characterizes inclusion of observed model profiles with a single pinned attachment. Proposition 13.43 gives a family of exponentially many distinguishable completions. Necessity after retaining only optimized scores remains open.
+
+The [verification record](checks.json) covers 46 evidence files. Each of the four [checks](../../../../experiments/results/cnf-opus-jan01-morning-review/) reproduced twice. The J01-06 replay checks 98 decisions via 36 full tree certificates and 18 exclusions after sign normalization. The marker and probe tests verify small cases of recovering the unit slot and boundary sign. The path check excludes 144 possible placements for a prescribed tree, and the prefix family was enumerated through seven variables.
+
+The 519-page draft preserves all 148 proof blocks from the dawn draft and all 139 from the last public version. It has 150 proof blocks and no LaTeX warnings or bad boxes. Pages 1, 509–511 and 519 were inspected visually. The [live PDF check](prior-publication-check.json) matched the [December 31 release](../../2026-12-31-v38/publication.json) byte for byte. The cover retains its publication date pending the January 1 noon release.

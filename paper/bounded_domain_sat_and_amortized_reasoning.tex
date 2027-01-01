@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{983a2855}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{d709a88a}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -29738,6 +29738,192 @@ subset of the arity vectors or choose a different grouping.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/983a2855/research/opus-results/2027-01-01-dawn-review.md}{Capacity proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/983a2855/experiments/results/cnf-opus-jan01-dawn-review}{Finite exchange and overlap checks.}
+
+\subsection{One attachment tests inclusion of whole model profiles}
+
+A profile retains the tree shape and the exposed arity and
+signed table class at each node. It forgets names, roles,
+record identities and which slots came from the attachment.
+Write $P_t(K)$ for all such profiles of completed type $t$
+after attaching a compatible pinned model $K$, and
+$P_E(K)=\bigcup_{e\in E}P_e(K)$. We can characterize inclusion
+of these sets even when the target may reshuffle every record.
+
+Fix a core with $N$ positions, $m$ completed records and
+true literal $\beta$ on the named boundary $x$. Compare types
+at this same sign. At a core node let $p$ count its private
+positions and $s$ those used also outside the node. Use primes
+for target counts. In each of the following tests require one
+placement from $E$ on each binary singleton tree of $t$, with
+the boundary unit slot and presence of $x$ on each side of
+every cut preserved. Rooted maps fix $x$ positively when present.
+\begin{itemize}
+\item Strict visibility uses $\leadsto_{\ge}$ of Section~13.74.
+Thus $p'=p$, $s'\le s$ and the full rooted tables agree.
+\item Local visibility requires $s'\le s\le p\le p'$. The full
+source table must match a rooted target table exposing $p$
+private positions including all shared ones, and $x$ if present.
+\end{itemize}
+
+\begin{proposition}
+For either visibility rule and all cap pairs the corresponding
+test is equivalent to $P_t(K)\subseteq P_E(K)$ for every
+compatible pinned attachment. It suffices to check this
+inclusion at one attachment $K_*$ depending only on $N,m,\beta$.
+\end{proposition}
+\begin{proof}
+Strict sufficiency follows from Section~13.74. Locally, to
+expose $a$ private positions in the source hide $p-a$ further
+positions in the target. At least $p-s'$ exposed private
+positions there are internal. Their units force them, so the
+same signed swaps work, keeping $x$ fixed. Project any
+attached tree to the core and refine as before. On restoring
+the exterior, retain $x$ until propagation has been combined,
+then restrict the observation. This transports the entire profile.
+
+For necessity let $M=N+1$. A short probe consists of
+$\neg\beta$ and $M$ fresh positive variables, a long one of
+$\beta$ and $2M$ fresh positive variables. All fresh groups
+are disjoint. Call their variables tags. Take $3m-1$ short
+and $m$ long probes. Add an anchor clause containing positive
+$x$ and all $(5m-1)M$ tags. Pin the tags positive and $x$ to
+the prescribed sign. Merge the boundary unit with the core.
+
+Decorate any binary singleton core tree. At each original
+leaf join its record to a short probe, then to a long one.
+This is its first reading. At an original join the first
+reading combines its children's second readings. At each of
+the $2m-1$ original nodes the second reading joins the first
+to one more short probe. Append the anchor and tag units
+above the final second reading. Expose all leaves fully.
+At second readings hide precisely the internal private
+positions. At other joins through these readings expose
+everything locally, and strictly inherit only those hidings
+already made by children. Above the readings expose just the
+positions used outside. The anchor keeps every tag present
+and $x$ visible at both readings.
+
+Any target matching this profile has as many leaves as
+records, so all leaves are singletons. Width identifies the
+core nonunits, probe categories, anchor and unit slots. A
+nonunit has its units outside. At the first short probe
+paired with the $x$ unit, that unit shortens the probe.
+A unit of one of its tags would satisfy it, giving $2^M$
+successful total inputs instead of $2^M-1$. A nonincident
+unit either increases arity or stays hidden and yields no
+visible force on empty input. Thus the $x$ unit is fixed.
+At the top second reading only $x$ and tags are exposed,
+with just $x$ forced. Any tag unit below would add a visible
+force. This recovers the core unit slots. For each core
+nonunit the first short probe join detects the presence of
+$x$ by arity, since all its units are outside this pair.
+
+At the second reading $s'\le s$ is necessary. Locally the first
+reading requires $p'\ge p$ with exactly $p$ target private
+positions visible. Strictly let $\Delta$ be target minus
+source full support size. Equal arities make this the difference
+of hidden counts as well. It is zero at leaves. At ordinary
+joins through these readings the source hides no new positions,
+so $\Delta$ is at least the sum of its child values. A second
+reading preserves $\Delta$ because each side adds precisely
+$M$ new tags. Both placements use the whole support at the
+top second reading. Its zero difference forces zero throughout
+by induction upwards and then downwards. Hence $p'=p$.
+
+It remains to recover rooted maps from unnamed tables at a
+first reading. On target coordinates connect the members of
+each image of a source tag group, and also the members of
+each native tag group. Within either kind of group all
+underlying permutations are available by signed automorphisms,
+using conjugation for image groups. Edge transpositions thus
+give every underlying permutation in a connected component.
+In each component the numbers of image and native tags are
+multiples of $M$ differing by at most $N$, the maximum number
+of visible nontags. They are equal. Postcompose to align the
+two tag unions.
+
+Leaving tag inputs unset recovers the exposed core table,
+temporarily including a free $x$ if absent. For a consistent
+partial input on nontags, measure the fewest tag assignments
+that force a new tag without conflict. If $\beta$ is in the
+closure the minimum is $M-1$. If $\neg\beta$ is in it the
+minimum is $2M-1$. Otherwise a whole group must first force
+a boundary value, then all but one of an opposite group must
+be assigned. This costs at least $3M-1$, possibly infinity.
+Both probe polarities occur at every first reading.
+
+This invariant recovers membership of both signs of $x$ in
+each consistent closure. The image literal and the intended
+literal therefore agree in all closures. Swapping them with
+their signs preserves the table. Indeed the swapped input
+lies in the original closure, and monotonicity and idempotence
+in both directions give equality. Conflicts follow by the
+involution. Drop the temporary coordinate if originally
+absent. Locally this gives the specified rooted match. Strictly
+the inherited hidden sets have equal size. Restore those
+unit-forced coordinates with signs aligned, rejecting
+contradictory inputs and returning any omitted forces.
+This recovers the full rooted tables, proving necessity.
+\end{proof}
+
+A prescribed tree already distinguishes the tests. On the
+private path with positive rows $ab,ac,bd$, denoting binary
+disjunctions, compare two orders joined from the left.
+\[
+ b,bd,\neg a,ab,ac,d,c
+ \qquad\hbox{and}\qquad
+ d,bd,\neg c,ac,ab,b,a .
+\]
+At prefix four the source private exposure interval is $[2,3]$
+and the target interval is $[2,4]$. The target can hide one
+extra force and restore it at five locally. All prefix intervals
+are contained in the corresponding target intervals and the
+free counts agree. Every row present is satisfied after
+propagation. None of the 144 width-compatible placements
+passes the strict test. This is a fixed-tree distinction.
+Starting with $\neg a,ab,ac$ instead forces three positions.
+A first pair forcing two requires $\neg c,ac$ on the target.
+No second row there forces a third position. Thus the
+local test also fails when all trees are required.
+
+\begin{proposition}
+For $n=k+1\ge1$ a fixed signed core admits $2^k$ completed
+models with individually distinguishing profiles and $3^k$
+different unions of profiles from actual pin patterns.
+\end{proposition}
+\begin{proof}
+Pin $x$ positive and include the rows
+\[
+ x\lor\neg a_1\lor\cdots\lor\neg a_{i-1}\lor a_i,
+ \qquad 1\le i\le k .
+\]
+All assignments work. Pair each row to its last unit,
+reserving $x$. Width fixes each row. A nonincident private
+unit still occurs outside this pair and increases the required
+arity, even locally. The successive widths force each last
+unit in turn. At width $r$, successful total inputs to the
+pair number $2^{r-1}$ or $2^{r-1}-1$ according to its sign.
+This tree excludes every different assignment simultaneously,
+so its decorated profile distinguishes the completion.
+Each private pin has three choices, free or either sign,
+giving distinct unions. The single unit suffices for $k=0$.
+\end{proof}
+
+There are $4^k$ incidences of originals and models, and $7^k$
+ordered pairs of originals sharing a model. Opposite pins
+exclude intersection. Otherwise the intersection has $2^f$
+models for $f$ jointly free positions. Two models differing
+at $h$ positions occur together in $2^{k-h}$ originals.
+These distinctions require variable data if one must preserve
+whole profiles. At least half the completions share an
+unattached minimum. Equality of unions characterizes the
+collective closure. A single target covering all profiles
+is a separate requirement. Whether optimal spectra alone
+recover these distinctions remains open.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/d709a88a/research/opus-results/2027-01-01-morning-review.md}{Proof and remaining implication.}
+\href{https://github.com/akmaier/OracleMachines/tree/d709a88a/experiments/results/cnf-opus-jan01-morning-review}{Probe, placement and overlap checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

@@ -1,0 +1,418 @@
+{
+  "added_proof_blocks_since_v38": 11,
+  "added_subsections_since_v38": 5,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "independent": {
+      "families": {
+        "chain": [
+          {
+            "families": 1,
+            "incidences": 1,
+            "models": 1,
+            "ordered_intersecting": 1,
+            "variables": 1
+          },
+          {
+            "families": 3,
+            "incidences": 4,
+            "models": 2,
+            "ordered_intersecting": 7,
+            "variables": 2
+          },
+          {
+            "families": 9,
+            "incidences": 16,
+            "models": 4,
+            "ordered_intersecting": 49,
+            "variables": 3
+          },
+          {
+            "families": 27,
+            "incidences": 64,
+            "models": 8,
+            "ordered_intersecting": 343,
+            "variables": 4
+          },
+          {
+            "families": 81,
+            "incidences": 256,
+            "models": 16,
+            "ordered_intersecting": 2401,
+            "variables": 5
+          },
+          {
+            "families": 243,
+            "incidences": 1024,
+            "models": 32,
+            "ordered_intersecting": 16807,
+            "variables": 6
+          },
+          {
+            "families": 729,
+            "incidences": 4096,
+            "models": 64,
+            "ordered_intersecting": 117649,
+            "variables": 7
+          }
+        ],
+        "path": {
+          "placements": 144,
+          "source": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ],
+          "surviving": 0,
+          "target": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ]
+          ]
+        }
+      },
+      "markers": {
+        "first_arity": 688,
+        "first_table": 172,
+        "ordered_pairs": 7568,
+        "top_table": 4
+      },
+      "probes": {
+        "blocks": 128,
+        "conflicts": 480,
+        "opposite": 96,
+        "same": 488,
+        "signed_swaps": 72,
+        "tag_input_orbits": 188160,
+        "unset": 88
+      },
+      "replay": {
+        "counts": {
+          "decisions": 98,
+          "exclusions": 18,
+          "local_pairs": 27,
+          "partial_inputs": 55236,
+          "strict_pairs": 22,
+          "subsets": 18414,
+          "trees": 36
+        },
+        "distinct": 54,
+        "separations": [
+          {
+            "beta": -1,
+            "context": "(beta v z)",
+            "high": 2,
+            "low": 1,
+            "low_tree_checked": true,
+            "tail": "x",
+            "visibility": "local"
+          },
+          {
+            "beta": -1,
+            "context": "(-beta v z)",
+            "high": 2,
+            "low": 1,
+            "low_tree_checked": true,
+            "tail": "x",
+            "visibility": "local"
+          },
+          {
+            "beta": 1,
+            "context": "(beta v z)",
+            "high": 2,
+            "low": 1,
+            "low_tree_checked": true,
+            "tail": "-x",
+            "visibility": "local"
+          },
+          {
+            "beta": 1,
+            "context": "(-beta v z)",
+            "high": 2,
+            "low": 1,
+            "low_tree_checked": true,
+            "tail": "-x",
+            "visibility": "local"
+          }
+        ]
+      }
+    },
+    "scope": "J01-06 independent replay using 36 positive tree certificates and 18 exclusions. All 98 decisions checked. The attachment theorem uses the proof in Section 13.75."
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_g27_01_types.py",
+      "sha256": "52eeb29d967b782fcac48bb9003a92080ab99789daf75b75e440406b92adfd5d"
+    },
+    {
+      "path": "experiments/claude_j01_06_strict.py",
+      "sha256": "0039e4c81ba4f10fb6765cb5b03549dd6394b7b68e2a20f5a964d5c44410586d"
+    },
+    {
+      "path": "experiments/claude_k28_01_single.py",
+      "sha256": "c5ecb67a9eee634e609f77b117edecb536f6b299982c313330e9af4eaf9cfab9"
+    },
+    {
+      "path": "experiments/claude_k28_03_caps.py",
+      "sha256": "029910fbd11d1864d988bbb64b8ab45f3e38b1073f197a8e4fad4a43e88f1c56"
+    },
+    {
+      "path": "experiments/claude_l28_05_glue.py",
+      "sha256": "2bb6556e52c6c9e84bb73ece1a1951d4decbfdb9646393d70c76b05f126ad276"
+    },
+    {
+      "path": "experiments/claude_m29_06_sharp.py",
+      "sha256": "b0eeea8edbc469194dd346a9d1cd42cb6fc63f27d8a1ec3cc4af795f691ddd04"
+    },
+    {
+      "path": "experiments/claude_n29_01_families.py",
+      "sha256": "89887010ef9ed82205ca879b728bb9fac5bb39fa62a3a93a757236456698e5fe"
+    },
+    {
+      "path": "experiments/claude_n29_04_upper.py",
+      "sha256": "f2bbca9965aa0a789ce85b6435e3e442a7d93349ddce57b77881f7844343c013"
+    },
+    {
+      "path": "experiments/claude_n29_09_biip.py",
+      "sha256": "7fd3d60a3f726c65c4bfce1bd1e090e9d0a19eadde3387df2c776ba5d71e55b9"
+    },
+    {
+      "path": "experiments/claude_n29_10_counts.py",
+      "sha256": "72b7f65eaf9e831a68e0de4034017fa6e3169fa16a1478fa60916a08f4135521"
+    },
+    {
+      "path": "experiments/claude_n29_12_two.py",
+      "sha256": "6eff553f4f66a67b291706ae0b98d0a2c74d68309610cc3dd7912ed36063a62f"
+    },
+    {
+      "path": "experiments/claude_n29_14_overlap.py",
+      "sha256": "122c1b48cc5f4e70cb47a687bc8105f6355ed90c26e4c3670da0448442fa7e53"
+    },
+    {
+      "path": "experiments/claude_p30_03_edge.py",
+      "sha256": "1e9e8201071031d7935e5bc99bce30c24a15d5e8dde5ad926d071a5c1fcdf702"
+    },
+    {
+      "path": "experiments/claude_p30_27_pairs.py",
+      "sha256": "f378d2f62c4229d01b32edb6e92e718a096df215aec014c74e9753695578fc96"
+    },
+    {
+      "path": "experiments/claude_s31_02_ternary.py",
+      "sha256": "0cc2eaf0cf1a6bd0d1a2c8dbd5f6ec76c0e9c219e73d6b8dfbef6354cbac3f2f"
+    },
+    {
+      "path": "experiments/claude_t31_05_layout.py",
+      "sha256": "ae20581d93ac48ca5c087ecd294a6c33c389e9a7ba4dfb1f7400ca425b6e7952"
+    },
+    {
+      "path": "experiments/claude_u31_04_detect.py",
+      "sha256": "0fe128a25aea4d7d18d40edc507b4daf1191e3a81fee2cf37867b18839e8954f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec28-context-review/context.py",
+      "sha256": "05b31e0fa4c1d470921bd0a5dcfe9972c5d203295bd44b0253b8be48190e2883"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-afternoon-review/responses.py",
+      "sha256": "5d76e9b9f8645d9456591cecd96310053323a0cba87d780b47a606461bf6835d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/spokes.py",
+      "sha256": "630f939309dbf9d38636c96871d3613c486a4d168974bb225c440fc73cf73011"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-evening-review/squares.py",
+      "sha256": "caf65d259951a32ff1a434b984be950ba97bc908a56560bcaa37d801ffabe714"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-morning-review/contexts.py",
+      "sha256": "bcd06b431c57175202f4753bad1831d20b5187c2cfd07e434c6116d5721fb815"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec30-midnight-review/nested.py",
+      "sha256": "a696f56eeba2e8742f9d6f0e66a2b8b4ba43f86de78f8dc7ed1a5f8b5d6db871"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-afternoon-review/audit.py",
+      "sha256": "3cfedde4eb88e9258889a7b2d414f83e1a658bb78d9247a10260168ffc8ff30b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-dawn-review/columns.py",
+      "sha256": "cf3902bc9b10bd1f1ad9656dc7f4a066deff2c01d045b1c118820bcf5f771844"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-midnight-review/fibres.py",
+      "sha256": "24ede0616a1c97eb58c27efd2bd534b6ba9d2348648021acc05784eb91a6bdbb"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/audit.py",
+      "sha256": "c7d2f35b74ab29499843a1d4a4d8119e022cde3e954fad070d2d972e2a356f2a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/families.json",
+      "sha256": "b3f610be0506004e0ee89a6d30a285a1c1932e29b5c5a72307121134c01e6108"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/families.py",
+      "sha256": "38dc7f114dbd7568c4a4c46f053e017f6d083ed6a51a470510afcb1f9f3dbd22"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/markers.json",
+      "sha256": "7ad2f3923f61c002d4bd22aacc10ab8e526f39c565b746aeeea180a621ac836d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/markers.py",
+      "sha256": "44b164faae6fd78f5e9902548e4ce1fe97f2bbe4b9533d33b0842b25ab050619"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/probes.json",
+      "sha256": "f26ea011c77a578a3ebb25b881ee9683146e52fe709d8ace370aa155377423b4"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/probes.py",
+      "sha256": "28be8aaebee371314bb74370c72208eb5a304c6d8a0a130bcbfbf8c40d5d1623"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/replay.json",
+      "sha256": "b7788e3f8d5e02d673d5a31521f6beb844854f854ec6d7b74c76aabde7ed08ba"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/replay.py",
+      "sha256": "0df6fa5cc552ac4e423002cae6c72d3602da25e6a0f0811d13cc066e047d4dd4"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-morning-review/trees.json",
+      "sha256": "e75b6976e8d1aa7794cc887a842b4a51559458d80681b8b67547b0768485f5b8"
+    },
+    {
+      "path": "experiments/results/j01-06-strict/strict.json",
+      "sha256": "ac90705f15ffd5974211a592bf21b4ed79d26714d6f9c4d922c920a7243080fd"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "5be1e0452899ea9e8e9330dab7bb9488291c2b0940df5a36cdbd79c10eb727e0"
+    },
+    {
+      "path": "research/opus-results/2026-12-29-dawn-review.md",
+      "sha256": "2abb0f32d85ebf5c675a806f15141ad76a51094ba696006e080edab56d954bd5"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-J01-06-strict.md",
+      "sha256": "6a58992b33562bca1afc94f689df11032e9eef899417f3865be467f199a65366"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-dawn-review.md",
+      "sha256": "834f3c5cc7112fa5d3e5d88a5332b71b9b293a53b5c056a29ac290957e15b32d"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-morning-review.md",
+      "sha256": "2ccdd2d2b224e83a3e25c2d826ff0d4b40ba491c778e7db92b346f25cbab8ca4"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "edd30c02f3f942f0b9eecd8c10ae916a18c1f07aec60d94acd68d7a10be044ec"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "e49090fe63da3b1a776b1ccde9c0b964ae6bbf470a74ce2c75aeddf1f766dd8c"
+    },
+    {
+      "path": "verifier/verify_certificate.py",
+      "sha256": "59104349a42e05c7c2a4e1c7b8086c9dc56c22b19737d7e66752cc3272abfa86"
+    },
+    {
+      "path": "verifier/verify_model.py",
+      "sha256": "cbd3f75df903ec5a5f289d695518aa8dd636a550fad59baf16bb7d886ec01d96"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 148,
+  "limits": "Profile inclusion is characterized. Necessity for optimal spectra over all groupings remains open, as does a separation between the two whole-tree tests over all trees.",
+  "local_pdf_sha256": "eab2f1be6eb500b7d2d3d0ecf4af8f7b09f386c86b6d961059d6b1a5a7958046",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "0c48e554053e3a4ea26d7c8392a3689502d9321b347325db65e2391da28db74f"
+  },
+  "pages": 519,
+  "passed": true,
+  "previous_proof_blocks_preserved": 139,
+  "previous_published_version": 38,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "d709a88a54a1076d12e6f2d236ddf78f9337b02b",
+  "revised_subsections": [
+    "13.75 One attachment tests inclusion of whole model profiles"
+  ],
+  "total_proof_blocks": 150,
+  "visual_pages_inspected": [
+    1,
+    509,
+    510,
+    511,
+    519
+  ]
+}

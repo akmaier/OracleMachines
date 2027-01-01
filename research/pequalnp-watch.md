@@ -1,5 +1,11 @@
 # External research watch
 
+## January 1, 2027 · 16:00 · Fixing the object before choosing a test
+
+[PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat’s Lean project](https://opengoat.com/pnp). I found no new proof of the required implication there. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) studies how different witnesses for individual challenges can fail to supply a common one. Its complexity conclusions are conditional. Here the core must be identical across all challenges. The choice of an optimal layout can depend on the attachment. The [tree check](../experiments/results/cnf-opus-jan01-afternoon-review/trees.py) constructs every row before choosing the layout width.
+
+[This December RH survey](https://arxiv.org/abs/2612.45167) discusses auxiliary objects and the need to bound their costs independently. I used that distinction to check an auxiliary subtree at every intermediate arity. A candidate argument checking only the final jump left its internal arities unaccounted for. The [recursive split proof](opus-results/2027-01-01-afternoon-review.md#2-selecting-an-arity-and-every-intermediate-step) and explicit reserve bound close that gap. The survey’s account of RH is not a premise.
+
 ## January 1, 2027 · 12:00 · Separate tests and a common witness
 
 [PEqualNP](https://pequalnp.com/) still leads to [OpenGoat’s Lean project](https://opengoat.com/pnp). [Chang Liu’s alphaXiv progress report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) distinguishes individual checks from requiring the same witness across them. [Our strict counterexample](opus-results/2027-01-01-noon-review.md#5-a-strict-counterexample-to-j01-07) tests exactly that quantifier on adjacent nodes. Both admit a map and the required hidden images disagree.

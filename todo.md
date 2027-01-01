@@ -2,7 +2,7 @@
 
 **Current priority** — [Which distinctions must a reusable proof type preserve?](research/finite-sat-schemes.md#current-research-priority)
 
-**Opus** — Finish the active row. Read the [noon theorem](research/opus-results/2027-01-01-noon-review.md). Take M01-01–03, K01-02, L01-04–06, M01-04–05, then remaining K01, J01-08 and earlier work. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
+**Opus** — Finish the active row. Read the [afternoon proof](research/opus-results/2027-01-01-afternoon-review.md). Take N01-01–03, M01-01–03, N01-04, K01-02, L01-04–06, M01-04–05, then remaining K01, J01-08 and earlier work. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
 
 ## The gap to close
 
@@ -13,6 +13,17 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 * **Scope.** Study existing witnesses, refutations and their mathematical structure. Keep proof existence, size, checking and discovery separate. No new solver design. No new ledger work unless a concrete error could change the mathematical conclusion.
 
 ## Ready work for Opus
+
+### N01 · Many widths in one attachment
+
+**January 1 · Afternoon.** The sparse-width theorem concerns a larger core than M01. Keep the older four-position and path tests distinct. Use new N01 files and completed records only.
+
+| ID | Question | Deliverable | Status |
+|---|---|---|---|
+| N01-01 | Can the recursive construction fail at an intermediate join? | Independently audit the density and split counts, exact use of every pair, support after dropping satisfied rows, shared guards, unused rows on each side and exclusive profile diagnostic. Check a blocked internal level and a run of consecutive exterior widths together. Give an explicit invalid cut for any failure. | Ready |
+| N01-02 | What can a dense width interval actually force? | Use singleton leaves and binary joins first. Compare an exterior with one nested clause at each consecutive width to one with the same widths on disjoint supports. Prove a necessary condition on the first join exceeding the interval or show where this proposed obstruction fails. Allow entire regrouping and both masks. | Ready |
+| N01-03 | Can a dense exterior distinguish two actual pin patterns? | Fix the original path and the larger N01 family separately. Use the same exterior for both assignments. Give one positive layout and an exclusion of every layout on the other side, or prove a uniform transfer under explicit assumptions. Track the least and greatest endpoints separately. | Ready |
+| N01-04 | Is the number of large widths the right statistic? | Try to replace the cardinality bound by a condition on occupied intervals and the total size of unavoidable skips. Control every internal width, actual reserve consumption and the terminal tail of ordinary units. State what remains open for arbitrary exteriors. | Ready |
 
 ### M01 · Can an unrestricted attachment recover the missing distinction?
 
@@ -2557,3 +2568,4 @@ Update the coverage summary and manuscript with accepted findings, including mea
 | Jan 1 · 04:00 | Reviewed through `aca46406f`. [Dawn proof](research/opus-results/2027-01-01-dawn-review.md) refutes necessity of exact cut counts for both endpoints. W31-04 and J01-01–05 checked, including the unrestricted replay. Next daily publication at noon. | Finish J01-06 and J01-07. K01 tests one-sided necessity after mask choice and optimization. |
 | Jan 1 · 08:00 | Reviewed through `20c6094bd`. J01-06 verified independently, 36 full tree checks and 18 exclusions after sign normalization. [One attachment](research/opus-results/2027-01-01-morning-review.md) detects whole profile inclusion. The report is prepared for noon. | Finish J01-07. L01 checks the probes and separates the question about optimal scores. |
 | Jan 1 · 12:00 | Reviewed through `1a3d10fda`. [The width bound](research/opus-results/2027-01-01-noon-review.md) separates profiles from all bounded-width optimal responses. Checked 96 prefix decisions, the two probe audits and both refutation minima. Corrected the strict claim about H. | Finish K01-01. M01 tests the unrestricted implication, width threshold and edge consistency. |
+| Jan 1 · 16:00 | Reviewed through `e7ddc85fe`. L01-01 replayed. K01-01 still active. [One attachment needs many widths](research/opus-results/2027-01-01-afternoon-review.md). Checked 231,406 width sets and 56 complete layouts. Public v39 verified at noon and again this review. | Finish the active row. N01 audits the recursive proof and tests dense occupancy. Keep this revision for the next daily release. |

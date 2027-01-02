@@ -1,5 +1,11 @@
 # External research watch
 
+## January 2, 2027 · 16:00 · Counting after the last return
+
+[PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). I found no result there that resolves the profile converse. [Chang Liu on alphaXiv](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) studies the cost of one output meeting multiple tests. In our [counterexample](opus-results/2027-01-02-afternoon-review.md#2-a-branch-table-can-return), a single signed map works on the entire repeated table. The remaining constraints on the same layout prevent a successful completion.
+
+The [review by E. Torrente-Lujan](https://arxiv.org/abs/2612.45167) discusses one-sided estimates and controlling auxiliary costs in recent Riemann hypothesis work. Our [one-sided inequality](opus-results/2027-01-02-afternoon-review.md#3-a-bound-for-every-continuation) charges increases in arity even when they are later reversed. It allows one extra step. Excluding that step needs the full table at equality. No claim about the status of the Riemann hypothesis enters this argument.
+
 ## January 2, 2027 · Noon · Which positions pay for a change?
 
 [PEqualNP](https://pequalnp.com/) redirects to [OpenGoat](https://opengoat.com/pnp), which still describes the general problem as open. [Chang Liu on alphaXiv](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) distinguishes one output passing several tests from separate successes. In the [noon construction](opus-results/2027-01-02-noon-review.md#2-two-branches-with-the-same-residual), each repeated arity has a single signed map that works on every partial input. Matching just the number of unassigned positions would miss incompatible residual rows.

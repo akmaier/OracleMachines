@@ -1,0 +1,70 @@
+# January 2, 2027 · Noon review · A shorter strict interval
+
+**First unproved implication.** Keep the signed nonunits, caps, visibility rule and boundary sign fixed. If the spectra of optimal scores agree against every compatible pinned model attachment, must the two [profile closures](2027-01-01-noon-review.md#1-what-we-compare) agree? Separate the least score and collective closure $C$ from the greatest score and individual closure $D$.
+
+**Lemma proved here.** On the [January 1 afternoon family](2027-01-01-afternoon-review.md), write $G=10s+4$, $p=44s+17+f$, $s,f\ge1$. With singleton leaves and binary joins, the strict optimum against a chain of $m$ fresh false literals guarded by true $x$ is one through $m=\lfloor p/2\rfloor-2$ and two from $m=p+G$, uniformly over the $2^f$ completed keys. At $s=f=1$ the previous open interval $27$ through $70{,}740$ contracts to **30 through 75**. No monotonicity in the intervening lengths is assumed. The unrestricted implication remains open.
+
+Use completed records, with one unit per position and duplicate rows merged. Each node exposes at least the positions shared outside, and only positions in its support. In a strict tree each exposed parent position must be exposed by a child. A single signed bijection compares the propagation tables for **all** partial inputs, including conflicts and newly forced exposed literals. The score counts the most different tables at any one arity. Minimize over all trees and masks to get $b$. Joining the units first gives $b\le2$. A clausal layout has the single-clause table at every positive exposure, including a forced literal at arity one.
+
+## 1. Counting disappearances in any strict tree
+
+Let the private graph of a core be connected after removing $x$. There are $p$ private positions, the maximum core width is $G\ge2$ and some core row has $x$ as its only true literal. Every exterior nonunit contains positive $x$ and otherwise uses only the $m$ fresh positions. Every width from two to $W=m+1$ occurs. Suppose $W\ge2G$. Let $J$ be the intersection of the fresh supports of **all** exterior rows of width at least $W+1-G$.
+
+**Claim.** If $|J|>p$, every strict score-one layout is clausal. In particular $b=1$ exactly when the core has a clausal layout and the exterior nonunits form one nested chain with all fresh literals false. For nested supports, including repeated widths with different signs, $|J|=m-G+1$, so $m\ge p+G$ suffices since $G\le p+1$.
+
+**Proof.** Call a node high when its exposure exceeds $W$ and low otherwise. Every positive low arity is occupied by a leaf. In a score-one tree each such node has a single-clause table. Hidden positions have units inside. On total exposed inputs substitute those hidden units. Exactly one input conflicts, so some active row spans the exposure and every active row there has the same residual. In particular an exposure of size at least two cannot contain a forced position.
+
+Choose any widest exterior leaf and follow its path to the root. A low node on this path with a fresh unit outstanding exposes its position. This position is unforced, since changing just its value preserves all inside rows when the guard is true. The spanning row must be exterior, with $x$ exposed and unforced. No private position can be exposed with it. Nor can any private record be inside. Hiding a private position collects every incident record, and connectivity without exposed private positions then collects the entire private core. This forces $x$, a contradiction.
+
+Off that path, the widest leaf outside keeps every occurring fresh position and $x$ exposed. A low node containing a fresh unit is that unit leaf alone. Otherwise it would expose a forced position alongside another position, or hide private records, which would bring in $x$. A low node containing an exterior row is just that leaf. Its full row is exposed, so it cannot also expose a private position, hide the forcing core, include a unit or contain a different exterior row. All other low nodes have arity at most $G$ by the spanning row argument.
+
+A minimal high node off the path therefore joins one exterior leaf to a core child of arity at most $G$. Two core children give at most $2G$, and two exterior children, or an exterior and a fresh unit, give at most $W$. Its exterior leaf has width at least $W+1-G$. This node and its ancestors off the path contain both exterior and private records and must stay high. They expose every position of $J$ because the widest leaf is outside. Every high node anywhere touches a private position by size.
+
+For $z\in J$ look at the parent of its unit leaf. The other child already exposes $z$ if it contains the chosen widest leaf. Off the path this parent must be high, and its other child must also be high. Indeed a low child could only reach above $W$ by starting at $W$ and missing $z$, impossible for a widest exterior leaf. Thus the other child always exposes $z$. Strictness prevents an arity increase. Equal arity would retain the identical mask but add a new force on $z$ to all previous forces. The two tables would differ even on empty input. Hence at least one position disappears. Charge one such position. The parents are distinct because their other child contains an exterior row. Each disappearance is permanent by strictness, and a hidden position has no occurrence in a disjoint subtree. Thus charges are distinct.
+
+If any high node exists, choose one $H$ with no high ancestor. Its parent, if present, must lie on the path. This low parent contains private records, so **all** fresh units have arrived there. At most one charge lies strictly above $H$, at that parent. Every other charged loss lies below or at $H$ or in a disjoint subtree, so none can use a position exposed at $H$. There are only $W+p$ positions in total and at least $W+1$ exposed at $H$. This gives $|J|\le1+(p-1)=p$, a contradiction. The argument includes a high root if the root mask is optional.
+
+Apply the [clausal criterion](2027-01-02-morning-review.md#1-which-completed-records-admit-a-clausal-layout). Each row has one true head, every false position points to the same head throughout, these arrows are acyclic and false occurrence sets are laminar. The core inherits these conditions. All fresh literals are false and all fresh occurrence sets meet in a widest row, so they are nested. All widths occur and duplicates were merged, forcing exactly the stated chain. Conversely the chain adds only fresh arrows into $x$ and nested sets disjoint from the core's false occurrence sets. This proves sufficiency too.
+
+For unrelated supports $J$ can be small. The [earlier threshold](2027-01-02-morning-review.md#2-a-strict-threshold-for-arbitrary-exterior-signs-and-supports) still applies without a common intersection.
+
+## 2. Two branches with the same residual
+
+Here connectivity and forcing are unnecessary. Suppose the core contains two clauses on disjoint private sets $A,B$ of width $G\ge2$, and a private position $b_0$ such that every nonunit touching it has a true private literal. Assume
+$$
+ 2G-1\le m\le\lfloor p/2\rfloor-2,\qquad
+ r=m-G+1,\qquad q=p-2G .
+$$
+Take the rows $C_i=(x\lor z_1\lor\cdots\lor z_i)$ for $r\le i\le m$, with the last $m-r$ literals false. Allow arbitrary model signs on the first $r$ positions and any additional positively guarded rows on just those positions and $x$.
+
+**Claim.** A strict layout of score one always exists.
+
+**Proof.** Start at $C_m$. Join the outer false units in descending order, hiding each immediately. Append the next matching row when its index is greater than $r$. Stop **before** appending the original $C_r$. This gives one derived copy and one independent leaf with the same table. Low arities so far have only clauses.
+
+Join one copy to the clause on $A$ and the other to the clause on $B$, exposing all still visible positions. Both start at $r+1+G=W+1$. Add the $B$ units singly on the $A$ branch and vice versa. Split the remaining $q$ private units as evenly as possible, again appending singly. At equal arities the tables consist of $C_r$, a disjoint width-$G$ clause and equally many independent forces. Match clauses literalwise and forces by signed renaming. These are equalities on all partial inputs.
+
+Merge the branches at $H=r+1+p$. The previous largest arity was $H-\lfloor q/2\rfloor\le H-r-1$. The two private clauses are now satisfied and the two copies of $C_r$ agree. Append all remaining rows touching $b_0$ at $H$, satisfied through private units. Join the guard unit and hide $b_0$ at $H-1$. Append every remaining nonunit there, satisfied by the guard or private units. Add $r-1$ inner units separately, hiding each immediately, reaching $H-r$. Finish with the last unit and empty root exposure. The descent uses previously unused arities and repeated joins there do not change the table. Every omission is after the last occurrence, with its unit present. No hidden position returns.
+
+## 3. What is partitioned?
+
+**Afternoon family.** Take the columns of $U(A,G)$ as the private clauses and $b_0=b$ in the [construction](2027-01-01-afternoon-review.md#1-observation-and-core). Its only incident nonunit $a_1\lor b$ has two true literals, excluding a clausal layout. The path connects the private graph and $x\lor\neg a_1\lor\neg a_2$ forces the guard under the private units. Section 2 and the [short splice](2027-01-02-P01-02-negative.md) cover the lower interval. Section 1 covers the upper interval even for arbitrary signs with nested supports. For $s=f=1$ the earlier $R=62+122+384=568$ gives $B+p=70{,}740$. Under local visibility the false chain gives one at every length.
+
+At each settled length all $2^f$ completed keys are in a single optimum class. All $3^f$ original pin patterns have that same singleton spectrum, with zero overlap between scores. Yet they have different unrestricted $C$ and $D$. There are $4^f$ original/key incidences and $7^f$ ordered pairs of originals sharing a key, including the diagonal. Each bit contributes two choices of key and two ways to specify it, and seven compatible pairs among nine pin pairs. Conflicting pins give an empty intersection, otherwise it has $2^u$ keys for $u$ jointly free positions.
+
+**Genuine overlap.** Take $x\lor a,a\lor b,b\lor c_i$ for $1\le i\le k$ with $k\ge0$, true $x,b$ and a false chain of length $m\ge k+4$. Here $p=k+2,G=2$. Negative $a$ forces the guard and has two heads, so Section 1 gives strict two. Positive $a$ gives strict one by the [nonforcing construction](2027-01-02-morning-review.md#2-a-strict-threshold-for-arbitrary-exterior-signs-and-supports). Each score has $2^k$ disjoint completed keys. Of the $3^{k+1}$ originals, exactly $3^k$ each have $\{1\},\{2\},\{1,2\}$, the last precisely those leaving $a$ free. Locally all have one.
+
+**At every size.** The [general classification](2026-12-29-dawn-review.md#6-which-partitions-are-complete) uses verdict and optimum on completed assignments and accepted addition-only RUP refutations with empty premises retained and the terminal empty proof line omitted. Each completion has a unique minimum over its finite layouts. Different layouts need not attain that minimum. Every original has a completed witness or refutation by completeness, never both. Projected score classes cover all originals and intersect exactly on originals attaining the corresponding scores via different completions. Keeping the full spectrum with the verdict restores disjointness. A matching profile preserves the observed tree's score. Collective matching allows the completion to vary with the challenge, individual matching requires one fixed completion throughout. The actual signed rows, masks, slots, maps, wiring, units, assignments and histories remain data. These arguments concern completed records. They neither exclude all alternative partitions nor settle unrestricted profile recovery or discovery cost.
+
+## 4. Verification
+
+* [R02-01](2027-01-02-R02-01-reduction.md) is verified. In the first mixing argument the child hiding the sole private position must contain all incident records. This is a consequence of hiding, not a requirement on an arbitrary core child. A hidden position returning locally brings a force. Compression of a permanently internal unit substitutes its fixed value first, preserving the remaining table. [Independent replay](../../experiments/results/cnf-opus-jan02-noon-review/audit.json) matched both scores for 728 two-position and 966 three-position exterior cases. The former have 42 eligible ends and 518 cases with multiple widest rows, none of the latter scoring one. The two samples have respectively 13 and 26 local successes, 4 and 8 strict. The checks used 39 separate trees over 20,817 partial inputs and 1,682 exclusions over 2,701,550 subsets. A local exclusion also excludes strict trees.
+* [Construction checks](../../experiments/results/cnf-opus-jan02-noon-review/bridge.json) cover 204 trees and 780,320 nodes over six parameter pairs, both ends of each new interval and every length between, with all tail assignments and additional mixed signs and repeated widths. The checker counts each leaf once, validates masks and every hidden incidence, reduces actual units and checks disjoint residual widths, exposed forces and free positions. Two small examples also replay on 531,590 partial inputs.
+* [Threshold checks](../../experiments/results/cnf-opus-jan02-noon-review/pressure.json) at $p=G=2,m=4$ have 16 strict exclusions and two positive trees. Swapping the second and third fresh positions preserves a chain. Omitting the first position in the second row instead gives a crossing and destroys it. Pin intersection counts were checked through $f=3$.
+
+Run each module from the repository root. Each output repeated byte for byte with a different Python hash seed.
+
+```sh
+python3 -B -m experiments.results.cnf-opus-jan02-noon-review.audit
+python3 -B -m experiments.results.cnf-opus-jan02-noon-review.bridge
+python3 -B -m experiments.results.cnf-opus-jan02-noon-review.pressure
+```

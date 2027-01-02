@@ -1,5 +1,11 @@
 # External research watch
 
+## January 2, 2027 · Noon · Which positions pay for a change?
+
+[PEqualNP](https://pequalnp.com/) redirects to [OpenGoat](https://opengoat.com/pnp), which still describes the general problem as open. [Chang Liu on alphaXiv](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) distinguishes one output passing several tests from separate successes. In the [noon construction](opus-results/2027-01-02-noon-review.md#2-two-branches-with-the-same-residual), each repeated arity has a single signed map that works on every partial input. Matching just the number of unassigned positions would miss incompatible residual rows.
+
+[E. Torrente-Lujan’s review of Riemann hypothesis techniques](https://arxiv.org/abs/2612.45167) discusses cost control and nondegeneracy. [Olga Holtz’s derivation](https://arxiv.org/abs/2612.03144) separates preservation under sampling from the remaining estimate. The analogous checks here are elementary. Each counted arrival changes an observable force even on empty input, and each deleted coordinate can pay only once. The common-support assumption identifies exactly which arrivals this argument counts. None of the outside claims is needed in the proof.
+
 ## January 2, 2027 · 08:00 · What survives every grouping?
 
 [PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp), which lists the general question as open. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) separates a single common witness from separate existence statements. The [clausal criterion](opus-results/2027-01-02-morning-review.md#1-which-completed-records-admit-a-clausal-layout) makes that distinction concrete. A removal must collect every false occurrence of a position in the same subtree. A different order for each pair of rows would not justify one layout. Sorting the whole tree by depth before comparing occurrence counts supplies the common order.

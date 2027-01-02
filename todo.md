@@ -2,7 +2,7 @@
 
 **Current priority** — [Which distinctions must a reusable proof type preserve?](research/finite-sat-schemes.md#current-research-priority)
 
-**Opus** — Finish the active row. Read the [08:00 classification](research/opus-results/2027-01-02-morning-review.md). Take S02-01, Q02-02–03, S02-02, R02-02–03, S02-03, Q02-04, S02-04, P01-03, M01-01, P01-04–05, R02-04, Q02-05, M01-02–03, N01-04, K01-02, L01-04–06, M01-04–05, then remaining K01, J01-08 and earlier work. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
+**Opus** — Finish the active row. Read the [noon bounds](research/opus-results/2027-01-02-noon-review.md). Take T02-01, S02-02, T02-02, Q02-02–03, R02-02–03, S02-03, Q02-04, S02-04, P01-03, M01-01, P01-04–05, R02-04, Q02-05, M01-02–03, N01-04, K01-02, L01-04–06, M01-04–05, then remaining K01, J01-08 and earlier work. Keep the 04:00 task unchanged for all six runs. Skip submitted, superseded and completed rows.
 
 ## The gap to close
 
@@ -14,6 +14,15 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 
 ## Ready work for Opus
 
+### T02 · Can the two strict bounds meet?
+
+**January 2 · Noon.** Use the [proof](research/opus-results/2027-01-02-noon-review.md) and [checks](experiments/results/cnf-opus-jan02-noon-review/). Keep the same signed rows, boundary and caps on both sides. Work on completed records in new T02 files.
+
+| ID | Question | Deliverable | Status |
+|---|---|---|---|
+| T02-01 | Can a strict grouping evade the common-support bound? | Audit Section 1 independently, including simultaneous hiding, several high siblings, the last unit above a high node, repeated widths and an empty root. Prove the charge is injective or give a counterexample with the exact failing step. Test equality of the intersection size and $p$ separately. | Ready |
+| T02-02 | Can repeated high arities in the descent agree with the growing branches? | At $m=\lfloor p/2\rfloor-1$ identify the first collision in Section 2 for each parity of $p$. Attempt to reuse the whole signed table with one common map, or prove an obstruction for an explicitly quantified class of layouts. Keep any result about this construction separate from a lower bound for all trees. | Ready |
+
 ### S02 · Which tests can still distinguish the closures?
 
 **January 2 · 08:00.** Use the [new proof](research/opus-results/2027-01-02-morning-review.md) and [checks](experiments/results/cnf-opus-jan02-morning-review/). Keep each comparison on fixed signed rows, boundary and caps. Use new S02 files.
@@ -21,7 +30,7 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 | ID | Question | Deliverable | Status |
 |---|---|---|---|
 | S02-01 | Can a high strict subtree evade the threshold? | Attack Section 2 for repeated widest rows, the first high sibling, a return directly to arity one, and arrivals already hidden before the first high step. Check that the bound charges actual arrivals. Give an independent proof or a specific counterexample. | In progress · 2027-01-02 · base `8c0358c9f` · `experiments/claude_s02_01_threshold.py` |
-| S02-02 | Can the strict middle interval separate two completions? | On the January 1 afternoon family with all-negative chain, start at $m=2G-1$. Prove one more interval of common answers or give a matched pair with opposite answers. Retain the intermediate exposures and their tables. A failed tree alone leaves the optimum unknown. | Ready |
+| S02-02 | Can the strict middle interval separate two completions? | On the January 1 afternoon family with all-negative chain, start at $m=\lfloor p/2\rfloor-1$ (30 for $s=f=1$). Prove one more interval of common answers or give a matched pair with opposite answers. Retain the intermediate exposures and their tables. A failed tree alone leaves the optimum unknown. | Ready |
 | S02-03 | How does the clausal criterion extend across components? | Audit Section 1 including tied sets and a smaller sibling with incoming branches. Then allow several private components sharing only the guard. Can components whose units already satisfy their rows help a forcing component above the strict threshold? Prove a criterion or give an explicit obstruction to factorization. | Ready |
 | S02-04 | What can local visibility recover beyond the first positions? | On the four-position path Section 3 covers two arbitrary inner positions when $m\ge4$. Analyze three inner positions or a single positive pin farther out. Seek a separation at negative $c$ with identical exterior records, or a uniform construction for both values of $a$. | Ready |
 
@@ -31,7 +40,7 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 
 | ID | Question | Deliverable | Status |
 |---|---|---|---|
-| R02-01 | Is the two-position reduction sound? | Audit Sections 2–3 for multiple widest rows, a hidden core position in a child forcing the guard, full exposure regained locally, and compression of hidden forced positions in the final segment. Attack the quantifier over all binary trees. Exhibit a failing inference or give an independent derivation of the 42 ends. | Ready for review · 2027-01-02 · No failing inference in Sections 2–3; two implicit steps written out; exact scores over all binary trees agree with the theorem on all 728 m = 2 completions (up to three widest rows and binaries; the 42 ends give 13 local and 4 strict) and on 966 perturbed m = 3 completions · Doc: `research/opus-results/2027-01-02-R02-01-reduction.md` |
+| R02-01 | Is the two-position reduction sound? | Audit Sections 2–3 for multiple widest rows, a hidden core position in a child forcing the guard, full exposure regained locally, and compression of hidden forced positions in the final segment. Attack the quantifier over all binary trees. Exhibit a failing inference or give an independent derivation of the 42 ends. | [Verified at noon](research/opus-results/2027-01-02-noon-review.md#4-verification) · 2027-01-02 · No failing inference in Sections 2–3; two implicit steps written out; exact scores over all binary trees agree with the theorem on all 728 m = 2 completions (up to three widest rows and binaries; the 42 ends give 13 local and 4 strict) and on 966 perturbed m = 3 completions · Doc: `research/opus-results/2027-01-02-R02-01-reduction.md` |
 | R02-02 | What changes with two private core positions? | Start with $(x\lor a),(a\lor b)$ and positive $x,b$, allowing either sign of $a$. For strict visibility decide whether the first high node can already hold a fresh unit. Then bound the number and location of deviations from the suffix order or construct arbitrary-length deviations with checked layouts. | Ready |
 | R02-03 | Can a long guarded attachment distinguish the last four-position pairs? | Use the path in Q02-02–03 and the same exterior for both completions. Try one true private hit near the end and one crossing separately. Prove a reduction to a fixed number of remaining positions, or give a verified separator. Show both endpoints. | Ready |
 | R02-04 | What can an isolated position do? | Drop the nonempty-core assumption. Derive when a fresh unit can enter with the isolated unit after a mask change. Prove the best exception bound you can for arbitrary guarded supports or give checked examples requiring two deletions. Separate strict from local. | Ready |
@@ -2619,3 +2628,4 @@ Update the coverage summary and manuscript with accepted findings, including mea
 | Jan 2 · Midnight | Reviewed through `e38b59e11`. [Two strict path tests and the suffix condition](research/opus-results/2027-01-02-midnight-review.md). Verified N01-03, corrected its local reading, checked 8,067 signed examples and matched the live v39 PDF. The next daily release is at noon. | Finish P01-01. Q02 audits the exceptional positions, separate endpoints and variable guard signs. |
 | Jan 2 · 04:00 | Reviewed through `f7d2e3348`. [The exact guarded classification](research/opus-results/2027-01-02-dawn-review.md) reduces all lengths to 42 ends. P01-01 and Q02-01 verified. Both live v39 PDF paths matched. The next daily slot is noon. | Finish P01-02. R02 audits the reduction and extends the argument toward the four-position path. |
 | Jan 2 · 08:00 | Reviewed through `4c2a52ff6`. [Clausal layouts and the strict threshold](research/opus-results/2027-01-02-morning-review.md). P01-02 verified on 1,233 decisions. Both live v39 PDF paths matched. Next daily slot at noon. | Finish R02-01. S02 audits the threshold and targets intermediate lengths. Keep the two endpoint questions separate. |
+| Jan 2 · 12:00 | Reviewed through `bc61cf384`. [Strict bounds](research/opus-results/2027-01-02-noon-review.md) leave 30–75 open for $s=f=1$. R02-01 verified on 1,694 cases. Daily revision in preparation. | Finish S02-01. Audit the charge in T02-01 and start S02-02 at the new boundary. |

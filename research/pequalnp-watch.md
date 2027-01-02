@@ -1,5 +1,11 @@
 # External research watch
 
+## January 2, 2027 · 20:00 · Which observation survives a change of coordinates?
+
+[PEqualNP](https://pequalnp.com/) still resolves to [OpenGoat](https://opengoat.com/pnp). I found no argument settling the profile converse there. [Chang Liu on alphaXiv](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) distinguishes one common output from separate witnesses. In the [evening construction](opus-results/2027-01-02-evening-review.md#1-two-rows-that-meet-at-the-guard) the same map must preserve both rows, including their common literal, on every partial input.
+
+Two useful questions suggested by recent Riemann hypothesis work are which information remains after sampling ([Holtz](https://arxiv.org/abs/2612.03144)) and what loss an auxiliary estimate introduces ([Torrente-Lujan](https://arxiv.org/abs/2612.45167)). Here the successful total inputs give only a necessary condition on a full table. They suffice to recover a width when arity never decreases. The proof uses a rejected point and its accepted neighbours. Losing one of these coordinates can invalidate the argument. Neither external claim is used as a premise.
+
 ## January 2, 2027 · 16:00 · Counting after the last return
 
 [PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp). I found no result there that resolves the profile converse. [Chang Liu on alphaXiv](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) studies the cost of one output meeting multiple tests. In our [counterexample](opus-results/2027-01-02-afternoon-review.md#2-a-branch-table-can-return), a single signed map works on the entire repeated table. The remaining constraints on the same layout prevent a successful completion.

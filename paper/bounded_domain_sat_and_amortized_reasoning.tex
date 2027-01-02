@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{4c1a1873}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{cace2ec9}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -30997,6 +30997,172 @@ remain data of each tree.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/4c1a1873/research/opus-results/2027-01-02-morning-review.md}{Proof and projection counts.}
 \href{https://github.com/akmaier/OracleMachines/tree/4c1a1873/experiments/results/cnf-opus-jan02-morning-review}{Layout checks and splice audit.}
+
+\subsection{Two bounds on the intermediate lengths}
+
+Consider strict visibility, singleton leaves and binary
+joins on a completed model. Keep the true guard $x$ and
+write $p$ for the number of private core positions, $G\ge2$
+for the maximum core width and $W=m+1$ for the width of a
+guarded row on all $m$ fresh positions. We first strengthen
+the preceding threshold when wide rows have many positions
+in common. Then we give a construction at shorter lengths.
+
+\begin{proposition}
+Suppose the private graph after removal of $x$ is connected
+and a core row has $x$ as its only true literal. All exterior
+nonunits contain positive $x$ and otherwise only fresh
+positions. Every width from two to $W$ occurs among them,
+and $W\ge2G$. Let $J$ be the intersection of the fresh
+supports of all exterior rows of width at least $W+1-G$.
+If $|J|>p$, every score-one layout is clausal. Thus the
+optimum is one exactly when the core admits a clausal layout
+and the exterior rows form a single chain of false fresh
+literals guarded by $x$.
+\end{proposition}
+\begin{proof}
+Assume score one. Call exposure above $W$ high and the
+rest low. Each positive low arity has a clause leaf.
+Hence after substituting hidden units some active row
+spans the exposure, since exactly one total exposed input
+conflicts. At arity at least two no exposed force is possible.
+
+Follow one widest exterior leaf to the root. While any
+fresh unit is outstanding, its position is exposed and
+unforced, since we can change its value under true $x$.
+At a low node there the spanning row must contain exposed
+and unforced $x$ and cannot contain a private core position.
+Hiding a private position without exposing any other would
+collect the entire connected private core and force $x$.
+Thus this low node contains no private record.
+
+Off the path, every occurring fresh position and $x$,
+when present, are shared with the chosen leaf. A low node
+holding a fresh unit must be just that leaf. A second
+position would coexist with a force, and hiding the entire
+private core would bring in $x$. A low node holding an
+exterior row must likewise be just that row. Its entire
+support is exposed, hiding the private core would force
+$x$, and a distinct active row could not give the same
+single conflicting input. All other low nodes have arity
+at most $G$.
+
+Consequently a minimal high node off the path joins an
+exterior leaf to a core child of arity at most $G$. Two
+core children give at most $2G$, and combining only exterior
+records gives at most $W$. Its exterior leaf therefore has
+width at least $W+1-G$. Every ancestor still off the path
+contains both private and exterior records and stays high.
+Thus every high node off the path exposes all of $J$.
+
+For each $z\in J$ consider the sibling of its unit leaf.
+If on the path it already exposes $z$. Otherwise the parent
+is high and this sibling must be high too. A low sibling
+could only suffice by having arity $W$ and missing $z$,
+impossible for a widest exterior leaf. Again $z$ is already
+exposed. Strictness prevents an arity increase. Equal arity
+would preserve the mask but add a force on $z$, previously
+free under true $x$, while retaining every prior force.
+This changes the table even on empty input. Charge one
+position that disappears at this join. The parents are
+distinct since each sibling contains an exterior row.
+The losses are distinct since hiding is permanent and
+requires all occurrences to be inside.
+
+Choose a high node with no high ancestor, if one exists.
+Its parent, if present, must be low on the path and contain
+private records. All fresh units have therefore arrived
+by that parent. At most one charge lies strictly above
+the chosen node, at its parent. All other losses are
+within its subtree or in disjoint subtrees. None of these
+can be among its at least $W+1$ exposed positions.
+Only $p-1$ of the $W+p$ positions can remain for those
+charges, giving $|J|\le p$, a contradiction.
+
+The clausal criterion of Section~13.81 now applies.
+The core inherits it. Every fresh literal must be false,
+and all fresh occurrence sets meet in a widest row, so
+laminarity orders them by inclusion. All widths occur.
+After merging duplicates this forces one chain. Conversely
+such a chain adds only arrows into $x$ and nested false
+occurrence sets disjoint from the old ones.
+\end{proof}
+
+For nested supports $|J|=m-G+1$, even with different
+signs at repeated widths. Thus $m\ge p+G$ suffices since
+$G\le p+1$. The earlier bound still applies to arbitrary
+supports without a large common intersection.
+
+\begin{proposition}
+Suppose the core has two width-$G$ clauses on disjoint
+private sets $A,B$ and a private position $b_0$ such that
+every row touching it has a true private literal. Set
+\[
+  2G-1\le m\le\lfloor p/2\rfloor-2,\qquad
+  r=m-G+1,\qquad q=p-2G .
+\]
+Use $C_i=x\lor z_1\lor\cdots\lor z_i$ for $r\le i\le m$
+with the last $m-r$ literals false. The first $r$ unit
+signs are arbitrary. Allow any additional positively
+guarded rows on those first $r$ positions. The strict
+optimum is one.
+\end{proposition}
+\begin{proof}
+Start at $C_m$ and join the outer false units in descending
+order, hiding each position immediately. Append each next
+matching row while its index exceeds $r$. Stop before adding
+the original $C_r$. There are now two copies of its table,
+one derived and one a leaf. All positive arities used so far
+have clause tables.
+
+Join one copy to the clause on $A$ and the other to the
+clause on $B$. Expose all still visible positions. Both
+branches start at $r+1+G=W+1$. Append the units on $B$
+singly on the $A$ branch and vice versa. Split the other
+$q$ private units as evenly as possible, again appending
+singly. At each repeated arity we have $C_r$, a disjoint
+width-$G$ clause and equally many independent forces.
+Match clauses literalwise and forces by signed renaming.
+One map works on all partial inputs.
+
+Merge at $H=r+1+p$. The previous maximum arity was
+$H-\lfloor q/2\rfloor\le H-r-1$. All private units are
+now present and the two copies of $C_r$ agree. Append
+the remaining rows touching $b_0$ at $H$, satisfied
+privately. Add the guard unit and hide $b_0$ at $H-1$.
+Append all other nonunits there, satisfied by the guard
+or private units. Join $r-1$ inner units separately,
+hiding each immediately, reaching $H-r$. Finish with
+the last unit and empty root exposure. The descent uses
+previously unused arities and repeated joins there
+preserve the table. No hidden position returns.
+\end{proof}
+
+In Section~13.77 take $G=10s+4$, $p=44s+17+f$, $s,f\ge1$.
+Use the two columns of the first list at width $G$ and
+take $b_0=b$. The row $a_1\lor b$ has two true literals,
+excluding a clausal layout, and $x\lor\neg a_1\lor\neg a_2$
+forces the guard under the private units. Combining the
+shorter construction through $2G-2$ with the two results
+above, a chain of false fresh literals gives strict one
+through $\lfloor p/2\rfloor-2$ and strict two from $p+G$.
+For $s=f=1$ the remaining lengths are 30 through 75.
+No monotonicity is assumed. Locally this chain gives one
+at every length.
+
+At each settled length all $2^f$ completed keys have one
+common optimum. All $3^f$ original pin patterns have the
+same singleton spectrum, despite distinct unrestricted
+closures. In contrast the example at the end of
+Section~13.81 already has all three spectra for $m\ge k+4$.
+A profile match preserves the score of the observed layout.
+The signed rows, masks, assignment and wiring remain data.
+These restricted tests leave the unrestricted converse
+open.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/cace2ec9/research/opus-results/2027-01-02-noon-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/cace2ec9/experiments/results/cnf-opus-jan02-noon-review}{Layout checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

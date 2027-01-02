@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{92268547}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{786d71a3}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -31324,9 +31324,9 @@ since both private positions are shared. They remain
 exposed and forced, so the node is high, a contradiction.
 \end{proof}
 
-For $s=f=1$ the remaining strict interval over unrestricted
-trees is 30 through 74. Varying the part below the merge
-remains possible. At each settled length all $2^f$
+For $s=f=1$ these bounds alone leave 30 through 74
+open over unrestricted trees. The following subsection
+changes the branches. At each settled length all $2^f$
 completed keys share an optimum and all $3^f$ original
 patterns have that same singleton spectrum. This leaves
 the unrestricted converse for profile substitution open.
@@ -31334,6 +31334,157 @@ the unrestricted converse for profile substitution open.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/92268547/research/opus-results/2027-01-02-afternoon-review.md}{Proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/92268547/experiments/results/cnf-opus-jan02-afternoon-review}{Checks and returning table.}
+
+\subsection{Forcing the guard at the merge}
+
+The previous construction leaves $x$ unforced at the merge.
+Two other rows already present in the record force it there.
+This gains one length for every completed key. To see the
+limit of this change, we recover a width from successful
+total inputs alone.
+
+\begin{proposition}
+Use the same family, strict visibility, singleton leaves and
+binary joins as in Section~13.83. Take the chain $C_j$ of
+$m\ge 2G-1$ false fresh positions guarded by true $x$, with
+$G=10s+4$, $p=44s+17+f$, $s,f\ge1$ and $W=m+1$.
+Strict score one is attainable through $m=\lfloor p/2\rfloor-1$.
+\end{proposition}
+\begin{proof}
+Reduce $C_m$ by the last fresh unit and hide its position.
+Join this copy of $C_{m-1}$ and the original leaf, separately,
+to the respective rows
+\[
+ x\lor\neg a_1\lor\neg a_2,\qquad
+ x\lor\neg a_3\lor\neg a_4
+\]
+on the first four consecutive positive path positions.
+Each branch starts at $m+2$. Append the two private units
+of the opposite row to each branch, dividing all other
+private units evenly up to rounding. Retain the full union.
+At matching arities map the shared guard to itself, the two
+clauses literalwise and the signed units arbitrarily.
+This works simultaneously on all partial inputs.
+
+Merge at $p+m$. All private positions are forced.
+Both rows force $x$, leaving $m-1$ free positions.
+Append the explicit guard unit and the remaining nonunits,
+already satisfied. Append the remaining fresh units,
+hiding each position immediately and exposing nothing at
+the last join. The last positive arity is $p+2$, strictly
+above the branch maximum $m+2+\lceil p/2\rceil$ in the
+claimed range. Each lower occupied leaf width has just
+its clause table.
+\end{proof}
+
+\begin{proposition}
+Under the same hypotheses call arities above $W$ high.
+Suppose a strict score-one tree has exactly two minimal
+high nodes and arities are
+nondecreasing from each to their first common ancestor $L$,
+including the join there. Then $2W\le p$.
+\end{proposition}
+\begin{proof}
+Use the widest-leaf argument of Section~13.82.
+Off the path from $C_m$ a low node containing an exterior
+row is the leaf itself. On the path, while a fresh unit is
+outstanding, a low node contains no private record. Its
+residual clause is $C_S$ on $x$ and exactly the fresh
+positions $S$ with units outstanding. If all have arrived,
+$x$ is forced. While an exterior row is outside, the low
+interface then has size one. Otherwise every remaining low
+sibling has arity at most $G$.
+
+Each minimal high node thus combines an exterior clause
+$C_S$ with a low core child. Two exterior supports fit
+within $W$ and two core supports within $2G$. Write
+$d=|S|\ge W-G\ge G$. The core child introduces a private
+literal. A unit here requires the full $C_m$, possible
+on at most one arm. The other starts have no forces.
+
+Up to but excluding $L$ the least maximum clause width
+describing the successful total inputs on the exposed
+coordinates alone is $d+1$. Indeed retain $C_S$ with
+other clauses of width at most $G$. Retain also a rejected
+point falsifying $C_S$ with every single flip on its
+$d+1$ coordinates accepted. Initially satisfy the core
+child by a private literal. Any clause excluding the point
+must contain all these coordinates.
+
+To verify persistence, all incoming siblings are low.
+With no new coordinate, strictness and nondecrease keep
+the mask. The successful set can only shrink and keeps
+its cardinality by table equality. Otherwise satisfy
+the incoming clause at a new coordinate, extending the
+point and all its neighbours identically. Any incoming
+clause wider than $G$ introducing a coordinate is redundant
+under $C_S$. On the widest path all exterior positions of
+a sibling are already shared. Off that path new exterior
+leaves have nested supports, and a low incoming node
+containing $C_m$ must retain all the fresh positions of
+the original exterior leaf outside it. Hidden coordinates
+have their own units inside, so hiding substitutes constants.
+None of the distinguished coordinates can disappear since
+both values occur among the successful neighbours.
+This proves the width invariant. In particular $x$ stays
+unforced and the number of visible forces grows by at
+most one per join.
+
+Both arms retain a common fresh prefix of length at least
+$W-G$. These positions have no units inside either child
+and stay unforced at $L$. Follow the path from $L$ to the
+first zero of the unforced count $u$. Its siblings are
+low. Every positive-$u$ node here is high. Off the widest
+path it contains private and exterior records. On that
+path a low node touching private records needs all fresh
+units inside. Then $x$ is forced, so a positive-$u$ low
+clause must hide it. Only core siblings remain, making
+another high node impossible. Reaching zero one position
+at a time would require a low node with $u=1$.
+
+At any positive-$u$ point of this segment let $a$ be
+arity and $F=a-u$. If $D$ distinct high arities at or
+below $a$ are forbidden throughout the positive segment,
+the loop count in Section~13.83 gives
+\[
+ F\ge W+D-\epsilon ,
+\]
+where $\epsilon=0$ if $x$ is already forced and one
+otherwise. Indeed the remaining maximum $A$ and edge
+count $N$ after loop erasure satisfy
+$A-a\le N-u+\epsilon$ and $N\le A-W-D$.
+Every arm arity below $L$ in the tree is forbidden.
+In increasing order on that arm, the $j$th distinct
+arity counting from zero has $F\le1+j$. A visit would
+require $F\ge W+j-1$ by the earlier forbidden arities.
+
+Let $h_i$ count forces on the two children of $L$, and
+$D$ the size of the union of their arms' arity sets.
+They are all at most the arity of $L$. Only the guard
+can add a force there, in which case the later exception
+is unavailable. Thus $h_0+h_1\ge W+D-1$. Disjoint arity
+sets would give $D\ge h_0+h_1+1$ since one arm starts
+at zero. A shared arity gives equal $d$ by the invariant.
+The chain has a single leaf of each width. One start
+therefore contains $C_m$ and its surviving set equals
+the other leaf's prefix. All other fresh positions were
+hidden with their units there. Only private units
+contribute to $h_0+h_1\le p$. Since each force count
+from zero through $\max h_i$ requires a distinct arity,
+$\min h_i\ge W$.
+\end{proof}
+
+At $p=62$, lengths 31 through 74 remain open over all
+trees. Each settled length puts all $2^f$ keys in one
+optimum class and all $3^f$ originals in one singleton
+spectrum. On the four-position path, 76 tests with one
+or two rows on the guard and up to two fresh pins give
+184 strict ones and 120 twos. Of 684 original cases, 349
+attain only one, 129 both and 206 only two. Together the
+endpoints distinguish all 36 pairs of pin patterns.
+Each alone misses one. The profile converse remains open.
+\href{https://github.com/akmaier/OracleMachines/blob/786d71a3/research/opus-results/2027-01-02-evening-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/786d71a3/experiments/results/cnf-opus-jan02-evening-review}{Layout checks.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

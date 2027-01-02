@@ -1,0 +1,319 @@
+{
+  "added_proof_blocks_since_v40": 4,
+  "added_subsections_since_v40": 2,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": [
+      "experiments/results/cnf-opus-jan02-evening-review/audit.json",
+      "experiments/results/cnf-opus-jan02-evening-review/reserve.json",
+      "experiments/results/cnf-opus-jan02-evening-review/guard.json"
+    ],
+    "hash_seeds": [
+      1,
+      493
+    ],
+    "independent": {
+      "audit": {
+        "comparisons": {
+          "combined local": {
+            "first": [
+              [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ],
+              [
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ]
+            ],
+            "greatest": 30,
+            "least": 21,
+            "pairs": 36,
+            "unresolved": 3
+          },
+          "combined strict": {
+            "first": [],
+            "greatest": 35,
+            "least": 35,
+            "pairs": 36,
+            "unresolved": 0
+          },
+          "new local": {
+            "first": [
+              [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              [
+                [
+                  1,
+                  -1
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ],
+              [
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ]
+            ],
+            "greatest": 30,
+            "least": 21,
+            "pairs": 36,
+            "unresolved": 3
+          },
+          "new strict": {
+            "first": [],
+            "greatest": 35,
+            "least": 35,
+            "pairs": 36,
+            "unresolved": 0
+          }
+        },
+        "exclusions": {
+          "local": 15,
+          "strict": 120
+        },
+        "histogram": {
+          "local 1111": 62,
+          "local 1121": 8,
+          "local 2111": 5,
+          "local 2121": 1,
+          "strict 1111": 26,
+          "strict 1112": 1,
+          "strict 1121": 1,
+          "strict 1122": 11,
+          "strict 2111": 6,
+          "strict 2112": 6,
+          "strict 2121": 4,
+          "strict 2211": 4,
+          "strict 2212": 1,
+          "strict 2221": 5,
+          "strict 2222": 11
+        },
+        "opus": {
+          "excluded": 17,
+          "partial_inputs": 133438,
+          "subsets": 32751,
+          "trees": 52
+        },
+        "order": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "projected": {
+          "local 1": 626,
+          "local 12": 42,
+          "local 2": 16,
+          "strict 1": 349,
+          "strict 12": 129,
+          "strict 2": 206
+        },
+        "replay": {
+          "partial_inputs": 1189979,
+          "trees": 473
+        }
+      },
+      "guard": {
+        "full_check": {
+          "partial_inputs": 3097311,
+          "trees": 3
+        },
+        "total_nodes": 138676,
+        "total_trees": 76
+      },
+      "reserve": {
+        "full_check": {
+          "partial_inputs": 1476247,
+          "trees": 1
+        },
+        "return_nodes": 267,
+        "total_nodes": 440382,
+        "total_trees": 190
+      }
+    }
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_g27_01_types.py",
+      "sha256": "52eeb29d967b782fcac48bb9003a92080ab99789daf75b75e440406b92adfd5d"
+    },
+    {
+      "path": "experiments/claude_q02_02_endpoint.py",
+      "sha256": "683484d065b459c5ffe4ee2d25a28f0e92a307ae4ff9fcd7b83c5c4fd265cb5e"
+    },
+    {
+      "path": "experiments/claude_u02_01_return.py",
+      "sha256": "52a9ce22cba543842dc79ce1699daddc559b7f12b1caa8f2c6659c04a242f88d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-afternoon-review/trees.py",
+      "sha256": "ceea9e5dcf5bd28d30b37c264fdb1731a25ddbb55dc7f11685f6375dd69ca4b9"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-noon-review/prefix.py",
+      "sha256": "e178bec6875bb277706b7d6b500399b0dadd654ef3b60d5c54c4908a6bbd201b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-evening-review/audit.json",
+      "sha256": "903e359a2b51bb4d0b362eaa3ab711f1d6622add3e19077eaa9443a85e1a7b7d"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-evening-review/audit.py",
+      "sha256": "fd9d8802fafd69b5a12cdd407dba7b77dec03264e33f9b0ae961b0c7596aa40e"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-evening-review/guard.json",
+      "sha256": "1232316a84b615e65a6960f2152ba41ffa7a4bf5914d795f7dc147fdf50d46d5"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-evening-review/guard.py",
+      "sha256": "1dfff6c80faeaa04ae5a4f3991ae579c1115755e6b5c38f12e4f398f9b7446ad"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-evening-review/layouts.py",
+      "sha256": "ba1614b76cc2349d3b51074062ef79e701c51bc000e675b072edc0dd8b79d88b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-evening-review/reserve.json",
+      "sha256": "56f4e22e4137b19a3872621218dce3a264b968da0cd461f90af30a16ac8ba1f6"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-evening-review/reserve.py",
+      "sha256": "744d2d18e9b9d5ce089ae88f72c11e1af149087dbc88d84c9cd2d83af5bdd01f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-midnight-review/path.py",
+      "sha256": "6f01bda7fba19a58b4a6f8eba2ae298c94048bdcb93a014d5ece845d749c21f9"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-midnight-review/trees.json",
+      "sha256": "a8b9f79a1159ae5694b10e0d4a3850cd59b31220c6077596f3eabecfe62215db"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-noon-review/bridge.py",
+      "sha256": "8ba95c33e4be883f4df5f73b2a6240c08492ddf65dfb1dd6d2fa3f41f509afe3"
+    },
+    {
+      "path": "experiments/results/q02-02-endpoint/endpoint.json",
+      "sha256": "b0c5fc2abad56ae7c0a7b6cc78dff5d34cff0033ff5364aaa624faa83287b42b"
+    },
+    {
+      "path": "experiments/results/u02-01-return/return.json",
+      "sha256": "a61a6e07c8242318628780fd469f6b88eebd5a502836d8527d0a454ce919ae89"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "30c8b7001dbc34a94f6e61896f5f8138b093bb0a613b0fcd1bff452541f4504e"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-Q02-02-endpoint.md",
+      "sha256": "4df15e16f377234f4848049cfdfbe5b4ea3dcb841735bf2b526c33d735c05477"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-U02-01-return.md",
+      "sha256": "4e2810281afc88980d5010c93292b40ace34fc9b70682fde471fc5d6b8bcac25"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-U02-02-merges.md",
+      "sha256": "1aba9a4958984180754b67c5bc2efb47823da6838bf58ec0f72681c51614e8bc"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-afternoon-review.md",
+      "sha256": "05c22678647111d01ce98f6b099e9c263a22dadf6664107c36ba131436092de5"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-evening-review.md",
+      "sha256": "2a33bfd77e2888bd51d054481d8e90a77de5ad7ce881fe8e80c1c8f7ab26647d"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-noon-review.md",
+      "sha256": "388945f085e1d0842977f4167cc0522a4b99b79f4d787e38e9a5588bae002fe0"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "add5727c978248f215468d645dc2f23c92f9e8acb4d12fa0eaedc7b251318072"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "a8be7b2e8b15f772111faa16d2381210fbc0b6bf5ee82675d2d6c5f70d8e8ba4"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 165,
+  "limits": "The bound assumes two minimal high nodes with nondecreasing exposure sizes through the merge. Other layouts at lengths 31 through 74 for s=f=1 and the unrestricted profile converse remain open.",
+  "local_pdf_sha256": "821c79201a1da9acee3f3ac7c01726e701b0f5060ebc683b16e407cb6daf1e36",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "17a3dbdfa8c41a62abe7c37c3e0513347aaeaf7d069fda582560ab2bb2b1e76c"
+  },
+  "pages": 536,
+  "passed": true,
+  "previous_proof_blocks_preserved": 163,
+  "previous_published_version": 40,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "786d71a36b08ac9b46e6696f1cbb8d12e8f231f2",
+  "revised_subsections": [
+    "13.84 Forcing the guard at the merge"
+  ],
+  "total_proof_blocks": 167,
+  "visual_pages_inspected": [
+    1,
+    526,
+    527,
+    528,
+    529,
+    536
+  ]
+}

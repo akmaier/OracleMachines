@@ -1,5 +1,11 @@
 # External research watch
 
+## January 2, 2027 · 08:00 · What survives every grouping?
+
+[PEqualNP](https://pequalnp.com/) still leads to [OpenGoat](https://opengoat.com/pnp), which lists the general question as open. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) separates a single common witness from separate existence statements. The [clausal criterion](opus-results/2027-01-02-morning-review.md#1-which-completed-records-admit-a-clausal-layout) makes that distinction concrete. A removal must collect every false occurrence of a position in the same subtree. A different order for each pair of rows would not justify one layout. Sorting the whole tree by depth before comparing occurrence counts supplies the common order.
+
+[Torrente-Lujan’s December RH survey](https://arxiv.org/abs/2612.45167) discusses one-sided targets and controlling the cost of auxiliary constructions. Here the [strict obstruction](opus-results/2027-01-02-morning-review.md#2-a-strict-threshold-for-arbitrary-exterior-signs-and-supports) needs only a lower bound on outstanding arrivals at the first high step. The previous exception budget then applies to those actual arrivals. This is a proof technique comparison only. No result or status claim on RH is assumed.
+
 ## January 2, 2027 · 04:00 · A common order before the end
 
 [PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat](https://opengoat.com/pnp). I found no result settling the unrestricted implication. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) studies the loss incurred when a common witness is required in restricted challenge models. Here each challenge can choose its own optimal grouping. The [path argument](opus-results/2027-01-02-dawn-review.md#2-why-all-alternative-groupings-reduce-to-a-short-end) first forces the same kind of prefix on every successful grouping. The end check permits all placements again.

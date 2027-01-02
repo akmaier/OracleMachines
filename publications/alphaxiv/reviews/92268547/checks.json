@@ -1,0 +1,403 @@
+{
+  "added_proof_blocks_since_v40": 2,
+  "added_subsections_since_v40": 1,
+  "authors_and_disclosure_unchanged": true,
+  "build": "latexmk -pdf -interaction=nonstopmode -halt-on-error",
+  "companion_replay": {
+    "byte_identical": [
+      "experiments/results/cnf-opus-jan02-afternoon-review/audit.json",
+      "experiments/results/cnf-opus-jan02-afternoon-review/edge.json",
+      "experiments/results/cnf-opus-jan02-afternoon-review/tail.json"
+    ],
+    "independent": {
+      "audit": {
+        "cases": {
+          "s02-01-threshold/threshold": {
+            "predicted 1, actual 1": 5,
+            "predicted 2, actual 1": 108,
+            "predicted 2, actual 2": 635
+          },
+          "t02-01-support/support": {
+            "predicted 1, actual 1": 2,
+            "predicted 2, actual 2": 39
+          }
+        },
+        "checks": {
+          "excluded": 674,
+          "partial_inputs": 122785,
+          "subsets": 685662,
+          "trees": 115
+        }
+      },
+      "edge": {
+        "threshold": {
+          "cases": {
+            "additional row": 5,
+            "new crossing": 37,
+            "signed": 63
+          },
+          "checks": {
+            "excluded": 105,
+            "subsets": 292759
+          }
+        },
+        "walks": [
+          {
+            "exception": 0,
+            "height": 1,
+            "maximum": [
+              1
+            ],
+            "paths": 1
+          },
+          {
+            "exception": 1,
+            "height": 1,
+            "maximum": [
+              2
+            ],
+            "paths": 2
+          },
+          {
+            "exception": 0,
+            "height": 2,
+            "maximum": [
+              1,
+              2
+            ],
+            "paths": 5
+          },
+          {
+            "exception": 1,
+            "height": 2,
+            "maximum": [
+              2,
+              3
+            ],
+            "paths": 13
+          },
+          {
+            "exception": 0,
+            "height": 3,
+            "maximum": [
+              1,
+              2,
+              3
+            ],
+            "paths": 23
+          },
+          {
+            "exception": 1,
+            "height": 3,
+            "maximum": [
+              2,
+              3,
+              4
+            ],
+            "paths": 83
+          },
+          {
+            "exception": 0,
+            "height": 4,
+            "maximum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "paths": 115
+          },
+          {
+            "exception": 1,
+            "height": 4,
+            "maximum": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "paths": 561
+          },
+          {
+            "exception": 0,
+            "height": 5,
+            "maximum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "paths": 629
+          },
+          {
+            "exception": 1,
+            "height": 5,
+            "maximum": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "paths": 3929
+          },
+          {
+            "exception": 0,
+            "height": 6,
+            "maximum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "paths": 3679
+          },
+          {
+            "exception": 1,
+            "height": 6,
+            "maximum": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "paths": 28118
+          },
+          {
+            "exception": 0,
+            "height": 7,
+            "maximum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "paths": 22589
+          },
+          {
+            "exception": 1,
+            "height": 7,
+            "maximum": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "paths": 204308
+          },
+          {
+            "exception": 0,
+            "height": 8,
+            "maximum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "paths": 143795
+          },
+          {
+            "exception": 1,
+            "height": 8,
+            "maximum": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "paths": 1502270
+          }
+        ]
+      },
+      "tail": {
+        "boundary": {
+          "boundary": 14,
+          "inside": 36,
+          "nodes": 61128
+        },
+        "revisit": {
+          "G": 14,
+          "common_signature": [
+            44,
+            [
+              14,
+              33
+            ],
+            0
+          ],
+          "m": 45,
+          "merge": 92,
+          "nodes_through_match": 267,
+          "p": 92,
+          "r": 32,
+          "top": 91,
+          "total_nodes": 1497,
+          "whole_tree_one": false
+        }
+      }
+    }
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/claude_s02_01_threshold.py",
+      "sha256": "8708d22260d4f8a98f36b004c60f9467296bff7f2034b31d036b0ad89eae5126"
+    },
+    {
+      "path": "experiments/claude_s02_02_collision.py",
+      "sha256": "6f575ec6c2ce60ff0eabd45318bdd994cb5421ba0b88682c67591d921a56c369"
+    },
+    {
+      "path": "experiments/claude_t02_01_support.py",
+      "sha256": "7111874fa53469e6cd2ca125334924f3aa56145a36165c6d8dfb63fabc209404"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec29-morning-review/contexts.py",
+      "sha256": "bcd06b431c57175202f4753bad1831d20b5187c2cfd07e434c6116d5721fb815"
+    },
+    {
+      "path": "experiments/results/cnf-opus-dec31-morning-review/audit.py",
+      "sha256": "c7d2f35b74ab29499843a1d4a4d8119e022cde3e954fad070d2d972e2a356f2a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan01-noon-review/prefix.py",
+      "sha256": "e178bec6875bb277706b7d6b500399b0dadd654ef3b60d5c54c4908a6bbd201b"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-afternoon-review/audit.json",
+      "sha256": "4ad31132a94ace8e1d482c4d2511db91c4b57704c1c94fa3de344df4f5a788a4"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-afternoon-review/audit.py",
+      "sha256": "7e99c393a6345c85960d4dc6f3286c2c2d9aa74342d98138db3fc3fc7078401f"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-afternoon-review/edge.json",
+      "sha256": "30a1d67c636a93dbfd81968d629ad295d3c27593e9262f685d2f4345e16b4b55"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-afternoon-review/edge.py",
+      "sha256": "bf1acb4343dc7d1d0fa3168faea47f19bcc61d4a9a4fa45490fcd40d6a31bbc5"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-afternoon-review/tail.json",
+      "sha256": "ce54db6c69f2a26931ac01daf4fd96f40c81bd53acb56b0c85cba65a7bf401c2"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-afternoon-review/tail.py",
+      "sha256": "f2cfbbbee0f930604831497d3278a23681d7037d4c2d30d8b19286c31d29d8a3"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-afternoon-review/trees.json",
+      "sha256": "fbfe6f68bdb073e8eee04ba1cac904346ce2f4500aa144ed8c32119535727513"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-morning-review/clausal.py",
+      "sha256": "4421d37e374da00d08b845d55050a11dda5eed3a92e5bcd5031e46e351bef00a"
+    },
+    {
+      "path": "experiments/results/cnf-opus-jan02-noon-review/bridge.py",
+      "sha256": "8ba95c33e4be883f4df5f73b2a6240c08492ddf65dfb1dd6d2fa3f41f509afe3"
+    },
+    {
+      "path": "experiments/results/s02-01-threshold/threshold.json",
+      "sha256": "0d188464cd5a66c52459ad97087678296593b960d80bcd083930070f614ab4c3"
+    },
+    {
+      "path": "experiments/results/s02-02-collision/collision.json",
+      "sha256": "6becddc5c1951067a889977e99ba709383007f3a08b2d761d27030584661e288"
+    },
+    {
+      "path": "experiments/results/t02-01-support/support.json",
+      "sha256": "f8e75ef82b8dc4755cd9f0035a8d4a990567d4309a4e2a65a10c0d73a1a2b3c3"
+    },
+    {
+      "path": "research/finite-sat-schemes.md",
+      "sha256": "33f47993b22d5927c5ab8da902abbe17d1bedf373a17a313a239fbae983814a4"
+    },
+    {
+      "path": "research/opus-results/2027-01-01-afternoon-review.md",
+      "sha256": "569a2685b876c56e02d6edb21c9e565b9793e24fef54518c710721eeebddaf41"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-S02-01-threshold.md",
+      "sha256": "61e1c517c696b1a8d7cf571fcfd5a8f2df43c39f7fe44bc72a755684726ec842"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-S02-02-collision.md",
+      "sha256": "41e297c148b7463688491be5a963eaaeb05e428eeb9e263836f3301c19916180"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-T02-01-support.md",
+      "sha256": "58fdb3b0802ab9392e907f80c655c5989790a66167f98a373608d60e88ade2d0"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-T02-02-descent.md",
+      "sha256": "e72d11710bfbf01ec90f7f9ae920cb934679b459e9c0469568073828ce07034a"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-afternoon-review.md",
+      "sha256": "05c22678647111d01ce98f6b099e9c263a22dadf6664107c36ba131436092de5"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-morning-review.md",
+      "sha256": "6f996a2b4b641e939ecad4654fdc08721f642d43bf384ea66d023334d237f4a4"
+    },
+    {
+      "path": "research/opus-results/2027-01-02-noon-review.md",
+      "sha256": "388945f085e1d0842977f4167cc0522a4b99b79f4d787e38e9a5588bae002fe0"
+    },
+    {
+      "path": "research/pequalnp-watch.md",
+      "sha256": "f3186e56f34c28a7d3955c0b92aaf8c9109d96b44ab81d31a829cedade6c8d12"
+    },
+    {
+      "path": "todo.md",
+      "sha256": "a08ca1e4a23e04e2702b459ce6d3aa798e7b0f779ec29df42ba8795a3f8b7fb2"
+    }
+  ],
+  "final_latex_warnings_or_bad_boxes": 0,
+  "last_draft_proof_blocks_preserved": 163,
+  "limits": "The strict equality argument needs the larger second intersection. The continuation bound permits arbitrary subtrees only above the specified merge. Other branches and the unrestricted profile question remain open.",
+  "local_pdf_sha256": "634c69def1636158f5eba22c4ee002b2cef2a09e0f7c59a3e8cb260d430813be",
+  "manuscript_source": {
+    "path": "paper/bounded_domain_sat_and_amortized_reasoning.tex",
+    "sha256": "191bcfc9f058948fb7e5f6893ba92d7bbad1619684755decbf321cf1c741c84d"
+  },
+  "pages": 534,
+  "passed": true,
+  "previous_proof_blocks_preserved": 163,
+  "previous_published_version": 40,
+  "publication_status": "next_daily_revision",
+  "research_checkpoint": "92268547cbe13fe093cebd3b2666323e71bc4859",
+  "revised_subsections": [
+    "13.83 The equality case and the last return to a branch table"
+  ],
+  "total_proof_blocks": 165,
+  "visual_pages_inspected": [
+    1,
+    524,
+    525,
+    526,
+    527,
+    534
+  ]
+}

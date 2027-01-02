@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{cace2ec9}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{92268547}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -31163,6 +31163,177 @@ open.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/cace2ec9/research/opus-results/2027-01-02-noon-review.md}{Proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/cace2ec9/experiments/results/cnf-opus-jan02-noon-review}{Layout checks.}
+
+\subsection{The equality case and the last return to a branch table}
+
+Keep the strict visibility, singleton leaves and binary
+joins of Section~13.82. There are two separate issues.
+First we can lower the threshold that applies to all trees.
+Second we can prove a limit on the particular construction
+even if everything above the merge is allowed to change.
+
+\begin{proposition}
+Under the hypotheses of Proposition~13.55 replace $|J|>p$
+by $|J|=p<|J^+|$, where $J^+$ uses widths at least
+$W+2-G$ instead of $W+1-G$. The conclusion still holds.
+\end{proposition}
+\begin{proof}
+Assume score one and use the same path from a widest leaf.
+The proof counts losses for any fresh set $S$ exposed
+by every high node off the path. In fact at the join of
+each unit on $S$ the other child already exposes its
+position. Some exposed position must disappear, and
+different units give distinct losses. For any high node
+$H$ with no high ancestor at most one loss is strictly
+above it, at its parent. Writing $E(H)$ for its exposure,
+we obtain
+\[
+ |S|\le 1+W+p-|E(H)|.
+\]
+For $S=J$ equality is forced. Thus $H$ has arity $W+1$
+and its parent joins it directly to the last charged
+unit. This parent already contains all fresh units.
+Consequently $H$ contains $m-1$ of them. At most $p-1$
+positions are missing from its exposure, so at least
+$m-p>0$ fresh forces are exposed, as $p\le m-G+1$.
+
+A minimal high node off the path using an exterior leaf of
+width exactly $W+1-G$ would have to retain the whole union
+with a disjoint core exposure of size $G$. This gives two
+disjoint clause tables with no force at the same arity
+$W+1$, a contradiction. Hence every high node off the path
+exposes $J^+$. The inequality with $S=J^+$ now excludes
+$H$ itself. All positive arities are clausal and the
+previous criterion applies.
+\end{proof}
+
+For nested supports the two intersection sizes are
+$m-G+1$ and $m-G+2$. Thus the strict criterion holds
+from $m=\max(2G-1,p+G-1)$. In the example of
+Section~13.81 with $k$ final positions, all three original
+spectra occur from $m=k+3$.
+
+Now take the family of Section~13.77 and the chain of
+false fresh literals. Use $m\ge2G-1$, $r=m-G+1$ and the
+two copies of $C_r$ in Proposition~13.56. Join each to
+a different width-$G$ column of the first list. Branch
+$i$ receives the opposite column's units and $c_i$
+further private units, singly, with no hiding. Allow
+$c_0+c_1\le p-2G$. Merge without hiding. The branches
+occupy all arities from $W+1$ through $T$, and the merge
+has arity $M$, where
+\[
+ T=r+1+2G+\max(c_0,c_1),\qquad M=T+\min(c_0,c_1).
+\]
+There are $W+1$ unforced positions on each branch and
+$r+1$ at the merge.
+
+A later table can indeed match a branch table. For
+$s=1$, $f=31$, $p=92$, $G=14$, $m=45$, use alternating
+tail signs starting and ending negative. Put the first
+30 tail units on the first branch and the last on the
+other, giving $T=91$, $M=92$. Append all rows incident
+to the 15 positive tail vertices. The neighbouring negative
+vertices ensure that the consecutive-pair rows are satisfied
+privately too. Add the first width-14 column of the second
+list and hide the 15 finished positions. At arity 91 we
+again have 44 forces and disjoint clauses of widths 14
+and 33. Matching clauses literalwise and forces by signed
+renaming works on all partial inputs. This is a match
+within a prefix. It does not settle the rest of the tree.
+
+\begin{proposition}
+For the stated two branches and merge, every strict
+score-one continuation requires
+$r\le\min(c_0,c_1)-1$. In particular the largest possible
+$m$ within this construction is $\lfloor p/2\rfloor-2$,
+attained by Proposition~13.56. Above the merge subtrees
+and masks are arbitrary.
+\end{proposition}
+\begin{proof}
+Assume score one. On the path from the merge to the root,
+every sibling is low. A high sibling would require an
+exterior leaf of width at least $W+1-G=r+1$, all of
+which have already been used. Thus each sibling presents
+a clause, a forced singleton or an empty interface.
+
+Write $a$ for arity and $u$ for the number of unforced
+exposed positions on empty input. Only $x$ can be forced
+without its own unit. All unguarded private rows have
+every literal true in the model. Every other nonunit
+contains positive $x$, which never propagates false.
+
+On this path $u>0$ requires a high node. While $x$ is
+unforced the two forced positions $a_1,a_2$ are exposed
+since their row with $x$ is outside. With $x$ forced, any
+outstanding fresh unit leaves an exposed free position
+absent from all active rows. If all fresh units have arrived,
+a low node with $u>0$ must be a clause on at most $G$
+private positions. The guard is then hidden and all further
+siblings have arity at most $G$. All later nodes stay low
+by $2G\le W$. Since $x$ is forced, $u$ falls by at most
+one per join. Reaching zero would require a low node
+with $u=1$, impossible for a clause table.
+
+Each step satisfies $(\Delta a)_+\le 1+\Delta u$,
+with at most one exception where we add one to the
+right side. Indeed hiding removes only forces. A new
+force can come from a singleton sibling or the first
+forcing of $x$. Both can occur together only when a unit
+on an old unforced position also forces $x$, with no
+growth and $\Delta u=-2$.
+
+Stop at the first zero of $u$. Erase loops between equal
+arities among the positive-$u$ nodes. These arities have
+identical tables up to signed renaming, hence identical
+$u$. Each retained step is an actual edge, taking the
+later occurrence's outgoing edge. We count transitions
+without claiming a new tree. Start at the last remaining
+visit to $[W+1,T]$ if any, otherwise at the merge.
+Let $(a_0,u_0)$ be this start, $A$ the maximum arity
+before the terminal node and $N$ the number of edges
+including the last. Then
+\[
+ A-a_0\le \sum(\Delta a)_+\le N-u_0+1 .
+\]
+A last visit to the branch interval has $u_0=W+1$ and
+$N\le1+\max(0,A-T)$, implying $u_0\le2$. Thus we start at
+$M>T$ with $u_0=r+1$ and $N\le A-T$, giving $r\le M-T$.
+
+Equality would require the exceptional step and tightness
+at every retained edge. Every arity from $T+1$ to $A$
+would have positive $u$. The terminal node must be low
+since the last step cannot grow and the branch interval
+also has positive $u$. Before the exception $x$ is still
+unforced. Every retained edge there must be a forced
+singleton join, since any other sibling could neither
+increase the force count nor decrease $u$, giving slack.
+
+At the merge a single clause spans all unforced positions.
+Until the exception the unforced part remains a single
+spanning clause or completely free. A singleton adds an
+independent force or fixes one position of that table,
+shrinking or satisfying the clause. Hiding forces leaves
+the rest unchanged. This property passes through erased
+loops by equality of the whole tables. Fixing a position
+can therefore force a second only from a binary clause on
+the last two unforced positions. The exception must be
+the terminal step. But its singleton sibling cannot
+contain the outstanding row $x\lor\neg a_1\lor\neg a_2$,
+since both private positions are shared. They remain
+exposed and forced, so the node is high, a contradiction.
+\end{proof}
+
+For $s=f=1$ the remaining strict interval over unrestricted
+trees is 30 through 74. Varying the part below the merge
+remains possible. At each settled length all $2^f$
+completed keys share an optimum and all $3^f$ original
+patterns have that same singleton spectrum. This leaves
+the unrestricted converse for profile substitution open.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/92268547/research/opus-results/2027-01-02-afternoon-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/92268547/experiments/results/cnf-opus-jan02-afternoon-review}{Checks and returning table.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

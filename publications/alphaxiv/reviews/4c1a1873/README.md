@@ -1,0 +1,7 @@
+# January 2 morning manuscript check
+
+[Research checkpoint 4c1a1873](https://github.com/akmaier/OracleMachines/commit/4c1a1873b270f779ff85cc83f6522808570e9125) gives the [clausal criterion and threshold](../../../../research/opus-results/2027-01-02-morning-review.md). Section 13.81 of the [manuscript](../../../../paper/bounded_domain_sat_and_amortized_reasoning.tex) proves the sharp bound of one such completion per possible sink, the strict threshold for a connected private graph with a forcing row and a local construction for arbitrary inner signs. Intermediate lengths on the January 1 family and unrestricted profile recovery remain open.
+
+The [verification record](checks.json) covers 27 evidence files. All three [audits](../../../../experiments/results/cnf-opus-jan02-morning-review/) reproduced twice. They cover 137 base scores, 1,233 attached local scores and 156 splices, the clausal criterion on 5,662 examples, projection counts on 6,165 connected signed row sets and explicit strict and local constructions.
+
+The draft preserves all 158 proof blocks of the [dawn draft](../c00fdb1f/checks.json) and adds three. It contains nine new proof blocks since [v39](../../2027-01-01-v39/publication.json). The final build has 531 pages and no LaTeX warnings or bad boxes. Pages 1, 520–523 and 531 were inspected visually. Both evidence links on page 522 point to this checkpoint. The [live PDF check](prior-publication-check.json) matched the January 1 release byte for byte. The next daily publication slot is January 2 at noon in Berlin.

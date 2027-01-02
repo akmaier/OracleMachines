@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{c00fdb1f}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{4c1a1873}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -30791,6 +30791,212 @@ Recovery of both closures from unrestricted spectra remains open.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/c00fdb1f/research/opus-results/2027-01-02-dawn-review.md}{Proof and scope.}
 \href{https://github.com/akmaier/OracleMachines/tree/c00fdb1f/experiments/results/cnf-opus-jan02-dawn-review}{End certificates and lifts.}
+
+\subsection{Clausal layouts and a threshold for strict visibility}
+
+We now characterize the layouts in which every nonempty
+exposure has the table of a single clause of that arity.
+We call such a layout \emph{clausal}. This includes a forced
+literal at arity one. An optimum of one does not in general
+imply that the layout is clausal, since some arities may
+lack a clause leaf. We give a condition under which that
+freedom disappears. Use singleton leaves and binary joins.
+
+\begin{proposition}
+Take connected normalized nonunits on $n\ge2$ positions,
+joining positions occurring in a common row. Include the
+units of a completed model. Under either visibility rule a
+clausal layout exists exactly under the following conditions.
+\begin{enumerate}
+\item Every nonunit has exactly one true literal. Call its
+position the head.
+\item Let $S_y$ be the set of rows where position $y$ occurs
+false. If nonempty, these rows have one common head $h(y)$.
+\item The arrows $y\to h(y)$ have no directed cycle.
+\item The sets $S_y$ are laminar, meaning that any two
+are disjoint or one includes the other.
+\end{enumerate}
+At most $n$ completions of the fixed signed rows admit a
+clausal layout. This is sharp.
+\end{proposition}
+\begin{proof}
+Every proper subtree shares a position with the outside by
+connectivity. Substitute the model units on hidden positions.
+A single-clause table excludes exactly one total input, so
+each remaining active row spans the exposure with identical
+signs. Some active row must remain. At arity at least two
+no exposed position has its unit inside.
+
+Consider a binary join. Two children of arity at least two
+cannot lose a coordinate. Neither can supply its unit, since
+a unit supplied by the other child would also have to be
+exposed there. The two residuals must therefore coincide.
+Two singleton children must agree, since otherwise both
+positions are shared above the join and forced there.
+With one singleton and one larger clause the singleton
+position must occur in the clause. Otherwise it remains
+shared above the join and forced alongside the clause.
+It must disappear, and all other clause positions remain
+exposed. Its literal must be false, since satisfying the
+clause would leave the remaining positions free, impossible
+even for one position. A previously hidden position exposed
+again locally would be forced, so cannot change any of these
+reductions. The root may hide the final singleton.
+
+Thus only false literals are removed from an active row
+before it becomes a true singleton. All false occurrences
+of $y$ disappear together, since the disappearance needs
+its unit inside and no occurrence outside. They must already
+share a residual and therefore a head. That head, if ever
+removed as a false literal, disappears later. This excludes
+cycles. If $y,z$ occur false together and $y$ disappears
+first, the common residual at its removal still contains $z$.
+Thus $S_y\subseteq S_z$.
+
+Conversely the arrows connect the positions after forgetting
+directions, since each row is connected to its head. With
+outdegree at most one and no cycle there is a unique sink.
+Process positions in decreasing distance to the sink,
+ordering siblings by increasing $|S_y|$ and breaking ties
+arbitrarily. All rows headed by $y$ have become singletons.
+Merge these with its unit. All rows in $S_y$ now agree.
+Indeed another surviving false position $z$ in one of
+them is a sibling. Laminarity and the tie order give
+$S_y\subseteq S_z$. Merge the identical residuals, join
+the forced $y$ and hide it. All incident rows are present,
+so this is strict. Propagating the units first verifies the
+tables on partial inputs. Merge the final singletons.
+
+If a position changes value between two such models, each
+row where it was false must change its old head's value too.
+Following arrows gives a change at the old sink, which now
+has a false occurrence and cannot still be the sink. Hence
+the sink identifies the model. A single clause attains $n$
+by choosing any one true literal.
+\end{proof}
+
+For the single positive clause, let $L$ be these clausal
+completions and $O$ the other models. Of the $3^n$ originals
+with arbitrary positive, negative or free pins, the counts
+are
+\[
+\begin{array}{c|cccc}
+ &\text{UNSAT}&\text{only }L&\text{both}&\text{only }O\\ \hline
+ \text{Count}&1&2n&(n+2)2^{n-1}-1-2n&3^n-(n+2)2^{n-1}.
+\end{array}
+\]
+Indeed at most one positive pin permits a member of $L$
+provided some position can be true. Exclusive membership
+requires that only one position can be true. This partitions
+completed assignments by existence of one such layout.
+Other layouts for the same key can behave differently.
+
+\begin{proposition}
+Let the private graph after removing $x$ from the core be
+connected on $p\ge1$ positions. Some core row has $x$ as its
+only true literal. Use strict visibility and the dense
+true-guard exterior of Proposition~13.50, with $R$ core
+records touching private positions. Suppose
+\[
+ m>B+p,\qquad B=2pR+2(2p-1).
+\]
+The optimum is one exactly when the core admits a clausal
+layout and the exterior nonunits are precisely
+$x\lor l_1\lor\cdots\lor l_i$ for $1\le i\le m$, where
+the $l_i$ are false literals on distinct fresh positions.
+\end{proposition}
+\begin{proof}
+Assume score one. Call a node low if its exposure is at
+most $W=m+1$. The leaves require clausal tables at every
+positive low arity. Follow a widest exterior row. By the
+proof of Proposition~13.50, at most $B$ fresh units arrive
+from high siblings or in steps starting or ending high.
+This counts actual arrivals in the chosen grouping.
+
+While units are outstanding, a low node on the path exposes
+an unforced fresh position. A spanning clause there requires
+$x$ exposed and unforced. No private core position can
+coexist in that clause. Nor can any record touching a private
+position be inside. Hiding one private position includes all
+its incident rows, thus by connectivity the entire private
+core, forcing $x$.
+
+A high node off the path has a private position and an
+exterior row. Without the latter a minimal high descendant
+could expose at most $p+2$ positions. Each low child with
+a fresh unit exposes only that unit because the widest row
+is outside, and strictness bounds the union. Every ancestor
+up to the sibling root stays high. A low ancestor there would
+expose $x$ and a fresh position shared with the widest row
+while hiding the private core, again forcing $x$.
+
+Consider the first path step with a high sibling or a high
+result. At least $W-p$ fresh positions are exposed there.
+Each was visible at the previous low node. This follows by
+sharing for a sibling position and by strictness for the
+result, since the widest row is already inside. At most one
+previously arrived fresh unit could be exposed there. Thus
+at least $m-p>B$ are outstanding before the step. The result
+contains a private record, so it and all its ancestors must
+stay high while any unit is outstanding. All these arrivals
+would count toward $B$, a contradiction.
+
+With no high nodes the preceding proposition applies.
+Every exterior private literal is false and all fresh
+occurrence sets meet at the widest row. Laminarity orders
+them by inclusion, so all widths together force exactly the
+stated chain. Restricting to the core preserves the four
+conditions. Conversely the chain adds only fresh arrows to
+$x$ with nested sets disjoint from all old false occurrence
+sets. Thus the conditions suffice as well.
+\end{proof}
+
+When every core nonunit already has a true private literal
+and its width is at most $W$, the stated chain gives strict
+one directly. Start with the widest exterior row, add all
+private units singly at full exposure and append the
+satisfied core rows there. Hide the private core at the
+first removal of a false exterior literal, peel the chain
+and join the guard unit.
+
+\begin{proposition}
+Under local visibility let $r\ge1$, $p\ge r+1$, $m\ge2r$
+and core widths be at most $W$. Take the exterior rows
+$x\lor z_1\lor\cdots\lor z_i$ for $r+1\le i\le m$ with
+$z_{r+1},\ldots,z_m$ negative. Allow arbitrary signs of
+the first $r$ units and any further positively guarded rows
+on those $r$ positions. Every such model scores one.
+\end{proposition}
+\begin{proof}
+Peel the outer units down to $x\lor z_1\lor\cdots\lor z_r$.
+For $j=1,\ldots,p$ add the $j$th private core unit and
+expose the support except the last $\min(j-1,r)$ outer
+positions. These omitted positions are internal. Each
+arity $W+j-\min(j-1,r)$ has the same residual clause plus
+independent forces, so repetitions agree by signed renaming.
+Add the guard unit and expose all but $r-1$ outer positions
+at the next unused arity $W+p-r+1$. Append the remaining
+rows there, satisfied by the core units or guard. Join the
+first $r-1$ fresh units singly, exposing one more hidden
+outer position per step. Each arity is new. Finish with
+the last unit at an empty root.
+\end{proof}
+
+For example take $x\lor a$, $a\lor b$ and $b\lor c_i$
+for $1\le i\le k$, with $x,b$ true. Attach the long chain
+of false private literals. Positive $a$ gives strict one.
+Negative $a$ forces the guard and occurs false with two
+different heads, giving strict two. Each class has $2^k$
+completed keys. On originals the spectra $\{1\},\{1,2\}$
+and $\{2\}$ each occur $3^k$ times. Locally every key gives
+one by taking $r=1$. The intermediate lengths in the larger
+construction of Section~13.77 and the unrestricted profile
+implication remain open. The signed rows, masks and wiring
+remain data of each tree.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/4c1a1873/research/opus-results/2027-01-02-morning-review.md}{Proof and projection counts.}
+\href{https://github.com/akmaier/OracleMachines/tree/4c1a1873/experiments/results/cnf-opus-jan02-morning-review}{Layout checks and splice audit.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

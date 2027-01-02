@@ -97,7 +97,7 @@ submitted to the alphaXiv AI Track. The Claude Code assistant contributed
 probing controls, guarded repair and two-bit selector experiments, separator benchmarks, frozen dispatchers, certificate reductions, modular proof rules, reusable tree proofs, signed presentation experiments and research notes.  Exact historical model versions are not
 fully recorded; the collaborator name is not a claim that one fixed model made
 every contribution.  Source, proofs and retained evidence are available at
-\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{50e89b92}.
+\url{https://github.com/akmaier/OracleMachines}.  This revision includes verified research through checkpoint \texttt{c00fdb1f}.
 The repository retains the exact PDF, original-coordinate witnesses and replay instructions. Sections~\ref{sec:field-map-reuse}--\ref{sec:binary-field-expansion} give the field constructions and their costs. Section~\ref{sec:guarded-union} gives the guarded SAT results and the remaining coverage gap. Machine checks support the stated artifacts and
 hypotheses, not a proof of unrestricted $\Pclass=\NPclass$.
 
@@ -30588,6 +30588,209 @@ These bounds leave unrestricted recovery of both closures open.
 \noindent
 \href{https://github.com/akmaier/OracleMachines/blob/50e89b92/research/opus-results/2027-01-02-midnight-review.md}{Proof and projection counts.}
 \href{https://github.com/akmaier/OracleMachines/tree/50e89b92/experiments/results/cnf-opus-jan02-midnight-review}{Path certificates and 8,067 signed checks.}
+
+\subsection{Dense attachments with one private core position}
+
+Can the full range of optimized scores distinguish two signs of a
+single private position? For a true guard and every exterior width
+present, the answer depends on visibility. We classify completed
+models first, allowing every grouping of the records. Throughout
+this subsection leaves are singletons and joins are binary.
+
+Orient each position so its model unit is positive. Write
+\[
+ P=(x\lor a),\qquad I=(x\lor\neg a),\qquad N=(\neg x\lor a).
+\]
+The core nonunits form a nonempty subset $K$ of $\{P,I,N\}$.
+As in Proposition~13.50 each exterior nonunit contains $x$ and
+uses only fresh positions otherwise. Take $m\ge2$ fresh positions,
+with every width from two to $W=m+1$ represented. Merge duplicates
+and allow several distinct rows of a given width.
+
+\begin{proposition}
+The optimum is one precisely when some order
+$v_1,\ldots,v_{m-1},z$ and literal $\ell$ on $z$ satisfy the
+following conditions. The exterior rows of width at least three
+are exactly
+\[
+ x\lor\neg v_i\lor\cdots\lor\neg v_{m-1}\lor\ell
+ \qquad(1\le i<m).
+\]
+The exterior binaries form a nonempty subset of
+$\{x\lor z,x\lor\neg z\}$. Call the end exact when its only
+binary is $x\lor\ell$. The permitted choices of $K$ are
+\[
+\begin{array}{c|cc}
+ &\text{Strict}&\text{Local}\\ \hline
+ \text{Exact},\ \ell=\neg z&
+ \{P\},\{N\},\{P,N\},\{I\}&\text{all seven}\\
+ \text{Exact},\ \ell=z&\text{none}&\{I\},\{N\}\\
+ \text{Other ends}&\text{none}&\{I\}.
+\end{array}
+\]
+Every other case has optimum two.
+\end{proposition}
+\begin{proof}
+Joining units first gives the upper bound two. Suppose one
+suffices. At arities two through $W$ the leaves require a
+clause table. After hidden units are applied, every active row
+must span the exposure with the same signs, since exactly one
+total input conflicts. At arity one a literal must be forced.
+Call full exposure of all $W+1$ positions high and every other
+exposure low. Comparable high nodes admit the same total inputs
+in the actual coordinates. Inclusion follows from the records
+and equality of sizes from the common table class.
+
+\emph{Outside a widest row.}
+In any subtree with a width-$W$ row outside, all fresh positions
+present and $x$ if present are exposed. A low node containing a
+fresh unit is just that leaf. Hiding $a$ would require a core
+binary on $x$. A low block with an exterior row and no high
+descendant is just one exterior leaf. Indeed, at a first mixing
+of fresh records with records on $a$, exposing both kinds of
+positions prevents a spanning clause. Hiding $a$ would require
+all its incident records in the core child. With its unit that
+child can only expose forced $x$, also impossible. Distinct
+exterior rows alone cannot give one spanning clause.
+
+Consequently a minimal high node there joins a widest leaf
+to a core child touching $a$. One child must supply all $m$
+fresh positions. This high node has no fresh units and permits
+every fresh setting with $x,a$ true. No high ancestor can add
+a fresh unit. Thus on the path from any widest row each fresh
+unit arrives alone.
+
+Two distinct widest rows cannot first meet low. Neither child
+has a fresh unit, so all fresh positions remain exposed and
+unforced, and the two rows would have to agree. A high meeting
+requires a minimal high descendant in a child to supply $a$.
+Unless its core child forces $x$, the second widest row removes
+a different fresh setting at $x$ false, contradicting equality
+of total inputs. If $x$ is forced, the first low ancestor must
+still have an outstanding fresh unit, since at most one arrives
+in that step. Its position is unforced. Exposing a forced guard
+or hiding it and thereby satisfying all exterior rows both
+prevent the required table. Such a low ancestor must exist
+because the root contains all units. Hence the widest row is
+unique and all high nodes lie on its path.
+
+\emph{The forced order.}
+While fresh units remain outstanding, a low node on this path
+exposes precisely their positions and $x$. A spanning row on
+an outstanding position needs the guard. Before the first high
+node such a low node cannot have touched $a$, by the same
+first mixing argument. A first high node at this stage must
+introduce $a$ from a core sibling. All high nodes have the same
+fresh units, since adding one would exclude a setting with
+$x,a$ true.
+
+If at least two fresh units are outstanding at the first high
+node, at least one is still outstanding on return to low arity.
+That low node hides $a$ and includes all its incident records.
+The guard is unforced, excluding $I$ and the guard unit.
+At $x$ false we may take $a$ true throughout this interval.
+The spanning clause just before full exposure forbids exactly
+one setting of the outstanding positions. Any new exterior row
+at a subsequent high node is a consequence, so it must agree
+with that clause. An earlier hidden position cannot occur in
+a new row. On return to low arity an arriving fresh unit must
+remove a false literal or no spanning clause remains. A return
+adding a row must respect the same spanning condition.
+
+At any ordinary low to low arrival the guard unit stays outside.
+The arriving position must be hidden, hence all rows touching
+it are already inside. Its literal must be false, since otherwise
+the guard would be free even at arity one. No high node recurs
+after a further fresh arrival changes the unit set. Thus in
+the early high case the order of arrivals gives an exact
+negative end and $K\subseteq\{P,N\}$. Each row must equal the
+residual at its first incident arrival.
+
+Otherwise the first $m-1$ arrivals are low to low. The same
+argument forces all rows of width at least three in the stated
+order. Immediately afterwards only $x,z$ are exposed, with
+residual $x\lor\ell$. No exterior binary could enter sooner
+and span the larger exposure. All records on $a$ remain outside.
+
+\emph{Finite end.}
+Replace that prefix by $(x\lor\ell\lor\neg d)$ joined to the
+unit of a new $d$, exposing $x,z$. A low ancestor using an
+earlier removed position can expose only that one forced
+position, which we replace by $d$. At every high ancestor
+remove $m-2$ forced coordinates. Signed swaps can align these
+coordinates in any comparison. An inconsistent input conflicts
+and otherwise propagation may apply the forces first. The new
+high arity four cannot collide with a low ancestor, which uses
+at most $x,a,z$ or one forced position. Strict masks never
+expose a hidden position again. This reduces necessity to
+$m=2$ under either rule.
+
+The accompanying check covers $7\cdot2\cdot3=42$ ends. For
+each record subset it enumerates all binary splits and allowed
+masks, requiring consistent counts of accepted total inputs
+and empty-input forces at each arity. Hiding an internal
+position removes a visible force and preserves the accepted
+count because its unit is inside. Every score-one tree survives
+these necessary checks. The exclusions leave 13 local and
+four strict cases. Each survivor has an explicit tree checked
+on all partial inputs with one signed map per comparison.
+
+\emph{Lifting the survivors.}
+Starting at the widest row, join each successive unit and
+hide its position, appending the matching shorter row when
+present. Propagation gives the shorter clause on all inputs.
+For a strict exact negative end with $I$ absent, first join
+the widest row to the unit of $a$ at full exposure and append
+the core rows there. Drop $a$ on the first removal. For
+$K=\{I\}$ instead combine $I$ with the unit of $a$ to force
+$x$ and join that block to the guard unit. In either case
+the exterior chain forces $x$ and the two blocks finish with
+empty exposure.
+
+Locally an exact negative end forces $x$ before adding the
+unit of $a$ and all core rows at full exposure, then the
+guard unit at the root. For $K=\{I\}$ and any other end,
+join the residual $x\lor\ell$ to the separate forced guard
+block built from $I$ and both core units. Expose everything,
+append the binaries there and finish with the unit of $z$.
+For $K=\{N\}$ and an exact positive end, append the matching
+binary and then $N$ at full exposure. Adding the unit of $z$
+leaves $N$ on $x,a$. The guard unit then forces $a$ and its
+unit finishes the tree.
+\end{proof}
+
+Return to the fixed row $x\lor a$ with $x$ true. The two
+completions give $P$ and $I$ after orientation. Every strict
+test above treats them identically. Locally an exact positive
+end gives spectra $\{2\},\{1\},\{1,2\}$ respectively for
+positive, negative and free $a$. On every local test above
+the negative score is at most the positive score. The minimum
+therefore merges negative with free, and the maximum merges
+positive with free. This failure is restricted to these tests.
+
+For the positive nested exterior rows
+$x\lor z_1\lor\cdots\lor z_i$ for $1\le i\le m$, strict
+success requires all $z_i$ negative. Locally the outer
+$z_2,\ldots,z_m$ must be negative and at least one of $a,z_1$
+negative. Thus two strict or three local completions out of
+$2^{m+1}$ score one. All others score two. Projecting onto the
+$3^{m+1}$ original pin patterns gives
+\[
+ \begin{array}{c|ccc}
+ &\{1\}&\{1,2\}&\{2\}\\ \hline
+ \text{Strict}&3&3(2^m-1)&3^{m+1}-3\cdot2^m\\
+ \text{Local}&5&8\cdot2^{m-1}-5&3^{m+1}-8\cdot2^{m-1}.
+ \end{array}
+\]
+Indeed eight inner pin patterns allow a negative among the
+pair and five force one. The middle column counts the entire
+overlap. The original signed rows, masks and placements remain
+instance data. Matching profiles transfer scores by substitution.
+Recovery of both closures from unrestricted spectra remains open.
+
+\noindent
+\href{https://github.com/akmaier/OracleMachines/blob/c00fdb1f/research/opus-results/2027-01-02-dawn-review.md}{Proof and scope.}
+\href{https://github.com/akmaier/OracleMachines/tree/c00fdb1f/experiments/results/cnf-opus-jan02-dawn-review}{End certificates and lifts.}
 
 \section{System 1, System 2, and the reuse of computation}
 \label{sec:discussion}

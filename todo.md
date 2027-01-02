@@ -20,7 +20,7 @@ A satisfying assignment or a resolution refutation already suffices if only the 
 
 | ID | Question | Deliverable | Status |
 |---|---|---|---|
-| T02-01 | Can a strict grouping evade the common-support bound? | Audit Section 1 independently, including simultaneous hiding, several high siblings, the last unit above a high node, repeated widths and an empty root. Prove the charge is injective or give a counterexample with the exact failing step. Test equality of the intersection size and $p$ separately. | In progress · 2027-01-02 · base `c811ab26f` · `experiments/claude_t02_01_support.py` |
+| T02-01 | Can a strict grouping evade the common-support bound? | Audit Section 1 independently, including simultaneous hiding, several high siblings, the last unit above a high node, repeated widths and an empty root. Prove the charge is injective or give a counterexample with the exact failing step. Test equality of the intersection size and $p$ separately. | Ready for review · 2027-01-02 · Charge injective, count holds in all named cases; three implicit steps written out. At p = G = 2, m = 3 (|J| = p) all 41 exact strict decisions match the prediction; relaxing to |J| >= p stays open in general · Doc: `research/opus-results/2027-01-02-T02-01-support.md` |
 | T02-02 | Can repeated high arities in the descent agree with the growing branches? | At $m=\lfloor p/2\rfloor-1$ identify the first collision in Section 2 for each parity of $p$. Attempt to reuse the whole signed table with one common map, or prove an obstruction for an explicitly quantified class of layouts. Keep any result about this construction separate from a lower bound for all trees. | Ready |
 
 ### S02 · Which tests can still distinguish the closures?

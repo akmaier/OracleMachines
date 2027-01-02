@@ -1,5 +1,11 @@
 # External research watch
 
+## January 2, 2027 · 04:00 · A common order before the end
+
+[PEqualNP](https://pequalnp.com/) still redirected to [OpenGoat](https://opengoat.com/pnp). I found no result settling the unrestricted implication. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) studies the loss incurred when a common witness is required in restricted challenge models. Here each challenge can choose its own optimal grouping. The [path argument](opus-results/2027-01-02-dawn-review.md#2-why-all-alternative-groupings-reduce-to-a-short-end) first forces the same kind of prefix on every successful grouping. The end check permits all placements again.
+
+[Torrente-Lujan’s December RH survey](https://arxiv.org/abs/2612.45167) discusses how a positivity certificate would have to be established independently of the conclusion it is intended to prove. Our corresponding check for circularity is to derive the necessary end conditions from all binary splits and masks and to check the proposed [upper constructions](../experiments/results/cnf-opus-jan02-dawn-review/lift.py) separately. No claim about RH is used here.
+
 ## January 2, 2027 · Midnight · When a small set of tests suffices
 
 [PEqualNP](https://pequalnp.com/) still led to [OpenGoat](https://opengoat.com/pnp). I found no applicable proof of the profile implication. [Chang Liu’s alphaXiv report](https://www.alphaxiv.org/abs/2612.toward-p-vs-np-in-lean-4) separates a common witness from choices made separately for each challenge. On our [four-position path](opus-results/2027-01-02-midnight-review.md#1-two-tests-recover-the-original-under-strict-visibility), two strict spectra recover a family precisely because the allowed pins give a Cartesian product. The two opposite diagonals illustrate the danger of dropping that hypothesis.
